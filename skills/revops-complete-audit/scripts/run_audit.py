@@ -49,6 +49,7 @@ CITED_RE = re.compile(r"references/wiki/[A-Za-z0-9_./-]+?\.md")
 SEV_W = {"high": 3, "medium": 2, "low": 1}
 EFF_W = {"S": 3, "M": 2, "L": 1}
 BUCKET_BY_EFFORT = {"S": 30, "M": 60, "L": 90}
+WINDOW_LABEL = {30: "Days 1-30", 60: "Days 31-60", 90: "Days 61-90"}
 MAX_30 = 3
 AXIS_ALIASES = {
     "size": "size", "stage": "size", "company-size": "size", "size-stage": "size",
@@ -380,13 +381,59 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
             "notes": notes,
         })
 
-    # 30/60/90: effort sets the bucket, the 30-day list keeps the top MAX_30 quick fixes
-    buckets = {30: [], 60: [], 90: []}
-    for fd in findings:
-        buckets[BUCKET_BY_EFFORT.get(fd["effort"], 90)].append(fd)
-    overflow = buckets[30][MAX_30:]
-    buckets[30] = buckets[30][:MAX_30]
-    buckets[60] = sorted(overflow + buckets[60], key=lambda x: x["rank"])
+    # 30/60/90: effort sets the starting window, adjusted along the wiki's causes DAG so a
+    # downstream symptom is never scheduled ahead of an upstream root cause found in the same audit;
+    # the 30-day list keeps at most MAX_30 fixes (upstream causes first).
+    by_path = {fd["path"]: fd for fd in findings}
+    prereqs = {fd["path"]: [u["path"] for u in fd["caused_by_found"]
+                            if u["path"] in by_path and u["path"] != fd["path"]]
+               for fd in findings}
+    base_day = {fd["path"]: BUCKET_BY_EFFORT.get(fd["effort"], 90) for fd in findings}
+    day_of = dict(base_day)
+
+    def _relax_causal_days():
+        for _ in range(len(findings)):
+            changed = False
+            for fd in findings:
+                p = fd["path"]
+                for u in prereqs[p]:
+                    if day_of[u] > day_of[p]:
+                        day_of[p] = day_of[u]
+                        changed = True
+            if not changed:
+                break
+
+    def _topo_order(items):
+        item_by = {fd["path"]: fd for fd in items}
+        in_deg = {p: 0 for p in item_by}
+        children = {p: [] for p in item_by}
+        for p in item_by:
+            for u in prereqs[p]:
+                if u in item_by:
+                    in_deg[p] += 1
+                    children[u].append(p)
+        ready = sorted([p for p, d in in_deg.items() if d == 0], key=lambda p: item_by[p]["rank"])
+        ordered = []
+        while ready:
+            p = ready.pop(0)
+            ordered.append(item_by[p])
+            for c in children[p]:
+                in_deg[c] -= 1
+                if in_deg[c] == 0:
+                    ready.append(c)
+                    ready.sort(key=lambda x: item_by[x]["rank"])
+        if len(ordered) < len(items):
+            seen = {fd["path"] for fd in ordered}
+            ordered += sorted([fd for fd in items if fd["path"] not in seen], key=lambda fd: fd["rank"])
+        return ordered
+
+    _relax_causal_days()
+    day30 = _topo_order([fd for fd in findings if day_of[fd["path"]] == 30])
+    for fd in day30[MAX_30:]:
+        day_of[fd["path"]] = 60
+    _relax_causal_days()
+    buckets = {d: _topo_order([fd for fd in findings if day_of[fd["path"]] == d]) for d in (30, 60, 90)}
+
     watch, proof = [], []
     for fd in findings:
         watch += [m for m in fd["watch_metrics"] if m not in watch]
@@ -399,10 +446,20 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
                           "metrics": watch})
         for fd in buckets[day]:
             first = fd["fix"][0]["text"] if fd["fix"] else "See the Fix section of the page"
-            steps.append({"finding": fd["title"], "rank": fd["rank"], "action": first,
-                          "owner": fd["owner"] or ", ".join(r["title"] for r in fd["owner_roles"]) or
-                          "not stated in the wiki", "page": fd["path"],
-                          "done_when": [m["title"] for m in fd["proof_metrics"]] or ["not in wiki"]})
+            step = {"finding": fd["title"], "rank": fd["rank"], "action": first,
+                    "owner": fd["owner"] or ", ".join(r["title"] for r in fd["owner_roles"]) or
+                    "not stated in the wiki", "page": fd["path"],
+                    "done_when": [m["title"] for m in fd["proof_metrics"]] or ["not in wiki"]}
+            ps = prereqs[fd["path"]]
+            if ps:
+                step["prerequisites"] = [
+                    {"rank": by_path[u]["rank"], "finding": by_path[u]["title"], "page": u}
+                    for u in sorted(ps, key=lambda x: by_path[x]["rank"])
+                ]
+                if day > base_day[fd["path"]]:
+                    step["deferred_for_prerequisite"] = True
+                    step["effort_window"] = WINDOW_LABEL[base_day[fd["path"]]]
+            steps.append(step)
         if day == 90:
             steps.append({"action": "Re-score maturity with the same rubric and read the proof metrics "
                                     "against the day-30 baseline", "metrics": proof})
@@ -609,17 +666,26 @@ def render_report_md(r):
                 "%s%s" % (x["title"], " (also found)" if x["found"] else "") for x in fd["leads_to"]))
         for n in fd["notes"]:
             out.append("- Note: %s\n" % n)
-    out.append("\n## 30/60/90-day plan\n\nPack default: effort sets the window (S in 30 days, M in 60, L in 90); the "
-               "first 30 days hold at most %d fixes, the rest move to days 31-60.\n" % MAX_30)
+    out.append("\n## 30/60/90-day plan\n\nPack default: effort sets the starting window (S in 30 days, M in 60, L in 90), "
+               "adjusted along the wiki's causal links so a downstream symptom never runs ahead of an upstream root "
+               "cause found in the same audit; the first 30 days hold at most %d fixes, the rest move to days 31-60.\n"
+               % MAX_30)
     for ph in r["plan_30_60_90"]:
         out.append("\n### %s\n\n" % ph["window"])
         if not ph["steps"]:
             out.append("- Nothing scheduled.\n")
         for st in ph["steps"]:
             if "finding" in st:
-                out.append("- **#%d %s.** %s Owner: %s. Done when: %s moves as the page says. (`%s`)\n" % (
+                dep = ""
+                if st.get("prerequisites"):
+                    names = ", ".join("#%d %s" % (x["rank"], x["finding"]) for x in st["prerequisites"])
+                    if st.get("deferred_for_prerequisite"):
+                        dep = " After: %s (deferred from %s)." % (names, st["effort_window"])
+                    else:
+                        dep = " After: %s." % names
+                out.append("- **#%d %s.** %s Owner: %s. Done when: %s moves as the page says.%s (`%s`)\n" % (
                     st["rank"], st["finding"], st["action"], st["owner"].rstrip("."), ", ".join(st["done_when"]),
-                    st["page"]))
+                    dep, st["page"]))
             else:
                 out.append("- %s: %s.\n" % (st["action"], ", ".join(m["title"] for m in st["metrics"]) or "none"))
     if c["planned_unanswered"]:
@@ -739,10 +805,19 @@ def add_evidence_to_report_md(text, report, block):
             continue
         marker = "### %d. %s\n\n" % (fd["rank"], fd["title"])
         i = text.find(marker)
-        j = text.find("- Fix:", i) if i >= 0 else -1
-        if j < 0:
+        if i < 0:
             continue
-        text = text[:j] + "- Skill evidence: %s\n" % cite_hits(fd["skill_evidence"]) + text[j:]
+        next_sec = re.search(r"\n##+ ", text[i + len(marker):])
+        sec_end = i + len(marker) + next_sec.start() if next_sec else len(text)
+        j = text.find("- Fix:", i, sec_end)
+        if j < 0:
+            j = text.find("- Owner:", i, sec_end)
+        if j < 0:
+            j = sec_end
+            line = "\n- Skill evidence: %s" % cite_hits(fd["skill_evidence"])
+        else:
+            line = "- Skill evidence: %s\n" % cite_hits(fd["skill_evidence"])
+        text = text[:j] + line + text[j:]
     k = text.find("\n## 30/60/90-day plan")
     return text[:k] + render_skills_md(block) + text[k:] if k >= 0 else text + render_skills_md(block)
 
@@ -885,6 +960,18 @@ def main(argv=None):
         if collected is not None:
             auto, coverage = se.answers_from_evidence(kit.q, collected, asked_ids)
             answers, merge_warn = merge_answers(kit, user_answers, auto)
+            # Propagate Skip if cascades from data-settled answers and drop any auto-only answers
+            # that become skipped so they neither appear as answered nor trigger skipped warnings.
+            for _ in range(len(kit.q) + 1):
+                eff_plan = plan_questions(kit, segs, axes, profile, answers, scope)
+                skipped_ids = {p["id"] for p in eff_plan if p["status"] == "skip"}
+                dropped = [qid for qid in list(auto) if qid in skipped_ids and qid not in user_answers]
+                if not dropped:
+                    break
+                for qid in dropped:
+                    auto.pop(qid, None)
+                    answers.pop(qid, None)
+                    coverage.pop(qid, None)
             block = evidence_block(kit, registry, collected, auto, coverage, user_answers, skill_plan
                                    and se.public_plan(skill_plan), runs)
             block["warnings"] = merge_warn

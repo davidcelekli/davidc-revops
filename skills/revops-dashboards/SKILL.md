@@ -26,7 +26,10 @@ cite the primary source when available, and separate public findings from client
 Use it to:
 
 - chart the output folder of `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-territories`,
-  `revops-icp-scoring`, `revops-crm-data-audit`, `revops-call-notes-to-crm` or `revops-stage-conversion` (`--from-skill`, no spec needed);
+  `revops-icp-scoring`, `revops-crm-data-audit`, `revops-call-notes-to-crm`, `revops-stage-conversion`,
+  `revops-lead-lifecycle`, `revops-marketing-performance`, `revops-win-loss`, `revops-quota-capacity`,
+  `revops-billing-collections`, `revops-onboarding-support` or `revops-complete-audit` (`--from-skill`,
+  no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
   ARR bridge, NRR and GRR (trailing 12 months by default, with the window printed), board
   efficiency metrics, bookings pacing against commit, base, best case and target, and one

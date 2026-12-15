@@ -144,19 +144,19 @@ def check_config(cfg):
 ALIASES = {
     "opportunities": {
         # the first group is revops-pipeline-health-forecast's own alias list, so a file reads the same in both skills
-        "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
+        "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id", "hs_object_id"],
         "account": ["account", "account_name", "company"],
-        "owner": ["owner", "opportunity_owner", "rep", "sales_rep"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "hubspot_owner_id"],
         "amount": ["amount", "arr", "acv", "deal_value", "value"],
         "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
                      "deal_currency", "amount_currency"],
-        "stage": ["stage", "stage_name", "deal_stage"],
-        "created": ["created_date", "created", "create_date", "created_at"],
-        "close_date": ["close_date", "closed_date", "expected_close_date", "close"],
+        "stage": ["stage", "stage_name", "deal_stage", "dealstage"],
+        "created": ["created_date", "created", "create_date", "created_at", "createdate"],
+        "close_date": ["close_date", "closed_date", "expected_close_date", "close", "closedate"],
         "status": ["status", "outcome", "state"],
         "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
         "segment": ["segment", "market_segment"],
-        "type": ["type", "opportunity_type", "opp_type", "deal_type", "record_type"],
+        "type": ["type", "opportunity_type", "opp_type", "deal_type", "record_type", "dealtype"],
         "pricing_model": ["pricing_model", "pricing", "revenue_model", "billing_model", "price_model"],
         "committed_amount": ["committed_amount", "commit_amount", "committed_arr", "minimum_commitment",
                              "committed_value"],
@@ -200,6 +200,20 @@ LABELS = {}
 NAMES = rl.Names({})
 REQUIRED = {"opportunities": ("id", "close_date"), "stage_history": ("id", "stage", "entered"),
             "interviews": ("id",), "battlecards": ("competitor",)}
+
+
+ROW_KEYS = ('id', 'competitor', 'account')   # the field that orders a file's rows: the first one filled in
+
+
+def in_id_order(rows):
+    """Rows by record ID (by name where a file has none), so the order of an export never changes a list or breaks
+    a tie. The sort is stable: rows that share an ID keep their file order, which decides duplicates and same-day
+    changes. Digits compare as numbers (O-9 comes before O-10)."""
+    def key(r):
+        text = next((r[f] for f in ROW_KEYS if r.get(f)), "")
+        return [(0, int(p), "") if p[0] in "0123456789" else (1, 0, p)
+                for p in re.findall(r"[0-9]+|[^0-9]+", text.lower())]
+    return sorted(rows, key=key)
 
 
 def read_table(path, kind):
@@ -251,7 +265,7 @@ def read_table(path, kind):
     if missing:
         raise InputError(f"{name}: no {', '.join(missing)} column (columns not matched: "
                          f"{', '.join(h for h in head if h not in used) or 'none'})")
-    return rows, set(chosen), [h for h in head if h not in used], enc_used
+    return in_id_order(rows), set(chosen), [h for h in head if h not in used], enc_used
 
 
 # ----- dates and amounts: revops-pipeline-health-forecast's parsers, so both skills read a file the same way
@@ -355,8 +369,11 @@ WON = re.compile(r"(?<!not )\bwon\b(?!['\u2019]t)")
 CORE_LOST = ["lost", "no decision"]
 
 
+HUBSPOT_CLOSED = re.compile(r"\bclosed(won|lost)\b")   # HubSpot's internal stage names
+
+
 def _text(s):
-    return re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+    return HUBSPOT_CLOSED.sub(r"closed \1", re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower()))
 
 
 def is_won_text(s):

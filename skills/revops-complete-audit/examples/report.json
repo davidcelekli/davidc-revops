@@ -2494,16 +2494,6 @@
      ]
     },
     {
-     "finding": "Stage requirements that aren't enforced",
-     "rank": 3,
-     "action": "Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]",
-     "owner": "RevOps, with the CRM administrator.",
-     "page": "references/wiki/failure-modes/unenforced-stage-requirements.md",
-     "done_when": [
-      "Stage field completeness"
-     ]
-    },
-    {
      "finding": "Discounting before value is agreed",
      "rank": 8,
      "action": "Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor]",
@@ -2527,6 +2517,25 @@
      "done_when": [
       "Opportunity stage conversion"
      ]
+    },
+    {
+     "finding": "Stage requirements that aren't enforced",
+     "rank": 3,
+     "action": "Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]",
+     "owner": "RevOps, with the CRM administrator.",
+     "page": "references/wiki/failure-modes/unenforced-stage-requirements.md",
+     "done_when": [
+      "Stage field completeness"
+     ],
+     "prerequisites": [
+      {
+       "rank": 2,
+       "finding": "Stages describe seller activity, not buyer progress",
+       "page": "references/wiki/failure-modes/seller-activity-stages.md"
+      }
+     ],
+     "deferred_for_prerequisite": true,
+     "effort_window": "Days 1-30"
     },
     {
      "finding": "Forecast by gut, with no category rules",
@@ -2567,16 +2576,13 @@
      "page": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
      "done_when": [
       "Booking accuracy"
-     ]
-    },
-    {
-     "finding": "Renewals worked late, through new-business stages",
-     "rank": 9,
-     "action": "Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]",
-     "owner": "RevOps with customer success.",
-     "page": "references/wiki/failure-modes/renewals-worked-late.md",
-     "done_when": [
-      "Renewal opportunity lead time"
+     ],
+     "prerequisites": [
+      {
+       "rank": 5,
+       "finding": "Manual provisioning after close",
+       "page": "references/wiki/failure-modes/manual-provisioning-after-close.md"
+      }
      ]
     },
     {
@@ -2587,6 +2593,23 @@
      "page": "references/wiki/failure-modes/health-score-not-validated.md",
      "done_when": [
       "Health score churn lift"
+     ]
+    },
+    {
+     "finding": "Renewals worked late, through new-business stages",
+     "rank": 9,
+     "action": "Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]",
+     "owner": "RevOps with customer success.",
+     "page": "references/wiki/failure-modes/renewals-worked-late.md",
+     "done_when": [
+      "Renewal opportunity lead time"
+     ],
+     "prerequisites": [
+      {
+       "rank": 10,
+       "finding": "Health score never tested against churn",
+       "page": "references/wiki/failure-modes/health-score-not-validated.md"
+      }
      ]
     },
     {

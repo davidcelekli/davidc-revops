@@ -54,6 +54,18 @@ class BoardExtras(Base):
         r = self.by_metric(self.model(w, as_of="2026-10-05"))
         self.assertEqual(r["Runway"]["value"], "1.1 months")
 
+    def test_runway_respects_fiscal_year_start_month(self):
+        w = self.files()
+        self.fin(["cash"], ["8000"])
+        # With fiscal_year_start_month=2 (Feb-Jan FY), FY2026-Q4 runs 2025-11-01 to 2026-01-31 (92 days).
+        # On 2025-12-31 (day 61 of 92), burn must be prorated to 13.3 months, NOT left unprorated at 20.0 months.
+        r = self.by_metric(self.model(w, as_of="2025-12-31", fiscal_year_start_month=2))
+        self.assertEqual(r["Runway"]["value"], "13.3 months")
+        self.assertIn("61 of 92 days", r["Runway"]["inputs"])
+        # After FY2026-Q4 ends (2026-02-15), full quarter burn applies -> 20.0 months.
+        r_done = self.by_metric(self.model(w, as_of="2026-02-15", fiscal_year_start_month=2))
+        self.assertEqual(r_done["Runway"]["value"], "20.0 months")
+
     def test_runway_not_burning(self):
         w = self.files()
         self.fin(["cash"], ["8000"])

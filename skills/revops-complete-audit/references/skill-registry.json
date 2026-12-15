@@ -323,7 +323,7 @@
     "lead_lifecycle_summary.json"
    ],
    "sample_data": "examples/data",
-   "notes": "Analysis mode only: never pass --prep (it profiles files and proposes a config, no findings). Read-only, standard library; openpyxl only for .xlsx. findings.csv severity is high/medium/low; hand-raiser breaches are high, MQL breaches medium. A missing column or file makes its section 'not assessed' and writes no findings, so use the 'ran' paths (metric .value is null when n=0) before reading absence as a pass. sdr_handoffs.csv appears only with --meetings, routing_check.csv only with --routing-rules. --as-of is midnight at the start of that day in the config time zone; without it the latest time in the files. Sample run: --as-of 2026-12-01 with examples/data/config.json gives 31 findings. Deliberately not mapped (no clear wiki match): rejected_without_reason, exit_without_reason (lead-disposition-coverage evidence only), reassigned_without_reason (lead-reassignment-rate), and the JSON list lenses.signups_owned_by_reps_without_mql (product signups owned by a rep with no MQL or PQL). Owned-account routing has no positive 'ran' signal; it needs --accounts. Stage definitions, scoring recalibration and AI-agent shadow periods are never read from data (ask LLC-Q01, LLC-Q03, SDR-Q10).",
+   "notes": "Analysis mode only: never pass --prep (it profiles files and proposes a config, no findings). Read-only, standard library; openpyxl only for .xlsx. findings.csv severity is high/medium/low; hand-raiser breaches are high, MQL breaches medium. A missing column or file makes its section 'not assessed' and writes no findings, so use the 'ran' paths (metric .value is null when n=0) before reading absence as a pass. sdr_handoffs.csv appears only with --meetings, routing_check.csv only with --routing-rules. --as-of is midnight at the start of that day in the config time zone; without it the latest time in the files. Sample run: --as-of 2026-12-01 with examples/data/config.json gives 31 findings. Deliberately not mapped (no clear wiki match): the JSON list lenses.signups_owned_by_reps_without_mql (product signups owned by a rep with no MQL or PQL). Owned-account routing has no positive 'ran' signal; it needs --accounts. Stage definitions, scoring recalibration and AI-agent shadow periods are never read from data (ask LLC-Q01, LLC-Q03, SDR-Q10).",
    "crosswalk": [
     {
      "check": "slow_first_touch",
@@ -899,6 +899,83 @@
       "LLC-Q11",
       "LLC-Q13"
      ]
+    },
+    {
+     "check": "rejected_without_reason",
+     "defined_at": "scripts/lead_lifecycle.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "check": "rejected_without_reason"
+      }
+     },
+     "ran": {
+      "file": "lead_lifecycle_summary.json",
+      "kind": "json",
+      "path": "metrics.mql_acceptance_rate.value"
+     },
+     "failure_modes": [
+      "stale-scoring-model",
+      "undefined-lifecycle-stages"
+     ],
+     "metrics": [
+      "mql-acceptance-rate",
+      "lead-disposition-coverage"
+     ],
+     "questions": [
+      "LLC-Q08"
+     ]
+    },
+    {
+     "check": "exit_without_reason",
+     "defined_at": "scripts/lead_lifecycle.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "check": "exit_without_reason"
+      }
+     },
+     "ran": {
+      "file": "lead_lifecycle_summary.json",
+      "kind": "json",
+      "path": "metrics.lead_disposition_coverage.value"
+     },
+     "failure_modes": [
+      "stage-and-status-mixed"
+     ],
+     "metrics": [
+      "lead-disposition-coverage"
+     ],
+     "questions": [
+      "LLC-Q04"
+     ]
+    },
+    {
+     "check": "reassigned_without_reason",
+     "defined_at": "scripts/lead_lifecycle.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "check": "reassigned_without_reason"
+      }
+     },
+     "ran": {
+      "file": "lead_lifecycle_summary.json",
+      "kind": "json",
+      "path": "metrics.lead_reassignment_rate.value"
+     },
+     "failure_modes": [
+      "opaque-routing-rules"
+     ],
+     "metrics": [
+      "lead-reassignment-rate"
+     ],
+     "questions": [
+      "LLC-Q11"
+     ]
     }
    ]
   },
@@ -1318,6 +1395,27 @@
      "questions": [
       "LLC-Q03",
       "LLC-Q02"
+     ]
+    },
+    {
+     "check": "payback-over-target:*",
+     "defined_at": "scripts/marketing_performance.py",
+     "locate": {
+      "file": "marketing_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "payback-over-target:*"
+      }
+     },
+     "failure_modes": [
+      "marketing-measured-on-lead-volume"
+     ],
+     "metrics": [
+      "cac-payback-period"
+     ],
+     "questions": [
+      "MKT-Q02"
      ]
     }
    ]
@@ -2648,6 +2746,73 @@
       "PIP-Q06",
       "PIP-Q17"
      ]
+    },
+    {
+     "check": "WL-CMP-3",
+     "defined_at": "scripts/win_loss.py",
+     "locate": {
+      "file": "win_loss_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "WL-CMP-3"
+      }
+     },
+     "failure_modes": [
+      "stale-playbooks-and-battlecards"
+     ],
+     "metrics": [
+      "competitive-win-rate"
+     ],
+     "questions": [
+      "ENB-Q05"
+     ]
+    },
+    {
+     "check": "WL-TRD-1",
+     "defined_at": "scripts/win_loss.py",
+     "locate": {
+      "file": "win_loss_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "WL-TRD-1"
+      }
+     },
+     "failure_modes": [
+      "stale-playbooks-and-battlecards",
+      "unreliable-loss-reasons"
+     ],
+     "metrics": [
+      "loss-reason-quality"
+     ],
+     "questions": [
+      "ENB-Q05",
+      "PIP-Q07"
+     ]
+    },
+    {
+     "check": "WL-WIN-1",
+     "defined_at": "scripts/win_loss.py",
+     "locate": {
+      "file": "win_loss_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "WL-WIN-1"
+      }
+     },
+     "failure_modes": [
+      "stale-playbooks-and-battlecards",
+      "unreliable-loss-reasons"
+     ],
+     "metrics": [
+      "loss-reason-quality"
+     ],
+     "questions": [
+      "ENB-Q05",
+      "PIP-Q08"
+     ]
     }
    ]
   },
@@ -2737,9 +2902,29 @@
       "quote_history.csv"
      ],
      "what": "quote history: deal_id, stage, created, discount_pct, optional quote_id and quote_total; enables early discounting (stage of the first discount)"
+    },
+    {
+     "key": "orders",
+     "flag": "--orders",
+     "required": false,
+     "files": [
+      "orders.csv",
+      "orders.xlsx"
+     ],
+     "what": "signed order totals: deal_id, order_total, currency (revops-contract-extract order_row.ts writes this file)"
+    },
+    {
+     "key": "approval_requests",
+     "flag": "--approval-requests",
+     "required": false,
+     "files": [
+      "approval_requests.csv",
+      "approval_requests.xlsx"
+     ],
+     "what": "deal desk approval requests: request_id, deal_id, level, requested_at, decided_at; enables turnaround against SLA"
     }
    ],
-   "command": "python3 {skill_dir}/scripts/deal_check.py --deals {deals} --price-book {price_book} [--invoices {invoices}] [--amendments {amendments}] [--policy {policy}] [--deal-events {deal_events}] [--quotes {quotes}] [--as-of {as_of}] --out {out}",
+   "command": "python3 {skill_dir}/scripts/deal_check.py --deals {deals} --price-book {price_book} [--invoices {invoices}] [--amendments {amendments}] [--policy {policy}] [--deal-events {deal_events}] [--quotes {quotes}] [--orders {orders}] [--approval-requests {approval_requests}] --discount-bands [--as-of {as_of}] --out {out}",
    "outputs": [
     "report.md",
     "deal_checks.csv",
@@ -2747,7 +2932,10 @@
     "reconciliation_exceptions.csv",
     "deal_desk_summary.json",
     "procurement_deals.csv",
-    "early_discounts.csv"
+    "early_discounts.csv",
+    "quote_checks.csv",
+    "approval_turnaround.csv",
+    "discount_by_band.csv"
    ],
    "sample_data": "scripts/fixtures",
    "notes": "Analysis mode only: never pass --prep (proposes a config, analyses nothing). Read-only; writes only into --out. reconciliation_exceptions.csv is written only when --invoices is given and reconciliation is assessed; otherwise deal_desk_summary.json has reconciliation null and reconciliation_not_assessed set, so the reconciliation checks did not run. rule_counts.under_approved, approver_unrecognised and nonstandard_unapproved are null when the deals have no approver column (not assessed). Under 30 won deals the summary sets indicative_only true. Every exception is 'possible' until finance confirms: reconciliation rows carry label 'possible leakage', 'possible timing difference' or 'possible overbilling (customer risk)'; 'not assessed: usage billed in arrears' rows (check 'usage billed in arrears') are not findings and are excluded from the mapping. The 'no invoice' / 'late billing start' entry includes timing-difference rows (first invoice late but within the window). Reconciliation check names are built per contract year ('year 1 underbilled', ...); the mapping lists years 1-10. deal_checks.csv carries per-deal issues as joined message text (no codes), so per-check location uses deal_desk_summary.json rule_counts. Checks not mapped (no clear wiki match or informational): no_reason_code, non_standard_terms (presence only), line_discounts, multi_year, payment_terms, term_range, effective_discount_tier, no_discount_expiry, uplift_below_standard, approver_unrecognised, discounts.quarter_end, discounts.bunching, repeat_exceptions, rep_outliers. Sample data: scripts/fixtures holds small test fixtures (book.csv with monthly_deals.csv and monthly_invoices.csv, or approver_text.csv); templates/ holds header-only input files. Verified by a run on synthetic data and on the fixtures: all mapped json paths and the csv check/label columns appeared as described. Deal process (deal_process.py, run by deal_check.py): early_discounting needs --quotes and security_review needs --deal-events; without them the early_discounting and procurement keys are absent, so those checks did not run. early_discounting.early lists deals whose first discount over 5% came at a stage before negotiation (early_stages in the policy, else stage words); it ran when early_discounts.csv judged at least one deal and no row says 'not assessed' (stages it couldn't place: name them in early_stages). The win-rate gap between early and later discounting is correlational. procurement.security_review.late lists reviews first asked for at a late stage (late_stages) or 30 days or less before close; late_rate.ci_low is null when no review could be judged (no close date and not a late stage), so the check did not run. Not mapped: contract cycle time and redline rounds, quote_integrity, approval_turnaround (no failure mode settled by them alone). A deal_events file without deal_id, event and date columns stops the whole deal-desk run with an error (a quotes file without its columns does not): if <data>/deal_events.csv is some other export, move or rename it.",
@@ -3071,6 +3259,80 @@
      "questions": [
       "PSC-Q03"
      ]
+    },
+    {
+     "check": "won_without_quote",
+     "defined_at": "scripts/deal_process.py",
+     "locate": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "quote_integrity.won_without_quote"
+     },
+     "ran": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "quote_integrity.won_deals"
+     },
+     "failure_modes": [
+      "quotes-outside-the-crm"
+     ],
+     "metrics": [
+      "quote-data-integrity"
+     ],
+     "questions": [
+      "CPQ-Q01",
+      "CPQ-Q02"
+     ]
+    },
+    {
+     "check": "mismatches",
+     "defined_at": "scripts/deal_process.py",
+     "locate": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "quote_integrity.mismatches"
+     },
+     "ran": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "quote_integrity.orders"
+     },
+     "failure_modes": [
+      "quote-order-mismatch"
+     ],
+     "metrics": [
+      "quote-data-integrity"
+     ],
+     "questions": [
+      "CPQ-Q02",
+      "CPQ-Q09",
+      "CPQ-Q10"
+     ]
+    },
+    {
+     "check": "over_sla",
+     "defined_at": "scripts/deal_process.py",
+     "locate": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "approval_turnaround.over_sla"
+     },
+     "ran": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "approval_turnaround.decided"
+     },
+     "failure_modes": [
+      "sla-breaches-not-tracked"
+     ],
+     "metrics": [
+      "deal-desk-turnaround-time",
+      "sla-compliance-rate"
+     ],
+     "questions": [
+      "HND-Q10",
+      "HND-Q08"
+     ]
     }
    ]
   },
@@ -3235,7 +3497,7 @@
     "reading_order.md"
    ],
    "sample_data": "examples-input",
-   "notes": "One document per run; the orchestrator must run it once per contract file. parse.ts is the only non-interactive analysis step; search.ts, verify.ts (needs hand-written claims), extract.ts and order_row.ts (appends to a CSV and needs a deal ID and quote total) are follow-ups, not audit commands. Requires Node 22.18+; Node built-ins and a vendored pdf.js only, no npm install. Not run during registry research (no node_modules present, per the brief); paths verified against scripts/lib/fields.ts, scripts/lib/pipeline.ts and templates/fields.json. fields.json 'fields' is a list in schema order; with the default schema (no --schema) non_standard_clauses is index 20, so the paths fields.20.matches / fields.20.status depend on the orchestrator resolving numeric list indexes in dotted paths and on not passing --schema (a custom schema can shift the index). fields.20.status is 'found', 'not found' or 'not assessed'; 'not assessed' means the pages were not read (scan, encrypted). A matched non-standard clause is a term a deal desk should have reviewed, not proof it was unapproved; pair with the deal desk's approval record. deleted_values is filled only for .docx redlines (always an empty list for other formats), so it has no 'ran' signal. Status 'not_assessed' (scanned, encrypted, no text) on stdout and in document.json means nothing was extracted: report it, never treat as clean. OCR of scans sends the file to an external service and needs the user's explicit yes; never do it from an audit run. Every value is a lead until a claim passes verify.ts. Not mapped: individual extracted fields (prices, term, notice, uplift cap, escalator, usage commitment), conflicts and instruction-like-line flags; they are facts for comparison with CRM and billing rather than findings on their own (a paper-vs-CRM mismatch would be booked-deal-differs-from-contract, but the skill does not hold the CRM values).",
+   "notes": "One document per run; the orchestrator must run it once per contract file. parse.ts is the only non-interactive analysis step; search.ts, verify.ts (needs hand-written claims), extract.ts and order_row.ts (appends to a CSV and needs a deal ID and quote total) are follow-ups, not audit commands. Requires Node 22.18+; Node built-ins and a vendored pdf.js only, no npm install. Not run during registry research (no node_modules present, per the brief); paths verified against scripts/lib/fields.ts, scripts/lib/pipeline.ts and templates/fields.json. fields.json 'fields' is a list of field objects; the crosswalk matches by field name (fields[name=non_standard_clauses].matches and .status) so custom schemas or reordered fields do not shift the lookup. Its status is 'found', 'not found' or 'not assessed'; 'not assessed' means the pages were not read (scan, encrypted). A matched non-standard clause is a term a deal desk should have reviewed, not proof it was unapproved; pair with the deal desk's approval record. deleted_values is filled only for .docx redlines (always an empty list for other formats), so it has no 'ran' signal. Status 'not_assessed' (scanned, encrypted, no text) on stdout and in document.json means nothing was extracted: report it, never treat as clean. OCR of scans sends the file to an external service and needs the user's explicit yes; never do it from an audit run. Every value is a lead until a claim passes verify.ts. Not mapped: individual extracted fields (prices, term, notice, uplift cap, escalator, usage commitment), conflicts and instruction-like-line flags; they are facts for comparison with CRM and billing rather than findings on their own (a paper-vs-CRM mismatch would be booked-deal-differs-from-contract, but the skill does not hold the CRM values).",
    "crosswalk": [
     {
      "check": "non_standard_clauses",
@@ -3243,12 +3505,12 @@
      "locate": {
       "file": "fields.json",
       "kind": "json",
-      "path": "fields.20.matches"
+      "path": "fields[name=non_standard_clauses].matches"
      },
      "ran": {
       "file": "fields.json",
       "kind": "json",
-      "path": "fields.20.status"
+      "path": "fields[name=non_standard_clauses].status"
      },
      "failure_modes": [
       "side-terms-outside-deal-desk"
@@ -3369,9 +3631,19 @@
       "finance.xlsx"
      ],
      "what": "finance's monthly revenue, deferred revenue and unbilled receivables"
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "dso benchmark, tolerance thresholds, standard payment terms, column and name mappings",
+     "skill_folder_only": true
     }
    ],
-   "command": "python3 {skill_dir}/scripts/billing_collections.py --invoices {invoices} [--payments {payments}] [--contracts {contracts}] [--usage {usage}] [--deals {deals}] [--chases {chases}] [--finance {finance}] [--as-of {as_of}] --out {out}",
+   "command": "python3 {skill_dir}/scripts/billing_collections.py --invoices {invoices} [--payments {payments}] [--contracts {contracts}] [--usage {usage}] [--deals {deals}] [--chases {chases}] [--finance {finance}] [--config {config}] [--as-of {as_of}] --out {out}",
    "outputs": [
     "report.md",
     "findings.csv",
@@ -3598,6 +3870,96 @@
      "metrics": [],
      "questions": [
       "BIL-Q02"
+     ]
+    },
+    {
+     "check": "Failed payment",
+     "defined_at": "scripts/billing_collections.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "kind": "Failed payment"
+      }
+     },
+     "failure_modes": [
+      "overdue-invoices-not-chased"
+     ],
+     "metrics": [
+      "days-sales-outstanding"
+     ],
+     "questions": [
+      "BIL-Q08"
+     ]
+    },
+    {
+     "check": "Disputed",
+     "defined_at": "scripts/billing_collections.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "kind": "Disputed"
+      }
+     },
+     "failure_modes": [
+      "overdue-invoices-not-chased",
+      "quote-order-mismatch"
+     ],
+     "metrics": [
+      "days-sales-outstanding"
+     ],
+     "questions": [
+      "BIL-Q08",
+      "CPQ-Q09"
+     ]
+    },
+    {
+     "check": "Reconciliation gap",
+     "defined_at": "scripts/billing_collections.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "kind": "Reconciliation gap"
+      }
+     },
+     "ran": {
+      "file": "bookings_billings_revenue.csv",
+      "kind": "csv"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract",
+      "conflicting-metric-definitions"
+     ],
+     "metrics": [
+      "bookings-billings-revenue"
+     ],
+     "questions": [
+      "FIN-Q01",
+      "FIN-Q03",
+      "CWH-Q08"
+     ]
+    },
+    {
+     "check": "Long payment terms",
+     "defined_at": "scripts/billing_collections.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "kind": "Long payment terms"
+      }
+     },
+     "failure_modes": [
+      "side-terms-outside-deal-desk"
+     ],
+     "metrics": [
+      "days-sales-outstanding"
+     ],
+     "questions": [
+      "DDK-Q03",
+      "DDK-Q04"
      ]
     }
    ]
@@ -4028,6 +4390,36 @@
      ],
      "questions": [
       "SUP-Q01"
+     ],
+     "skip_condition_for": [
+      "SUP-Q01"
+     ]
+    },
+    {
+     "check": "kickoff_late",
+     "defined_at": "scripts/onboarding_support.py",
+     "locate": {
+      "file": "findings.csv",
+      "kind": "csv",
+      "match": {
+       "code": "kickoff_late"
+      }
+     },
+     "ran": {
+      "file": "onboarding.csv",
+      "kind": "csv"
+     },
+     "failure_modes": [
+      "context-lost-at-cs-handoff",
+      "onboarding-without-success-criteria"
+     ],
+     "metrics": [
+      "onboarding-duration",
+      "time-to-value"
+     ],
+     "questions": [
+      "ONB-Q05",
+      "ONB-Q07"
      ]
     }
    ]
@@ -4139,9 +4531,19 @@
       "opportunities.xlsx"
      ],
      "what": "opportunities with type, stage, created and close dates, owner role, segment, contract_id"
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "renewal thresholds, notice windows, uplift caps, health weights, column and name mappings",
+     "skill_folder_only": true
     }
    ],
-   "command": "python3 {skill_dir}/scripts/renewals.py --contracts {contracts} [--doc-extract {contract_extract}] [--arr-movements {arr_movements}] [--signals {signals}] [--contacts {contacts}] [--usage {usage}] [--signals-long {signals_long}] [--profile {profile}] [--opportunities {opportunities}] [--as-of {as_of}] --out {out}",
+   "command": "python3 {skill_dir}/scripts/renewals.py --contracts {contracts} [--doc-extract {contract_extract}] [--arr-movements {arr_movements}] [--signals {signals}] [--contacts {contacts}] [--usage {usage}] [--signals-long {signals_long}] [--profile {profile}] [--opportunities {opportunities}] [--config {config}] [--as-of {as_of}] --out {out}",
    "outputs": [
     "report.md",
     "renewals_summary.json",
@@ -4396,6 +4798,31 @@
      "questions": [
       "REN-Q02",
       "CSM-Q03"
+     ]
+    },
+    {
+     "check": "does not separate",
+     "defined_at": "scripts/renewals.py",
+     "locate": {
+      "file": "renewals_summary.json",
+      "kind": "json",
+      "path": "health.backtest.verdict",
+      "equals": "does not separate"
+     },
+     "ran": {
+      "file": "renewals_summary.json",
+      "kind": "json",
+      "path": "health.backtest.verdict"
+     },
+     "failure_modes": [
+      "health-score-not-validated"
+     ],
+     "metrics": [
+      "health-score-churn-lift"
+     ],
+     "questions": [
+      "CSM-Q01",
+      "CSM-Q02"
      ]
     }
    ]
@@ -5384,6 +5811,90 @@
      "metrics": [],
      "questions": [
       "PLN-Q10"
+     ]
+    },
+    {
+     "check": "QC-ATT-2",
+     "defined_at": "scripts/quota_capacity.py",
+     "locate": {
+      "file": "quota_capacity_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "QC-ATT-2"
+      }
+     },
+     "ran": {
+      "file": "quota_capacity_summary.json",
+      "kind": "json",
+      "path": "attainment.share_at_quota"
+     },
+     "failure_modes": [
+      "quota-without-capacity"
+     ],
+     "metrics": [
+      "quota-attainment"
+     ],
+     "questions": [
+      "PLN-Q06",
+      "PLN-Q03"
+     ]
+    },
+    {
+     "check": "QC-OTE-1",
+     "defined_at": "scripts/quota_capacity.py",
+     "locate": {
+      "file": "quota_capacity_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "QC-OTE-1"
+      }
+     },
+     "ran": {
+      "file": "quota_ote.csv",
+      "kind": "csv"
+     },
+     "failure_modes": [
+      "comp-pays-wrong-behaviour",
+      "quota-without-capacity"
+     ],
+     "metrics": [
+      "quota-to-ote-ratio"
+     ],
+     "questions": [
+      "PLN-Q03",
+      "PLN-Q11"
+     ]
+    },
+    {
+     "check": "mid_year_change",
+     "defined_at": "scripts/quota_capacity.py",
+     "locate": {
+      "file": "comp_audit.csv",
+      "kind": "csv",
+      "match": {
+       "check": "mid_year_change",
+       "status": [
+        "flag",
+        "review"
+       ]
+      }
+     },
+     "ran": {
+      "file": "comp_audit.csv",
+      "kind": "csv",
+      "match": {
+       "check": "mid_year_change"
+      }
+     },
+     "failure_modes": [
+      "comp-pays-wrong-behaviour"
+     ],
+     "metrics": [],
+     "questions": [
+      "PLN-Q07",
+      "PLN-Q11"
      ]
     }
    ]

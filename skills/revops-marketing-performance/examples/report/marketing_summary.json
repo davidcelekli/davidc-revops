@@ -363,10 +363,10 @@
       "threshold_source": "wiki: pipeline-credit-disputed, 'How to verify the fix'",
       "evidence": [
         {
-          "opportunity_id": "O-2015"
+          "opportunity_id": "O-2003"
         },
         {
-          "opportunity_id": "O-2003"
+          "opportunity_id": "O-2015"
         },
         {
           "opportunity_id": "O-2016"
@@ -388,11 +388,6 @@
       "threshold_source": "wiki reasoning (two fixed-list fields) [unsourced in the wiki]; GitLab lead source on import [company]",
       "evidence": [
         {
-          "opportunity_id": "O-2013",
-          "sourced_by": "List import",
-          "reason": "import value"
-        },
-        {
           "opportunity_id": "O-2010",
           "sourced_by": "Webinar",
           "reason": "channel value"
@@ -403,14 +398,19 @@
           "reason": "channel value"
         },
         {
-          "opportunity_id": "O-2014",
+          "opportunity_id": "O-2012",
+          "sourced_by": "Webinar",
+          "reason": "channel value"
+        },
+        {
+          "opportunity_id": "O-2013",
           "sourced_by": "List import",
           "reason": "import value"
         },
         {
-          "opportunity_id": "O-2012",
-          "sourced_by": "Webinar",
-          "reason": "channel value"
+          "opportunity_id": "O-2014",
+          "sourced_by": "List import",
+          "reason": "import value"
         }
       ],
       "failure_mode": "pipeline-credit-disputed",

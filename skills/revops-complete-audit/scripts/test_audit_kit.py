@@ -379,6 +379,27 @@ class Scoring(Fixture):
         self.assertNotIn("Small slip", days["Days 1-30"])
         self.assertIn("Small slip", days["Days 31-60"])
 
+    def test_causal_roadmap_defers_symptom_behind_upstream_root_cause(self):
+        # Upstream cause (big-leak) has effort M (Days 31-60); downstream symptom (small-slip) has effort S (Days 1-30).
+        kit = json.loads(json.dumps(self.kit))
+        for f in kit["failure_modes"]:
+            if f["slug"] == "big-leak":
+                f["effort"] = "M"
+        K = ra.Kit(kit)
+        segs, axes, prof = ra.read_profile(K, {"segments": {"size": "enterprise"}})
+        a, m = ra.read_answers(K, {"answers": {"SAL-Q04": {"answer": "x", "heard": ["big-leak", "small-slip"]}}})
+        r = ra.build_report(K, segs, axes, prof, a, m, "2026-12-11")
+        days = {p["window"]: [s for s in p["steps"] if "finding" in s] for p in r["plan_30_60_90"]}
+        self.assertEqual(days["Days 1-30"], [])
+        names60 = [s["finding"] for s in days["Days 31-60"]]
+        self.assertEqual(names60, ["Big leak", "Small slip"])
+        slip_step = days["Days 31-60"][1]
+        self.assertTrue(slip_step["deferred_for_prerequisite"])
+        self.assertEqual(slip_step["effort_window"], "Days 1-30")
+        self.assertEqual(slip_step["prerequisites"][0]["finding"], "Big leak")
+        md = ra.render_report_md(r)
+        self.assertIn("After: #1 Big leak (deferred from Days 1-30).", md)
+
     def test_maturity_by_area_and_stage(self):
         r = self.report({"SAL-Q01": "we have one"}, {"sales": 2})
         sales = next(a for a in r["areas"] if a["code"] == "SAL")
