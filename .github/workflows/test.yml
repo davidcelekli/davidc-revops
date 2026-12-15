@@ -48,3 +48,6 @@ jobs:
       - name: Check cross-skill metric comparison
         if: matrix.python == '3.13'
         run: python3 -m unittest -q tools/test_check_consistency.py
+      - name: Check row order, column names, dates and currency don't change results, and hostile input is safe
+        if: matrix.python == '3.13'
+        run: python3 -m unittest -q tools/test_invariance.py tools/test_adversarial.py
