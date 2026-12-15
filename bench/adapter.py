@@ -18,6 +18,7 @@ Every expect form folds into hit: {"hit"} as located; {"value","rel_tol"} -> rel
 {"at_least"} -> located number >= at_least. grade() never raises. Stdlib only, Python 3.10+.
 """
 import csv
+import hashlib
 import io
 import json
 import math
@@ -57,12 +58,20 @@ def find_key(keys_dir, slug):
     return None
 
 
+def load_key(path, expected_sha=None):
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    if expected_sha and hashlib.sha256(raw).hexdigest() != expected_sha:
+        raise LookupError("key bytes changed since the run")
+    return json.loads(raw.decode("utf-8-sig"))
+
+
 def load_check(run_root, slug, check_id):
     manifest = load_json(os.path.join(run_root, "manifest.json"))
     kp = find_key(resolve(manifest.get("keys_dir", "bench/keys")), slug)
     if kp is None:
         raise LookupError("key not found")
-    key = load_json(kp)
+    key = load_key(kp, manifest.get("companies", {}).get(slug, {}).get("key_sha256"))
     for c in key.get("checks", []):
         if c.get("id") == check_id:
             return c

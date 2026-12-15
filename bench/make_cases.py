@@ -96,7 +96,11 @@ def build(run_dir, keys_dir=None, data_dir=None):
         if kp is None:
             problems.append(f"{slug}: no key in {rel(keys_dir)}")
             continue
-        key = adapter.load_json(kp)
+        try:
+            key = adapter.load_key(kp, manifest["companies"][slug].get("key_sha256"))
+        except LookupError as e:
+            problems.append(f"{slug}: {e}")
+            continue
         mp = os.path.join(data_dir, slug, "meta.json")
         data_fp = adapter.load_json(mp).get("world_fingerprint") if os.path.isfile(mp) else None
         if data_fp and key.get("world_fingerprint") != data_fp:

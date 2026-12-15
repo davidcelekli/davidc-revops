@@ -1,8 +1,22 @@
 # Test, eval and benchmark results
 
-Results for the first twelve revops skills, **as they were at commit `584846b`, before the wiki-grounded fixes and the five new skills**. The bench has not been fully regraded since. On 11 December 2026 a rerun on the changed skills found 14 checks that moved (12 data-audit stale-deal decoys and 2 territories capacity checks); both were classified and fixed, one in the skill and one as a key change backed by the wiki (see "Key changes" in `bench/README.md`), and a three-company smoke run then graded 791 of 791 checks. Skill names in these results are the names at the time; six were renamed on 11 December 2026 (see the root README). There are two rounds, and both are kept:
+## 11 December 2026 regrade
 
-- **Round 2 (10 December 2026, current):** 50 simulated companies, LLM-as-judge review of the written reports, and dataset diagnostics. This page.
+The 50-company candidate passed **14,228 of 14,228** checks across the twelve original skills, with no job crashes or false positives on 2,309 decoys, in 44 minutes. The recorded candidate was `1ea583fe08033c89897982a1e1c23fb211cdb033+dirty-1b7d99541657`. The subsequent billing, marketing and lead lifecycle fixes apply to skills outside this cohort.
+
+The release gate rejected the comparison with the historical baseline. Current data and key fingerprints differ after the two [documented key corrections](README.md#key-changes), and one capacity-gap case was removed. Gradia reported zero regressions across 14,228 paired IDs. The frozen baseline remains the recorded historical comparison.
+
+The seven newer skills passed 27 public checks, including audit ranking and format invariance. An independently authored cohort of 26 outlier companies improved from 72/88 to 84/88 after billing and marketing fixes. The four remaining checks expected literal CSV zeroes on reconciled billing rows. Those rows had matching billable and invoiced amounts, a `Billed` verdict, blank row-level shortfalls and a zero shortfall in the summary. The original evaluation is recorded at 84/88.
+
+At the day-14 forecast checkpoint, the nominal 80% interval contained 9 of 16 outcomes across four synthetic companies. All seven misses were above the upper bound. The renewal backtests across the 50-company cohort contained 459 scored churn events and 1,008 unscored churn events. These results describe interval coverage and outcome availability in the synthetic data.
+
+The lead lifecycle scale probe passed four checks on 100,000 rows in 175 seconds after removing a repeated source-row scan. A two-million-row attempt with the fix timed out at 15 minutes.
+
+## Historical results
+
+The following tables describe the first twelve skills at commit `584846b`, before the wiki-grounded fixes. Six skills were renamed on 11 December 2026. The historical rounds are:
+
+- **Round 2 (10 December 2026):** 50 simulated companies, LLM-as-judge review of the written reports, and dataset diagnostics. This page.
 - **Round 1 (10 December 2026, as published):** 26 simulated companies, 6,909 checks. See [RESULTS-round1.md](RESULTS-round1.md).
 
 Data generation is ours (`bench/gen`). [Gradia](https://www.gradiahq.com) only grades: the bench calls its evaluation harness by path (`agent_eval`, `evaluation_checks`, `evaluation_dataset_quality`, the semantic-judge contract and its calibration statistics), and no Gradia code is copied. See [CREDITS.md](../CREDITS.md).

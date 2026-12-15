@@ -5,7 +5,6 @@ Run: python3 bench/schema/build_outputs.py bench/schema/outputs.v1.json
 import csv, json, os, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EX = os.path.join(REPO, "examples")
 
 # skill -> run -> (example dir relative to examples/, {file: id_columns}, note)
 SPEC = {
@@ -57,11 +56,24 @@ SPEC = {
         "check": ("claim-check/check", {"claim_results.csv": ["id"], "claim_check_summary.json": []},
                   "check_claims.py on qbr_draft.md + claims.json"),
         "pack": ("claim-check/qbr", {"claim_results.csv": ["id"], "claim_check_summary.json": [],
-                                     "pack_summary.json": []},
+                                     "claims.json": [], "pack.md": [], "pack_summary.json": []},
                  "build_pack.py from the other skills' outputs; a refused pack is graded by exit code"),
     },
     "dashboards": {"<source_skill>": (None, {"dashboard.html": [], "dashboard.json": []},
                                       "no example folder: names from skills/revops-dashboards/SKILL.md (--from-skill writes dashboard.html, dashboard.json, data/)")},
+    "lead-lifecycle": {"main": ("../skills/revops-lead-lifecycle/examples/report",
+                                 {"lead_timing.csv": ["lead_id"]}, "")},
+    "quota-capacity": {"main": ("../skills/revops-quota-capacity/examples",
+                                {"capacity.csv": ["role", "segment"]}, "")},
+    "billing-collections": {"main": ("../skills/revops-billing-collections/examples/report",
+                                      {"usage_billing.csv": ["contract_id", "month"]}, "")},
+    "onboarding-support": {"main": ("../skills/revops-onboarding-support/examples/output",
+                                     {"sla_breaches.csv": ["ticket_id"]}, "")},
+    "marketing-performance": {"main": ("../skills/revops-marketing-performance/examples/report", {
+        "credit_changes.csv": ["opportunity_id"], "sourced_pipeline.csv": ["grain", "sourced_by"]}, "")},
+    "win-loss": {"main": ("../skills/revops-win-loss/examples", {
+        "lost_deals.csv": ["id"], "win_rates.csv": ["grain", "group"]}, "")},
+    "complete-audit": {"main": ("../skills/revops-complete-audit/examples", {"report.json": []}, "")},
 }
 
 
@@ -80,12 +92,12 @@ out = {"$comment": ("Output catalogue: every file a key check may name, with col
 for skill, runs in SPEC.items():
     out["skills"][skill] = {}
     for run, (exdir, files, note) in runs.items():
-        entry = {"example_dir": f"examples/{exdir}" if exdir else None, "note": note, "files": {}}
+        example_dir = os.path.normpath(os.path.join("examples", exdir)).replace(os.sep, "/") if exdir else None
+        entry = {"example_dir": example_dir, "note": note, "files": {}}
         for fname, ids in files.items():
-            f = {"format": "csv" if fname.endswith(".csv") else ("json" if fname.endswith(".json") else "html"),
-                 "id_columns": ids}
-            if exdir:
-                p = os.path.join(EX, exdir, fname)
+            f = {"format": os.path.splitext(fname)[1].lstrip("."), "id_columns": ids}
+            if example_dir:
+                p = os.path.join(REPO, example_dir, fname)
                 if f["format"] == "csv":
                     f["columns"] = header(p)
                     assert all(c in f["columns"] for c in ids), (p, ids)

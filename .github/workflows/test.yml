@@ -41,3 +41,10 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Run every skill's tests and the shared-copy check
         run: tools/run_tests.sh
+      - name: Check benchmark smoke and case integrity
+        if: matrix.python == '3.13'
+        working-directory: bench
+        run: python3 -m unittest discover -s tests -p 'test_c_*.py'
+      - name: Check cross-skill metric comparison
+        if: matrix.python == '3.13'
+        run: python3 -m unittest -q tools/test_check_consistency.py

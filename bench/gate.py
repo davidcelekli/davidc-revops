@@ -6,7 +6,7 @@
 Exit 1 (with every reason listed) when:
   - no baseline was found, or its data/keys fingerprint differs from this run's (refused: re-baseline);
   - any shard regressed (baseline pass -> candidate fail; a crash is a fail via /ran, so it counts);
-  - any candidate case is error, missing or unscorable, or a baseline case is absent from this run;
+  - any skill job crashed, any candidate case is error, missing or unscorable, or a baseline case is absent;
   - a case's expected value differs from the baseline's;
   - the decoy false-positive rate on paired decoys rose;
   - run time (skills + grading) exceeds --max-runtime seconds (default 90 minutes: 50 companies, 14,278 checks, take about 75 on an 8-core laptop, most of it grading).
@@ -34,6 +34,9 @@ def judge(sc, max_runtime=5400.0):
     if bad:
         reasons.append(f"{bad} candidate case(s) error/missing/unscorable "
                        f"({t['candidate_error']}/{t['candidate_missing']}/{t['candidate_unscorable']})")
+    crashes = sc.get("jobs_total", {}).get("crashes", 0)
+    if crashes:
+        reasons.append(f"{crashes} skill job(s) crashed or did not finish")
     if sc.get("dropped_cases"):
         reasons.append(f"{len(sc['dropped_cases'])} baseline case(s) missing from this run")
     if b.get("expected_mismatch"):

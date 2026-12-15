@@ -46,7 +46,9 @@ DEFAULT_AS_OF = "2026-11-30"
 LOG_LIMIT = 200_000  # bytes kept per stream
 
 SKILL_ORDER = ["pipeline-forecast", "data-audit", "icp-scoring", "deal-desk", "territories", "renewals",
-               "deal-journeys", "cpq", "doc-extract", "call-notes", "claim-check", "dashboards"]
+               "deal-journeys", "cpq", "doc-extract", "call-notes", "claim-check", "dashboards",
+               "lead-lifecycle", "quota-capacity", "billing-collections", "onboarding-support",
+               "marketing-performance", "win-loss", "complete-audit"]
 
 # Single-run Python skills: (flag, [accepted file names in <data>/<slug>/<skill>/]) in argv order.
 INPUTS = {
@@ -87,6 +89,28 @@ INPUTS = {
         "files": [("--opportunities", ["opportunities.csv"]), ("--stage-history", ["stage_history.csv"]),
                   ("--activities", ["activities.csv"]), ("--contact-roles", ["contact_roles.csv"]),
                   ("--config", ["config.json"])]},
+    "lead-lifecycle": {
+        "script": "revops-lead-lifecycle/scripts/lead_lifecycle.py", "as_of": True,
+        "files": [("--leads", ["leads.csv"]), ("--owners", ["owners.csv"]), ("--config", ["config.json"])]},
+    "quota-capacity": {
+        "script": "revops-quota-capacity/scripts/quota_capacity.py", "as_of": True,
+        "files": [("--roster", ["roster.csv"]), ("--bookings", ["bookings.csv"]), ("--config", ["config.json"])]},
+    "billing-collections": {
+        "script": "revops-billing-collections/scripts/billing_collections.py", "as_of": True,
+        "files": [("--invoices", ["invoices.csv"]), ("--contracts", ["contracts.csv"]), ("--usage", ["usage.csv"])]},
+    "onboarding-support": {
+        "script": "revops-onboarding-support/scripts/onboarding_support.py", "as_of": True,
+        "files": [("--deals", ["deals.csv"]), ("--tickets", ["tickets.csv"]), ("--config", ["config.json"])]},
+    "marketing-performance": {
+        "script": "revops-marketing-performance/scripts/marketing_performance.py", "as_of": True,
+        "files": [("--opportunities", ["opportunities.csv"]), ("--history", ["source_history.csv"]),
+                  ("--config", ["config.json"])]},
+    "win-loss": {
+        "script": "revops-win-loss/scripts/win_loss.py", "as_of": True,
+        "files": [("--opportunities", ["opportunities.csv"]), ("--config", ["config.json"])]},
+    "complete-audit": {
+        "script": "revops-complete-audit/scripts/run_audit.py", "as_of": True,
+        "files": [("--profile", ["profile.json"]), ("--answers", ["answers.json"])]},
 }
 DASHBOARD_SOURCES = ["pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit", "call-notes"]
 PACK_INPUTS = [("--pipeline", "pipeline-forecast"), ("--deal-desk", "deal-desk"), ("--data-audit", "data-audit"),
@@ -141,7 +165,7 @@ def find_key(keys_dir, slug):
 
 
 def file_sha(path):
-    if not os.path.isfile(path):
+    if not path or not os.path.isfile(path):
         return None
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
@@ -583,6 +607,21 @@ def run_all(jobs, out_root, workers, timeout):
     return [results[j.key] for j in jobs]
 
 
+def company_fingerprints(data_dir, keys_dir, slugs):
+    companies = {}
+    for slug in slugs:
+        meta = company_meta(data_dir, slug)
+        key = find_key(keys_dir, slug)
+        key_fingerprint = None
+        if key:
+            with open(key, encoding="utf-8") as fh:
+                key_fingerprint = json.load(fh).get("world_fingerprint")
+        companies[slug] = {"data_fingerprint": tree_fingerprint(os.path.join(data_dir, slug)),
+                           "key_sha256": file_sha(key), "key_world_fingerprint": key_fingerprint,
+                           "data_world_fingerprint": meta.get("world_fingerprint"), "as_of": meta.get("as_of")}
+    return companies
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Run every revops skill per company (bench harness, lane C)")
     ap.add_argument("--run-id", required=True)
@@ -605,28 +644,28 @@ def main(argv=None):
     if unknown:
         ap.error(f"unknown skills: {sorted(unknown)}")
     out_root = os.path.join(a.out, a.run_id)
-    if os.path.exists(os.path.join(out_root, "manifest.json")):
-        ap.error(f"{rel(out_root)} already holds a run; choose a fresh --run-id")
-    os.makedirs(out_root, exist_ok=True)
-    started = time.monotonic()
+    if not slugs or len(slugs) != len(set(slugs)) or any(
+        not re.fullmatch(r"[A-Za-z0-9_-]+", slug) or not os.path.isdir(os.path.join(a.data, slug)) for slug in slugs
+    ):
+        ap.error("select existing, distinct company folders by slug")
     jobs = plan(a.data, out_root, slugs, skills)
+    if not jobs:
+        ap.error("no skill jobs match the selected companies and skills")
+    try:
+        os.makedirs(out_root)
+    except FileExistsError:
+        ap.error(f"{rel(out_root)} already exists; choose a fresh --run-id")
+    snapshot = pack_sha()
+    companies = company_fingerprints(a.data, a.keys, slugs)
+    started = time.monotonic()
     records = run_all(jobs, out_root, a.workers, a.timeout)
     wall = round(time.monotonic() - started, 3)
-    companies = {}
-    for slug in slugs:
-        meta = company_meta(a.data, slug)
-        kp = find_key(a.keys, slug) or os.path.join(a.keys, f"{slug}.json")
-        key_fp = None
-        if os.path.isfile(kp):
-            with open(kp, encoding="utf-8") as fh:
-                key_fp = json.load(fh).get("world_fingerprint")
-        companies[slug] = {"data_fingerprint": tree_fingerprint(os.path.join(a.data, slug)),
-                           "key_sha256": file_sha(kp), "key_world_fingerprint": key_fp,
-                           "data_world_fingerprint": meta.get("world_fingerprint"), "as_of": meta.get("as_of")}
+    if snapshot != pack_sha() or companies != company_fingerprints(a.data, a.keys, slugs):
+        ap.error("skills, inputs or keys changed during the run; rerun from a stable snapshot with a fresh --run-id")
     combined = hashlib.sha256(canon({s: c["data_fingerprint"] for s, c in companies.items()}).encode()).hexdigest()
     keys_combined = hashlib.sha256(canon({s: c["key_sha256"] for s, c in companies.items()}).encode()).hexdigest()
     manifest = {"schema": "revops-bench.run.v1", "run_id": a.run_id, "data_dir": rel(a.data), "keys_dir": rel(a.keys),
-                "pack_sha": pack_sha(), "data_fingerprint": combined, "keys_fingerprint": keys_combined,
+                "pack_sha": snapshot, "data_fingerprint": combined, "keys_fingerprint": keys_combined,
                 "companies": companies, "skills": sorted(skills) if skills else SKILL_ORDER,
                 "wall_time_s": wall, "workers": a.workers,
                 "jobs": [{"slug": r["slug"], "skill": r["skill"], "run": r["run"], "exit_code": r["exit_code"],

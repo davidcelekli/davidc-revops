@@ -48,6 +48,14 @@ class GradiaTest(unittest.TestCase):
                       open(os.path.join(vd, "x__territories.json"), "w"))
             r = judge.calibrate(pk, vd, {"x__territories": {"currency": "fail", "labels": "pass"}}, GRADIA)
             self.assertEqual((r["pairs"], r["agreed"], r["lenient"]), (2, 1, 1))
+            self.assertEqual(r["label_source"], "bench-author")
+            r = judge.calibrate(pk, vd, {"x__territories": {"currency": "fail"}}, GRADIA,
+                                "independent-practitioners")
+            self.assertEqual(r["label_source"], "independent-practitioners")
+            with self.assertRaisesRegex(ValueError, "unknown criterion or invalid label"):
+                judge.calibrate(pk, vd, {"x__territories": {"currency": "maybe"}}, GRADIA)
+            with self.assertRaisesRegex(ValueError, "unknown packets"):
+                judge.calibrate(pk, vd, {"missing_packet": {"currency": "pass"}}, GRADIA)
 
 
 if __name__ == "__main__":
