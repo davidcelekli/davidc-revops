@@ -145,6 +145,7 @@ Other board metrics (ARR bridge, net new ARR, CAC, LTV, magic number, gross marg
 
 ## Go deeper
 
+- **Additional cases.** [Daikin: Integrated quota and compensation planning](../cases/public-daikin-quota-compensation.md), [Gina Tricot: Sales and inventory reporting definitions](../cases/public-gina-tricot-reporting.md), [fonio.ai: Building RevOps before the first sales hire](../cases/public-fonio-first-revops-hire.md), [Lowe’s: Incident reviews with accountable follow-through](../cases/public-lowes-incident-learning.md).
 - **Roles** (one page each; the [RevOps leader](../roles/revops-leader.md) designs the team):
   - [RevOps leader](../roles/revops-leader.md): owns processes, data, systems and plans.
   - [Sales operations](../roles/sales-operations.md): sales process, data and territories; usually the first ops hire.

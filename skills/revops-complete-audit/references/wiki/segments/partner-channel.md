@@ -4,8 +4,9 @@ title: "Partner and channel"
 description: "Resellers, distributors, marketplaces or referral partners sell or influence the deal."
 status: stable
 tags: [segment, motion]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: rockwell-filing, resource: /sources/rockwell-10k-fy25.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: hubs, resource: /sources/hubs-10k-2025.md }
   - { id: openaient, resource: /sources/openai-next-phase-enterprise-2026.md }
@@ -71,6 +72,12 @@ For how the RevOps team is staffed in this segment, see [RevOps team design](../
 
 - No primary source gives partner-sourced pipeline or win rates by partner tier for a named company.
 
+### Public comparison: Rockwell’s distributor and direct coverage
+
+Rockwell reports substantial sales through independent distributors alongside a direct motion for its larger systems and services.[^rockwell-filing]
+
+**Check to apply.** Separate distributor orders, inventory, and end-customer sell-through. Where direct teams work distributor-sourced opportunities, preserve source and ownership separately. The filing does not provide a transferable sell-through rate.
+
 [^unsourced]: Working definition, to be replaced by a sourced one in research.
 [^hubs]: HubSpot, 10-K for 2025, filed 2026-02-11.
 [^openaient]: OpenAI, "The next phase of enterprise AI", 2026-04-08.
@@ -89,3 +96,5 @@ For how the RevOps team is staffed in this segment, see [RevOps team design](../
 [^contrary]: Contrary Research, "Clay business breakdown", 2025-07-10.
 [^iconiq26]: ICONIQ, "State of go-to-market 2026", undated.
 [^a16zsvc]: Andreessen Horowitz, "Trading margin for moat: why the forward deployed engineer is the hottest job in startups", 2025-06-04.
+
+[^rockwell-filing]: Rockwell Automation FY2025 Form 10-K.

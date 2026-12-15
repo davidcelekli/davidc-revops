@@ -31,6 +31,8 @@ This wiki's suggested definition:[^unsourced]
 - Excluded: future start dates not yet reached; self-serve purchases the product provisions itself; deals reversed by the booking check.
 - Report the list as well as the rate, because each deal on it needs action.
 
+Where the customer committed to a site or milestone start date, also measure sites due in the window that met their documented go-live or acceptance criteria by their signed date divided by all sites due. Keep future starts and missing dates visible separately. Shipment, activation, validation, and customer acceptance may represent different events. A falling unprovisioned backlog can coexist with missed start dates.[^unsourced]
+
 ## When and how it is measured
 
 Daily, by matching won opportunities to provisioning records in the product or delivery system on a shared account or contract ID. RevOps owns the report; the delivery team owns clearing it.[^operator]

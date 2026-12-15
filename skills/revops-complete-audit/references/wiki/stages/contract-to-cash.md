@@ -123,6 +123,7 @@ Each handoff is defined on the area page it leaves; [Handoffs](../connective/han
 
 ## Go deeper
 
+- **Additional cases.** [Retool: Failed payment recovery](../cases/public-retool-payment-recovery.md), [GitHub Sponsors: Dispute response and case expiry](../cases/public-github-sponsors-disputes.md), [YourSurprise: Currency flows and treasury consolidation](../cases/public-yoursurprise-currency.md), [Intercom: Staged subscription billing cutover](../cases/public-intercom-billing-cutover.md).
 - **Templates:** [Closed-won handoff package](../templates/closed-won-handoff-package.md), [Revenue metrics in SQL](../templates/revenue-metrics-sql.md), [GTM data dictionary](../templates/gtm-data-dictionary.md), [Validation rule catalogue](../templates/validation-rule-catalogue.md).
 - **Cases:** [Prepaid credits, burn-down and early renewal](../cases/operator-usage-credits-and-early-renewal.md), [Snowflake's consumption model](../cases/public-snowflake-consumption-model.md), [GitLab's deal desk](../cases/public-gitlab-deal-desk.md), [CRM governance and automation release](../cases/operator-crm-governance-and-automation-release.md).
 - **Roles:** [Deal desk](../roles/deal-desk.md), [Sales operations](../roles/sales-operations.md), [Business systems analyst](../roles/business-systems-analyst.md), [Analytics engineer](../roles/analytics-engineer.md), [RevOps leader](../roles/revops-leader.md).

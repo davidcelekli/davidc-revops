@@ -1127,8 +1127,23 @@
    ],
    "cases": [
     {
+     "path": "references/wiki/cases/public-cms-technical-eligibility.md",
+     "title": "CMS task order: Technical eligibility before price tradeoff",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-meritage-field-coverage.md",
+     "title": "Meritage Homes: Field coverage and seller incentives",
+     "scope": "area"
+    },
+    {
      "path": "references/wiki/cases/public-datadog-land-and-expand.md",
      "title": "Public case: Datadog's land-and-expand model",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-m4-forecast-benchmarks.md",
+     "title": "M4 competition: Benchmarking time-series forecasts",
      "scope": "area"
     },
     {
@@ -1288,6 +1303,11 @@
     {
      "path": "references/wiki/cases/operator-deal-desk-and-custom-product-desk.md",
      "title": "Operator case: a deal desk with a separate custom-product desk",
+     "scope": "failure mode"
+    },
+    {
+     "path": "references/wiki/cases/public-snyder-wholesale-fulfillment.md",
+     "title": "Snyder Performance Engineering: Wholesale order handoff",
      "scope": "failure mode"
     }
    ],
@@ -1580,6 +1600,21 @@
      "scope": "area"
     },
     {
+     "path": "references/wiki/cases/public-allot-configurable-quotes.md",
+     "title": "Allot: Product compatibility and margin at quote approval",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-intercom-billing-cutover.md",
+     "title": "Intercom: Staged subscription billing cutover",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-snyder-wholesale-fulfillment.md",
+     "title": "Snyder Performance Engineering: Wholesale order handoff",
+     "scope": "area"
+    },
+    {
      "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
      "title": "Operator case: CRM governance with stage gates and canary-tested automations",
      "scope": "area"
@@ -1587,6 +1622,16 @@
     {
      "path": "references/wiki/cases/operator-renewal-at-close-and-churn-coding.md",
      "title": "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-gina-tricot-reporting.md",
+     "title": "Gina Tricot: Sales and inventory reporting definitions",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-shopify-inbox-buyer-signals.md",
+     "title": "Shopify Inbox: Buyer signals and response guardrails",
      "scope": "area"
     }
    ],
@@ -1700,7 +1745,18 @@
      "scope": "fix"
     }
    ],
-   "cases": [],
+   "cases": [
+    {
+     "path": "references/wiki/cases/public-cms-technical-eligibility.md",
+     "title": "CMS task order: Technical eligibility before price tradeoff",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-meritage-field-coverage.md",
+     "title": "Meritage Homes: Field coverage and seller incentives",
+     "scope": "area"
+    }
+   ],
    "leads_to": [],
    "caused_by_found": [],
    "notes": []
@@ -1965,6 +2021,11 @@
      "path": "references/wiki/cases/operator-support-tiering-and-health-score.md",
      "title": "Operator case: tiering support by customer value, with a health score checked against churn",
      "scope": "failure mode"
+    },
+    {
+     "path": "references/wiki/cases/public-gainsight-renewal-signals.md",
+     "title": "Gainsight: Retrospective renewal signal analysis",
+     "scope": "failure mode"
     }
    ],
    "leads_to": [
@@ -2076,7 +2137,28 @@
      "scope": "area"
     }
    ],
-   "cases": [],
+   "cases": [
+    {
+     "path": "references/wiki/cases/public-ebay-paid-search.md",
+     "title": "eBay: Paid-search incrementality",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-honeycomb-partner-registration.md",
+     "title": "Honeycomb: Co-sell registration and partner credit",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-toast-finance-lift.md",
+     "title": "Toast: Finance and Marketing test demand generation",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-precision-lead-scoring.md",
+     "title": "PRECISION: Lead scoring and nurture at an industrial supplier",
+     "scope": "area"
+    }
+   ],
    "leads_to": [
     {
      "path": "references/wiki/failure-modes/stale-scoring-model.md",
@@ -2182,7 +2264,13 @@
      "scope": "area"
     }
    ],
-   "cases": [],
+   "cases": [
+    {
+     "path": "references/wiki/cases/public-fonio-first-revops-hire.md",
+     "title": "fonio.ai: Building RevOps before the first sales hire",
+     "scope": "area"
+    }
+   ],
    "leads_to": [],
    "caused_by_found": [],
    "notes": []
@@ -2307,6 +2395,11 @@
     {
      "path": "references/wiki/cases/public-datadog-land-and-expand.md",
      "title": "Public case: Datadog's land-and-expand model",
+     "scope": "failure mode"
+    },
+    {
+     "path": "references/wiki/cases/public-intercom-billing-cutover.md",
+     "title": "Intercom: Staged subscription billing cutover",
      "scope": "failure mode"
     }
    ],

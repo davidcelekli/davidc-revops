@@ -189,8 +189,8 @@ Not used as thresholds: the 13% "MQL to SQL" figure (it measured lead to opportu
 - Headers are matched loosely (`lead_source` reads as sourced_by; `acv`, `arr` as amount). The `columns` config
   key maps any other header.
 - Dates: ISO, `2026-03`, US or day-first numeric dates (decided once per file from values that can only be read one
-  way), "Mar 10, 2026". Timestamps: ISO with `T` or a space, with or without a zone; Python 3.9 can't read `Z`, so the
-  zone is parsed by hand.
+  way), "Mar 10, 2026". Timestamps accept ISO or numeric dates such as `24/08/2026 09:30`, with `T` or a space and
+  an optional zone. The same file-wide day/month order applies to numeric timestamps.
 - Amounts: `.` decimal, `,` thousands, a currency sign or code before or after. "$" alone names several currencies
   and is left to the currency column.
 - Statuses: "won" in the words is won, "lost" is lost, anything else (blank too) is open. Types: "renewal",

@@ -13,6 +13,14 @@ value the script can't establish says "not found" or "not assessed", never a gue
 The skill reads files only. It never sends a notice, never changes a CRM or billing record, and never
 contacts anyone. It doesn't settle conflicting contract values either: it lists them for a person.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -184,6 +192,12 @@ listed in the report and never followed.
      added. Partial quarters get no quarter or cohort row. Negative new/expansion rows are left out and named. Logo churn (with its interval) and revenue churn are separate. Notes
      name accounts whose opening ARR is unknown and contracted accounts missing from the movements.
 4. **Write the deliverables** from the report and the CSVs.
+
+## Checks from operating examples
+
+Carry the customer’s onboarding success measures into business reviews and renewal decisions. Separate observed usage, missing health inputs and interventions. Validate score behavior on matured renewal cohorts and record who acts on commercial and technical risks before the governing deadlines.
+
+Use the Brier score only for numeric probabilities on mature outcomes, then compare to a base-rate forecast and report calibration by band and coverage. Measure effects of intervention separately. Distinguish payment recovery, resumed pauses and reactivation of fully canceled customers.
 
 ## Outputs
 

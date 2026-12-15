@@ -4,7 +4,7 @@ title: "Billing and collections"
 description: "Invoicing what was sold, on time, and collecting cash."
 status: stable
 tags: [funnel-area, billing, collections, usage-based]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 stale_after: "2027-12-11"
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
@@ -98,6 +98,28 @@ This area has not had its own operator interview. What the maintainer said in ot
 - **The chain to audit:** closed won → booking checked → provisioned → billed → revenue recognised → onboarded, with an owner and a check at each link. The operator's answers cover the provisioning and billing links;[^operator] the full chain is the wiki's framing.[^unsourced]
 
 Nothing from the interviews covers collections, dunning (automated reminders for unpaid invoices) or disputes.
+
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Pilot throughput and monthly partner settlement
+
+**Situation.** A partner-led benefits platform wanted to connect customer plans to external providers and earn fees based on eligible participation. Available premium volume was larger than near-term integration and implementation capacity.[^operator]
+
+**Operating change.** The team ranked partners on eligible opportunity and negotiated rates, planned against staffing capacity, and increased pilot volume in agreed steps. It tracked throughput, time per connection, rejects and partner confirmation. After launch, Customer Success obtained activation and Implementation handled the connection under an SLA. RevOps reconciled period-end connected records and contracted rates with partner statements. Unclear line disputes went to the relevant broker and implementation owner. Billing waited for agreement in this case.[^operator]
+
+**Check to apply.** Use a period-end eligible cohort and effective-dated rates. Confirm partner receipt before counting a connection as successful. Test eligibility, activation, a cancellation and a disputed line independently and identify who can release a held invoice.
+
+#### Parallel billing during an acquisition integration
+
+**Situation.** Two businesses had separate CRM and billing instances and different commercial rules.[^operator]
+
+**Operating change.** Leadership decided the combined rules. The team built and tested a common CRM data model with exports from both systems, ran both billing systems in parallel and moved records gradually to the consolidated platform. It reviewed sample invoices before release and reconciled invoices for duplicate charges.[^operator]
+
+**Observed result.** The operator recalled that all billing records were eventually moved. Exact retirement sign-off and reconciliation criteria were not recovered.[^operator]
+
+**Check to apply.** Reconcile migrated and remaining populations by customer, contract line and billing period. Check duplicate and omitted charges, credits and effective rates. Before retiring the legacy system, have the decision owner confirm there are no billable records or unresolved exceptions left in scope.
 
 ## What good looks like by segment
 
@@ -357,7 +379,7 @@ Inbound: CWH-H03 on [Closed-won handoff](closed-won-handoff.md) (invoice schedul
 - **Marketplace billing** shares come from a vendor survey with no stated sample size.[^tackle]
 - **Tax, currency and invoicing rules by country,** partner billing and services billing have no source.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^salesforce]: Salesforce, 10-K for fiscal 2026, filed 2026-03-02.
 [^sfflex]: Salesforce, "Agentforce flexible pricing (Flex Credits)", announcement, 2025-05-15.

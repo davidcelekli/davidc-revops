@@ -97,6 +97,14 @@ class Dates(unittest.TestCase):
         self.assertIsNone(mp.to_moment("not a date"))
         self.assertIsNone(mp.to_moment(""))
 
+    def test_localized_timestamps_keep_the_file_order_and_clock(self):
+        self.assertTrue(mp.day_first_for(["24/08/2026 09:30", "10/09/2026 12:05:31"]))
+        self.assertEqual(mp.to_moment("10/09/2026 12:05:31", day_first=True),
+                         dt.datetime(2026, 9, 10, 12, 5, 31))
+        self.assertEqual(mp.to_date("30/09/2026 23:30:00-02:00", day_first=True), D(2026, 10, 1))
+        self.assertIsNone(mp.to_moment("31/09/2026 10:00", day_first=True))
+        self.assertIsNone(mp.to_moment("24/08/2026 25:05", day_first=True))
+
     def test_date_formats(self):
         self.assertEqual(mp.to_date("2026-03"), D(2026, 3, 1))
         self.assertEqual(mp.to_date("25/03/2026", day_first=True), D(2026, 3, 25))
@@ -220,6 +228,17 @@ class Sourced(Base):
         self.assertEqual(by["sdr"]["value_share"], 0.5)
         self.assertIn("source-field-mixes-channel", self.ids(s))
         self.assertIn("source-blank", self.ids(s))
+
+    def test_localized_and_iso_exports_keep_equal_pipeline_value(self):
+        localized = [opp(1, created_date="24/08/2026 09:30", close_date="09/09/2026 16:00"),
+                     opp(2, created_date="04/09/2026 13:45", close_date="11/09/2026 16:00")]
+        iso = [opp(1, created_date="2026-08-24T09:30", close_date="2026-09-09T16:00"),
+               opp(2, created_date="2026-09-04T13:45", close_date="2026-09-11T16:00")]
+        actual = self.go(localized)["sourced_pipeline"]
+        expected = self.go(iso)["sourced_pipeline"]
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["total_value"], 20000)
+
 
 
 class Credit(Base):

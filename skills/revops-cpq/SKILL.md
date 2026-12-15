@@ -29,6 +29,14 @@ Requires Node.js 22.18 or later on the 22 line, or 24.2 or later. Node 23 is exc
 of life and lacks `import.meta.main`, which `make_examples.ts` uses. The scripts are TypeScript
 run directly by Node's type stripping. No npm install is needed: they use Node built-ins only.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -198,6 +206,12 @@ discount. Never compute a price or a discount yourself; every amount comes from 
 - **The signed folder.** Run `verify.ts`, with `--expect-head` when you have the emailed chain
   head. Its `events` and `declined` show what happened. "Intact" means unchanged since signing,
   not that the signer is who they typed.
+
+## Checks from operating examples
+
+Test a quote with multiple contract periods and changing configurable entitlements, approval requirements and delivery details. Compare the generated order form and appendices with the approved quote, CRM lines and delivery payload at matching period and line grain. Re-verify approvals after a material quote change.
+
+Before expanding a configuration rollout, replay one routine quote and material exceptions using an unchanged control quote. Verify product compatibility, margin inputs, approval lineage and output lines. Give the pricing or product owner the release decision and watch downstream order rework.
 
 ## How to write recommendations
 

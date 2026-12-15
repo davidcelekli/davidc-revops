@@ -12,6 +12,14 @@ and every number the skill relies on is labelled with where it came from.
 The skill reads files and public web pages. It never writes to a CRM, never contacts anyone and
 never sends records to a data provider unless the user turns that on.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -142,6 +150,12 @@ the user's call. Values in the data that contain a tier name ("Tier 1 Bank") are
    the user asks.
 9. **Write the recommendations** (format below) from the report's candidates plus what you found
    in steps 1, 6 and 7.
+
+## Checks from operating examples
+
+Keep buyer coverage, account fit and engagement as separate inputs. A buying group may have several engaged contacts in one function and still lack an economic buyer or another required role. Treat a strategic nomination as a reviewed override with evidence, owner and expiry rather than inflating the fit score.
+
+Freeze fit features at the point they would have been available to the seller and evaluate on later matured accounts. Compare against a simple segmentation baseline and report coverage, drift and segments where the score does not separate outcomes.
 
 ## Outputs
 

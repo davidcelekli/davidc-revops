@@ -4,7 +4,7 @@ title: "ICP, segmentation and territories"
 description: "Who the company sells to, how it splits that market into segments, and how it divides accounts among teams and people: the model every routing, capacity and quota decision rests on."
 status: stable
 tags: [connective, marketing, sales, sdr, territories]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 stale_after: "2027-12-11"
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
@@ -173,6 +173,28 @@ The method, with ramp, attrition and ratios by role, is on
 The pattern across the three: segment by the one or two attributes that best predict deal size and
 buying process. Add territories only once there are enough reps and accounts to make ownership
 matter. Give every ownership rule an expiry, so accounts don't sit idle with an owner.
+
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Territory redesign where account potential is incomplete
+
+**Situation.** A channel-led subscription business found that round robin left sellers with uneven workloads and inconsistent account coverage. Potential customers were concentrated in a few markets, and smaller accounts lacked reliable revenue and downstream customer counts.[^operator]
+
+**Operating change.** The team used available size and value information to reserve a separate enterprise motion. It assigned sparse markets to a geographic owner and divided concentrated markets by postal code. For smaller accounts it used size and estimated potential, then compared each rep’s account counts by segment. It chose a quieter quarter-end for the cutover.[^operator]
+
+**Observed result.** The team monitored pipeline created, pipeline coverage, win rate and geographic coverage before and after the change. A quantified impact was not recovered.[^operator]
+
+**Check to apply.** Check ownership gaps and duplicate assignments at cutover. Compare reps and matched seasonal periods. Keep workload, potential, rep capacity and account-count balance visible separately.
+
+#### Buying-group coverage and strategic nominations
+
+**Situation.** At an enterprise software vendor, fit and engagement at contact level were distinct from account potential. A grid of target functions and seniority levels made missing buyer coverage visible. In a separate developer-led business, the team needed to reserve effort for strategic accounts while keeping everyday prospecting focused.[^operator]
+
+**Operating change.** The enterprise team combined contact fit and engagement, coverage of relevant buying roles and account fit. The developer-led team used separate fit and strategic designations, let evidence support nominations, reviewed the list periodically, assigned accounts against rep capacity and recycled inactive accounts.[^operator]
+
+**Check to apply.** Compare buying-role coverage only for target roles and record missing evidence. Test strategic nominations against source evidence, review timing, accountable owner and meaningful engagement. Where a team proposes deal-size routing, backtest the early estimate against later qualified value before making it a hard rule.
 
 ## How it works
 
@@ -527,7 +549,7 @@ Only the segments where practice clearly differs. Other segments follow the gene
   sourced ICP or territory practice; their rows were removed rather than guessed.
 - **Excluded:** an AI-written page of accounts-per-AE bands that named no study.
 
-[^operator]: Operator interview, 2026-12-10, generalised.
+[^operator]: Operator interview, 2026-12-10, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^zoltners]: Zoltners, Sinha and Lorimer, "Match Your Sales Force Structure to Your Business Life Cycle", Harvard Business Review, July–August 2006 (read through a secondary summary).
 [^zsinha]: Zoltners and Sinha, "Sales Territory Design: Thirty Years of Modeling and Implementation", Marketing Science, 2005 (research; abstract).

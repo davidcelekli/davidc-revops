@@ -4,8 +4,10 @@ title: "Product delivery, onboarding and implementation"
 description: "Getting a new customer live and to first value: the sales-to-CSM handoff, the kickoff and success plan, the onboarding team, time to onboard and time to first value, and the handoff into ongoing customer success."
 status: stable
 tags: [funnel-area, onboarding, implementation, customer-success, handoff]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: little-queuing-law, resource: /sources/little-queuing-law.md }
+  - { id: gitlab-transition, resource: /sources/gitlab-presales-postsales-transition.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: glhandoff, resource: /sources/gitlab-presales-postsales-transition.md }
@@ -132,6 +134,29 @@ Only segments where practice really differs are listed.
 | [Services-heavy](../segments/services-heavy.md) | Implementation is a project; at Veeva, services and other revenue were 16% of fiscal 2026 revenue.[^veeva] | Services scope travels in the handoff, and milestones sit in the success plan.[^glhandoff] | Scope discovered after kickoff; the project overruns.[^unsourced] |
 | [API product](../segments/api-product.md) | The customer's engineers must integrate and test, so onboarding takes longer.[^operator] | Integration plan, test environment and named customer engineers agreed at kickoff; progress judged by movement toward production use.[^decibel][^operator] | Keys issued, then weeks of silence while the integration stalls.[^unsourced] |
 | [Sensitive data](../segments/sensitive-data.md) | Data can't flow until processing terms and controls are in place.[^gdpr] | The data-processing agreement is signed before data moves.[^gdpr] | Onboarding waits on legal or security after kickoff.[^unsourced] |
+
+### Public comparison: GitLab’s pre-sales to post-sales transition
+
+GitLab documents a transition from pre-sales to post-sales so the receiving team can inherit context for the customer engagement.[^gitlab-transition]
+
+**Check to apply.** Sample handoffs for the confirmed outcome, constraints, next milestone and an accepting owner. Validate that post-sale teams can locate the evidence before comparing time to first value.
+
+### Little’s Law for stable queues
+
+The relationship connects long-run average work in the system, average rate and average time in the same system.[^little-queuing-law] Use a stable, consistently bounded population. The equation describes averages and does not predict SLA percentiles.[^little-queuing-law]
+
+**How to apply it.** If an implementation queue is stable, compare mean open projects with throughput times mean elapsed time, using the same start and finish events. When arrivals outrun departures, measure backlog change and age directly. Check on-time accepted starts separately.
+
+### Forecast clearance from verified queue exits
+
+Define the open state and the event that removes an item from it. Shipment, installation,
+validation, acceptance and operational closeout can be separate events. Compare them to the
+actual status history before using any event count as completion capacity. Reconcile opening
+backlog plus inflows minus verified exits to ending backlog. Keep cancellations, reopenings and
+other scope changes visible. For a promised clearance date, freeze the opening backlog and
+report the share of those same jobs verified closed by the deadline. Report signed starts due
+and their on-time acceptance separately. If exit evidence is missing, assign an implementation
+owner to reconcile it and give a conditional plan until staffed completion capacity is verified.[^unsourced]
 
 ## Practices
 
@@ -508,3 +533,7 @@ customers no longer need its engineers for that class of problem, an explicit ex
 [^veeva]: Veeva Systems, 10-K for fiscal 2026, filed 2026-03-20.
 [^steinhoff]: Steinhoff et al., "Unintended consequences of selling B2B digital subscription add-ons for customer onboarding", Journal of the Academy of Marketing Science, 2025 (field study, one B2B SaaS provider; abstract read).
 [^verna]: Verna, product-led sales guide, 2023.
+
+[^gitlab-transition]: GitLab Handbook, Pre-sales and post-sales transition.
+
+[^little-queuing-law]: John D. C. Little’s Operations Research paper.

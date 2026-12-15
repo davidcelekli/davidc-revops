@@ -12,6 +12,14 @@ closed deals, not CRM defaults or a rule of thumb, and every forecast number nam
 The skill reads files only. It never edits the CRM, never moves a deal's stage or category, and
 never contacts anyone. Changes come out as recommendations the user decides on.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -191,6 +199,16 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
    `stage_conversion.csv`, `losses_by_reason.csv`, `stage_path_diff.csv` and `call_trajectory.csv`, plus
    what you found in step 3. The report's "Recommendation candidates" are inputs for your
    recommendations (rules under Outputs), not the final list.
+
+## Checks before a decision
+
+Confirm the call’s target horizon and reconstruct the reporting cutoff before approving a disputed forecast. Bridge later changes separately. Keep signed order eligibility and recognition timing distinct, including delivery and acceptance dependencies. Give the role that controls the snapshot the cutoff reconciliation and the forecast approver the decision on how to treat unreconciled bookings. Name who supplies any allocation or acceptance schedule that blocks run-rate guidance.
+
+## Checks from operating examples
+
+Keep the rep submission and any manager override as separate point-in-time records. Compare the right submission horizon with actuals and report classification coverage separately from forecast accuracy. Reconcile post-cutoff pipeline edits before updating the forecast owner’s rollup.
+
+Benchmark the forecast at identical cutoffs and horizons against a simple default, such as last comparable period or an appropriate seasonal baseline. Assess signed and absolute error, and where forecasts are intervals also assess coverage and width.
 
 ## Outputs
 

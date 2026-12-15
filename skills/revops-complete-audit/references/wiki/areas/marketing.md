@@ -4,9 +4,11 @@ title: "Marketing"
 description: "Creating demand and qualified interest: positioning, channels, lead capture, scoring and attribution."
 status: stable
 tags: [funnel-area, marketing]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 stale_after: "2027-12-11"
 sources:
+  - { id: world-bank-impact-evaluation, resource: /sources/world-bank-impact-evaluation.md }
+  - { id: waterfall, resource: /sources/forrester-revenue-waterfall-2021.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: gartner, resource: /sources/gartner-cmo-spend-2025-martech.md }
@@ -120,6 +122,18 @@ This area hasn't had its own operator interview yet. What follows is operator ex
 | [Partner channel](../segments/partner-channel.md) | Partners create demand | Partners measured as a source: at HubSpot, partner-involved customers were about 25% of customers and 49% of revenue.[^hubspot] | Partner-sourced and partner-influenced deals in one field (inference).[^unsourced] |
 | [Software platform](../segments/software-platform.md) | Large installed base | Over 90% of Atlassian's FY2026 revenue came from accounts that existed a year earlier.[^atlassian] | A demand plan that covers new logos only.[^fw2021] |
 | [API product](../segments/api-product.md), [Data product](../segments/data-product.md) | Developers sign up first | Developer sign-ups treated as product signals; developer products convert free-to-paid at about half the rate of others.[^lenny] | A developer tool judged against a general SaaS conversion benchmark.[^lenny] |
+
+### Public comparison: Forrester’s B2B Revenue Waterfall
+
+Forrester’s framework shifts measurement to opportunities and their buying groups and includes expansion and renewal opportunities.[^waterfall]
+
+**Check to apply.** Keep person-level activity available for diagnosis. Compare opportunity progression and buying-group coverage by motion. Use a controlled comparison before attributing incremental demand to a campaign. The framework describes a measurement design.
+
+### Randomized impact evaluation and difference-in-differences
+
+The handbook explains randomized assignment and difference-in-differences as different ways to estimate a counterfactual.[^world-bank-impact-evaluation] A before-and-after change is insufficient by itself. Difference-in-differences needs a credible comparison and a parallel-trends assumption.[^world-bank-impact-evaluation]
+
+**How to apply it.** Select a randomization unit that limits spillover and predefine the eligible population, outcome, cost and follow-up. When using a nonrandomized comparison, check pre-trends, composition changes and simultaneous interventions. With weak assumptions, describe the result as directional.
 
 ## Practices
 
@@ -397,3 +411,7 @@ Examples:
 [^fw2021]: Forrester press release, B2B Revenue Waterfall, 2021-05-04.
 [^vercel]: SaaStr, "Top 5 learnings from Vercel's COO", 2026.
 [^validity]: Validity, "State of CRM Data Management in 2025", 2025-07-10 (vendor survey).
+
+[^waterfall]: Forrester, B2B Revenue Waterfall announcement.
+
+[^world-bank-impact-evaluation]: World Bank’s Impact Evaluation in Practice, second edition.

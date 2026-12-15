@@ -312,10 +312,27 @@ class Planning(Fixture):
 
 
 class Scoring(Fixture):
-    def report(self, answers, maturity=None):
+    def report(self, answers, maturity=None, scope=None):
         segs, axes, prof = ra.read_profile(self.K, {"segments": {"size": "enterprise"}})
         a, m = ra.read_answers(self.K, {"answers": answers, "maturity": maturity or {}})
-        return ra.build_report(self.K, segs, axes, prof, a, m, "2026-12-11")
+        return ra.build_report(self.K, segs, axes, prof, a, m, "2026-12-11", scope)
+
+    def test_scope_excludes_findings_and_scores_from_reused_answers(self):
+        r = self.report({"SAL-Q01": {"answer": "no", "heard": ["big-leak"]}},
+                        {"sales": 2}, scope={2})
+        self.assertEqual(r["coverage"]["answered"], 0)
+        self.assertEqual(r["findings"], [])
+        self.assertEqual(r["areas"], [])
+        self.assertEqual(r["stages"], [])
+        self.assertFalse(any("finding" in step for phase in r["plan_30_60_90"] for step in phase["steps"]))
+        self.assertEqual(r["warnings"], ["Answers outside the audit scope were excluded: SAL-Q01",
+                                         "Maturity scores outside the audit scope were excluded: Sales"])
+
+        r = self.report({"SAL-Q01": {"answer": "no", "heard": ["big-leak"]}},
+                        {"sales": 2}, scope={1})
+        self.assertEqual(r["coverage"]["answered"], 1)
+        self.assertEqual([f["title"] for f in r["findings"]], ["Big leak"])
+        self.assertEqual(r["stages"][0]["mean_level"], 2.0)
 
     def test_ranking_severity_times_inverse_effort(self):
         r = self.report({

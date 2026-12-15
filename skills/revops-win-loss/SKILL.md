@@ -27,6 +27,14 @@ behind it. A value the files can't support says "not assessed", never a guess.
 The skill reads files only. It never changes a CRM field (not even a loss reason a buyer contradicted), never
 contacts a buyer, and never edits a battlecard.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -114,6 +122,10 @@ listed in the report and never followed.
      and are reported apart. Excerpt-only rows are read by keyword and say "confirm".
 4. **Write the deliverables** from the report and the CSVs. Never propose overwriting a CRM reason with a buyer's:
    recommend adding the buyer-confirmed reason beside it.
+
+## Checks that verify the recommendation
+
+Record the outcome population including no-decision and canceled bids where they belong. Compare seller-coded reasons with buyer evidence and show interview coverage and selection bias. Separate observed associations from experimental evidence of what would change wins.
 
 ## Outputs
 

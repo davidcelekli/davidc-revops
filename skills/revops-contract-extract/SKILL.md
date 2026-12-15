@@ -20,6 +20,14 @@ No model, network or embeddings run inside the scripts. The skill is read-only: 
 you give it (`order_row.ts --csv` writes only the CSV you name). **It isn't legal advice.** It reports what the document says. Whether a clause is enforceable, or
 how a notice period is counted, is for the client's lawyer.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -161,6 +169,10 @@ The scripts make no network calls and do no OCR. When a scan is "not assessed: n
    from `pageNumber`; page numbers missing from the response are "not assessed".
 4. Every value read from OCR text is flagged `ocr_source` and never above `pattern` confidence: OCR misreads digits.
    Say the terms come from OCR and check each reported value against the scan.
+
+## Checks that verify the recommendation
+
+For contracts with amendments, ramps or future start dates, compare versions at line and effective-period grain. Flag missing schedules, unsigned amendments and conflicting terms for the contract owner. Leave disputed dates and amounts unresolved until the governing record is available.
 
 ## Output to the user
 

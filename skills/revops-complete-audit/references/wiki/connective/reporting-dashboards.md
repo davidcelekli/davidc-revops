@@ -4,8 +4,9 @@ title: "Reporting and dashboards"
 description: "The dashboards each team runs on, the single set of metric definitions behind them, and the all-hands and board decks built from them."
 status: stable
 tags: [connective]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: dbt-semantic, resource: /sources/dbt-semantic-layer-docs.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: gitlabkpi, resource: /sources/gitlab-company-kpis.md }
@@ -176,6 +177,18 @@ From the maintainer's interviews (operator evidence only):[^operator]
 - **Shared definitions:** the month-end lookback and quarterly reviews use the same definitions
   across teams, and the executive quarterly review feeds the board deck.[^operator] Their timing is
   on [Operating cadences](operating-cadences.md#month-end-lookback).
+
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Executive metric agreement with a meeting playbook
+
+**Situation.** In a multi-region enterprise business, departments had local dashboards with different definitions and formulas.[^operator]
+
+**Operating change.** A cross-functional facilitation team brought in executive sponsors to agree on decisions, definitions and formulas. The reporting owner ran requirements, prototyping, data preparation, testing and a pilot. Enablement coordinated rollout. A meeting playbook specified questions, owner, next step and SLA, with views that supported manager rollups and cross-team reviews.[^operator]
+
+**Check to apply.** Reconcile the individual and manager views to a common source using the agreed grain. Review a meeting sample for decisions with a named owner and due point. Check whether agreed actions close by the SLA alongside dashboard adoption.
 
 ## How it works
 
@@ -616,6 +629,12 @@ Only segments where practice differs and a source or the operator says so.
 | [Product-led](../segments/plg.md) | MRR walks and cohorts from billing data[^stripe][^a16zmore] | Usage left out of MRR with no view of its own[^stripe] |
 | [Enterprise](../segments/enterprise.md) | Quarter-start pipeline snapshots and RPO in the pack[^kprog][^now] | Coverage looks fine in week 1, then burns off[^ktrouble] |
 
+### Public comparison: dbt’s centrally defined metrics
+
+dbt documents a semantic layer for defining metrics centrally and reusing them across data consumers.[^dbt-semantic]
+
+**Check to apply.** Verify that a team dashboard and an executive rollup use the same metric definition, grain, and source snapshot. The documentation explains a tool capability and does not establish adoption or business results.
+
 ## Metrics
 
 - [Metric definition coverage](../metrics/metric-definition-coverage.md): leadership numbers with one written definition.
@@ -693,7 +712,7 @@ Only segments where practice differs and a source or the operator says so.
 - **Segments:** no sourced practice for marketplace, physical-product, data or API products, or for
   partner-led reporting.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^gitlabkpi]: GitLab Handbook, "Company KPIs", modified 2026-09-24.
 [^kboard]: Kellogg, "The first three slides of a SaaS board deck", Kellblog, 2020-05-10.
@@ -775,3 +794,5 @@ Only segments where practice differs and a source or the operator says so.
 [^bvpai]: Bessemer, "The state of AI 2025", 2025-08-13 (20 startups).
 [^dbtsl]: dbt Labs, "dbt Semantic Layer" documentation, 2026-09-29 (vendor documentation).
 [^gitlabcmr]: GitLab Handbook, "Commercial sales manager operating rhythm", undated.
+
+[^dbt-semantic]: dbt documentation, Semantic Layer.

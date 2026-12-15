@@ -4,8 +4,9 @@ title: "Procurement, security and compliance review"
 description: "Getting through the buyer's vendor, legal, security and privacy review."
 status: stable
 tags: [funnel-area, procurement, security, legal]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: gitlab-assure, resource: /sources/gitlab-customer-assurance.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: gitproc, resource: /sources/gitlab-procurement.md }
@@ -93,6 +94,18 @@ From the maintainer's interviews, generalised:
 - **Close dates came from the buyer's plan.** The close plan named each review, its owner on both sides and its date; the close date was the last step of the buyer's plan, not the rep's hope.[^operator]
 - **Custom products touched data terms.** A custom slice of data, a custom bundle of fields or a custom delivery method could change what personal data was processed, so it could need DPA changes, not only price changes.[^operator]
 
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Standard evidence and escalation before deal close
+
+**Situation.** A developer-led vendor faced late enterprise deal delays from repeated security requests, bespoke terms and bespoke technical requirements.[^operator]
+
+**Operating change.** Deployment staff could share approved material. Legal owned redlines and Engineering owned technical questions. RevOps consolidated templates and tracked audit readiness. Standardizing technically supported options and setting a commercial threshold for resource-intensive reviews were planned changes.[^operator]
+
+**Check to apply.** Classify standard and nonstandard requests at intake. Track elapsed time by blocker and confirm approvals and evidence before close. Test any future threshold against gross opportunity, delivery capacity and the cost of the review before treating it as policy.
+
 ## What good looks like by segment
 
 Only segments where practice really differs.
@@ -106,6 +119,12 @@ Only segments where practice really differs.
 | [Sensitive data](../segments/sensitive-data.md), [API product](../segments/api-product.md) | Security review, DPA and sometimes health-data terms on nearly every deal.[^phsales] | Asked at qualification; trust pack and DPA self-serve.[^phsales][^gitassure] | Review found after price is agreed.[^unsourced] |
 | [Data product](../segments/data-product.md) | Questions on data origin, licence scope and personal data.[^unsourced] | Permitted-use terms, DPA and sub-processor list ready.[^gdpr] | Custom data slices sold on terms that don't cover them.[^unsourced] |
 | [Partner and channel](../segments/partner-channel.md) | Marketplace private offers carry the seller's own licence (up to five documents on AWS).[^awspo] | Private offers follow the same approval matrix.[^unsourced] | Private offers made outside the deal desk.[^unsourced] |
+
+### Public comparison: GitLab’s customer assurance intake
+
+GitLab’s customer assurance process steers sellers toward self-service evidence in its trust center before engaging specialists.[^gitlab-assure]
+
+**Check to apply.** Track time to fulfill standard evidence requests separately from legal changes and technical validation. Compare like review types and route exceptions to an authorized role.
 
 ## Practices
 
@@ -391,7 +410,7 @@ Handoff rules and service-level conventions live on [handoffs](../connective/han
 - **Playbook fallbacks, launch checklist, most handoff service levels, maturity levels 0, 1 and 4:** marked unsourced; no source gives them.
 - **DPAs outside the EU and data-product licence terms:** not covered by a source page.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^gitproc]: GitLab Handbook, "Procurement", modified 2026-11-04.
 [^gitassure]: GitLab Handbook, "Customer assurance activities", modified 2026-11-04.
@@ -433,3 +452,5 @@ Handoff rules and service-level conventions live on [handoffs](../connective/han
 [^forr26]: Forrester, "The State Of Business Buying" 2026, blog summary, 2026-01-21 (survey of nearly 18,000 buyers).
 [^csavanta]: Vanta article on security questionnaires, republished by the Cloud Security Alliance, 2025-04-02 (vendor).
 [^abel]: Jen Abel on Lenny's Podcast, "The ultimate guide to founder-led sales", 2024-11-24 (practitioner, self-reported).
+
+[^gitlab-assure]: GitLab Handbook, Customer Assurance Activities.

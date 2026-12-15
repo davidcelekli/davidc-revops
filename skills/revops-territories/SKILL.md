@@ -12,6 +12,14 @@ then balances books within peer groups, then checks there are enough reps for th
 The skill reads files and public web pages. It never reassigns an account in a CRM and never
 contacts a rep or customer: every move comes out as a proposal file the user approves and applies.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -121,6 +129,16 @@ p-value, verdict, move or book, only the order of name-sorted lists.
    decisions for the user.
 7. **Write the recommendations** (format below) from the report's candidates plus what you found
    in steps 4-5.
+
+## Checks before a decision
+
+Finish ownership and compensation-credit checks before moving accounts. Preserve protected accounts and compare proposed workload with each rep’s available capacity during ramp. Count account potential separately from workload.
+
+## Checks from operating examples
+
+When reliable account value is missing, use the best available proxy by segment and disclose coverage. Compare account count, estimated opportunity and workload against each seller’s capacity. At the cutover, reconcile active ownership at a fixed date and compare coverage and win rates over matched seasons.
+
+Pilot or phase material assignment changes where feasible. Compare like seasons and match exposure by segment and ramp. Check active deal handoffs, capacity, account coverage and the downstream effect of credit changes.
 
 ## Outputs
 

@@ -6,6 +6,7 @@ status: stable
 tags: [segment, model]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:
+  - { id: metering, resource: /sources/stripe-meter-event-recording.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: a16z, resource: /sources/a16z-usage-based-comp-2024.md }
   - { id: a16zpod, resource: /sources/a16z-usage-predictable-revenue.md }
@@ -70,6 +71,8 @@ For how the RevOps team is staffed in this segment, see [RevOps team design](../
 
 ## What good looks like
 
+- **Meter to invoice is auditable:** for token, API or other metered pricing, retain event identity, usage time, ingestion time, meter unit and price version. Reconcile raw accepted units to the rated total and final invoice by customer, meter and service period. Break out retries, late arrivals, bundled allowances and credits before calling a difference [unbilled usage](../metrics/unbilled-usage-rate.md). Stripe's documentation illustrates how metered and invoiced usage can diverge after finalization.[^metering]
+
 - **ICP and leads:** automated product and billing thresholds trigger sales outreach, so usage spikes do not go unseen.[^posthog] Customer counts above a spend line ($100k or $1M) are reported each quarter, as Snowflake, Datadog and MongoDB do.[^snow10k][^ddog10q][^mdb10q]
 - **Pipeline:** qualification also estimates expected consumption, though no settled method exists.[^a16zpod] Coverage is measured on committed new business, and expansion is forecast from usage.[^revengine]
 - **Pay:** sellers are paid for the stages they influence.[^a16z] Renewals pay on the increase only, with nothing for automatic renewals.[^operator] The plan states whether it credits commit, run rate or the greater of the two, and its known side effect.[^gill] A new-logo target stays in place so expansion does not crowd it out.[^degnan]
@@ -112,3 +115,4 @@ For how the RevOps team is staffed in this segment, see [RevOps team design](../
 [^metronome]: Metronome, "State of usage-based pricing 2025", vendor survey, 2025.
 [^glassslipper]: Andreessen Horowitz, "The Cinderella glass slipper effect: retention rules in the AI era", 2025-12-08.
 [^posthog]: PostHog Handbook, "Product-led lead qualification" and "New sales", undated.
+[^metering]: Stripe Billing meter event recording.

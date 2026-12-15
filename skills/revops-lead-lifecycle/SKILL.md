@@ -12,6 +12,14 @@ row and the threshold with its source. A value the files can't establish is "not
 The skill reads files only. It never reassigns a lead, changes a routing rule, or contacts anyone. The routing
 spec it writes is a draft for people to agree.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -124,6 +132,12 @@ followed.
      compared; rules that can never fire (a specific rule under a general one) are named. Without one, read
      `routing_spec_draft.md` with the user.
 4. **Write the deliverables** from the report and CSVs. Quote rates with their n; "small sample" under 20.
+
+## Checks from operating examples
+
+For mixed inbound, outbound and outsourced teams, replay an inbound event on an outbound-active account, a duplicate account and an expired pool assignment. Check ownership precedence, suppression of duplicate outreach, the release clock and receiving-team acceptance. Compare qualified handoffs across source and region with the same stage definitions and observation window.
+
+Test routing changes on an eligible, bounded cohort. Pair faster routing with sales acceptance and suppression of duplicate contact. Time and classify assignment, acknowledgement and qualifying response separately.
 
 ## Outputs
 

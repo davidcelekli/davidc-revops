@@ -118,7 +118,7 @@ Forecast categories exist in the CRM but have no written evidence rules, so each
 - Metric to watch: Close-date push rate (`references/wiki/metrics/close-date-push-rate.md`), Commit slip rate (`references/wiki/metrics/commit-slip-rate.md`), Forecast category conversion (`references/wiki/metrics/forecast-category-conversion.md`)
 - Metric that proves the fix: Forecast accuracy (`references/wiki/metrics/forecast-accuracy.md`)
 - Templates: Forecast call agenda and forecast category definitions (`references/wiki/templates/forecast-call-agenda.md`)
-- Cases: Public case: Datadog's land-and-expand model (`references/wiki/cases/public-datadog-land-and-expand.md`, for the area), Public case: MongoDB's three attempts at paying sellers on a usage product (`references/wiki/cases/public-mongodb-usage-comp.md`, for the area), Public case: Snowflake's consumption model, and what it did to forecasting and sales pay (`references/wiki/cases/public-snowflake-consumption-model.md`, for the area)
+- Cases: CMS task order: Technical eligibility before price tradeoff (`references/wiki/cases/public-cms-technical-eligibility.md`, for the area), Meritage Homes: Field coverage and seller incentives (`references/wiki/cases/public-meritage-field-coverage.md`, for the area), Public case: Datadog's land-and-expand model (`references/wiki/cases/public-datadog-land-and-expand.md`, for the area), M4 competition: Benchmarking time-series forecasts (`references/wiki/cases/public-m4-forecast-benchmarks.md`, for the area), Public case: MongoDB's three attempts at paying sellers on a usage product (`references/wiki/cases/public-mongodb-usage-comp.md`, for the area), Public case: Snowflake's consumption model, and what it did to forecasting and sales pay (`references/wiki/cases/public-snowflake-consumption-model.md`, for the area)
 - Left alone, leads to: Forecast bias: sandbagging and happy ears
 
 ### 5. Manual provisioning after close
@@ -136,7 +136,7 @@ After a deal is won, a technical or product team retypes delivery parameters fro
 - Metric to watch: Time to provision (`references/wiki/metrics/time-to-provision.md`), Won without provisioning (`references/wiki/metrics/won-without-provisioning.md`)
 - Metric that proves the fix: Time to provision (`references/wiki/metrics/time-to-provision.md`), Won without provisioning (`references/wiki/metrics/won-without-provisioning.md`)
 - Templates: Closed-won handoff package (`references/wiki/templates/closed-won-handoff-package.md`)
-- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`)
+- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`), Snyder Performance Engineering: Wholesale order handoff (`references/wiki/cases/public-snyder-wholesale-fulfillment.md`)
 - Left alone, leads to: Booked deal differs from the contract (also found)
 - Note: the wiki scopes this failure to API product, Complex deals, Data product, Usage-based; confirm it applies here
 
@@ -173,7 +173,7 @@ The won opportunity, the billing schedule and the signed paper disagree, because
 - Metric to watch: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
 - Metric that proves the fix: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
 - Templates: Closed-won handoff package (`references/wiki/templates/closed-won-handoff-package.md`)
-- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`, for the area), Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area), Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable (`references/wiki/cases/operator-renewal-at-close-and-churn-coding.md`, for the area)
+- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`, for the area), Allot: Product compatibility and margin at quote approval (`references/wiki/cases/public-allot-configurable-quotes.md`, for the area), Intercom: Staged subscription billing cutover (`references/wiki/cases/public-intercom-billing-cutover.md`, for the area), Snyder Performance Engineering: Wholesale order handoff (`references/wiki/cases/public-snyder-wholesale-fulfillment.md`, for the area), Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area), Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable (`references/wiki/cases/operator-renewal-at-close-and-churn-coding.md`, for the area), Gina Tricot: Sales and inventory reporting definitions (`references/wiki/cases/public-gina-tricot-reporting.md`, for the area), Shopify Inbox: Buyer signals and response guardrails (`references/wiki/cases/public-shopify-inbox-buyer-signals.md`, for the area)
 
 ### 8. Discounting before value is agreed
 
@@ -190,6 +190,7 @@ Reps offer or discuss discounts before the buyer has agreed the value, which goe
 - Metric to watch: Average discount by band (`references/wiki/metrics/average-discount-by-band.md`)
 - Metric that proves the fix: Opportunity win rate (`references/wiki/metrics/opportunity-win-rate.md`)
 - Templates: Discount approval matrix (`references/wiki/templates/discount-approval-matrix.md`)
+- Cases: CMS task order: Technical eligibility before price tradeoff (`references/wiki/cases/public-cms-technical-eligibility.md`, for the area), Meritage Homes: Field coverage and seller incentives (`references/wiki/cases/public-meritage-field-coverage.md`, for the area)
 
 ### 9. Renewals worked late, through new-business stages
 
@@ -223,7 +224,7 @@ The customer health score uses inputs and weights someone chose, and nobody has 
 - Metric to watch: Health score churn lift (`references/wiki/metrics/health-score-churn-lift.md`)
 - Metric that proves the fix: Health score churn lift (`references/wiki/metrics/health-score-churn-lift.md`)
 - Templates: Customer health score spec (`references/wiki/templates/customer-health-score-spec.md`)
-- Cases: Operator case: tiering support by customer value, with a health score checked against churn (`references/wiki/cases/operator-support-tiering-and-health-score.md`)
+- Cases: Operator case: tiering support by customer value, with a health score checked against churn (`references/wiki/cases/operator-support-tiering-and-health-score.md`), Gainsight: Retrospective renewal signal analysis (`references/wiki/cases/public-gainsight-renewal-signals.md`)
 - Left alone, leads to: Renewals worked late, through new-business stages (also found)
 
 ### 11. Marketing measured on lead volume
@@ -240,6 +241,7 @@ Marketing's target is leads or MQLs, not pipeline, so volume rises while quality
 - Metric to watch: MQL acceptance rate (`references/wiki/metrics/mql-acceptance-rate.md`)
 - Metric that proves the fix: Sourced pipeline share (`references/wiki/metrics/sourced-pipeline-share.md`)
 - Templates: Lead and account routing rules spec (`references/wiki/templates/lead-account-routing-spec.md`, for the area)
+- Cases: eBay: Paid-search incrementality (`references/wiki/cases/public-ebay-paid-search.md`, for the area), Honeycomb: Co-sell registration and partner credit (`references/wiki/cases/public-honeycomb-partner-registration.md`, for the area), Toast: Finance and Marketing test demand generation (`references/wiki/cases/public-toast-finance-lift.md`, for the area), PRECISION: Lead scoring and nurture at an industrial supplier (`references/wiki/cases/public-precision-lead-scoring.md`, for the area)
 - Left alone, leads to: Stale scoring model
 
 ### 12. RevOps run as a ticket queue
@@ -257,6 +259,7 @@ RevOps has no written mandate or authority, so it spends its time on incoming re
 - Metric to watch: SLA compliance rate (`references/wiki/metrics/sla-compliance-rate.md`)
 - Metric that proves the fix: Forecast accuracy (`references/wiki/metrics/forecast-accuracy.md`), Metric definition coverage (`references/wiki/metrics/metric-definition-coverage.md`)
 - Templates: RevOps intake and prioritisation (`references/wiki/templates/revops-intake-and-prioritisation.md`, for the area)
+- Cases: fonio.ai: Building RevOps before the first sales hire (`references/wiki/cases/public-fonio-first-revops-hire.md`, for the area)
 
 ### 13. Self-serve and sales run as separate funnels
 
@@ -273,7 +276,7 @@ Product signups and sales leads live in separate systems and stages, so product 
 - Metric to watch: PQA conversion to opportunity (`references/wiki/metrics/pqa-to-opportunity-rate.md`)
 - Metric that proves the fix: PQA conversion to opportunity (`references/wiki/metrics/pqa-to-opportunity-rate.md`)
 - Templates: Lead and account routing rules spec (`references/wiki/templates/lead-account-routing-spec.md`, for the area)
-- Cases: Operator case: prepaid credits, burn-down and early renewal (`references/wiki/cases/operator-usage-credits-and-early-renewal.md`), Public case: Datadog's land-and-expand model (`references/wiki/cases/public-datadog-land-and-expand.md`)
+- Cases: Operator case: prepaid credits, burn-down and early renewal (`references/wiki/cases/operator-usage-credits-and-early-renewal.md`), Public case: Datadog's land-and-expand model (`references/wiki/cases/public-datadog-land-and-expand.md`), Intercom: Staged subscription billing cutover (`references/wiki/cases/public-intercom-billing-cutover.md`)
 - Left alone, leads to: Leads at owned accounts misrouted
 
 ## 30/60/90-day plan

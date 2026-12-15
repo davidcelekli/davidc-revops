@@ -13,6 +13,14 @@ The skill reads files. It never writes to the CRM, never merges or reassigns any
 sends records to an enrichment service. Merges come out as proposals with a rollback file that
 the user applies, or doesn't.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -159,6 +167,12 @@ when it is given.
    Require a field only at the stage where the rep can know the answer.
 6. **Write the recommendations** (format below) from the report's candidates plus what you found
    in step 4.
+
+## Checks from operating examples
+
+When auditing enrichment or leased assets, pair effective dates and source confidence with an explicit distinction between contractual entitlement and observed delivery. Check low-confidence or stale records in an exception queue. For agent-assisted edits, sample acceptance and correction by field and compare proposed changes with authorized writes.
+
+Report the eligible population and coverage before interpreting defect-rate changes. For an automation-caused incident, preserve the timeline, identify the affected records, assign remediation and retest recurrence after rollout.
 
 ## Outputs
 

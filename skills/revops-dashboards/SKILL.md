@@ -13,6 +13,14 @@ script) so the same dashboard can live in the company's BI tool.
 The skill reads files and writes files. It never calls the network; the push script it writes
 is run by the user, with their own key, and does a dry run unless told `--execute`.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 Use it to:
@@ -157,6 +165,10 @@ held-back reasons and the recommendations to check. The deal-journeys preset lea
 account timeline (a zoomable journey card over the 60 richest accounts), then milestones reached,
 touchpoints by channel, conversion differences by deal type, win rate by engagement band and the
 stalled open deals. Everything new sits under More detail.
+
+## Checks that verify the recommendation
+
+Reconcile at least one filtered result and one rollup to definitions and source rows, including zero and unknown cases. Match the dashboard to the actual decision and confirm the review has an owner and a record of next actions.
 
 ## Check it before sending
 

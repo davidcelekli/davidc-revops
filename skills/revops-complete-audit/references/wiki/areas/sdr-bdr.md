@@ -4,9 +4,10 @@ title: "Business development (SDR/BDR)"
 description: "Inbound follow-up and outbound prospecting that turn interest into qualified meetings."
 status: stable
 tags: [funnel-area, sdr]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 stale_after: "2027-12-11"
 sources:
+  - { id: gitlab-sdr, resource: /sources/gitlab-sales-development-handbook.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: bridge, resource: /sources/bridge-group-sdr-2025.md }
@@ -97,6 +98,20 @@ This area hasn't had its own operator interview yet. What follows is operator ex
 - **BDR capacity is part of the headcount plan.** RevOps built the plan bottom-up from BDR and AE capacity, ramp and selling hours, and compared it with the top-down plan from the revenue target.[^operator]
 - **The numbers change with the motion.** Response targets and SLAs differ between product-led, inbound and outbound teams, and with team size.[^operator]
 
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Comparable qualification across internal and outsourced teams
+
+**Situation.** An infrastructure subscription vendor used an internal prospecting team and outsourced regional teams. They reported different stages and qualification outcomes, and outreach tools disagreed with CRM records.[^operator]
+
+**Operating change.** RevOps standardized what Sales needed at handoff: a buyer need and use case, reason to act, decision-maker, estimated recurring value, expected close date and source. Teams shared outreach expectations and sequences. Sales took ownership through a handoff with an SLA.[^operator]
+
+**Observed result.** Leadership had a common view of sourced pipeline. The interview reported better forecasting and resource alignment qualitatively.[^operator]
+
+**Check to apply.** Sample handed-off opportunities by region and source. Compare acceptance and qualified conversion over matched cohorts, separate activity volume from buyer readiness, and record missing outreach events and SLA breaches.
+
 ## What good looks like by segment
 
 | Segment | What good looks like | Warning sign |
@@ -108,6 +123,12 @@ This area hasn't had its own operator interview yet. What follows is operator ex
 | [PLG](../segments/plg.md), [Hybrid motion](../segments/hybrid-motion.md) | SDRs work accounts past product thresholds;[^posthog] outreach to free sign-ups went with faster growth (2023 survey).[^ovbench] Gamma's sales began by answering team inbound.[^gamma] | Every sign-up called. |
 | [API product](../segments/api-product.md), [Data product](../segments/data-product.md) | Technical BDRs judged on moving developers toward production use, not contact attempts.[^decibel] | Cold calls to developers who signed up to try the product.[^decibel] |
 | [Sensitive data](../segments/sensitive-data.md) | Qualification asks about data-processing, health-data and security-review needs.[^posthog] | Security needs found at contract. |
+
+### Public comparison: GitLab’s acceptance and pipeline-credit review
+
+GitLab documents inbound and outbound service levels, a structured BDR-to-AE handoff and a recurring audit of credited opportunities.[^gitlab-sdr]
+
+**Check to apply.** Sample whether qualifying evidence existed at acceptance, whether the handoff clock used work hours as defined, and whether credited engagement predated the purchase. Company targets apply to GitLab’s operating model.
 
 ## Practices
 
@@ -363,7 +384,7 @@ AI agents now answer and qualify inbound, re-engage dormant leads and research a
 - No YC-published outbound or SDR benchmarks were found, and no measured meeting-to-opportunity conversion with a stated definition.
 - This area hasn't had its own operator interview.[^operator]
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^bridge]: The Bridge Group, "2025 SDR models and metrics report", 2025-02-06 (survey of 351 companies).
 [^bridgeae]: The Bridge Group, "2026 AE models, motions and metrics report", 2026-06-22 (survey).
@@ -401,3 +422,5 @@ AI agents now answer and qualify inbound, re-engage dormant leads and research a
 [^dbx10]: SaaStr, Databricks CRO Ron Gabrisko, top 10 learnings, 2026-11-28 (practitioner).
 [^abel]: Lenny's Podcast, Jen Abel, founder-led sales, 2024-11-24 (practitioner, client work).
 [^kazanjy]: Lenny's Podcast, Pete Kazanjy, "Founder-led sales", 2022-12-15 (practitioner).
+
+[^gitlab-sdr]: GitLab Handbook, Sales Development.

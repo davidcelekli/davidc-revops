@@ -4,8 +4,10 @@ title: "Operating cadences"
 description: "The recurring meetings that run the revenue engine: pipeline hygiene reviews, forecast calls, month-end lookbacks, quarterly business reviews, all-hands and board meetings."
 status: stable
 tags: [connective, operations, forecasting, pipeline]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: google-sre-postmortem, resource: /sources/google-sre-postmortem.md }
+  - { id: ihi-model-for-improvement, resource: /sources/ihi-model-for-improvement.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: pn, resource: /sources/pointnine-pipeline-reviews-2020.md }
@@ -410,6 +412,18 @@ numbers each team shows is on [Reporting and dashboards](reporting-dashboards.md
 - [Forecast accuracy](../metrics/forecast-accuracy.md) by person, from recorded calls.[^ktri]
 - Repeat exceptions: deals or reps on the same report several weeks running (inference).[^unsourced]
 
+### Model for Improvement and PDSA
+
+Plan–Do–Study–Act uses a small test, a prediction and observations to refine a proposed change before widening it.[^ihi-model-for-improvement] A small operational pilot supports learning. It does not establish causal effects without a suitable comparison.[^ihi-model-for-improvement]
+
+**How to apply it.** Before scaling a process change, record the aim, prediction, owner, sample, outcome and a balancing measure such as downstream rework. At the check date, compare with the prediction and decide whether to adapt, adopt or stop.
+
+### Blameless incident review
+
+The method examines triggers, contributing conditions, customer impact and follow-up without assigning personal blame.[^google-sre-postmortem] The source describes reliability engineering practice. Applied outcomes in revenue operations require local evidence.[^google-sre-postmortem]
+
+**How to apply it.** After a missed renewal notice, routing outage or duplicate invoice, preserve the timeline and affected population. Restore service first, then assign a preventive correction and a date to test recurrence.
+
 ## What good looks like by segment
 
 Only segments where a source or the operator shows a difference; "inference" marks reasoning to test.
@@ -422,6 +436,27 @@ Only segments where a source or the operator shows a difference; "inference" mar
 | [Enterprise](../segments/enterprise.md) | biggest deals inspected weekly;[^snow] out-quarter and account reviews[^glrhythm] | large deals slip for quarters unreviewed (inference)[^unsourced] |
 | [Usage-based](../segments/usage-based.md) | RevOps more often under Finance;[^iconiqgtm] consumption reviewed apart from bookings (inference)[^unsourced] | consumption forecast in the bookings call (inference)[^unsourced] |
 | [Partner and channel](../segments/partner-channel.md) | channel connect every two weeks or monthly[^glent] | partner deals updated after the call (inference)[^unsourced] |
+
+### Reviewing recommendations
+
+Use the weekly review or decision meeting to check each recommendation before approval. Set thresholds with the company. These are operating checks derived from the definitions and decision dependencies.[^unsourced]
+
+| Check | Before the decision |
+|---|---|
+| Diagnosis | Reconcile contradictory records on the same definition, unit, entity, population and cutoff. Name the governing document or event history that would settle the contradiction. For example, a response timestamp cannot establish a breach until the SLA defines what counts as a response. |
+| Priority | Put checks that could reverse the decision before its approval deadline. For example, reconcile late CRM changes to the published cutoff before approving the current forecast. Confirm hard customer dates and upstream dependencies before extending scope. |
+| Ownership | Name one accountable role, first deliverable and due date for each action. For a dependency that can block the decision, identify who controls it, the handoff and deadline, and who decides what happens if it slips. |
+| Verification | Specify numerator, eligible denominator, maturity window, baseline or collection step, and review timing. Track missing coverage separately. Ask whether the metric could improve while the harm persists. A smaller provisioning backlog can still leave signed starts late. An observed payback measure should detect when gross profit actually recovers acquisition cost. |
+| Uncertainty | State the narrow result supported by the evidence and show what remains pending. Separate a sampled exception from a population rate, unavailable approval from verified lack of approval, and an unverified tariff from an established dollar impact. |
+| Business fit | Preserve governing terms, customer milestones and capacity constraints. Check who can carry out the work at the company’s size. For example, a 50% account share can leave the ramping rep overloaded. Compare workload with available capacity and potential separately. |
+
+Check whether each owner can deliver with the authority and inputs available. For example, the
+billing lead can reconcile usage to invoice lines, while the role authorized to interpret commercial
+terms confirms the signed tariff before a correction. The billing decision owner can hold the dollar
+correction if that check slips. In a founder-led team, the same person can own several steps when
+they control the necessary inputs and approvals.[^unsourced]
+
+At review, state what evidence supports proceeding, pausing or escalating. Record a baseline when historical evidence is incomplete and keep the original claim provisional.
 
 ## Metrics
 
@@ -527,3 +562,7 @@ Only segments where a source or the operator shows a difference; "inference" mar
 [^xactly]: Xactly, "2024 sales forecasting benchmark report", 2024-07. Vendor survey of 405 North American sales and finance or RevOps professionals, March 2024.
 [^sfagentsup]: Salesforce, "Agentforce customer support lessons learned", 2025-04-22. Company-reported.
 [^iconiqgtm]: ICONIQ, "Building the modern GTM org", 2026. Survey of 150+ B2B software GTM leaders.
+
+[^ihi-model-for-improvement]: Institute for Healthcare Improvement’s guide to testing changes.
+
+[^google-sre-postmortem]: Google’s Site Reliability Workbook guidance on postmortems.

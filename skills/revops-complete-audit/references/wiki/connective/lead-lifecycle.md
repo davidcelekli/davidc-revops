@@ -4,9 +4,10 @@ title: "Lead lifecycle"
 description: "How a person or account moves from first contact to a sales opportunity and back: stages, scoring, routing, SLAs, nurture and recycling."
 status: stable
 tags: [connective, marketing, sdr, sales]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 stale_after: "2027-12-11"
 sources:
+  - { id: posthog-crm, resource: /sources/posthog-crm-handbook.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: sfassign, resource: /sources/salesforce-assignment-rules.md }
@@ -152,6 +153,17 @@ The maintainer's experience across B2B software companies, generalised:[^operato
   before there are enough closed deals. Treat third-party intent as a tiebreaker, not a trigger.
   Recalibrate against actual wins every quarter.
 
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### One account pool for inbound and outbound
+
+**Situation.** A data supplier’s inbound and outbound teams could encounter the same account while working different entry points, including product signups.[^operator]
+
+**Operating change.** The teams shared an unowned-account pool. Routing checked existing account ownership first and used round robin for eligible unowned accounts. Active work by either channel generated a notification. Time-bound engagement rules returned inactive accounts to the pool. A sales, success and implementation pod owned the account after assignment.[^operator]
+
+**Check to apply.** Replay an inbound lead against an outbound-active account, a duplicate company record and an expired assignment. Verify one accountable sender, a preserved source, a visible conflict alert and an auditable return to the pool.
 
 ## How it works
 
@@ -440,6 +452,12 @@ Variants above.
 | [Field sales](../segments/field-sales.md) | few, large named accounts | leads at named accounts go to their owner, whatever the source[^operator] | round robin across named accounts |
 | [Usage-based](../segments/usage-based.md) | consumption is the buying signal | usage thresholds trigger sales or CSM outreach;[^operator] customers expand self-serve first, as at Datadog[^datadog25] | usage spikes nobody sees |
 
+### Public comparison: PostHog’s distinct product-led opportunity types
+
+PostHog documents product signup creating CRM contacts and distinct opportunity paths for work such as renewals and credit top-ups.[^posthog-crm]
+
+**Check to apply.** Test routing with a new signup, a credit top-up and a renewal. Verify the account and opportunity type, trigger, owner and evidence before treating these events as comparable pipeline.
+
 ## Metrics
 
 - [Time to first touch](../metrics/time-to-first-touch.md): rep speed per intent tier.
@@ -553,7 +571,7 @@ Variants above.
 - Rejected source: a 2026 vendor article (Aloware) presents the 2011 HBR average as a 2026 median.
 - AI agents in qualification and routing are described only by the companies and vendors running them.
 
-[^operator]: Operator interview, 2026-12-10, generalised.
+[^operator]: Operator interview, 2026-12-10, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^hbr]: Oldroyd, McElheran and Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, March 2011.
 [^insidesales]: Elkington (InsideSales.com) with Oldroyd (MIT), "Lead Response Management Study", October 2007 (vendor summary).
@@ -599,3 +617,5 @@ Variants above.
 [^gu]: Growth Unhinged, "2026 State of B2B GTM", 2026-10-14 (survey of 300 GTM leaders).
 [^decibel]: Decibel, "Selling to developers and the role of technical BDRs", undated.
 [^sixsense]: 6sense, "2025 B2B Buyer Experience Report" (vendor; nearly 4,000 buyers).
+
+[^posthog-crm]: PostHog Handbook, Managing our CRM.

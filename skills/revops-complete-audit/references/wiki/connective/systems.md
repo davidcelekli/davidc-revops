@@ -4,8 +4,9 @@ title: "Systems"
 description: "Which system is the record for which object, how the systems pass data between them, and how automations, rules and AI agents on top of them are built, changed and governed."
 status: stable
 tags: [connective]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: nist-ai-rmf-1, resource: /sources/nist-ai-rmf-1.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: sfarch, resource: /sources/salesforce-architects-record-triggered.md }
@@ -425,6 +426,12 @@ Results are on the [Salesforce agents case](../cases/public-salesforce-ai-agents
 - "I don't know" rate.[^sfagent1]
 - [Automation failure rate](../metrics/automation-failure-rate.md), extended to agent runs.
 
+### NIST AI Risk Management Framework
+
+Its four functions address governance, context, measurement and management of AI risks.[^nist-ai-rmf-1] The framework is voluntary guidance. It does not certify a deployment or authorize a write.[^nist-ai-rmf-1]
+
+**How to apply it.** For a CRM or support agent, define which fields and actions it can propose, who approves consequential changes, how evidence is recorded, and how operators pause or reverse an error. Sample accepted and rejected actions and review performance by field or ticket tier.
+
 ## What good looks like by segment
 
 Only segments where practice really differs.
@@ -553,3 +560,5 @@ Only segments where practice really differs.
 [^clayfn]: Clay, "How we built our GTM engineering function", 2026-04-25. Vendor, about itself.
 [^anthgtm]: Anthropic careers, GTM systems job postings, read 2026-12-11. Postings expire.
 [^oaigtm]: OpenAI careers, GTM operations job postings, read 2026-12-11. Postings expire.
+
+[^nist-ai-rmf-1]: NIST AI 100-1, AI Risk Management Framework 1.0.

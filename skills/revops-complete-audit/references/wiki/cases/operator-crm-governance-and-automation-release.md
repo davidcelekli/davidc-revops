@@ -4,7 +4,7 @@ title: "Operator case: CRM governance with stage gates and canary-tested automat
 description: "One CRM set-up from the operator's experience: account hierarchy, opportunity record types, hard blocks versus warnings, and automations released only after a canary test and a full test."
 status: stable
 tags: [case, operator, systems, data-model, pipeline]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
 x-revops-relations:
@@ -54,4 +54,18 @@ The notes record no prior problem. The wiki's reading is that each part guards a
 - Automations went through a canary test and then a full test, and each change was documented.[^operator] The [Automation change-control checklist](../templates/automation-change-control-checklist.md) covers the full process; [Automation failure rate](../metrics/automation-failure-rate.md) shows whether it is working.
 - A data dictionary described the objects.[^operator] See the [GTM data dictionary](../templates/gtm-data-dictionary.md) template.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Agent-assisted updates with evidence and human approval
+
+**Situation.** In a small developer-led company, technical sellers spent time transcribing call details into CRM, and finance and commercial records could diverge.[^operator]
+
+**Operating change.** An agent proposed updates after calls for human approval. A separate control compared signed terms with CRM and Finance records. Usage evidence governed observed consumption. RevOps triaged weekly anomalies and resolved discrepancies after approval. Recurring exceptions were documented or turned into rules.[^operator]
+
+**Observed result.** The operator reported less manual data entry. Estimated amount and expected close date were frequent errors, prompting review of historical proposals against transcripts and records.[^operator]
+
+**Check to apply.** Audit approval decisions by field and source. Track false updates, incorrect abstentions and recurring exceptions. Keep proposed changes distinct from committed writes and verify that the approved record matches the governing evidence.
+
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.

@@ -4,7 +4,7 @@ title: "Operator case: tiering support by customer value, with a health score ch
 description: "How a B2B software company found its smallest customers filed most tickets, moved them to self-serve, and spent the freed time on its largest customers."
 status: stable
 tags: [case, operator, customer-support, customer-success]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
 x-revops-relations:
@@ -56,4 +56,18 @@ The smallest customers filed more than half the tickets. Time spent on them was 
 - The health inputs reflected how much of the customer's own business ran through the product, not just logins.[^operator]
 - The score was checked against actual churn.[^operator] Use the method in the [Customer health score spec](../templates/customer-health-score-spec.md) and track [Health score churn lift](../metrics/health-score-churn-lift.md).
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Support demand by customer tier and issue
+
+**Situation.** A channel SaaS business had little visibility into which segments consumed Support time and why.[^operator]
+
+**Operating change.** The operator joined Support tickets, CRM subscription tiers and Finance records on a shared customer ID. The team separated common user education topics from complex accounts and feature needs. It added recurring questions to onboarding and self-service guidance and dedicated more attention to complex customers.[^operator]
+
+**Observed result.** The operator observed shorter waits and improved customer satisfaction. The review did not establish the independent contribution of each change.[^operator]
+
+**Check to apply.** Compare handle time, repeat contact, wait time and satisfaction by tier and issue on comparable cohorts. Report unmatched tickets and confirm common issues were resolved rather than merely shifted into a different queue.
+
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.

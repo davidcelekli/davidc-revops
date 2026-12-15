@@ -4,9 +4,11 @@ title: "Finance and revenue recognition"
 description: "Booking, recognising and reporting revenue correctly (ASC 606 / IFRS 15)."
 status: stable
 tags: [funnel-area, finance, revenue-recognition, asc-606]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 stale_after: "2027-12-11"
 sources:
+  - { id: coso-internal-control-framework, resource: /sources/coso-internal-control-framework.md }
+  - { id: accenture-filing, resource: /sources/accenture-10k-fy25.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: ifrs15, resource: /sources/ifrs15-standard-page.md }
@@ -91,6 +93,20 @@ This area has not had its own operator interview. What the maintainer said in ot
 
 Nothing from the interviews covers the accounting itself; the rest of this page rests on standards, filings and practitioner sources.
 
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Project progress evidence for Finance
+
+**Situation.** A services team delivered fixed-scope projects against signed terms and a project plan. Sales leadership proposed changing the timing of revenue recognition.[^operator]
+
+**Operating change.** The operator assembled engineering hours and milestone evidence against the plan. Accounting used the progress report and worked with auditors on the accounting treatment.[^operator]
+
+**Observed result.** The operator recalled earlier recognition. The project categories, periods and attribution were not reconstructed.[^operator]
+
+**Check to apply.** Trace milestone status and actual effort to the project and reconcile changes to the approved plan. Have Accounting confirm applicable policy and approvals. Keep progress, invoicing, cash receipt and recognized revenue distinct.
+
 ## What good looks like by segment
 
 | Segment | What changes | What good looks like | Warning sign |
@@ -104,6 +120,18 @@ Nothing from the interviews covers the accounting itself; the rest of this page 
 | [Physical product](../segments/physical-product.md) | Revenue at a point in time, often on delivery or acceptance.[^ifrs15] | Every financially significant term reaches finance before signing.[^evolv] | A material weakness from terms outside the sales agreement.[^evolv] |
 | [API product](../segments/api-product.md) | Most revenue is usage-based.[^twilio] | Revenue forecast from usage trends, not pipeline.[^revengine] | Usage revenue planned like subscription revenue.[^twilio] |
 | [Complex deal](../segments/complex-deal.md) | Bundles, ramps, credits, custom products.[^operator] | Each booked line maps to a performance obligation finance has defined.[^ifrs15] | Promises in emails that nobody booked.[^evolv] |
+
+### Public comparison: Accenture’s consulting and managed services bookings
+
+Accenture reports bookings and revenue separately and describes the longer conversion timing typical of its managed services bookings.[^accenture-filing]
+
+**Check to apply.** Trace a signed cohort through delivery and applicable recognition events. Avoid dividing aggregate same-year revenue by aggregate bookings to infer conversion, and keep cash and invoicing on their own timelines.
+
+### COSO Internal Control–Integrated Framework
+
+The framework links control environment, risk assessment, control activities, information and communication, and monitoring.[^coso-internal-control-framework] Use the framework to design and inspect controls. Its adoption is not assurance that the controls operate effectively.[^coso-internal-control-framework]
+
+**How to apply it.** For material quote-to-cash risks, name the approving role, system evidence, exception owner and monitoring window. Sample approvals, reconciliations and remediation separately. Use independent review or a compensating control when a small team cannot separate duties.
 
 ## Practices
 
@@ -363,7 +391,7 @@ Triggers, owners and service levels below are this wiki's suggested defaults unl
 - **Commission capitalisation in practice:** only Datadog's figures and the FASB memo.[^datadog][^trg57]
 - **The maturity rubric's level 0 and level 4** descriptions are the agent's reasoning.[^unsourced]
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^ifrs15]: IFRS Foundation, "IFRS 15 Revenue from Contracts with Customers", issued 2014-05 (standard).
 [^deloitte]: Deloitte, "Revenue recognition: the five steps" (ASC 606 summary), 2025-11-24.
@@ -392,3 +420,7 @@ Triggers, owners and service levels below are this wiki's suggested defaults unl
 [^revengine]: Ignacio, "Forecasting in a usage based world", RevOps Impact, 2026-01-31.
 [^iconiqorg]: ICONIQ, "The modern GTM organization", 2026 (survey of 150+ B2B software GTM leaders).
 [^anthropicjobs]: Anthropic, GTM job postings, 2026 (company).
+
+[^accenture-filing]: Accenture FY2025 Form 10-K.
+
+[^coso-internal-control-framework]: COSO’s published internal control framework and guidance.

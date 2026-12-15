@@ -522,10 +522,14 @@ def load_contracts(path):
         ccy, problem = currency_of(r.get("currency"), r.get("annual_value"), r.get("commitment"))
         if problem:
             notes.append(f"contract {cid}: {problem}; its amounts are not used")
+        # Exports often populate a zero minimum for a pay-as-you-go contract.
+        commitment = None if problem else to_num(r.get("commitment"))
+        if commitment == 0:
+            commitment = None
         c = {"contract_id": cid, "account": r.get("account", "").strip(), "deal_id": r.get("deal_id", "").strip(),
              "start": start, "end": end, "end_src": end_src, "term_months": term,
              "annual_value": None if problem else to_num(r.get("annual_value")),
-             "commitment": None if problem else to_num(r.get("commitment")),
+             "commitment": commitment,
              "commitment_period_raw": r.get("commitment_period", ""),
              "commitment_period": period_kind(r.get("commitment_period", "")),
              "unit_rate": to_num(r.get("unit_rate")), "overage_rate": to_num(r.get("overage_rate")),

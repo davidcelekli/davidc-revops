@@ -368,6 +368,24 @@ class UsageRun(Tmp):
         self.assertEqual(s["usage"]["unbilled"], ["U1 2026-03"])
         self.assertEqual(s["commitment_burn"]["pay_as_you_go"], ["U1"])
 
+    def test_zero_commitment_uses_pay_as_you_go_unit_rate(self):
+        usage = [{"contract_id": "U1", "month": "2026-02", "quantity": "80"}]
+        for commitment, unit_rate, billable in (("", "0.75", 60.0), ("0", "0.75", 60.0),
+                                                 ("0", "", 160.0), ("0", "0", 0.0)):
+            with self.subTest(commitment=commitment, unit_rate=unit_rate):
+                shutil.rmtree(os.path.join(self.d, "out"), ignore_errors=True)
+                con = dict(USAGE_CON, commitment=commitment, unit_rate=unit_rate, overage_rate="2",
+                           pricing_model="payg", billing_frequency="monthly")
+                invoices = [inv(invoice_id="PAYG", contract_id="U1", invoice_date="2026-03-04",
+                                period_start="2026-02-01", amount=str(billable), charge_type="usage")]
+                code, res, report, out = self.go(invoices, usage, con=con)
+                self.assertEqual(code, 0, res)
+                row = next(row for row in self.rows(out, "usage_billing.csv") if row["month"] == "2026-02")
+                self.assertEqual(float(row["billable"]), billable)
+                self.assertEqual(row["flag"], "Billed")
+                self.assertEqual(report["usage"]["underbilled"], [])
+                self.assertEqual(report["commitment_burn"]["pay_as_you_go"], ["U1"])
+
     def test_annual_commitment_resets(self):
         con = {**USAGE_CON, "start_date": "2025-07-01", "end_date": "2027-06-30", "commitment_period": "annual"}
         usage = [{"contract_id": "U1", "month": m, "quantity": "600"} for m in ("2026-05", "2026-06", "2026-07")]

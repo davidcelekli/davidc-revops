@@ -4,7 +4,7 @@ title: "Operator case: a deal desk with a separate custom-product desk"
 description: "How a B2B software company reviewed non-standard deals in two desks, and moved a deal only when every desk had approved it."
 status: stable
 tags: [case, operator, deal-desk, cpq]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
 x-revops-relations:
@@ -61,4 +61,18 @@ The wiki's reading is that custom products also carry a feasibility risk; see [C
 - The desk was measured on speed and accuracy.[^operator] Track [Deal desk turnaround time](../metrics/deal-desk-turnaround-time.md) and the accuracy of approved deals together.
 - To reuse this set-up, start from the [Discount approval matrix](../templates/discount-approval-matrix.md) and the [Deal desk intake form and SLA](../templates/deal-desk-intake-form.md).
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Automated quoting for contracts with different entitlements by term
+
+**Situation.** A data vendor’s reps and customer success team priced packages in spreadsheets, assembled order forms and re-entered signed information into CRM. Provisioning and Finance performed separate checks.[^operator]
+
+**Operating change.** The operator encoded pricing logic and templates in CPQ. Commercial exceptions routed to Deal Desk and nonstandard entitlements to a technical product approver. The same approved configuration drove the order form and appendix, CRM, downstream provisioning and Finance’s checks. Delivery corrections went to Implementation, with RevOps accountable for other record exceptions.[^operator]
+
+**Observed result.** The operator estimated reduced manual work through interviews before and after rollout. No time-study result is asserted here.[^operator]
+
+**Check to apply.** Test a multi-year agreement that changes both commercial terms and custom entitlements across periods. Verify each generated appendix against the approved configuration and check CRM and delivery at the same line and period grain.
+
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.

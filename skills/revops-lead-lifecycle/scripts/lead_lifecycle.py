@@ -769,7 +769,7 @@ def timing(leads, owners, accounts, cfg, clock, as_of, add, cols=None):
         closed = L["t"]["rejected_at"] or L["t"]["sql_at"] or exit_of(L["disposition"], cfg) in ("sql", "disqualified")
         state, orec = owner_state(owners, L["owner"], (assigned or as_of) if closed else as_of)
         L["owner_state"], L["owner_rec"] = state, orec
-        row = {"lead_id": L["lead_id"], "tier": tier, "source": L["source"], "owner": L["owner"],
+        row = {"lead_id": L["lead_id"], "_src": L["_src"], "tier": tier, "source": L["source"], "owner": L["owner"],
                "owner_state": state, "team": (orec or {}).get("team", ""), "clock_from": how,
                "routable_at": start.isoformat() if start else "",
                "assigned_at": assigned.isoformat() if assigned else "", "minutes_to_assign": "",
@@ -2010,19 +2010,18 @@ def analyse(a, cfg, clock):
     small = cfg["small_sample"]
     trows = timing(leads, owners, accounts, cfg, clock, as_of, add, set(info["columns"]))
     for r in trows:
-        L = next(x for x in leads if x["lead_id"] == r["lead_id"])
         tier = TIER_NAME[r["tier"]]
         if r["assign_verdict"] == "Breach":
             add("slow_assignment", "high" if r["tier"] == "hand_raiser" else "medium", r["lead_id"], "time_to_assignment",
                 f"{tier}: assigned {fmt_minutes(float(r['minutes_to_assign']))} after it became routable "
-                f"(SLA {r['assign_sla_minutes']} min) ({L['_src']})",
+                f"(SLA {r['assign_sla_minutes']} min) ({r['_src']})",
                 "route and alert a hand-raiser within 5 minutes [vendor: ShoutEx]")
         if r["touch_verdict"].startswith("Breach"):
             got = (fmt_minutes(float(r["business_minutes_to_touch"])) + " business time to the first touch"
                    if r["business_minutes_to_touch"] != "" else r["touch_verdict"][len("Breach ("):-1])
             add("slow_first_touch", "high" if r["tier"] == "hand_raiser" else "medium", r["lead_id"],
                 "time_to_first_touch", f"{tier} from {r['source'] or '(no source)'}: {got} (SLA "
-                f"{r['touch_sla_business_minutes']} business min; owner {r['owner'] or '-'}) ({L['_src']})",
+                f"{r['touch_sla_business_minutes']} business min; owner {r['owner'] or '-'}) ({r['_src']})",
                 "hand-raiser within 1 business hour [vendor: ShoutEx]; MQL within 2 working hours [company: GitLab]")
     clock_notes = Counter(L["start_how"] for L in leads if L["tier"] != "other" and L["start_how"] != "routable_at")
     for how, n in clock_notes.items():
@@ -2097,7 +2096,7 @@ def summary(res, cfg):
 
 def write_outputs(out, res, cfg):
     os.makedirs(out, exist_ok=True)
-    write_csv(os.path.join(out, "lead_timing.csv"), [{**r, "tier": TIER_NAME[r["tier"]]} for r in res["timing_rows"]],
+    write_csv(os.path.join(out, "lead_timing.csv"), ({**r, "tier": TIER_NAME[r["tier"]]} for r in res["timing_rows"]),
               TIMING_COLS)
     write_csv(os.path.join(out, "findings.csv"), res["findings"], FINDING_COLS)
     write_csv(os.path.join(out, "rep_balance.csv"), res["balance"]["rows"], BALANCE_COLS)

@@ -317,6 +317,15 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
     plan = plan_questions(kit, segs, axes, profile, answers, scope)
     status = {p["id"]: p for p in plan}
     warnings = []
+    scoped_stages = {s["path"] for s in kit.data["stages"] if not scope or s["order"] in scope}
+    if scope:
+        outside = sorted(qid for qid in answers if kit.q[qid]["stage"] not in scoped_stages)
+        outside_maturity = sorted(kit.title(p) for p in maturity if kit.topic[p]["stage"] not in scoped_stages)
+        if outside:
+            warnings.append("Answers outside the audit scope were excluded: %s" % ", ".join(outside))
+        if outside_maturity:
+            warnings.append("Maturity scores outside the audit scope were excluded: %s" % ", ".join(outside_maturity))
+        answers = {qid: a for qid, a in answers.items() if kit.q[qid]["stage"] in scoped_stages}
     for qid in sorted(answers):
         if qid in status and status[qid]["status"] == "skip":
             warnings.append("%s was answered although the plan skips it (%s); its findings still count"
@@ -402,7 +411,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
     # maturity by area and stage
     areas = []
     for t in kit.data["topics"]:
-        if t["kind"] != "area":
+        if t["kind"] != "area" or (scope and t["stage"] not in scoped_stages):
             continue
         m = maturity.get(t["path"])
         lvl = m["level"] if m else None
@@ -419,6 +428,8 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         })
     stages = []
     for s in kit.data["stages"]:
+        if s["path"] not in scoped_stages:
+            continue
         scored = [a for a in areas if a["stage"] == s["path"] and a["level"] is not None]
         topics = [t for t in kit.data["topics"] if t["stage"] == s["path"]]
         unscored = [a["title"] for a in areas if a["stage"] == s["path"] and a["level"] is None]

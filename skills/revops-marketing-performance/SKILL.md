@@ -17,6 +17,14 @@ The skill reads files only. It never changes a CRM, marketing automation or ad a
 never contacts anyone. It doesn't settle a credit dispute: it shows the change, when and by whom, for a person to
 decide.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -119,6 +127,16 @@ The formulas, in short (every rule, default and source is in `references/method.
   the wiki's cac-payback-period page lists both, so the label names the revenue term.
 - Free-to-paid = sign-ups paying within six months, mature cohorts; PQA to opportunity within 30 days
   [pack default], with the share contacted beside it.
+
+## Checks before a decision
+
+For a spend decision based on observed cohort payback, use the first month cumulative gross profit recovers attributable acquisition cost. Compare equally mature cohorts with aligned cost allocation and report linkage and outcome coverage. Label a single-month run-rate calculation as an estimate. Give the spend classification and workspace linkage separate owners and due dates if different roles control them. Finance owns the payback conclusion and states what remains on hold if the inputs fall short.
+
+## Checks from operating examples
+
+Track buying-group coverage, accepted pipeline and attributed revenue at their own grains. Use consistent handoff definitions across teams. When a budget decision depends on incremental lift, define the eligible test population, comparable control, observation window and economic outcome before using attribution as supporting evidence.
+
+Use a randomized holdout when feasible. If using difference-in-differences, inspect pre-trends, changes in cohort composition and concurrent treatments before claiming lift. Keep experimental outcomes and credit allocation separate in the report.
 
 ## Outputs
 

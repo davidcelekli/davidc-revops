@@ -1178,7 +1178,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Technical validation by the buyer, too. For technical products, a technical win means the buyer's technical people confirm the solution fits and is feasible.[gitwin: company]
 - Owner: engineering owns the feasibility decision; the custom-product desk owns the gate.[operator: operator]
 - Area owners: Customer success operations, Deal desk, RevOps leader, Sales operations
-- Cases: `cases/operator-deal-desk-and-custom-product-desk.md`
+- Cases: `cases/operator-deal-desk-and-custom-product-desk.md`, `cases/public-allot-configurable-quotes.md`, `cases/public-cms-technical-eligibility.md`
 
 ### Forecast by gut, with no category rules
 
@@ -1220,7 +1220,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]
 - Area owners: Business systems analyst, CRM administrator, Deal desk, GTM engineer, Sales operations
 - Templates: `templates/closed-won-handoff-package.md`
-- Cases: `cases/operator-deal-desk-and-custom-product-desk.md`
+- Cases: `cases/operator-deal-desk-and-custom-product-desk.md`, `cases/public-snyder-wholesale-fulfillment.md`
 
 ### Onboarding without success criteria
 
@@ -1427,7 +1427,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Write the ownership rule by threshold, and log a paying account entering sales as expansion. A qualified signal from an existing customer goes to customer success.[pocus: vendor]
 - Owners: RevOps, with product and data teams.
 - Area owners: CRM administrator, Marketing operations, Sales operations
-- Cases: `cases/operator-usage-credits-and-early-renewal.md`, `cases/public-datadog-land-and-expand.md`
+- Cases: `cases/operator-usage-credits-and-early-renewal.md`, `cases/public-datadog-land-and-expand.md`, `cases/public-intercom-billing-cutover.md`
 
 ### Unbalanced territories
 
@@ -1524,6 +1524,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Move small accounts to card or direct debit: in one vendor's data, payers with card over 40% of the mix had a median delay of about one day, against about 15 days under 20%.[upflow: vendor]
 - Owner: finance for collections; RevOps for the closed-won trigger.
 - Area owners: Business systems analyst, Sales operations
+- Cases: `cases/public-retool-payment-recovery.md`
 
 ### Leads at owned accounts misrouted
 
@@ -1551,6 +1552,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Report influence separately with a named attribution model.[hsattr: vendor]
 - Owner: RevOps, with marketing and sales leaders signing off the definitions.[fw2018: company]
 - Area owners: CRM administrator, Marketing operations, RevOps leader, Sales operations
+- Cases: `cases/public-honeycomb-partner-registration.md`
 
 ### Reviews without actions
 
@@ -1565,6 +1567,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: the meeting's chair for actions; RevOps for tracking, and for turning repeat exceptions into validation rules (inference).[unsourced]
 - Area owners: RevOps leader, Sales operations
 - Templates: `templates/month-end-lookback-and-qbr-agenda.md`, `templates/pipeline-hygiene-checklist.md`
+- Cases: `cases/public-lowes-incident-learning.md`
 
 ### RPO read as a revenue forecast
 
@@ -1706,6 +1709,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner and snag: RevOps usually keeps the dictionary and finance signs off revenue and retention; teams tend to defend the version that flatters them, so agree a definition before its number is shown. Both are the wiki's reasoning.[unsourced]
 - Area owners: Analytics engineer, RevOps analyst, RevOps leader
 - Templates: `templates/board-and-all-hands-deck-outline.md`, `templates/dashboard-spec.md`, `templates/revenue-metrics-sql.md`
+- Cases: `cases/public-gina-tricot-reporting.md`
 
 ### Decks built by hand
 
@@ -1734,7 +1738,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]
 - Area owners: Customer success operations, Data scientist
 - Templates: `templates/customer-health-score-spec.md`
-- Cases: `cases/operator-support-tiering-and-health-score.md`
+- Cases: `cases/operator-support-tiering-and-health-score.md`, `cases/public-gainsight-renewal-signals.md`
 
 ### Marketing measured on lead volume
 
@@ -1842,7 +1846,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps builds the timers, dashboards and alerts; each receiving team's manager owns their compliance.[operator: operator]
 - Area owners: CRM administrator, Customer success operations, Deal desk, Marketing operations, RevOps leader, Sales operations
 - Templates: `templates/deal-desk-intake-form.md`
-- Cases: `cases/public-gitlab-deal-desk.md`
+- Cases: `cases/public-gitlab-deal-desk.md`, `cases/public-intercom-support-pilot.md`
 
 ### Stage and status mixed up
 
@@ -1939,5 +1943,5 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Fix onboarding. Teach new customers what keeps tripping them up before they raise a ticket.[operator: operator] Failed onboarding is also a top churn cause in one practitioner's view.[skok: practitioner]
 - Owner: the head of support, with RevOps owning account and tier data and CS owning onboarding content.[unsourced]
 - Area owners: CRM administrator, Customer success operations
-- Cases: `cases/operator-support-tiering-and-health-score.md`
+- Cases: `cases/operator-support-tiering-and-health-score.md`, `cases/public-intercom-support-pilot.md`
 

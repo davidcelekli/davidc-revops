@@ -654,9 +654,9 @@ def main(argv=None):
         return 0
     result = lint(root)
     if a.command == "check":
-        stale = [p for p, msg in result["errors"] if msg.startswith("out of date")]
-        if stale:
-            print("out of date: %s (run 'wiki_graph.py build')" % ", ".join(stale))
+        if result["errors"]:
+            for p, msg in result["errors"]:
+                print("%s: %s" % (p, msg))
             return 1
         print("index.md and graph.json are up to date")
         return 0

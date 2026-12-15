@@ -127,6 +127,17 @@ on [First response time](../metrics/first-response-time.md).
 | [Complex deal](../segments/complex-deal.md) | Contracts can promise custom response times or named contacts.[^gltransition] | Contracted support terms are in the handoff and on the account.[^gltransition] | Support learns of a custom service level when the customer quotes it.[^unsourced] |
 | [Sensitive data](../segments/sensitive-data.md) | Support staff may see customer data, and security questions continue after the sale.[^gdpr][^glassure] | Support works only on documented instructions; security questions go first to self-service trust material.[^gdpr][^glassure] | Customer data pasted into tickets with no access rule.[^gdpr] |
 
+### Decide whether a support pilot is ready to expand
+
+Assign an accountable Support Operations lead to verify ticket eligibility, routing and
+follow-up coverage, and a Finance or Operations lead to sign off on the break-even calculation
+if cost is part of the decision. The Support lead owns the decision and the rollback. Measure
+repeat contacts and actual resolution over the same follow-up window and preserve human SLA
+coverage, including unanswered tickets whose deadline passed. Set an outcome, a comparable
+control or baseline, a minimum evidence threshold based on decision risk or desired precision,
+and a review date before expansion. Hold the current scope when the cohort is immature, the
+comparison is inconclusive, or a blocking owner has yet to sign off.[^unsourced]
+
 ## Practices
 
 ### Support tooling and the account link

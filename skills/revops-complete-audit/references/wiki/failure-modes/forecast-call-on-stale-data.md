@@ -56,6 +56,8 @@ date, which shows how much stale data a call can inherit.[^ebsta24]
 - At the call time, count forecast deals that break the operator's exception rules: past close
   date, missing next step, no activity in the stale window.[^operator]
 
+For a disputed forecast, confirm what the submitted call was meant to predict, its reporting scope and its target horizon. Reconstruct the published cutoff and bridge later changes separately before the current forecast is approved. In hardware or milestone-based models, verify booking eligibility independently from delivery, acceptance and revenue timing. A booking or CRM category alone does not establish the recognition period.[^unsourced]
+
 ## Fix
 
 - Set a fixed weekly cutoff before the forecast call; updates after it don't count that

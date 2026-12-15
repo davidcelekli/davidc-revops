@@ -18,6 +18,14 @@ answer again. This skill does that in two directions:
 totals. You read the document and say which numbers it states and where each should come from. No model,
 network or download runs inside the scripts. They read files and write an output folder; nothing else.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -167,6 +175,10 @@ One config file serves both scripts; each uses the keys that apply to it.
 4. **Read the pack before sending it.** Check the data gaps, and that the narrative says what the
    numbers say. The deck is `deck.html`: one offline file; arrow keys, Page Up/Down and Home/End move;
    `#4` opens slide 4; Print > Save as PDF gives one slide a page.
+
+## Checks that verify the recommendation
+
+Check whether the performance claim matches the strength of the evidence. Keep model forecasts, actuals and causal claims separate. For an uplift or forecast claim, request the comparator, as-of date, matched horizon and exceptions before marking it verified.
 
 ## Outputs
 

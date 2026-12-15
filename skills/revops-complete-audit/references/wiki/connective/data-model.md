@@ -4,7 +4,7 @@ title: "Data model"
 description: "The objects, keys and lifecycle stages that every area reads and writes: account, contact, lead, opportunity, quote, order, contract, subscription, invoice."
 status: stable
 tags: [connective]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -120,6 +120,28 @@ From the maintainer's interviews, describing one set-up on a major CRM:[^operato
   - reports, for patterns that only show across many opportunities.
 - RevOps ran CRM hygiene dashboards showing missing fields and duplicates, alongside each team's
   own dashboards.[^operator]
+
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Entitlement and deployment reconciliation for leased equipment
+
+**Situation.** An infrastructure vendor’s CRM, Finance records and engineering inventory disagreed on revenue and leased assets.[^operator]
+
+**Operating change.** RevOps reconciled agreements and amendments against commercial records and used the approved records to correct CRM. Engineering compared contracted entitlements with equipment actually deployed and contacted the customer to investigate physical discrepancies. Finance checked commercial outliers.[^operator]
+
+**Observed result.** The reconciled data later supported CPQ and cleaner downstream records.[^operator]
+
+**Check to apply.** Compare at contract-line and asset grain. Track permitted quantity and deployed quantity separately. Keep the source document, effective date and accountable resolver for each mismatch.
+
+#### Recurring enrichment and ownership signals
+
+**Situation.** A B2B data business needed to keep account and contact records current and detect changes that might affect an account relationship.[^operator]
+
+**Operating change.** RevOps refreshed enrichment on a recurring cycle and excluded low-confidence matches. Contact movement and job postings supplied review signals for account teams.[^operator]
+
+**Check to apply.** Log match confidence, source freshness and rejected records. Sample changed companies and contacts for false matches. Treat a job posting as a lead for investigation until the seller confirms the initiative or buying intent.
 
 ## How it works
 
@@ -460,7 +482,7 @@ Only segments where the model really differs.
 - **Segments:** marketplace, data-product, physical-product and professional-services data models
   have no evidence and were dropped from the table.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^gitlab]: GitLab Handbook, "Go to market" (opportunity types and stages), modified 2026-12-01.
 [^posthog]: PostHog Handbook, "How sales uses the CRM", undated, read 2026-12-11.

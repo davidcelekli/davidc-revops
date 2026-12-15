@@ -4,8 +4,9 @@ title: "Customer success"
 description: "Driving adoption and outcomes, and spotting risk and expansion early."
 status: stable
 tags: [funnel-area, customer-success, health-score, retention, expansion]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: bowtie, resource: /sources/wbd-spiced-and-bowtie.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: glhealth, resource: /sources/gitlab-customer-health-scoring.md }
@@ -158,6 +159,12 @@ below.
 | [Usage-based](../segments/usage-based.md), [Hybrid pricing](../segments/hybrid-pricing.md) | Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[^ddog10k][^mongodb] | Usage trends drive check-ins and expansion forecasts, not open opportunities.[^revengine][^operator] | Overage grows but nobody proposes a bigger commitment.[^operator] |
 | [API product](../segments/api-product.md), [Software platform](../segments/software-platform.md) | Adoption is keys, products called and use cases.[^operator] Datadog reports 61% of customers on four or more products.[^ddog10q] | Health includes use cases live, products in use, and both technical and business contacts.[^operator] | A customer uses one module and is scored healthy.[^operator] |
 | [Complex deal](../segments/complex-deal.md) | Several buyers and promises made during the sale.[^murphy] | The success measures from the sale are checked at each review.[^murphy][^gltrans] | Reviews report activity, not the outcomes the customer bought for.[^meddiccnrr] |
+
+### Public comparison: Winning by Design’s Bowtie and SPICED
+
+Winning by Design uses the Bowtie to describe a recurring revenue lifecycle through adoption, retention and expansion, and SPICED to structure customer discovery around context, impact and the buying decision.[^bowtie]
+
+**Check to apply.** Carry buyer outcomes from discovery into onboarding and review them during renewal planning. Check customer outcomes separately from adoption volume. This is an author-described framework.
 
 ## Practices
 
@@ -593,3 +600,5 @@ The move from onboarding into ongoing customer success is ONB-H01 on
 [^vpcs]: Lemkin, "What quotas should my VP of Customer Success and VP of Product have?", SaaStr, undated (practitioner).
 [^tunguzcomp]: Tunguz, "Customer success compensation", 2015-06 (one company's CSM bonus weights).
 [^verna]: Verna, product-led sales guide, 2023.
+
+[^bowtie]: Winning by Design, SPICED and Bowtie.

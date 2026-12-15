@@ -18,6 +18,14 @@ moves, competitors, the next step) and checks every value. Where judgement is ne
 asks: two people named in one sentence, or a raw transcript. You answer with a value and the exact
 words it came from, and the script checks your answer the same way.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -195,6 +203,12 @@ python3 scripts/call_notes.py --calls emails/ --crm csv --records export.csv --c
      old value and refuses fields that changed again since. It writes `undo_result.json` (restored,
      failed, untouched). A refused write stops it (exit 1); a write with no answer is unknown
      (exit 3): re-read with a dry run of the same rollback.
+
+## Checks from operating examples
+
+Prioritize review for fields where call-based extraction can mistake a possibility for a commitment, especially amount and expected close date. Preserve the evidence and approval before applying an update. Measure accepted and corrected proposals by field and send recurring errors to a review queue.
+
+For consequential updates, check recorded evidence, reviewer authority and rollback before a write. Track approval and correction by field and escalate recurring errors. This is a local application of NIST AI RMF principles.
 
 ## Outputs
 

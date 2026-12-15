@@ -4,8 +4,9 @@ title: "Revenue forecasting"
 description: "How a company predicts what it will close and earn this period: roll-up, forecast categories and their rules, the models (stage-weighted, category-weighted, historical, consumption, renewal and expansion), and how forecast accuracy is measured."
 status: stable
 tags: [connective, sales, forecasting]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: gitlab-rhythm, resource: /sources/gitlab-commercial-manager-operating-rhythm.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: sfforecast, resource: /sources/salesforce-forecasting-elements.md }
@@ -109,6 +110,20 @@ From the maintainer's interviews.[^operator]
   - **Best case:** qualified, with pain, budget and a champion known; technical fit under way; a plausible date; one or two gaps left. Expect roughly 40–60% to close.
 - **Accuracy:** forecast error = |actual − forecast| ÷ actual, tracked separately for commit and best case, aiming for within about 5–10% of the commit set at the start of the quarter.
 - **Renewals, expansion and consumption:** CSMs made the call every two weeks from health scores and client contact, ahead of end-of-quarter business reviews. The head of customer success and RevOps then adjusted it with product usage data and their own judgement.
+
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Forecast review in the system sellers use
+
+**Situation.** In one subscription business, the forecast application and CRM disagreed and the forecast application saw little use. In a separate sales organization, stale opportunities survived in Finance’s forecast after Sales cleaned its pipeline.[^operator]
+
+**Operating change.** RevOps built a forecasting view in the CRM with amount, expected close date and category. Managers reviewed movements and reasons weekly and could override the category and date. In the separate organization, RevOps reconciled the cleaned pipeline to Finance’s forecast so Finance could review corrections and Sales could respond to the resulting gap to target.[^operator]
+
+**Observed result.** The first team tracked category coverage and forecast accuracy, both reported as improving over time.[^operator]
+
+**Check to apply.** Preserve rep and manager snapshots, override reasons, target period and cutoff. Compare the forecast with the corresponding actual and track missing categories separately. Trace unreconciled entries to the forecast owner before publishing.
 
 ## How it works
 
@@ -220,6 +235,12 @@ Segments with no source at all were dropped; cells marked unsourced are reasonin
 | [Seat subscription](../segments/seat-subscription.md) | standard weekly roll-up[^unsourced] | category-weighted bookings plus a renewal forecast[^churnzero] | standard categories[^sfforecast] | bookings error and gross retention forecast error[^churnzero] |
 | [Sensitive data](../segments/sensitive-data.md) | security and legal review status in the call[^unsourced] | standard | commit needs reviews started[^operator] | pushes from late reviews tracked[^unsourced] |
 
+### Public comparison: GitLab’s in-quarter forecast and out-quarter pipeline reviews
+
+GitLab’s commercial managers review Commit and Best Case weekly and use separate out-quarter discussions for coverage and pipeline gaps.[^gitlab-rhythm]
+
+**Check to apply.** Check whether the weekly forecast reconciles to a locked cutoff, and capture a different set of actions for future-quarter pipeline creation. Avoid importing coverage thresholds as benchmarks.
+
 ## Metrics
 
 - [Forecast accuracy](../metrics/forecast-accuracy.md): how far each forecast was from the result.
@@ -286,7 +307,7 @@ Segments with no source at all were dropped; cells marked unsourced are reasonin
 - **To move:** one vendor's 82% gross retention figure belongs on [Gross revenue retention](../metrics/gross-revenue-retention.md).
 - **Not yet interviewed:** which forecast models the operator compared, and how far off they were.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^sfforecast]: Salesforce Help, "Salesforce forecasting elements", undated.
 [^sfth]: Salesforce Trailhead, "Configure sales forecasting in Salesforce", undated.
@@ -333,3 +354,5 @@ Segments with no source at all were dropped; cells marked unsourced are reasonin
 [^iconiqorg]: ICONIQ, "Building the modern GTM org", survey of 150+ GTM leaders, 2026 (investor survey).
 [^echai]: eChai, "How do the best companies pay reps in a hybrid or product-led motion", undated.
 [^guidewire]: Guidewire Software, 10-K for fiscal 2023.
+
+[^gitlab-rhythm]: GitLab Handbook, Commercial Sales Manager Operating Rhythm.

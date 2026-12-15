@@ -124,6 +124,7 @@ These outbound handoffs are the loop that closes the revenue engine: renewals an
 
 ## Go deeper
 
+- **Additional cases.** [Gainsight: Retrospective renewal signal analysis](../cases/public-gainsight-renewal-signals.md), [Output: Subscription pause and failed-payment dunning](../cases/public-output-pause-and-dunning.md).
 - **Templates:** [Renewal playbook and churn reason codes](../templates/renewal-playbook-and-churn-codes.md), [Customer health score spec](../templates/customer-health-score-spec.md), [Opportunity stage definitions](../templates/opportunity-stage-definitions.md) (renewal and expansion tables), [Revenue metrics in SQL](../templates/revenue-metrics-sql.md) (GRR, NRR, logo churn).
 - **Cases:** [Renewals created at close, with churn coded](../cases/operator-renewal-at-close-and-churn-coding.md), [Prepaid credits, burn-down and early renewal](../cases/operator-usage-credits-and-early-renewal.md), [Snowflake's consumption model](../cases/public-snowflake-consumption-model.md), [Datadog's land-and-expand model](../cases/public-datadog-land-and-expand.md), [MongoDB's usage comp](../cases/public-mongodb-usage-comp.md).
 - **Roles:** [Customer success operations](../roles/customer-success-operations.md), [RevOps leader](../roles/revops-leader.md), [Compensation analyst](../roles/compensation-analyst.md), [Data scientist](../roles/data-scientist.md).

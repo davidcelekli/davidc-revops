@@ -278,13 +278,17 @@ def read_table(path, kind):
 
 NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
-ISO_TIME = re.compile(r"^(\d{4}-\d{2}-\d{2})[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?$", re.I)
+CLOCK = r"[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?$"
+ISO_TIME = re.compile(r"^(\d{4}-\d{2}-\d{2})" + CLOCK, re.I)
+LOCAL_TIME = re.compile(r"^(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})" + CLOCK, re.I)
 
 
 def day_first_for(values):
     day_ev = month_ev = False
     for v in values:
-        m = NUMERIC_DATE.match(str(v).strip())
+        value = str(v).strip()
+        timestamp = LOCAL_TIME.match(value)
+        m = NUMERIC_DATE.match(timestamp.group(1) if timestamp else value)
         if m:
             day_ev |= int(m.group(1)) > 12
             month_ev |= int(m.group(2)) > 12
@@ -298,10 +302,13 @@ def to_moment(v, offset_hours=0, day_first=False):
     s = str(v or "").strip()
     if not s:
         return None
-    m = ISO_TIME.match(s)
+    m = ISO_TIME.match(s) or LOCAL_TIME.match(s)
     if m:
+        day = to_date(m.group(1), day_first)
+        if day is None:
+            return None
         try:
-            base = dt.datetime.fromisoformat(f"{m.group(1)}T{int(m.group(2)):02d}:{m.group(3)}:{m.group(4) or '00'}")
+            base = dt.datetime.combine(day, dt.time(int(m.group(2)), int(m.group(3)), int(m.group(4) or 0)))
         except ValueError:
             return None
         z = m.group(5)
@@ -323,8 +330,8 @@ def to_date(v, day_first=False, offset_hours=0):
     s = str(v or "").strip()
     if not s:
         return None
-    if ISO_TIME.match(s):
-        m = to_moment(s, offset_hours)
+    if ISO_TIME.match(s) or LOCAL_TIME.match(s):
+        m = to_moment(s, offset_hours, day_first)
         return m.date() if m else None
     if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
         try:

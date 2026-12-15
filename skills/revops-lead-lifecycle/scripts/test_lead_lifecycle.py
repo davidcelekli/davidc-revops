@@ -256,6 +256,15 @@ class Config(unittest.TestCase):
 # ---------------------------------------------------------------- metrics on small files
 
 class Metrics(Tmp):
+    def test_timing_cites_the_physical_row_for_a_duplicate_lead_id(self):
+        _, findings, _ = self.go([
+            ok_lead(1, hand_raise="yes"),
+            ok_lead(2, lead_id="L1", hand_raise="yes", assigned_at="2026-06-01 10:25"),
+        ])
+        slow = [row for row in findings if row["check"] == "slow_assignment"]
+        self.assertEqual(len(slow), 1)
+        self.assertIn("leads.csv row 3", slow[0]["evidence"])
+
     def test_queue_and_inactive_owners_are_unassigned_not_fast(self):
         s, f, out = self.go([ok_lead(1), ok_lead(2, owner="Queue"), ok_lead(3, owner="Gone", accepted_at="",
                                                                              sql_at="", disposition="", disposition_at="")])

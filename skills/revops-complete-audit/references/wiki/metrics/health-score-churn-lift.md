@@ -60,10 +60,12 @@ This is the wiki's working definition:[^unsourced]
   can't be tested later.[^hackernoon]
 - Place each renewal by its due date, not its close date, so early and late renewals land in the
   right period.[^gainsight]
-- Calibrating means re-running the test with different inputs and weights and keeping the set that
-  best separates churned from renewed accounts; the operator's teams did this.[^operator] Models can
-  hold their accuracy for a while: in the tournament above they lost very little accuracy on data
-  compiled three months after calibration.[^neslin]
+- Tuning changes the inputs or weights using development data. Evaluate discrimination with lift or
+  AUC on later, undisturbed snapshots. Include cohort size, churn prevalence and the prediction
+  horizon. The wireless tournament assessed how performance carried forward to later data.[^operator][^neslin]
+- Assess probability calibration only if the model emits probabilities. In each fixed risk band and
+  at the same renewal horizon, compare the mean predicted probability with observed churn. For a
+  red/amber/green score, report observed rates by band and show counts and unknown scores.[^unsourced]
 
 ## Benchmarks
 
@@ -72,14 +74,16 @@ No published benchmark for lift was found.
 | Cohort | Value | Date and sample | Source | Evidence type |
 |---|---|---|---|---|
 | One European B2B software vendor, annual subscriptions | Adding product usage raised a churn model's AUC only from 0.592 to 0.604 | 2026, 3,959 subscriptions | Sanchez Ramirez[^thesis] | research |
-| Simulated B2B accounts | Composite health score AUC 0.556; usage trend 0.643; one-line usage-drop rule 0.589; ticket count 0.434 (wrong direction); about 0.7 or more called useful | 2026, simulated, illustrative | Hackernoon[^hackernoon] | practitioner |
+| Simulated B2B accounts | Composite health score AUC 0.556; usage trend 0.643; one-line usage-drop rule 0.589; ticket count 0.434 | 2026, simulation only | Hackernoon[^hackernoon] | practitioner |
 | Wireless-carrier churn tournament | Accuracy differences changed campaign profit by hundreds of thousands of dollars; little accuracy lost three months after calibration | 2006, B2C, academic and practitioner entries | Neslin et al.[^neslin] | research |
 | Two public company scores | Weights published (product use 50% at one; engagement about 0.6 and stickiness about 0.4 at another), no evidence of prediction | Undated handbooks | GitLab, PostHog[^glhealth][^phhealth] | company |
 
 ## What good looks like
 
 - Snapshots are stored, and lift is reported at least yearly with missed churn and false alarms.[^operator]
-- The score beats a one-line usage-drop rule on point-in-time snapshots, and reaches an AUC of about 0.7 or more, the practitioner bar.[^hackernoon]
+- Compare the score to a simple rule on the same point-in-time snapshots. Set an action threshold
+  using the number of accounts the team can handle, the cost of false alarms and the harm of missed
+  churn. A single AUC value cannot fix that trade-off.[^hackernoon][^ascarza]
 - Weights change only after a test against churn shows a better set.[^operator]
 - Playbooks are judged separately from the score, by a holdout: the riskiest accounts are not necessarily the ones a save play helps most, and targeting by predicted response beat targeting by risk in field experiments.[^ascarza]
 - Where revenue follows usage, usage trend is the first input to test; Datadog ties its retention to usage growth at existing customers.[^ddog10k]

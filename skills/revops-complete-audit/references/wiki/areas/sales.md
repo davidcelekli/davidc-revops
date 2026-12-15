@@ -4,8 +4,9 @@ title: "Sales"
 description: "Running qualified opportunities to signature: deal execution, the technical sale, seller roles, motion and sourcing, consumption and expansion deals, and founder-led sales."
 status: stable
 tags: [funnel-area, sales]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: gitlab-stage, resource: /sources/gitlab-handbook-gtm-stages.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: ebsta25, resource: /sources/ebsta-pavilion-2025.md }
@@ -113,6 +114,20 @@ This area hasn't had its own operator interview yet. From the maintainer's inter
 - **Credit at a usage-priced company:** new business and upsell were credited on the full amount, renewals only on the increase, and automatic renewals not at all.
 - **Enterprise reps** carried more open deals so a slipping deal could be replaced.
 
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Deal qualification as coaching and buyer enablement
+
+**Situation.** At an infrastructure software vendor, managers needed better evidence about buyer value, the people involved and how a decision would be made.[^operator]
+
+**Operating change.** Sales Ops and Enablement created stage-appropriate MEDDIC prompts in CRM and trained reps to use them for coaching. The information fed a tailored value presentation that the buyer champion could share internally. The decision process informed expected close dates.[^operator]
+
+**Observed result.** Win rates and sales cycles were compared before and after the combined workflow and training rollout, including year-over-year and rep views. Those comparisons did not isolate the effect of individual changes.[^operator]
+
+**Check to apply.** Audit whether an entry captures buyer evidence rather than a completed field. Compare similarly mature cohorts by segment, rep and period. Where coaching is the objective, treat unknown information as a follow-up instead of making every field a stage gate.
+
 ## What good looks like by segment
 
 | Segment | What changes | What good looks like | Warning sign |
@@ -130,6 +145,12 @@ This area hasn't had its own operator interview yet. From the maintainer's inter
 | [Complex deal](../segments/complex-deal.md) | Many products, approvers and technical risk.[^rippling] | Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[^rippling] | Generalist reps pitching dozens of products badly.[^rippling] |
 | [Services-heavy](../segments/services-heavy.md) | Deployment work is part of winning.[^a16zfde] | Deployment staff measured on reaching production and a business metric, as at OpenAI.[^tnw] | Services given free with no gross-margin tracking.[^a16zfde] |
 | [Partner channel](../segments/partner-channel.md) | Partners source and co-sell.[^ebstagtm] | Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[^ebstagtm] | Partner deals invisible in the CRM.[^unsourced] |
+
+### Public comparison: MEDDIC coaching versus GitLab’s stage criteria
+
+GitLab’s public sales process includes MEDDPPICC and explicit stage criteria. This provides a different use of qualification from the operator’s coaching-led case.[^gitlab-stage]
+
+**Check to apply.** Decide which facts must be present for a costly handoff and which guide coaching. When a requirement affects advancement, tell the seller what evidence is missing and who can approve an exception.
 
 ## Practices
 
@@ -373,7 +394,7 @@ Before product-market fit, selling is a founder's job, a different job from sale
 - No named-company figures on demo-to-close or POC success rates; trial conversion comes from investor surveys.[^iconiq26][^iconiq25]
 - Several handoff service levels and owners are still unsourced, and the operator hasn't been interviewed on sales itself.
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^ebsta25]: Ebsta and Pavilion, GTM Benchmarks 2025, 655,000 opportunities worth $48B plus 2,000+ sales leaders surveyed, mostly 2024 data (vendor; correlational).
 [^ebstagtm]: Ebsta and Pavilion, GTM Benchmarks 2025, same report, 655,000 opportunities across 387 companies (vendor; relative percentages).
@@ -422,3 +443,5 @@ Before product-market fit, selling is a founder's job, a different job from sale
 [^sfagent]: Salesforce, "What we learned from our first year using Agentforce", 2025-09-18 (company, own use).
 [^bvp]: Bessemer Venture Partners, State of AI 2025, 20 high-growth AI startups, 2025-08-13 (investor).
 [^frdegnan]: First Round, "Snowflake's first sales hire on scaling from $0 to $3.5B", with Chris Degnan, 2026-02-26 (self-reported).
+
+[^gitlab-stage]: GitLab Handbook, sales stages and go-to-market resources.

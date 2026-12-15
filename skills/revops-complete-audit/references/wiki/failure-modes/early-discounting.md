@@ -36,6 +36,8 @@ A rep mentions or offers a discount early, to create urgency or answer a price q
 
 Ask SAL-Q03. Compare the stage at which discount was first recorded or requested with win rate and final discount.[^ebsta24]
 
+Join each quote version to the stage at its timestamp and the approval record. A convenience sample mixing stages or multiple versions per deal can flag exceptions. It cannot establish a Discovery-only baseline or show that discounts lacked approval. For a deal-level rate, use distinct eligible deals quoted in the stage during the window and count deals with a verified discretionary discount once. Report approval exceptions and unavailable approval records separately.[^unsourced]
+
 ## Fix
 
 - Lock discount fields and approval requests until the negotiation stage.[^ebsta24]

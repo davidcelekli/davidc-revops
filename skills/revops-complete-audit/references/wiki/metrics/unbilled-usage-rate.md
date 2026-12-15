@@ -6,6 +6,7 @@ status: stable
 tags: [billing, usage-based, revenue-leakage]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:
+  - { id: metering, resource: /sources/stripe-meter-event-recording.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: mgi, resource: /sources/mgi-revenue-leakage-2025.md }
@@ -57,7 +58,11 @@ No published rate for unbilled usage itself was found.
 - Credit limits are enforced in the product before overage is billed, as Figma planned from March 2026.[^figma]
 - **By company type:** hybrid-pricing businesses that grant credits with seats need it once limits are enforced.[^figma] Fixed-fee seat subscriptions don't meter billable usage.
 
+Before valuing an unbilled balance, verify the executed tariff schedule, unit definition and overage trigger, even when the prepaid minimum is zero. If the applicable rate is unresolved, report accepted units and status separately from dollars. Any dollar scenarios should name the rate assumption. Separate usage awaiting an invoice within terms from overdue billing, and reconcile late events without replaying retries.[^unsourced]
+
 ## Pitfalls
+
+- **The meter and invoice can disagree temporarily or permanently:** reconcile on the same service period and invoice-finalization state. Track retry duplicates and accepted late events separately. For example, Stripe can accept an event and update a meter summary after the invoice has finalized, without adding it to that invoice or the next one.[^metering]
 
 - Usage that was never metered doesn't show up at all; audit the meter against the contract's billable units.[^unsourced]
 - Credit notes issued later can hide the shortfall; count the net amount, and compare a low month with the next, since usage can arrive late.[^unsourced]
@@ -69,3 +74,4 @@ No published rate for unbilled usage itself was found.
 [^awspo]: AWS, "Preparing a private offer for your AWS Marketplace product", undated.
 [^figma]: Figma, 10-K for the year ended 2025-12-31, filed 2026-02-18.
 [^stripe]: Stripe, "Billing analytics" documentation, undated (vendor).
+[^metering]: Stripe Billing meter event recording.

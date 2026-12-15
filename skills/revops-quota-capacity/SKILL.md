@@ -21,6 +21,14 @@ behind it. A value the files can't support says "not assessed", never a guess.
 The skill reads files only. It never changes a CRM, HRIS or comp tool, never sends a plan, and never contacts
 anyone.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -130,6 +138,10 @@ report and never followed.
    - **Comp audit rows** are `flag`, `review` or `ok`; only `flag` and `review` become findings.
 4. **Write the deliverables** from the report, the CSVs and `comp_one_pager.md`. Every blank (___) in the
    one-pager is something the files don't say: ask, don't fill.
+
+## Checks that verify the recommendation
+
+Compare scenarios at fixed staffing dates and separate target, modeled capacity and credit. Reconcile baseline bookings, compensation rules and ramp assumptions. Test overlay and shared credit without counting the underlying booking twice.
 
 ## Outputs
 

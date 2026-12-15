@@ -14,6 +14,14 @@ billing system, and never contacts a customer. **It isn't legal, tax or accounti
 every exception is "possible" until finance confirms it, and revenue recognition (ASC 606),
 contract interpretation and any re-billing belong to the client's controller, auditor or lawyer.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -192,6 +200,16 @@ Named Accounts all work as they are.
    one-off discounts.
 6. **Write the recommendations** (format below) from the report's candidates plus what you found
    in step 4.
+
+## Checks before a decision
+
+For a disputed stage gate, join timestamped quote versions to stage history and approvals. Treat mixed-stage samples as exceptions to investigate. Baseline on distinct eligible deals quoted in the stage and keep missing approvals separate from verified violations. Name who can supply approval history, by when, and who can resolve an exception if the record is missing.
+
+## Checks from operating examples
+
+Keep commercial and technical approvals distinct when their decision makers differ. Provide a case record with request scope, missing input, responsible reviewer and release condition. Test a quote that needs both approvals, an amended quote, and a standard agreement that should move without escalation.
+
+Check control operation separately from control design. Sample complete intake, valid approval at the right quote version, and disposition of exceptions. Pair shorter review time with downstream rejection and missed-deadline rates.
 
 ## Outputs
 

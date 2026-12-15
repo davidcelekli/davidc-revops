@@ -452,6 +452,10 @@ Only segments where handoffs really differ and a source or the operator says so.
 | [Services-heavy](../segments/services-heavy.md) | delivery receives scope and promises[^gltransition] | services scope in the handoff record; implementation staff aligned with AEs but not on quota[^gltransition][^a16zfde] | delivery starts without agreed scope[^gltransition] |
 | [Data product](../segments/data-product.md) | delivery needs data parameters[^operator] | data slice, fields, frequency and method in the closed-won record[^operator] | the customer repeats themselves to delivery[^murphy] |
 
+For a handoff that blocks an approval, record the sending role, the artifact and deadline, and the
+receiving role's decision if it arrives late or incomplete. When the organization has no named
+owner, the current decision maker assigns one before the deadline.[^unsourced]
+
 ## Metrics
 
 - [SLA compliance rate](../metrics/sla-compliance-rate.md): the share of handoffs acted on within target, across all teams; owned here.

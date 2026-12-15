@@ -4,8 +4,10 @@ title: "Renewals and expansion"
 description: "Renewing contracts on time and growing accounts through upsell and cross-sell."
 status: stable
 tags: [funnel-area, renewals, expansion, retention, customer-success]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
+  - { id: gneiting-raftery-proper-scores, resource: /sources/gneiting-raftery-proper-scores.md }
+  - { id: gitlab-renewal, resource: /sources/gitlab-csm-renewals.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: glrenew, resource: /sources/gitlab-csm-renewals.md }
@@ -139,6 +141,18 @@ Only segments where practice really differs. Retention benchmarks by segment are
 | [Usage-based](../segments/usage-based.md), [Hybrid pricing](../segments/hybrid-pricing.md), [API product](../segments/api-product.md) | Customers control when they consume.[^snowflake] | Commitment burn is tracked; fast burn opens an early renewal.[^operator] | Rollover terms make renewal quotas unreachable, as at early Snowflake.[^degnan] |
 | [Seat subscription](../segments/seat-subscription.md) | Renewal turns on seats and tier.[^glcommercial] | Licence use reviewed at day 270, before the quote.[^glcommercial] | Paid seats unused until cut at renewal.[^unsourced] |
 | [Partner channel](../segments/partner-channel.md), [Marketplace](../segments/marketplace.md) | The partner or marketplace may hold the renewal.[^unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[^cflt] | These renewals appear in the CRM with the same outcomes as direct ones.[^unsourced] | Marketplace churn missing from retention reports.[^unsourced] |
+
+### Public comparison: GitLab’s renewal planning prompts
+
+GitLab documents a planning prompt before renewal and a separate customer contact milestone for renewals managers where involved.[^gitlab-renewal]
+
+**Check to apply.** Anchor reminders to the earliest material contract or customer deadline. Review actions completed by each deadline, including missing decisions, and verify who owns the handoff.
+
+### Proper scoring rules and the Brier score
+
+Proper scores evaluate probability predictions against outcomes. The Brier loss for a binary event is the squared difference between predicted probability and the outcome indicator.[^gneiting-raftery-proper-scores] Predictive quality does not establish which intervention caused an outcome. A heuristic tier is not a numeric probability.[^gneiting-raftery-proper-scores]
+
+**How to apply it.** Score probabilities captured before the intervention on later, mature cohorts. Compare Brier loss with a base-rate forecast, report coverage and show observed renewal frequency per probability band. Test targeted outreach separately.
 
 ## Practices
 
@@ -527,3 +541,7 @@ The inbound handoff (closed won → renewal opportunity) is CWH-H06 on [Closed-w
 [^figma]: Figma, 10-K for 2025, filed 2026-02-18.
 [^keybanc]: SaaStr, "KeyBanc's 2026 AI x Software Survey", 2026-11-19 (secondary summary).
 [^a16zret]: Andreessen Horowitz, "AI retention benchmarks", 2025-09-10.
+
+[^gitlab-renewal]: GitLab Handbook, CSM renewals.
+
+[^gneiting-raftery-proper-scores]: Gneiting and Raftery’s Journal of the American Statistical Association paper.

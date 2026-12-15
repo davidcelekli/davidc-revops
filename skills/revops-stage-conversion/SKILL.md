@@ -13,6 +13,14 @@ don't look better for it.
 
 The skill reads files only. It never edits the CRM, never moves a deal, and never contacts anyone.
 
+## Evidence check
+
+Start with the client's records and applicable RevOps references. Identify which missing fact could
+change the recommendation. Use web research only for a material coverage gap, information that
+must be current, or independent verification of a material claim a public source can adjudicate.
+Use the client records to reconcile internal disagreements. Search with non-identifying terms,
+cite the primary source when available, and separate public findings from client evidence.
+
 ## When to use / when not
 
 | Situation | Use |
@@ -142,6 +150,10 @@ never acted on.
    - Scope: each section says under its heading which deals it reads. The closed-window sections and the
      timelines (every deal up to as-of) count different populations; don't compare their counts.
 4. **Write the deliverables** from the report and CSVs.
+
+## Checks that verify the recommendation
+
+Compare stage movement using a shared as-of date and mature entry cohorts. Separate skips, reversals, duplicates and unresolved open deals from observed exits. Look for a change in recording practice before assigning a conversion shift to rep behavior.
 
 ## Outputs
 

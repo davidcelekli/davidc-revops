@@ -41,6 +41,10 @@ How many months of gross profit from newly acquired revenue it takes to pay back
 - **Excluded:** services revenue, by using recurring revenue and subscription gross margin.[^bmkr]
 - The versions differ in their revenue term (new MRR, new-customer ARR or net new ARR), so state which is used.
 
+### Observed cohort payback
+
+To verify when costs were actually recovered, track cumulative gross profit from the acquired customer cohort against the attributable sales and marketing cost of that cohort. Observed payback is the first age when the cumulative amount reaches that cost. A cost divided by one month's gross profit is a run-rate estimate whose interpretation depends on a steady gross-profit assumption. Use the same cohort entry event, cost allocation, and observation age in both periods. Document launch PR and shared-cost treatment, report linkage and outcome coverage, and mark recovery unobserved if the cohort is immature or has yet to break even. These rules follow from how the recovery calculation is defined.
+
 ## When and how it is measured
 
 Quarterly, usually on the P&L and cash slide because it needs P&L inputs.[^kboard] By segment as well as overall.[^bvp100]

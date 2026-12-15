@@ -134,7 +134,7 @@ and no annual value) and month:
 
 - **Value drawn** = units x `unit_rate`. With a commitment, value is drawn against it within the
   commitment period (the term, each contract year, or each month); value above what is left is
-  converted back to units and billed at `overage_rate`. Pay as you go (no commitment): every unit at
+  converted back to units and billed at `overage_rate`. A blank or zero commitment is pay as you go: every unit at
   `unit_rate` (else `overage_rate`). The commitment-plus-overage structure, overage monthly in arrears,
   is Datadog's [filing]; prepaid credits and dollar commitments with an overage rate are the operator's
   [operator]. Minimums that reset monthly or annually change the accounting [research: Deloitte 2019],

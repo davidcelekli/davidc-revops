@@ -148,6 +148,14 @@ class Bundle(unittest.TestCase):
         self.assertTrue(any(m.startswith("out of date") for m in errs))
         self.assertEqual(wg.main(["check", "--root", self.root]), 1)
 
+    def test_check_fails_on_invalid_content_even_after_graph_rebuild(self):
+        self.good_bundle()
+        self.put("metrics/invalid.md", page("type: Metric\ntitle: Invalid", "## Definition\nMissing sections.\n"))
+        errs = self.errors()
+        self.assertTrue(any("headings must be exactly" in msg for msg in errs))
+        self.assertFalse(any(msg.startswith("out of date") for msg in errs))
+        self.assertEqual(wg.main(["check", "--root", self.root]), 1)
+
     def test_unsourced_claims_go_to_backlog_not_errors(self):
         self.good_bundle()
         self.put("metrics/m2.md", page(

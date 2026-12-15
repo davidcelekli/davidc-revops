@@ -6,6 +6,8 @@ status: stable
 tags: [segment, complexity]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:
+  - { id: gao, resource: /sources/gao-budget-uncertainty-2017.md }
+  - { id: farqty, resource: /sources/far-indefinite-quantity.md }
   - { id: gitlab, resource: /sources/gitlab-handbook-gtm-stages.md }
   - { id: gitwin, resource: /sources/gitlab-technical-win.md }
   - { id: naase, resource: /sources/naase-se-signals-2025.md }
@@ -74,6 +76,8 @@ Working definition: a purchase is complex when several people on the buyer's sid
 
 ## What good looks like
 
+- **Qualify public-sector milestones separately:** record buyer fiscal period, funding evidence, solicitation, award or funded order, delivery and acceptance. For a US federal indefinite-quantity vehicle, carry the award, guaranteed minimum, ceiling and actual orders as distinct fields. A ceiling measures ordering capacity. Funded orders support a forecast. GAO documented contract delays under continuing resolutions at selected agencies. Confirm the buyer's actual calendar and funding process before projecting a slip.[^gao][^farqty]
+
 - **Leads:** opportunities are tracked by buying group, not by single lead.[^fwaterfall]
 - **Pipeline:** stages have buyer-verified exits and a technical win before the commercial close.[^gitlab][^gitwin] The close plan lists legal, security and procurement steps.[^operator]
 - **Coverage and win/loss:** coverage is viewed over two quarters, with fewer open deals per rep.[^sloft][^kenough] "No decision" is tracked as its own loss reason, and losses are studied in human interviews.[^jolt][^klue]
@@ -120,3 +124,5 @@ Working definition: a purchase is complex when several people on the buyer's sid
 [^fbuying]: Forrester, "The state of business buying", survey, 2026-01-21.
 [^degnan]: First Round, interview with Chris Degnan on scaling Snowflake's sales, 2026-02-26.
 [^consensus]: Consensus, "2026 Sales engineering compensation and workload report", vendor survey, 2026-04-29.
+[^gao]: GAO testimony on budget uncertainty and spending timing.
+[^farqty]: Federal Acquisition Regulation 16.504 on indefinite-quantity contracts.

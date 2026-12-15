@@ -48,6 +48,8 @@ and misses. The targets themselves are on [Handoffs](../connective/handoffs.md#s
 - **Goal:** below 100%. One company aims for 95% achievement on support first response, so some
   breaches are expected.[^glattn]
 
+For a weekly review, include only eligible items whose deadlines fell in the period. An unanswered item with an elapsed deadline is a miss. An item with a future deadline is pending. Validate the stop event against the governing policy by tier before classifying a breach. If the policy does not say whether automated acknowledgement counts, show both elapsed times and request clarification from the policy owner.[^unsourced]
+
 ## When and how it is measured
 
 From timestamps on the record: lead assignment and first activity, case or approval steps, kickoff

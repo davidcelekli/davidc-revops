@@ -4,7 +4,7 @@ title: "Closed-won handoff"
 description: "Turning a signed deal into a checked booking, a provisioned product, a billing schedule, revenue-recognition inputs and a customer kickoff without losing context."
 status: stable
 tags: [funnel-area, handoff, order-management, provisioning, billing, revenue-recognition]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -93,6 +93,20 @@ From the maintainer's interviews, generalised:[^operator]
 - **Commercial terms that set up billing:** payment terms of net 30, 60 or 90 days; billing annually upfront, quarterly or monthly; ramped multi-year deals; contracts that renewed automatically with a percentage uplift.[^operator]
 - **Usage terms that set up provisioning and billing:** prepaid credits quoted as credits per year × list price × (1 − discount), with overage priced roughly 40–50% above the committed credit price; or a yearly dollar commitment drawn down across products and credits.[^operator]
 - **The chain to audit:** closed won → booking checked → provisioned → billed → revenue recognised → onboarded. Each link has an owner and a check. The operator's answers cover the provisioning and billing links;[^operator] the full chain is the wiki's framing.[^unsourced]
+
+### Anonymised interview cases
+
+These are firsthand operator accounts. The checks are suggested audit procedures.
+
+#### Signed order and delivery as separate gates
+
+**Situation.** A commercial analytics provider found signed agreements outside Closed Won and won records missing billing or contract information.[^operator]
+
+**Operating change.** Deal Desk checked the executed agreement, CRM fields and winning quote. Sellers fixed quote fields and RevOps corrected other CRM fields. The approved order triggered the product delivery handoff. The finance schedule workflow waited for delivery in this company’s process. RevOps reconciled the three systems weekly and assigned exceptions.[^operator]
+
+**Observed result.** Automation reduced manual Finance work and the operator reported a shorter close. The interview did not isolate the impact of individual changes.[^operator]
+
+**Check to apply.** Sample signed-but-open deals and approved-but-undelivered deals. Validate signer and billing details, term dates, payment cadence and line quantities as applicable. Check each downstream event has evidence and an owner for unresolved exceptions.
 
 ## What good looks like by segment
 
@@ -379,7 +393,7 @@ Each item's title gives its direction. Service levels are set on [Handoffs](../c
 - Marketplace and partner order flows rest on AWS and Microsoft documentation only.[^awspo][^macc]
 - The connected "good set-up" and the custom-product desk are operator experience only.[^operator]
 
-[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised. Includes the December 2026 follow-up interview.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^glorder]: GitLab Handbook, "Sales order processing", modified 2026-12-01.
 [^gldd]: GitLab Handbook, "Deal Desk", modified 2026-10-12.
