@@ -303,7 +303,7 @@ python3 tools/check_eval_data.py                                # the six-compan
 python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals   # the wiki eval set
 ```
 
-Last run, 11 December 2026 (Python 3.11, Node 24):
+Last updated 15 December 2026 (Python 3, Node 24):
 
 | Suite | Tests | Result |
 |---|---|---|
@@ -313,20 +313,20 @@ Last run, 11 December 2026 (Python 3.11, Node 24):
 | revops-complete-audit | 79 | pass |
 | revops-contract-extract (Node) | 294 | pass |
 | revops-cpq (Node) | 182 | pass |
-| revops-crm-data-audit | 277 | pass |
+| revops-crm-data-audit | 279 | pass |
 | revops-dashboards | 374 | pass |
-| revops-deal-desk | 245 | pass |
-| revops-icp-scoring | 128 | pass |
+| revops-deal-desk | 247 | pass |
+| revops-icp-scoring | 130 | pass |
 | revops-lead-lifecycle | 107 | pass |
 | revops-marketing-performance | 98 | pass |
 | revops-onboarding-support | 98 | pass |
 | revops-pipeline-health-forecast | 236 | pass |
 | revops-quota-capacity | 95 | pass |
 | revops-renewals | 207 | pass |
-| revops-stage-conversion | 130 | pass |
+| revops-stage-conversion | 133 | pass |
 | revops-territories | 179 | pass |
 | revops-win-loss | 94 | pass |
-| **all skills** | **3,308** | **pass** |
+| **all skills** | **3,317** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `bench/tests` | 276 | pass |
