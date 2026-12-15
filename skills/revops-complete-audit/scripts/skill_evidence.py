@@ -40,6 +40,7 @@ RUNS_DIR = "skill-runs"
 DEFAULT_TIMEOUT = 300
 MAX_CITED_ROWS = 5
 PLACEHOLDER_RE = re.compile(r"\{([a-z_]+)\}")
+FILTER_PART_RE = re.compile(r"^([^[\]]+)\[([^=\]]+)=([^\]]+)\]$")
 
 
 def load_registry(path=DEFAULT_REGISTRY):
@@ -239,7 +240,17 @@ def _match(value, want):
 def _json_get(obj, path):
     cur = obj
     for part in path.split(".") if path else []:
-        if isinstance(cur, dict) and part in cur:
+        m = FILTER_PART_RE.match(part)
+        if m:
+            key, fld, want = m.groups()
+            if not isinstance(cur, dict) or key not in cur or not isinstance(cur[key], list):
+                return None, False
+            hit = next((item for item in cur[key]
+                        if isinstance(item, dict) and str(item.get(fld)) == want), None)
+            if hit is None:
+                return None, False
+            cur = hit
+        elif isinstance(cur, dict) and part in cur:
             cur = cur[part]
         elif isinstance(cur, list) and re.fullmatch(r"\d+", part) and int(part) < len(cur):
             cur = cur[int(part)]
@@ -310,11 +321,16 @@ def check_ran(folder, entry, cache):
     if not os.path.isfile(path):
         return False
     if ran["kind"] == "csv":
-        # ran = at least one row was judged, and no row of the file says "not assessed"
+        # ran = at least one matching row was judged, and none of the matched rows says "not assessed"
         hits, ok = locate(folder, ran, cache)
         rows = cache.get((path, True)) or []
-        partial = any(str(v).strip().lower().startswith("not assessed") for r in rows for v in r.values())
-        return ok and bool(hits) and not partial
+        matched = [rows[h["row"] - 1] for h in hits if isinstance(h.get("row"), int) and 1 <= h["row"] <= len(rows)]
+        col = ran.get("column")
+        if col:
+            partial = any(str(r.get(col, "")).strip().lower().startswith("not assessed") for r in matched)
+        else:
+            partial = any(str(v).strip().lower().startswith("not assessed") for r in matched for v in r.values())
+        return ok and bool(matched) and not partial
     try:
         data = cache.get((path, False))
         if data is None:
@@ -347,7 +363,9 @@ def collect(registry, evidence_dir, folder_for=None):
             total += len(hits)
             entries.append({"skill": s["name"], "check": c["check"], "hits": hits, "ran": ran,
                             "failure_modes": c["failure_modes"], "metrics": c.get("metrics", []),
-                            "questions": c.get("questions", [])})
+                            "questions": c.get("questions", []),
+                            "skip_condition_for": c.get("skip_condition_for", []),
+                            "skip_condition_when": c.get("skip_condition_when", "hit")})
         skills.append({"skill": s["name"], "output_dir": rel, "present": present,
                        "findings": total})
     return {"skills": skills, "entries": entries}
@@ -389,15 +407,19 @@ def answers_from_evidence(kit_questions, collected, asked=None):
             unchecked = sorted(set(listen) - checked)
             if unchecked:
                 parts.append("not checked by the data: %s (confirm in the interview)" % ", ".join(unchecked))
+            skip_met = any(qid in e.get("skip_condition_for", []) and e.get("skip_condition_when", "hit") == "hit"
+                           for e in hit)
             answers[qid] = {"answer": "From the data: " + "; ".join(parts) + ".",
-                            "heard": heard, "skip_condition_met": False,
+                            "heard": heard, "skip_condition_met": skip_met,
                             "evidence": "skill output: " + "; ".join(parts), "from_data": True}
             continue
         clean = {f for e in es if e["ran"] for f in e["failure_modes"]}
         if listen and set(listen) <= clean:
             names = sorted({"%s check %s" % (e["skill"], e["check"]) for e in es if e["ran"]})
+            skip_met = any(qid in e.get("skip_condition_for", []) and e.get("skip_condition_when", "hit") == "clean"
+                           for e in es if e["ran"])
             answers[qid] = {"answer": "From the data: %s ran and found nothing for %s." % (
-                "; ".join(names), ", ".join(sorted(listen))), "heard": [], "skip_condition_met": False,
+                "; ".join(names), ", ".join(sorted(listen))), "heard": [], "skip_condition_met": skip_met,
                 "evidence": "skill output: " + "; ".join(names), "from_data": True}
     return answers, coverage
 

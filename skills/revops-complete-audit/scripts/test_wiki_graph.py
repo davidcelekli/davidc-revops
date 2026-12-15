@@ -228,6 +228,24 @@ class Layers(Bundle):
         self.assertIn("Summary has 401 words", errs)
         self.assertIn("Summary may not contain [^unsourced]", errs)
 
+    def test_layer0_and_layer1_forbid_unsourced_anywhere(self):
+        self.good_bundle()
+        ovr_body = "".join("## %s\n\n%s\n\n" % (
+            h, "Claim.[^unsourced]" if h == "Stages" else "x") for h in wg.HEADINGS[wg.OVR])
+        self.put("overview.md", page(
+            "type: Overview\ntitle: Overview\nsources:\n"
+            '  - { id: unsourced, resource: "needs a source", x-revops-evidence: none }',
+            ovr_body + "[^unsourced]: needs a source\n"))
+        stg_body = "".join("## %s\n\n%s\n\n" % (
+            h, "Claim.[^unsourced]" if h == "What good looks like" else "Short.") for h in wg.HEADINGS[wg.STG])
+        self.put("stages/convert.md", page(
+            "type: Stage\ntitle: Convert\nx-revops-order: 1\nsources:\n"
+            '  - { id: unsourced, resource: "needs a source", x-revops-evidence: none }',
+            stg_body + "[^unsourced]: needs a source\n"))
+        errs = "\n".join(self.errors())
+        self.assertIn("Overview page (Layer 0) may not contain [^unsourced] claims", errs)
+        self.assertIn("Stage page (Layer 1) may not contain [^unsourced] claims", errs)
+
 
 class RealWiki(unittest.TestCase):
     def test_shipped_wiki_has_no_errors(self):

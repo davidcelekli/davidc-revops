@@ -256,7 +256,8 @@ Hand back the `audit/` folder and a short summary in chat:
      proves the fix, templates, cases, the failures it leads to and notes; every item cites its
      page path under `references/wiki/`;
    - a 30/60/90-day plan (pack default rule): baseline the signal metrics first; effort S in days
-     1–30 (at most 3), M in 31–60, L in 61–90; re-score and read the proof metrics at day 90;
+     1–30 (at most 3), M in 31–60, L in 61–90, with a fix moved later when the audit also found its
+     root cause and that comes first; re-score and read the proof metrics at day 90;
    - questions planned but not answered (not assessed, not healthy) and warnings.
 3. **Your summary**: at most 3 "first 30 days" actions, each with what, why (the answer or evidence
    that showed it), owner, effort, the metric that proves it, and the page. Policy changes (comp,

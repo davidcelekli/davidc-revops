@@ -5,9 +5,8 @@ description: "Layer 1 hub for contract to cash: the closed-won handoff, billing 
 status: stable
 x-revops-order: 3
 tags: [stage, closed-won, billing, finance, revenue-recognition]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-15T00:00:00Z" }
 sources:
-  - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: glkpi, resource: /sources/gitlab-deal-desk-kpis.md }
   - { id: mgi, resource: /sources/mgi-revenue-leakage-2025.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
@@ -65,7 +64,7 @@ The main failures are booked deals that differ from the contract, manual provisi
 
 ## What good looks like
 
-**The chain, for every company.** The chain is audited link by link: closed won, booking checked, provisioned, billed, revenue recognised, onboarded, each with an owner and a check; the operator's answers cover the provisioning and billing links,[^operator] and the full chain is the wiki's framing.[^unsourced] Finance gets what the five steps of IFRS 15 and ASC 606 need: the contract, each distinct promise, the price with its variable parts, and delivery dates.[^ifrs15] Whether renewal commissions match first-year ones sets how long the first commission is spread.[^trg57]
+**The chain, for every company.** Give each link after signature an owner and a check: order management checks the booking against the signed paper (GitLab targets 95% approved by finance without rejection),[^glkpi] the CRM passes provisioning and billing parameters downstream without manual retyping (operator practice; MGI Research names manual quote-to-contract and system handoffs as causes of revenue leakage),[^operator][^mgi] and finance gets what the five steps of IFRS 15 and ASC 606 need: the contract, each distinct promise, the price with its variable parts, and delivery dates.[^ifrs15] Whether renewal commissions match first-year ones sets how long the first commission is spread.[^trg57]
 
 **Early-stage companies.** ARR counts only recurring, live contracts; pilots, contracts with opt-outs and one-off fees are reported apart.[^fortune][^a16z16] In the SaaS era, 80–90% of signed-but-not-live ARR typically went live, per investors quoted by Fortune.[^fortune]
 
@@ -161,4 +160,3 @@ Each handoff is defined on the area page it leaves; [Handoffs](../connective/han
 [^forrester]: Forrester for Salesforce, "The Revenue Operations Maturity Index", 2021 (vendor-commissioned survey).
 [^iconiqorg]: ICONIQ, "The modern GTM organization", 2026 (survey of 150+ B2B software GTM leaders).
 [^okta]: Okta, 10-K for fiscal 2022, filed 2022-03.
-[^unsourced]: The maintainer's or the agent's reasoning; needs a source.

@@ -129,6 +129,54 @@ class Locate(unittest.TestCase):
         ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
         self.assertNotIn("BIL-Q02", ans)
 
+    def test_not_assessed_row_does_not_suppress_other_assessed_rows_in_same_csv(self):
+        d = os.path.join(self.tmp, "revops-quota-capacity")
+        write(os.path.join(d, "comp_audit.csv"),
+              "check,role,status,finding,evidence,source\n"
+              "credit:auto_renewal,AE,ok,,,\n"
+              "double_credit_measured,AE,not assessed,no bookings,,\n")
+        reg = {"skills": [{
+            "name": "revops-quota-capacity", "outputs": ["comp_audit.csv"],
+            "crosswalk": [
+                {"check": "credit:auto_renewal",
+                 "locate": {"file": "comp_audit.csv", "kind": "csv",
+                            "match": {"check": "credit:auto_renewal", "status": ["flag", "review"]}},
+                 "ran": {"file": "comp_audit.csv", "kind": "csv", "match": {"check": "credit:auto_renewal"}},
+                 "failure_modes": ["comp-pays-wrong-behaviour"], "questions": ["PLN-Q07"]},
+                {"check": "double_credit_measured",
+                 "locate": {"file": "comp_audit.csv", "kind": "csv",
+                            "match": {"check": "double_credit_measured", "status": ["flag", "review"]}},
+                 "ran": {"file": "comp_audit.csv", "kind": "csv", "match": {"check": "double_credit_measured"}},
+                 "failure_modes": ["comp-pays-wrong-behaviour"], "questions": ["PLN-Q10"]},
+            ]}], "interview_only": []}
+        c = se.collect(reg, self.tmp)
+        by_check = {e["check"]: e for e in c["entries"]}
+        self.assertTrue(by_check["credit:auto_renewal"]["ran"])
+        self.assertFalse(by_check["double_credit_measured"]["ran"])
+
+    def test_json_name_based_list_lookup_for_contract_extract(self):
+        d = os.path.join(self.tmp, "revops-contract-extract")
+        # Deliberately put non_standard_clauses at index 1 (not 20) to prove name-based lookup
+        write(os.path.join(d, "fields.json"), json.dumps({"fields": [
+            {"name": "customer_name", "status": "found", "matches": [{"value": "Acme"}]},
+            {"name": "non_standard_clauses", "status": "found", "matches": [{"phrase": "most favoured"}]},
+        ]}))
+        reg = {"skills": [{
+            "name": "revops-contract-extract", "outputs": ["fields.json"],
+            "crosswalk": [{
+                "check": "non_standard_clauses",
+                "locate": {"file": "fields.json", "kind": "json",
+                           "path": "fields[name=non_standard_clauses].matches"},
+                "ran": {"file": "fields.json", "kind": "json",
+                        "path": "fields[name=non_standard_clauses].status"},
+                "failure_modes": ["side-terms-outside-deal-desk"], "questions": ["DDK-Q03"]
+            }]}], "interview_only": []}
+        c = se.collect(reg, self.tmp)
+        e = c["entries"][0]
+        self.assertTrue(e["ran"])
+        self.assertEqual(len(e["hits"]), 1)
+        self.assertEqual(e["hits"][0]["row"], "$.fields[name=non_standard_clauses].matches")
+
     def test_not_clean_when_nothing_was_judged(self):
         self._billing("")
         ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
@@ -243,6 +291,49 @@ class BackwardCompatible(unittest.TestCase):
             self.assertIn("Skill evidence: revops-onboarding-support `revops-onboarding-support/findings.csv` row 1", md)
             self.assertIn("## Evidence from the other RevOps skills", md)
             self.assertIn("references/wiki/failure-modes/manual-provisioning-after-close.md", md)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_skill_evidence_not_dropped_when_finding_lacks_fix_lines(self):
+        report = {
+            "findings": [
+                {"rank": 1, "title": "First finding", "fix": [], "skill_evidence": [
+                    {"skill": "revops-test", "file": "revops-test/findings.csv", "check": "c1", "row": 1, "ref": "R1"}]},
+                {"rank": 2, "title": "Second finding", "fix": [{"text": "Do Y"}], "skill_evidence": []},
+            ]
+        }
+        base_md = (
+            "## Findings, ranked\n\n"
+            "### 1. First finding\n\nSeverity high.\n\n- Owner: RevOps\n\n"
+            "### 2. Second finding\n\nSeverity medium.\n\n- Fix: Do Y\n- Owner: Sales\n\n"
+            "## 30/60/90-day plan\n"
+        )
+        block = {"registry": "references/skill-registry.json", "skills": [], "interview_only": []}
+        out = run_audit.add_evidence_to_report_md(base_md, report, block)
+        pos1 = out.index("### 1. First finding")
+        pos2 = out.index("### 2. Second finding")
+        ev_pos = out.index("- Skill evidence: revops-test `revops-test/findings.csv` row 1 (R1) (check c1)")
+        self.assertGreater(ev_pos, pos1)
+        self.assertLess(ev_pos, pos2)
+
+    def test_plan_with_evidence_propagates_skip_if_cascade(self):
+        # tickets_without_account settles SUP-Q01 with skip_condition_met=True, which must cascade Skip if to SUP-Q03
+        tmp = tempfile.mkdtemp()
+        try:
+            ev = os.path.join(tmp, "ev")
+            write(os.path.join(ev, "revops-onboarding-support", "findings.csv"),
+                  "severity,code,subject\nmedium,tickets_without_account,all tickets\n")
+            write(os.path.join(ev, "revops-onboarding-support", "support_tiers.csv"),
+                  "tier,tickets\nEnterprise,10\n")
+            out = os.path.join(tmp, "out")
+            code, res = run(["--profile", os.path.join(EX, "profile.json"), "--plan", "--evidence", ev, "--out", out])
+            self.assertEqual(code, 0, res)
+            plan = json.loads(read(os.path.join(out, "plan.json")))
+            q = {x["id"]: x for x in plan["questions"]}
+            self.assertIn("answered_from_data", q["SUP-Q01"])
+            self.assertEqual(q["SUP-Q03"]["status"], "skip")
+            self.assertTrue(any("SUP-Q01" in r for r in q["SUP-Q03"]["reasons"]))
+            self.assertNotIn("SUP-Q03", plan["skills"]["answered_from_data"])
         finally:
             shutil.rmtree(tmp)
 

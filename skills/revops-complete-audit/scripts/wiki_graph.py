@@ -482,7 +482,11 @@ def lint(root, today=None):
         for r in sorted(refs - defs):
             errors.append((path, "footnote [^%s] is used but never defined" % r))
         if "unsourced" in refs:
-            backlog.append((path, "has claims marked [^unsourced]"))
+            if t in (OVR, STG):
+                errors.append((path, "%s page (Layer %d) may not contain [^unsourced] claims"
+                               % (t, 0 if t == OVR else 1)))
+            else:
+                backlog.append((path, "has claims marked [^unsourced]"))
         if t == "Source":
             for key in ("resource", "x-revops-published", "x-revops-read", "x-revops-evidence",
                         "x-revops-licence"):
