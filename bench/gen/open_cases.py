@@ -1,0 +1,267 @@
+"""Generate public plant/control fixtures: python3 -m bench.gen.open_cases --out FRESH_DIR."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+from .common import canon, sha
+from .validate import validate
+
+SCHEMA = Path(__file__).resolve().parents[1] / "schema"
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def table(columns, *rows):
+    return [columns.split(","), *rows]
+
+
+def row(**match):
+    return {"kind": "csv_row", "unique": True, "match": match}
+
+
+def ranked(**match):
+    return {"kind": "json_find", "pointer": "/findings", "match": match}
+
+
+def value(pointer, equals):
+    return {"kind": "json_value", "pointer": pointer, "equals": equals}
+
+
+def check(name, output, locate, *, absent=False, number=None, requires=None):
+    case = {"id": name, "run": "main", "finding_type": name, "plant_id": None,
+            "output_file": output, "locate": locate,
+            "class": "numeric" if number is not None else "decoy" if absent else "recall",
+            "expect": {"hit": not absent}}
+    if number is not None:
+        case["expect"] = {"value": number, "rel_tol": 0.005}
+    if requires is not None:
+        case["requires"] = requires
+    return case
+
+
+def lead_cases():
+    inputs = {
+        "leads.csv": table("lead_id,source,mql_at,assigned_at,owner,first_touch_at,first_touch_type",
+            ["L-01", "Demo request", "2026-12-05T09:00:00Z", "2026-12-05T09:02:00Z",
+             "AE-1", "2026-12-05T09:03:00Z", "Automated email"],
+            ["L-02", "Demo request", "2026-12-05T09:00:00Z", "2026-12-05T09:02:00Z",
+             "AE-1", "2026-12-07T09:40:00Z", "Call"]),
+        "owners.csv": table("owner,role,active,start_date", ["AE-1", "AE", "yes", "2024-01-01"]),
+        "config.json": {"timezone": "UTC", "business_hours": {"start": "09:00", "end": "17:00", "days": [0, 1, 2, 3, 4]},
+                        "sla": {"hand_raiser": {"assign_minutes": 5, "touch_business_minutes": 60}}},
+    }
+    automated = {"kind": "csv_row", "match": {"lead_id": "L-01", "assign_verdict": "Within SLA"},
+                 "regex": {"touch_verdict": "^Breach"}}
+    human = row(lead_id="L-02", assign_verdict="Within SLA", touch_verdict="Within SLA")
+    return inputs, [
+        check("automated-touch-breach", "lead_timing.csv", automated),
+        check("monday-business-minutes", "lead_timing.csv", dict(human, field="business_minutes_to_touch"), number=40),
+        check("monday-decoy", "lead_timing.csv", {"kind": "csv_row", "match": {"lead_id": "L-02"},
+            "regex": {"touch_verdict": "^Breach"}}, absent=True, requires=human),
+    ]
+
+
+def capacity_cases(monthly):
+    inputs = {
+        "roster.csv": table("rep,role,segment,start_date,quota,prior_quota,ote,currency",
+                            ["AE-1", "AE", "Industrial", "2024-01-01", 1200000, 1200000, 250000, "USD"]),
+        "bookings.csv": table("deal_id,rep,account,close_date,amount,currency,type",
+            *([f"B-{m:02}", "AE-1", f"A-{m:02}", f"2026-{m:02}-15", monthly, "USD", "new"]
+              for m in range(1, 13)),
+            ["B-AUTO", "AE-1", "A-EXISTING", "2026-10-20", 2000000, "USD", "auto-renewal"]),
+        "config.json": {"plan_start": "2027-01-01", "target": 1200000, "attrition_by_role": {"AE": 0}},
+    }
+    return inputs, [
+        check("one-rep-capacity", "capacity.csv", dict(row(role="AE", segment="Industrial"), field="capacity_net"),
+              number=12 * monthly),
+    ]
+
+
+def billing_cases():
+    inputs = {
+        "invoices.csv": table("invoice_id,account,contract_id,invoice_date,due_date,amount,currency,charge_type,status",
+                              ["I-01", "Unrelated", "OTHER", "2026-10-05", "2026-11-04", 100, "USD", "subscription", "paid"]),
+        "contracts.csv": table("contract_id,account,start_date,end_date,commitment,unit_rate,overage_rate,billing_frequency,currency,pricing_model",
+                               ["U-01", "API buyer", "2026-01-01", "2026-12-31", 0, 2, 5, "monthly", "USD", "pay-go"]),
+        "usage.csv": table("contract_id,month,metric,quantity",
+                           ["U-01", "2026-10", "tokens", 100], ["U-01", "2026-11", "tokens", 100]),
+    }
+    october = row(contract_id="U-01", month="2026-10", flag="Unbilled usage")
+    november = row(contract_id="U-01", month="2026-11", flag="Not yet due")
+    return inputs, [
+        check("october-leakage", "usage_billing.csv", dict(october, field="unbilled"), number=200),
+        check("november-decoy", "usage_billing.csv", row(contract_id="U-01", month="2026-11", flag="Unbilled usage"),
+              absent=True, requires=november),
+    ]
+
+
+def support_cases():
+    inputs = {
+        "tickets.csv": table("ticket_id,account,tier,created_at,first_response_at,first_response_by,first_human_response_at",
+            ["T-01", "Hospital campus", "Enterprise", "2026-12-04T22:00:00Z", "2026-12-04T22:01:00Z",
+             "auto", "2026-12-05T08:00:00Z"],
+            ["T-02", "Hospital campus", "Enterprise", "2026-12-04T22:00:00Z", "2026-12-04T22:01:00Z",
+             "auto", "2026-12-05T05:00:00Z"]),
+        "config.json": {"timezone": "UTC", "support_clock": "calendar", "support_targets": {"Enterprise": 8}},
+    }
+    breach = row(ticket_id="T-01", tier="Enterprise")
+    return inputs, [
+        check("automated-reply-never-stops-clock", "sla_breaches.csv", dict(breach, field="hours_late"), number=2),
+        check("human-reply-within-target", "sla_breaches.csv", row(ticket_id="T-02"), absent=True, requires=breach),
+    ]
+
+
+def marketing_cases():
+    inputs = {
+        "opportunities.csv": table("opportunity_id,account,created_date,close_date,status,amount,currency,segment,type,sourced_by,channel",
+            ["O-01", "Campus A", "05/10/2026 00:00", "15/11/2026 16:00", "Closed Won", 100000, "USD",
+             "Education", "New Business", "Marketing", "Partner event"],
+            ["O-02", "Campus B", "05/10/2026 00:00", "15/11/2026 16:00", "Closed Won", 100000, "USD",
+             "Education", "New Business", "Marketing", "Partner event"]),
+        "source_history.csv": table("opportunity_id,field,old_value,new_value,changed_at,changed_by",
+            ["O-01", "sourced_by", "SDR", "Marketing", "2026-10-15T12:00:00Z", "ops"],
+            ["O-02", "sourced_by", "SDR", "Marketing", "2026-10-05T00:00:00Z", "ops"]),
+    }
+    late = row(opportunity_id="O-01", flagged=True)
+    return inputs, [
+        check("late-credit-edit", "credit_changes.csv", late),
+        check("at-creation-credit-decoy", "credit_changes.csv", row(opportunity_id="O-02", flagged=True),
+              absent=True, requires=late),
+        check("creation-source-pipeline", "sourced_pipeline.csv", dict(row(grain="all", sourced_by="sdr"), field="value"),
+              number=100000),
+    ]
+
+
+def win_loss_cases():
+    inputs = {
+        "opportunities.csv": table("id,status,close_date,amount,currency,stage_at_loss,loss_reason",
+            ["W-01", "Closed Won", "2026-08-20", 100000, "USD", "", ""],
+            ["W-02", "Closed Won", "2026-08-21", 100000, "USD", "", ""],
+            ["W-03", "Closed Won", "2026-08-22", 100000, "USD", "", ""],
+            ["L-01", "Closed Lost", "2026-08-23", 100000, "USD", "Discovery", "Price"],
+            ["L-02", "Closed Lost", "2026-08-24", 100000, "USD", "Discovery", "Budget"]),
+        "config.json": {"stage_order": ["Discovery", "Proposal", "Negotiation"]},
+    }
+    mismatch = row(id="L-01", stage_lost="Discovery", primary="Price", fit="does not fit")
+    return inputs, [
+        check("price-too-early", "lost_deals.csv", mismatch),
+        check("budget-can-fail-early", "lost_deals.csv", row(id="L-02", fit="does not fit"),
+              absent=True, requires=row(id="L-02", stage_lost="Discovery", primary="Budget")),
+        check("small-sample-win-rate", "win_rates.csv",
+              dict(row(grain="all", won=3, lost=2, used_n=5, used_small_sample=True), field="used_count"), number=0.6),
+    ]
+
+
+def audit_cases(discount_early):
+    answer = ("The manager reports that discounting follows business-case approval. Quote timestamps show "
+              "concessions in Discovery on three sampled bids, before their business cases were approved."
+              if discount_early else "Discovery shared a standard rate card. Concessions were approved in Negotiation.")
+    evidence = ("Dated quote and stage exports, bids B01–B03; legal entity and date range match."
+                if discount_early else "Rate card, three quote versions and approval log for bids B01–B03.")
+    inputs = {
+        "profile.json": {"company": "Cairn Assembly", "segments": {"size": "smb",
+                         "motion": "partner-channel", "model": "services-heavy", "offering": "professional-services",
+                         "complexity": "complex-deal"}},
+        "answers.json": {"answers": {"SAL-Q03": {"answer": answer, "evidence": evidence,
+                          "heard": ["early-discounting"] if discount_early else []}},
+                         "maturity": {"sales": {"level": 1 if discount_early else 2, "evidence": evidence}}},
+        "args.json": {"extra_args": ["--stages", "2"]},
+    }
+    finding = ranked(path="references/wiki/failure-modes/early-discounting.md")
+    checked = value("/coverage/answered", 1)
+    if discount_early:
+        diagnostic = check("early-discount-action", "report.json", ranked(
+            path="references/wiki/failure-modes/early-discounting.md", rank=1, score=6, **{
+                "/heard_in/0/id": "SAL-Q03",
+                "/proof_metrics/0/path": "references/wiki/metrics/opportunity-win-rate.md",
+            }), requires=checked)
+    else:
+        diagnostic = check("rate-card-is-not-a-concession", "report.json", finding, absent=True, requires=checked)
+    maturity = {"kind": "json_find", "pointer": "/areas", "match": {"code": "SAL", "level": 1 if discount_early else 2}}
+    owner = {"kind": "json_find", "pointer": "/plan_30_60_90/0/steps", "match": {"rank": 1},
+             "regex": {"owner": "(?i)sales leadership"}}
+    checks = [diagnostic, check("provided-maturity", "report.json", maturity)]
+    if discount_early:
+        checks.append(check("first-action-owner", "report.json", owner))
+    return inputs, checks
+
+
+def audit_ranking_cases():
+    inputs, _ = audit_cases(True)
+    answer_file = inputs["answers.json"]
+    answers = answer_file["answers"]
+    answers["SAL-Q02"] = {"answer": "The checklist requires buyer sign-off, but two proposals advanced without it.",
+                          "evidence": "Stage transition export and the required-fields list for the same dates.",
+                          "heard": ["unenforced-stage-requirements"]}
+    answers["SAL-Q03"]["heard"].append("unclear-discount-authority")
+    answers["SAL-Q03"]["answer"] += " Three different approvers replied in chat without a threshold policy."
+    answers["SAL-Q04"] = {"answer": "Five expired dates remain open. Dated commit snapshots also ran above bookings "
+                                     "for three completed quarters, without a bias review.",
+                          "evidence": "Opportunity export, dated commit snapshots and closed-won ledger.",
+                          "heard": ["stale-pipeline", "forecast-bias"]}
+
+    # Severity times inverse effort, then downstream effects, mention count and canonical path.
+    expected = ["stale-pipeline", "unclear-discount-authority", "unenforced-stage-requirements",
+                "early-discounting", "forecast-bias"]
+    checks = [check(f"rank-{rank + 1}", "report.json", value(
+        f"/findings/{rank}/path", f"references/wiki/failure-modes/{slug}.md")) for rank, slug in enumerate(expected)]
+    checks.append(check("keep-unrated-areas-unscored", "report.json", value("/stages/0/areas_scored", 1)))
+    checks.append(check("defer-fourth-quick-fix", "report.json", {"kind": "json_find",
+                         "pointer": "/plan_30_60_90/1/steps", "match": {"rank": 5}}))
+    return inputs, checks
+
+
+def scenarios():
+    return [
+        ("marketpilot", "lead-lifecycle", "transactional", "2026-12-08", lead_cases()),
+        ("alloyshort", "quota-capacity", "hardware_service", "2026-12-31", capacity_cases(60000)),
+        ("alloyready", "quota-capacity", "hardware_service", "2026-12-31", capacity_cases(100000)),
+        ("tokenmeter", "billing-collections", "usage", "2026-12-10", billing_cases()),
+        ("warddevice", "onboarding-support", "hardware_service", "2026-12-08", support_cases()),
+        ("campuslink", "marketing-performance", "subscription", "2026-12-01", marketing_cases()),
+        ("civicbids", "win-loss", "services", "2026-12-01", win_loss_cases()),
+        ("cairnearly", "complete-audit", "services", "2026-12-11", audit_cases(True)),
+        ("cairnpriced", "complete-audit", "services", "2026-12-11", audit_cases(False)),
+        ("cairnranked", "complete-audit", "services", "2026-12-11", audit_ranking_cases()),
+    ]
+
+
+def generate(root):
+    schema = json.loads((SCHEMA / "key.v1.json").read_text(encoding="utf-8"))
+    outputs = json.loads((SCHEMA / "outputs.v1.json").read_text(encoding="utf-8"))["skills"]
+    root.mkdir(parents=True)
+    (root / "keys").mkdir()
+    for slug, skill, model, as_of, (inputs, checks) in scenarios():
+        tags = {"motion": "sales_led", "model": model, "era": "ai_native" if model == "usage" else "scale_up",
+                "size_band": "micro", "crm_style": "X", "currency": "single", "archetype": slug}
+        fingerprint = sha(canon({"slug": slug, "as_of": as_of, "inputs": inputs}))
+        checks = [dict(case, id=f"{slug}-{case['id']}", tags=tags, skill=skill) for case in checks]
+        uncatalogued = {case["output_file"] for case in checks} - outputs[skill]["main"]["files"].keys()
+        if uncatalogued:
+            raise ValueError(f"{slug}: uncatalogued outputs {', '.join(sorted(uncatalogued))}")
+        key = {"schema": "revops-bench.key.v1", "slug": slug, "as_of": as_of, "world_fingerprint": fingerprint,
+               "tags": tags, "checks": checks}
+        errors = validate(key, schema)
+        if errors:
+            raise ValueError(f"{slug}: {'; '.join(errors)}")
+        folder = root / "data" / slug / skill
+        folder.mkdir(parents=True)
+        write_json(folder.parent / "meta.json", {"as_of": as_of, "world_fingerprint": fingerprint})
+        for name, content in inputs.items():
+            if name.endswith(".csv"):
+                with (folder / name).open("w", encoding="utf-8", newline="") as output:
+                    csv.writer(output).writerows(content)
+            else:
+                write_json(folder / name, content)
+        write_json(root / "keys" / f"{slug}.json", key)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True, help="fresh output directory")
+    args = parser.parse_args()
+    generate(args.out)

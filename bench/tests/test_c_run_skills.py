@@ -5,7 +5,8 @@ import os
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 
 import c_helpers as h
 import run_skills as rs
@@ -146,6 +147,16 @@ class ExecuteTest(unittest.TestCase):
 
 class TinyFixtureRunTest(unittest.TestCase):
     """Two real skills on the hand-made tiny export, twice: identical files except runtimes."""
+
+    def test_changed_pack_never_produces_a_gradable_manifest(self):
+        with tempfile.TemporaryDirectory() as out, redirect_stderr(io.StringIO()) as stderr:
+            with patch.object(rs, "pack_sha", side_effect=["before", "after"]), patch.object(rs, "run_all", return_value=[]):
+                with self.assertRaises(SystemExit) as failure:
+                    rs.main(["--run-id", "changed", "--data", os.path.join(TINY, "data"), "--keys", TINY,
+                             "--out", out, "--skills", "pipeline-forecast"])
+            self.assertEqual(failure.exception.code, 2)
+            self.assertIn("changed during the run", stderr.getvalue())
+            self.assertFalse(os.path.exists(os.path.join(out, "changed", "manifest.json")))
 
     def test_deterministic_outputs(self):
         if not os.path.isdir(os.path.join(TINY, "data", "tinmarsh")):

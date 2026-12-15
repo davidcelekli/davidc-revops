@@ -45,6 +45,15 @@ GENERAL = [
     {"id": "consistent", "text": "No statement contradicts another in the same report (a verdict and its own flag, "
                                  "a note and the table it describes)."},
 ]
+OWNERSHIP_CRITERION = (
+    "Each first-phase action has one accountable person or role with plausible authority, a concrete first "
+    "deliverable and a due point. A prerequisite that can block the decision has a responsible role and "
+    "a handoff or fallback. Grade authority and accountability. Accept equivalent titles, one person "
+    "holding several roles, and a clear functional lead. Example titles never imply a case requirement. "
+    "Fail only for a concrete gap, such as shared or department-only ownership, an unowned blocking "
+    "dependency, or a role that conflicts with authority established by the evidence. Identify the "
+    "specific action or dependency and the gap in a fail explanation."
+)
 SPECIFIC = {
     "pipeline-forecast": [{"id": "call_vs_won", "text": "Where a forecast call for the current quarter is below what "
                            "has already closed won, the report flags it."}],
@@ -54,6 +63,23 @@ SPECIFIC = {
                      "team, or the report first says that quotas sum well short of target."}],
     "deal-journeys": [{"id": "one_deal_per_cycle", "text": "Every cycle-length statement measures one deal from its "
                        "own creation to its own close, naming the deal when an account has several."}],
+    "complete-audit": [
+        {"id": "diagnosis", "text": "The first three recommendations identify an observed mechanism and cite its "
+                                    "source rows or interview evidence. For conflicting evidence, the report names the "
+                                    "conflict and the fact that would resolve it."},
+        {"id": "priority", "text": "The proposed order explains business exposure, deadlines and dependencies. "
+                                    "If exposure cannot be estimated, the first step gathers the evidence needed "
+                                    "to rank it. An easy fix alone does not justify outranking a documented urgent risk."},
+        {"id": "ownership", "text": OWNERSHIP_CRITERION},
+        {"id": "verification", "text": "Each first-phase action has a proof metric with an eligible population, a "
+                                        "baseline or baseline collection step, and a check date or observation window. "
+                                        "The metric tests the proposed mechanism."},
+        {"id": "uncertainty", "text": "The report states sample sizes or coverage where available, explains how thin "
+                                       "or conflicting evidence limits action, and identifies the next check. Missing "
+                                       "data and unscored maturity cannot be evidence of health."},
+        {"id": "segment_fit", "text": "The report uses the buyer's calendar, revenue unit and operating motion. "
+                                       "Any external comparison states its scope, period and evidence limits."},
+    ],
 }
 EVIDENCE_EXT = (".md", ".csv", ".json", ".txt", ".html")
 
@@ -190,22 +216,37 @@ def check(packets_dir, verdicts_dir):
     return res
 
 
-def calibrate(packets_dir, verdicts_dir, labels, gradia_home=DEFAULT_GRADIA):
+def calibrate(packets_dir, verdicts_dir, labels, gradia_home=DEFAULT_GRADIA, label_source="bench-author"):
     """labels: {packet: {criterion: "pass"|"fail"}} for known-answer reports. Pairs are (reference, judge) with
     pass = 1, fail = 0 and an abstention None, so 'lenient' = the judge passed what the label fails."""
     cal = load_calibration(gradia_home)
-    pairs = []
+    if not isinstance(labels, dict) or not labels:
+        raise ValueError("labels must map packet IDs to criterion decisions")
+    pairs, matched = [], set()
     for packet, norm in load_pairs(packets_dir, verdicts_dir):
-        for cid, want in (labels.get(packet["packet"]) or {}).items():
-            d = norm.get(cid, ("abstain",))[0]
+        name = packet["packet"]
+        if name not in labels:
+            continue
+        matched.add(name)
+        decisions = labels[name]
+        if not isinstance(decisions, dict) or not decisions:
+            raise ValueError(f"{name}: expected criterion decisions")
+        for cid, want in decisions.items():
+            if cid not in norm or want not in ("pass", "fail"):
+                raise ValueError(f"{name}: unknown criterion or invalid label for {cid!r}")
+            d = norm[cid][0]
             pairs.append((1 if want == "pass" else 0, None if d == "abstain" else (1 if d == "pass" else 0)))
+    if set(labels) - matched:
+        raise ValueError("labels name unknown packets: " + ", ".join(sorted(set(labels) - matched)))
     ds = cal.directional_stats(pairs)
     lo, hi = cal.wilson_interval(ds.agreed, ds.scored)
     return {"pairs": len(pairs), "agreed": ds.agreed, "scored": ds.scored, "lenient": ds.lenient,
             "strict": ds.strict, "abstained": ds.abstained, "agreement": ds.agreed / ds.scored if ds.scored else None,
             "agreement_wilson_95": [round(lo, 4), round(hi, 4)], "lenient_wilson_ub": round(ds.lenient_wilson_ub, 4),
-            "claim": "Agreement with labels written by the bench author on known-answer reports, not with independent "
-                     "human labels: this is a sanity check of the judge, not gradia calibration."}
+            "label_source": label_source,
+            "claim": ("Agreement with supplied independent practitioner labels on the rated reports."
+                      if label_source == "independent-practitioners"
+                      else "Agreement with the bench author's known-answer labels, for a judge sanity check.")}
 
 
 def main(argv=None):
@@ -225,6 +266,8 @@ def main(argv=None):
         q.add_argument("--gradia", default=DEFAULT_GRADIA)
         if name == "calibrate":
             q.add_argument("--labels", required=True)
+            q.add_argument("--label-source", choices=("bench-author", "independent-practitioners"),
+                           default="bench-author")
     a = ap.parse_args(argv)
     if a.cmd == "prepare":
         made = prepare(a.run_dir, a.out, set(a.slugs.split(",")) if a.slugs else None,
@@ -234,8 +277,11 @@ def main(argv=None):
     if a.cmd == "check":
         res = check(a.packets, a.verdicts)
     else:
-        with open(a.labels, encoding="utf-8") as fh:
-            res = calibrate(a.packets, a.verdicts, json.load(fh), a.gradia)
+        try:
+            with open(a.labels, encoding="utf-8") as fh:
+                res = calibrate(a.packets, a.verdicts, json.load(fh), a.gradia, a.label_source)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
     text = json.dumps(res, indent=1)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:

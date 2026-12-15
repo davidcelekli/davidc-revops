@@ -256,7 +256,7 @@ def render_md(sc):
     t = sc["totals"]
     L += ["", "## Baseline comparison", "",
           f"Paired {t['paired']}, unpaired {t['unpaired']}, improved {t['improved']}, regressed {t['regressed']}; "
-          f"candidate error {t['candidate_error']}, missing {t['candidate_missing']}, unscorable "
+          f"candidate fail {t['candidate_fail']}, error {t['candidate_error']}, missing {t['candidate_missing']}, unscorable "
           f"{t['candidate_unscorable']}; decoy FP baseline {pct(sc['decoy_fp']['baseline'])} vs candidate "
           f"{pct(sc['decoy_fp']['candidate'])} on {sc['decoy_fp']['paired_decoys']} paired decoys; "
           f"baseline cases missing from this run: {len(sc['dropped_cases'])}.", "",
@@ -284,7 +284,7 @@ def score(a, index, gradia_home, evaluate, out_dir, started):
     bman = adapter.load_json(os.path.join(bdir, "manifest.json")) if bdir else None
     battempts = baseline_attempts(bdir) if bdir else {}
     rows, shard_out, mismatched = [], {}, []
-    totals = {"paired": 0, "unpaired": 0, "improved": 0, "regressed": 0, "candidate_error": 0,
+    totals = {"paired": 0, "unpaired": 0, "improved": 0, "regressed": 0, "candidate_fail": 0, "candidate_error": 0,
               "candidate_missing": 0, "candidate_unscorable": 0}
     for name in names:
         ds = results[name]
@@ -303,7 +303,7 @@ def score(a, index, gradia_home, evaluate, out_dir, started):
                            "comparison": ev["comparison"]}
         for k in ("paired", "unpaired", "improved", "regressed"):
             totals[k] += ev["comparison"][k]
-        for k in ("error", "missing", "unscorable"):
+        for k in ("fail", "error", "missing", "unscorable"):
             totals[f"candidate_{k}"] += ev["candidate"][k]
         by_id = {c["id"]: c for c in ds["cases"]}
         for row in ev["rows"]:

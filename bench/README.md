@@ -85,6 +85,43 @@ key checks into gradia datasets; `python3 bench/report.py --cases bench/out/<id>
 writes `bench/reports/<id>/REPORT.md` and `scorecard.json`; `python3 bench/gate.py --report
 bench/reports/<id>` passes or fails the run. Don't run the skills or the gate on data whose audit failed.
 
+### Open scenarios for seven more skills
+
+Generate the small public cohort in a fresh directory. Each scenario changes a documented business fact
+and fixes the snapshot date. The generator validates the keys and writes them separately from the inputs.
+
+```sh
+scratch=$(mktemp -d)
+python3 -m bench.gen.open_cases --out "$scratch/fixtures"
+python3 bench/run_skills.py --run-id open --data "$scratch/fixtures/data" --keys "$scratch/fixtures/keys" \
+  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit
+python3 bench/make_cases.py --run-dir "$scratch/runs/open"
+python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
+  --baselines "$scratch/baselines" --out "$scratch/report"
+```
+
+| Scenario | Comparison |
+|---|---|
+| Marketplace seller lead | Saturday auto-acknowledgment versus a human reply Monday inside business hours |
+| One-rep industrial distributor | 60% and 100% capacity, with the same auto-renewal excluded from both |
+| Metered token API | Same usage in two months, one past the billing deadline and one still within it, with a zero prepaid commitment and distinct rates |
+| Hospital device support | Same automated acknowledgment, with a human response on either side of an eight-hour SLA |
+| Partner-led education sale | Attribution corrected on creation day versus reassigned ten days later, with localized CRM timestamps |
+| Regional public procurement | Price versus budget at Discovery, alongside uncertainty for five closed deals |
+| Implementation services audit | Early concessions versus sharing a rate card, plus a five-finding ranking, action owner and proof metric |
+
+The audit scenarios supply interview judgments and maturity levels. They verify routing to cited findings,
+ranking, scoring coverage and action packaging. [Recommendation review](AUDIT-EVAL.md) describes an independent
+evaluation starting from raw evidence. Keep the public scenarios reproducible and keep future held-out cases separate.
+
+The CI smoke runs these same keys on ordinary exports and exports with reversed rows and columns, a BOM,
+CRLF and quoted fields. It uses the repository's adapter on both runs. The optional Gradia command above scores
+the supplied outputs. The large regrade compares the separate frozen cohort with its own baseline.
+
+Use the output contract when choosing a check. In billing's sparse usage report, verify an exact reconciliation
+with the `Billed` verdict and matching billable and invoiced values. The summary carries the numeric zero
+shortfall. Use the row-level shortfall field to grade an exception and retain evidence that the row was assessed.
+
 ### What the audit checks
 
 `audit_world.py` fails hard on any of these:
@@ -149,6 +186,10 @@ cell, so stale entries get noticed.
 ## Key changes
 
 Changes to what a key expects, with the reason. Each is made in `bench/gen`, never by hand in `bench/keys`.
+
+- **2026-12-11, open win/loss stage-fit locator.** The public fixture encodes the Price-before-Proposal
+  and Budget-in-Discovery rule from the win/loss method and the wiki's sales-stage truth criteria.
+  The locator uses the CSV enum `does not fit` for that mismatch. The expected outcome is unchanged.
 
 - **2026-12-11, territories `capacity_gap`.** The planter (`tr_capacity_gap` in `bench/gen/plants.py`) measured
   steady-state attainment over every active rep with more than 400 days' tenure. That let in reps who were

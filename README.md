@@ -303,33 +303,33 @@ python3 tools/check_eval_data.py                                # the six-compan
 python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals   # the wiki eval set
 ```
 
-Last run, 11 December 2026 (Python 3, Node 24):
+Last updated 15 December 2026 (Python 3, Node 24):
 
 | Suite | Tests | Result |
 |---|---|---|
-| revops-billing-collections | 94 | pass |
+| revops-billing-collections | 95 | pass |
 | revops-board-deck-check | 154 | pass |
 | revops-call-notes-to-crm | 236 | pass |
-| revops-complete-audit | 76 | pass |
+| revops-complete-audit | 79 | pass |
 | revops-contract-extract (Node) | 294 | pass |
 | revops-cpq (Node) | 182 | pass |
-| revops-crm-data-audit | 277 | pass |
+| revops-crm-data-audit | 279 | pass |
 | revops-dashboards | 374 | pass |
-| revops-deal-desk | 245 | pass |
-| revops-icp-scoring | 128 | pass |
-| revops-lead-lifecycle | 106 | pass |
-| revops-marketing-performance | 96 | pass |
+| revops-deal-desk | 247 | pass |
+| revops-icp-scoring | 130 | pass |
+| revops-lead-lifecycle | 107 | pass |
+| revops-marketing-performance | 98 | pass |
 | revops-onboarding-support | 98 | pass |
 | revops-pipeline-health-forecast | 236 | pass |
 | revops-quota-capacity | 95 | pass |
 | revops-renewals | 207 | pass |
-| revops-stage-conversion | 130 | pass |
+| revops-stage-conversion | 133 | pass |
 | revops-territories | 179 | pass |
 | revops-win-loss | 94 | pass |
-| **all skills** | **3,301** | **pass** |
+| **all skills** | **3,317** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
-| `bench/tests` | 266 | pass |
+| `bench/tests` | 276 | pass |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 CI runs the same script on every push and pull request, on the oldest supported
@@ -349,23 +349,18 @@ and sales motions (product-led, sales-led and hybrid; subscription, usage, servi
 transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
 document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
 and messy exports planted on purpose. Each plant's expected answer is computed from the world model
-when it is planted, never by running a skill. The last full bench run (Round 2, 10 December 2026) graded the twelve skills as they were before the wiki fixes
-(commit `584846b`): 14,229 checks, where every skill found all its planted findings, flagged no decoys and never
-crashed. Since then the skills have changed and two key definitions were corrected against the wiki (see "Key
-changes" in `bench/README.md`). A rerun on the 11 December skills found 14 checks that moved; both causes were fixed,
-and a three-company smoke run graded 791 of 791 checks. A new full run has not been graded, so the 14,229 figure
-describes `584846b`, not the current skills. LLM judges also review the written reports. The first full run scored 95.8% recall;
-the misses were fixed in the skills (currency prefixes, two-column PDFs, payment-terms wording,
-amendment billing and others) or, where a plant was ambiguous under a skill's documented method, in
-the bench. `bench/README.md` explains the companies, the checks and how to add more, and
-[`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results. The seven newer skills
-(lead lifecycle, quota and capacity, billing and collections, onboarding and support, marketing performance, win/loss
-and the complete audit) are not in the benchmark yet; their checks are their own tests and the wiki eval set below.
+when it is planted. The 11 December 2026 regrade passed 14,228 of 14,228 candidate checks, including 2,309 decoys.
+The comparison gate rejected the historical baseline because two documented corrections changed its data and key
+fingerprints and removed one capacity-gap case. See [benchmark results](bench/RESULTS.md) and the
+[benchmark guide](bench/README.md).
+The separate [open scenario suite](bench/README.md#open-scenarios-for-seven-more-skills) exercises lead lifecycle,
+quota and capacity, billing and collections, onboarding and support, marketing performance, win/loss and the
+complete audit. Together the two cohorts exercise all 19 skills. The open scenarios run in CI with reformatted exports.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
-`python3 tools/check_eval_data.py` runs the skills against the keys (all 232 findings
-pass). [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
+`python3 tools/check_eval_data.py` runs the skills against the keys (232 findings pass).
+[`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
 cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)
 above).
 

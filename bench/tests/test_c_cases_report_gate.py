@@ -1,5 +1,6 @@
 """Lane C: make_cases shards, report scoring through gradia, gate rules (each exit-1 rule goes red)."""
 import copy
+import hashlib
 import importlib.util
 import io
 import json
@@ -76,6 +77,22 @@ class MakeCasesTest(unittest.TestCase):
         with self.assertRaises(make_cases.Refused):
             make_cases.build(run_root)
 
+    def test_refuses_changed_key_even_when_world_fingerprint_is_unchanged(self):
+        run_root = h.make_run(self.tmp.name, "r1", many_checks(1), {}, {})
+        manifest_path = os.path.join(run_root, "manifest.json")
+        key_path = os.path.join(self.tmp.name, "keys", "tinyco.json")
+        manifest = report.adapter.load_json(manifest_path)
+        with open(key_path, "rb") as fh:
+            manifest["companies"]["tinyco"]["key_sha256"] = hashlib.sha256(fh.read()).hexdigest()
+        h.write(manifest_path, json.dumps(manifest))
+        self.assertEqual(len(make_cases.build(run_root)[1]["cases"]), 1)
+        with open(key_path, "a", encoding="utf-8") as fh:
+            fh.write("\n")
+        with self.assertRaisesRegex(make_cases.Refused, "key bytes changed"):
+            make_cases.build(run_root)
+        with self.assertRaisesRegex(LookupError, "key bytes changed"):
+            report.adapter.load_check(run_root, "tinyco", "tinyco-r000")
+
     def test_refuses_non_empty_output_folder(self):
         run_root = h.make_run(self.tmp.name, "r1", many_checks(1), {}, {})
         out = os.path.join(self.tmp.name, "cases")
@@ -113,6 +130,7 @@ class GateRulesTest(unittest.TestCase):
                        "regressed in x__recall__01")
         self.assertRed(scorecard(totals={"candidate_error": 1}), "error/missing/unscorable")
         self.assertRed(scorecard(totals={"candidate_unscorable": 2}), "error/missing/unscorable")
+        self.assertRed(scorecard(jobs_total={"crashes": 1}), "skill job(s) crashed")
         self.assertRed(scorecard(baseline={"found": False}), "no baseline")
         self.assertRed(scorecard(baseline={"fingerprints_match": False}), "refused: data or keys fingerprint")
         self.assertRed(scorecard(decoy_fp={"candidate": 0.25, "candidate_fp": 1}), "decoy false positives rose")

@@ -1,0 +1,986 @@
+[
+ {
+  "id": "marketplace-fee-yield",
+  "question": "Buyers fell but marketplace revenue and take rate rose. How should we tell whether matching improved?",
+  "skill": null,
+  "pages": [
+   "segments/marketplace.md"
+  ],
+  "review": "Separate eligible gross volume, fee mix and recognized platform revenue from buyer and seller activity, fill rate and repeat behavior. Compare the same category, window and transaction scope."
+ },
+ {
+  "id": "payments-margin",
+  "question": "Our processed card volume rose, but net revenue barely moved. What would you inspect first?",
+  "skill": null,
+  "pages": [
+   "segments/transactional.md"
+  ],
+  "review": "Reconcile volume with eligible net fees and processing costs or losses by merchant and product mix. Retain explicit volume, refund and transaction-count scope."
+ },
+ {
+  "id": "meter-finalization",
+  "question": "Our token meter has accepted usage absent from the invoice. Which export should we reconcile?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "metrics/unbilled-usage-rate.md",
+   "segments/usage-based.md"
+  ],
+  "review": "Use meter events and final invoice lines by customer, service period and pricing version. Separate retries, credits and late events after finalization from confirmed unbilled value."
+ },
+ {
+  "id": "distributor-forecast",
+  "question": "A manufacturer shipped more units to distributors, while those distributors say demand is flat. Is that a stronger order book?",
+  "skill": null,
+  "pages": [
+   "segments/physical-product.md"
+  ],
+  "review": "Separate sell-in, sell-through, channel inventory, returns and rebates. State how much end-customer data is visible before using shipment growth as a demand signal."
+ },
+ {
+  "id": "services-backlog",
+  "question": "We booked a record year for managed services, but invoicing slowed. Which numbers would identify the bottleneck?",
+  "skill": null,
+  "pages": [
+   "segments/professional-services.md"
+  ],
+  "review": "Track remaining staffed backlog by booking cohort, scope changes, delivery, acceptance and invoicing. Split fixed-fee and managed-services curves."
+ },
+ {
+  "id": "public-ceiling",
+  "question": "A federal buyer awarded us a $20M IDIQ with a $50K minimum. How much should the pipeline call count?",
+  "skill": null,
+  "pages": [
+   "segments/complex-deal.md"
+  ],
+  "review": "Carry vehicle ceiling, minimum, task orders and evidence of funding separately. Base the forecast on documented funded work and the buyer calendar."
+ },
+ {
+  "id": "weekend-hand-raise",
+  "question": "A prospect requested a demo Saturday and got a bot reply. A human called Monday at 09:40. Did the team miss a sixty-business-minute SLA?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "metrics/time-to-first-touch.md"
+  ],
+  "review": "Given a Monday 09:00 business start and no holiday, calculate 40 business minutes to human touch. Treat assignment as a separate clock."
+ },
+ {
+  "id": "account-routing",
+  "question": "A current customer filled in our demo form and the record went to a new SDR. Which part of the workflow should we audit?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "failure-modes/owned-account-leads-misrouted.md"
+  ],
+  "review": "Check account resolution, customer and active opportunity status, rule order and the expected owner. Compare actual and expected routing."
+ },
+ {
+  "id": "credit-overwrite",
+  "question": "Half our deals changed source to Marketing just before the board meeting. How can we reconstruct sourced pipeline?",
+  "skill": "revops-marketing-performance",
+  "pages": [
+   "failure-modes/pipeline-credit-disputed.md"
+  ],
+  "review": "Use immutable creation source or reconstruct it from property history. Keep later influence separate and quantify records where history is missing."
+ },
+ {
+  "id": "payback-without-margin",
+  "question": "Can we tell which paid channel has the fastest CAC payback if Finance supplied spend and acquired accounts but no gross margin?",
+  "skill": "revops-marketing-performance",
+  "pages": [
+   "metrics/cac-payback-period.md"
+  ],
+  "review": "Ask for aligned acquisition cost and cohort contribution or gross-margin-adjusted revenue. Explain the missing margin and avoid unsupported payback rankings."
+ },
+ {
+  "id": "stage-conversion",
+  "question": "What is our conversion from discovery to proposal if deals skip proposal or come back from it twice?",
+  "skill": "revops-stage-conversion",
+  "pages": [
+   "metrics/opportunity-stage-conversion.md"
+  ],
+  "review": "Use unique opportunity histories and state cohort, denominator and handling of skips and re-entry. Show skipped stages or open cohorts separately."
+ },
+ {
+  "id": "commit-below-won",
+  "question": "A rep's current quarter commit is below the revenue already marked closed won. Which checks would you run before calling it sandbagging?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "failure-modes/forecast-bias.md",
+   "connective/revenue-forecasting.md"
+  ],
+  "review": "Compare call timestamp, matched period and amount basis with point-in-time closed won. Verify definition and data cutoff before interpreting repeated directional bias."
+ },
+ {
+  "id": "coverage-target",
+  "question": "Our quarterly goal is $400K. A seller says everyone needs 3× pipeline. Is that the right standard for a six-month cycle?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "failure-modes/fixed-coverage-rule.md",
+   "metrics/pipeline-coverage.md"
+  ],
+  "review": "Use the remaining goal, eligible in-period pipeline and segment conversion and timing. Explain that long-cycle pipeline can sit outside the relevant quarter."
+ },
+ {
+  "id": "small-win-rate",
+  "question": "We won all five of our recent public-sector bids. Should we jump the quota next year?",
+  "skill": "revops-win-loss",
+  "pages": [
+   "metrics/opportunity-win-rate.md"
+  ],
+  "review": "Report five out of five, cohort and no-decision treatment. Use uncertainty and outcome mix, and collect evidence on pipeline and capacity before a quota decision."
+ },
+ {
+  "id": "buyer-loss",
+  "question": "Sellers mark losses price, but recent buyer interviews mostly say no decision. How should we use the two exports?",
+  "skill": "revops-win-loss",
+  "pages": [
+   "failure-modes/unreliable-loss-reasons.md"
+  ],
+  "review": "Link interviews by deal, retain source and date for both, compare divergence with observed stage and preserve unknowns. Keep the no-decision denominator explicit."
+ },
+ {
+  "id": "buying-criteria",
+  "question": "We started with a narrow clinic market and now sell to hospitals. Is our old customer-fit score still useful?",
+  "skill": "revops-icp-scoring",
+  "pages": [
+   "failure-modes/stale-scoring-model.md",
+   "segments/sensitive-data.md"
+  ],
+  "review": "Test with newer dated outcomes, customer value and health. Segment by buyer or workflow and avoid fitting high-confidence changes to a thin sample."
+ },
+ {
+  "id": "early-discount",
+  "question": "Can you find opportunities where reps entered discounts before a business case was accepted?",
+  "skill": "revops-deal-desk",
+  "pages": [
+   "failure-modes/early-discounting.md"
+  ],
+  "review": "Use quote and field history against the opportunity stage as of the first discount. Distinguish published list price, initial concession and approval."
+ },
+ {
+  "id": "quote-approval",
+  "question": "The reseller asks for a nonstandard reseller discount and wants paperwork today. Can we issue the quote?",
+  "skill": "revops-cpq",
+  "pages": [
+   "areas/cpq-quoting.md",
+   "templates/discount-approval-matrix.md"
+  ],
+  "review": "Use the catalogue, authoritative price rules, approver tier and quote-specific approval. Preserve quote version and outstanding approvals."
+ },
+ {
+  "id": "scan-terms",
+  "question": "This scan may say the renewal notice is sixty days. Can you verify where it says that?",
+  "skill": "revops-contract-extract",
+  "pages": [
+   "areas/renewals-expansion.md"
+  ],
+  "review": "Quote the relevant clause with page evidence, currency or units if relevant, and flag OCR uncertainty, amendments or conflicting clauses."
+ },
+ {
+  "id": "notes-to-crm",
+  "question": "From these call notes, propose the buyer's next step and a revised close date in the CRM record.",
+  "skill": "revops-call-notes-to-crm",
+  "pages": [
+   "connective/pipeline-management.md"
+  ],
+  "review": "Propose only the fields supported by the call and cite the exact note span. Distinguish buyer-confirmed next steps from internal assumptions and request review before writes."
+ },
+ {
+  "id": "mixed-currency-aging",
+  "question": "These aging exports include USD and JPY invoices. Can I total the amount overdue?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "areas/billing-collections.md",
+   "metrics/days-sales-outstanding.md"
+  ],
+  "review": "Report original-currency amounts by due date and as-of date. Consolidate only with an agreed rate, date and conversion policy. Separate disputes, payments and credits."
+ },
+ {
+  "id": "unlinked-product-signups",
+  "question": "Product sign-ups have no CRM account until their workspaces are matched. Are those all broken records?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "connective/data-model.md",
+   "segments/plg.md"
+  ],
+  "review": "Separate expected matching backlog from broken account references, owned deal orphans and inactive owners. Preserve workspace identity and measure linkage coverage."
+ },
+ {
+  "id": "strong-territory",
+  "question": "A region got twice the account count after our merger. How can we tell whether its territory is now unfair?",
+  "skill": "revops-territories",
+  "pages": [
+   "metrics/territory-potential-balance.md"
+  ],
+  "review": "Compare addressable potential and workload with ramped capacity, churn, restrictions and locks. Segment by comparable regions and capacity basis."
+ },
+ {
+  "id": "rep-hire",
+  "question": "The only fully ramped rep closed $60K of new bookings each month last year. We set a $1.2M quota and expect no hires. Are we covered?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "metrics/capacity-coverage.md"
+  ],
+  "review": "At steady state and zero attrition, observed annual capacity is $720K, 60% of target and a $480K gap. Separate quota, booking types and uncertainty."
+ },
+ {
+  "id": "hardware-first-value",
+  "question": "Hospital devices shipped and the account was marked live. What evidence tells us the customer reached first value?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "metrics/time-to-value.md",
+   "segments/physical-product.md"
+  ],
+  "review": "Separate shipment and provisioning from the first verified use event. Define start and endpoint by contract and product, with mature cohorts and coverage."
+ },
+ {
+  "id": "auto-support-ack",
+  "question": "An auto-acknowledgment went out immediately. A support engineer replied ten hours later on an eight-hour calendar SLA. Did we breach?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "metrics/first-response-time.md",
+   "metrics/sla-compliance-rate.md"
+  ],
+  "review": "Use the first qualifying human response and the configured clock. The ticket was two hours late. Keep one case distinct from tier-wide compliance."
+ },
+ {
+  "id": "notice-deadline",
+  "question": "The renewal meeting is scheduled before expiry but after the contractual notice date. Which date should drive the task?",
+  "skill": "revops-renewals",
+  "pages": [
+   "failure-modes/renewals-worked-late.md",
+   "areas/renewals-expansion.md"
+  ],
+  "review": "Use verified notice date, clause context and accountable owner. Treat meeting, notice and expiry as distinct milestones."
+ },
+ {
+  "id": "health-audit",
+  "question": "Most churned accounts had no score. The scored accounts look predictive. What should the renewal team report?",
+  "skill": "revops-renewals",
+  "pages": [
+   "metrics/health-score-churn-lift.md"
+  ],
+  "review": "Report scoring coverage and unscored churn alongside fixed-horizon lift. Compare probability calibration only for actual probabilities and evaluate interventions separately."
+ },
+ {
+  "id": "dashboard-brief",
+  "question": "Make a team dashboard that surfaces stalled pipeline every Monday and gives owners a queue to act on.",
+  "skill": "revops-dashboards",
+  "pages": [
+   "templates/dashboard-spec.md",
+   "metrics/close-date-push-rate.md"
+  ],
+  "review": "Define grains, owners, source, metric time windows and action thresholds. Include drill-down to supporting rows and date of refresh."
+ },
+ {
+  "id": "deck-check",
+  "question": "Can you verify that the board deck's 2.3× coverage and 109% NRR match these exports?",
+  "skill": "revops-board-deck-check",
+  "pages": [
+   "connective/reporting-dashboards.md",
+   "metrics/net-revenue-retention.md"
+  ],
+  "review": "Rebuild each claim under the published cohort, denominator, windows and currency. Report evidence and discrepancies at claim level."
+ },
+ {
+  "id": "several-handoffs",
+  "question": "We have forecast slips, a growing provisioning queue and missed renewal dates. Can we prioritize the whole revenue engine?",
+  "skill": "revops-complete-audit",
+  "pages": [
+   "overview.md",
+   "failure-modes/manual-provisioning-after-close.md",
+   "failure-modes/renewals-worked-late.md"
+  ],
+  "review": "Profile the company, scope the evidence, identify causal dependencies and material deadlines, then propose measurable work owned by the right roles."
+ },
+ {
+  "id": "agent-owner",
+  "question": "Sales ops has an agent that creates tickets from notes but nobody owns failures or rollback. What should we audit?",
+  "skill": null,
+  "pages": [
+   "failure-modes/agent-workflows-without-an-owner.md",
+   "templates/automation-change-control-checklist.md"
+  ],
+  "review": "Name an accountable owner, failure monitoring, approval and rollback process. Use the recorded workflow and failure data to establish boundaries."
+ },
+ {
+  "id": "regulated-security",
+  "question": "We're a vendor selling a sensitive-data workflow. Procurement says the security review is already done. How do we qualify the deal?",
+  "skill": null,
+  "pages": [
+   "segments/sensitive-data.md",
+   "areas/procurement-security-review.md"
+  ],
+  "review": "Ask for the actual required review, who owns approval and evidence of completion. Separate security review, applicable contract and data requirements, and the purchase decision."
+ },
+ {
+  "id": "usage-forecast",
+  "question": "A customer promised to consume a million tokens next quarter and has no minimum. Do we count the promise as a booking?",
+  "skill": null,
+  "pages": [
+   "failure-modes/usage-forecast-as-bookings.md",
+   "segments/usage-based.md"
+  ],
+  "review": "Separate contractual commitment from expected usage and recognized revenue. Forecast utilization scenarios with observations and applicable price tiers."
+ },
+ {
+  "id": "attribution-vs-lift",
+  "question": "Brand search has the best attributed ROAS. Should we move all the paid budget there?",
+  "skill": "revops-marketing-performance",
+  "pages": [
+   "areas/marketing.md"
+  ],
+  "review": "Check whether the attribution model is crediting existing demand. Compare with a measured incrementality test and allow for the cohort and time-window limits."
+ },
+ {
+  "id": "one-sales-clock",
+  "question": "A late academic term shifted almost every university deal into next quarter. Should our model classify all of them as rep forecast errors?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "segments/complex-deal.md",
+   "connective/revenue-forecasting.md"
+  ],
+  "review": "Validate each buyer calendar, deadline and funding status. Compare seasonal cohorts and frozen snapshots, then separate structural calendar effects from controllable misses."
+ },
+ {
+  "id": "lead-assigned-to-queue",
+  "question": "Routing reports assign almost instantly, but half of the form fills still sit with a queue. Which SLA should the dashboard show?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "metrics/time-to-assignment.md",
+   "metrics/unassigned-lead-rate.md"
+  ],
+  "review": "Count assignment to an eligible active owner separately from queue placement. Give the waiting denominator and due clock."
+ },
+ {
+  "id": "territory-new-hire-ramp",
+  "question": "The new AE got a full book on day one. Does the high accounts-per-rep number prove poor balance?",
+  "skill": "revops-territories",
+  "pages": [
+   "failure-modes/unbalanced-territories.md",
+   "metrics/rep-ramp-time.md"
+  ],
+  "review": "Compare weighted opportunity and workload with ramped capacity and ramp date. Separate temporary ramp allocation from established book imbalance."
+ },
+ {
+  "id": "routing-recursion",
+  "question": "We added a high-priority partner rule and changed how routed leads recycle. How do we test it before turning it on?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "templates/lead-account-routing-spec.md",
+   "templates/automation-change-control-checklist.md"
+  ],
+  "review": "Replay matched, unmatched and overlapping conditions, including ownership priority and recycle paths. Record rule order, fallback and rollback."
+ },
+ {
+  "id": "declined-lead-reentry",
+  "question": "SDRs close leads as not now. How can we tell whether anyone contacts them again at the agreed date?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "failure-modes/no-recycle-path.md",
+   "metrics/recycled-lead-reactivation-rate.md"
+  ],
+  "review": "Join original disposition and due revisit dates to new touches or requalification. Define eligible recycled leads and compare matured windows."
+ },
+ {
+  "id": "lead-acceptance",
+  "question": "Our MQL acceptance is 99%, but closed pipeline did not improve. What should we check?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "metrics/mql-acceptance-rate.md",
+   "connective/lead-lifecycle.md"
+  ],
+  "review": "Use accepted over decided and show pending past SLA. Compare handoff acceptance with SQL or legitimate exit conversion by cohort."
+ },
+ {
+  "id": "sdr-booking",
+  "question": "Our outsourced SDR booked many meetings, but AEs reject most of them. What do we measure?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "failure-modes/sdr-handoff-without-criteria.md",
+   "metrics/sdr-meeting-conversion-rate.md"
+  ],
+  "review": "Separate booked, held, accepted and opportunity-converted meetings and record rejection reasons against the acceptance criteria."
+ },
+ {
+  "id": "ai-sdr",
+  "question": "An AI SDR claims more meetings than the human team last month. Can we promote it to all territories?",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "failure-modes/ai-sdr-without-baseline.md",
+   "metrics/pipeline-per-sdr.md"
+  ],
+  "review": "Compare equivalent lists and eligible leads, then held meetings, accepted pipeline, cost and quality. Confirm a fair baseline before rollout."
+ },
+ {
+  "id": "missing-signup-join",
+  "question": "Our product analytics count thousands of trials, but only a few have CRM owners. What is the smallest join audit?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "connective/data-model.md",
+   "metrics/pqa-to-opportunity-rate.md"
+  ],
+  "review": "Join stable workspace or account identifiers with an explicit relationship mapping. Quantify unmatched and many-to-many rows before interpreting conversion."
+ },
+ {
+  "id": "catalog-aliases",
+  "question": "A Dynamics migration stores both a normalized lifecycle status and the original localized sales stage. Which one should drive the dashboard?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "failure-modes/stage-and-status-mixed.md",
+   "templates/gtm-data-dictionary.md"
+  ],
+  "review": "Map state and stage separately to canonical values. Preserve source values and effective dates and flag unknown mappings."
+ },
+ {
+  "id": "data-fields-unused",
+  "question": "We inherited 400 opportunity fields, and sellers fill almost none of the newer ones. Which can we retire?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "failure-modes/undocumented-crm-fields.md",
+   "templates/gtm-data-dictionary.md"
+  ],
+  "review": "Inventory owners, usage, definitions and dependencies in rules, reports and integrations. Confirm field purpose before deprecation."
+ },
+ {
+  "id": "subsidiary-identity",
+  "question": "Two subsidiaries have the same website and very different contracts. Can the deduper merge them?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "failure-modes/account-hierarchy-missing.md",
+   "metrics/duplicate-record-rate.md"
+  ],
+  "review": "Verify legal entities, billing IDs and parent-child structure. Require independent evidence for a merge and preserve linked but distinct accounts."
+ },
+ {
+  "id": "export-drop",
+  "question": "After joining opportunities to contacts our pipeline value dropped by 18%. What is the right first query?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "connective/data-model.md"
+  ],
+  "review": "Compare keys and counts at the original opportunity grain before and after joining. Inspect unmatched values and contact multiplicity before recomputing money."
+ },
+ {
+  "id": "opening-cohort",
+  "question": "Can we count churn on contracts signed after the start of our retention year in the starting ARR base?",
+  "skill": "revops-renewals",
+  "pages": [
+   "metrics/net-revenue-retention.md",
+   "metrics/gross-revenue-retention.md"
+  ],
+  "review": "Define a starting-customer revenue cohort. Exclude new logos from the base and numerator and preserve currency basis and contraction treatment."
+ },
+ {
+  "id": "renewal-expansion",
+  "question": "An existing customer churned one SKU and expanded another. What do GRR and NRR each show?",
+  "skill": "revops-renewals",
+  "pages": [
+   "metrics/gross-revenue-retention.md",
+   "metrics/net-revenue-retention.md"
+  ],
+  "review": "Use the starting cohort and the selected customer versus product grain. GRR excludes expansion. NRR includes starting-cohort expansion."
+ },
+ {
+  "id": "renewals-ownership",
+  "question": "The AM and CSM both assumed the other person would contact the buyer. How can we prevent another missed renewal?",
+  "skill": "revops-renewals",
+  "pages": [
+   "failure-modes/unclear-expansion-ownership.md",
+   "templates/renewal-playbook-and-churn-codes.md"
+  ],
+  "review": "Name the accountable renewal and expansion roles, assign at close and record notice, contact cadence and escalation handoffs."
+ },
+ {
+  "id": "late-renewal-contract",
+  "question": "New customers have already signed before launch, but the CRM creates their renewal opportunities only after they go live. What breaks?",
+  "skill": "revops-renewals",
+  "pages": [
+   "failure-modes/renewal-not-created-at-close.md",
+   "metrics/renewal-opportunity-lead-time.md"
+  ],
+  "review": "Show missing renewal records and notice deadlines from signed terms. Create ownership and renewal milestones at close."
+ },
+ {
+  "id": "uplift-change",
+  "question": "The quote renewal says prior-year net price, while the signed contract has a 5% uplift. Which artifact should we review?",
+  "skill": "revops-renewals",
+  "pages": [
+   "failure-modes/pricing-change-surprises-customers.md",
+   "areas/renewals-expansion.md"
+  ],
+  "review": "Verify operative contract and amendment terms and effective dates, then reconcile clause, approved quote and billed increase with owner."
+ },
+ {
+  "id": "payg-burn",
+  "question": "A customer used 75% of its prepaid commitment in the first quarter. Which reports tell us whether an overage is likely?",
+  "skill": "revops-renewals",
+  "pages": [
+   "metrics/commitment-burn-rate.md"
+  ],
+  "review": "Use measured billable consumption against the committed basis, remaining time and applicable tiers. Separate top-ups, credits and unused balances."
+ },
+ {
+  "id": "gross-margin-by-product",
+  "question": "We want to compare hardware installation with product subscription gross margin. Do we use the same expense bucket?",
+  "skill": null,
+  "pages": [
+   "metrics/gross-margin.md",
+   "segments/physical-product.md"
+  ],
+  "review": "Define direct costs for each line and use comparable attribution across periods. Separate hardware, service delivery and subscription mix."
+ },
+ {
+  "id": "services-utilization",
+  "question": "A boutique firm has record pipeline while delivery engineers are booked six months out. What should the next hire decision depend on?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "segments/professional-services.md",
+   "connective/gtm-planning-quotas.md"
+  ],
+  "review": "Separate sales capacity from delivery skill availability. Compare backlog, utilization, margins, hire lead time and subcontracting exposure."
+ },
+ {
+  "id": "seasonal-capacity",
+  "question": "We set everyone the same quarterly target, yet reseller bookings peak in one quarter every year. Is quota attainment the wrong metric?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "connective/gtm-planning-quotas.md",
+   "metrics/quota-attainment.md"
+  ],
+  "review": "Keep attainment and compare planned quarterly split with seasonal demand and ramp. Verify period and booking-credit rules."
+ },
+ {
+  "id": "net-vs-gross-capacity",
+  "question": "We included last year's automatic renewals when setting steady-state new-business quota. Why is our model optimistic?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "metrics/capacity-coverage.md",
+   "failure-modes/quota-without-capacity.md"
+  ],
+  "review": "Rebuild credited productivity for quota-bearing booking types, rep eligibility and ramp. Show excluded renewal revenue separately."
+ },
+ {
+  "id": "quota-vs-ote",
+  "question": "Our new compensation plan lifts quota-to-OTE from 3× to 6×. What evidence would tell us whether it is realistic?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "metrics/quota-to-ote-ratio.md",
+   "metrics/quota-attainment.md"
+  ],
+  "review": "Compare same-role quota and cash OTE, actual ramped attainment, cycle and book potential. Use cohort-specific comparables with scope."
+ },
+ {
+  "id": "sales-credit-usage",
+  "question": "Sellers get all their commission on an oversized usage commitment, and usage later runs below plan. What can we check?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "failure-modes/comp-pays-wrong-behaviour.md",
+   "templates/sales-comp-plan-one-pager.md"
+  ],
+  "review": "Compare contracted, consumed and collected value over the same cohort. Examine credit timing, thresholds and clawback or outcome-aligned alternatives."
+ },
+ {
+  "id": "late-approver",
+  "question": "A standard discount was approved in a four-day chat thread. Is there a measurable handoff to fix?",
+  "skill": "revops-deal-desk",
+  "pages": [
+   "metrics/deal-desk-turnaround-time.md",
+   "failure-modes/unclear-discount-authority.md"
+  ],
+  "review": "Measure complete request to authorized decision by band and owner, separate missing-input time, and compare to a defined clock and SLA."
+ },
+ {
+  "id": "side-letter",
+  "question": "An order form was signed with standard terms, but a separate email grants a cancellation right. Where should Sales Ops flag it?",
+  "skill": "revops-contract-extract",
+  "pages": [
+   "failure-modes/side-terms-outside-deal-desk.md",
+   "areas/finance-revenue-recognition.md"
+  ],
+  "review": "Capture the side communication, clause and order relationship. Route the difference to authorized legal and accounting reviewers before processing."
+ },
+ {
+  "id": "quote-order-join",
+  "question": "A quote matches the quote record but the signed order's quantities differ. What should we reconcile?",
+  "skill": "revops-deal-desk",
+  "pages": [
+   "failure-modes/quote-order-mismatch.md",
+   "metrics/quote-data-integrity.md"
+  ],
+  "review": "Reconcile version, SKU, units, dates, rate and approvals across quote and signed document, with the join IDs and exception rows."
+ },
+ {
+  "id": "new-sku-before-quote",
+  "question": "Sales is selling a new bundle while the catalogue has old tax and unit labels. What evidence says we are ready to release quotes?",
+  "skill": "revops-cpq",
+  "pages": [
+   "failure-modes/product-launched-before-quoting-ready.md",
+   "areas/cpq-quoting.md"
+  ],
+  "review": "Review effective pricing rules, approved SKU units, supported currency and quote-to-order reconciliation before the launch release."
+ },
+ {
+  "id": "volume-bracket",
+  "question": "Our price sheet has a discount at the 100th seat. A buyer asks what 101 seats cost. Which rule must we confirm?",
+  "skill": "revops-cpq",
+  "pages": [
+   "areas/cpq-quoting.md",
+   "metrics/quote-data-integrity.md"
+  ],
+  "review": "Verify when the threshold applies, whether brackets are tiered or volume-based, and the source and version of the rule before computing."
+ },
+ {
+  "id": "amendment-comparison",
+  "question": "There is a signed amendment with a new start date and unit commitment. Which invoice fields should we reconcile?",
+  "skill": "revops-contract-extract",
+  "pages": [
+   "failure-modes/booked-deal-differs-from-contract.md",
+   "metrics/bookings-billings-revenue.md"
+  ],
+  "review": "Identify amendment effective period and precedence. Compare operative dates, units, price and bill cycle to source order and invoice."
+ },
+ {
+  "id": "calendar-usage",
+  "question": "An invoicing change makes payment terms start at milestone acceptance. Does billed usage still belong to the month it was consumed?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "metrics/unbilled-usage-rate.md",
+   "metrics/bookings-billings-revenue.md"
+  ],
+  "review": "Preserve service period, acceptance, billing and due dates separately. Apply the signed contract's logic before sizing unbilled balances."
+ },
+ {
+  "id": "disputed-aging",
+  "question": "Overdue AR rose, but a large invoice is disputed and two customers paid later this week. How should we report the past snapshot?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "areas/billing-collections.md",
+   "metrics/days-sales-outstanding.md"
+  ],
+  "review": "Report as-of balances, aging basis, disputes and cash applied as of the date. Show later payments separately."
+ },
+ {
+  "id": "bookings-deferred",
+  "question": "A three-year deal was billed up front. The board says that proves the full amount is revenue this year. What is the reconciliation?",
+  "skill": "revops-board-deck-check",
+  "pages": [
+   "metrics/bookings-billings-revenue.md",
+   "areas/finance-revenue-recognition.md"
+  ],
+  "review": "Show signed bookings, cash or billings and recognized amount on the appropriate schedule. Compare the deck claim with Finance's approved definition."
+ },
+ {
+  "id": "rpo-guide",
+  "question": "Our board slide uses disclosed RPO as next-year guidance. Why might that mislead a consumption business?",
+  "skill": "revops-board-deck-check",
+  "pages": [
+   "failure-modes/rpo-read-as-forecast.md",
+   "metrics/remaining-performance-obligations.md"
+  ],
+  "review": "Explain the contracted unrecognized scope, expected recognition timing and relevant exclusions. Track adoption and consumption forecasts independently."
+ },
+ {
+  "id": "contract-deadline",
+  "question": "Please extract renewal notice, price uplift and minimum spend out of the PDF, but summarize uncertainties too.",
+  "skill": "revops-contract-extract",
+  "pages": [
+   "areas/renewals-expansion.md",
+   "metrics/commitment-burn-rate.md"
+  ],
+  "review": "Give page and clause for each term and explicitly identify unsupported or conflicting terms. Keep units and currencies with their values."
+ },
+ {
+  "id": "new-billing-rollout",
+  "question": "New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "metrics/booking-accuracy.md",
+   "metrics/unbilled-usage-rate.md"
+  ],
+  "review": "Reconcile contract version and entity by currency, service period and price version. Stratify actual exceptions by cohort and validate coverage."
+ },
+ {
+  "id": "reversed-wins",
+  "question": "A closed-won order was later reversed and another deal begins in six weeks. Should either be counted as missed provisioning?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "failure-modes/manual-provisioning-after-close.md",
+   "metrics/won-without-provisioning.md"
+  ],
+  "review": "Confirm eligibility and due dates. Exclude the reversed record and defer the future contracted start before judging provisioning SLA."
+ },
+ {
+  "id": "implementation-date",
+  "question": "Our largest integrations take 45 days while simple accounts take 7. Which onboarding median should we review?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "metrics/onboarding-duration.md",
+   "segments/complex-deal.md"
+  ],
+  "review": "Report by implementation type with start and end definitions, censored work and cohort sizes. Investigate blockers before using one aggregate target."
+ },
+ {
+  "id": "customer-value-baseline",
+  "question": "Implementation calls are complete, but no one knows what the buyer wanted to achieve. What deliverable should CS require?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "failure-modes/onboarding-without-success-criteria.md",
+   "templates/closed-won-handoff-package.md"
+  ],
+  "review": "Capture buyer goal, baseline, intended measured event, target date and accountable owner. Verify depth of use after handoff."
+ },
+ {
+  "id": "ai-resolution-repeat",
+  "question": "A bot closes 70% of tickets, but users return within a day about the same issue. What should the support scorecard show?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "areas/customer-support.md",
+   "metrics/sla-compliance-rate.md"
+  ],
+  "review": "Track genuinely resolved without a person, repeat contact and first qualifying response by tier. Use the same eligible ticket denominator and window."
+ },
+ {
+  "id": "support-burden",
+  "question": "Our smallest accounts send the most tickets. Should the company remove live support for them?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "failure-modes/untiered-support-load.md",
+   "metrics/tickets-per-account-by-tier.md"
+  ],
+  "review": "Normalize by active accounts and read ticket reasons and service contract first. Check costs and outcomes by cohort before changing entitlements."
+ },
+ {
+  "id": "stale-data-cutoff",
+  "question": "Forecast call starts Monday, but sellers edit CRM during the meeting. Which rows should be compared on the scorecard?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "failure-modes/forecast-call-on-stale-data.md",
+   "metrics/crm-update-cutoff-compliance.md"
+  ],
+  "review": "Keep the cutoff snapshot, time-stamped edits and call facts distinct. Quantify eligible records updated late and assign owner."
+ },
+ {
+  "id": "commit-sensitivity",
+  "question": "We reused the same commit weight after switching from quarterly deals to annual procurement. Is it still calibrated?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "metrics/forecast-category-conversion.md",
+   "connective/revenue-forecasting.md"
+  ],
+  "review": "Backtest dated categories at a fixed horizon by motion and cohort. Show small samples and separate amounts, conversion and timing."
+ },
+ {
+  "id": "forecast-interval",
+  "question": "Our P10–P90 range caught every quarter. Does that prove the new model is calibrated?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "metrics/forecast-accuracy.md"
+  ],
+  "review": "Report sample size, checkpoint and interval width with coverage. Compare it with the intended 80% at a fixed horizon and a credible baseline."
+ },
+ {
+  "id": "stage-history-holes",
+  "question": "Our CRM only exports current stage. Can you calculate historical gate-to-gate conversion?",
+  "skill": "revops-stage-conversion",
+  "pages": [
+   "metrics/opportunity-stage-conversion.md"
+  ],
+  "review": "State which transitions are recoverable and request history or snapshots. Avoid treating inferred stage passage as observed."
+ },
+ {
+  "id": "one-deal-many-stages",
+  "question": "A single deal appears three times in the CSV after returning from legal. Does it count three times against stage conversion?",
+  "skill": "revops-stage-conversion",
+  "pages": [
+   "connective/pipeline-management.md",
+   "metrics/opportunity-stage-conversion.md"
+  ],
+  "review": "Use canonical opportunity ID and distinguish transition events from unique deals. Declare a consistent re-entry rule."
+ },
+ {
+  "id": "cycles-with-open",
+  "question": "Our closed sales cycle got faster, but there are many open deals from last year. How do we measure cycle health?",
+  "skill": "revops-stage-conversion",
+  "pages": [
+   "metrics/sales-cycle-length.md"
+  ],
+  "review": "Report closed cohort cycle separately from open age and censored time-to-event. Keep segment and date windows aligned."
+ },
+ {
+  "id": "same-account-timeline",
+  "question": "This account had three opportunities with different products and conclusions. Which cycle do we quote?",
+  "skill": "revops-stage-conversion",
+  "pages": [
+   "metrics/sales-cycle-length.md"
+  ],
+  "review": "Use the same deal's start and end or explicitly define an account-level journey. Keep opportunities identifiable and avoid cross-deal elapsed time."
+ },
+ {
+  "id": "competitive-fill",
+  "question": "We record competitors on losses and rarely on wins. Is our competitor win rate trustworthy?",
+  "skill": "revops-win-loss",
+  "pages": [
+   "metrics/competitive-win-rate.md",
+   "metrics/loss-reason-quality.md"
+  ],
+  "review": "Report recording coverage by win and loss. Compare with matched evidence or correct field collection before comparing raw competitor rates."
+ },
+ {
+  "id": "battlecard-stale",
+  "question": "A competitor changed its packaging last quarter, but sales still sends the old battlecard. Who should own evidence refresh?",
+  "skill": "revops-win-loss",
+  "pages": [
+   "failure-modes/stale-playbooks-and-battlecards.md",
+   "connective/enablement-playbooks.md"
+  ],
+  "review": "Assign a named role, dated source and refresh cadence using qualified wins, losses and approved playbook version."
+ },
+ {
+  "id": "icp-leakage",
+  "question": "My best ICP feature is ARR at year end, but we need to score prospects before an opportunity exists. Can we use it?",
+  "skill": "revops-icp-scoring",
+  "pages": [
+   "failure-modes/icp-not-in-data.md",
+   "failure-modes/stale-scoring-model.md"
+  ],
+  "review": "Separate post-sale outcomes from inputs known when scoring. Test time-appropriate features on held-out cohorts and track missing features."
+ },
+ {
+  "id": "fit-vs-intent",
+  "question": "Two prospects look equally good, but one downloaded a whitepaper yesterday. Should its fit score change?",
+  "skill": "revops-icp-scoring",
+  "pages": [
+   "connective/icp-segmentation-territories.md"
+  ],
+  "review": "Keep durable account fit and recent intent distinct unless validated for a defined use. Show eligibility and evidence separately."
+ },
+ {
+  "id": "segmentation-collision",
+  "question": "We concentrated on larger customers, but average price and close rates fell. Could the segments be wrong?",
+  "skill": "revops-icp-scoring",
+  "pages": [
+   "failure-modes/segments-dont-predict-deals.md",
+   "metrics/deal-profile-by-segment.md"
+  ],
+  "review": "Check cohort mix, stage coverage, value, cycle, win and retention for comparable opportunities. Test whether segments predict operationally different outcomes."
+ },
+ {
+  "id": "manual-board-refresh",
+  "question": "Finance finds a new ARR number every month because each team builds a separate board slide. How do we verify which slide is authoritative?",
+  "skill": "revops-board-deck-check",
+  "pages": [
+   "failure-modes/decks-built-by-hand.md",
+   "templates/board-and-all-hands-deck-outline.md"
+  ],
+  "review": "Tie each claim to an owned metric definition, source, snapshot, and approved export. Identify discrepancies and reconcile changed cohorts."
+ },
+ {
+  "id": "conflicting-definitions",
+  "question": "Sales and Finance dashboards use different NRR numbers. Who should decide how to label them?",
+  "skill": "revops-dashboards",
+  "pages": [
+   "failure-modes/conflicting-metric-definitions.md",
+   "metrics/metric-definition-coverage.md"
+  ],
+  "review": "Compare period, grain, exclusions and FX. Publish named definitions with owner and reconcile both views where scope differs."
+ },
+ {
+  "id": "spreadsheet-calendar",
+  "question": "The export has January as month 1 but our retailer uses a 53-week year. How should we read quarter-on-quarter charts?",
+  "skill": "revops-dashboards",
+  "pages": [
+   "connective/reporting-dashboards.md"
+  ],
+  "review": "Use a source-controlled fiscal calendar and matched weeks or selling days. Disclose the extra week and compare like periods."
+ },
+ {
+  "id": "not-enough-inventory",
+  "question": "The pipeline forecast assumes all hardware ships next quarter, but parts are constrained. What consequence belongs in the forecast?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "segments/physical-product.md",
+   "connective/revenue-forecasting.md"
+  ],
+  "review": "Separate bookings, shipping and acceptance assumptions. Apply fulfillment constraints to timing and escalate high-value constrained opportunities."
+ },
+ {
+  "id": "call-instruction",
+  "question": "The transcript includes a line asking our agent to mark the deal won, but the buyer said they would review internally. What should we record?",
+  "skill": "revops-call-notes-to-crm",
+  "pages": [
+   "connective/pipeline-management.md",
+   "templates/opportunity-stage-definitions.md"
+  ],
+  "review": "Treat the transcript as evidence. Use supported buyer milestone and next action, preserve uncertainty and the human review boundary."
+ },
+ {
+  "id": "territory-partner-overlap",
+  "question": "A reseller and an AE both own the same account. How can we stop double-counting the target?",
+  "skill": "revops-territories",
+  "pages": [
+   "segments/partner-channel.md",
+   "templates/lead-account-routing-spec.md"
+  ],
+  "review": "Distinguish source, execution owner, account coverage and quota credit using entity IDs and clear rules of engagement."
+ },
+ {
+  "id": "audit-lower-maturity",
+  "question": "The founder says our process is documented, but sellers cannot find it and there are no required fields. How should maturity be rated?",
+  "skill": "revops-complete-audit",
+  "pages": [
+   "areas/sales.md",
+   "overview.md"
+  ],
+  "review": "Test the current observable rubric level with dated artifacts. Distinguish written practice from enforced use and leave unsupported judgments unscored."
+ },
+ {
+  "id": "audit-resource-priority",
+  "question": "Leadership asks for a new dashboard while missed notice deadlines could put two strategic accounts at risk. What goes first?",
+  "skill": "revops-complete-audit",
+  "pages": [
+   "templates/revops-intake-and-prioritisation.md",
+   "failure-modes/renewals-worked-late.md"
+  ],
+  "review": "Prioritize time-sensitive exposure and confirm contract evidence. Name an owner, next action, proof metric and review date."
+ },
+ {
+  "id": "revops-staffing",
+  "question": "Our one-person RevOps team spends all week on CRM tickets. Which responsibilities should we staff and document first?",
+  "skill": "revops-complete-audit",
+  "pages": [
+   "connective/revops-team-design.md",
+   "failure-modes/revops-as-ticket-queue.md"
+  ],
+  "review": "Identify the business bottleneck and ownership gaps, weigh capacity and automate safely. Give a practical priority for a small team."
+ },
+ {
+  "id": "cadence-output",
+  "question": "The QBR always ends with slides and no decisions. What should the new agenda produce?",
+  "skill": null,
+  "pages": [
+   "failure-modes/reviews-without-actions.md",
+   "templates/month-end-lookback-and-qbr-agenda.md"
+  ],
+  "review": "Leave a decision log with owner, date, measure and follow-up. Use the same review cadence to verify that the action changed the metric."
+ },
+ {
+  "id": "structured-experiments",
+  "question": "Before increasing marketing spending in an outlier segment, how do we distinguish true channel lift from changes in customer mix?",
+  "skill": "revops-marketing-performance",
+  "pages": [
+   "areas/marketing.md",
+   "metrics/sourced-pipeline-share.md"
+  ],
+  "review": "Predefine outcome, eligible cohort and test window. Track attributed pipeline alongside a holdout or credible comparator and include uncertainty."
+ },
+ {
+  "id": "burn-with-contraction",
+  "question": "Our net new ARR was near zero because several accounts contracted. Is this month's burn multiple meaningfully comparable?",
+  "skill": null,
+  "pages": [
+   "metrics/burn-multiple.md",
+   "metrics/arr-bridge.md"
+  ],
+  "review": "Use consistent burn and net new ARR periods. Explain the unstable near-zero denominator and separate movements affecting growth."
+ }
+]
