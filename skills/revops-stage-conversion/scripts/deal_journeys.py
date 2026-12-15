@@ -230,6 +230,8 @@ def parse_amount(s):
         x = float(t)
     except ValueError:
         return None
+    if not math.isfinite(x):   # 'NaN', 'inf' and '1e309' are unreadable, not amounts
+        return None
     return int(x) if x.is_integer() else x
 
 
@@ -631,7 +633,7 @@ def load(args, cfg, labels):
             if d["account"]:
                 by_account[d["account"]].append(d)
         for r in act_rows:
-            day = parse_date(r.get("date"), aorder)
+            day, secs_in = parse_moment(r.get("date"), aorder) or (None, None)
             if not day:
                 checks["dropped"]["activity without a readable date"] += 1
                 continue
@@ -642,6 +644,7 @@ def load(args, cfg, labels):
             t_acct = r.get("account", "").strip() or (by_id[oid]["account"] if oid in by_id else "")
             if t_acct:
                 timeline_acts.append({"account": t_acct, "opportunity_id": oid if oid in by_id else "", "date": day,
+                                      "secs": secs_in,
                                       "type": r.get("type", ""), "direction": r.get("direction", ""),
                                       "contact": r.get("contact", "").strip()})
             if oid:

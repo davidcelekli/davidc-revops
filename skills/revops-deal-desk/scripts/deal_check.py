@@ -165,10 +165,17 @@ def read_table(path, kind):
         data = [{head[i]: ("" if v is None else str(v)) for i, v in enumerate(r) if i < len(head)}
                 for r in rows[1:] if any(v not in (None, "") for v in r)]
     else:
-        with open(path, newline="", encoding="utf-8-sig") as fh:
-            reader = csv.DictReader(fh)
-            head = [norm_header(h) for h in (reader.fieldnames or [])]
-            data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k is not None} for r in reader]
+        for enc in ("utf-8-sig", "cp1252"):   # Excel on Windows saves CSV as Windows-1252
+            try:
+                with open(path, newline="", encoding=enc) as fh:
+                    reader = csv.DictReader(fh)
+                    head = [norm_header(h) for h in (reader.fieldnames or [])]
+                    data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k is not None} for r in reader]
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            raise InputError(f"{path}: not UTF-8 or Windows-1252 text; save it as UTF-8 CSV")
     cols = {c for c, names in aliases.items() if any(n in head for n in names)}
     mine = {h: f for h, f in rl.column_map(LABELS).items() if h in head and f in aliases}
     cols |= set(mine.values())
