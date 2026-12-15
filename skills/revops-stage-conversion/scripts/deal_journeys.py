@@ -40,18 +40,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, 
 import revops_labels as rl
 import timeline as tl  # noqa: E402
 
-ID = ["opportunity_id", "opp_id", "deal_id", "opportunity", "deal", "id"]
+ID = ["opportunity_id", "opp_id", "deal_id", "opportunity", "deal", "id", "hs_object_id"]
 ALIASES = {
     "opportunities": {
         "id": ID,
         "account": ["account_id", "account", "account_name", "company", "company_id"],
-        "type": ["type", "deal_type", "opportunity_type", "business_type", "motion"],
+        "type": ["type", "deal_type", "opportunity_type", "business_type", "motion", "dealtype"],
         "segment": ["segment", "market_segment", "customer_segment"],
-        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "owner_id"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "owner_id", "hubspot_owner_id"],
         "amount": ["amount", "acv", "arr", "deal_value", "value", "deal_amount"],
-        "created": ["created_date", "created", "create_date", "created_at", "open_date"],
-        "close": ["close_date", "closed_date", "close", "closed_at"],
-        "stage": ["stage", "deal_stage", "opportunity_stage", "stage_name"],
+        "created": ["created_date", "created", "create_date", "created_at", "open_date", "createdate"],
+        "close": ["close_date", "closed_date", "close", "closed_at", "closedate"],
+        "stage": ["stage", "deal_stage", "opportunity_stage", "stage_name", "dealstage"],
         "status": ["status", "outcome", "result", "deal_status"],
         "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
     },
@@ -214,8 +214,11 @@ def num(x):
     return f"{x:.1f}".rstrip("0").rstrip(".")
 
 
+HUBSPOT_CLOSED = re.compile(r"\bclosed(won|lost)\b")   # HubSpot's internal stage names
+
+
 def _text(s):
-    return re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+    return HUBSPOT_CLOSED.sub(r"closed \1", re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower()))
 
 
 # ---------- reading ----------

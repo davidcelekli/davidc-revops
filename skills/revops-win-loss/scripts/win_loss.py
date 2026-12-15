@@ -144,19 +144,19 @@ def check_config(cfg):
 ALIASES = {
     "opportunities": {
         # the first group is revops-pipeline-health-forecast's own alias list, so a file reads the same in both skills
-        "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
+        "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id", "hs_object_id"],
         "account": ["account", "account_name", "company"],
-        "owner": ["owner", "opportunity_owner", "rep", "sales_rep"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "hubspot_owner_id"],
         "amount": ["amount", "arr", "acv", "deal_value", "value"],
         "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
                      "deal_currency", "amount_currency"],
-        "stage": ["stage", "stage_name", "deal_stage"],
-        "created": ["created_date", "created", "create_date", "created_at"],
-        "close_date": ["close_date", "closed_date", "expected_close_date", "close"],
+        "stage": ["stage", "stage_name", "deal_stage", "dealstage"],
+        "created": ["created_date", "created", "create_date", "created_at", "createdate"],
+        "close_date": ["close_date", "closed_date", "expected_close_date", "close", "closedate"],
         "status": ["status", "outcome", "state"],
         "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
         "segment": ["segment", "market_segment"],
-        "type": ["type", "opportunity_type", "opp_type", "deal_type", "record_type"],
+        "type": ["type", "opportunity_type", "opp_type", "deal_type", "record_type", "dealtype"],
         "pricing_model": ["pricing_model", "pricing", "revenue_model", "billing_model", "price_model"],
         "committed_amount": ["committed_amount", "commit_amount", "committed_arr", "minimum_commitment",
                              "committed_value"],
@@ -369,8 +369,11 @@ WON = re.compile(r"(?<!not )\bwon\b(?!['\u2019]t)")
 CORE_LOST = ["lost", "no decision"]
 
 
+HUBSPOT_CLOSED = re.compile(r"\bclosed(won|lost)\b")   # HubSpot's internal stage names
+
+
 def _text(s):
-    return re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+    return HUBSPOT_CLOSED.sub(r"closed \1", re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower()))
 
 
 def is_won_text(s):

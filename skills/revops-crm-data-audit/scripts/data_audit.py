@@ -50,8 +50,8 @@ ALIASES = {
     # names are matched after normalising headers (lowercase, non-alphanumerics to "_"), so "OwnerId" is
     # "ownerid" and "Deal owner" is "deal_owner". Salesforce and HubSpot export names are included.
     "opportunity": {
-        "id": ["opportunity_id", "opp_id", "deal_id", "id", "record_id", "opportunityid"],
-        "name": ["opportunity_name", "deal_name", "name"],
+        "id": ["opportunity_id", "opp_id", "deal_id", "id", "record_id", "opportunityid", "hs_object_id"],
+        "name": ["opportunity_name", "deal_name", "name", "dealname"],
         "account_id": ["account_id", "accountid", "company_id", "associated_company_id", "associated_company_ids",
                        "associated_company"],
         "owner": ["owner", "owner_id", "ownerid", "opportunity_owner", "owner_name", "deal_owner", "hubspot_owner",
@@ -66,7 +66,7 @@ ALIASES = {
                           "systemmodstamp"],
         "stage_entered": ["stage_entered_date", "last_stage_change_date", "stage_change_date",
                           "laststagechangedate"],
-        "next_step": ["next_step", "nextstep", "next_steps"],
+        "next_step": ["next_step", "nextstep", "next_steps", "hs_next_step"],
         "next_step_date": ["next_step_date", "next_step_due"],
         "is_closed": ["is_closed", "closed", "isclosed", "is_closed_won_or_lost"],
         "is_won": ["is_won", "won", "iswon", "is_closed_won"],
