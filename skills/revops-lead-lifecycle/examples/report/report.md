@@ -138,8 +138,8 @@ Pipeline per ramped SDR, annualised over 2026-09-07..2026-11-27: EUR 132,288; US
 AI agent: 6 meetings, conversion 50% (3/6, small sample); humans in the same period 67% (14/21); human baseline before the agent 79% (33/42) (compared on one definition; same definition for both: held meetings accepted by the AE within the window).
 
 - M-0901: meeting held 2026-11-16 11:00 by Avery Lane, no AE accept or reject after 8 working hours (AE Riley Stone) (meetings.csv row 68)
-- M-0902: AE Riley Stone rejected SDR Avery Lane's meeting with no reason (meetings.csv row 69)
 - M-0905: AE Morgan Vale accepted 22.0 h business time after the meeting (window 8 working hours) (meetings.csv row 72)
+- M-0902: AE Riley Stone rejected SDR Avery Lane's meeting with no reason (meetings.csv row 69)
 
 ## Lead stage conversion
 

@@ -54,16 +54,16 @@ Read-only. Every figure below names its rule; attribution models describe influe
   - Evidence: cuts [52.0, 68.0]
 - **[medium] Sourced-by recorded: share of new pipeline with no sourced-by value** 3 of 306 opportunities (threshold: close to 0; source: wiki: pipeline-credit-disputed, 'How to verify the fix')
   - Definition: Opportunities created in the period with a blank sourced-by value at creation.
-  - Evidence: opportunity_id O-2015
   - Evidence: opportunity_id O-2003
+  - Evidence: opportunity_id O-2015
   - Evidence: opportunity_id O-2016
 - **[medium] Sourced-by and channel kept apart: share of new pipeline whose sourced-by value is a channel or an import value** 5 of 306 opportunities (threshold: 0; source: wiki reasoning (two fixed-list fields) [unsourced in the wiki]; GitLab lead source on import [company])
   - Definition: Sourced-by says who created the demand (marketing, SDR, AE, partner, product, customer); the channel says how it arrived. A channel or 'list import' in the sourced-by field mixes the two.
-  - Evidence: opportunity_id O-2013; sourced_by List import; reason import value
   - Evidence: opportunity_id O-2010; sourced_by Webinar; reason channel value
   - Evidence: opportunity_id O-2011; sourced_by Webinar; reason channel value
-  - Evidence: opportunity_id O-2014; sourced_by List import; reason import value
   - Evidence: opportunity_id O-2012; sourced_by Webinar; reason channel value
+  - Evidence: opportunity_id O-2013; sourced_by List import; reason import value
+  - Evidence: opportunity_id O-2014; sourced_by List import; reason import value
 - **[medium] Marketing judged on lead volume: MQL volume and acceptance, quarter on quarter** 2026-Q2: 175 MQLs, 82.6% accepted; 2026-Q3: 219 MQLs, 56.1% accepted (threshold: acceptance 70% or more as volume grows; source: last two complete quarters [pack default], testing the wiki's signal 'MQL volume up while acceptance falls below about 70%' [operator])
   - Definition: MQL count rising while the acceptance rate falls under the target.
   - Evidence: quarter 2026-Q2; mqls 175

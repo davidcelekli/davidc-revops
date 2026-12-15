@@ -235,6 +235,20 @@ def norm_key(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+ROW_KEYS = ('opportunity_id', 'lead_id', 'account', 'month')   # the field that orders a file's rows: the first one filled in
+
+
+def in_id_order(rows):
+    """Rows by record ID (by name where a file has none), so the order of an export never changes a list or breaks
+    a tie. The sort is stable: rows that share an ID keep their file order, which decides duplicates and same-day
+    changes. Digits compare as numbers (O-9 comes before O-10)."""
+    def key(r):
+        text = next((r[f] for f in ROW_KEYS if r.get(f)), "")
+        return [(0, int(p), "") if p[0] in "0123456789" else (1, 0, p)
+                for p in re.findall(r"[0-9]+|[^0-9]+", text.lower())]
+    return sorted(rows, key=key)
+
+
 def read_table(path, kind):
     """(rows as {field: text}, columns present). One column per field, chosen once per file."""
     name = os.path.basename(path)
@@ -273,7 +287,7 @@ def read_table(path, kind):
         r["_row"] = i + 2
         r["_raw"] = data[i]
         r["_file"] = name
-    return rows, set(chosen)
+    return in_id_order(rows), set(chosen)
 
 
 NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")

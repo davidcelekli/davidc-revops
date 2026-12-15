@@ -202,6 +202,20 @@ REQUIRED = {"opportunities": ("id", "close_date"), "stage_history": ("id", "stag
             "interviews": ("id",), "battlecards": ("competitor",)}
 
 
+ROW_KEYS = ('id', 'competitor', 'account')   # the field that orders a file's rows: the first one filled in
+
+
+def in_id_order(rows):
+    """Rows by record ID (by name where a file has none), so the order of an export never changes a list or breaks
+    a tie. The sort is stable: rows that share an ID keep their file order, which decides duplicates and same-day
+    changes. Digits compare as numbers (O-9 comes before O-10)."""
+    def key(r):
+        text = next((r[f] for f in ROW_KEYS if r.get(f)), "")
+        return [(0, int(p), "") if p[0] in "0123456789" else (1, 0, p)
+                for p in re.findall(r"[0-9]+|[^0-9]+", text.lower())]
+    return sorted(rows, key=key)
+
+
 def read_table(path, kind):
     """(rows as {field: text}, fields present, headers not matched, encoding). One column per field, chosen once
     per file, so a blank cell never falls back to another column."""
@@ -251,7 +265,7 @@ def read_table(path, kind):
     if missing:
         raise InputError(f"{name}: no {', '.join(missing)} column (columns not matched: "
                          f"{', '.join(h for h in head if h not in used) or 'none'})")
-    return rows, set(chosen), [h for h in head if h not in used], enc_used
+    return in_id_order(rows), set(chosen), [h for h in head if h not in used], enc_used
 
 
 # ----- dates and amounts: revops-pipeline-health-forecast's parsers, so both skills read a file the same way
