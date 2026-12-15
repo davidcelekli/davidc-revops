@@ -462,7 +462,7 @@ def _retention_file(w, base, cache):
     return out
 
 
-def _bridge_retention(periods, vals, i, mode, as_of):
+def _bridge_retention(periods, vals, i, mode, as_of, fy_start=1):
     """(nrr, grr, window text, why None) for period i from bridge totals."""
     p = periods[i]
     st = vals[i]["start"]
@@ -483,7 +483,7 @@ def _bridge_retention(periods, vals, i, mode, as_of):
     if not st:
         return None, None, "", f"no starting ARR in {first}"
     exp, con, chu = (sum(vals[j][k] for j in range(i - n + 1, i + 1)) for k in ("expansion", "contraction", "churn"))
-    b = period_bounds(p)
+    b = period_bounds(p, fy_start)
     if as_of and b and b[0] <= as_of < b[1]:
         window = f"trailing {n} {word}s ({first} to {p}, {p} to {as_of.isoformat()} only)"
     else:
@@ -500,6 +500,7 @@ def prepare_bridge(w, model, base, cache, spec):
     tol = float(w.get("tolerance") if w.get("tolerance") is not None else 1.0)
     mode = WINDOWS.get(w.get("window") or "trailing_12_months", "trailing")
     as_of = _date(spec.get("as_of"))
+    fy_start = int(spec.get("fiscal_year_start_month") or 1)
     rows, metrics, periods, warnings, vals = [], {}, [], [], []
     for r in tbl["rows"]:
         p = str(r.get(pc))
@@ -530,7 +531,7 @@ def prepare_bridge(w, model, base, cache, spec):
             window = f"{wtxt or 'window not stated'}, from {w['retention']}"
             why = None if nrr is not None else f"no figure in {w['retention']}"
         else:
-            nrr, grr, window, why = _bridge_retention(periods, vals, i, mode, as_of)
+            nrr, grr, window, why = _bridge_retention(periods, vals, i, mode, as_of, fy_start=fy_start)
         lead = f"{p}: " + (f"NRR {rate_text(nrr)}, GRR {rate_text(grr)} ({window})" if nrr is not None
                            else f"NRR and GRR not shown: {why}")
         mt.update({"nrr": nrr, "grr": grr, "window": window,
@@ -683,7 +684,8 @@ def prepare_board(w, model, base, cache, spec):
                                                                   f"{win[0]} to {sel}"
     add("Rule of 40", val, inputs)
     if extra:
-        _board_extras(add, b, f, sel, pattern, _date(spec.get("as_of")))
+        fy_start = int(spec.get("fiscal_year_start_month") or 1)
+        _board_extras(add, b, f, sel, pattern, _date(spec.get("as_of")), fy_start=fy_start)
     model["type"] = "table"   # drawn by the table machinery; the numbers are computed here
     keys = ["metric", "value", "formula", "window", "inputs"]
     model["data"] = {"cols": keys, "rows": rows}
@@ -697,14 +699,14 @@ def prepare_board(w, model, base, cache, spec):
     return model
 
 
-def _board_extras(add, b, f, sel, pattern, as_of=None):
+def _board_extras(add, b, f, sel, pattern, as_of=None, fy_start=1):
     """Runway, ARR per employee, logo churn rate, LTV and LTV:CAC from the finance file's own inputs. Nothing is
     estimated: a missing input is "not assessed", and LTV is shown only with the churn basis it rests on."""
     na = "not assessed"
     cash, burn = f.get("cash"), f.get("burn")
     n = PER_YEAR.get(period_word(sel))
     months = 12 // n if n else None
-    bounds = period_bounds(sel)
+    bounds = period_bounds(sel, fy_start)
     to_date = ""
     if months and as_of and bounds and bounds[0] <= as_of < bounds[1]:   # a period still running: prorate by days
         run, total = (as_of - bounds[0]).days + 1, (bounds[1] - bounds[0]).days + 1

@@ -25,12 +25,23 @@ from tables import InputError
 KINDS = (("pipeline_summary.json", "pipeline"), ("deal_desk_summary.json", "deal_desk"),
          ("territories_summary.json", "territories"), ("icp_model.json", "icp"),
          ("audit_summary.json", "data_audit"), ("changes.proposed.json", "call_notes"),
-         ("deal_journeys_summary.json", "deal_journeys"))
+         ("deal_journeys_summary.json", "deal_journeys"),
+         ("lead_lifecycle_summary.json", "lead_lifecycle"),
+         ("quota_capacity_summary.json", "quota_capacity"),
+         ("billing_summary.json", "billing_collections"),
+         ("onboarding_support_summary.json", "onboarding_support"),
+         ("marketing_summary.json", "marketing_performance"),
+         ("win_loss_summary.json", "win_loss"),
+         ("report.json", "complete_audit"))
 # a skill whose summary has a generic name is detected by a file only it writes, then reads its summary
 SUMMARY_OF = {"call_notes": "summary.json"}
 SKILL_NAMES = {"pipeline": "revops-pipeline-health-forecast", "deal_desk": "revops-deal-desk",
                "territories": "revops-territories", "icp": "revops-icp-scoring", "data_audit": "revops-crm-data-audit",
-               "call_notes": "revops-call-notes-to-crm", "deal_journeys": "revops-stage-conversion"}
+               "call_notes": "revops-call-notes-to-crm", "deal_journeys": "revops-stage-conversion",
+               "lead_lifecycle": "revops-lead-lifecycle", "quota_capacity": "revops-quota-capacity",
+               "billing_collections": "revops-billing-collections", "onboarding_support": "revops-onboarding-support",
+               "marketing_performance": "revops-marketing-performance", "win_loss": "revops-win-loss",
+               "complete_audit": "revops-complete-audit"}
 
 
 def detect(folder):
@@ -39,7 +50,17 @@ def detect(folder):
     for name, kind in KINDS:
         if os.path.isfile(os.path.join(folder, name)):
             summary = SUMMARY_OF.get(kind, name)
-            if os.path.isfile(os.path.join(folder, summary)):
+            summary_path = os.path.join(folder, summary)
+            if os.path.isfile(summary_path):
+                if kind == "complete_audit":
+                    try:
+                        with open(summary_path, encoding="utf-8-sig") as fh:
+                            probe = json.load(fh)
+                    except (OSError, ValueError):
+                        continue
+                    if not isinstance(probe, dict) or not (
+                            "plan_30_60_90" in probe or "kit_counts" in probe):
+                        continue
                 return kind, summary
     raise InputError("--from-skill: no skill summary in this folder; expected one of "
                      + ", ".join(n for n, _ in KINDS))
@@ -2433,5 +2454,790 @@ def deal_journeys(c):
                   question="How do accounts move from first touch to customer, and where do deals stall?")
 
 
+def truthy(v):
+    return str(v or "").strip().lower() in ("true", "yes", "1")
+
+
+def left_out(n, why):
+    """A chart that leaves thin groups out says so; a 100% win rate on two deals must not become its headline."""
+    return f" ({n} left out: {why})" if n else ""
+
+
+# ---------------------------------------------------------------- lead-lifecycle
+def lead_lifecycle(c):
+    s = c.s
+    m = s.get("metrics") or {}
+    hr_sla = g(m, "time_to_first_touch", "hand_raiser", "within_sla", "value")
+    unass = g(m, "unassigned_lead_rate", "value")
+    mql_acc = g(m, "mql_acceptance_rate", "value")
+    mql_tgt = g(s, "acceptance", "target")
+    disp = g(m, "lead_disposition_coverage", "value")
+    ftbl = c.table("findings.csv")
+    f_count = len(ftbl["rows"]) if ftbl else sum(len(v) for v in (s.get("checks") or {}).values() if isinstance(v, list))
+
+    c.kpi("hr_sla", "Hand-raisers within SLA", round(hr_sla * 100, 1) if hr_sla is not None else None,
+          fmt_="0.0%", missing="no hand-raiser first-touch timing in the folder", explains="speed")
+    c.kpi("unassigned", "Unassigned lead rate", round(unass * 100, 1) if unass is not None else None,
+          fmt_="0.0%", delta_good="down", missing="no owner status assessed", explains="act")
+    c.kpi("mql_acc", "MQL acceptance rate", round(mql_acc * 100, 1) if mql_acc is not None else None,
+          target=round(mql_tgt * 100, 1) if (mql_acc is not None and mql_tgt is not None) else None,
+          tag="[your policy]" if (mql_acc is not None and mql_tgt is not None) else None,
+          fmt_="0.0%", missing="no MQL acceptance timestamps", explains="handoffs")
+    c.kpi("disp_cov", "Disposition coverage", round(disp * 100, 1) if disp is not None else None,
+          fmt_="0.0%", missing="no disposition dates assessed", explains="handoffs")
+    c.kpi("findings", "Findings flagged", f_count, fmt_="0,0", delta_good="down", explains="act")
+
+    take = []
+    if hr_sla is not None:
+        med = g(m, "time_to_first_touch", "hand_raiser", "median_minutes")
+        take.append(f"{round(hr_sla * 100, 1)}% of hand-raisers got a human first touch within SLA"
+                    + (f" (median {med:g} business minutes)." if med is not None else "."))
+    if mql_acc is not None:
+        take.append(f"Sales accepted {round(mql_acc * 100, 1)}% of decided MQLs"
+                    + (f" against a {round(mql_tgt * 100)}% target." if mql_tgt is not None else "."))
+
+    # Monthly MQL acceptance trend
+    by_m = g(s, "acceptance", "by_month") or []
+    m_rows = []
+    for r in by_m:
+        rate_v = g(r, "rejection_rate", "value")
+        dec = r.get("decided") or 0
+        rej = r.get("rejected") or 0
+        if dec:
+            m_rows.append([r.get("month"), round((1 - rej / dec) * 100, 1), dec])
+        elif rate_v is not None:
+            m_rows.append([r.get("month"), round((1 - rate_v) * 100, 1), dec])
+    if m_rows:
+        data = c.write("mql_acceptance_monthly.csv", ["month", "acceptance_pct", "decided"], m_rows)
+        low_m = min(m_rows, key=lambda x: x[1])
+        c.add(type="line", id="mql-acceptance-trend",
+              title=f"MQL acceptance dipped to {low_m[1]:.1f}% in {low_m[0]}",
+              data=data, x="month", y="acceptance_pct", format="0.0%", y_label="Acceptance rate (%)",
+              subtitle="Monthly share of decided MQLs accepted by sales",
+              so_what="Watch consecutive months below target as a scoring or routing review trigger.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Monthly MQL acceptance: no monthly acceptance series in the summary.")
+
+    # Rep distribution balance
+    rb = c.table("rep_balance.csv")
+    if rb and rb["rows"]:
+        by_rep = {}
+        for r in rb["rows"]:
+            rep = r.get("rep") or "Unknown"
+            rec = tables.to_num(r.get("received")) or 0
+            exp = tables.to_num(r.get("expected")) or 0
+            by_rep.setdefault(rep, [0.0, 0.0])
+            by_rep[rep][0] += rec
+            by_rep[rep][1] += exp
+        rows = [[rep, int(round(v[0])), round(v[1], 1), round(v[0] / v[1] * 100, 1) if v[1] else 0.0]
+                for rep, v in sorted(by_rep.items(), key=lambda kv: -kv[1][0])]
+        data = c.write("rep_balance_summary.csv", ["rep", "received", "expected", "share_of_expected_pct"], rows)
+        top_r = rows[0]
+        c.add(type="hbar", id="rep-balance",
+              title=f"{top_r[0]} received the most leads ({top_r[1]} vs {top_r[2]:g} expected)",
+              data=data, x="rep", y="received", format="0,0", sort="none", highlight=[top_r[0]],
+              y_label="Leads received", subtitle="Total routed leads per rep across the period",
+              so_what="Compare received leads with weight-, ramp- and leave-adjusted expectations in rep_balance.csv.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Lead distribution balance: rep_balance.csv is not in the folder.")
+
+    # Findings by check
+    if ftbl and ftbl["rows"]:
+        counts = {}
+        for r in ftbl["rows"]:
+            k = r.get("check") or "other"
+            counts[k] = counts.get(k, 0) + 1
+        rows = [[label(k), v] for k, v in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+        data = c.write("lead_findings_by_check.csv", ["check", "findings"], rows)
+        top_c = rows[0]
+        c.add(type="hbar", id="findings-by-check",
+              title=f"{top_c[0]} accounts for {top_c[1]} of {f_count} lead lifecycle findings",
+              data=data, x="check", y="findings", format="0,0", sort="none", highlight=[top_c[0]],
+              y_label="Findings", subtitle="Count of findings by check",
+              so_what="Fix high-volume routing and SLA leaks first before tuning scoring weights.",
+              position={"sizeX": 6, "sizeY": 7})
+        c.add(type="table", id="findings-table",
+              title=f"{f_count} lead lifecycle findings to resolve",
+              data="data/findings.csv", limit=ACTION_ROWS,
+              columns=table_cols(ftbl, ["id", "check", "severity", "subject", "metric", "evidence"]),
+              so_what="Every row cites the source record and threshold from lead_lifecycle.py.",
+              position={"sizeX": 12, "sizeY": 8})
+    else:
+        c.missing("Lead lifecycle findings table: findings.csv is empty or missing.")
+
+    while len(take) < 3:
+        if unass is not None and not any("unassigned" in t.lower() for t in take):
+            take.append(f"Unassigned lead rate is {round(unass * 100, 1)}%.")
+        else:
+            take.append(f"{f_count} lead lifecycle findings were flagged for follow-up.")
+    c.section("speed", "Speed and balance", take[0], ["rep-balance", "findings-by-check"])
+    c.section("handoffs", "Acceptance and conversion", take[1], ["mql-acceptance-trend"])
+    c.section("act", "What to fix", f"Review {f_count} flagged lead lifecycle issues.", ["findings-table"])
+    return c.spec("lead_lifecycle", "Lead lifecycle: speed to lead, routing and handoffs", take[:3],
+                  [{"column": "severity", "label": "Severity"}],
+                  question="How fast do leads reach active owners, and where do routing and handoffs leak?")
+
+
+# ---------------------------------------------------------------- quota-capacity
+def quota_capacity(c):
+    s = c.s
+    p = s.get("plan") or {}
+    att = s.get("attainment") or {}
+    cov = p.get("capacity_coverage")
+    gap = p.get("gap")
+    over = p.get("over_assignment")
+    sat = att.get("share_at_quota")
+    hires = p.get("hires_needed")
+
+    c.kpi("coverage", "Capacity coverage", round(cov * 100, 1) if cov is not None else None,
+          target=100 if cov is not None else None, tag="[your plan]" if cov is not None else None,
+          fmt_="0.0%", missing="no capacity target in the plan", explains="capacity")
+    c.kpi("gap", "Capacity gap", gap, fmt_=c.mfmt, delta_good="down",
+          missing="no target or net capacity assessed", explains="capacity")
+    c.kpi("over_assign", "Over-assignment", round(over * 100, 1) if over is not None else None,
+          fmt_="0.0%", missing="no quota sum vs plan target", explains="capacity")
+    c.kpi("attainment", "Reps at quota", round(sat * 100, 1) if sat is not None else None,
+          fmt_="0.0%", missing="no ramped rep attainment measured", explains="attainment")
+    c.kpi("hires", "Hires to close gap", hires, fmt_="0,0", delta_good="down",
+          missing="hire capacity not assessed", explains="capacity")
+
+    take = []
+    if cov is not None:
+        take.append(f"Net capacity covers {round(cov * 100, 1)}% of the {c.money(p.get('target'))} plan"
+                    + (f", leaving a {c.money(gap)} gap." if gap is not None and gap > 0 else "."))
+    if sat is not None:
+        take.append(f"{round(sat * 100, 1)}% of ramped reps reached quota (median {round((att.get('median') or 0) * 100, 1)}%).")
+
+    cap = c.table("capacity.csv")
+    if cap and cap["rows"]:
+        rows = [[f"{r.get('role', '')} — {r.get('segment', '')}".strip(" —"),
+                 tables.to_num(r.get("capacity_net")) or 0, tables.to_num(r.get("quota_sum")) or 0]
+                for r in cap["rows"]]
+        data = c.write("capacity_by_team.csv", ["team", "capacity_net", "quota_sum"], rows)
+        top_t = max(rows, key=lambda x: x[1])
+        c.add(type="hbar", id="capacity-by-team",
+              title=f"{top_t[0]} carries the largest net capacity ({c.money(top_t[1])})",
+              data=data, x="team", y="capacity_net", format=c.mfmt, sort="none", highlight=[top_t[0]],
+              y_label=f"Net capacity{c.cur_label}",
+              subtitle="Ramped, attrition-adjusted selling capacity by role and segment",
+              so_what="Compare net capacity against assigned quota in capacity.csv.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Capacity by team: capacity.csv is not in the folder.")
+
+    atbl = c.table("attainment.csv")
+    if atbl and atbl["rows"]:
+        rows = []
+        for r in atbl["rows"]:
+            if str(r.get("included", "")).strip().lower() in ("false", "0", "no"):
+                continue
+            av = tables.to_num(r.get("attainment"))
+            if av is not None:
+                rows.append([r.get("rep") or "Unknown", round(av * 100, 1), r.get("segment") or ""])
+        rows.sort(key=lambda x: -x[1])
+        if rows:
+            data = c.write("attainment_ranked.csv", ["rep", "attainment_pct", "segment"], rows[:20])
+            c.add(type="hbar", id="attainment-by-rep",
+                  title=f"Ramped rep attainment spans {rows[-1][1]:.0f}% to {rows[0][1]:.0f}%",
+                  data=data, x="rep", y="attainment_pct", format="0.0%", sort="none",
+                  highlight=[rows[0][0], rows[-1][0]], y_label="Quota attainment (%)",
+                  subtitle="Included ramped reps ranked by quota attainment",
+                  so_what="Broad under-attainment points to over-optimistic quotas or ramp assumptions.",
+                  position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Rep attainment: attainment.csv is not in the folder.")
+
+    ctbl = c.table("comp_audit.csv")
+    if ctbl and ctbl["rows"]:
+        c.add(type="table", id="comp-audit",
+              title=f"Compensation plan audit: {len(ctbl['rows'])} checks",
+              data="data/comp_audit.csv", limit=ACTION_ROWS,
+              columns=table_cols(ctbl, ["check", "role", "status", "finding", "evidence"]),
+              so_what="Flags highlight credit rules, accelerators, caps and mid-year changes to review.",
+              position={"sizeX": 12, "sizeY": 7})
+
+    f_list = s.get("findings") or []
+    if f_list:
+        data = c.write("qc_findings.csv", ["id", "area", "severity", "finding", "metric", "threshold"],
+                       [[x.get("id"), x.get("area"), x.get("severity"), x.get("finding"),
+                         x.get("metric"), x.get("threshold")] for x in f_list])
+        c.add(type="table", id="findings-table",
+              title=f"{len(f_list)} quota and capacity findings",
+              data=data, limit=ACTION_ROWS,
+              columns=["id", "area", "severity", "finding", "metric", "threshold"],
+              so_what="Address high-severity capacity and ramp gaps before locking the annual plan.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    while len(take) < 3:
+        if over is not None and not any("over-assignment" in t.lower() for t in take):
+            take.append(f"Assigned quotas sit {round(over * 100, 1)}% above the plan target.")
+        else:
+            take.append(f"{len(f_list)} quota, capacity and comp-plan findings were flagged.")
+    c.section("capacity", "Plan vs selling capacity", take[0], ["capacity-by-team"])
+    c.section("attainment", "Quota attainment", take[1], ["attainment-by-rep"])
+    c.section("comp", "Comp audit and findings", f"Review {len(f_list)} quota and capacity findings.",
+              ["comp-audit", "findings-table"])
+    return c.spec("quota_capacity", "Quota, capacity and compensation review", take[:3],
+                  [{"column": "severity", "label": "Severity"}],
+                  question="Can the current team and hiring plan hit the revenue target, and do quotas and comp align?")
+
+
+# ---------------------------------------------------------------- billing-collections
+def billing_collections(c):
+    s = c.s
+    totals = g(s, "ageing", "totals") or {}
+    dso_latest = g(s, "dso", "latest") or {}
+    usage_rate = g(s, "usage", "rate") or {}
+    # Pick primary currency (never add across currencies)
+    ccy = None
+    if totals:
+        ccy = max(totals, key=lambda k: totals[k].get("open") or 0)
+    elif dso_latest:
+        ccy = "USD" if "USD" in dso_latest else sorted(dso_latest)[0]
+    elif usage_rate:
+        ccy = "USD" if "USD" in usage_rate else sorted(usage_rate)[0]
+    if ccy:
+        c.s = dict(s, currency=ccy)
+        c.set_currency()
+        if len(totals) > 1:
+            others = ", ".join(k for k in sorted(totals) if k != ccy)
+            c.top["notes"] = (f"Multi-currency billing run ({', '.join(sorted(totals))}): KPIs and ageing charts "
+                              f"show the primary currency ({ccy}) only; never added across currencies. See CSVs for {others}.")
+
+    dso_cur = dso_latest.get(ccy) if ccy else None
+    dso_val = (dso_cur.get("dso_countback") if dso_cur and dso_cur.get("dso_countback") is not None
+               else (dso_cur.get("dso_simple") if dso_cur else None))
+    dso_med = g(s, "dso", "benchmark", "median")
+    open_ar = g(totals, ccy, "open") if ccy else None
+    past_due = g(totals, ccy, "past_due_share_pct") if ccy else None
+    unbilled_pct = g(usage_rate, ccy, "rate_pct") if ccy else None
+    f_list = s.get("findings") or []
+
+    c.kpi("dso", f"DSO ({ccy or 'countback'})", round(dso_val, 1) if dso_val is not None else None,
+          target=dso_med if (dso_val is not None and dso_med is not None) else None,
+          tag="[vendor: Upflow 2024]" if (dso_val is not None and dso_med is not None) else None,
+          fmt_="0.0", delta_good="down", missing="no DSO calculated", explains="collections")
+    c.kpi("open_ar", f"Open AR ({ccy or 'total'})", open_ar, fmt_=c.mfmt, delta_good="down",
+          missing="no open receivables", explains="collections")
+    c.kpi("past_due", "Past-due AR share", round(past_due, 1) if past_due is not None else None,
+          fmt_="0.0%", delta_good="down", missing="no ageing totals", explains="collections")
+    c.kpi("unbilled", "Unbilled usage rate", round(unbilled_pct, 1) if unbilled_pct is not None else None,
+          fmt_="0.0%", delta_good="down", missing="no usage billing assessed", explains="leakage")
+    c.kpi("findings", "Billing findings", len(f_list), fmt_="0,0", delta_good="down", explains="act")
+
+    take = []
+    if dso_val is not None:
+        take.append(f"Latest {ccy} countback DSO is {dso_val:.1f} days"
+                    + (f" against the {dso_med}-day SaaS median." if dso_med is not None else "."))
+    if open_ar is not None and past_due is not None:
+        take.append(f"Open {ccy} receivables stand at {c.money(open_ar)}, with {past_due:.1f}% past due.")
+
+    buckets = g(totals, ccy, "buckets") if ccy else None
+    if buckets:
+        order = ["Current", "1-30", "31-60", "61-90", "91+"]
+        rows = [[b, buckets.get(b, 0)] for b in order if b in buckets]
+        if rows:
+            data = c.write("ar_ageing_buckets.csv", ["bucket", "open_ar"], rows)
+            worst = max([r for r in rows if r[0] != "Current"] or rows, key=lambda x: x[1])
+            c.add(type="column", id="ar-ageing",
+                  title=f"{ccy} open AR ageing: {c.money(worst[1])} in the {worst[0]} bucket",
+                  data=data, x="bucket", y="open_ar", format=c.mfmt, sort="none", highlight=[worst[0]],
+                  y_label=f"Open AR{c.cur_label}", subtitle=f"Open receivables by ageing band ({ccy})",
+                  so_what="Focus collections on 61-90 and 91+ invoices with no owner or chase record.",
+                  position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("AR ageing breakdown: no ageing buckets in billing_summary.json.")
+
+    dtbl = c.table("dso.csv")
+    if dtbl and dtbl["rows"]:
+        rows = []
+        for r in dtbl["rows"]:
+            if ccy and r.get("currency") and r.get("currency") != ccy:
+                continue
+            v = tables.to_num(r.get("dso_countback"))
+            if v is None:
+                v = tables.to_num(r.get("dso_simple"))
+            if v is not None:
+                rows.append([r.get("month_end"), round(v, 1)])
+        if rows:
+            data = c.write("dso_trend.csv", ["month_end", "dso_days"], rows)
+            c.add(type="line", id="dso-trend",
+                  title=f"{ccy or ''} DSO ended at {rows[-1][1]:.1f} days".strip(),
+                  data=data, x="month_end", y="dso_days", format="0.0", y_label="DSO (days)",
+                  subtitle=f"Monthly countback DSO ({ccy})" if ccy else "Monthly countback DSO",
+                  so_what="Rising DSO signals overdue invoices, disputes or unpriced long payment terms.",
+                  position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("DSO trend: dso.csv is not in the folder.")
+
+    fc = s.get("finding_counts") or {}
+    if fc:
+        rows = [[k, v] for k, v in sorted(fc.items(), key=lambda kv: (-kv[1], kv[0]))]
+        data = c.write("billing_finding_counts.csv", ["kind", "count"], rows)
+        c.add(type="hbar", id="findings-by-kind",
+              title=f"{rows[0][0]} is the top billing finding ({rows[0][1]})",
+              data=data, x="kind", y="count", format="0,0", sort="none", highlight=[rows[0][0]],
+              y_label="Findings", subtitle="Count of findings by category",
+              so_what="Prioritise unbilled usage, schedule underbilling and overdue unchased invoices.",
+              position={"sizeX": 6, "sizeY": 7})
+
+    ftbl = c.table("findings.csv")
+    if ftbl and ftbl["rows"]:
+        c.add(type="table", id="findings-table",
+              title=f"{len(ftbl['rows'])} billing and collections exceptions",
+              data="data/findings.csv", limit=ACTION_ROWS,
+              columns=table_cols(ftbl, ["id", "kind", "subject", "currency", "amount", "evidence"]),
+              so_what="Every exception names the contract, invoice or deal to verify.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    while len(take) < 3:
+        if unbilled_pct is not None and not any("unbilled" in t.lower() for t in take):
+            take.append(f"Unbilled usage rate is {unbilled_pct:.1f}% in {ccy}.")
+        else:
+            take.append(f"{len(f_list)} billing, usage and collections findings require follow-up.")
+    c.section("collections", "Receivables and DSO", take[0], ["ar-ageing", "dso-trend"])
+    c.section("leakage", "Revenue leakage and exceptions", take[1], ["findings-by-kind"])
+    c.section("act", "Action queue", f"Resolve {len(f_list)} billing and collections findings.", ["findings-table"])
+    return c.spec("billing_collections", "Billing, usage leakage and collections", take[:3],
+                  [{"column": "kind", "label": "Finding type"}],
+                  question="Where is revenue leaking between contract, usage and invoice, and how fast is cash collected?")
+
+
+# ---------------------------------------------------------------- onboarding-support
+def onboarding_support(c):
+    s = c.s
+    prov = s.get("provisioning") or {}
+    onb = s.get("onboarding") or {}
+    hnd = s.get("handoff") or {}
+    sup = s.get("support") or {}
+    wwp = prov.get("wwp_rate")
+    h_comp = hnd.get("share_complete")
+    sp_n, sp_d = onb.get("with_success_plan"), onb.get("plans_checked")
+    sp_rate = (sp_n / sp_d) if (sp_n is not None and sp_d) else None
+    unlinked = sup.get("unlinked_share")
+    f_list = s.get("findings") or []
+
+    c.kpi("wwp", "Won without provisioning", round(wwp * 100, 1) if wwp is not None else None,
+          fmt_="0.0%", delta_good="down", missing="no provisioning records assessed", explains="handoff")
+    c.kpi("handoff_complete", "Complete handoffs", round(h_comp * 100, 1) if h_comp is not None else None,
+          fmt_="0.0%", missing="no handoff records assessed", explains="handoff")
+    c.kpi("success_plans", "With success plan", round(sp_rate * 100, 1) if sp_rate is not None else None,
+          fmt_="0.0%", missing="no onboarding plans checked", explains="handoff")
+    c.kpi("unlinked", "Unlinked support tickets", round(unlinked * 100, 1) if unlinked is not None else None,
+          fmt_="0.0%", delta_good="down", missing="no ticket account linkage checked", explains="support")
+    c.kpi("findings", "Delivery & support findings", len(f_list), fmt_="0,0", delta_good="down", explains="act")
+
+    take = []
+    if wwp is not None:
+        take.append(f"{round(wwp * 100, 1)}% of closed-won deals had no provisioning record.")
+    if h_comp is not None:
+        take.append(f"{round(h_comp * 100, 1)}% of sales-to-CS handoffs were complete ({hnd.get('complete')}/{hnd.get('deals')}).")
+
+    stbl = c.table("support_tiers.csv")
+    if stbl and stbl["rows"]:
+        rows = []
+        for r in stbl["rows"]:
+            sla = tables.to_num(r.get("sla_compliance"))
+            tix = tables.to_num(r.get("tickets")) or 0
+            if sla is not None:
+                rows.append([r.get("tier") or "Unknown", round(sla * 100, 1), int(tix)])
+        if rows:
+            data = c.write("support_sla_by_tier.csv", ["tier", "sla_compliance_pct", "tickets"], rows)
+            low_t = min(rows, key=lambda x: x[1])
+            c.add(type="hbar", id="support-by-tier",
+                  title=f"{low_t[0]} tier has the lowest SLA compliance ({low_t[1]:.1f}%)",
+                  data=data, x="tier", y="sla_compliance_pct", format="0.0%", sort="none", highlight=[low_t[0]],
+                  y_label="First-response SLA compliance (%)", subtitle="Support SLA performance by customer tier",
+                  so_what="Top-tier accounts should receive faster responses than lower tiers.",
+                  position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Support SLA by tier: support_tiers.csv is not in the folder.")
+
+    fbc = s.get("findings_by_check") or {}
+    if fbc:
+        rows = [[label(k), len(v)] for k, v in sorted(fbc.items(), key=lambda kv: (-len(kv[1]), kv[0])) if v]
+        if rows:
+            data = c.write("os_findings_by_check.csv", ["check", "findings"], rows)
+            c.add(type="hbar", id="findings-by-check",
+                  title=f"{rows[0][0]} leads delivery and support findings ({rows[0][1]})",
+                  data=data, x="check", y="findings", format="0,0", sort="none", highlight=[rows[0][0]],
+                  y_label="Findings", subtitle="Count of findings by check",
+                  so_what="Resolve handoff and provisioning gaps before adding onboarding capacity.",
+                  position={"sizeX": 6, "sizeY": 7})
+
+    mtbl = c.table("support_monthly.csv")
+    if mtbl and mtbl["rows"]:
+        by_m = {}
+        for r in mtbl["rows"]:
+            mo = r.get("month")
+            tix = tables.to_num(r.get("tickets")) or 0
+            if mo:
+                by_m[mo] = by_m.get(mo, 0) + tix
+        rows = [[mo, int(v)] for mo, v in sorted(by_m.items())]
+        if rows:
+            data = c.write("support_tickets_monthly.csv", ["month", "tickets"], rows)
+            c.add(type="line", id="support-trend",
+                  title=f"Support volume reached {rows[-1][1]:,} tickets in {rows[-1][0]}",
+                  data=data, x="month", y="tickets", format="0,0", y_label="Tickets",
+                  subtitle="Monthly support ticket volume across all tiers",
+                  so_what="Check whether ticket spikes follow onboarding cohorts or unlinked accounts.",
+                  position={"sizeX": 6, "sizeY": 7})
+
+    ftbl = c.table("findings.csv")
+    if ftbl and ftbl["rows"]:
+        c.add(type="table", id="findings-table",
+              title=f"{len(ftbl['rows'])} provisioning, onboarding and support findings",
+              data="data/findings.csv", limit=ACTION_ROWS,
+              columns=table_cols(ftbl, ["severity", "code", "subject", "metric", "value", "threshold"]),
+              so_what="Every finding points to the deal, account or ticket behind the breach.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    while len(take) < 3:
+        if unlinked is not None and not any("unlinked" in t.lower() for t in take):
+            take.append(f"{round(unlinked * 100, 1)}% of support tickets are not linked to an account.")
+        else:
+            take.append(f"{len(f_list)} delivery, handoff and support findings were flagged.")
+    c.section("handoff", "Provisioning, handoff and onboarding", take[0], ["findings-by-check"])
+    c.section("support", "Support SLA and load", take[1], ["support-by-tier", "support-trend"])
+    c.section("act", "Action queue", f"Resolve {len(f_list)} onboarding and support findings.", ["findings-table"])
+    return c.spec("onboarding_support", "Onboarding, handoff and customer support", take[:3],
+                  [{"column": "severity", "label": "Severity"}],
+                  question="Do closed-won customers get provisioned, onboarded and supported on time?")
+
+
+# ---------------------------------------------------------------- marketing-performance
+def marketing_performance(c):
+    s = c.s
+    sp = s.get("sourced_pipeline") or {}
+    mql = g(s, "mql_acceptance", "overall", "pct")
+    payback = g(s, "cac_payback", "trailing", "payback_months")
+    mkt_rat = g(s, "spend_ratio", "marketing_ratio")
+    pqa = g(s, "product_led", "pqa_to_opportunity", "pct")
+    f_list = s.get("findings") or []
+
+    c.kpi("pipeline", "Pipeline created", sp.get("total_value"), fmt_=c.mfmt,
+          missing="no sourced pipeline total", explains="pipeline")
+    c.kpi("mql_acc", "MQL acceptance", round(mql, 1) if mql is not None else None,
+          fmt_="0.0%", missing="no MQL acceptance assessed", explains="pipeline")
+    c.kpi("cac_payback", "CAC payback (months)", round(payback, 1) if payback is not None else None,
+          fmt_="0.0", delta_good="down", missing="needs spend and gross margin", explains="efficiency")
+    c.kpi("mkt_ratio", "Marketing % revenue", round(mkt_rat * 100, 1) if mkt_rat is not None else None,
+          fmt_="0.0%", missing="no revenue file provided", explains="efficiency")
+    c.kpi("pqa_conv", "PQA to opportunity", round(pqa, 1) if pqa is not None else None,
+          fmt_="0.0%", missing="no PLG signup data", explains="efficiency")
+
+    take = []
+    if sp.get("total_value") is not None:
+        take.append(f"Total pipeline tracked is {c.money(sp.get('total_value'))} across {sp.get('total_opportunities') or 0} opportunities.")
+    if mql is not None:
+        take.append(f"MQL acceptance is {mql:.1f}%"
+                    + (f", with trailing CAC payback at {payback:.1f} months." if payback is not None else "."))
+
+    by_src = sp.get("by_source") or {}
+    if by_src:
+        rows = [[k, v.get("value") or 0, round((v.get("value_share") or 0) * 100, 1)]
+                for k, v in sorted(by_src.items(), key=lambda kv: -(kv[1].get("value") or 0))]
+        data = c.write("sourced_by_source.csv", ["source", "value", "share_pct"], rows)
+        c.add(type="hbar", id="sourced-by",
+              title=f"{upper1(str(rows[0][0]))} sourced {c.money(rows[0][1])} ({rows[0][2]:.1f}% of pipeline)",
+              data=data, x="source", y="value", format=c.mfmt, sort="none", highlight=[rows[0][0]],
+              y_label=f"Pipeline value{c.cur_label}", subtitle="Sourced pipeline value by originating team",
+              so_what="Keep sourced credit separate from influenced touches when setting targets.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Sourced pipeline breakdown: no by_source totals in marketing_summary.json.")
+
+    ctbl = c.table("channels.csv")
+    if ctbl and ctbl["rows"]:
+        rows, unranked = [], 0
+        for r in ctbl["rows"]:
+            wr = tables.to_num(r.get("win_rate_pct"))
+            if wr is not None and str(r.get("ranked", "true")).strip().lower() in ("false", "no", "0"):
+                unranked += 1      # the skill found too few closed deals to rank it: no headline from it here
+            elif wr is not None:
+                rows.append([r.get("channel") or "Unknown", round(wr, 1), tables.to_num(r.get("leads")) or 0])
+        rows.sort(key=lambda x: -x[1])
+        if rows:
+            data = c.write("channel_win_rates.csv", ["channel", "win_rate_pct", "leads"], rows)
+            c.add(type="hbar", id="channel-win-rate",
+                  title=f"{rows[0][0]} leads channel win rate at {rows[0][1]:.1f}%",
+                  data=data, x="channel", y="win_rate_pct", format="0.0%", sort="none", highlight=[rows[0][0]],
+                  y_label="Win rate (%)", subtitle="Closed-won rate by acquisition channel" + left_out(unranked, "too few closed deals"),
+                  so_what="High-volume channels with low win rates inflate MQL count without building pipeline.",
+                  position={"sizeX": 6, "sizeY": 7})
+
+    by_ch = g(s, "mql_acceptance", "by_channel") or {}
+    if by_ch:
+        rows = [[k, round(v, 1)] for k, v in sorted(by_ch.items(), key=lambda kv: kv[1]) if v is not None]
+        if rows:
+            data = c.write("mql_acceptance_by_channel.csv", ["channel", "acceptance_pct"], rows)
+            c.add(type="hbar", id="mql-by-channel",
+                  title=f"{rows[0][0]} has the lowest MQL acceptance ({rows[0][1]:.1f}%)",
+                  data=data, x="channel", y="acceptance_pct", format="0.0%", sort="none", highlight=[rows[0][0]],
+                  y_label="MQL acceptance (%)", subtitle="Share of MQLs accepted by sales, by channel",
+                  so_what="Tighten qualification or reallocate spend away from chronically rejected channels.",
+                  position={"sizeX": 6, "sizeY": 7})
+
+    segs = g(s, "cac_payback", "segments") or {}
+    seg_rows = [[k, v.get("payback_months")] for k, v in sorted(segs.items())
+                if isinstance(v, dict) and v.get("payback_months") is not None]
+    if seg_rows:
+        seg_rows.sort(key=lambda x: -x[1])
+        data = c.write("cac_payback_segments.csv", ["segment", "payback_months"], seg_rows)
+        c.add(type="hbar", id="cac-payback-segments",
+              title=f"{upper1(str(seg_rows[0][0]))} has the longest CAC payback ({seg_rows[0][1]:.1f} months)",
+              data=data, x="segment", y="payback_months", format="0.0", sort="none", highlight=[seg_rows[0][0]],
+              y_label="Payback (months)", subtitle="Gross-profit CAC payback by segment",
+              so_what="Compare each segment's payback against its target months in cac_payback.csv.",
+              position={"sizeX": 6, "sizeY": 7})
+
+    if f_list:
+        data = c.write("marketing_findings.csv", ["id", "severity", "check", "metric", "value", "threshold"],
+                       [[x.get("id"), x.get("severity"), x.get("check"), x.get("metric"),
+                         x.get("value"), x.get("threshold")] for x in f_list])
+        c.add(type="table", id="findings-table",
+              title=f"{len(f_list)} marketing performance findings",
+              data=data, limit=ACTION_ROWS,
+              columns=["id", "severity", "check", "metric", "value", "threshold"],
+              so_what="Address credit-integrity, payback and low-acceptance channel flags.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    while len(take) < 3:
+        take.append(f"{len(f_list)} marketing attribution, quality and payback findings were flagged.")
+    c.section("pipeline", "Sourced pipeline and channel quality", take[0],
+              ["sourced-by", "channel-win-rate", "mql-by-channel"])
+    c.section("efficiency", "CAC payback and efficiency", take[1], ["cac-payback-segments"])
+    c.section("act", "What to review", f"Review {len(f_list)} marketing findings.", ["findings-table"])
+    return c.spec("marketing_performance", "Marketing performance, attribution and CAC payback", take[:3],
+                  [{"column": "severity", "label": "Severity"}],
+                  question="Which channels source real pipeline and pay back CAC, and where does lead quality fail?")
+
+
+# ---------------------------------------------------------------- win-loss
+def win_loss(c):
+    s = c.s
+    wr = s.get("win_rate") or {}
+    lrq = s.get("loss_reason_quality") or {}
+    iv = s.get("interviews") or {}
+    wr_c = wr.get("used_count")
+    wr_v = wr.get("used_value")
+    bad_r = lrq.get("blank_or_catch_all_share")
+    truth = g(iv, "truth_rate", "rate")
+    f_list = s.get("findings") or []
+
+    c.kpi("win_rate", f"Win rate ({wr.get('used') or 'count'})",
+          round(wr_c * 100, 1) if wr_c is not None else None, fmt_="0.0%",
+          missing="no closed deals in window", explains="outcomes")
+    c.kpi("win_rate_val", "Value win rate",
+          round(wr_v * 100, 1) if wr_v is not None else None, fmt_="0.0%",
+          missing="no deal values assessed", explains="outcomes")
+    c.kpi("blank_catchall", "Blank/catch-all reasons",
+          round(bad_r * 100, 1) if bad_r is not None else None, fmt_="0.0%", delta_good="down",
+          missing="no loss reasons column", explains="outcomes")
+    c.kpi("truth_rate", "Interview truth rate",
+          round(truth * 100, 1) if truth is not None else None, fmt_="0.0%",
+          missing="no buyer interviews compared", explains="outcomes")
+    c.kpi("findings", "Win/loss findings", len(f_list), fmt_="0,0", delta_good="down", explains="act")
+
+    take = []
+    if wr_c is not None:
+        take.append(f"Overall {wr.get('used') or ''} win rate is {round(wr_c * 100, 1)}% by count"
+                    + (f" and {round(wr_v * 100, 1)}% by value." if wr_v is not None else "."))
+    if bad_r is not None:
+        take.append(f"{round(bad_r * 100, 1)}% of closed-lost deals have blank or catch-all loss reasons"
+                    + (f"; buyer interviews agreed with the CRM {round(truth * 100, 1)}% of the time."
+                       if truth is not None else "."))
+
+    ltbl = c.table("loss_reasons.csv")
+    if ltbl and ltbl["rows"]:
+        rows = [[r.get("category") or "Unknown", tables.to_num(r.get("losses")) or 0]
+                for r in ltbl["rows"]]
+        rows.sort(key=lambda x: -x[1])
+        data = c.write("loss_reasons_chart.csv", ["category", "losses"], rows[:12])
+        c.add(type="hbar", id="loss-reasons",
+              title=f"{rows[0][0]} is the top recorded loss category ({int(rows[0][1])} losses)",
+              data=data, x="category", y="losses", format="0,0", sort="none", highlight=[rows[0][0]],
+              y_label="Lost deals", subtitle="Closed-lost deals by normalised loss category",
+              so_what="Read CRM reasons alongside buyer interview agreement before changing strategy.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Loss reasons breakdown: loss_reasons.csv is not in the folder.")
+
+    ctbl = c.table("competitors.csv")
+    if ctbl and ctbl["rows"]:
+        rows, small = [], 0
+        for r in ctbl["rows"]:
+            w = tables.to_num(r.get("win_rate"))
+            if w is not None and truthy(r.get("small_sample")):
+                small += 1
+            elif w is not None:
+                rows.append([r.get("competitor") or "Unknown", round(w * 100, 1), tables.to_num(r.get("closed")) or 0])
+        rows.sort(key=lambda x: x[1])
+        if rows:
+            data = c.write("competitor_win_rates.csv", ["competitor", "win_rate_pct", "closed"], rows[:12])
+            c.add(type="hbar", id="competitors",
+                  title=f"Lowest competitive win rate is against {rows[0][0]} ({rows[0][1]:.1f}%)",
+                  data=data, x="competitor", y="win_rate_pct", format="0.0%", sort="none", highlight=[rows[0][0]],
+                  y_label="Win rate (%)", subtitle="Win rate by named competitor" + left_out(small, "small sample"),
+                  so_what="Refresh battlecards where win rates sit below overall or are falling.",
+                  position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Competitive win rates: competitors.csv is not in the folder.")
+
+    wtbl = c.table("win_rates.csv")
+    if wtbl and wtbl["rows"]:
+        rows, small = [], 0
+        for r in wtbl["rows"]:
+            if r.get("grain") != "segment":
+                continue
+            w = tables.to_num(r.get("used_count"))
+            if w is not None and truthy(r.get("used_small_sample")):
+                small += 1
+            elif w is not None:
+                rows.append([r.get("group") or "Unknown", round(w * 100, 1), tables.to_num(r.get("used_n")) or 0])
+        if rows:
+            rows.sort(key=lambda x: -x[1])
+            data = c.write("win_rate_by_segment.csv", ["segment", "win_rate_pct", "deals"], rows)
+            c.add(type="hbar", id="win-rate-segment",
+                  title=f"{rows[0][0]} leads segment win rate at {rows[0][1]:.1f}%",
+                  data=data, x="segment", y="win_rate_pct", format="0.0%", sort="none", highlight=[rows[0][0]],
+                  y_label="Win rate (%)", subtitle="Win rate by segment" + left_out(small, "small sample"),
+                  so_what="Check whether lower-converting segments suffer from ICP mismatch or late losses.",
+                  position={"sizeX": 6, "sizeY": 7})
+
+    if f_list:
+        data = c.write("wl_findings.csv", ["id", "area", "severity", "finding", "metric", "threshold"],
+                       [[x.get("id"), x.get("area"), x.get("severity"), x.get("finding"),
+                         x.get("metric"), x.get("threshold")] for x in f_list])
+        c.add(type="table", id="findings-table",
+              title=f"{len(f_list)} win/loss findings",
+              data=data, limit=ACTION_ROWS,
+              columns=["id", "area", "severity", "finding", "metric", "threshold"],
+              so_what="Fix CRM loss-reason hygiene and stale competitive battlecards first.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    while len(take) < 3:
+        take.append(f"{len(f_list)} win/loss, battlecard and loss-reason findings were flagged.")
+    c.section("outcomes", "Win rates and loss reasons", take[0], ["loss-reasons", "win-rate-segment"])
+    c.section("competition", "Competitive performance", take[1], ["competitors"])
+    c.section("act", "What to fix", f"Review {len(f_list)} win/loss findings.", ["findings-table"])
+    return c.spec("win_loss", "Win/loss analysis and competitive performance", take[:3],
+                  [{"column": "severity", "label": "Severity"}],
+                  question="Why do we win and lose, how trustworthy are CRM loss reasons, and which competitors hurt most?")
+
+
+# ---------------------------------------------------------------- complete-audit
+def complete_audit(c):
+    s = c.s
+    company = s.get("company") or "the company"
+    cov = s.get("coverage") or {}
+    sev = s.get("severity_counts") or {}
+    findings = s.get("findings") or []
+    areas = s.get("areas") or []
+    stages = s.get("stages") or []
+    plan = s.get("plan_30_60_90") or []
+
+    scored_lvls = [a["level"] for a in areas if a.get("level") is not None]
+    mean_mat = round(sum(scored_lvls) / len(scored_lvls), 2) if scored_lvls else None
+    planned = cov.get("planned") or 0
+    answered = cov.get("answered") or 0
+    cov_pct = round(answered / planned * 100, 1) if planned else None
+    quick = len([st for st in (plan[0].get("steps") or []) if "finding" in st]) if plan else 0
+
+    c.kpi("findings", "Failure modes found", len(findings), fmt_="0,0", delta_good="down", explains="findings")
+    c.kpi("high_sev", "High severity", sev.get("high", 0), fmt_="0,0", delta_good="down", explains="findings")
+    c.kpi("mean_maturity", "Mean maturity (0-4)", mean_mat,
+          fmt_="0.0", missing="no funnel areas scored yet", explains="maturity")
+    c.kpi("coverage", "Audit questions answered", cov_pct, fmt_="0.0%",
+          missing="no planned questions", explains="maturity")
+    c.kpi("quick_wins", "Days 1-30 fixes", quick, fmt_="0,0", explains="roadmap")
+
+    take = [
+        f"{len(findings)} failure modes found ({sev.get('high', 0)} high, {sev.get('medium', 0)} medium, "
+        f"{sev.get('low', 0)} low); {quick} fixes scheduled in Days 1-30.",
+    ]
+    if mean_mat is not None:
+        take.append(f"Mean maturity across {len(scored_lvls)} scored funnel areas is {mean_mat:.1f} / 4.0.")
+    if findings:
+        take.append(f"Top-ranked finding: #{findings[0]['rank']} {findings[0]['title']} "
+                    f"(severity {findings[0].get('severity')}, effort {findings[0].get('effort')}).")
+
+    scored_areas = [[a["title"], a["level"], a.get("level_name") or "", len(a.get("findings") or [])]
+                    for a in areas if a.get("level") is not None]
+    if scored_areas:
+        scored_areas.sort(key=lambda x: (x[1], -x[3], x[0]))
+        data = c.write("audit_maturity_areas.csv", ["area", "level", "level_name", "findings"], scored_areas)
+        low_a = scored_areas[0]
+        c.add(type="hbar", id="maturity-by-area",
+              title=f"Lowest scored area: {low_a[0]} at level {low_a[1]} ({low_a[2]})",
+              data=data, x="area", y="level", format="0.0", sort="none", highlight=[low_a[0]],
+              y_label="Maturity level (0-4)", subtitle="Scored funnel areas against the wiki maturity rubric",
+              so_what="Unscored areas are omitted here; they are not assessed rather than level 0.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Maturity by area: no funnel areas were scored in report.json.")
+
+    if stages:
+        st_rows = [[f"{st.get('order')}. {st.get('title')}", st.get("findings") or 0, st.get("areas_scored") or 0]
+                   for st in stages]
+        data = c.write("audit_findings_by_stage.csv", ["stage", "findings", "areas_scored"], st_rows)
+        top_st = max(st_rows, key=lambda x: x[1])
+        c.add(type="hbar", id="findings-by-stage",
+              title=f"{top_st[0]} carries the most findings ({top_st[1]})",
+              data=data, x="stage", y="findings", format="0,0", sort="none", highlight=[top_st[0]],
+              y_label="Failure modes found", subtitle="Failure modes grouped by funnel stage",
+              so_what="Use this to target stage-specific deep-dive skills and executive sponsorship.",
+              position={"sizeX": 6, "sizeY": 7})
+
+    if findings:
+        f_rows = [[fd.get("rank"), fd.get("title"), fd.get("severity"), fd.get("effort"), fd.get("score"),
+                   ", ".join(a.get("title", "") for a in (fd.get("areas") or [])),
+                   fd.get("owner") or ""] for fd in findings]
+        data = c.write("audit_findings_ranked.csv",
+                       ["rank", "title", "severity", "effort", "score", "area", "owner"], f_rows)
+        c.add(type="table", id="findings-ranked",
+              title=f"{len(findings)} failure modes ranked by severity x inverse effort",
+              data=data, limit=ACTION_ROWS,
+              columns=["rank", "title", "severity", "effort", "score", "area", "owner"],
+              so_what="Rank breaks ties by downstream failures caused, then times heard.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    rm_rows = []
+    for ph in plan:
+        for st in ph.get("steps") or []:
+            if "finding" not in st:
+                continue
+            pr = ", ".join(f"#{x['rank']} {x['finding']}" for x in (st.get("prerequisites") or []))
+            if st.get("deferred_for_prerequisite"):
+                pr += f" (deferred from {st.get('effort_window', 'earlier')})"
+            rm_rows.append([ph.get("window"), st.get("rank"), st.get("finding"), st.get("owner") or "",
+                            pr or "-", ", ".join(st.get("done_when") or [])])
+    if rm_rows:
+        data = c.write("audit_roadmap.csv", ["window", "rank", "finding", "owner", "prerequisites", "done_when"],
+                       rm_rows)
+        c.add(type="table", id="roadmap-table",
+              title=f"Causally ordered 30/60/90-day remediation plan ({len(rm_rows)} fixes)",
+              data=data, limit=ACTION_ROWS,
+              columns=["window", "rank", "finding", "owner", "prerequisites", "done_when"],
+              so_what="Downstream symptoms are scheduled after upstream root causes found in this audit.",
+              position={"sizeX": 12, "sizeY": 8})
+
+    while len(take) < 3:
+        take.append(f"{answered} of {planned} planned audit questions answered.")
+    c.section("maturity", "Funnel maturity and hotspots", take[0], ["maturity-by-area", "findings-by-stage"])
+    c.section("findings", "Ranked failure modes", take[-1], ["findings-ranked"])
+    c.section("roadmap", "30/60/90-day roadmap", f"{quick} quick fixes in Days 1-30; {len(rm_rows)} fixes total.",
+              ["roadmap-table"])
+    return c.spec("complete_audit", f"RevOps complete audit: {company}", take[:3],
+                  [{"column": "severity", "label": "Severity"}],
+                  question="Where is the revenue engine leaking, how mature is each area, and what should be fixed first?")
+
+
 BUILDERS = {"pipeline": pipeline, "deal_desk": deal_desk, "territories": territories, "icp": icp, "data_audit": data_audit,
-            "call_notes": call_notes, "deal_journeys": deal_journeys}
+            "call_notes": call_notes, "deal_journeys": deal_journeys,
+            "lead_lifecycle": lead_lifecycle, "quota_capacity": quota_capacity,
+            "billing_collections": billing_collections, "onboarding_support": onboarding_support,
+            "marketing_performance": marketing_performance, "win_loss": win_loss,
+            "complete_audit": complete_audit}
