@@ -74,6 +74,13 @@ def rule(name, kind, config, skus=(), families=(), priority=0, active=True, star
             "active": active, "starts_on": starts_on, "ends_on": ends_on, "config": config}
 
 
+# what a customer reads in "use case": plain purposes, some with counts or words that also occur in clauses
+USE_CASES = ("Shared reporting for the operations team", "Shift planning across 14 sites", "Month-end close for the finance team",
+             "Demand forecasting for the regional warehouses", "Service desk for internal requests", "Scheduling for 3 clinics",
+             "Maintenance records for field crews", "Customer cancellation and churn dashboards", "Onboarding of new branch staff",
+             "Round-the-clock pump monitoring", "Quality checks on the packing lines", "Store performance reporting for 250 stores")
+
+
 class Desk:
     """One company's inputs, jobs and checks."""
 
@@ -259,7 +266,8 @@ class Desk:
     # ---------------------------------------------------------------- quotes
 
     def quote(self, qid, story, currency=None, template="order_form", **over):
-        """A quote file body. Lines use roles ('plat'); they become SKUs here."""
+        """A quote file body. Lines use roles ('plat'); they become SKUs here. `story` is the desk's own note on the deal:
+        it stays here, as the use case prints on the customer's order form."""
         cur = currency or self.home
         i = len(self.n)
         self.n[qid] = i
@@ -276,7 +284,7 @@ class Desk:
                           else f"ap{i}@customer.example", "po_number": f"PO-{7300 + i}"},
              "values": {"seller_name": self.c["name"], "seller_address": PLACES.get(self.home, PLACES["USD"])[1],
                         "order_number": f"X-{self.slug[:4].upper()}-{i + 1:03d}", "offer_expires": "2027-11-30",
-                        "agreement_date": "2026-11-16", "use_case": story, "permitted_users": "Named users on this order",
+                        "agreement_date": "2026-11-16", "use_case": USE_CASES[(i + self.pick_start) % len(USE_CASES)], "permitted_users": "Named users on this order",
                         "entities_covered": f"{name} only", "data_region": country, "payment_method": "Bank transfer",
                         "seller_legal_name": self.c["name"], "remittance_details": "Bank details are printed on each invoice",
                         "payment_terms": "Net 30", "billing_frequency": "Annually in advance"},

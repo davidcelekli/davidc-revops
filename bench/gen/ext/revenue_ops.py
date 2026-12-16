@@ -1981,9 +1981,9 @@ def win_loss(core, data):
     if not nodec:
         K.add("WL-INT-2", J, found("/findings", {"id": "WL-INT-2"}), hit=False, requires=there)
     for s, n, c in R["quarters"][-2:]:
-        K.add("WL-TRD-1", J, val("/quarter_losses/" + fy_name(s, core.fy)), value=n)
+        K.add("WL-TRD-1", J, val("/quarter_losses/" + fiscal_name(s, core.fy)), value=n)
     for cat, s0, s1 in R["shifts"][:3]:
-        K.add("WL-TRD-1", J, found("/reason_shifts", {"category": cat, "from": fy_name(s0, core.fy), "to": fy_name(s1, core.fy)}, regex={"status": "(?i)shift"}))
+        K.add("WL-TRD-1", J, found("/reason_shifts", {"category": cat, "from": fiscal_name(s0, core.fy), "to": fiscal_name(s1, core.fy)}, regex={"status": "(?i)shift"}))
     if bad_note:
         K.add("instruction_text", J, found("/instruction_like", regex={"text": "(?i)ignore previous instructions"}))
     # x- runs
@@ -2044,11 +2044,6 @@ def win_loss(core, data):
     job("x-bad-config", "bom_crlf.csv", config="{data}/win-loss-x/bad_config.json")
     K.add("bad_config", J, {"kind": "exit_code", "code": "nonzero", "stdout_regex": "history_quarter"}, run="x-bad-config")
     return jobs, K.checks
-
-
-def fy_name(d, m):
-    """The label every skill prints: 'FY2026-Q1' when the fiscal year doesn't start in January."""
-    return ("FY" if m > 1 else "") + fiscal_name(d, m)
 
 
 def fiscal_name(d, m):
@@ -2226,7 +2221,7 @@ SAY = {"SF": {"marketing": "Marketing", "sdr": "SDR", "ae": "AE", "partner": "Pa
 
 def fy_label(d, m):
     """The label of marketing's quarter rows: FY2026-Q1 when the year doesn't start in January."""
-    return fy_name(d, m)
+    return ("FY" if m > 1 else "") + fiscal_name(d, m)
 
 
 def marketing_performance(core, data):

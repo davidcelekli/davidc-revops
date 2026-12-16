@@ -311,7 +311,8 @@
     "metrics/deal-desk-turnaround-time.md"
    ],
    "considered": {
-    "approved_special_term": "uses a rule the story tells; the rule itself is graded under side-terms-outside-deal-desk"
+    "approved_special_term": "uses a rule the story tells; the rule itself is graded under side-terms-outside-deal-desk",
+    "legal_wording_missing": "the check cites the page for context; it grades the owner's rule that a clause the approved template lacks waits for legal, not the page's description"
    }
   },
   "cases/operator-renewal-at-close-and-churn-coding.md": {
@@ -921,9 +922,15 @@
    ]
   },
   "failure-modes/churn-not-classified.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "new_churn_reason"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
@@ -933,8 +940,7 @@
      ],
      "cited": true
     }
-   ],
-   "reason": "renewals reads a churn reason only to set unavoidable churn aside; it does not report blank or \"other\" reasons. The audit asks."
+   ]
   },
   "failure-modes/comp-pays-wrong-behaviour.md": {
    "status": "tested",
@@ -992,9 +998,15 @@
    "gap": "graded on one document that states a metric twice; two teams with different written definitions are only met in the audit interview"
   },
   "failure-modes/contact-only-at-renewal.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "new_contact_gap"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
@@ -1004,8 +1016,7 @@
      ],
      "cited": true
     }
-   ],
-   "reason": "territories reports idle accounts, not customers without a meeting between renewals. The audit asks."
+   ]
   },
   "failure-modes/context-lost-at-cs-handoff.md": {
    "status": "tested",
@@ -1200,9 +1211,15 @@
    ]
   },
   "failure-modes/icp-not-in-data.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "icp-scoring",
+     "types": [
+      "new_icp_blank"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
@@ -1212,8 +1229,7 @@
      ],
      "cited": true
     }
-   ],
-   "reason": "icp-scoring scores what it is given and does not report how many accounts lack the fields the profile needs. The audit asks."
+   ]
   },
   "failure-modes/idle-owned-accounts.md": {
    "status": "tested",
@@ -1429,9 +1445,15 @@
    ]
   },
   "failure-modes/pricing-change-surprises-customers.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "new_price_change"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
@@ -1441,8 +1463,7 @@
      ],
      "cited": true
     }
-   ],
-   "reason": "No skill reads a price change notice or compares tickets and disputes before and after one. The audit asks."
+   ]
   },
   "failure-modes/product-launched-before-quoting-ready.md": {
    "status": "tested",
@@ -2424,9 +2445,16 @@
    ]
   },
   "metrics/booking-accuracy.md": {
-   "status": "not_testable",
-   "reason": "No skill outputs the share of bookings keyed right the first time. deal-desk lists booking errors one by one but has no booked-right count over all bookings.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "new_booking_accuracy"
+     ]
+    }
+   ]
   },
   "metrics/bookings-billings-revenue.md": {
    "status": "tested",
@@ -2583,9 +2611,16 @@
    ]
   },
   "metrics/customer-lifetime-value.md": {
-   "status": "not_testable",
-   "reason": "No skill computes it. The board spec takes the lifetime value as an input figure, so a check would only grade an echo; the ratio built on it is graded under ltv-to-cac-ratio.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "new_ltv"
+     ]
+    }
+   ]
   },
   "metrics/customer-satisfaction-score.md": {
    "status": "tested",
@@ -2652,9 +2687,16 @@
    ]
   },
   "metrics/enablement-content-usage.md": {
-   "status": "not_testable",
-   "reason": "No skill reads content views or asset use, so there is no output to grade.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "new_content_usage"
+     ]
+    }
+   ]
   },
   "metrics/first-response-time.md": {
    "status": "tested",
@@ -2695,9 +2737,16 @@
    ]
   },
   "metrics/gross-margin.md": {
-   "status": "not_testable",
-   "reason": "No skill computes it. The board spec and the CAC payback take the margin as an input, so a check would only grade an echo.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "new_gross_margin"
+     ]
+    }
+   ]
   },
   "metrics/gross-revenue-retention.md": {
    "status": "tested",
@@ -3005,9 +3054,16 @@
    ]
   },
   "metrics/product-adoption-depth.md": {
-   "status": "not_testable",
-   "reason": "No skill outputs it. Feature use is one weighted signal inside the renewals health score and is never reported on its own.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "new_adoption_depth"
+     ]
+    }
+   ]
   },
   "metrics/quota-attainment.md": {
    "status": "tested",
@@ -3052,9 +3108,16 @@
    "gap": "orphan quotes and quote-to-order differences are listed and graded; there is no single integrity rate"
   },
   "metrics/quote-turnaround-time.md": {
-   "status": "not_testable",
-   "reason": "No skill outputs it. deal-desk times the approval, not the time from a quote request to the quote being sent.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "new_quote_turnaround"
+     ]
+    }
+   ]
   },
   "metrics/recycled-lead-reactivation-rate.md": {
    "status": "tested",
@@ -3070,9 +3133,16 @@
    ]
   },
   "metrics/remaining-performance-obligations.md": {
-   "status": "not_testable",
-   "reason": "No skill outputs the full balance (deferred revenue plus unbilled contract value). billing-collections gives only the contracted, not yet billed part.",
-   "skill_gap": true
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "new_rpo"
+     ]
+    }
+   ]
   },
   "metrics/renewal-opportunity-lead-time.md": {
    "status": "tested",

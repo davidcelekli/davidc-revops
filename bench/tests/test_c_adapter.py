@@ -78,6 +78,14 @@ class AdapterTest(unittest.TestCase):
     def g(self, cid):
         return adapter.grade({"run_dir": self.run_root, "slug": "tinyco", "check_id": cid})
 
+    def test_the_check_index_grades_the_same(self):
+        import make_cases
+        plain = {c["id"]: self.g(c["id"]) for c in self.checks}
+        make_cases.write_check_index(self.run_root)
+        self.assertTrue(os.path.isdir(os.path.join(self.run_root, "check_index", "tinyco")))
+        self.assertEqual({c["id"]: self.g(c["id"]) for c in self.checks}, plain)
+        self.assertFalse(self.g("not-a-check")["ran"])
+
     def test_csv_row_match_and_regex(self):
         self.assertEqual(self.g("t-csv"), {"hit": True, "value": None, "ran": True})
 
@@ -151,6 +159,20 @@ class AdapterTest(unittest.TestCase):
         for raw, want in cases.items():
             self.assertEqual(adapter.to_number(raw), want, raw)
         self.assertIsNone(adapter.to_number(True))
+
+
+class QuarterLabels(unittest.TestCase):
+    """2026-Q4 and FY2026-Q4 are one fiscal quarter in two spellings; nothing else is let through."""
+
+    def test_either_spelling_matches(self):
+        for got in ("2026-Q4", "FY2026-Q4"):
+            self.assertTrue(adapter.same(got, "2026-Q4", "pipeline-forecast", "quarter"))
+            self.assertEqual(adapter.pointer_get({"q": {got: 7}}, "/q/2026-Q4"), 7)
+
+    def test_another_quarter_or_label_does_not(self):
+        for got in ("FY2026-Q3", "FY2025-Q4", "FY2026", "2026-Q41", "xFY2026-Q4"):
+            self.assertFalse(adapter.same(got, "2026-Q4", "pipeline-forecast", "quarter"))
+            self.assertIs(adapter.pointer_get({"q": {got: 7}}, "/q/2026-Q4"), adapter._MISSING)
 
 
 if __name__ == "__main__":

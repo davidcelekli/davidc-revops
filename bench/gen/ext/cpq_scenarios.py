@@ -390,7 +390,7 @@ def pay_terms(d):
                                                                               "net_days": days})
     d.add("terms-long", q, "terms", "payment_terms", wiki="matrix",
           note=f"monthly, net {days}; and 5% off support, which monthly plans do not get")
-    q = d.quote("terms-std", "Pays every six months on the standard thirty days", lines=lines + [
+    q = d.quote("terms-std", "Standard package for a mid-size office", lines=lines + [
         {"role": "sup", "quantity": "1", "discount_percent": "5"}], billing={"frequency": "semiannual", "timing": "advance",
                                                                               "net_days": 30})
     d.add("terms-std", q, "terms", "payment_terms", cls="decoy", wiki="matrix", note="net 30 is the standard")

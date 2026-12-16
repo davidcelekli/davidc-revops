@@ -67,7 +67,8 @@ def rpo(o, r):
         if kw.get("overage"):  # usage on top of the fee bills nothing that was contracted
             invoice(at - 20, fee * 0.4, at - 50, at - 21, charge="overage")
         rest, soon = unbilled_after(periods, fee, billed, at, horizon)
-        truth.setdefault(cur, []).append({"id": cid, "tag": tag, "rest": rest, "soon": soon, **kw})
+        ahead = unbilled_after(periods, fee, billed, at, periods[-1][1])[1]  # for service after the balance date
+        truth.setdefault(cur, []).append({"id": cid, "tag": tag, "rest": rest, "soon": soon, "ahead": ahead, **kw})
 
     d = cm.day
     for i, cur in enumerate(curs):
@@ -109,17 +110,19 @@ def rpo(o, r):
         if deferred is None:
             g.not_assessed(f"{cur}-none", F, row(currency=cur, regex={"status": "(?i)^not assessed"}), at_("rpo"), "no deferred balance in this currency")
             return
-        rest, soon = sum(c["rest"] for c in inside), sum(c["soon"] for c in inside)
+        rest, soon, ahead = (sum(c[k] for c in inside) for k in ("rest", "soon", "ahead"))
         unstated = sum(c["rest"] for c in mine if c["counts"] is None)
         late = sum(c["rest"] for c in mine if c["counts"] and c["timing"] == "arrears")
-        apart(deferred + rest, deferred * 1.4 + rest)
+        apart(deferred + ahead, deferred * 1.4 + ahead)
         g.yes(f"{cur}-as-at", F, row(currency=cur, regex={"as_at": "2026-10-31"}), "November is not over, so its balance is not used")
         g.num(f"{cur}-deferred", F, at_("deferred_revenue"), deferred, "finance's October balance")
         g.num(f"{cur}-unbilled", F, at_("unbilled_non_cancellable"), round(rest, 2), "contract by contract: the fees of the whole term less recurring invoices and credit notes up to 31 October")
-        g.num(f"{cur}-rpo", F, at_("rpo"), round(deferred + rest, 2), "deferred revenue + unbilled non-cancellable value")
+        g.num(f"{cur}-rpo", F, at_("rpo"), round(deferred + ahead, 2), "deferred revenue + unbilled non-cancellable value, less what is already delivered: the wiki's definition is revenue not yet recognised")
+        if rest - ahead > 0.02 * (deferred + rest):
+            g.no(f"{cur}-delivered-in", F, row(currency=cur, rpo=round(deferred + rest, 2)), "service delivered and not billed is recognised already, so it is no obligation", row(currency=cur))
         g.num(f"{cur}-not-stated", F, at_("unbilled_cancellable_not_stated"), round(unstated, 2), "the contract doesn't say whether it can be cancelled: shown apart, not in RPO")
         g.num(f"{cur}-arrears", F, at_("of_which_billed_in_arrears"), round(late, 2), "billed in arrears, shown either way")
-        g.no(f"{cur}-cancellable-in", F, row(currency=cur, rpo=round(deferred + rest + unstated + sum(c["rest"] for c in mine if c["tag"] == "cancellable"), 2)), "cancellable value is not an obligation", row(currency=cur))
+        g.no(f"{cur}-cancellable-in", F, row(currency=cur, rpo=round(deferred + ahead + unstated + sum(c["rest"] for c in mine if c["tag"] == "cancellable"), 2)), "cancellable value is not an obligation", row(currency=cur))
         if soon12 is None or not twelve:
             g.not_assessed(f"{cur}-current", F, row(currency=cur, regex={"crpo_status": "(?i)^not assessed"}), at_("crpo"), "finance gives no 12-month part of deferred revenue")
         else:
