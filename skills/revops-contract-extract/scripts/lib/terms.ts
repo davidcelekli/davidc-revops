@@ -6,7 +6,7 @@
  * the sentence, its page and its figures are given, and a person decides. Pure.
  */
 import type { DocumentJson, Page } from "./model.ts";
-import { RELATION_ASKS, relationOf } from "./relations.ts";
+import { RELATION_ASKS, relationsOf } from "./relations.ts";
 import { findDates, findDays, findDuration, findMoney, findPercent } from "./values.ts";
 import type { DateOrder, ValueMatch } from "./values.ts";
 
@@ -169,14 +169,16 @@ function figuresIn(text: string, order: DateOrder | undefined): string[] {
 /** `covered`: spans an extracted field already reports, so a plain "Term: 12 months" is not listed again. */
 export function reviewTerms(doc: Pick<DocumentJson, "pages" | "date_order">, covered: readonly { page: number; start: number; end: number }[] = []): TermReview {
   const out: TermReview = { known: [], unclassified: [], other: [], sentences: 0 };
-  for (const sentence of sentencesOf(doc.pages)) {
+  const sentences = [...sentencesOf(doc.pages)];
+  const relations = relationsOf(sentences.map((s) => s.text));
+  for (const [i, sentence] of sentences.entries()) {
     out.sentences += 1;
     const { special, ...hit } = sentence;
     const figures = figuresIn(hit.text, doc.date_order);
     if (figures.length > 0) hit.figures = figures;
     const rules = RULES.filter((r) => r.all.every((re) => re.test(hit.text)) && r.none?.test(hit.text) !== true);
     for (const r of rules) out.known.push({ term: r.term, affects: r.affects, ...hit, ask: r.ask });
-    const relation = relationOf(hit.text);
+    const relation = relations[i] ?? null;
     if (relation !== null) out.known.push({ term: relation, affects: ["arr", "revenue", "billing", "renewal"], ...hit, ask: RELATION_ASKS[relation] });
     if (rules.length > 0 || relation !== null) continue;
     const may = COMMERCIAL.filter(([, re]) => re.test(hit.text)).map(([name]) => name);

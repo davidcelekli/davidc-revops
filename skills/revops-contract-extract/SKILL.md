@@ -101,10 +101,17 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    | Kind | Means | ARR |
    |---|---|---|
    | `replaces` | the earlier order ends and this takes its place (supersedes, in lieu of, "your old plan stops") | swap: old out, new in |
-   | `replaces_part` | named lines, sites or seats move; the rest goes on | swap only those lines |
+   | `replaces_part` | a named piece ends or is swapped out (a line, site, seats, or a whole schedule, exhibit or price list); the rest goes on | swap only those lines |
    | `runs_alongside` | both stay in force (concurrent, in addition to, "does not replace") | add |
-   | `amends` | terms of the earlier one change, the rest stands | change the same order |
+   | `amends` | a term changes in place (a date, price, quantity or limit) and no piece is taken out; the rest stands | change the same order |
    | precedence, entire agreement | which paper wins, or a standard clause on prior talks | none: neither ends a paid order |
+
+   The title doesn't decide it: an "Addendum" or "Amendment" that withdraws Exhibit C and puts a new one in its place
+   is `replaces_part`. For a partial replacement give both halves, each with its quote: what ends, and what stays.
+   The second is often its own sentence, before or after the first ("the backup elements stay where they are"). It is
+   part of the same partial replacement, not a second order running alongside. A general "otherwise the contract
+   continues" takes the label of the change it follows: `replaces_part` after a swapped piece, `amends` after a changed
+   term. If no sentence says what stays, say so.
 
    If the paper does not settle it, say so and ask. Guessing counts ARR twice or drops it.
 7. **Review the special terms.** `fields.json` `terms` and the report's tables have three lists:
@@ -271,10 +278,15 @@ For contracts with amendments, ramps or future start dates, compare versions at 
   | 24 whole contracts, half in unusual wording: stated values read | 75 of 153, 5 wrong | 152 of 153, 1 wrong |
   | the same: values the paper does not state, left empty | 32 of 37 | 37 of 37 |
   | the same: special terms listed | 121 of 125 | 125 of 125 |
-  | 60 excerpts: how the paper stands to an earlier one | 32 of 57, 7 wrong | 53 of 57, 1 wrong |
+  | 96 later excerpts, half partial replacements: how the paper stands to an earlier one | 41 of 141, 18 wrong | 141 of 141 |
 
-  The contracts were short (about 350 words) and simulated, so expect less on long or scanned paper. The agent was
-  not compared with one working without the skill. Never treat "not found" in the scripts' output as "not there".
+  The excerpts were read after step 6 gained its rules on partial replacements; before that an agent got 53 of 57, and
+  all four misses were partial replacements. On relationships the script is only a pointer. In the last 48 excerpts it
+  was wrong 3 times and silent or unsure on most unusual wording, so your own reading in step 6 is what finds them.
+
+  The test papers were short (about 350 words at most) and simulated, so expect less on long or scanned paper. The
+  agent was not compared with one working without the skill. Never treat "not found" in the scripts' output as "not
+  there".
 - Encrypted PDFs are "not assessed: encrypted". The skill does not try passwords.
 - Word: 2000 entries per package, 100 MB uncompressed (`--max-unzipped-bytes`); unsafe or repeated entry names,
   encrypted and ZIP64 packages refused. Comments, footnotes, text boxes' layout and Word fields are not read as such.
