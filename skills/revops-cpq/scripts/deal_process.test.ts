@@ -56,14 +56,14 @@ test("no opportunity, no times and no policy: the outputs do not change, and an 
   const empty = run(readyQuote(), {});
   for (const name of ["priced_quote.json", "quote_report.md", "quote.json"]) assert.equal(empty.file(name), plain.file(name), name);
   // The default shape, pinned: no new key in priced_quote.json or document.json, no new report section.
-  assert.deepEqual(Object.keys(plain.priced), ["format", "status", "quote", "template", "priced", "services", "approvals_pending", "missing_values", "problems", "rules_not_read", "changes_applied", "quote_hash", "approvals_refused", "lint_warnings", "lint_scope"]);
+  assert.deepEqual(Object.keys(plain.priced), ["format", "status", "quote", "template", "priced", "services", "approvals_pending", "missing_values", "problems", "rules_not_read", "changes_applied", "quote_hash", "terms_hash", "wording_hash", "wording", "approvals_refused", "lint_warnings", "lint_scope"]);
   assert.doesNotMatch(plain.file("quote_report.md"), /CRM opportunity|Approval turnaround|early_discount/);
   assert.ok(!("opportunity_id" in (plain.priced["quote"] as Record<string, unknown>)));
   const docA = makeDocument({ quote: join(plain.out, "priced_quote.json"), out: join(plain.out, "doc") });
   const docB = makeDocument({ quote: join(empty.out, "priced_quote.json"), policy: empty.policyPath!, out: join(empty.out, "doc") });
   assert.deepEqual(docB, { ...docA, out: join(empty.out, "doc") });
   assert.equal(readFileSync(join(empty.out, "doc", "document.json"), "utf8"), readFileSync(join(plain.out, "doc", "document.json"), "utf8"));
-  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(plain.out, "doc", "document.json"), "utf8")) as object), ["format", "title", "template", "date", "roles", "signatories", "files", "replaced_characters"]);
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(plain.out, "doc", "document.json"), "utf8")) as object), ["format", "title", "template", "date", "roles", "signatories", "files", "replaced_characters", "wording"]);
 });
 
 test("opportunity_id and opportunity_stage are carried into priced_quote.json and document.json", () => {

@@ -277,7 +277,7 @@ class Window(unittest.TestCase):
         self.assertEqual(m.closed_window_dates(D(2026, 11, 15), 4, 1)[:2], (D(2025, 10, 1), D(2026, 9, 30)))
         self.assertEqual(m.closed_window_dates(D(2026, 11, 15), 4, 2)[:2], (D(2025, 11, 1), D(2026, 10, 31)))
         self.assertEqual(m.closed_window_dates(D(2026, 1, 1), 2, 1)[:2], (D(2025, 7, 1), D(2025, 12, 31)))
-        self.assertEqual(m.closed_window_dates(D(2026, 11, 15), 4, 2)[2], "2027-Q4")   # named for the year it ends
+        self.assertEqual(m.closed_window_dates(D(2026, 11, 15), 4, 2)[2], "FY2027-Q4")   # named for the year it ends
 
 
 @unittest.skipUnless(os.path.isfile(FORECAST) and os.path.isfile(os.path.join(SAMPLE, "pipeline_opportunities.csv")),

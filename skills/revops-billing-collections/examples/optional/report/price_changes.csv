@@ -1,0 +1,7 @@
+change,effective_date,notice_date,notice_days,currency,measure,window_months,accounts_billed_before,accounts_with_before,share_before_pct,accounts_billed_after,accounts_with_after,share_after_pct,p_value,verdict
+List price rise,2026-07-01,2026-05-06,56,EUR,disputed invoice,2,1,0,0.0,2,0,0.0,,not judged: under 30 customers billed in a window
+List price rise,2026-07-01,2026-05-06,56,EUR,credit note,2,1,0,0.0,2,0,0.0,,not judged: under 30 customers billed in a window
+List price rise,2026-07-01,2026-05-06,56,EUR,refund,2,1,,,2,,,,not assessed: no negative payments in the payments file
+List price rise,2026-07-01,2026-05-06,56,USD,disputed invoice,2,13,0,0.0,17,0,0.0,,not judged: under 30 customers billed in a window
+List price rise,2026-07-01,2026-05-06,56,USD,credit note,2,13,1,7.7,17,0,0.0,,not judged: under 30 customers billed in a window
+List price rise,2026-07-01,2026-05-06,56,USD,refund,2,13,,,17,,,,not assessed: no negative payments in the payments file

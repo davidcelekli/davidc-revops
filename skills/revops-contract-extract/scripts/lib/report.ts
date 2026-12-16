@@ -91,9 +91,10 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     out.push(`## ${tiers ? "Usage tiers" : "Price schedule"} (page ${s.page})`, "", "Each row as the table states it; nothing here is worked out.", "");
     out.push(`| ${tiers ? "Band" : "Period"} | Item | Quantity | Unit price | Amount | Page |`, "|---|---|---|---|---|---|");
     const money = (amount: string | undefined, currency: string | undefined): string => (amount === undefined ? "" : `${currency ?? ""} ${amount}`.trim());
-    for (const r of s.rows) out.push(`| ${cell(r.label, 60)} | ${cell(r.item ?? "", 60)} | ${r.quantity ?? ""} | ${money(r.unit_price, r.currency)}${r.unit_price_unit === undefined ? "" : ` (${cell(r.unit_price_unit, 40)})`} | ${money(r.amount, r.currency)} | ${r.page} |`);
+    for (const r of s.rows) out.push(`| ${cell(r.label, 60)} | ${cell(r.item ?? "", 60)} | ${r.quantity ?? ""} | ${[r.rate_percent === undefined ? "" : `${r.rate_percent}%`, money(r.unit_price, r.currency)].filter((x) => x !== "").join(" ")}${r.unit_price_unit === undefined ? "" : ` (${cell(r.unit_price_unit, 40)})`} | ${money(r.amount, r.currency)} | ${r.page} |`);
     out.push("");
     if (s.check?.matches === true) out.push(`The rows add up to ${s.check.currency} ${s.check.sum}, as ${s.check.stated_in} says.`, "");
+    else if (s.total_row !== undefined) out.push(`The table's own total row: ${cell(s.total_row, 300)}`, "");
     for (const flag of s.flags ?? []) out.push(`- ${cell(flag, 300)}`);
     if ((s.flags ?? []).length > 0) out.push("");
   }
@@ -120,7 +121,9 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     for (const t of unclassified) out.push(`| ${t.page} | ${cell(t.section ?? "", 60)} | ${t.may_affect.join(", ")} | ${cell(t.text, 400)} |`);
     out.push("");
   }
-  if (fields.terms.other.length > 0) out.push(`${fields.terms.other.length} other obligation${fields.terms.other.length === 1 ? "" : "s"} with no commercial wording: see \`terms.other\` in \`fields.json\`.`, "");
+  if (fields.terms.other.length > 0) out.push(`${fields.terms.other.length} other sentence${fields.terms.other.length === 1 ? "" : "s"} that no rule ties to price, term or billing: see \`terms.other\` in \`fields.json\`.`, "");
+  const { accounting: a } = fields.terms;
+  out.push(`Every piece of body text is counted once: ${a.known} under a known term, ${a.unclassified} to read above, ${a.other} other, ${a.field} already a field in the table, ${a.table_row} table rows, ${a.heading} headings, ${a.contents} contents lines, ${a.fragment} fragments with no sentence${a.instruction_like === 0 ? "" : `, ${a.instruction_like} that read like instructions to a machine (not followed)`}.`, "");
 
   const missing = fields.fields.filter((f) => f.status !== "found");
   out.push("## Not found or not assessed", "");

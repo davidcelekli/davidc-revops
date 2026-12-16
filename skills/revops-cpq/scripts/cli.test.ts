@@ -33,7 +33,7 @@ test("document.ts refuses a quote waiting for approval, listing what waits (exit
   const refused = cli("document.ts", ["--quote", join(dir, "priced", "priced_quote.json"), "--out", join(dir, "doc")]);
   assert.equal(refused.code, 1);
   assert.deepEqual((refused.json["approvals_pending"] as { sku: string }[]).map((one) => one.sku), ["PLAT-CORE", "TRAIN"]);
-  assert.match(String(refused.json["error"]), /refused until every discount over its limit is approved/);
+  assert.match(String(refused.json["error"]), /refused until every discount over its limit and any wording that differs from the approved template is approved/);
 });
 
 test("catalogue_check.ts reports findings as JSON and Markdown", () => {
@@ -50,7 +50,7 @@ test("bad input exits 1 with a JSON error that says where", () => {
   const missing = cli("price.ts", ["--catalogue", sample("products.csv"), "--rules", sample("price_rules.csv"), "--out", dir]);
   assert.deepEqual([missing.code, missing.json["error"]], [1, "--quote is required"]);
   const quote = join(dir, "q.json");
-  writeFileSync(quote, JSON.stringify({ template: "order_form", lines: [{ sku: "SEAT", quantity: "ten" }] }));
+  writeFileSync(quote, JSON.stringify({ template: "order_form", term_months: 12, lines: [{ sku: "SEAT", quantity: "ten" }] }));
   const bad = cli("price.ts", ["--catalogue", sample("products.csv"), "--rules", sample("price_rules.csv"), "--quote", quote, "--out", dir]);
   assert.deepEqual([bad.code, bad.json["error"]], [1, 'quote.lines[1].quantity: "ten" is not a decimal number (up to 12 digits, 6 after the point; commas only between thousands)']);
   const time = cli("sign.ts", ["--document", dir, "--role", "client", "--name", "A", "--email", "a@example.com", "--out", dir]);

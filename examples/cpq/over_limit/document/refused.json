@@ -1,5 +1,5 @@
 {
-  "error": "the document is refused until every discount over its limit is approved, every template variable has a value and every problem below is fixed",
+  "error": "the document is refused until every discount over its limit and any wording that differs from the approved template is approved, every template variable has a value and every problem below is fixed",
   "approvals_pending": [
     {
       "year": "Year 1",
@@ -8,7 +8,8 @@
       "shown_percent": "30.00",
       "max_percent": "20",
       "rule": "Rep discount limit",
-      "basis": "discount"
+      "basis": "discount",
+      "free_text_hash": "59d2b908753195703a2b6a540526a1bb"
     },
     {
       "year": "Year 1",
@@ -17,7 +18,8 @@
       "shown_percent": "15.00",
       "max_percent": "10",
       "rule": "Services discount limit",
-      "basis": "discount"
+      "basis": "discount",
+      "free_text_hash": "59d2b908753195703a2b6a540526a1bb"
     }
   ],
   "missing_values": [],

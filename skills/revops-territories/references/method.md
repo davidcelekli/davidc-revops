@@ -34,10 +34,21 @@ prints how it read `expected_attainment`.
 - **Parsing:** numbers accept `$` (and the prefixed dollars A$, AU$, C$, CA$, US$, NZ$, HK$, S$,
   SG$, MX$, R$; other letters before `$`, such as `ZZ$5`, are unreadable), commas, `K`/`M`/`B` (`$2.5B`) and bands (`51-200` becomes
   125.5, the midpoint). Dates accept ISO, slash dates and text such as `Mar 10, 2026`.
-  - Day/month order is decided once per file and date column, before any row is read. A day above
-    12 means day-first; a month above 12 means month-first. If no value settles it, the column is
-    read month-first and the report asks the user to confirm.
-  - A column holding both orders is flagged.
+  - Day/month order is decided once per file, before any row is read (`scripts/date_order.py`, the same rule in
+    every skill). `date_order` in the config (`dmy`, `mdy`) always wins. Otherwise each date that is real one way only
+    (25/03, 03/25) votes, and at least two thirds of the votes decide; an impossible date (31/02) and an ISO date don't
+    vote, and each date that isn't real in the chosen order is listed and left blank.
+  - Under two thirds the file is undecided (a date with one possible reading is read that way). It, and a file with no
+    vote, follow the order the other files (accounts, reps, history) agree on. When none tells, or they disagree, the file
+    is read month-first. The data notes name the files followed or the assumption first, with the number of dates it
+    affects and the config key.
+  - Only when an undecided file is settled by no other file and more than 5% of its rows have a two-way date [pack
+    default] are none of its dates used, and what rests on them (ramp and capacity, attainment and win rate, idle
+    accounts) is "not assessed". `data.date_check` has the votes.
+  - An order set in the config is followed, not judged, but when it makes more than 5% of a
+    column's dates impossible, what rests on that column is not assessed. The note gives the number of dates and
+    says that the columns may be written in different orders ("auto" reads each its own way). At 5% or under the figures
+    stand and the dates are listed. `date_order` takes one value for all columns, not one per column.
   - Anything unreadable is counted per field and left blank.
 - **Countries and ZIPs:** country names are normalised (`USA`, `United States` → `US`). Numeric US
   ZIPs are left-padded to 5 digits (`2134` → `02134`), which spreadsheets often strip.
@@ -208,6 +219,27 @@ catch-all book shows how far it sits from a real rep's book. Roll-ups and off-se
 rows still apply to their companies. Ordinary reps keep the same `in_band` rule; only the mean they
 are compared with no longer includes the house book. Set `exclude_house_owners` to false to
 balance flagged owners like any rep (they stay flagged).
+
+**Leaders who own a few accounts** [pack default]. The wiki's [territory potential balance](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/territory-potential-balance.md)
+compares territories of one team, so a CEO with a handful of accounts isn't in the average, however small the book.
+Role and quota in the roster decide, for active owners with no quota:
+
+| Role | Left out when |
+|---|---|
+| company leader (CEO and other C-level, chief ... officer, founder, president, managing director, chair, owner) | someone else has a quota; or, when the files have no quotas at all, the roster gives them no segment and they own fewer than half as many companies as the median of the other owners [pack default] |
+| sales leader (VP, head of, sales director or manager, team lead), or a title from another function (finance, operations, engineering, IT, marketing, HR, legal, support, admin ...) | others have a quota, nobody with the same title has one, and the roster gives them no segment |
+
+- Anyone with a quota stays, whatever the title: a player-coach or a founder who carries a number is a rep. So
+  does a seller with a blank quota, anyone whose quota can't be read, and a known role such as AE, AM, SDR or CSM.
+- A title on neither list ("BDM", "Hunter", "Vendedor") with a blank quota is a question, not an answer: the owner is
+  counted and named under "to confirm". So is a leader in files with no quotas whose book is like the others'.
+- If only leaders own accounts (company or sales leaders, whatever the titles) they are the sales team, and nobody is
+  left out.
+- With no role in the files nobody can be left out this way, and the report says so. The house-owner rule above
+  still applies, because it goes by the size of the book.
+- Output: `balance.left_out` (rep, role, reason, companies, potential), `balance.kept_owners` (unclear cases that
+  were counted, and why), `balance.role_check`, the `not_a_seller` column in the scorecard, and one line in the report.
+  They are left out of the same figures as house owners; `exclude_house_owners` false counts them as reps.
 
 **Currency.** Amounts are summed as written, never converted. The run's currency comes from, in
 order: `--currency` (or config `currency`), else the one currency that a `currency` column or the
@@ -419,7 +451,7 @@ At most 3 are "this week"; the rest move to "this quarter" [pack rule from the s
 `ramp_months`, `ramp_months_by_role`, `quota_roles`, `hire_lead_months`, `backfill_lead_months`, `idle_days`,
 `round_robin_max_reps`, `pricing_model`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
 `quota_ote_range`, `quota_ote_range_smb`, `small_sample`, `currency` (ISO code; `--currency` wins), `quota_cover_min`,
-`max_hire_multiple`, `exclude_house_owners`.
+`max_hire_multiple`, `exclude_house_owners`, `date_order`.
 
 ## CSV formula safety
 

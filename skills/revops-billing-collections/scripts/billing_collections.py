@@ -29,6 +29,8 @@ import revops_labels as rl  # noqa: E402
 # ---------------------------------------------------------------- config
 
 DEFAULTS = {
+    "fiscal_year_start_month": 1,       # quarters in bookings_billings_revenue.csv; 2 to 12 gives FY2027-Q1 labels
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     "ageing_buckets": [30, 60, 90],     # [pack default] days past due: Current, 1-30, 31-60, 61-90, 91+
     "over_days_share": 60,              # [vendor: Stripe; the wiki watches the share of receivables over 60 days]
     "dso_months": 12,                   # [pack default] month ends shown in dso.csv
@@ -54,12 +56,17 @@ DEFAULTS = {
     "reconcile_tolerance_pct": 2.0,     # [pack default] billings vs revenue + change in deferred revenue
     "timezone": "UTC",                  # [vendor: Stripe reports in UTC, charts in the account zone] timestamps
                                         # with an offset are read as dates in this zone
+    "rpo_include_arrears": True,        # [filings differ: one filer leaves contracts billed in arrears out of RPO]
+    "price_changes": [],                # [{"name": ..., "date": ..., "notice_date": ...}] price or meter changes to check
+    "price_change_months": 2,           # [wiki: refunds and disputes in the following two months]
+    "price_change_min_accounts": 30,    # [pack default] customers billed in each window, or it isn't judged
+    "price_change_min_events": 5,       # [pack default] customers with a dispute, credit or refund after the change
     "bookings_basis": "as in the deals file",   # say whether deal amounts are total or annual value [practitioner: a16z]
 }
 STANDARD_NAMES = ("Current", "1-30", "31-60", "61-90", "91+", "Not chased", "No owner", "Failed payment", "Disputed",
                   "Unbilled usage", "Underbilled usage", "Billed above usage", "Billed", "Within commitment",
                   "Not yet due", "Commitment used up", "Early renewal", "Slow burn", "On pace", "Pay as you go",
-                  "Schedule underbilled", "Schedule overbilled", "Billing not set up", "Matches",
+                  "Schedule underbilled", "Schedule overbilled", "Billing not set up", "Short last period", "Matches",
                   "Possible double billing", "Won, not invoiced", "Late first invoice", "On time", "Starts later",
                   "Reconciliation gap", "Usage terms missing", "Long payment terms", "DSO above median")
 
@@ -78,6 +85,10 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if type(cfg["fiscal_year_start_month"]) is not int or not 1 <= cfg["fiscal_year_start_month"] <= 12:
+        return "fiscal_year_start_month must be 1 to 12"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     b = cfg["ageing_buckets"]
     if not (isinstance(b, list) and b and all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in b)
             and b == sorted(set(b))):
@@ -85,10 +96,12 @@ def check_config(cfg):
     for k in ("over_days_share", "dso_months", "dso_trailing_months", "dso_min_invoices", "default_terms_days",
               "standard_terms_days", "chase_after_days", "chase_recency_days", "owner_after_days",
               "usage_billing_lag_days", "first_invoice_days", "burn_window_months", "burn_runout_margin_days",
-              "dso_benchmark_median", "dso_benchmark_top_quartile"):
+              "dso_benchmark_median", "dso_benchmark_top_quartile", "price_change_months", "price_change_min_accounts",
+              "price_change_min_events"):
         if isinstance(cfg[k], bool) or not isinstance(cfg[k], int) or cfg[k] < 0:
             return f"{k} must be a whole number of 0 or more"
-    for k in ("dso_months", "dso_trailing_months", "burn_window_months"):
+    for k in ("dso_months", "dso_trailing_months", "burn_window_months", "price_change_months",
+              "price_change_min_accounts", "price_change_min_events"):
         if cfg[k] < 1:
             return f"{k} must be 1 or more"
     for k in ("burn_fast", "burn_slow", "amount_tolerance_pct", "amount_tolerance_abs", "reconcile_tolerance_pct"):
@@ -98,6 +111,16 @@ def check_config(cfg):
         return "burn_slow must not exceed burn_fast"
     if not isinstance(cfg["usage_in_arrears"], bool):
         return "usage_in_arrears must be true or false"
+    if not isinstance(cfg["rpo_include_arrears"], bool):
+        return "rpo_include_arrears must be true or false"
+    if not isinstance(cfg["price_changes"], list):
+        return "price_changes must be a list"
+    for x in cfg["price_changes"]:
+        if not isinstance(x, dict) or not all(isinstance(v, str) for v in x.values()) \
+                or set(x) - {"name", "date", "notice_date"} \
+                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", x.get("date", "")) or to_date(x["date"]) is None \
+                or (x.get("notice_date") and to_date(x["notice_date"]) is None):
+            return 'price_changes: each needs {"name": "...", "date": "YYYY-MM-DD"} and may have notice_date'
     if not isinstance(cfg["bookings_basis"], str):
         return "bookings_basis must be text"
     try:
@@ -194,12 +217,12 @@ ALIASES = {
         "deal_id": ["deal_id", "opportunity_id", "opp_id", "id"],
         "account": ["account", "account_name", "customer", "company"],
         "contract_id": ["contract_id", "contract"],
-        "close_date": ["close_date", "closed_date", "closed_won_date", "won_date", "closed_at"],
+        "close_date": ["close_date", "closed_date", "closed_won_date", "won_date", "closed_at", "closedate"],
         "start_date": ["start_date", "contract_start", "service_start", "start"],
         "amount": ["amount", "booking", "bookings", "deal_value", "tcv", "acv", "value"],
         "currency": ["currency", "ccy"],
-        "status": ["status", "stage", "deal_stage"],
-        "type": ["type", "deal_type", "opportunity_type", "booking_type"],
+        "status": ["status", "stage", "deal_stage", "dealstage"],
+        "type": ["type", "deal_type", "opportunity_type", "booking_type", "dealtype"],
     },
     "chases": {
         "invoice_id": ["invoice_id", "invoice", "invoice_number"],
@@ -211,6 +234,8 @@ ALIASES = {
         "month": ["month", "period", "date"],
         "revenue": ["revenue", "recognised_revenue", "recognized_revenue", "revenue_recognised"],
         "deferred_revenue": ["deferred_revenue", "deferred_revenue_end", "deferred", "contract_liabilities"],
+        "deferred_revenue_12m": ["deferred_revenue_12m", "deferred_revenue_next_12_months", "deferred_revenue_current",
+                                 "current_deferred_revenue"],
         "unbilled_receivables": ["unbilled_receivables", "unbilled", "contract_assets"],
         "currency": ["currency", "ccy"],
     },
@@ -270,19 +295,185 @@ def read_table(path, kind):
     return rows, set(chosen), [h for h in head if h not in used]
 
 
-NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})"
+                          r"(?:(?:,\s*|[T ]\s*)\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:[ap]\.?m\.?)?)?$", re.I)   # with or without a time
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
 STAMP = re.compile(r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)\s*(Z|[+-]\d{2}:?\d{2})?$", re.I)
 
 
-def day_first_for(values):
-    day_ev = month_ev = False
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
     for v in values:
-        m = NUMERIC_DATE.match(str(v).strip())
-        if m:
-            day_ev |= int(m.group(1)) > 12
-            month_ev |= int(m.group(2)) > 12
-    return day_ev and not month_ev
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
+
+
+def day_first_for(values):
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
+    for v in values:
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def file_order(values, name, notes):
+    """day_first_for, telling the reader (once) when the file's order is in doubt."""
+    values = list(values)
+    note, order = order_note(values), day_first_for(values)
+    note = f"{name}: {note}" if note and name else note
+    if note and note not in notes:
+        notes.append(note)
+    return order
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
 
 
 def to_date(v, day_first=False, tz=None):
@@ -311,13 +502,7 @@ def to_date(v, day_first=False, tz=None):
         return dt.date(int(s[:4]), int(s[5:]), 1) if 1 <= int(s[5:]) <= 12 else None
     m = NUMERIC_DATE.match(s)
     if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return numeric_date(*(int(x) for x in m.groups()[:3]), day_first)
     for fmt in TEXT_FORMATS:
         try:
             return dt.datetime.strptime(s, fmt).date()
@@ -395,8 +580,11 @@ def month_label(d):
     return f"{d.year}-{d.month:02d}"
 
 
-def quarter_label(d):
-    return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
+def quarter_label(d, fs=1):
+    """2026-Q1 for calendar quarters; FY2027-Q1 when the fiscal year starts in another month (named by the year it ends in)."""
+    if fs == 1:
+        return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
+    return f"FY{d.year + (d.month >= fs)}-Q{(d.month - fs) % 12 // 3 + 1}"
 
 
 def months_between(a, b):
@@ -441,7 +629,9 @@ CHARGE_WORDS = {
                   "commit", "commitment", "prepaid", "prepaid credits", "capacity", "minimum", "plan", "saas",
                   "support"},
     "one_time": {"one time", "onetime", "one off", "setup", "set up", "implementation", "services",
-                 "professional services", "onboarding", "training", "hardware", "setup fee"},
+                 "professional services", "onboarding", "training", "hardware", "setup fee", "migration", "consulting",
+                 "consultancy", "integration fee", "travel", "expense", "expenses", "reimbursement", "tax", "sales tax", "vat",
+                 "gst", "late fee", "late payment", "interest", "shipping", "freight"},
 }
 METHOD_WORDS = {
     "card": {"card", "credit card", "debit card", "visa", "mastercard", "amex", "stripe card", "cc"},
@@ -451,8 +641,10 @@ METHOD_WORDS = {
                     "google cloud marketplace"},
 }
 WON = {"won", "closed won", "closedwon", "closed", "signed", "booked", "won closed"}
-DEAL_TYPES = {"new": {"new", "new business", "new logo", "new customer"},
-              "expansion": {"expansion", "upsell", "add on", "addon", "cross sell", "upgrade"},
+# newbusiness and existingbusiness are HubSpot's stored values for "New Business" and "Existing Business"
+DEAL_TYPES = {"new": {"new", "new business", "newbusiness", "new logo", "new customer"},
+              "expansion": {"expansion", "upsell", "add on", "addon", "cross sell", "upgrade", "existing business",
+                            "existingbusiness"},
               "renewal": {"renewal", "renew", "renewal upsell"}}
 USAGE_MODELS = {"usage", "usage based", "consumption", "pay as you go", "payg", "hybrid", "commit", "commitment",
                 "credits", "drawdown", "capacity", "metered"}
@@ -467,6 +659,43 @@ def word_class(text, table):
         if k in words:
             return cls
     return None
+
+
+COMMITTED = {"commit", "commitment", "minimum", "prepaid", "prepaid credits", "capacity"}
+
+
+def charge_class(text):
+    """recurring, usage or one_time; also from a word inside the text ("Annual subscription"). None when nothing is
+    known or the words disagree ("Subscription and onboarding")."""
+    exact = word_class(text, CHARGE_WORDS)
+    k = re.sub(r"\b(incl|including|excl|excluding|inc|ex|plus|before|net of) (of )?(sales )?(tax|vat|gst)\b", "", norm_key(text)).strip()
+    if exact or not k:
+        return exact
+    if re.search(r"\b(non|not|no) ?recurring\b", k):
+        return "one_time"
+    hit = {cls: {w for w in words if re.search(rf"\b{re.escape(w)}s?\b", k)} for cls, words in CHARGE_WORDS.items()}
+    hit = {cls: words for cls, words in hit.items() if words}
+    if set(hit) == {"usage", "recurring"}:   # "platform usage" is usage; "usage commitment" could be either
+        return None if hit["recurring"] & COMMITTED and "overage" not in hit["usage"] else "usage"
+    return next(iter(hit)) if len(hit) == 1 else None
+
+
+WON_WORDS = re.compile(r"\b(won|closedwon|signed|booked|contracted)\b")
+NOT_WON = re.compile(r"\b(lost|lose|closedlost|declined|rejected|cancell?ed|withdrawn|dead|abandoned|disqualified|unqualified|"
+                     r"duplicate)\b|\b(not|never|non|no|un|didn t|did not)( yet| be| been)? ?(win|won|closedwon|sign|signed|"
+                     r"book|booked|contracted|closed)\b|\bwon t\b")
+AFTER_WON = re.compile(r"(\b(?:won|closedwon|signed|booked|contracted)\b.*?) (?:awaiting|pending) (?!.*\b(?:sign\w*|approval|"
+                       r"decision|contract|confirmation|legal|review)\b)\w.*")   # "Closed Won - awaiting PO" is won
+WON_SOON = re.compile(r"\b(to be|awaiting|pending|expected|nearly|almost)\b")
+
+
+def won_state(text):
+    """True (won), False (says it is lost or not won) or None (an open stage, a code, or a word not known)."""
+    k = norm_key(text)
+    if NOT_WON.search(k):
+        return False
+    k = AFTER_WON.sub(r"\1", k)
+    return True if k in WON or (WON_WORDS.search(k) and not WON_SOON.search(k)) else None
 
 
 FREQ = {"monthly": 1, "month": 1, "quarterly": 3, "quarter": 3, "semi annual": 6, "semiannual": 6,
@@ -502,8 +731,8 @@ def load_contracts(path):
     rows, cols, unmatched = read_table(path, "contracts")
     if "contract_id" not in cols:
         raise InputError(f"{os.path.basename(path)}: no contract_id column (or map one in the config's columns)")
-    dfirst = day_first_for([r.get(k, "") for r in rows for k in ("start_date", "end_date")])
     out, notes, seen = {}, [], set()
+    dfirst = file_order([r.get(k, "") for r in rows for k in ("start_date", "end_date")], "", notes)
     for r in rows:
         cid = r.get("contract_id", "").strip()
         if not cid:
@@ -561,15 +790,29 @@ def is_usage_contract(c):
             or (c["unit_rate"] is not None and c["annual_value"] is None))
 
 
+def mark_fees(invoices, contracts, cfg):
+    """`untyped_fee`: an invoice with a blank charge type on a fixed-fee contract is that fee when the contract has no invoice
+    typed recurring, or when its amount is a period's fee. One typed with a word not known is never guessed to be."""
+    typed = {i["contract_id"] for i in invoices if i["charge"] == "recurring"}
+    for i in invoices:
+        c = contracts.get(i["contract_id"])
+        i["untyped_fee"] = False
+        if i["charge"] is not None or not c or is_usage_contract(c) or (i["charge_raw"] or "").strip():
+            continue
+        fees = [p[2] for p in contracted_periods(c)[0]]
+        i["untyped_fee"] = i["contract_id"] not in typed or (
+            i["amount"] is not None and any(abs(abs(i["amount"]) - f) <= tol(f, cfg) for f in fees))
+
+
 def load_invoices(path, contracts, cfg):
     rows, cols, unmatched = read_table(path, "invoices")
     name = os.path.basename(path)
     for need in ("invoice_id", "invoice_date", "amount"):
         if need not in cols:
             raise InputError(f"{name}: no {need} column (or map one in the config's columns)")
-    dfirst = day_first_for([r.get(k, "") for r in rows for k in ("invoice_date", "due_date", "paid_date",
-                                                                 "period_start", "period_end", "last_chase_date")])
     notes, out, by_id = [], [], {}
+    dfirst = file_order([r.get(k, "") for r in rows for k in ("invoice_date", "due_date", "paid_date", "period_start",
+                                                              "period_end", "last_chase_date")], "", notes)
     counts = defaultdict(int)
     for r in rows:
         iid = r.get("invoice_id", "").strip()
@@ -595,7 +838,7 @@ def load_invoices(path, contracts, cfg):
                "contract_id": r.get("contract_id", "").strip(), "deal_id": r.get("deal_id", "").strip(),
                "issued": issued, "amount": amt, "currency": ccy,
                "status_raw": r.get("status", ""), "status": word_class(r.get("status"), STATUS_WORDS),
-               "charge_raw": r.get("charge_type", ""), "charge": word_class(r.get("charge_type"), CHARGE_WORDS),
+               "charge_raw": r.get("charge_type", ""), "charge": charge_class(r.get("charge_type")),
                "method_raw": r.get("payment_method", ""),
                "method": word_class(r.get("payment_method"), METHOD_WORDS),
                "period_start": to_date(r.get("period_start"), dfirst),
@@ -626,12 +869,13 @@ def load_invoices(path, contracts, cfg):
         inv["due"] = due
         if inv["status"] is None and r.get("status", "").strip():
             counts["status_unknown"] += 1
-        if inv["charge"] is None and inv["doc"] == "invoice":
-            counts["charge_unknown"] += 1
         if inv["dispute"] and norm_key(inv["dispute"]) in NO:
             inv["dispute"] = ""
         by_id[iid] = inv
         out.append(inv)
+    mark_fees(out, contracts, cfg)
+    untyped = [i for i in out if i["charge"] is None and i["doc"] == "invoice"]
+    counts["charge_unknown"], counts["charge_fee"] = len(untyped), sum(i["untyped_fee"] for i in untyped)
     for inv in out:
         if inv["skip"]:
             notes.append(f"invoice {inv['invoice_id']} (row {inv['row']}): {inv['skip']}; left out")
@@ -645,8 +889,13 @@ def load_invoices(path, contracts, cfg):
         notes.append(f"{counts['status_unknown']} invoice(s) with a status this skill doesn't know "
                      f"({', '.join(vals[:6])}): read from payments and dates only")
     if counts["charge_unknown"]:
-        notes.append(f"{counts['charge_unknown']} invoice(s) with no recognised charge type: left out of the usage "
-                     "and schedule checks (set charge_type to recurring, usage or one_time)")
+        vals = sorted({i["charge_raw"] for i in out if i["charge"] is None and i["doc"] == "invoice" and i["charge_raw"]})
+        notes.append(f"{counts['charge_unknown']} invoice(s) with no recognised charge type"
+                     + (f" ({', '.join(vals[:6])})" if vals else "") + ": left out of the usage checks"
+                     + (f"; {counts['charge_fee']} with a blank type are on a fixed-fee contract and count as its fee in the "
+                        "schedule and RPO checks, any other is left out of those too" if counts["charge_fee"] else
+                        " and of the schedule and RPO checks")
+                     + " (set charge_type to recurring, usage or one_time)")
     good = [i for i in out if not i["skip"] and not i["conflict"]]
     return good, rows, info_of(path, cols, unmatched, rows, notes), {
         "exact_duplicates": counts["exact_duplicates"],
@@ -657,17 +906,20 @@ def load_payments(path, cfg):
     rows, cols, unmatched = read_table(path, "payments")
     if not {"invoice_id", "payment_date", "amount"} <= cols:
         raise InputError(f"{os.path.basename(path)}: needs invoice_id, payment_date and amount columns")
-    dfirst = day_first_for([r.get("payment_date", "") for r in rows])
-    out, notes, seen = defaultdict(list), [], set()
-    dup = 0
+    out, notes, seen = defaultdict(list), [], {}
+    dfirst = file_order([r.get("payment_date", "") for r in rows], "", notes)
+    dup, differ = 0, []
     for r in rows:
         pid = r.get("payment_id", "").strip()
-        if pid:
-            if pid in seen:
-                dup += 1
-                continue
-            seen.add(pid)
         d, a = to_date(r.get("payment_date"), dfirst), to_num(r.get("amount"))
+        if pid:   # one payment can settle several invoices: a row repeats only when it names the same invoice again
+            key = (pid, r.get("invoice_id", "").strip())
+            if key in seen:
+                dup += 1
+                if seen[key] != (d, a):
+                    differ.append(f"{pid} on {key[1]}")
+                continue
+            seen[key] = (d, a)
         if d is None or a is None or not r.get("invoice_id", "").strip():
             notes.append(f"row {r['_row']}: unreadable date, amount or invoice id; left out")
             continue
@@ -675,7 +927,10 @@ def load_payments(path, cfg):
         out[r["invoice_id"].strip()].append({"date": d, "amount": a, "currency": ccy, "row": r["_row"],
                                              "method": word_class(r.get("payment_method"), METHOD_WORDS)})
     if dup:
-        notes.append(f"{dup} payment row(s) repeat a payment_id: counted once")
+        notes.append(f"{dup} payment row(s) repeat a payment_id for the same invoice: counted once")
+    if differ:
+        notes.append(f"{len(differ)} of them differ in date or amount, and the first row is used: check "
+                     f"{', '.join(differ[:5])}")
     return out, rows, info_of(path, cols, unmatched, rows, notes)
 
 
@@ -684,6 +939,7 @@ def load_usage(path):
     if "month" not in cols or "quantity" not in cols or not ({"contract_id", "account"} & cols):
         raise InputError(f"{os.path.basename(path)}: needs month, quantity and contract_id (or account) columns")
     out, notes, seen, metrics = defaultdict(float), [], set(), defaultdict(set)
+    dfirst = file_order([r.get("month", "") for r in rows], "", notes)
     dup = 0
     for r in rows:
         uid = r.get("usage_id", "").strip()
@@ -692,7 +948,7 @@ def load_usage(path):
                 dup += 1
                 continue
             seen.add(uid)
-        m, q = to_date(r.get("month")), to_num(r.get("quantity"))
+        m, q = to_date(r.get("month"), dfirst), to_num(r.get("quantity"))
         if m is None or q is None:
             notes.append(f"row {r['_row']}: unreadable month or quantity; left out")
             continue
@@ -710,10 +966,13 @@ def load_deals(path):
     rows, cols, unmatched = read_table(path, "deals")
     if "close_date" not in cols or not ({"deal_id", "account"} & cols):
         raise InputError(f"{os.path.basename(path)}: needs close_date and deal_id (or account) columns")
-    dfirst = day_first_for([r.get(k, "") for r in rows for k in ("close_date", "start_date")])
     out, notes, seen = [], [], set()
+    dfirst = file_order([r.get(k, "") for r in rows for k in ("close_date", "start_date")], "", notes)
+    other = defaultdict(int)
     for r in rows:
-        if "status" in cols and norm_key(r.get("status")) not in WON:
+        if "status" in cols and not won_state(r.get("status")):
+            if won_state(r.get("status")) is None:
+                other[r.get("status", "").strip() or "blank"] += 1
             continue
         did = r.get("deal_id", "").strip() or f"row {r['_row']}"
         if did in seen:
@@ -731,15 +990,27 @@ def load_deals(path):
                     "currency": ccy, "type": word_class(r.get("type"), DEAL_TYPES) or "other", "row": r["_row"]})
         if problem:
             notes.append(f"deal {did}: {problem}; its amount is not used")
+    if other:
+        n = sum(other.values())
+        shown = sorted(other.items(), key=lambda x: (-x[1], x[0]))
+        notes.append(f"{n} deal(s) not counted as won: stages " + ", ".join(f"{k} ({v})" for k, v in shown[:8])
+                     + (f" and {len(shown) - 8} more" if len(shown) > 8 else "")
+                     + " (if one of them means won, write Closed Won in the export; HubSpot's numeric stages are "
+                       "pipeline codes)")
     return out, rows, info_of(path, cols, unmatched, rows, notes)
+
+
+def no_won_deals(inputs):
+    d = inputs.get("deals")
+    return "no deals file (--deals)" if not d else f"no won deal in {d['file']} ({d['rows']} row(s))"
 
 
 def load_chases(path):
     rows, cols, unmatched = read_table(path, "chases")
     if not {"invoice_id", "date"} <= cols:
         raise InputError(f"{os.path.basename(path)}: needs invoice_id and date columns")
-    dfirst = day_first_for([r.get("date", "") for r in rows])
     out, notes = defaultdict(list), []
+    dfirst = file_order([r.get("date", "") for r in rows], "", notes)
     for r in rows:
         d = to_date(r.get("date"), dfirst)
         if d is None or not r.get("invoice_id", "").strip():
@@ -754,8 +1025,9 @@ def load_finance(path):
     if "month" not in cols:
         raise InputError(f"{os.path.basename(path)}: needs a month column")
     out, notes = {}, []
+    dfirst = file_order([r.get("month", "") for r in rows], "", notes)
     for r in rows:
-        m = to_date(r.get("month"))
+        m = to_date(r.get("month"), dfirst)
         if m is None:
             notes.append(f"row {r['_row']}: month '{r.get('month', '')}' unreadable; left out")
             continue
@@ -763,8 +1035,8 @@ def load_finance(path):
         if problem:
             notes.append(f"row {r['_row']}: {problem}; left out")
             continue
-        out[(month_start(m), ccy)] = {k: to_num(r.get(k)) for k in ("revenue", "deferred_revenue",
-                                                                    "unbilled_receivables")}
+        out[(month_start(m), ccy)] = {k: to_num(r.get(k)) for k in (
+            "revenue", "deferred_revenue", "deferred_revenue_12m", "unbilled_receivables")}
     return out, rows, info_of(path, cols, unmatched, rows, notes)
 
 
@@ -1113,7 +1385,7 @@ def usage_billing(contracts, usage, ledger, as_of, cfg):
     """Billable usage at contract rates against usage invoices, month by month, per usage contract."""
     rows, notes = [], []
     if usage is None:
-        return {"rows": [], "notes": [], "status": "not assessed: no usage file (give --usage)", "rate": {}}
+        return {"rows": [], "notes": [], "status": "not assessed: " + absent("--usage", "no usage file (give --usage)"), "rate": {}}
     invoiced = usage_invoiced(ledger, contracts, cfg)
     first, last = usage_span(usage)
     for c in sorted(contracts.values(), key=lambda x: x["contract_id"]):
@@ -1353,12 +1625,42 @@ def schedule_of(c):
     return out, basis, None
 
 
+def contracted_periods(c):
+    """schedule_of for contracted value: a last period the end date cuts short counts for the months (else days) it runs,
+    so an 18-month contract billed yearly is worth a year and a half of its fee, not two years."""
+    periods, basis, problem = schedule_of(c)
+    if periods:
+        s, e, amount = periods[-1]
+        step = c["freq"] or term_months_of(c)
+        months = next((k for k in range(1, step + 1) if add_months(s, k) - dt.timedelta(days=1) == e), None)
+        full = (add_months(s, step) - s).days
+        periods = periods[:-1] + [(s, e, amount * (months / step if months else min(1.0, ((e - s).days + 1) / full)))]
+    return periods, basis, problem
+
+
+def is_fee(i):
+    """A contract's fixed fee: typed recurring, or with no type at all where mark_fees could tell."""
+    return i["charge"] == "recurring" or i.get("untyped_fee", False)
+
+
+def untyped_on(ledger, cid, as_of):
+    return [i for i in ledger.invoices if i["contract_id"] == cid and i["charge"] is None and i["status"] != "void"
+            and i["issued"] <= as_of]
+
+
+def unknown_on(ledger, cid, as_of):
+    """Invoices and unapplied credits on the contract that may be its fee and aren't counted as it."""
+    return [i for i in untyped_on(ledger, cid, as_of) if not is_fee(i)] + [
+        c for c in ledger.unapplied if c["contract_id"] == cid and c["charge"] is None and not is_fee(c)
+        and c["issued"] <= as_of and c["status"] != "void"]
+
+
 def recurring_billed(ledger, cid, as_of):
-    invs = [i for i in ledger.invoices if i["contract_id"] == cid and i["charge"] == "recurring"
+    invs = [i for i in ledger.invoices if i["contract_id"] == cid and is_fee(i)
             and i["status"] != "void" and i["issued"] <= as_of]
     net = sum(i["amount"] for i in invs) + sum(c["amount"] for i in invs for c in ledger.credits.get(i["invoice_id"], [])
                                                if c["issued"] <= as_of and c["status"] != "void")
-    net += sum(c["amount"] for c in ledger.unapplied if c["contract_id"] == cid and c["charge"] == "recurring"
+    net += sum(c["amount"] for c in ledger.unapplied if c["contract_id"] == cid and is_fee(c)
                and c["issued"] <= as_of and c["status"] != "void")
     return invs, net
 
@@ -1366,7 +1668,7 @@ def recurring_billed(ledger, cid, as_of):
 def contract_schedule(contracts, ledger, as_of, cfg):
     rows = []
     for c in sorted(contracts.values(), key=lambda x: x["contract_id"]):
-        periods, basis, problem = schedule_of(c)
+        periods, basis, problem = contracted_periods(c)
         invs, billed = recurring_billed(ledger, c["contract_id"], as_of)
         usage_billed = sum(i["amount"] for i in ledger.invoices if i["contract_id"] == c["contract_id"]
                            and i["charge"] == "usage" and i["status"] != "void" and i["issued"] <= as_of)
@@ -1386,6 +1688,7 @@ def contract_schedule(contracts, ledger, as_of, cfg):
             continue
         due = [p for p in periods if (p[0] <= as_of if c["timing"] == "advance" else p[1] < as_of)]
         sched = sum(p[2] for p in due)
+        full = sum(p[2] for p in schedule_of(c)[0][:len(due)])     # with the whole fee for a last period cut short
         missing = []
         for s, e, _a in due:
             hit = any((i["period_start"] and abs((i["period_start"] - s).days) <= 15) or
@@ -1396,7 +1699,17 @@ def contract_schedule(contracts, ledger, as_of, cfg):
         row.update({"periods_due": len(due), "scheduled_to_date": round(sched, 2), "difference": round(diff, 2),
                     "missing_periods": " ".join(missing)})
         t = tol(sched, cfg)
-        if not invs and sched > t:
+        untyped, loose = untyped_on(ledger, c["contract_id"], as_of), unknown_on(ledger, c["contract_id"], as_of)
+        extra = sum(i["amount"] for i in loose)
+        if full - sched > t and abs(billed - full) <= tol(full, cfg) and not missing and not (untyped and is_usage_contract(c)):
+            row["flag"] = "Short last period"
+            row["what"] = (f"{diff:,.2f} above the pro-rata schedule: the last period is shorter than a full one: check whether "
+                           "the contract bills it in full")
+        elif diff < -t and extra and diff + extra >= -t:      # short without them, not short with them
+            row["flag"] = f"not assessed: {len(loose)} invoice(s) on it have no known charge type"
+        elif diff > t and any(is_fee(i) for i in untyped):   # one of them may be usage or one-time
+            row["flag"] = f"not assessed: {len(untyped)} invoice(s) on it have no known charge type"
+        elif not invs and sched > t:
             row["flag"] = "Billing not set up"
             row["what"] = f"{len(due)} period(s) due, {sched:,.2f} scheduled, no recurring invoice"
         elif abs(diff) <= t:
@@ -1589,7 +1902,7 @@ def bbr(deals, ledger, finance, as_of, cfg):
             prev_def = dfr if dfr is not None else None
             prev_unb = unb
             rows.append(row)
-            q = qacc.setdefault(quarter_label(m), {"months": 0, "rows": []})
+            q = qacc.setdefault(quarter_label(m, cfg["fiscal_year_start_month"]), {"months": 0, "rows": []})
             q["months"] += 1
             q["rows"].append(row)
         for ql, q in qacc.items():
@@ -1605,7 +1918,7 @@ def bbr(deals, ledger, finance, as_of, cfg):
             qrow["deferred_revenue_end"] = rs[-1]["deferred_revenue_end"]
             rows.append(qrow)
     if not fin:
-        notes.append("no finance file: revenue and deferred revenue come from finance (--finance); this table shows "
+        notes.append(absent("--finance", "no finance file") + ": revenue and deferred revenue come from finance (--finance); this table shows "
                      "bookings and billings only")
     return {"rows": rows, "notes": notes, "gaps": gaps}
 
@@ -1618,7 +1931,7 @@ def rpo_inputs(contracts, ledger, as_of):
     for c in sorted(contracts.values(), key=lambda x: x["contract_id"]):
         if c["status"] in CONTRACT_ENDED or (c["end"] and c["end"] < as_of) or c["start"] is None:
             continue
-        periods, basis, problem = schedule_of(c)
+        periods, basis, problem = contracted_periods(c)
         _invs, billed = recurring_billed(ledger, c["contract_id"], as_of)
         excl = []
         if is_usage_contract(c):
@@ -1630,7 +1943,8 @@ def rpo_inputs(contracts, ledger, as_of):
                "contracted_total": "", "recurring_billed_to_date": round(billed, 2), "unbilled_contracted": "",
                "scheduled_next_12m": "", "remaining_months": "", "cancellable": (
                    "yes" if c["cancellable"] else "no" if c["cancellable"] is False else "not stated"),
-               "in_rpo_input": "", "exclusions": "; ".join(excl), "note": ""}
+               "in_rpo_input": "", "exclusions": "; ".join(excl), "note": "",
+               "untyped_billed": round(sum(i["amount"] for i in untyped_on(ledger, c["contract_id"], as_of)), 2)}
         if c["end"]:
             row["remaining_months"] = max(0, (c["end"].year - as_of.year) * 12 + c["end"].month - as_of.month)
         if problem:
@@ -1648,9 +1962,248 @@ def rpo_inputs(contracts, ledger, as_of):
             row["note"] = "cancellable: RPO counts non-cancellable amounts only"
         else:
             row["in_rpo_input"] = "yes" if c["cancellable"] is False else "confirm"
-            row["note"] = "input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides"
+            row["note"] = "input for finance: RPO = deferred revenue + unbilled non-cancellable value for service still to come; finance decides"
+        if row["untyped_billed"] and unknown_on(ledger, c["contract_id"], as_of):
+            row["note"] += "; an invoice with an unknown charge type is not counted as billed (untyped_billed)"
         rows.append(row)
     return rows
+
+
+RPO_LIMITS = [
+    "an operating estimate from contracts and invoices, not the figure for a filing",
+    "a committed floor, not a revenue forecast: usage above a commitment, pay-as-you-go use and renewals are outside it",
+    "deferred revenue is finance's month-end balance; the unbilled part is worked out from the contracts at that same day",
+    "only contracts stated as not cancellable are in RPO; those that don't say are shown apart",
+    "service already delivered and not yet billed (arrears, or an advance invoice that is late) is revenue earned, not an "
+    "obligation, so it is out of RPO and stated apart",
+    "a usage commitment is in with all that is unbilled: without usage nobody knows how much of it was delivered",
+    "contracts now marked cancelled or ended are left out, also when they were still live on that day",
+    "each unbilled fee is spread evenly over the days of the period it pays for, in RPO and cRPO alike"]
+
+
+def unbilled_for(c, billed, at, until=None):
+    """The unbilled fixed fee of a contract for service after `at` (up to `until`, else to its end), each schedule period
+    spread evenly over its days; what is billed fills the oldest periods first. The rest of what is unbilled is for service
+    already given. A usage commitment counts in full, as nobody knows from the dates what was delivered; None when it runs
+    past `until`, as the customer decides when to consume it."""
+    periods, basis, problem = contracted_periods(c)
+    if problem:
+        return None
+    if basis == "commitment" and until and c["end"] > until:
+        return None
+    left, out = max(0.0, billed), 0.0
+    for s, e, amount in periods:
+        paid = min(left, amount)
+        left -= paid
+        if basis == "commitment":
+            out += amount - paid
+            continue
+        days = (min(e, until or e) - max(s, at + dt.timedelta(days=1))).days + 1
+        if days > 0:
+            out += (amount - paid) * days / ((e - s).days + 1)
+    return out
+
+
+def remaining_obligations(contracts, deals, ledger, finance, last_month, cfg):
+    """RPO per currency = deferred revenue + unbilled non-cancellable contract value for service after that day, both at the
+    latest closed month end finance gives a deferred balance for [wiki: remaining-performance-obligations]. A part that can't be worked out
+    leaves RPO blank and says why. cRPO = the part of deferred revenue finance expects to recognise within 12 months +
+    the unbilled fees that fall in those months."""
+    arrears_in = cfg["rpo_include_arrears"]
+    out = {"rows": [], "status": "", "crpo": "not assessed: no RPO", "contracts_billed_in_arrears":
+           "included" if arrears_in else "left out", "limits": RPO_LIMITS}
+    if not contracts:
+        return {**out, "status": "not assessed: needs --contracts"}
+    if not finance:
+        return {**out, "status": "not assessed: " + absent("--finance", "needs --finance (finance's month-end deferred "
+                                                         "revenue)")}
+    ccys = sorted({c["currency"] for c in contracts.values()})
+    closes = {}
+    for d in deals or []:
+        for k in (("deal", d["deal_id"]), ("contract", d["contract_id"])):
+            if k[1]:
+                closes[k] = d["close"]
+    for ccy in ccys:
+        keys = {ccy} | ({""} if len(ccys) == 1 else set())   # a finance file with no currency is the only one there is
+        bal = {m: v["deferred_revenue"] for (m, c), v in sorted(finance.items())
+               if c in keys and m <= last_month and v["deferred_revenue"] is not None}
+        row = {"as_at": "", "currency": ccy, "deferred_revenue": "", "unbilled_non_cancellable": "", "rpo": "",
+               "unbilled_cancellable_not_stated": "", "of_which_billed_in_arrears": "", "contracts_counted": "",
+               "contracts_left_out": "", "status": "", "deferred_next_12m": "", "unbilled_next_12m": "", "crpo": "",
+               "crpo_status": "not assessed: no RPO", "delivered_not_billed": "", "invoices_not_counted": ""}
+        out["rows"].append(row)
+        if not bal:
+            row["status"] = "not assessed: no month-end deferred revenue in this currency in the finance file"
+            continue
+        m = max(bal)
+        at = month_last(m)
+        yes, unsure, arrears, n, left, near, unknown, given, loose = 0.0, 0.0, 0.0, 0, [], 0.0, [], 0.0, []
+        horizon = month_last(add_months(month_start(at), 12))
+        mine = {k: c for k, c in contracts.items() if c["currency"] == ccy}
+        for x in rpo_inputs(mine, ledger, at):
+            c = mine[x["contract_id"]]
+            signed = closes.get(("contract", c["contract_id"])) or closes.get(("deal", c["deal_id"]))
+            if signed and signed > at:
+                continue   # not signed yet at that month end
+            if not signed and c["start"] > at:
+                left.append(f"{c['contract_id']} (starts later, signing date unknown)")
+            elif x["unbilled_contracted"] == "":
+                left.append(f"{c['contract_id']} ({x['note'].replace('not assessed: ', '')})")
+            elif x["basis"] == "commitment" and not x["recurring_billed_to_date"] and any(
+                    i["contract_id"] == c["contract_id"] and i["charge"] == "usage" and i["status"] != "void"
+                    for i in ledger.invoices):
+                left.append(f"{c['contract_id']} (commitment billed as usage: the unbilled part can't be told)")
+            elif x["in_rpo_input"] in ("yes", "confirm") and is_usage_contract(c) and x["untyped_billed"]:
+                left.append(f"{c['contract_id']} (an invoice with no known charge type could be its fee or usage)")
+            elif x["in_rpo_input"] == "yes":
+                if c["timing"] == "arrears":
+                    arrears += x["unbilled_contracted"]
+                    if not arrears_in:
+                        continue
+                yes, n = yes + x["unbilled_contracted"], n + 1
+                if x["unbilled_contracted"]:
+                    given += max(0.0, x["unbilled_contracted"] - unbilled_for(c, x["recurring_billed_to_date"], at))
+                    loose += unknown_on(ledger, c["contract_id"], at)
+                part = unbilled_for(c, x["recurring_billed_to_date"], at, horizon) if x["unbilled_contracted"] else 0.0
+                if part is None:
+                    unknown.append(c["contract_id"])
+                else:
+                    near += min(part, x["unbilled_contracted"])
+            elif x["in_rpo_input"] == "confirm":
+                unsure += x["unbilled_contracted"]
+                loose += unknown_on(ledger, c["contract_id"], at) if x["unbilled_contracted"] else []
+        mine_inv = [i for i in ledger.invoices if i["currency"] == ccy and i["status"] != "void" and i["issued"] <= at]
+        fees = [i for i in mine_inv if i["charge"] in ("recurring", None)]
+        stray = [i for i in fees if i["contract_id"] not in contracts]
+        if bal[m] < 0:
+            row.update({"as_at": at.isoformat(), "deferred_revenue": round(bal[m], 2)})
+            row["status"] = ("not assessed: deferred revenue is negative in the finance file. It is a liability, so a trial "
+                             "balance often shows it with a minus; give it as a positive balance")
+            continue
+        if n and fees and len(stray) == len(fees):
+            row.update({"as_at": at.isoformat(), "deferred_revenue": round(bal[m], 2)})
+            row["status"] = (f"not assessed: none of the {len(fees)} fee invoice(s) names one of the contracts, so what "
+                             "is already billed can't be told (put the contract ID on the invoices)")
+            continue
+        row.update({"as_at": at.isoformat(), "deferred_revenue": round(bal[m], 2), "unbilled_non_cancellable": round(yes, 2),
+                    "rpo": round(bal[m] + yes - given, 2), "unbilled_cancellable_not_stated": round(unsure, 2),
+                    "of_which_billed_in_arrears": round(arrears, 2), "contracts_counted": n,
+                    "contracts_left_out": "; ".join(left), "delivered_not_billed": round(given, 2),
+                    "invoices_not_counted": "; ".join(f"{i['invoice_id']} ('{i['charge_raw'].strip() or 'blank'}', "
+                                                      f"{i['amount']:,.2f}, on {i['contract_id']})" for i in loose)})
+        soon = next((v.get("deferred_revenue_12m") for (mm, c), v in sorted(finance.items())
+                     if c in keys and mm == m and v["deferred_revenue"] is not None), None)
+        if soon is None and bal[m] == 0:
+            soon = 0.0
+        row["deferred_next_12m"] = "" if soon is None else round(soon, 2)
+        row["unbilled_next_12m"] = "" if unknown else round(near, 2)
+        if soon is None:
+            row["crpo_status"] = "not assessed: the finance file has no deferred_revenue_12m for that month"
+        elif soon > bal[m] + 0.005:
+            row["crpo_status"] = "not assessed: deferred_revenue_12m is more than deferred_revenue"
+        elif unknown:
+            row["crpo_status"] = ("not assessed: when a usage commitment running past 12 months is consumed isn't known ("
+                                  + ", ".join(unknown[:5]) + ")")
+        else:
+            row["crpo"], row["crpo_status"] = round(soon + near, 2), "assessed"
+        checks = ([f"{len(left)} contract(s) left out"] if left else []) + \
+                 (["cancellable not stated on some contracts"] if unsure else []) + \
+                 ([f"{len(stray)} of {len(fees)} fee invoice(s) name no known contract, so some unbilled value may "
+                   "already be billed"] if stray else [])
+        row["status"] = "assessed" + (": " + "; ".join(checks) if checks else "")
+        if loose:
+            why = (f"{len(loose)} invoice(s) with an unknown charge type are not counted as a contract's fee: "
+                   f"{row['invoices_not_counted']}. If one is, the unbilled part is too high by it (set charge_type to "
+                   "recurring, usage or one_time)")
+            row["status"] = "not final: " + "; ".join([why] + checks)
+            if row["crpo_status"] == "assessed":
+                row["crpo_status"] = "not final: see status"
+    done = [x for x in out["rows"] if x["rpo"] != ""]
+    out["status"] = "assessed" if len(done) == len(out["rows"]) else "partly assessed" if done else \
+        out["rows"][0]["status"]
+    if any(x["status"].startswith("not final") for x in done):
+        out["status"] = "not final: an invoice with an unknown charge type is left out (see the rows)"
+    if done:
+        ok = [x for x in done if x["crpo"] != ""]
+        out["crpo"] = "assessed" if len(ok) == len(out["rows"]) else "partly assessed" if ok else done[0]["crpo_status"]
+        if any(x["crpo_status"].startswith("not final") for x in ok):
+            out["crpo"] = out["status"]
+    return out
+
+
+RPO_COLS = ["as_at", "currency", "deferred_revenue", "unbilled_non_cancellable", "rpo", "unbilled_cancellable_not_stated",
+            "of_which_billed_in_arrears", "contracts_counted", "contracts_left_out", "status", "deferred_next_12m",
+            "unbilled_next_12m", "crpo", "crpo_status", "delivered_not_billed", "invoices_not_counted"]
+
+
+# ---------------------------------------------------------------- price changes
+
+def two_proportion_p(x1, n1, x2, n2):
+    """Two-sided pooled z-test on two shares."""
+    p = (x1 + x2) / (n1 + n2)
+    if p in (0, 1):
+        return 1.0
+    return math.erfc(abs(x1 / n1 - x2 / n2) / math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2)) / math.sqrt(2))
+
+
+PRICE_COLS = ["change", "effective_date", "notice_date", "notice_days", "currency", "measure", "window_months",
+              "accounts_billed_before", "accounts_with_before", "share_before_pct", "accounts_billed_after",
+              "accounts_with_after", "share_after_pct", "p_value", "verdict"]
+
+
+def price_change(change, ledger, payments, inv_cols, as_of, cfg):
+    """Customers with a disputed invoice, a credit note or a refund / customers billed, in the months before and after a
+    dated price or meter change [wiki: pricing-change-surprises-customers]. Counted in customers, not invoices, so one
+    customer disputing ten invoices is one."""
+    n = cfg["price_change_months"]
+    day = to_date(change["date"])
+    notice = to_date(change["notice_date"]) if change.get("notice_date") else None
+    windows = {"before": (add_months(day, -n), day), "after": (day, add_months(day, n))}
+    inside = lambda d, w: windows[w][0] <= d < windows[w][1]  # noqa: E731
+    live = [i for i in ledger.invoices if i["status"] != "void"]
+    who = lambda i: norm_key(i["account"]) or i["contract_id"] or i["invoice_id"]  # noqa: E731
+    credits = [c for cs in ledger.credits.values() for c in cs] + ledger.unapplied
+    for c in credits:
+        if not c["account"] and c["credits"] in ledger.by_id:
+            c["account"] = ledger.by_id[c["credits"]]["account"]
+    refunds = [(p["date"], i) for iid, ps in (payments or {}).items() for p in ps if p["amount"] < 0
+               for i in [ledger.by_id.get(iid)] if i]
+    disputed = [(i["issued"], i) for i in live if i["dispute"] or i["status"] == "disputed"]
+    events = (("disputed invoice", disputed, "" if disputed or "dispute" in inv_cols else "no dispute column or status"),
+              ("credit note", [(c["issued"], c) for c in credits if c["status"] != "void"],
+               "" if credits else "no credit notes in the invoice file"),
+              ("refund", refunds, "" if refunds else "no negative payments in the payments file"))
+    rows = []
+    for ccy in sorted({i["currency"] for i in live if inside(i["issued"], "before") or inside(i["issued"], "after")}):
+        billed = {w: {who(i) for i in live if i["currency"] == ccy and inside(i["issued"], w)} for w in windows}
+        for measure, found, missing in events:
+            row = {"change": change.get("name") or change["date"], "effective_date": change["date"],
+                   "notice_date": notice.isoformat() if notice else "", "notice_days": (day - notice).days if notice else "",
+                   "currency": ccy, "measure": measure, "window_months": n}
+            hit = {w: {who(i) for d, i in found if i["currency"] == ccy and inside(d, w)} for w in windows}
+            for w in windows:
+                hit[w] &= billed[w]   # an event for a customer not billed in the window has no base
+                row[f"accounts_billed_{w}"] = len(billed[w])
+                row[f"accounts_with_{w}"] = "" if missing else len(hit[w])
+                row[f"share_{w}_pct"] = "" if missing or not billed[w] else round(100 * len(hit[w]) / len(billed[w]), 1)
+            nb, na, xb, xa = len(billed["before"]), len(billed["after"]), len(hit["before"]), len(hit["after"])
+            row["p_value"] = ""
+            if missing:
+                row["verdict"] = f"not assessed: {missing}"
+            elif as_of < windows["after"][1]:
+                row["verdict"] = f"too early: the window after the change ends {windows['after'][1].isoformat()}"
+            elif min(nb, na) < cfg["price_change_min_accounts"]:
+                row["verdict"] = f"not judged: under {cfg['price_change_min_accounts']} customers billed in a window"
+            else:
+                p = two_proportion_p(xb, nb, xa, na)
+                row["p_value"] = round(p, 4)
+                row["verdict"] = "rose after the change" if (xa >= cfg["price_change_min_events"] and xa / na > xb / nb
+                                                             and p < 0.01) else "no clear rise"
+            rows.append(row)
+    return {"change": change.get("name") or change["date"], "effective_date": change["date"], "rows": rows,
+            "notice": f"{(day - notice).days} days before the change" if notice else "not assessed: no notice_date",
+            "status": "assessed" if any(x["p_value"] != "" for x in rows) else
+            (rows[0]["verdict"] if rows else "not assessed: no invoices around that date")}
 
 
 def usage_terms(contracts, as_of):
@@ -1735,6 +2288,8 @@ DEFINITIONS = {
     "Schedule overbilled": ("Recurring invoices above the schedule: possible double billing. Usage and overage "
                             "invoices are left out, so arrears overage is never read as overbilling.",
                             "filing: Datadog; pack default tolerance"),
+    "Short last period": ("A question, not an error: the contract ends before its last billing period is over, and that period "
+                          "was invoiced at the full fee. The schedule expects it pro rata, as RPO does.", "pack default"),
     "Billing not set up": ("Recurring periods are due under the contract and no recurring invoice exists.",
                            "wiki BIL-Q01, BIL-Q02"),
     "Possible double billing": ("A self-serve recurring charge (no contract) in a month a contract for the same account "
@@ -1796,13 +2351,15 @@ def collect_findings(age, dso_res, ub, burn, sched, dbl, fi, b3, terms_missing, 
                                r["currency"], r["consumed"] - r["commitment"] if r["flag"] == "Commitment used up"
                                else None))
     for r in sched:
-        if r["flag"] in ("Schedule underbilled", "Schedule overbilled", "Billing not set up"):
+        if r["flag"] in ("Schedule underbilled", "Schedule overbilled", "Billing not set up", "Short last period"):
             out.append(finding(r["flag"], f"{r['contract_id']} ({r['account']})",
                                f"scheduled {r['scheduled_to_date']:,.2f} over {r['periods_due']} period(s), recurring "
                                f"billed {r['recurring_billed']:,.2f}" +
                                (f"; missing period(s) {r['missing_periods']}" if r["missing_periods"] else "") +
                                (f"; usage billed {r['usage_billed_not_compared']:,.2f} not compared"
-                                if r["usage_billed_not_compared"] else ""), r["currency"], r["difference"]))
+                                if r["usage_billed_not_compared"] else "") +
+                               ("; the last period is shorter than a full one: check whether the contract bills it in full"
+                                if r["flag"] == "Short last period" else ""), r["currency"], r["difference"]))
     for r in dbl:
         out.append(finding("Possible double billing", f"{r['account']} ({r['contract_id']})",
                            f"self-serve invoices {r['self_serve_invoices']} cover {r['months']}, inside the contract"))
@@ -1898,8 +2455,8 @@ def table(head, rows):
 
 # ---------------------------------------------------------------- report
 
-def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b3, rpo, terms_missing, long_terms,
-           mix, mix_n, notes, flagged):
+def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b3, rpo, obl, terms_missing, long_terms,
+           mix, mix_n, notes, flagged, changes=()):
     L = ["# Billing and collections report", "",
          f"As of {as_of.isoformat()} (dates from timestamps read in {cfg['timezone']}). Read-only: nothing was sent, "
          "chased or changed. Not accounting advice: revenue, deferred revenue and RPO are finance's figures; this "
@@ -1989,7 +2546,7 @@ def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b
         counts[r["flag"].split(":")[0]] += 1
     L.append(("; ".join(f"{k}: {v}" for k, v in sorted(counts.items())) or "No contract schedules.") +
              ". Recurring and commitment invoices only; usage invoices are compared with metered usage above.")
-    off = [r for r in sched if r["flag"] in ("Schedule underbilled", "Schedule overbilled", "Billing not set up")]
+    off = [r for r in sched if r["flag"] in ("Schedule underbilled", "Schedule overbilled", "Billing not set up", "Short last period")]
     if off:
         L += ["", *table(["Contract", "Account", "Scheduled", "Billed", "Difference", "Flag", "What"],
                          [[r["contract_id"], r["account"], money(r["scheduled_to_date"], r["currency"]),
@@ -2009,7 +2566,7 @@ def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b
                              [[r["deal_id"], r["account"], r["close_date"], r["billing_start"],
                                r["first_invoice"] or "none", r["days_to_first_invoice"], r["flag"]] for r in late])]
     else:
-        L.append("Not assessed: no deals file (--deals).")
+        L.append("Not assessed: " + absent("--deals", no_won_deals(inputs)) + ".")
     L += ["", "## Bookings, billings and revenue", "",
           f"Bookings: won deal value by close month ({cfg['bookings_basis']}). Billings: invoices net of credit notes "
           "by invoice month. Revenue and deferred revenue: finance's file. Billings should equal revenue + change in "
@@ -2040,6 +2597,42 @@ def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b
     if conf:
         L.append(f"Cancellable not stated on {len(conf)} contract(s): confirm before finance uses them "
                  f"({', '.join(conf[:8])}{', ...' if len(conf) > 8 else ''}).")
+    L += ["", "## Remaining performance obligations", "",
+          "RPO = deferred revenue (finance's balance) + unbilled non-cancellable contract value for service after that day, "
+          "at the latest closed month end finance gives; cRPO = the part expected as revenue in the next 12 months. An operating estimate, "
+          "not the figure for a filing, and a committed floor, not a forecast. Contracts billed in arrears: "
+          f"{obl['contracts_billed_in_arrears']}.", ""]
+    if obl["rows"]:
+        L += table(["At", "Currency", "Deferred revenue", "Unbilled, not cancellable", "Of it delivered", "RPO", "cRPO",
+                    "Cancellable not stated", "Contracts", "Status"],
+                   [[r["as_at"] or "-", r["currency"] or "-", money(r["deferred_revenue"], r["currency"]),
+                     money(r["unbilled_non_cancellable"], r["currency"]), money(r["delivered_not_billed"], r["currency"]),
+                     money(r["rpo"], r["currency"]),
+                     money(r["crpo"], r["currency"]) if r["crpo"] != "" else r["crpo_status"],
+                     money(r["unbilled_cancellable_not_stated"], r["currency"]), r["contracts_counted"], r["status"]]
+                    for r in obl["rows"]])
+        for r in obl["rows"]:
+            if r["delivered_not_billed"]:
+                d, u, g, x = (money(r[k], r["currency"]) for k in ("deferred_revenue", "unbilled_non_cancellable",
+                                                                   "delivered_not_billed", "rpo"))
+                L += ["", f"{r['currency'] or 'Amounts'}: {d} deferred + {u} unbilled - {g} of it delivered already = {x}. The "
+                      "delivered part only waits for its invoice: it is revenue earned, not an obligation still to perform."]
+        L += ["", "Limits: " + "; ".join(obl["limits"]) + "."]
+    else:
+        L.append(obl["status"][0].upper() + obl["status"][1:] + ".")
+    if changes:
+        L += ["", "## Price changes", "", "Customers with a disputed invoice, a credit note or a refund / customers billed, "
+              f"{cfg['price_change_months']} months before and after each change. Read with the notice given: a rise is not "
+              "proof that the change caused it.", ""]
+        for x in changes:
+            L += [f"**{md_cell(x['change'])}**, effective {x['effective_date']}; notice: {x['notice']}.", ""]
+            share = lambda r, w: "-" if r[f"share_{w}_pct"] == "" else (  # noqa: E731
+                f"{r[f'share_{w}_pct']}% ({r[f'accounts_with_{w}']} of {r[f'accounts_billed_{w}']})")
+            L += table(["Currency", "Measure", "Before", "After", "Verdict"],
+                       [[r["currency"] or "-", r["measure"], share(r, "before"), share(r, "after"), r["verdict"]]
+                        for r in x["rows"]]) if x["rows"] else [x["status"] + "."]
+            L.append("")
+        L.pop()
     L += ["", "## Usage terms missing", ""]
     L += table(["Contract", "Account", "Missing"], [[r["contract_id"], r["account"], r["missing"]]
                                                     for r in terms_missing]) if terms_missing else ["None."]
@@ -2081,7 +2674,7 @@ def prep(a):
         if word_class(v, STATUS_WORDS) is None:
             confirm.append(f"invoice status '{v}' ({n} rows): paid, open, void, failed, disputed or written off?")
     for v, n in (iv.get("charge_type") or {}).items():
-        if word_class(v, CHARGE_WORDS) is None:
+        if charge_class(v) is None:
             confirm.append(f"charge type '{v}' ({n} rows): recurring, usage or one-time?")
     for v, n in (iv.get("payment_method") or {}).items():
         if word_class(v, METHOD_WORDS) is None:
@@ -2095,7 +2688,7 @@ def prep(a):
             confirm.append(f"commitment period '{v}' ({n} rows): term, annual or monthly?")
     dv = (prof.get("deals") or {}).get("values", {})
     for v, n in (dv.get("status") or {}).items():
-        if norm_key(v) not in WON:
+        if not won_state(v):
             confirm.append(f"deal status '{v}' ({n} rows) is not read as won: right?")
     for v, n in (dv.get("type") or {}).items():
         if word_class(v, DEAL_TYPES) is None:
@@ -2159,6 +2752,7 @@ def run(a):
     if problem:
         raise InputError(f"config: {problem}")
     TZ = zone(cfg["timezone"])
+    DATE_ORDER["set"] = cfg["date_order"]
     for p in (a.invoices, a.payments, a.contracts, a.usage, a.deals, a.chases, a.finance):
         if p and not os.path.isfile(p):
             raise InputError(f"{os.path.basename(p)}: file not found")
@@ -2170,7 +2764,12 @@ def run(a):
         as_of = to_date(a.as_of)
         if as_of is None:
             raise InputError(f"--as-of: '{a.as_of}' is not a date (YYYY-MM-DD)")
-    inputs, raw, notes = {}, [], []
+    inputs, raw = {}, []
+    notes = screen_dates(a, [
+        ("invoices", "invoices", ("invoice_date", "due_date", "paid_date"), True, ("period_start", "period_end", "last_chase_date")),
+        ("contracts", "contracts", ("start_date", "end_date"), True), ("payments", "payments", ("payment_date",), True),
+        ("usage", "usage", ("month",), False), ("deals", "deals", ("close_date",), False, ("start_date",)),
+        ("chases", "chases", ("date",), False), ("finance", "finance", ("month",), False)])
 
     def take(kind, info, rows):
         inputs[kind] = {k: v for k, v in info.items() if k != "notes"}
@@ -2224,7 +2823,8 @@ def run(a):
     can_chase = bool(a.chases) or "last_chase_date" in inv_cols
     can_own = "owner" in inv_cols or "owner" in set((inputs.get("chases") or {}).get("columns", []))
     if not can_chase:
-        notes.append("Not chased: not assessed (no chase log and no last_chase_date column; give --chases)")
+        notes.append("Not chased: not assessed (" + absent(
+            "--chases", "no chase log and no last_chase_date column; give --chases") + ")")
     if not can_own:
         notes.append("No owner: not assessed (no owner column on invoices or in the chase log)")
     age = ageing(ledger, chases, as_of, cfg, can_chase, can_own)
@@ -2239,10 +2839,18 @@ def run(a):
     fi, fstats = first_invoice(deals, contracts, ledger, as_of, cfg) if deals else ([], {})
     b3 = bbr(deals, ledger, finance, as_of, cfg)
     notes += b3["notes"]
+    last_month = add_months(month_start(as_of), -1)
+    if as_of == month_last(as_of):
+        notes.append(f"the as-of date is the last day of {month_label(as_of)}, a month still open on that day: DSO, "
+                     f"bookings, billings, revenue and RPO stop at {month_label(last_month)}; run as of "
+                     f"{(as_of + dt.timedelta(days=1)).isoformat()} to include {month_label(as_of)}")
     rpo = rpo_inputs(contracts, ledger, as_of)
+    obl = remaining_obligations(contracts, deals, ledger, finance, last_month, cfg)
+    changes = [price_change(x, ledger, payments, inv_cols, as_of, cfg) for x in cfg["price_changes"]]
     terms_missing = usage_terms(contracts, as_of)
     long_terms, mix, mix_n = payment_terms(ledger, as_of, cfg)
     flagged = instruction_like(raw)
+    notes = assumed_first(notes)
     F = collect_findings(age, dres, ub, burn, sched, dbl, fi, b3, terms_missing, long_terms, cfg)
 
     os.makedirs(a.out, exist_ok=True)
@@ -2267,11 +2875,16 @@ def run(a):
         write_csv(os.path.join(a.out, "bookings_billings_revenue.csv"), b3["rows"], cols)
     if rpo:
         write_csv(os.path.join(a.out, "rpo_inputs.csv"), rpo, list(rpo[0]))
+    if obl["rows"]:
+        write_csv(os.path.join(a.out, "rpo.csv"), obl["rows"], RPO_COLS)
+    if any(x["rows"] for x in changes):
+        write_csv(os.path.join(a.out, "price_changes.csv"), [y for x in changes for y in x["rows"]], PRICE_COLS)
     counts = defaultdict(int)
     for f in F:
         counts[f["kind"]] += 1
     summary = {
         "skill": "revops-billing-collections", "as_of": as_of.isoformat(), "timezone": cfg["timezone"],
+        "last_complete_month": month_label(last_month),
         "inputs": inputs, "findings": F, "finding_counts": dict(counts),
         "ageing": {"chase_assessed": can_chase, "owner_assessed": can_own, "totals": age["totals"], "unapplied_credits": age["unapplied_credits"],
                    "written_off": age["written_off"],
@@ -2292,7 +2905,8 @@ def run(a):
                                          ("pay_as_you_go", "Pay as you go"))},
         "schedule": {k: sorted(r["contract_id"] for r in sched if r["flag"] == f)
                      for k, f in (("matches", "Matches"), ("underbilled", "Schedule underbilled"),
-                                  ("overbilled", "Schedule overbilled"), ("not_set_up", "Billing not set up"))},
+                                  ("overbilled", "Schedule overbilled"), ("not_set_up", "Billing not set up"),
+                                  ("short_last_period", "Short last period"))},
         "double_billing": dbl,
         "first_invoice": {**fstats, **{k: sorted(r["deal_id"] for r in fi if r["flag"] == f)
                                        for k, f in (("late", "Late first invoice"),
@@ -2303,13 +2917,17 @@ def run(a):
         "rpo_inputs": {c: round(sum(r["unbilled_contracted"] for r in rpo if r["currency"] == c
                                     and r["in_rpo_input"] in ("yes", "confirm") and r["unbilled_contracted"] != ""), 2)
                        for c in sorted({r["currency"] for r in rpo})},
+        "remaining_performance_obligations": {
+            "definition": "deferred revenue + unbilled non-cancellable contract value, at a month end",
+            "crpo_definition": "the part of RPO expected as revenue in the next 12 months", **obl},
+        **({"price_changes": changes} if changes else {}),
         "usage_terms_missing": [r["contract_id"] for r in terms_missing],
         "long_payment_terms": long_terms, "payment_method_mix": mix,
         "duplicates": dups, "data_notes": notes, "instruction_like": flagged,
         "not_accounting_advice": True,
     }
-    text = report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b3, rpo, terms_missing,
-                  long_terms, mix, mix_n, notes, flagged)
+    text = report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b3, rpo, obl, terms_missing,
+                  long_terms, mix, mix_n, notes, flagged, changes)
     if NAMES:
         keep = NAMES.protected({i["account"] for i in invoices} | {i["invoice_id"] for i in invoices}
                                | {c["account"] for c in contracts.values()})

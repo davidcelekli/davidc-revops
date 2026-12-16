@@ -203,6 +203,44 @@ Expansion ownership (5 open expansion opportunities; no written rule given, so o
 | X-3 | Eskdale | Mid-market | Ben Okoro | AE | Mixed owners | Mid-market expansion is owned by 2 CSM, 1 AE: decide one lane and write it down |
 | X-4 | Felsham | Mid-market | Dev Mehta |  | No owner role | no owner role: say whether CS, account management or sales owns it, and write the lane down |
 
+## Adoption depth, contact and churn reasons
+
+### Product adoption depth
+
+Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; window 30 days. Left out: 0 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
+
+| Unit | Accounts | Bought | In active use | Depth | Median account |
+|---|---|---|---|---|---|
+| seats | 28 | 1786 | 1725 | 96.6% | 96.2% |
+
+Lowest depth:
+
+| Account | Unit | Depth | Bought | In use | Change (points) | Renewal |
+|---|---|---|---|---|---|---|
+| Marchetti | seats | 90.2% | 41 | 37 | -4.9 | 2027-03-01 |
+| Quarrel Digital | seats | 90.7% | 43 | 39 | -4.7 | 2027-06-01 |
+| Nettleham | seats | 93.8% | 65 | 61 | 0.0 | 2027-06-01 |
+| Orleton | seats | 93.9% | 66 | 62 | -4.5 | 2027-06-01 |
+| Rillaton | seats | 94.2% | 69 | 65 | -1.4 | 2027-06-01 |
+| Bewdley | seats | 94.9% | 78 | 74 | -1.3 | 2027-06-01 |
+| Halloway | seats | 95.0% | 40 | 38 | 5.0 | 2027-03-01 |
+| Ilsington | seats | 95.0% | 60 | 57 | -3.3 | 2027-06-01 |
+| Jevington | seats | 95.1% | 61 | 58 | -1.6 | 2027-06-01 |
+| Langtoft | seats | 95.2% | 63 | 60 | -1.6 | 2027-06-01 |
+
+Limits: a login is not adoption: depth is only as good as the action that counts as active in your data; the signals file doesn't say over how many days a seat counts as used. No benchmark across companies exists.
+
+### Contact only at renewal
+
+Not assessed: needs --activity (customer meetings: account, date, type).
+
+### Churn reasons
+
+Lost renewals 2025-12-02 to 2026-12-01 (churn rows of the ARR movements): 12. Blank or catch-all reason: 0.0% (0 of 12; 95% CI 0.0-24.3%; small sample) (0 blank, 0 catch-all).
+- Churn outcome filled: not assessed: no such column
+- Avoidable or unavoidable flag filled: not assessed: no such column
+- Written explanation filled: not assessed: no such column
+
 ## Data notes
 
 Nothing to note.

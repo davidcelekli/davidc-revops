@@ -48,6 +48,8 @@
     "win_chance_prior": 10,
     "lost_reason_min_share": 0.05,
     "currency": null,
+    "date_order": "auto",
+    "as_of": null,
     "extra_attributes": [],
     "out_of_time": {
       "days": 90,
@@ -413,6 +415,102 @@
     "found": [],
     "mixed": false,
     "conflict": []
+  },
+  "icp_fields": {
+    "all": {
+      "size": {
+        "accounts": 340,
+        "blank": 0,
+        "blank_share": 0.0,
+        "unreadable": 0
+      },
+      "industry": {
+        "accounts": 340,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "website domain": {
+        "accounts": 340,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "domain measure": {
+        "not_assessed": "none named: add the measure your ICP depends on (such as clients managed) as an extra attribute"
+      }
+    },
+    "customers": {
+      "size": {
+        "accounts": 140,
+        "blank": 0,
+        "blank_share": 0.0,
+        "unreadable": 0
+      },
+      "industry": {
+        "accounts": 140,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "website domain": {
+        "accounts": 140,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "domain measure": {
+        "not_assessed": "none named: add the measure your ICP depends on (such as clients managed) as an extra attribute"
+      }
+    },
+    "prospects": {
+      "size": {
+        "accounts": 200,
+        "blank": 0,
+        "blank_share": 0.0,
+        "unreadable": 0
+      },
+      "industry": {
+        "accounts": 200,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "website domain": {
+        "accounts": 200,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "domain measure": {
+        "not_assessed": "none named: add the measure your ICP depends on (such as clients managed) as an extra attribute"
+      }
+    },
+    "created_last_quarter": {
+      "not_assessed": "no account created date in the files"
+    }
+  },
+  "dates": {
+    "customers": {
+      "check": {
+        "file": "customers",
+        "order": "mdy",
+        "basis": "none",
+        "day_votes": 0,
+        "month_votes": 0,
+        "rows": 140,
+        "rows_unread": 0,
+        "dates_affected": 0,
+        "rows_affected": 0,
+        "column_orders": {},
+        "from_files": [],
+        "columns_withheld": [],
+        "withhold": false,
+        "unread": []
+      },
+      "columns": {
+        "won_date": {
+          "filled": 140,
+          "unreadable": 0,
+          "examples": [],
+          "withhold": false
+        }
+      }
+    }
   },
   "backtest": {
     "tiers": [

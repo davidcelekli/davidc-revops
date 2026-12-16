@@ -55,7 +55,10 @@ cite the primary source when available, and separate public findings from client
 | Stage history | Recommended | `--stage-history`: opportunity_id, stage, entered_date. Gives the stage each loss happened at when the export has no stage_at_loss column. |
 | Interviews | Optional | `--interviews`: opportunity_id, source (interview, survey, call), buyer_reason, buyer_competitor, excerpt. revops-call-notes-to-crm' `objections.csv` (record_id, category, quote) reads as call evidence. |
 | Battlecards | Optional | `--battlecards`: competitor, last_updated, owner, next_review. |
-| Config (JSON) | Recommended | `stage_order` at least; `reason_map` for your picklist; thresholds in `references/method.md`. `templates/config.json`. |
+| Enablement pages | Optional | `--content`: content_id, title, type, competitor, owner, status, published. |
+| Page opens | Optional | `--content-opens`: content_id, person, date, opportunity_id. With `--content`, for enablement content use. |
+| Reps | Optional | `--reps`: person, role, start_date, end_date. For rep reach by tenure. |
+| Config (JSON) | Recommended | `stage_order` at least; `reason_map` for your picklist; thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`lost_reason`, `closed_lost_reason`
 and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's.
@@ -89,7 +92,8 @@ listed in the report and never followed.
 2. **Run:**
    ```bash
    python3 scripts/win_loss.py --opportunities opportunities.csv [--stage-history stage_history.csv] \
-     [--interviews interviews.csv] [--battlecards battlecards.csv] [--config config.json] \
+     [--interviews interviews.csv] [--battlecards battlecards.csv] \
+     [--content content.csv --content-opens content_opens.csv [--reps reps.csv]] [--config config.json] \
      [--as-of YYYY-MM-DD] --out win-loss-report/
    ```
    On the skill's sample data (from the pack root):
@@ -103,7 +107,8 @@ listed in the report and never followed.
      --out skills/revops-win-loss/examples
    ```
    The same command (and `--prep --opportunities ... --interviews ... --out .../examples/prep`) regenerates
-   `examples/`; a test fails when they are stale. `tools/make_win_loss_data.py` rebuilds the sample data.
+   `examples/`; a test fails when they are stale. With `--content`, `--content-opens` and `--reps` from
+   `examples/enablement/data/` added, the run also writes `content_usage.csv`, kept in `examples/enablement/`. `tools/make_win_loss_data.py` rebuilds the sample data.
 3. **Read the report critically before writing anything.** It opens with `## Findings` (high, medium, review).
    - **Window.** Every section reads deals closed in the 4 full fiscal quarters before the as-of quarter, as
      revops-pipeline-health-forecast does. Interviews are matched to any closed deal up to the as-of date.
@@ -138,6 +143,8 @@ Record the outcome population including no-decision and canceled bids where they
 - `losses_by_stage.csv`
 - `reason_trend.csv`
 - `competitors.csv` (rate, interval, earlier vs recent, battlecard status)
+- `content_usage.csv` (with the enablement files: deal-level use per competitor beside its win rate, library coverage,
+  rep reach by tenure). Never say the content caused a win rate.
 - `win_reasons.csv`
 - `interviews_compare.csv` (with `--interviews`: both reasons kept)
 - `win_loss_summary.json` (`findings`, each with id, severity, metric, definition, value, threshold, source and

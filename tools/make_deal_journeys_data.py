@@ -115,7 +115,8 @@ def simulate(rng, type_, contacts):
 
 
 def activities(rng, oid, account, created, life, contacts, account_only_share=0.03):
-    """Communications at one rate for everyone, and a few events; the first ones reach every contact."""
+    """Communications at one rate for everyone, and a few events; the first ones reach every contact
+    and come from them (inbound), so each contact is engaged, not only written to."""
     out = []
     w = min(life, WINDOW)
     n_window = int(round((5 + poisson(rng, 3)) * w / WINDOW))
@@ -125,7 +126,7 @@ def activities(rng, oid, account, created, life, contacts, account_only_share=0.
     for j, off in enumerate(days):
         c = contacts[j] if j < len(contacts) else rng.choice(contacts)
         out.append([oid, account, created + dt.timedelta(days=off), pick(rng, COMMS),
-                    "inbound" if rng.random() < 0.35 else "outbound", c])
+                    "inbound" if rng.random() < 0.35 or j < len(contacts) else "outbound", c])
     for _ in range(poisson(rng, 0.02 * life)):
         out.append([oid, account, created + dt.timedelta(days=rng.randrange(max(life, 1))),
                     rng.choice(["Event", "Webinar"]), "inbound", rng.choice(contacts)])

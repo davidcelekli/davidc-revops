@@ -325,7 +325,7 @@ export function compileSections(sections: readonly Section[], lineItems: Readonl
         blocks.push(...heading(section.title));
         const width = section.columns.length;
         const body = section.rows.map((cells) => row(Array.from({ length: width }, (_, index) => cell(cells[index] ?? ""))));
-        blocks.push([row(section.columns.map(cell)), separator(section.columns.map(() => "left")), ...body].join("\n"));
+        blocks.push([row(section.columns.map(cell)), separator(section.columns.map((_, index) => (section.amounts?.includes(index) === true ? "right" : "left"))), ...body].join("\n"));
         break;
       }
       case "text":

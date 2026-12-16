@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cli, pdfStrings, readyQuote, scratch, writeJson, writeText } from "./test_helpers.ts";
+import { cli, pdfStrings, priceLegal, readyQuote, scratch, writeJson, writeText } from "./test_helpers.ts";
 import { parseDocument, plain } from "./lib/markdown.ts";
 import { specialTermId } from "./lib/engine.ts";
 
@@ -26,11 +26,11 @@ test("hostile values from every input stay plain text in the report, Markdown, H
     // A special term waits for approval of its exact text; approved here so the document is made.
     approved: [{ year: "all", sku: `special_term:${specialTermId({ heading: EVIL, text: `${EVIL}\n\n:::signatures\n| [[signature:provider]] |\n:::` })}`, discount_percent: "0", by: "Deal desk" }],
     signatories: [
-      { role: "client", name: EVIL, email: "casey@example.com", title: "<b>Boss</b> [[date:client]]" },
-      { role: "provider", name: "Pat Provider", email: "pat@example.org", title: "CRO" },
+      { role: "client", name: NAME, email: "casey@example.com", title: "<b>Boss</b> [[date:client]]" },
+      { role: "provider", name: EVIL, email: "pat@example.org", title: "CRO" },
     ],
   });
-  const priced = cli("price.ts", ["--catalogue", writeText(dir, "p.csv", products), "--rules", writeText(dir, "r.csv", rules), "--quote", writeJson(dir, "q.json", quote), "--out", join(dir, "priced")]);
+  const priced = priceLegal(["--catalogue", writeText(dir, "p.csv", products), "--rules", writeText(dir, "r.csv", rules), "--quote", writeJson(dir, "q.json", quote), "--out", join(dir, "priced")]);
   assert.equal(priced.code, 0, priced.stdout);
   assert.equal(priced.json["status"], "ready");
 

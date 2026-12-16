@@ -83,7 +83,7 @@ test("an upgrade credits what is left, and a discount above the limit waits for 
   // The custom line waits for approval too (no catalogue product, and the rules set a discount limit).
   assert.deepEqual(priced.approvals, [
     { year: "Year 1", sku: "PLAT-PRO", discount_percent: "25", shown_percent: "25.00", max_percent: "20", rule: "Rep limit", basis: "discount" },
-    { year: "Year 1", sku: "CUSTOM", discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: "custom lines need approval", basis: "custom_line", approver: "deal desk, after a product or engineering feasibility check", note: "Custom report" },
+    { year: "Year 1", sku: "CUSTOM", discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: "custom lines need approval", basis: "custom_line", approver: "deal desk, after a product or engineering feasibility check", note: "Custom report: 1 x 500 USD" },
   ]);
   assert.deepEqual(priced.blockers, ["Year 1: there is no product with the SKU NOPE, so the line is not priced; give a description and unit price to quote it as a custom line"]);
   // 18,000 - 6,000 + 500.
@@ -247,8 +247,8 @@ test("P0-3: a negative price is refused, a credit needs an upgrade rule and is c
   const noRule = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "SEAT", quantity: "40", upgrade_from: { sku: "PLAT", quantity: "5", remaining_months: 120 } }] }]), CATALOGUE, []);
   assert.match(noRule.blockers.join("\n"), /no upgrade rule from PLAT to SEAT/);
   assert.equal(noRule.totals.net, "$4,800.00");
-  // With the rule: 5 × 12,000 × 120 months would credit 600,000 against a 24,000 line; the credit stops at the line.
-  const capped = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "PLAT-PRO", quantity: "1", upgrade_from: { sku: "PLAT", quantity: "5", remaining_months: 120 } }] }]), CATALOGUE, RULES.filter((one) => one.name === "Pro upgrade"));
+  // With the rule: 5 × 12,000 × 12 months would credit 60,000 against a 24,000 line; the credit stops at the line.
+  const capped = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "PLAT-PRO", quantity: "1", upgrade_from: { sku: "PLAT", quantity: "5", remaining_months: 12 } }] }]), CATALOGUE, RULES.filter((one) => one.name === "Pro upgrade"));
   assert.equal(capped.totals.net, "$0.00");
   assert.match(capped.warnings.join("\n"), /capped at the PLAT-PRO line's net, \$24,000\.00/);
   assert.deepEqual(capped.blockers, []);

@@ -454,6 +454,34 @@ class Schedules(Tmp):
         q = {r["contract_id"]: r for r in self.rows(out, "contract_billing.csv")}["Q"]
         self.assertEqual(q["missing_periods"], "2026-10-01")
 
+    def test_a_last_period_shorter_than_the_rest(self):
+        # 18 months from June 2025 billed yearly: the second period runs six months
+        con = [{"contract_id": "S", "account": "A", "start_date": "2025-06-01", "term_months": "18", "annual_value": "12000",
+                "billing_frequency": "annual", "currency": "USD"}]
+        bill = lambda *rest: [inv(invoice_id=f"S{i}", contract_id="S", account="A", invoice_date=d, amount=a, status="paid",  # noqa: E731
+                                  paid_date=d) for i, (d, a) in enumerate((("2025-06-01", "12000"),) + rest)]
+        for rest, key in (((("2026-06-01", "6000"),), "matches"),                                  # pro rata: never an error
+                          ((("2026-06-01", "12000"),), "short_last_period"),                       # the full fee: a question
+                          ((), "underbilled"),
+                          ((("2026-06-01", "9000"),), "overbilled"),                               # neither amount
+                          ((("2026-06-01", "6000"), ("2026-06-03", "12000")), "overbilled")):      # billed twice
+            with self.subTest(rest=rest):
+                _c, _r, s, out = self.run_skill(bill(*rest), contracts=con, as_of="2026-11-20")
+                self.assertEqual({k: v for k, v in s["schedule"].items() if v == ["S"]}, {key: ["S"]})
+                row = self.rows(out, "contract_billing.csv")[0]
+                self.assertEqual(float(row["scheduled_to_date"]), 18000)
+                if key == "short_last_period":
+                    self.assertIn("last period is shorter than a full one: check whether the contract bills it in full", row["what"])
+        # cut short mid-month: 1 June to 15 September 2026 is 107 of the period's 365 days
+        mid = [{**con[0], "term_months": "", "end_date": "2026-09-15"}]
+        for amount, key in (("3517.81", "matches"), ("12000", "short_last_period")):
+            with self.subTest(mid_month=amount):
+                _c, _r, s, _o = self.run_skill(bill(("2026-06-01", amount)), contracts=mid, as_of="2026-09-10")
+                self.assertEqual({k: v for k, v in s["schedule"].items() if v == ["S"]}, {key: ["S"]})
+        # near miss: the same two full fees on a contract whose last period is a full one
+        _c, _r, s, _o = self.run_skill(bill(("2026-06-01", "12000")), contracts=[{**con[0], "term_months": "24"}], as_of="2026-11-20")
+        self.assertEqual(s["schedule"]["matches"], ["S"])
+
     def test_arrears_timing_counts_ended_periods_only(self):
         con = [{"contract_id": "M", "account": "A", "start_date": "2026-10-01", "term_months": "12",
                 "annual_value": "12000", "billing_frequency": "monthly", "billing_timing": "in arrears",
@@ -568,6 +596,253 @@ class RPO(Tmp):
         self.assertEqual(float(rows["A"]["scheduled_next_12m"]), 12000.0)
         self.assertEqual(rows["B"]["in_rpo_input"], "no")
         self.assertEqual(s["rpo_inputs"], {"USD": 24000.0})
+
+
+class RemainingObligations(Tmp):
+    """Two-year and three-year contracts billed yearly in advance; finance gives September to November balances."""
+    FIN = [{"month": m, "revenue": "100", "deferred_revenue": d, "currency": "USD"}
+           for m, d in (("2026-09", "9000"), ("2026-10", "8000"), ("2026-11", "7000"))]
+
+    def con(self, cid, cancellable="no", start="2026-01-01", term="36", **kw):
+        return {"contract_id": cid, "account": f"Co {cid}", "start_date": start, "term_months": term, "annual_value": "12000",
+                "billing_frequency": "annual", "currency": "USD", "cancellable": cancellable, **kw}
+
+    def bill(self, cid, day="2026-01-01"):
+        return inv(invoice_id=f"I-{cid}", contract_id=cid, account=f"Co {cid}", invoice_date=day, amount="12000",
+                   status="paid", paid_date="2026-01-20")
+
+    def rpo(self, cons, as_of="2026-12-01", finance=FIN, deals=None, invs=None):
+        s, out = self.run_skill(invs or [self.bill(c["contract_id"]) for c in cons], contracts=cons, finance=finance,
+                                deals=deals, as_of=as_of)[2:]
+        self.last, path = out, os.path.join(out, "rpo.csv")
+        return s["remaining_performance_obligations"], self.rows(out, "rpo.csv") if os.path.isfile(path) else None
+
+    def s_rows(self, name):
+        return self.rows(self.last, name)
+
+    def test_deferred_plus_unbilled_non_cancellable_at_the_month_end(self):
+        o, rows = self.rpo([self.con("A"), self.con("B", "yes"), self.con("C", "", term="24")])
+        r = rows[0]
+        # A: 36,000 contracted less 12,000 billed; B is cancellable; C doesn't say, 24,000 less 12,000
+        self.assertEqual((r["as_at"], float(r["deferred_revenue"]), float(r["unbilled_non_cancellable"]), float(r["rpo"])),
+                         ("2026-11-30", 7000, 24000, 31000))
+        self.assertEqual(float(r["unbilled_cancellable_not_stated"]), 12000)
+        self.assertIn("cancellable not stated", r["status"])
+        self.assertIn("not assessed", o["crpo"])
+        self.assertIn("deferred_revenue_12m", r["crpo_status"])
+        self.assertEqual(r["crpo"], "")
+
+    def fin(self, soon):
+        return [{"month": "2026-11", "revenue": "100", "deferred_revenue": "7000", "deferred_revenue_12m": soon, "currency": "USD"}]
+
+    def test_crpo_is_the_part_due_as_revenue_in_twelve_months(self):
+        o, rows = self.rpo([self.con("A")], finance=self.fin("6500"))
+        # unbilled: 2027 and 2028 at 12,000; by 30 November 2027, 334 of 2027's 365 days
+        self.assertAlmostEqual(float(rows[0]["unbilled_next_12m"]), 12000 * 334 / 365, places=2)
+        self.assertAlmostEqual(float(rows[0]["crpo"]), 6500 + 12000 * 334 / 365, places=2)
+        self.assertEqual((rows[0]["crpo_status"], o["crpo"], float(rows[0]["rpo"])), ("assessed", "assessed", 31000))
+        self.assertIn("more than deferred", self.rpo([self.con("A")], finance=self.fin("7100"))[1][0]["crpo_status"])
+
+    def test_a_last_period_cut_short_counts_for_the_months_it_runs(self):
+        for term, want in (("18", 18000), ("24", 24000), ("12", 12000)):
+            _, rows = self.rpo([self.con("A", term=term)])
+            self.assertEqual(float(rows[0]["unbilled_non_cancellable"]), want - 12000, term)
+        # an end date on the anniversary adds one day, not a year
+        _, rows = self.rpo([{**self.con("A", term=""), "end_date": "2027-01-01"}])
+        self.assertAlmostEqual(float(rows[0]["unbilled_non_cancellable"]), 12000 / 365, places=2)
+
+    def test_service_delivered_and_not_billed_is_not_in_rpo(self):
+        late = self.con("L", term="12", billing_frequency="quarterly", billing_timing="arrears")
+        first = inv(invoice_id="I-L", contract_id="L", account="Co L", invoice_date="2026-04-01", amount="3000", status="paid",
+                    paid_date="2026-04-20")
+        _, rows = self.rpo([late], invs=[first], finance=self.fin("6500"))
+        # 9,000 unbilled; by 30 November 11 months' fee is earned, 3,000 billed: 61 of the last quarter's 92 days
+        given, r = 6000 + 3000 * 61 / 92, rows[0]
+        self.assertEqual(float(r["unbilled_non_cancellable"]), 9000)
+        self.assertAlmostEqual(float(r["delivered_not_billed"]), given, places=1)
+        self.assertAlmostEqual(float(r["rpo"]), 16000 - given, places=1)
+        # it all falls inside 12 months, so cRPO lacks only the deferred part due later
+        self.assertAlmostEqual(float(r["rpo"]) - float(r["crpo"]), 500, places=1)
+        self.assertNotIn("rpo_less_delivered", r)
+        with open(os.path.join(self.last, "report.md"), encoding="utf-8") as fh:
+            self.assertRegex(fh.read(), r"deferred \+ \S+ unbilled - \S+ of it delivered already = ")
+
+    def test_an_advance_invoice_that_is_late_is_delivered_too(self):
+        none = [inv(invoice_id="X", contract_id="B", account="Co B", invoice_date="2026-01-01", amount="12000")]
+        cons = [self.con("A", term="12"), self.con("B", "yes", term="12")]
+        r = self.rpo(cons, invs=none)[1][0]       # 12,000 for 2026, never invoiced: 334 of 365 days are over
+        self.assertAlmostEqual(float(r["delivered_not_billed"]), 12000 * 334 / 365, places=1)
+        self.assertAlmostEqual(float(r["rpo"]), 7000 + 12000 * 31 / 365, places=1)
+        r = self.rpo([self.con("A")])[1][0]       # near miss: billed on time
+        self.assertEqual((float(r["delivered_not_billed"]), float(r["rpo"])), (0, 31000))
+        u = {**self.con("U", term="12", commitment="60000", commitment_period="term", pricing_model="usage commitment"), "annual_value": ""}
+        o, rows = self.rpo([u, self.con("B", "yes", term="12")], invs=none)      # nobody knows what was used
+        self.assertEqual((float(rows[0]["delivered_not_billed"]), float(rows[0]["rpo"])), (0, 67000))
+        self.assertTrue(any("without usage nobody knows" in x for x in o["limits"]))
+
+    def test_a_long_usage_commitment_leaves_crpo_open(self):
+        u = self.con("U", commitment="60000", commitment_period="term", pricing_model="usage commitment")
+        u["annual_value"] = ""
+        o, rows = self.rpo([u], finance=self.fin("6500"))
+        self.assertEqual(rows[0]["crpo"], "")
+        self.assertIn("consumed isn't known (U)", rows[0]["crpo_status"])
+        u["term_months"] = "18"   # ends June 2027: all of it falls inside the 12 months
+        self.assertEqual(self.rpo([u], finance=self.fin("6500"))[1][0]["crpo_status"], "assessed")
+
+    def test_arrears_contracts_are_in_or_out_as_the_config_says(self):
+        cons = [self.con("A"), self.con("R", billing_timing="arrears", billing_frequency="annual")]
+        invs = [self.bill("A")]
+        o, rows = self.rpo(cons, invs=invs)
+        self.assertEqual((float(rows[0]["rpo"]), float(rows[0]["of_which_billed_in_arrears"]), o["contracts_billed_in_arrears"]),
+                         (7000 + 24000 + 24000 + round(12000 * 31 / 365, 2), 36000, "included"))
+        s = self.run_skill(invs, contracts=cons, finance=self.FIN, config={"rpo_include_arrears": False})[2]
+        o = s["remaining_performance_obligations"]
+        self.assertEqual((o["rows"][0]["rpo"], o["rows"][0]["of_which_billed_in_arrears"], o["contracts_billed_in_arrears"]),
+                         (31000, 36000, "left out"))
+
+    def test_a_contract_signed_after_the_month_end_is_not_in_it(self):
+        late = self.con("L", start="2026-12-01", deal_id="D9")
+        deals = [{"deal_id": "D9", "close_date": "2026-12-01", "amount": "12000", "currency": "USD", "status": "Won"}]
+        _, rows = self.rpo([self.con("A"), late], invs=[self.bill("A")], deals=deals)
+        self.assertEqual((float(rows[0]["rpo"]), rows[0]["contracts_left_out"]), (31000, ""))
+        _, rows = self.rpo([self.con("A"), late], invs=[self.bill("A")])   # nothing says when it was signed
+        self.assertEqual(float(rows[0]["rpo"]), 31000)
+        self.assertIn("L (starts later", rows[0]["contracts_left_out"])
+
+    def one(self, charge, **kw):
+        bill = {**self.bill("A"), "charge_type": charge}
+        return self.rpo([self.con("A", term="24", **kw)], invs=[bill])
+
+    def test_a_billed_year_is_not_unbilled_when_the_charge_type_is_missing_or_worded(self):
+        for charge in ("recurring", "", "Annual subscription", "Subscription (excl. VAT)"):
+            o, rows = self.one(charge)
+            self.assertEqual((o["status"], rows[0]["rpo"]), ("assessed", "19000.0"), charge)   # 7,000 + 24,000 - 12,000
+        for charge in ("Setup", "Non-recurring", "Annual overage", "VAT", "Travel expenses", "Data migration", "Late fee"):   # not the fee
+            o, rows = self.one(charge)
+            self.assertEqual((rows[0]["unbilled_non_cancellable"], o["status"]), ("24000.0", "assessed"), charge)
+
+    def test_an_unknown_charge_name_is_not_guessed(self):
+        extra = {**self.bill("A"), "invoice_id": "I-9", "amount": "5000", "charge_type": "Widgets"}
+        o, rows = self.rpo([self.con("A", term="24")], invs=[self.bill("A"), extra], finance=self.fin("6500"))
+        r = rows[0]
+        self.assertEqual((r["unbilled_non_cancellable"], r["rpo"]), ("12000.0", "19000.0"))      # without it
+        self.assertEqual(r["invoices_not_counted"], "I-9 ('Widgets', 5,000.00, on A)")
+        for x in (r["status"], r["crpo_status"], o["status"], o["crpo"]):
+            self.assertTrue(x.startswith("not final"), x)
+        self.assertIn("not counted as billed", self.s_rows("rpo_inputs.csv")[0]["note"])
+        # the only invoice, for exactly the fee: still a name nobody explained
+        o, rows = self.one("Widgets")
+        self.assertEqual(rows[0]["unbilled_non_cancellable"], "24000.0")
+        self.assertTrue(o["status"].startswith("not final"))
+        # near miss: nothing is left unbilled, so it can't change the figure
+        o, rows = self.rpo([self.con("A", term="12")], invs=[self.bill("A"), extra])
+        self.assertEqual(o["status"], "assessed")
+
+    def test_a_blank_charge_type_beside_typed_ones_needs_the_fees_amount(self):
+        more = {**self.bill("A"), "invoice_id": "I-9", "charge_type": ""}
+        for amount, unbilled, state in (("12000", "12000.0", "assessed"), ("5000", "24000.0", "not final")):
+            o, rows = self.rpo([self.con("A")], invs=[self.bill("A"), {**more, "amount": amount}])
+            self.assertEqual((rows[0]["unbilled_non_cancellable"], o["status"][:len(state)]), (unbilled, state))
+
+    def test_the_schedule_check_does_not_guess_either(self):
+        def flag(*bills):
+            self.rpo([self.con("A", start="2025-01-01")], invs=[{**self.bill("A", "2025-01-01"), **b} for b in bills])
+            return self.s_rows("contract_billing.csv")[0]["flag"]
+        odd = {"invoice_id": "I-9", "charge_type": "Widgets", "invoice_date": "2026-01-01"}
+        self.assertIn("1 invoice(s) on it have no known charge type", flag({}, odd))            # with it, the schedule matches
+        self.assertEqual(flag({}, {**odd, "amount": "500"}), "Schedule underbilled")             # short with it too
+        self.assertEqual(flag({}, {"invoice_id": "I-2", "invoice_date": "2026-01-01"}, odd), "Matches")
+
+    def test_a_usage_contract_with_an_untyped_invoice_is_left_out(self):
+        # on a contract that also bills usage, an untyped invoice could be either
+        r = self.one("", commitment="12000", commitment_period="annual", pricing_model="usage")[1][0]
+        self.assertIn("no known charge type", r["contracts_left_out"])
+
+    def test_invoices_that_name_no_contract_leave_rpo_open(self):
+        bills = [{**self.bill("A"), "contract_id": x} for x in ("", "CRM-A")]
+        for b in bills:
+            o, rows = self.rpo([self.con("A")], invs=[b])
+            self.assertEqual(rows[0]["rpo"], "")
+            self.assertIn("none of the 1 fee invoice(s) names one of the contracts", o["status"])
+        o, rows = self.rpo([self.con("A")], invs=[self.bill("A"), {**self.bill("Z"), "contract_id": ""}])
+        self.assertIn("1 of 2 fee invoice(s) name no known contract", rows[0]["status"])
+
+    def test_a_negative_deferred_balance_is_never_subtracted(self):
+        fin = [{"month": "2026-11", "revenue": "100", "deferred_revenue": "-7000", "currency": "USD"}]
+        o, rows = self.rpo([self.con("A")], finance=fin)
+        self.assertEqual(rows[0]["rpo"], "")
+        self.assertIn("deferred revenue is negative", o["status"])
+        fin[0]["deferred_revenue"] = "0"      # near miss: nothing deferred is a real balance
+        self.assertEqual(self.rpo([self.con("A")], finance=fin)[1][0]["rpo"], "24000.0")
+
+    def test_missing_parts_are_not_assessed(self):
+        o, rows = self.rpo([self.con("A")], finance=None)
+        self.assertEqual(rows, None)
+        self.assertIn("--finance", o["status"])
+        o, rows = self.rpo([self.con("A")], finance=[{"month": "2026-11", "revenue": "5", "deferred_revenue": "", "currency": "USD"}])
+        self.assertEqual(rows[0]["rpo"], "")
+        self.assertIn("no month-end deferred revenue", rows[0]["status"])
+        o, rows = self.rpo([self.con("A"), self.con("E", currency="EUR")])
+        self.assertEqual([(r["currency"], r["rpo"] != "") for r in rows], [("EUR", False), ("USD", True)])
+        self.assertEqual(o["status"], "partly assessed")
+
+
+class PriceChanges(Tmp):
+    """A change on 1 July 2026; 40 customers billed in May and in July."""
+    CFG = {"price_changes": [{"name": "New meter", "date": "2026-07-01", "notice_date": "2026-05-15"}]}
+
+    def book(self, after, before=2, n=40, repeat=1, ccy="USD"):
+        out = []
+        for m, hits in (("05", before), ("07", after)):
+            for k in range(n):
+                for j in range(repeat if k < hits else 1):
+                    out.append(inv(invoice_id=f"{ccy}{m}-{k}-{j}", account=f"Co {k}", invoice_date=f"2026-{m}-10", amount="100",
+                                   currency=ccy, dispute="price" if k < hits else ""))
+        return out
+
+    def rows(self, invs, as_of="2026-12-01", cfg=None, **kw):
+        s = self.run_skill(invs, as_of=as_of, config=cfg or self.CFG, **kw)[2]
+        self.last = s["price_changes"][0]
+        return {(r["currency"], r["measure"]): r for r in self.last["rows"]}
+
+    def test_a_clear_rise_is_named(self):
+        r = self.rows(self.book(16))[("USD", "disputed invoice")]
+        self.assertEqual((r["share_before_pct"], r["share_after_pct"], r["verdict"]), (5.0, 40.0, "rose after the change"))
+        self.assertEqual(r["notice_days"], 47)
+
+    def test_small_or_unchanged_numbers_stay_quiet(self):
+        d = ("USD", "disputed invoice")
+        self.assertEqual(self.rows(self.book(6))[d]["verdict"], "no clear rise")
+        self.assertIn("not judged", self.rows(self.book(8, n=12))[d]["verdict"])
+        # one customer disputing twenty invoices is one customer
+        self.assertEqual(self.rows(self.book(1, before=0, repeat=20))[d]["accounts_with_after"], 1)
+        self.assertIn("too early", self.rows(self.book(16), as_of="2026-08-15")[d]["verdict"])
+
+    def test_missing_measures_and_currencies_stay_apart(self):
+        rows = self.rows(self.book(16) + self.book(2, ccy="EUR"), payments=[
+            {"payment_id": "P1", "invoice_id": "USD07-1-0", "payment_date": "2026-07-20", "amount": "-100", "currency": "USD"}])
+        self.assertEqual(rows[("EUR", "disputed invoice")]["verdict"], "no clear rise")
+        self.assertIn("not assessed: no credit notes", rows[("USD", "credit note")]["verdict"])
+        self.assertEqual((rows[("USD", "refund")]["accounts_with_after"], rows[("EUR", "refund")]["accounts_with_after"]), (1, 0))
+
+    def test_no_change_given_adds_nothing_and_a_bad_one_is_refused(self):
+        self.assertNotIn("price_changes", self.run_skill(self.book(16))[2])
+        self.assertIn("price_changes", bc.check_config(bc.config({"price_changes": [{"name": "x", "date": "July"}]})))
+
+
+class MonthEndAsOf(Tmp):
+    INV = [inv(invoice_id=f"M{m}", invoice_date=f"2026-{m:02d}-10", amount="100") for m in (9, 10, 11)]
+
+    def test_the_open_month_is_named(self):
+        s = self.run_skill(self.INV, as_of="2026-11-30")[2]
+        self.assertEqual((s["last_complete_month"], s["dso"]["latest"]["USD"]["month_end"]), ("2026-10", "2026-10-31"))
+        self.assertTrue(any("2026-11, a month still open" in n and "2026-12-01" in n for n in s["data_notes"]))
+
+    def test_other_days_stay_quiet(self):
+        for day, last in (("2026-12-01", "2026-11"), ("2026-11-29", "2026-10")):
+            s = self.run_skill(self.INV, as_of=day)[2]
+            self.assertEqual(s["last_complete_month"], last)
+            self.assertFalse(any("still open" in n for n in s["data_notes"]))
 
 
 # ---------------------------------------------------------------- input edge cases
@@ -692,6 +967,31 @@ class MissingSources(Tmp):
         self.assertEqual(rows["2026-03"]["flag"], "Billed")
         self.assertEqual(s["usage"]["billed_above"], [])
 
+    def test_deals_whose_stage_is_not_read_as_won_are_named(self):
+        deal = lambda i, st: {"deal_id": f"D{i}", "account": "Oak", "close_date": "2026-10-01", "amount": "100", "status": st}  # noqa: E731
+        _s, _r, s, out = self.run_skill([inv(invoice_id="1", invoice_date="2026-10-01", amount="10")],
+                                        deals=[deal(1, "139284"), deal(2, "139284"), deal(3, "Closed Lost")])
+        self.assertIn("2 deal(s) not counted as won: stages 139284 (2)", " ".join(s["data_notes"]))
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            self.assertIn("Not assessed: no won deal in deals.csv (3 row(s))", fh.read())
+        _s, _r, s, _o = self.run_skill([inv(invoice_id="1", invoice_date="2026-10-01", amount="10")],
+                                       deals=[deal(1, "Closed Won"), deal(3, "Closed Lost")])
+        self.assertNotIn("not counted as won", " ".join(s["data_notes"]))
+
+    def test_won_words_and_their_negated_forms(self):
+        for x in ("Closed Won", "closedwon", "Won - annual", "Signed", "Booked"):
+            self.assertIs(bc.won_state(x), True, x)
+        for x in ("Closed - Not Won", "Won't buy", "Unsigned", "Not signed", "Closed Lost", "Declined", "Never won"):
+            self.assertIs(bc.won_state(x), False, x)
+        for x in ("139284", "Negotiation", "To be signed", "Pending signed order", ""):
+            self.assertIsNone(bc.won_state(x), x)
+
+    def test_charge_words_inside_text(self):
+        for x, want in (("Annual Subscription", "recurring"), ("Platform fee 2026", "recurring"), ("API usage", "usage"),
+                        ("Platform usage", "usage"), ("Commitment overage", "usage"), ("Usage commitment", None), ("Non-recurring fee", "one_time"),
+                        ("Onboarding package", "one_time"), ("Subscription and onboarding", None), ("Product", None)):
+            self.assertEqual(bc.charge_class(x), want, x)
+
     def test_account_only_deals(self):
         deals = [{"account": "New Co", "close_date": "2026-06-01", "amount": "100"},
                  {"account": "Old Co", "close_date": "2026-06-01", "amount": "100"},
@@ -706,6 +1006,58 @@ class MissingSources(Tmp):
         self.assertTrue(rows["Old Co"]["flag"].startswith("not assessed"))
         self.assertTrue(rows["Gone Co"]["flag"].startswith("not assessed"))
         self.assertEqual(s["first_invoice"]["not_invoiced"], [])
+
+
+class DealTypes(unittest.TestCase):
+    def test_hubspot_stored_values_read_like_their_labels(self):
+        self.assertEqual([bc.word_class(x, bc.DEAL_TYPES) for x in
+                          ("newbusiness", "New Business", "existingbusiness", "Existing Business", "renewal", "Business")],
+                         ["new", "new", "expansion", "expansion", "renewal", None])
+
+
+class Payments(Tmp):
+    def pay(self, pid, iid, amount="1000", day="2026-09-20"):
+        return {"payment_id": pid, "invoice_id": iid, "payment_date": day, "amount": amount}
+
+    def load(self, rows):
+        out, _, info = bc.load_payments(self.csv("payments.csv", rows), CFG)
+        return {k: sum(x["amount"] for x in v) for k, v in out.items()}, " ".join(info["notes"])
+
+    def test_one_transfer_settles_several_invoices(self):
+        got, notes = self.load([self.pay("T1", "I1"), self.pay("T1", "I2"), self.pay("T1", "I3", "400")])
+        self.assertEqual(got, {"I1": 1000, "I2": 1000, "I3": 400})
+        self.assertNotIn("repeat", notes)
+
+    def test_the_same_payment_on_the_same_invoice_counts_once(self):
+        got, notes = self.load([self.pay("T1", "I1"), self.pay("T1", "I1"), self.pay("T1", "I2")])
+        self.assertEqual(got, {"I1": 1000, "I2": 1000})
+        self.assertIn("1 payment row(s) repeat", notes)
+        self.assertNotIn("differ", notes)
+
+    def test_a_repeat_that_disagrees_is_named(self):
+        got, notes = self.load([self.pay("T1", "I1"), self.pay("T1", "I1", "250")])
+        self.assertEqual(got, {"I1": 1000})
+        self.assertIn("1 of them differ in date or amount", notes)
+        self.assertIn("T1 on I1", notes)
+
+
+class FiscalQuarters(Tmp):
+    def test_quarters_follow_the_fiscal_year(self):
+        invs = [inv(invoice_id=f"I{m}", invoice_date=f"2026-{m:02d}-05", amount="10") for m in range(2, 8)]
+        def quarters(config):
+            out = self.run_skill(invs, as_of="2026-08-01", config=config)[3]
+            return [(r["period"], float(r["billings_total"])) for r in self.rows(out, "bookings_billings_revenue.csv") if r["grain"] == "quarter"]
+        self.assertEqual(quarters({"fiscal_year_start_month": 2}), [("FY2027-Q1", 30), ("FY2027-Q2", 30)])
+        self.assertEqual(quarters({}), [("2026-Q2", 30)])
+        for bad in (0, 13, "2", True):
+            self.assertIn("fiscal_year_start_month", bc.check_config(bc.config({"fiscal_year_start_month": bad})))
+
+
+class WonAndWaiting(unittest.TestCase):
+    def test_won_and_only_waiting_for_the_order_is_won(self):
+        for x, want in (("Closed Won - awaiting PO", True), ("Won - pending invoice", True), ("Won - pending signature", None),
+                        ("Pending - won verbally", None), ("Awaiting PO", None)):
+            self.assertEqual(bc.won_state(x), want, x)
 
 
 if __name__ == "__main__":

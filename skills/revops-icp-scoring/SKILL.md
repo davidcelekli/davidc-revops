@@ -36,11 +36,11 @@ cite the primary source when available, and separate public findings from client
 | Input | Needed? | Notes |
 |---|---|---|
 | Website URL and pricing page URL | Required | Read them yourself (step 1). |
-| Customer export (CSV/XLSX) | Required | Company, domain, industry, employees (a number or a band like "51-200"), country, ARR, status (active/churned), churn reason, and **an outcome**: NRR %, or failing that ARR, or failing that lifetime revenue (project and services businesses), or failing all three a status column that marks churned customers. Optional: sub-industry, NAICS, funding stage, company type, use case, tech stack, GTM share of headcount, sales cycle days (tiebreaker), `aliases` (other domains, separated by `;`), `relationship_stage`, `won_date` (or `start_date`, `close_date`) for the out-of-time check. |
+| Customer export (CSV/XLSX) | Required | Company, domain, industry, employees (a number or a band like "51-200"), country, ARR, status (active or churned; inactive, former, terminated, expired and not renewed also mark a customer that left), churn reason, and **an outcome**: NRR %, or failing that ARR, or failing that lifetime revenue (project and services businesses), or failing all three a status column that marks churned customers. Optional: sub-industry, NAICS, funding stage, company type, use case, tech stack, GTM share of headcount, sales cycle days (tiebreaker), `aliases` (other domains, separated by `;`), `relationship_stage`, `won_date` (or `start_date`, `close_date`) for the out-of-time check, `created_date` for the blank-field check. |
 | Prospect list (CSV/XLSX) | Required | Company and domain plus whatever firmographics exist. Optional `engagement` (high/medium/low or 0-100: high from 67, medium from 34, the scale `revops-territories` uses). Optional `intent` (third-party intent, same scale): it only breaks ties. Optional ownership: `owner`, `owner_role`, `open_opportunity` (yes or an ID) and, for prospects that are already customers, `expansion_type` (same team / new team / new product). Optional `pqa` (product-qualified account: yes/no or a 0-100 score) for product-led motions. Optional `potential_arr`, `current_arr` and `relationship_stage` turn on the expected-value list. |
 | Lost deals (CSV/XLSX) | Strongly recommended | Same firmographics plus `lost_reason` and `competitor`, optional `relationship_stage`. Without it, say confidence is lower. |
 | A rep's own ranked list (CSV/XLSX) | Optional | `--compare-list rep_ranked.csv`: prospect ID, domain or company, plus `rank` (else file order) and `reason`. |
-| Config (JSON) | Optional | Tier cutoffs, hard exclusions, `competitor_domains`, weights, `currency`. Lenses: `extra_attributes` (your own columns, e.g. a domain measure such as clients managed, or a pre-sale spend line for usage pricing), `"company_stage": "early"` (beachhead hypothesis instead of "do not route"), `pqa_threshold` (default 50), `out_of_time` (default 90 days, 10 wins, 15 points). See `references/method.md`. |
+| Config (JSON) | Optional | Tier cutoffs, hard exclusions, `competitor_domains`, weights, `currency`. Lenses: `extra_attributes` (your own columns, e.g. a domain measure such as clients managed, or a pre-sale spend line for usage pricing; naming the domain measure also reports how often it is blank), `as_of` (today, for "created last quarter"), `date_order` (`dmy` or `mdy`, when the report says the day/month order was assumed or can't be decided), `"company_stage": "early"` (beachhead hypothesis instead of "do not route"), `pqa_threshold` (default 50), `out_of_time` (default 90 days, 10 wins, 15 points). See `references/method.md`. |
 | Currency | Optional | Read from a `currency` column or the signs on ARR and amounts. When the files state none, pass `--currency EUR` (or `"currency": "EUR"` in the config) so deal sizes print in the right currency; otherwise they show `$` and the report says no currency was stated. |
 
 Column names are matched loosely (`headcount`, `employee_count` and `employees` all work). If a
@@ -58,6 +58,7 @@ python3 scripts/icp_score.py --prep --customers customers.csv --prospects prospe
 ```
 
 It writes `prep/prep.md` for the person, and `prep/prep.json` and `prep/config.proposed.json` for you.
+A customer status it doesn't know is listed under "To confirm": read as active, a lost customer would count as a good one.
 
 1. Read `prep.md`. Each line under "To confirm" is a guess. Ask the user about all of them in one
    message, quoting the values and row counts; don't settle them yourself.
@@ -89,6 +90,9 @@ the user's call. Values in the data that contain a tier name ("Tier 1 Bank") are
    usable reason. If more than 30% have none, say so up front: the model can't tell bad fit from
    bad luck for those rows. With no status column the script treats everyone as active and can't
    test retention; ask for one.
+   Then read "Are the ICP's fields in the data?": if size, industry or the domain measure is blank on many accounts,
+   say so before the scores, because the model can only use what is filled in. Ask which measure the
+   ICP depends on and name it in `extra_attributes`; a `created_date` column shows whether new accounts come in complete.
 3. **Review the reason map.** Open `references/reason-map.csv`. Map each distinct lost or churn
    reason in the user's data to `not_fit`, `partial_fit`, `situational` or `unknown`. Add rows for
    reasons the map doesn't know (the report lists unmapped ones), and show the user the mapping in
@@ -168,7 +172,8 @@ Hand back the `icp-report/` folder and a summary in chat:
    look-alike customers, value band, fit x engagement quadrant, suggested routing, missing data,
    the routing rule that fired (`routing_rule`) and, with an intent column, `intent`;
    with `potential_arr`, also headroom, win chance (and its n), expected ARR and expected rank.
-   Also `expansion_list.csv` (prospects already customers), `lost_reasons.csv` (with lost deals) and
+   Also `icp_field_blanks.csv` (blank share of size, industry and the domain measure, per file and for accounts
+   created last quarter), `expansion_list.csv` (prospects already customers), `lost_reasons.csv` (with lost deals) and
    `rank_comparison.csv` (with `--compare-list`). Text cells that start with = + - @ or a tab are
    written with a leading `'` so a spreadsheet can't run them as formulas.
 3. **Validation**: the backtest table, median sales cycle and won deal size per tier, and what it

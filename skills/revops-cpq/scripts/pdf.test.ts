@@ -7,7 +7,7 @@ import { gunzipSync } from "node:zlib";
 import { renderPdf, textWidth, winAnsi } from "./lib/pdf.ts";
 import { compileSections, fillVariables, readSections } from "./lib/sections.ts";
 import { makeDocument, price, SKILL_DIR } from "./lib/pipeline.ts";
-import { checkStructure, pdfStrings } from "./test_helpers.ts";
+import { checkStructure, documentLegal, pdfStrings } from "./test_helpers.ts";
 
 /** The PDF writer: file structure, encoding, layout across pages, determinism, and reading it back with pdf.js. */
 
@@ -101,12 +101,12 @@ function runs(pdf: Buffer): PlacedRun[] {
 const PAGE_WIDTH = 595.28;
 
 test("P1-6: a table cell taller than a page is split across pages; every run stays on the page and no heading ends a page", () => {
-  // As the review found it: a 2,000-character billing address filled into the customer details.
+  // A billing address with no space in it, longer than a page even at the page's full width.
   const markdown = fillVariables(compileSections(readSections([
     { kind: "title", text: "Tall" },
     { kind: "details", title: "Customer", rows: [{ label: "Billing address", value: "{{customer.billing_address}}" }, { label: "Name", value: "Harbor" }] },
     { kind: "text", title: "Signatures", body: "Signed below." },
-  ], "s")), { "customer.billing_address": "W".repeat(2000) }).body;
+  ], "s")), { "customer.billing_address": "W".repeat(6000) }).body;
   const { bytes, pages } = renderPdf(markdown, { title: "Tall", date: "2027-01-01" });
   checkStructure(bytes);
   const all = runs(bytes);
@@ -138,7 +138,8 @@ test("P2-8: in every sample document under every template, the Signatures headin
   for (const [quote, changes] of [["quote_annual.json"], ["quote_three_year.json", "changes_three_year.json"]] as const) {
     price({ catalogue: join(E, "products.csv"), rules: join(E, "price_rules.csv"), quote: join(E, quote), ...(changes === undefined ? {} : { changes: join(E, changes) }), out: join(dir, quote) });
     for (const template of ["order_form", "enterprise_agreement", "dpa", "amendment"]) {
-      makeDocument({ quote: join(dir, quote, "priced_quote.json"), template, out: join(dir, `${quote}-${template}`) });
+      const made = documentLegal(["--quote", join(dir, quote, "priced_quote.json"), "--template", template, "--out", join(dir, `${quote}-${template}`)]);
+      assert.equal(made.code, 0, made.stdout);
       const placed = runs(readFileSync(join(dir, `${quote}-${template}`, "document.pdf")));
       const heading = placed.filter((run) => run.text === "Signatures" && run.font === "F2");
       const lines = placed.filter((run) => /^(signature|date) \(/.test(run.text));

@@ -16,7 +16,7 @@
             "sku": "PLAT-PRO",
             "quantity": "1",
             "unit_price": "32000",
-            "description": "Pro platform, 8 months prorated",
+            "description": "Pro platform, prorated to the end of the term",
             "upgrade_from": {
               "sku": "PLAT-CORE",
               "remaining_months": 8
@@ -188,7 +188,7 @@
           {
             "line": {
               "sku": "PLAT-PRO",
-              "description": "Pro platform, 8 months prorated",
+              "description": "Pro platform, prorated to the end of the term",
               "quantity": "1",
               "unit_price": "32000"
             },
@@ -223,7 +223,9 @@
         "net_minor": "1600000"
       }
     ],
-    "warnings": [],
+    "warnings": [
+      "Rest of term: the credit for PLAT-CORE is taken at its list price, for the quantity and months the quote gives; give upgrade_from.unit_price when the customer pays less, and check all three against the old order"
+    ],
     "blockers": [],
     "approvals": [],
     "skipped_rules": [
@@ -265,7 +267,93 @@
   "problems": [],
   "rules_not_read": [],
   "changes_applied": 0,
-  "quote_hash": "52c9c0c32e51f014a7ef423ae874c3934a9346a605df610c2cc31ca6e05b2c2f",
+  "quote_hash": "8c16de0d22f8e3249ad74dc802ce389fb4626286292564c869cdda14b66098ce",
+  "terms_hash": "ae5eed462c9061978dda65715e1139e25e62f8f0b2ae10ff9702a6110ddd23ed",
+  "wording_hash": "8675d4e2eb33c736fb0c1240460ac377de76d9e4267932a05419cd2b348197c1",
+  "wording": {
+    "hash": "8675d4e2eb33c736fb0c1240460ac377de76d9e4267932a05419cd2b348197c1",
+    "template": "amendment",
+    "template_approved": true,
+    "template_hash": "c848f386a2e0432dd846b2da4d7ecd57e33106a1da0393cc8159b8e70ac12bc1",
+    "policy": {
+      "approver": [
+        "General Counsel",
+        "Legal Counsel"
+      ],
+      "special_terms_approver": [
+        "Deal desk"
+      ],
+      "custom_lines_approver": [
+        "Custom product desk"
+      ],
+      "approved_templates": {},
+      "standard_values": {}
+    },
+    "changes": [],
+    "free_text": [
+      {
+        "where": "year 1, label",
+        "text": "Rest of term",
+        "reason": null
+      },
+      {
+        "where": "Rest of term, period",
+        "text": "2027-05-01 to 2027-12-31",
+        "reason": null
+      },
+      {
+        "where": "Rest of term, PLAT-PRO, description",
+        "text": "Pro platform, prorated to the end of the term",
+        "reason": null
+      }
+    ],
+    "facts": [
+      {
+        "where": "value \"agreement_date\"",
+        "text": "2026-11-02"
+      },
+      {
+        "where": "value \"customer.name\"",
+        "text": "Harbor Lane Analytics"
+      },
+      {
+        "where": "value \"order_number\"",
+        "text": "A-2027-0501"
+      },
+      {
+        "where": "value \"seller_address\"",
+        "text": "1 Sample Street, Exampleton"
+      },
+      {
+        "where": "value \"seller_name\"",
+        "text": "Example Software Ltd"
+      },
+      {
+        "where": "signatory client, name",
+        "text": "Dana Rivers"
+      },
+      {
+        "where": "signatory client, title",
+        "text": "Head of Operations"
+      },
+      {
+        "where": "signatory client, email",
+        "text": "dana.rivers@example.com"
+      },
+      {
+        "where": "signatory provider, name",
+        "text": "Sam Okafor"
+      },
+      {
+        "where": "signatory provider, title",
+        "text": "VP Sales"
+      },
+      {
+        "where": "signatory provider, email",
+        "text": "sam.okafor@example.org"
+      }
+    ]
+  },
   "approvals_refused": [],
   "lint_warnings": [],
   "lint_scope": "no_essentials"

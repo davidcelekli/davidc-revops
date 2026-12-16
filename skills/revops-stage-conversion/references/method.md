@@ -14,10 +14,15 @@ Source labels as in `../../revops-icp-scoring/references/method.md`: [research],
   "early_window_days": 30, "path_window": 3, "small_sample_n": 30, "alpha": 0.05,
   "contact_bands": [0, 1, 2, 4], "skip_flag": 0.5,
   "comm_types": {"email": ["email", "e-mail", "mail"], "call": ["call", "phone", "dial"],
-                 "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom"]},
+                 "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom", "google meet", "webex", "calendar",
+                             "video call", "zoom call", "teams call", "=teams", "=microsoft teams",
+                             "qbr", "ebr", "business review", "check in", "kickoff", "kick off", "workshop", "training", "1:1",
+                             "one on one", "sync", "site visit", "discovery", "presentation", "web conference",
+                             "video conference", "lunch", "dinner", "breakfast", "coffee", "besprechung", "treffen", "termin",
+                             "reunión", "reunion", "réunion", "rendez vous", "riunione", "reunião", "vergadering", "afspraak"]},
   "stall_percentile": 75, "stall_min_visits": 10,
   "silence_days": null, "silence_min_won": 10, "silence_fallback_days": 30,
-  "acceptance_stage": null, "late_stage": null
+  "acceptance_stage": null, "late_stage": null, "date_order": "auto"
 }
 ```
 
@@ -53,8 +58,20 @@ out of range stops the run with a JSON error naming the key.
   last history entry.
 - **Dates:** ISO (`2026-03-01`) or slash/dot dates. Day-first or month-first is decided once per file,
   from the slash dates in all its date columns that can only be read one way (`25/01/2026`), and reported
-  under `date_order`. When nothing shows the order, month-first is assumed and reported. A file with both
-  kinds is refused (exit 1): none of its other dates could be trusted.
+  under `date_order`. An impossible date (`31/02/2026`) and an ISO date say nothing. `date_order` in the config
+  (`dmy`, `mdy`) always wins. Otherwise at least two thirds of them decide, and each date that isn't real in that
+  order is listed and left unread. Under two thirds the file is undecided: a column whose own dates agree (at least 3, two
+  thirds) is read its own way, and a date with one possible reading is read that way. An undecided file and one that shows
+  nothing follow the order the run's other files agree on; when none tells, or they disagree, month-first is assumed. The
+  data notes name the files followed or the assumption first, with the number of dates it affects. Only an undecided file
+  that no other file settles, with a two-way date in more than 5% of its rows, is withheld [pack default]: opportunities
+  stop the run (exit 1) and name the setting; activities, stage history or usage are set aside, and what needs them is
+  not assessed. An order set in the config is followed, not judged, but when it makes more than 5% of a
+  column's dates impossible, what rests on that column is not assessed (the opportunities file stops the run with that
+  reason, another file is set aside). The note gives the number of dates and
+  says that the columns may be written in different orders ("auto" reads each its own way). At 5% or under the figures
+  stand and the dates are listed. `date_order` takes one value for all columns, not one per column. The rule is `scripts/date_order.py`, the
+  same in every skill; `data_checks.date_check` has the votes.
 - **Amounts:** `$`, `€`, `£`, commas and spaces are stripped, and so are the prefixed dollars A$, AU$, C$,
   CA$, US$, NZ$, HK$, S$, SG$, MX$ and R$; any other letters before `$` (`ZZ$5`) leave the amount blank.
 - **Times and zones:** a time of day is kept for ordering same-day stage moves (09:00 Proposal before 15:00
@@ -70,7 +87,7 @@ out of range stops the run with a JSON error naming the key.
 - **Closed window:** by default the same as `revops-pipeline-health-forecast`: deals closed in the
   `history_quarters` (4) full fiscal quarters before the as-of date's quarter. With a January fiscal year
   and an as-of date in 2026-Q4, that is 2025-10-01 to 2026-09-30; deals closed earlier in the current
-  quarter are left out too. A fiscal year is named for the calendar year it ends in
+  quarter are left out too. A fiscal year is named for the calendar year it ends in (`FY2027-Q4`)
   (`fiscal_year_start_month`). `closed_window: "all"` (or `--closed-window all`) counts every closed deal;
   `closed_from` / `closed_to` (inclusive, either optional) set the window directly and win over both.
   Open deals always count. Closed deals outside the window are left out of every section, counted, and the
@@ -85,8 +102,13 @@ out of range stops the run with a JSON error naming the key.
 - Activity before the deal was created, or after it closed, is left out and counted. After-close activity
   (onboarding, thank-you emails) would make won deals look busier (leakage).
 - Communications are emails, calls and meetings: an activity whose type contains one of the `comm_types`
-  words (whole words; "demo" and "visit" are meetings) [pack default]. Every activity is a touchpoint.
-- Direction: a value starting "in" is inbound, "out" outbound; anything else is neither.
+  words (whole words; "demo" and "visit" are meetings) [pack default]. A phrase ("video call") wins over a single
+  word, and a word starting with `=` must be the whole type. A page visit, a system sync ("CRM sync") and a file sent
+  ("Presentation sent") are none of them. Every activity is a touchpoint. Types that may be a meeting in words the
+  settings don't have ("Stammtisch") are listed in the report and in `engagement.types_not_read`: add them to
+  `comm_types`. Notes, tasks, forms, event sign-ups and messages are known not to be one.
+- Direction: in, inbound, incoming, received or reply is inbound; out, outbound, outgoing or sent is outbound;
+  anything else ("Internal", blank) is neither.
 
 ## Per-deal variables (`deal_engagement.csv`)
 
@@ -95,7 +117,9 @@ created, in days.
 
 | Variable | Definition |
 |---|---|
-| contacts_engaged | distinct contacts with at least one activity |
+| contacts_engaged | distinct contacts who attended a meeting (any direction; a calendar "Event" counts; not one typed as no-show, cancelled, declined or only an invitation, unless it also says attended, held or completed) or replied (an inbound activity) |
+| engagement_unknown_contacts | contacts who may have taken part, for all the file says: reached only by an email, call or message with no direction in a file that gives it for most, by one we sent in a file with too few replies to trust, or by an activity type that may be a meeting |
+| contacts_touched | distinct contacts with at least one activity, an unanswered email or call from us included |
 | contacts_with_roles | distinct contacts with a role on the deal (contact roles file) |
 | contacts_engaged_with_role | both of the above |
 | touchpoints; emails, calls, meetings; communications | all activities; each kind; emails + calls + meetings |
@@ -220,13 +244,27 @@ From contact roles and activities [wiki: [single-threaded deals](https://github.
 - `single_threaded`: at or past the first late stage (`late_stage`, default the second half of the stage
   order [pack default]) with one engaged contact or fewer, or no engaged decision-maker. Blank before the
   late stage. Open single-threaded deals are listed in the findings with a question for the review.
-- "Engaged" is any logged activity with the contact, outbound included. The wiki asks for attended or
-  replied; with direction data that is stricter, and this count can run high [pack default].
+- "Engaged" means attended a meeting or replied, as the wiki's [stakeholders per opportunity](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/stakeholders-per-opportunity.md)
+  says; an inbound activity is a reply. This changed: any logged activity used to count, so a contact who never
+  answered looked engaged. That count is now `contacts_touched`. Direction is used only when the file gives
+  it for more than half of its emails and calls and real replies are in it: at least 10 inbound and 5% of the emails and
+  calls, or, in a file too small for 10, a fifth of them [pack default]. With most directions given but fewer replies
+  than that (also none), the export may leave replies out: one inbound row must not turn every other contact into one who
+  never answered, so meetings count and what a reply could change is not assessed (next point). When the file gives the
+  direction of half its emails and calls or fewer, any activity counts and the report says so (`engagement.engaged_means`
+  and `engagement.direction` in the summary; `mode` is `used`, `too few replies` or `not stated`).
+- **Unknown.** In a file where direction is used, an email or call without one may be a reply, and an
+  activity of an unknown type may be a meeting. When such a contact could
+  change the answer, `single_threaded` and the decision-maker fields are blank; a deal with nothing but unknown
+  contacts has no `contacts_engaged`. Leaving such deals out of a rate would bias it, so when they are more than 5% of
+  the deals [pack default], the early decision-maker rate (`single_threading.early_dm_not_assessed` has the count) and
+  the win rate by contacts engaged are not assessed. Both lists are in the report and in `engagement.not_assessed_deals`.
 
 ## Cycle length (`cycle_length` in the summary)
 
-Only with `acceptance_stage` set: median days from entry to that stage (the created date for a deal with no
-such entry) to close, for won and lost deals apart, overall and by deal type, over the closed deals in the
+Only with `acceptance_stage` set: median days from the first entry to that stage or a later one (a skipped stage is
+passed) to close. A deal with no such entry has no acceptance date: it is left out and counted
+(`won_without_start`, `lost_without_start`), no longer started at its created date. Given for won and lost deals apart, overall and by deal type, over the closed deals in the
 window, printed under "Deal journeys". Without it, the Deal journeys table already gives days from created to
 close, so no second number is printed
 [wiki: [sales cycle length](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sales-cycle-length.md)].

@@ -25,6 +25,10 @@ Found by rule. The effect is for a person to judge: nothing here says how revenu
 |---|---|---|---|---|---|
 | included_scope | delivery, operations | 4 |  | Seats: 250 named users | Who delivers it, and is the cost covered in the price? |
 
+2 other sentences that no rule ties to price, term or billing: see `terms.other` in `fields.json`.
+
+Every piece of body text is counted once: 1 under a known term, 0 to read above, 2 other, 3 already a field in the table, 2 table rows, 6 headings, 11 contents lines, 0 fragments with no sentence.
+
 ## Not found or not assessed
 
 - customer_name: not found

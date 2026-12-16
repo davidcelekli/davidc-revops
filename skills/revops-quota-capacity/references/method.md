@@ -45,6 +45,7 @@ Publisher, title, date and URL for each source are in `sources.md`. Every thresh
 | `accelerator_max` | 2.0 | a top accelerator above this multiple of the base rate is a finding | [pack default] edge. Battery [practitioner] gives 1.25/1.35/1.5x tiers; Larkin [research]: steep accelerators led to deal timing and discounting |
 | `potential_band` | 0.15 | quota share / potential share outside ±this is a review finding | [practitioner] ±15%, the same band as `revops-territories` uses for territory potential |
 | `early_stage_reps` | 5 | fewer quota reps in seat reads as early stage | [pack default] |
+| `date_order` | `"auto"` | `dmy`, `mdy` or `auto`: how `03/04/2026` reads (see Day/month order) | input |
 | `small_sample` | 10 | fewer reps marks a distribution or an attrition rate as a small sample | [pack default] |
 
 Keys left out keep their defaults. `ramp_months_by_role`, `quota_ote_bands` and `attrition_by_role` merge with
@@ -53,19 +54,33 @@ the defaults. An unknown key or a value of the wrong kind stops the run with a J
 ## Reading the data
 
 - **Columns:** one column per field, chosen once per file: the config's `columns` first, then built-in names.
-- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates; day/month order is decided once per file. A timestamp
+- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates. A timestamp
   keeps the calendar date written in it (`2026-12-31T23:30:00-08:00` is 2026-12-31): the export's local date
   decides the period, never a UTC conversion.
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: a file the run needs
+  (roster) stops it with an error that names the setting, any other file is left out and what needs it says "not
+  assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`) always wins. A time
+  after the date (`01/02/2026, 10:15 AM`) is fine.
 - **Numbers:** `.` decimal point, optional `,` thousands, a currency sign or code, a trailing `k` or `m`,
   `(5,000)` as negative. A code or `€`/`£` in the cell names its currency. A bare `$` leaves it to the currency
   column.
+- **Deal type:** renewal, then expansion (expansion, upsell, cross-sell, add-on, existing), then new: "New product for
+  existing customer" is an expansion.
+- **Not measured is not 0:** with no bookings that measure productivity, capacity, coverage and the gap are "not assessed".
 - **Currency:** one plan currency. Bookings in another are left out and named with their total; reps whose quota
   is in another currency are named. A quota and OTE in different currencies give no ratio.
 - **Segments:** SMB/small, mid/MM, enterprise/ent/strategic/major map to a quota-to-OTE band. Ambiguous words
   ("Commercial", "Velocity", "Large") are not guessed: prep asks, and `quota_ote_bands` can name them.
 - **Roles:** role words map to AE, AM, SDR, BDR, SE or CSM, as in `revops-territories`. A blank or unknown role
   is counted as quota-carrying and listed.
-- **Booking types:** new (new business, new logo), expansion (upsell, cross-sell, add-on), renewal, auto_renewal
+- **Booking types:** new (new business, new logo), expansion (upsell, cross-sell, add-on, existing business), renewal;
+  HubSpot's stored values `newbusiness`, `existingbusiness` and `renewal` read the same way. Also auto_renewal
   (auto-renewal, evergreen), step_up (contracted step-up, escalator), self_serve (self-serve, PLG, online),
   consumption (usage, overage), commit. A blank type is new. Others are counted toward nothing and listed.
 - **Duplicates:** a booking row identical in deal_id, rep, date, amount and type is counted once. A deal_id

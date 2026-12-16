@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { before, describe, test } from "node:test";
 import { searchIndex } from "../lib/bm25.ts";
+import { readFamily, renderFamily } from "../lib/family.ts";
 import { defaultSchemaUrl, loadSchema } from "../lib/fields.ts";
 import { docxPackage, redlineDocxBody, wPara, wRun } from "../lib/fixtures.ts";
 import type { DocumentJson } from "../lib/model.ts";
@@ -81,6 +82,12 @@ describe("tracked changes", () => {
     assert.ok(struck.some(([f, v]) => f === "payment_terms" && v === "Net 30"), JSON.stringify(struck));
     assert.ok(struck.some(([f, v]) => f === "non_standard_clauses" && v === "terminate for convenience"), JSON.stringify(struck));
     assert.match(field("price_uplift_cap")?.note ?? "", /tracked deletion/);
+  });
+  test("an order and its amendments read together still report what a redline struck, with its file", () => {
+    const family = readFamily([{ doc, kind: "original" }], schema);
+    assert.ok(family.deleted_values.some((d) => d.field === "price_uplift_cap" && d.display === "5%" && d.document === "redline.docx"), JSON.stringify(family.deleted_values));
+    assert.match(renderFamily(family), /Struck by a tracked deletion/);
+    assert.equal(family.fields.find((f) => f.name === "price_uplift_cap")?.original?.value, 7);
   });
   test("struck text never verifies and is never a search hit", () => {
     const [r] = verifyClaims(doc, [{ id: "x", field: "price_uplift_cap", value: 5, page: 2, quote: "no more than five percent (5%) per year" }], built.fields.schema);

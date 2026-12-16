@@ -7,6 +7,7 @@ import type { Candidate, FieldSpec } from "./fields.ts";
 import type { DocumentJson, Page } from "./model.ts";
 import { findDates } from "./values.ts";
 import type { DateOrder } from "./values.ts";
+import { withhold } from "./paper_status.ts";
 
 export interface Section {
   kind: "original" | "amendment";
@@ -15,6 +16,8 @@ export interface Section {
   start: number;
   /** Amendments: the date after "effective", when one is stated and has one reading. */
   effective?: string;
+  /** Why this amendment sets no value: withdrawn or replaced by another, a draft, or another customer's paper. */
+  withheld?: string;
 }
 
 export interface Amended {
@@ -44,12 +47,19 @@ const OPENS = new RegExp(
 /** A heading that opens a new original document after an amendment (a bundle filed newest first). */
 const ORIGINAL = /^(?:#+\s*)?(?:(?:service |sales )?order(?: form)?|master (?:services?|subscription) agreement|(?:subscription|services?) agreement|statement of work)(?:\s+(?:no\.?\s*|#\s*)?[\w-]*\d[\w-]*)?$/i;
 
+const EFFECTIVE = /\beffective\b(?:\s+date\b)?(?:\s+(?:as\s+of|on|from|is))?\s*[:\-–]?\s*/i;
+/** "This Amendment ... takes effect on 1 April": said of the amendment, so a price that takes effect later is not its date. */
+const TAKES_EFFECT = /\b(?:this\s+(?:\w+\s+){0,2}?(?:amendment|change\s+order|addendum|agreement)|amendment\s+(?:no\.?\s*)?\d+|it)\b(?:[^.;]|\.(?=\d)){0,80}?\b(?:takes?\s+effect|comes?\s+into\s+(?:force|effect)|(?:applies|apply|is\s+in\s+force|starts)|with\s+effect)(?:\s+(?:with\s+effect\s+)?(?:on|from|as\s+of))?\s+/i;
+
 export function effectiveOfText(text: string, order: DateOrder | undefined): string | undefined {
-  const m = /\beffective\b(?:\s+date\b)?(?:\s+(?:as\s+of|on|from|is))?\s*[:\-–]?\s*/i.exec(text);
-  if (m === null) return undefined;
-  const at = m.index + m[0].length;
-  const date = findDates(text.slice(at, at + 60), order === undefined ? {} : { dateOrder: order })[0];
-  return date === undefined || date.ambiguous !== undefined || date.start > 12 ? undefined : String(date.value);
+  for (const words of [EFFECTIVE, TAKES_EFFECT]) {
+    const m = words.exec(text);
+    if (m === null) continue;
+    const at = m.index + m[0].length;
+    const date = findDates(text.slice(at, at + 60), order === undefined ? {} : { dateOrder: order })[0];
+    if (date !== undefined && date.ambiguous === undefined && date.start <= 12) return String(date.value);
+  }
+  return undefined;
 }
 
 /** Originals and amendments in document order. Empty when the document has no amendment, or is nothing but one. */
@@ -73,7 +83,9 @@ export function sectionsOf(doc: DocumentJson, order?: DateOrder): Section[] {
   }
   if (!marks.some((m) => m.kind === "amendment")) return [];
   const first = marks[0] as Section;
-  const before = doc.pages.some((p) => p.n < first.page ? p.text.trim() !== "" : p.n === first.page && p.text.slice(0, first.start).trim() !== "");
+  // A title over the amendment's opening line ("Renewal Amendment") is not an original: that takes body text.
+  const body = (p: Page): boolean => p.blocks.length === 0 ? p.text.trim() !== "" : p.blocks.some((b) => b.kind !== "heading" && (p.n < first.page || b.start < first.start));
+  const before = doc.pages.some((p) => p.n <= first.page && body(p) && (p.n < first.page || p.text.slice(0, first.start).trim() !== ""));
   if (before) marks.unshift({ kind: "original", title: doc.title, page: 0, start: 0 });
   if (!marks.some((m) => m.kind === "original")) return [];
   marks.forEach((m, i) => {
@@ -81,6 +93,7 @@ export function sectionsOf(doc: DocumentJson, order?: DateOrder): Section[] {
     const effective = effectiveOfText(textBetween(doc.pages, m, marks[i + 1]), order);
     if (effective !== undefined) m.effective = effective;
   });
+  withhold(marks, marks.map((m, i) => textBetween(doc.pages, m, marks[i + 1])), marks.map((m) => m.title));
   return marks;
 }
 
@@ -100,7 +113,8 @@ const OWN = new Set(["order_date", "customer_name"]);
 
 /** "Effective Date" in an amendment is when the amendment starts, not when the subscription does. */
 export function ownEffectiveDate(spec: FieldSpec, c: Candidate, sections: readonly Section[]): boolean {
-  return spec.name === "start_date" && c.label === "effective date" && sectionOf(sections, c)?.kind === "amendment";
+  const section = sectionOf(sections, c);
+  return spec.name === "start_date" && section?.kind === "amendment" && (c.label === "effective date" || c.value === section.effective);
 }
 
 /** Amounts and one-off concessions may add to the original instead of replacing it. */
@@ -115,9 +129,9 @@ export interface AmendmentReading {
 /**
  * The value the latest amendment gives a field whose original value is `original`. "Latest" is by effective date when
  * every amendment that states the field has one, else by order in the document. Unclear when that amendment gives
- * two values, only a weak one, or an amount with no wording that says it replaces the old one.
+ * two values (in one sentence or in two), only a weak one, or an amount with no wording that says it replaces the old one.
  */
-export function readAmendment(spec: FieldSpec, original: Candidate, all: readonly Candidate[], sections: readonly Section[], same: (a: Candidate, b: Candidate) => boolean, replaces: (c: Candidate) => boolean): AmendmentReading {
+export function readAmendment(spec: FieldSpec, original: Candidate | undefined, all: readonly Candidate[], sections: readonly Section[], same: (a: Candidate, b: Candidate) => boolean, replaces: (c: Candidate) => boolean, others: (c: Candidate) => string | undefined = () => undefined): AmendmentReading {
   if (OWN.has(spec.name) || spec.type === "clause") return {};
   const bySection = new Map<Section, Candidate[]>();
   for (const c of all) {
@@ -133,10 +147,13 @@ export function readAmendment(spec: FieldSpec, original: Candidate, all: readonl
   const values = firm.filter((c, i) => firm.findIndex((d) => same(c, d)) === i);
   const where = `${section.title}, page ${found[0]?.page}`;
   const now = values[0];
-  if (now === undefined) return found.every((c) => same(c, original)) ? {} : { unclear: `${where} may change this; the wording is unclear: read it` };
+  if (now === undefined) return original !== undefined && found.every((c) => same(c, original)) ? {} : { unclear: `${where} may change this; the wording is unclear: read it` };
   if (values.length > 1) return { unclear: `${where} gives ${values.map((c) => c.display).join(" and ")}: read it` };
-  if (same(now, original)) return {};
-  if (additive(spec) && !firm.some((c) => same(c, now) && replaces(c))) return { unclear: `${where} states ${now.display}; it may replace this or add to it: read it` };
+  // "Payment Terms: Net 30 for licences, Net 60 for services": the second value is never left unsaid.
+  const second = others(now);
+  if (second !== undefined) return { unclear: `${where} gives ${now.display} and ${second} in one sentence: read it` };
+  if (original !== undefined && same(now, original)) return {};
+  if (original !== undefined && additive(spec) && !firm.some((c) => same(c, now) && replaces(c))) return { unclear: `${where} states ${now.display}; it may replace this or add to it: read it` };
   const amended: Amended = { value: now.value, display: now.display, page: now.page, start: now.start, end: now.end, text: now.text, amendment: section.title };
   if (now.unit !== undefined) amended.unit = now.unit;
   if (now.currency !== undefined) amended.currency = now.currency;

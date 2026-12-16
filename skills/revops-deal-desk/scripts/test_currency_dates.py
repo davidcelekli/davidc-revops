@@ -275,13 +275,14 @@ class DateOrderPerFile(unittest.TestCase):
 
     def test_contradictory_columns_are_refused_naming_them(self):
         with tempfile.TemporaryDirectory() as d:
-            deals = write_csv(os.path.join(d, "d.csv"), [line(close_date="25/03/2026", contract_start="03/26/2026")])
+            deals = write_csv(os.path.join(d, "d.csv"), [
+                line(close_date="25/03/2026", contract_start="03/26/2026"), line(deal_id="D2", close_date="03/04/2026")])
             book = write_csv(os.path.join(d, "b.csv"), [{"product": "Seat", "list_price": "1000"}])
             p, _ = cli(d, deals, book)
             self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
             err = json.loads(p.stdout)["error"]
-            self.assertIn("close_date", err)
-            self.assertIn("contract_start", err)
+            self.assertIn("deals: 1 date can only be day first and 1 only month first", err)
+            self.assertIn('"date_order"', err)
 
     def test_config_and_flag_set_the_order(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,9 +1,9 @@
 import type { BillingTerms, PriceLine, Product, Quote, QuoteLine, Rule, Section, ServiceRow, Signatory } from "./types.ts";
 import type { Priced } from "./engine.ts";
 import { expandPackage, monthsOf } from "./engine.ts";
-import { parseDecimal, TOTAL_DIGITS } from "./money.ts";
+import { formatQuantity, parseDecimal, TOTAL_DIGITS } from "./money.ts";
 import { frequencyText, invoiceSchedule, paymentTermsText, readBilling } from "./billing.ts";
-import { addMonths, endOf } from "./dates.ts";
+import { endOf, yearDates } from "./dates.ts";
 import { array, DATE, decimal, fail, InputError, integer, object, oneOf, optionalText, text, valueKeyProblem } from "./check.ts";
 import { PRORATIONS, readLine, SIGNATORY, SPECIAL_TERM } from "./inputs.ts";
 import { neutralise } from "./sections.ts";
@@ -289,10 +289,8 @@ export function quoteValues(quote: Quote): Record<string, string> {
  */
 export function yearPeriod(quote: Pick<Quote, "start_on" | "term_months">, year: { label: string; period?: string }, index: number): string {
   if (year.period !== undefined) return year.period;
-  const months = monthsOf(quote.term_months, index);
-  if (quote.start_on === null || months === 0) return year.label;
-  const from = addMonths(quote.start_on, 12 * index);
-  return `${year.label}: ${from} to ${endOf(from, months)}`;
+  const span = yearDates(quote.start_on, index, monthsOf(quote.term_months, index));
+  return span === null ? year.label : `${year.label}: ${span.from} to ${span.to}`;
 }
 
 /**
@@ -322,13 +320,22 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
     const tables: Section[] = quote.years.map((year, index) => ({ kind: "pricing", key: year.key, ...(index === 0 ? { title: "Services and pricing" } : {}), period: neutralise(yearPeriod(quote, year, index)), currency: quote.currency, columns: ["sku", "description", "quantity", "unit_price", "discount", "total"], items: [], show_list_total: true, show_discount_total: true }));
     out.splice(at < 0 ? out.length : at, 0, ...tables);
   }
+  // More than one contract year: each year's net and what they come to, right after the last year's prices. A reader who
+  // takes one year's net total for the order's would otherwise find nothing that says better.
+  if (quote.years.length > 1) {
+    const at = out.reduce((last, section, index) => (section.kind === "pricing" ? index : last), -1) + 1;
+    out.splice(at, 0, { kind: "table", title: "Contract total", columns: ["Contract year", "Net total"], amounts: [1], rows: [
+      ...priced.years.map((year, index) => [neutralise(yearPeriod(quote, year, index)), neutralise(year.net)]),
+      ["**Total contract value**", `**${neutralise(priced.totals.tcv)}**`],
+    ] });
+  }
   // The invoices the billing terms lead to, under the prices.
   const invoices = invoiceSchedule(quote, priced);
   if (invoices !== null && invoices.length > 0) {
     const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");
     const usage = quote.years.some((year) => year.lines.some((line) => line.overage_unit_price !== undefined));
     out.splice(at < 0 ? out.length : at, 0,
-      { kind: "table", title: "Invoice schedule", columns: ["Invoice", "Invoice date", "Due date", "Covers", "Amount"], rows: invoices.map((one) => [String(one.number), one.invoice_on, one.due_on, one.covers_from === one.covers_to ? one.covers_from : `${one.covers_from} to ${one.covers_to}`, one.amount].map(neutralise)) },
+      { kind: "table", title: "Invoice schedule", columns: ["Invoice", "Invoice date", "Due date", "Covers", "Amount"], amounts: [4], rows: invoices.map((one) => [String(one.number), one.invoice_on, one.due_on, one.covers_from === one.covers_to ? one.covers_from : `${one.covers_from} to ${one.covers_to}`, one.amount].map(neutralise)) },
       { kind: "text", body: `Amounts exclude taxes.${usage ? " Use above the committed quantity is invoiced separately, as used." : ""}` });
   }
   if (quote.special_terms.length > 0) {
@@ -340,12 +347,14 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
   // Usage terms from the lines that carry them: the overage rate and what happens to unused commitment, on the document.
   const usageClauses = quote.years.flatMap((year) => year.lines.filter((line) => line.overage_unit_price !== undefined || line.unused_commitment !== undefined)
     .map((line) => ({ heading: neutralise(`${year.label}: ${line.description ?? line.sku}`), text: neutralise([
-      line.overage_unit_price === undefined ? "" : `Use above the committed quantity of ${line.quantity} is billed at ${line.overage_unit_price} ${quote.currency} per unit, as used.`,
-      line.unused_commitment === undefined ? "" : `Unused commitment: ${line.unused_commitment}.`,
+      line.overage_unit_price === undefined ? "" : `Use above the committed quantity of ${formatQuantity(line.quantity)} is billed at ${line.overage_unit_price} ${quote.currency} per unit, as used.`,
+      line.unused_commitment === undefined ? "" : `Unused commitment: ${line.unused_commitment.trim().replace(/\.$/, "")}.`,
     ].filter(Boolean).join(" ")) })));
   // The renewal uplift is a structured field with its own clause, so it reaches billing and needs no special term.
   if (quote.renewal_uplift_percent !== undefined) {
-    usageClauses.unshift({ heading: "Renewal uplift", text: neutralise(`At each renewal, prices may increase by up to ${quote.renewal_uplift_percent}% over the prices of the term that ends.`) });
+    usageClauses.unshift({ heading: "Renewal uplift", text: neutralise(parseDecimal(quote.renewal_uplift_percent) === 0n
+      ? "Prices do not increase at renewal (0%): each renewal keeps the yearly prices in effect when the term before it ends."
+      : `At each renewal, prices may increase by up to ${quote.renewal_uplift_percent}% over the yearly prices in effect when the term before it ends.`) });
   }
   if (usageClauses.length > 0) {
     const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");

@@ -20,12 +20,15 @@ h2{font-size:16px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid 
 p{margin:0 0 10px}
 table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12px}
 th,td{border:1px solid #c0c0cc;padding:5px 7px;vertical-align:top;text-align:left}
-td.num,th.num{text-align:right;white-space:nowrap}
-.details td.label{background:#eef0fb;font-weight:700;width:22%}
+td{overflow-wrap:break-word}
+td.num,th.num,.details td.label{white-space:nowrap}
+td.num,th.num{text-align:right}
+.details td.label{background:#eef0fb;font-weight:700}
+.details td:not(.label){width:30%}
 .pricing th{background:#4338ca;color:#fff;border-color:#4338ca}
 .pricing tbody tr:nth-child(even) td{background:#f7f8fc}
 .pricing tr.total td{border:none;background:#fff}
-.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right}
+.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right;white-space:nowrap}
 .pricing tr.net td.amount,.pricing tr.net td.label{background:#eef0fb;font-weight:700}
 .signatures td{height:30px}
 .signatures td:nth-child(odd){color:#5d6070;width:16%}

@@ -100,7 +100,8 @@ class Engagement(unittest.TestCase):
 
     def test_people_and_counts(self):
         v = self.v
-        self.assertEqual((v["contacts_engaged"], v["contacts_with_roles"], v["contacts_engaged_with_role"]), (3, 2, 1))
+        self.assertEqual((v["contacts_engaged"], v["contacts_with_roles"], v["contacts_engaged_with_role"]), (2, 2, 0))
+        self.assertEqual(v["contacts_touched"], 3)     # K1 was emailed and called, and never answered
         self.assertEqual((v["touchpoints"], v["emails"], v["calls"], v["meetings"], v["communications"]), (6, 2, 1, 2, 5))
         self.assertEqual((v["inbound"], v["outbound"]), (3, 3))
 
@@ -121,7 +122,8 @@ class Engagement(unittest.TestCase):
         v = self.v   # window = Jan 1 + 30 days: Jan 3 email, Jan 3 call, Jan 10 meeting, Jan 15 event
         self.assertTrue(v["in_early_window"])
         self.assertEqual((v["window_contacts_engaged"], v["window_communications"], v["window_touchpoints"],
-                          v["window_meetings"]), (3, 3, 4, 1))
+                          v["window_meetings"]), (2, 3, 4, 1))
+        self.assertEqual(v["window_contacts_touched"], 3)
 
     def test_a_deal_closed_before_day_n_is_left_out_of_the_window(self):
         short = deal("S", "lost", D(2026, 1, 1), D(2026, 1, 20))

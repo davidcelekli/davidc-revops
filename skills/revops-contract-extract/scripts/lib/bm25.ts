@@ -24,6 +24,8 @@ export function stem(word: string): string {
   else if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) w = w.slice(0, -1);
   if (w.length > 5 && w.endsWith("ing")) w = w.slice(0, -3);
   else if (w.length > 4 && w.endsWith("ed")) w = w.slice(0, -2);
+  // "Exclusivity" and "exclusive" are one subject.
+  if (w.length > 7 && w.endsWith("ivity")) w = w.slice(0, -3);
   if (w.length > 6 && w.endsWith("al")) w = w.slice(0, -2);
   if (w.length > 3 && w.endsWith("e")) w = w.slice(0, -1);
   return w;

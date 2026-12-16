@@ -15,11 +15,13 @@ Text from OCR (a saved Firecrawl response): every value is flagged `ocr_source` 
 
 | Field | Value | Page | Quoted text | Confidence | Rule |
 |---|---|---|---|---|---|
-| customer_name | Northwind Analytics Ltd | 1 | Customer: Northwind Analytics Ltd | pattern (ocr_source: text from OCR; check the value against the scan) | `customer_name.label_value` |
+| customer_name | Northwind Analytics Ltd. | 1 | Customer: Northwind Analytics Ltd. | pattern (ocr_source: text from OCR; check the value against the scan) | `customer_name.label_value` |
 | start_date | 2026-04-01 | 1 | Subscription Start Date: April 1, 2026 | pattern (ocr_source: text from OCR; check the value against the scan) | `start_date.label_value` |
 | term_length | 36 months | 2 | Subscription Term is thirty-six (36) months | pattern (ocr_source: text from OCR; check the value against the scan) | `term_length.label_value` |
 | net_price | USD 48,000.00 | 1 | Total \| 50 \| $48,000.00 | pattern (ocr_source: text from OCR; check the value against the scan) | `net_price.table_total` |
 | payment_terms | Net 45 | 2 | Payment terms: Net 45 | pattern (ocr_source: text from OCR; check the value against the scan) | `payment_terms.label_value` |
+
+Every piece of body text is counted once: 0 under a known term, 0 to read above, 0 other, 5 already a field in the table, 2 table rows, 3 headings, 0 contents lines, 0 fragments with no sentence.
 
 ## Not found or not assessed
 
@@ -46,7 +48,7 @@ Text from OCR (a saved Firecrawl response): every value is flagged `ocr_source` 
 
 | May hold | Page | Section | Quoted text |
 |---|---|---|---|
-| end_date | 1 | Order Form | Subscription Start Date: April 1, 2026 |
+| order_date, end_date | 1 | Order Form | Subscription Start Date: April 1, 2026 |
 
 ## Derived (computed from found fields, not stated in the document)
 

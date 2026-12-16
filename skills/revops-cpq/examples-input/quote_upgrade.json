@@ -6,7 +6,7 @@
   "start_on": "2027-05-01",
   "years": [
     { "key": "year_1", "label": "Rest of term", "period": "2027-05-01 to 2027-12-31", "lines": [
-      { "sku": "PLAT-PRO", "quantity": "1", "unit_price": "32000", "description": "Pro platform, 8 months prorated", "upgrade_from": { "sku": "PLAT-CORE", "remaining_months": 8 } }
+      { "sku": "PLAT-PRO", "quantity": "1", "unit_price": "32000", "description": "Pro platform, prorated to the end of the term", "upgrade_from": { "sku": "PLAT-CORE", "remaining_months": 8 } }
     ] }
   ],
   "customer": { "name": "Harbor Lane Analytics", "billing_address": "12 Example Quay, Springfield" },

@@ -37,6 +37,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import date_order as dates_rule
 import revops_labels as rl
 import timeline as tl  # noqa: E402
 
@@ -97,7 +98,14 @@ DEFAULTS = {
     "alpha": 0.05,
     "contact_bands": [0, 1, 2, 4],
     "comm_types": {"email": ["email", "e-mail", "mail"], "call": ["call", "phone", "dial"],
-                   "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom"]},
+                   # a word starting with "=" must be the whole type ("=teams", so "Teams chat" isn't a meeting)
+                   "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom", "google meet", "webex", "calendar",
+                               "video call", "zoom call", "teams call", "=teams", "=microsoft teams",
+                               # the conversations revops-renewals counts too, then other words for a meeting
+                               "qbr", "ebr", "business review", "check in", "kickoff", "kick off", "workshop", "training", "1:1",
+                               "one on one", "sync", "site visit", "discovery", "presentation", "web conference",
+                               "video conference", "lunch", "dinner", "breakfast", "coffee", "besprechung", "treffen", "termin",
+                               "reunión", "reunion", "réunion", "rendez vous", "riunione", "reunião", "vergadering", "afspraak"]},
     "skip_flag": 0.5,
     "stall_percentile": 75,
     "stall_min_visits": 10,
@@ -113,6 +121,7 @@ DEFAULTS = {
     "excluded_words": ["duplicate", "junk", "spam", "invalid"],
     "unqualified_words": ["unqualified", "disqualified"],
     "acceptance_stage": None,
+    "date_order": "auto",
 }
 OPEN_WORDS = ("open", "active", "in progress", "pipeline")
 # A cell a spreadsheet would run as a formula; plain numbers such as "-12" or "+15%" are left alone.
@@ -215,10 +224,12 @@ def num(x):
 
 
 HUBSPOT_CLOSED = re.compile(r"\bclosed(won|lost)\b")   # HubSpot's internal stage names
+NOT_WON = re.compile(r"\b(closed )?(not ?won|closednotwon|unwon)\b")
 
 
 def _text(s):
-    return HUBSPOT_CLOSED.sub(r"closed \1", re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower()))
+    t = re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+    return NOT_WON.sub("not won", HUBSPOT_CLOSED.sub(r"closed \1", t))
 
 
 # ---------- reading ----------
@@ -240,23 +251,12 @@ def parse_amount(s):
 
 TIME = r"(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?)?"
 ISO = re.compile(r"^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})" + TIME + r"\s*$", re.I)
-DMY = re.compile(r"^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})" + TIME + r"\s*$", re.I)
+DMY = re.compile(r"^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})" + TIME + r"\s*([ap]\.?m\.?)?\s*$", re.I)
 
 
 def date_order(values):
-    """'dmy' or 'mdy' for a column of slash dates, decided once per column; None when it can't be told."""
-    day_first = month_first = 0
-    for v in values:
-        m = DMY.match(v or "")
-        if m:
-            a, b = int(m.group(1)), int(m.group(2))
-            day_first += a > 12
-            month_first += b > 12
-    if day_first and not month_first:
-        return "dmy"
-    if month_first and not day_first:
-        return "mdy"
-    return "mixed" if day_first and month_first else None
+    """'dmy' or 'mdy' for a column of slash dates (the shared rule in date_order.py); None when the dates don't show it."""
+    return dates_rule.decide(*dates_rule.votes(values)) or None
 
 
 def parse_moment(s, order=None):
@@ -273,11 +273,18 @@ def parse_moment(s, order=None):
             m = DMY.match(s)
             if not m:
                 return None
-            a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-            mo, d = (b, a) if order == "dmy" else (a, b)
+            day = dates_rule.reading(s, order or "mdy")
+            if not day:
+                return None
+            y, mo, d = day.year, day.month, day.day
         if m.group(4) is None:
             return dt.date(y, mo, d), None
-        t = dt.datetime(y, mo, d, int(m.group(4)), int(m.group(5)), int(m.group(6) or 0))
+        hour, half = int(m.group(4)), (m.group(8) or "")[:1].lower() if m.re is DMY else ""
+        if half:
+            if not 1 <= hour <= 12:
+                return None
+            hour = hour % 12 + 12 * (half == "p")
+        t = dt.datetime(y, mo, d, hour, int(m.group(5)), int(m.group(6) or 0))
         zone = m.group(7)
         if zone:
             if zone.upper() != "Z":
@@ -294,17 +301,33 @@ def parse_date(s, order=None):
     return got[0] if got else None
 
 
-def file_order(kind, values, checks):
-    """Day-first or month-first, decided once per file from the slash dates in all its date columns that can only
-    be read one way. A file with both kinds is refused: no reading of its other dates can be trusted."""
-    o = date_order(values)
-    if o == "mixed":
-        raise BadInput(f"{kind}: slash dates written both day-first and month-first (for example 25/01 and 01/25); "
-                       "export the dates as YYYY-MM-DD")
-    if any(DMY.match(v or "") for v in values):
-        checks["date_order"][kind] = {"dmy": "day-first (slash dates)", "mdy": "month-first (slash dates)"}.get(
-            o, "month-first (assumed: no slash date shows the order)")
-    return o
+NAMED = {"dmy": "day-first", "mdy": "month-first"}
+
+
+def file_order(kind, rows, cols, checks, cfg, others=None):
+    """Day-first or month-first, decided once per file from every date column in it, else from the run's other files
+    (others), else month first (date_order.py has the rule). When nothing settles it and more than 5% of the rows have a
+    date with two readings, the opportunities file stops the run, because every number here rests on its dates. Another
+    file is set aside (None): what needs it is not assessed, the rest of the run goes on."""
+    c = dates_rule.settle(rows, dates_rule.check(rows, cols, kind, cfg.get("date_order") or "auto", others=others))
+    if c["withhold"] and kind == "opportunities":
+        raise BadInput(f"not assessed: {c['note']}")
+    if c["withhold"]:
+        c["note"] += f" Until then the {kind} file is set aside, and what needs it is not assessed."
+        checks.setdefault("set_aside", []).append(kind)
+    if c["basis"] != "none":
+        checks["date_order"][kind] = {
+            "majority": {"dmy": "day-first (slash dates)", "mdy": "month-first (slash dates)"}.get(c["order"]),
+            "stated": {"dmy": "day-first (date_order)", "mdy": "month-first (date_order)"}.get(c["order"]),
+            "other files": f"{NAMED[c['order']]} (as in {', '.join(c['from_files'])})", "columns": "each column its own way",
+            "assumed": "month-first (assumed: no slash date shows the order)",
+            "undecided": "can't be decided" + (": set aside" if c["withhold"] else ", month-first assumed")}[c["basis"]]
+        checks.setdefault("date_check", []).append(dates_rule.public(c))
+        checks.setdefault("_dates", []).append(c)
+        notes = [x["note"] for x in dates_rule.first(checks["_dates"])]       # guesses on top
+        if notes:
+            checks["date_notes"] = notes
+    return None if c["withhold"] else c["order"]
 
 
 def read_table(path, kind, labels, checks, strict=True):
@@ -378,6 +401,8 @@ def load_config(path):
     for k in ("excluded_words", "unqualified_words"):
         if not isinstance(cfg[k], list) or not all(isinstance(w, str) for w in cfg[k]):
             raise BadInput(f"config: {k} must be a list of words")
+    if dates_rule.problem(cfg["date_order"]):
+        raise BadInput("config: " + dates_rule.problem(cfg["date_order"]))
     if cfg["acceptance_stage"] is not None and not isinstance(cfg["acceptance_stage"], str):
         raise BadInput("config: acceptance_stage must be a stage name")
     if cfg["stage_order"] is not None and (not isinstance(cfg["stage_order"], list) or not cfg["stage_order"]):
@@ -519,7 +544,21 @@ def load(args, cfg, labels):
     checks["rows"]["opportunities"] = len(rows)
     if not rows:
         raise BadInput("opportunities: no rows")
-    o_order = file_order("opportunities", [r.get(f, "") for r in rows for f in ("created", "close")], checks)
+    hist_rows, act_rows, role_rows, u_rows = [], [], [], []
+    if args.stage_history:
+        hist_rows, _ = read_table(args.stage_history, "stage_history", labels, checks)
+        checks["rows"]["stage_history"] = len(hist_rows)
+    if args.activities:
+        act_rows, achosen = read_table(args.activities, "activities", labels, checks)
+        checks["rows"]["activities"] = len(act_rows)
+    if args.contact_roles:
+        role_rows, _ = read_table(args.contact_roles, "contact_roles", labels, checks)
+        checks["rows"]["contact_roles"] = len(role_rows)
+    if getattr(args, "usage", None):
+        u_rows, _ = read_table(args.usage, "usage", labels, checks)
+        checks["rows"]["usage"] = len(u_rows)
+    others = dates_rule.agreed({"opportunities": rows, "stage_history": hist_rows, "activities": act_rows, "usage": u_rows})
+    o_order = file_order("opportunities", rows, ("created", "close"), checks, cfg, others)
     orders = {"created": o_order, "close": o_order}
     deals, seen = [], set()
     for r in rows:
@@ -551,19 +590,9 @@ def load(args, cfg, labels):
     if not deals:
         raise BadInput("opportunities: no deal with an ID and a readable created date")
     as_of = args.as_of_date
-    hist_rows = []
-    if args.stage_history:
-        hist_rows, _ = read_table(args.stage_history, "stage_history", labels, checks)
-        checks["rows"]["stage_history"] = len(hist_rows)
-    act_rows, role_rows = [], []
-    if args.activities:
-        act_rows, achosen = read_table(args.activities, "activities", labels, checks)
-        checks["rows"]["activities"] = len(act_rows)
-    if args.contact_roles:
-        role_rows, _ = read_table(args.contact_roles, "contact_roles", labels, checks)
-        checks["rows"]["contact_roles"] = len(role_rows)
-    horder = file_order("stage_history", [r.get("entered", "") for r in hist_rows], checks)
-    aorder = file_order("activities", [r.get("date", "") for r in act_rows], checks)
+    horder = file_order("stage_history", hist_rows, ("entered",), checks, cfg, others)
+    aorder = file_order("activities", act_rows, ("date",), checks, cfg, others)
+    hist_rows, act_rows = hist_rows if horder else [], act_rows if aorder else []
     if as_of is None:   # the latest date in the files, so the same files always give the same run
         # events only: an open deal's close date is a plan, not something that happened
         dates = [d["created"] for d in deals] + [d["close"] for d in deals if d["close"] and d["status"] in ("won", "lost")]
@@ -673,9 +702,8 @@ def load(args, cfg, labels):
                                   "contact": r.get("contact", "").strip()})
     usage = []
     if getattr(args, "usage", None):
-        u_rows, _ = read_table(args.usage, "usage", labels, checks)
-        checks["rows"]["usage"] = len(u_rows)
-        uorder = file_order("usage", [r.get("date", "") for r in u_rows], checks)
+        uorder = file_order("usage", u_rows, ("date",), checks, cfg, others)
+        u_rows = u_rows if uorder else []
         usage = [{"account": r.get("account", "").strip(), "date": parse_date(r.get("date"), uorder),
                   "event": r.get("event", "").strip(), "count": parse_amount(r.get("count"))} for r in u_rows]
     roles = defaultdict(dict)
@@ -686,8 +714,8 @@ def load(args, cfg, labels):
     return {"deals": deals, "by_id": by_id, "hist": hist, "order": order, "order_src": order_src, "acts": acts,
             "exclusions": excl,
             "roles": roles, "as_of": as_of, "checks": checks, "timeline_acts": timeline_acts, "usage": usage, "type_known": "type" in chosen,
-            "segment_known": "segment" in chosen, "has_hist": bool(args.stage_history),
-            "has_acts": bool(args.activities), "has_roles": bool(args.contact_roles)}
+            "segment_known": "segment" in chosen, "has_hist": bool(args.stage_history and horder),
+            "has_acts": bool(args.activities and aorder), "has_roles": bool(args.contact_roles)}
 
 
 def apply_exclusions(deals, hist, order, cfg):
@@ -724,12 +752,14 @@ def add_months(day, n):
 
 def closed_window_dates(as_of, quarters, fy_start):
     """(first day, last day, as-of quarter label) of the closed window: the full fiscal quarters before the as-of
-    date's quarter, as revops-pipeline-health-forecast counts them. A fiscal year is named for the calendar year it ends in."""
+    date's quarter, as revops-pipeline-health-forecast counts them. A fiscal
+    year is named for the calendar year it ends in (FY2027-Q4); a calendar year has no FY."""
     start_year = as_of.year if as_of.month >= fy_start else as_of.year - 1
     fy = start_year if fy_start == 1 else start_year + 1
     q = (as_of.month - fy_start) % 12 // 3 + 1
     q_start = add_months(dt.date(start_year, fy_start, 1), 3 * (q - 1))
-    return add_months(q_start, -3 * quarters), q_start - dt.timedelta(days=1), f"{fy}-Q{q}"
+    return add_months(q_start, -3 * quarters), q_start - dt.timedelta(days=1), \
+        f"{'' if fy_start == 1 else 'FY'}{fy}-Q{q}"
 
 
 def effective_window(cfg, as_of):
@@ -927,9 +957,22 @@ TRANS_HEAD = ["from_stage", "to_stage", "kind", "count", "deals", "share", "from
 
 # ---------- per-deal engagement ----------
 
+# Not a conversation although a meeting word is in it: a page visit, a system sync, a file.
+NO_TALK = re.compile(r"\b(web|website|web ?page|page|site page)s? visit|\b(data|crm|calendar|contacts?|system|salesforce|hubspot|accounts?|"
+                     r"email) sync\b|\b(presentation|training|workshop|demo|video) (sent|shared|downloaded|viewed|material\w*|registration)")
+
+
 def comm_kind(t, cfg):
-    """email, call or meeting when the activity type contains one of that kind's words; None otherwise."""
+    """email, call or meeting when the activity type contains one of that kind's words; None otherwise. A phrase
+    ("video call") wins over a single word, and "=teams" matches only the whole type."""
     tt = _text(t)
+    if NO_TALK.search(tt):
+        return None
+    for k in ("email", "call", "meeting"):
+        for w in cfg["comm_types"].get(k, []):
+            if (w.startswith("=") and tt == _text(w[1:])) or \
+                    (" " in _text(w) and re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", tt)):
+                return k
     for k in ("email", "call", "meeting"):
         for w in cfg["comm_types"].get(k, []):
             if re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", tt):
@@ -939,14 +982,90 @@ def comm_kind(t, cfg):
 
 def direction(s):
     t = _text(s)
-    if t.startswith("in"):
+    if re.match(r"(in|inb\w*|incom\w*|received|reply|replied)\b(?! person| progress)", t):
         return "inbound"
-    if t.startswith("out"):
+    if re.match(r"(out|outb\w*|outg\w*|sent)\b", t):
         return "outbound"
     return None
 
 
-def deal_metrics(d, entries, acts, roles, order, cfg, as_of):
+ENGAGED_MEANS = {"scarce": "attended a meeting or replied (inbound); nearly every email and call is marked outbound, so the "
+                           "export may leave replies out, and deals where a reply would change the answer are not assessed",
+                 True: "attended a meeting or replied (inbound); a contact we only emailed or called is touched, not engaged",
+                 False: "any logged activity, because no activity says inbound or outbound; this can run high",
+                 "few": "any logged activity, because too few emails and calls say who wrote to whom, "
+                        "so a missing reply proves nothing; this can run high"}
+NOT_HELD = re.compile(r"cancel|no[ -]?show|declined|invit|reschedul|missed|postponed")
+WAS_NOT = re.compile(r"\b(not|never|didn.?t|wasn.?t|un)( \w+)? ?(attend\w*|held|completed|happen\w*|take place|took place)")
+CRM_EVENT = re.compile(r"^(calendar )?events?\b(?!.*(regist|invit|sign ?up|rsvp))")   # Salesforce's calendar object: they met
+HELD = re.compile(r"\b(attended|held|completed|took place)\b")
+
+
+def meeting_held(activity_type):
+    """A meeting counts unless its type says it didn't happen; "Invited & attended" did."""
+    t = _text(activity_type)
+    return not WAS_NOT.search(t) and bool(HELD.search(t) or not NOT_HELD.search(t))
+
+
+DIRECTION_SHARE, INBOUND_SHARE, INBOUND_MIN = 0.5, 0.05, 10       # [pack default]
+SMALL_INBOUND_SHARE = 0.2                                         # [pack default] a file too small for 10 replies
+
+
+def direction_use(acts, cfg):
+    """Can this export show a reply? "mode" True: yes, it says the direction of more than half of its emails and calls,
+    and replies are a real share of them (at least 5% and 10 of them; in a file too small for 10 at least a fifth).
+    "scarce": most have a direction but replies are missing or too few to trust, so one inbound row must not turn all the
+    other contacts into people who never answered; what a reply could change is not assessed. False: the export doesn't
+    say who wrote to whom, so any activity counts."""
+    said = [(direction(a["direction"]), comm_kind(a["type"], cfg)) for a in acts]
+    sent = [x for x, k in said if k in ("email", "call")]
+    stated, inbound = sum(1 for x in sent if x), sent.count("inbound")
+    real = (inbound >= INBOUND_MIN and inbound >= INBOUND_SHARE * len(sent)) or (
+        inbound > 0 and inbound >= SMALL_INBOUND_SHARE * len(sent))
+    mode = False if stated <= DIRECTION_SHARE * len(sent) else True if real else "scarce"
+    return {"used": mode is True, "mode": {True: "used", "scarce": "too few replies", False: "not stated"}[mode],
+            "emails_and_calls": len(sent), "with_direction": stated,
+            "share_with_direction": round(stated / len(sent), 3) if sent else None, "inbound": inbound,
+            "why": "" if mode is True or not any(x for x, _ in said) else
+            f"{stated} of {len(sent)} emails and calls say inbound or outbound, {inbound} of them inbound"}, mode
+
+
+# Types that are known not to be a meeting, so they are never listed as a type that may be one.
+KNOWN_OTHER = re.compile(r"\b(notes?|tasks?|to ?do|reminder|comment|form|download\w*|page|web|website|click\w*|open(ed|s)?|view\w*|"
+                         r"visit\w*|subscri\w*|regist\w*|invit\w*|sign ?up|rsvp|newsletter|ads?|campaign|import\w*|updated?|status|stage|"
+                         r"sequence|letter|post|gift|notice|mail\w*|webinar|events?|trade ?show|booth|summit|conference|usage|login|"
+                         r"trial|contract|proposal|quote|document|survey|sync)\b")
+MESSAGE = re.compile(r"\b(linked ?in|sms|text|whats ?app|chat|messages?|messaging|slack|social|in ?mail|voice ?mail|dm)\b")
+
+
+def unread_type(t, cfg):
+    """An activity type that may be a meeting in words the settings don't have ("Stammtisch")."""
+    tt = _text(t)
+    return bool(tt) and not comm_kind(t, cfg) and not (KNOWN_OTHER.search(tt) or MESSAGE.search(tt) or NO_TALK.search(tt))
+
+
+def is_engagement(act, kind, by_direction):
+    """Did the buyer take part? The wiki's rule (metrics/stakeholders-per-opportunity.md): the contact attended a
+    meeting or replied. So a meeting that was held, or anything inbound; an email or call we sent only touches them.
+    by_direction False (the export says nowhere who wrote to whom): a reply can't be seen, so any activity counts."""
+    if not by_direction:
+        return True
+    return direction(act["direction"]) == "inbound" or (
+        (kind == "meeting" or CRM_EVENT.match(_text(act["type"]))) and meeting_held(act["type"]))
+
+
+def is_unknown(act, kind, by_direction, cfg=DEFAULTS):
+    """May this contact have taken part, for all the file says? An email, call or message with no direction in a file that
+    gives it for most; one we sent, in a file with too few replies to trust ("scarce"); or a type that may be a meeting."""
+    if not by_direction:
+        return False
+    if kind in ("email", "call") or (kind is None and MESSAGE.search(_text(act["type"]))):
+        way = direction(act["direction"])
+        return way is None or (by_direction == "scarce" and way == "outbound")
+    return unread_type(act["type"], cfg) and meeting_held(act["type"])
+
+
+def deal_metrics(d, entries, acts, roles, order, cfg, as_of, by_direction=True):
     """Every engagement and timing variable for one deal. Activity is already cut to created..close (as-of
     for open deals)."""
     closed = d["status"] in ("won", "lost")
@@ -955,12 +1074,16 @@ def deal_metrics(d, entries, acts, roles, order, cfg, as_of):
     acts = sorted(acts, key=lambda a: (a["date"], a["type"], a["contact"]))
     kinds = [comm_kind(a["type"], cfg) for a in acts]
     comm_days = sorted({a["date"] for a, k in zip(acts, kinds) if k})
-    contacts = {a["contact"] for a in acts if a["contact"]}
+    touched = {a["contact"] for a in acts if a["contact"]}
+    met = [a for a, k in zip(acts, kinds) if a["contact"] and is_engagement(a, k, by_direction)]
+    contacts = {a["contact"] for a in met}
+    maybe = [a for a, k in zip(acts, kinds) if a["contact"] and is_unknown(a, k, by_direction, cfg)]
+    unsure = {a["contact"] for a in maybe} - contacts
     dirs = Counter(direction(a["direction"]) for a in acts)
     gaps = [(b - a).days for a, b in zip(comm_days, comm_days[1:])]
     marks = [d["created"]] + comm_days + [end]
     v = {"life_days": life, "outcome": d["status"],
-         "contacts_engaged": len(contacts), "contacts_with_roles": len(roles),
+         "contacts_engaged": len(contacts), "contacts_touched": len(touched), "contacts_with_roles": len(roles),
          "contacts_engaged_with_role": len(contacts & set(roles)),
          "touchpoints": len(acts), "emails": kinds.count("email"), "calls": kinds.count("call"),
          "meetings": kinds.count("meeting"), "communications": sum(1 for k in kinds if k),
@@ -1002,17 +1125,31 @@ def deal_metrics(d, entries, acts, roles, order, cfg, as_of):
               "median_days_between_stage_changes": median(changes),
               "median_days_last_comm_to_stage_change": median(to_change),
               "max_days_last_comm_to_stage_change": max(to_change) if to_change else None})
-    v.update(decision_makers(d, path, acts, roles, order, cfg, end, len(contacts), seq[-1] if seq else d["stage"]))
+    now = seq[-1] if seq else d["stage"]
+    dm = decision_makers(d, path, met, roles, order, cfg, end, len(contacts), now)
+    if unsure:      # what an unmarked email or call could change can't be told
+        most = decision_makers(d, path, met + maybe, roles, order, cfg, end, len(contacts | unsure), now)
+        dm = {k: x if x == most[k] else None for k, x in dm.items()}
+    v.update(dm)
+    only_unknown = bool(unsure) and (by_direction == "scarce" or (not contacts and unsure == touched))
+    v["engagement_unknown_contacts"] = len(unsure)
+    v["early_dm_open"] = bool(unsure) and dm["dm_engaged_by_stage2"] is None and most["dm_engaged_by_stage2"] is not None
+    v["engagement_not_assessed"] = [k for k, x in (("contacts engaged", only_unknown), (
+        "single-threaded", unsure and dm["single_threaded"] is None and now in idx and
+        late_index(order, cfg) is not None and idx[now] >= late_index(order, cfg))) if x]
+    if only_unknown:
+        v["contacts_engaged"] = v["contacts_engaged_with_role"] = None
     n = cfg["early_window_days"]
     v["in_early_window"] = life >= n
     if life >= n:
         stop = d["created"] + dt.timedelta(days=n)
         w = [(a, k) for a, k in zip(acts, kinds) if a["date"] < stop]
-        v.update({"window_contacts_engaged": len({a["contact"] for a, _ in w if a["contact"]}),
+        v.update({"window_contacts_engaged": None if only_unknown else len({a["contact"] for a in met if a["date"] < stop}),
+                  "window_contacts_touched": len({a["contact"] for a, _ in w if a["contact"]}),
                   "window_communications": sum(1 for _, k in w if k),
                   "window_meetings": sum(1 for _, k in w if k == "meeting"), "window_touchpoints": len(w)})
     else:
-        v.update({"window_contacts_engaged": None, "window_communications": None, "window_meetings": None,
+        v.update({"window_contacts_engaged": None, "window_contacts_touched": None, "window_communications": None, "window_meetings": None,
                   "window_touchpoints": None})
     return v
 
@@ -1029,8 +1166,19 @@ def late_index(order, cfg):
     return len(order) // 2 if order else None
 
 
-def decision_makers(d, path, acts, roles, order, cfg, end, n_contacts, current):
-    """dm_engaged: a contact whose role reads as a decision-maker had an activity; dm_engaged_by_stage2: before the
+def unknown_lines(na):
+    """The deals where an email, call or type the file doesn't explain could change the answer."""
+    out = []
+    for what, ids in na.items():
+        if ids:
+            out += [f"Not assessed, {what}: {len(ids)} deal{'s' * (len(ids) != 1)} where emails or calls with no "
+                    "reply on record, or activity types that may be meetings, could change the answer: " + ", ".join(ids[:20]) + (" and more" if len(ids) > 20 else "") + ".", ""]
+    return out
+
+
+def decision_makers(d, path, met, roles, order, cfg, end, n_contacts, current):
+    """met: the activities a contact took part in (is_engagement).
+    dm_engaged: a contact whose role reads as a decision-maker attended or replied; dm_engaged_by_stage2: before the
     deal entered its third stage (end of stage 2, the cut in the wiki's early decision-maker rate);
     single_threaded: at or past the first late stage with one engaged contact or fewer, or no engaged
     decision-maker. None when it can't be told (no contact roles, or not at a late stage yet)."""
@@ -1038,7 +1186,7 @@ def decision_makers(d, path, acts, roles, order, cfg, end, n_contacts, current):
     idx = {s: i for i, s in enumerate(order)}
     if roles:
         dms = {c for c, r in roles.items() if is_decision_maker(r, cfg)}
-        dm_days = [a["date"] for a in acts if a["contact"] in dms]
+        dm_days = [a["date"] for a in met if a["contact"] in dms]
         out["dm_engaged"] = bool(dm_days)
         if any(s in idx and idx[s] >= 1 for s, _ in path):   # reached stage 2: the rate's denominator
             stage3 = next((day for s, day in path if s in idx and idx[s] >= 2), None)
@@ -1050,6 +1198,9 @@ def decision_makers(d, path, acts, roles, order, cfg, end, n_contacts, current):
     return out
 
 
+UNKNOWN_SHARE = 0.05    # a rate is given while at most this share of its deals can't be told
+
+
 def single_threading(recs):
     """Open deals at a late stage, and those that are single-threaded; plus the early decision-maker rate and
     win rates with and without one (closed deals that reached stage 2)."""
@@ -1059,29 +1210,38 @@ def single_threading(recs):
     closed = [r for r in reached if r["outcome"] in ("won", "lost")]
     with_dm = [r for r in closed if r["dm_engaged_by_stage2"]]
     without = [r for r in closed if not r["dm_engaged_by_stage2"]]
-    return {"late_open": len(late), "single_threaded": len(st), "ids": st,
+    # leaving out the deals a reply could change biases the rate: only a few may be missing
+    unknown = sum(1 for r in recs if r.get("early_dm_open"))
+    if unknown > UNKNOWN_SHARE * (unknown + len(reached)):
+        reached, with_dm, without = [], [], []
+    return {"early_dm_not_assessed": unknown, "late_open": len(late), "single_threaded": len(st), "ids": st,
             "early_dm_rate": round(sum(1 for r in reached if r["dm_engaged_by_stage2"]) / len(reached), 3)
             if reached else None, "early_dm_n": len(reached),
             "won_with_early_dm": [sum(r["outcome"] == "won" for r in with_dm), len(with_dm)],
             "won_without_early_dm": [sum(r["outcome"] == "won" for r in without), len(without)]}
 
 
-def cycle_lengths(closed, hist, cfg, type_known):
-    """Median days to close for won and for lost deals, overall and by deal type. The clock starts at the entry to
-    the acceptance stage when it is set and the deal has one, else at the created date."""
+def cycle_lengths(closed, hist, cfg, type_known, order=()):
+    """Median days to close for won and for lost deals, overall and by deal type. With an acceptance stage the clock
+    starts when the deal first entered it or a later stage; a deal with no such entry has no acceptance date, so it
+    is left out and counted. Without one the clock starts at the created date."""
     acc = cfg.get("acceptance_stage")
+    order = list(order)
+    accepted = set(order[order.index(acc):]) if acc in order else {acc}
 
     def start(d):
-        if acc:
-            got = [day for s, day in hist.get(d["id"], []) if s == acc]
-            if got:
-                return got[0]
-        return d["created"]
+        if not acc:
+            return d["created"]
+        days = [day for s, day in hist.get(d["id"], []) if s in accepted]
+        return min(days) if days else None
 
     def block(ds):
-        w = [(d["close"] - start(d)).days for d in ds if d["status"] == "won" and d["close"]]
-        lo = [(d["close"] - start(d)).days for d in ds if d["status"] == "lost" and d["close"]]
-        return {"won_median": median(w), "won_n": len(w), "lost_median": median(lo), "lost_n": len(lo)}
+        out = {}
+        for st in ("won", "lost"):
+            mine = [d for d in ds if d["status"] == st and d["close"]]
+            days = [(d["close"] - start(d)).days for d in mine if start(d)]
+            out.update({f"{st}_median": median(days), f"{st}_n": len(days), f"{st}_without_start": len(mine) - len(days)})
+        return out
 
     out = {"start": f"entry to {acc}" if acc else "created date", "all": block(closed), "by_type": {}}
     if type_known:
@@ -1182,6 +1342,10 @@ def engagement_vs_outcome(recs, cfg):
             if not key:
                 continue
             vals = [(r[key], r["outcome"] == "won") for r in pop if r.get(key) is not None]
+            unknown = sum("contacts engaged" in r.get("engagement_not_assessed", ()) for r in pop) if var == "contacts_engaged" else 0
+            if unknown > UNKNOWN_SHARE * len(pop):
+                vals = []
+                verdicts.append({"variable": var, "label": label, "basis": basis, "bands": 0, "verdict": "not assessed"})
             won_v = [x for x, w in vals if w]
             lost_v = [x for x, w in vals if not w]
             medians.append({"variable": var, "basis": basis, "won_median": median(won_v), "won_n": len(won_v),
@@ -1445,14 +1609,14 @@ PATH_HEAD = ["transition", "won_count", "won_n", "won_share", "won_low", "won_hi
              "lost_share", "lost_low", "lost_high", "difference", "p_value", "small_sample"]
 ENG_BASE = ["opportunity_id", "account", "type", "segment", "owner", "amount", "outcome", "created_date", "close_date",
             "life_days", "current_stage", "current_stage_days", "stage_entries", "loops", "skipped_stages",
-            "moves_back", "contacts_engaged", "contacts_with_roles", "contacts_engaged_with_role", "touchpoints",
+            "moves_back", "contacts_engaged", "contacts_touched", "contacts_with_roles", "contacts_engaged_with_role", "touchpoints",
             "emails", "calls", "meetings", "communications", "inbound", "outbound", "median_gap_days",
             "max_gap_days", "longest_silence_days", "days_since_last_comm", "median_days_between_stage_changes",
             "median_days_last_comm_to_stage_change", "max_days_last_comm_to_stage_change", "in_early_window",
             "window_contacts_engaged", "window_communications", "window_meetings", "window_touchpoints",
             "communications_per_week", "touchpoints_per_week", "dm_engaged", "dm_engaged_by_stage2",
-            "single_threaded"]
-ACTIVITY_KEYS = ["contacts_engaged", "contacts_engaged_with_role", "touchpoints", "emails", "calls", "meetings",
+            "single_threaded", "window_contacts_touched", "engagement_unknown_contacts"]
+ACTIVITY_KEYS = ["engagement_unknown_contacts", "contacts_engaged", "contacts_touched", "window_contacts_touched", "contacts_engaged_with_role", "touchpoints", "emails", "calls", "meetings",
                  "communications", "inbound", "outbound", "median_gap_days", "max_gap_days", "longest_silence_days",
                  "days_since_last_comm", "median_days_last_comm_to_stage_change", "max_days_last_comm_to_stage_change",
                  "window_contacts_engaged", "window_communications", "window_meetings", "window_touchpoints",
@@ -1471,12 +1635,17 @@ def run(args, cfg, labels):
     opened = [d for d in scope if d["status"] == "open"]
     not_assessed = []
     if not data["has_hist"]:
-        not_assessed.append("Transitions, conversion, paths and stage stalls: not assessed (no stage history file).")
+        not_assessed.append("Transitions, conversion, paths and stage stalls: not assessed ("
+                            + ("the stage history's dates can't be read, see the data notes" if args.stage_history else
+                               "no stage history file") + ").")
     if not data["type_known"]:
         not_assessed.append("Deal type: not assessed (no type column); conversion by type is left out.")
     if not data["has_acts"]:
         not_assessed.append("Engagement (contacts, communications, gaps) and long silences: not assessed "
-                            "(no activities file).")
+                            + ("(the activities' dates can't be read, see the data notes)." if args.activities else
+                               "(no activities file)."))
+    if "usage" in data["checks"].get("set_aside", []):
+        not_assessed.append("Product usage on the timelines: not assessed (its dates can't be read, see the data notes).")
     if not data["has_roles"]:
         not_assessed.append("Contacts with roles: not assessed (no contact roles file).")
 
@@ -1488,9 +1657,11 @@ def run(args, cfg, labels):
 
     # per-deal engagement
     recs = []
+    way, by_direction = direction_use([a for xs in data["acts"].values() for a in xs], cfg)
+    types_unread = Counter(a["type"] for xs in data["acts"].values() for a in xs if unread_type(a["type"], cfg))
     for d in sorted(scope, key=lambda x: x["id"]):
         v = deal_metrics(d, hist.get(d["id"], []), data["acts"].get(d["id"], []), data["roles"].get(d["id"], {}),
-                         order, cfg, as_of)
+                         order, cfg, as_of, by_direction)
         if not data["has_acts"]:
             v.update({k: None for k in ACTIVITY_KEYS + ["dm_engaged", "dm_engaged_by_stage2", "single_threaded"]})
         if not data["has_roles"]:
@@ -1513,7 +1684,7 @@ def run(args, cfg, labels):
     # stalls
     won_recs = [r for r in recs if r["outcome"] == "won"]
     bench = stall_benchmarks(won_recs, cfg)
-    silence, silence_basis = silence_threshold(won_recs, cfg) if data["has_acts"] else (None, "no activities file")
+    silence, silence_basis = silence_threshold(won_recs, cfg) if data["has_acts"] else (None, "the activities' dates can't be read" if args.activities else "no activities file")
     stalled = stalls([r for r in recs if r["outcome"] == "open"], bench, silence, cfg)
 
     # files
@@ -1579,7 +1750,7 @@ def run(args, cfg, labels):
         "exclusions": data["exclusions"],
         "single_threading": single_threading(recs) if data["has_acts"] else None,
         # from acceptance only: from the created date it is the Deal journeys table already
-        "cycle_length": cycle_lengths(closed, hist, cfg, data["type_known"]) if cfg["acceptance_stage"] else None,
+        "cycle_length": cycle_lengths(closed, hist, cfg, data["type_known"], order) if cfg["acceptance_stage"] else None,
         "stage_order": order, "stage_order_source": data["order_src"],
         "transitions": {"rows": len(trans["matrix"]), "where_deals_die": trans["deaths"], "loops": trans["loops"],
                         "skipped_stages": trans["skips"]},
@@ -1595,6 +1766,11 @@ def run(args, cfg, labels):
             "mostly_skipped": sorted(f"{r['group_by']} {r['group']} at {r['stage']}" for r in conv
                                      if r.get("verdict") == "mostly skipped")},
         "engagement": {"early_window_days": cfg["early_window_days"],
+                       "engaged_means": None if not data["has_acts"] else ENGAGED_MEANS["few" if way["why"] and not by_direction else by_direction],
+                       "direction": way if data["has_acts"] else None,
+                       "types_not_read": dict(sorted(types_unread.items())) if data["has_acts"] else None,
+                       "not_assessed_deals": {w: sorted(r["opportunity_id"] for r in recs if w in r["engagement_not_assessed"])
+                                              for w in ("contacts engaged", "single-threaded")} if data["has_acts"] else None,
                        "window_deals": sum(1 for r in recs if r["outcome"] in ("won", "lost") and r["in_early_window"]),
                        "closed_before_day_n": sum(1 for r in recs if r["outcome"] in ("won", "lost") and not r["in_early_window"]),
                        "verdicts": evo["verdicts"], "medians": evo["medians"], "findings": evo["findings"],
@@ -1610,6 +1786,7 @@ def run(args, cfg, labels):
         "timelines": timelines,
         "not_assessed": not_assessed,
         "data_checks": {"rows": checks["rows"], "columns": checks["columns"], "not_matched": checks["not_matched"],
+                        **{k: checks[k] for k in ("date_check", "date_notes") if checks.get(k)},
                         "dropped": dict(sorted(checks["dropped"].items())),
                         "unrecognised_status": dict(sorted(checks["unrecognised_status"].items())),
                         "date_order": checks["date_order"], "instruction_like": checks["instruction_like"]},
@@ -1742,6 +1919,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
 
     L += ["## Data", ""]
     ch = S["data_checks"]
+    L += [f"- **Dates:** {x}" for x in ch.get("date_notes", [])]
     for k, n in ch["rows"].items():
         cols = ", ".join(f"{h} as {f}" for f, h in ch["columns"].get(k, {}).items())
         L.append(f"- {k}: {n} rows; reads {cols}." + (f" Not used: {', '.join(ch['not_matched'][k])}."
@@ -1811,7 +1989,15 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               f"({E['window_deals']} deals; {E['closed_before_day_n']} closed sooner and are left out). Activity after "
               "the close date is never counted. Only this window can give a finding: over the full deal life, deals that "
               "stay open longer collect more of everything, so full-life and per-week numbers are shown for contrast "
-              "only. Association, not cause. Bands with n under " + str(small) + " are not judged.", "",
+              "only. Association, not cause. Bands with n under " + str(small) + " are not judged. "
+              f"Contacts engaged: {E['engaged_means']}."
+              + (f" ({E['direction']['why']}.)" if E["direction"]["why"] else ""), "",
+              *(["Activity types not read as an email, call or meeting: " +
+                 ", ".join(f"{t} ({n})" for t, n in sorted(E["types_not_read"].items(), key=lambda x: (-x[1], x[0]))[:20]) +
+                 ". If one is a meeting, add it to the meeting types in the config.", ""] if E["types_not_read"] else []),
+              *unknown_lines(E["not_assessed_deals"]),
+              *(["Contacts engaged against win rate: not assessed, because too many closed deals are on that list.", ""]
+                if any(v["verdict"] == "not assessed" for v in E["verdicts"]) else []),
               "| Variable | Basis | Band | Win rate | Verdict |", "|---|---|---|---|---|"]
         for r in evo["rows"]:
             L.append(f"| {VAR_TEXT[r['variable']]} | {r['basis']} | {r['band']} | "
@@ -1837,21 +2023,26 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               "Per deal: `deal_engagement.csv`.", ""]
 
     st = S["single_threading"]
-    if st and (st["late_open"] or st["early_dm_rate"] is not None):
+    if st and (st["late_open"] or st["early_dm_rate"] is not None or st["early_dm_not_assessed"]):
         L += ["## Decision-makers and single-threaded deals", "",
               "Scope: open deals at a late stage at the as-of date; the decision-maker rate over deals in scope that "
-              "reached stage 2. Engaged = any logged activity with the contact, so it can run high.", ""]
+              f"reached stage 2. Engaged: {S['engagement']['engaged_means']}.", ""]
         if st["late_open"]:
             L.append(f"- {st['single_threaded']} of {st['late_open']} open late-stage deals are single-threaded (one "
                      "engaged contact or fewer, or no engaged decision-maker)"
                      + (": " + ", ".join(st["ids"][:10]) + (" and more (see the deal engagement file)"
                                                              if len(st["ids"]) > 10 else "")
-                        + ". Ask who signs and when the rep last spoke to them." if st["ids"] else "."))
+                        + ". Ask who signs and when they last met us or replied." if st["ids"] else "."))
         if st["early_dm_rate"] is not None:
             w, wo = st["won_with_early_dm"], st["won_without_early_dm"]
             L.append(f"- A decision-maker was engaged by the end of stage 2 on {st['early_dm_rate']:.0%} of "
                      f"{st['early_dm_n']} deals that reached it. Closed deals won {rate_txt(w[0], w[1], small)} with "
-                     f"one and {rate_txt(wo[0], wo[1], small)} without. Association, not cause.")
+                     f"one and {rate_txt(wo[0], wo[1], small)} without. Association, not cause."
+                     + (f" {st['early_dm_not_assessed']} more deal{'s are' if st['early_dm_not_assessed'] > 1 else ' is'} left out: "
+                        "a reply or meeting the file doesn't show could change the answer." if st["early_dm_not_assessed"] else ""))
+        elif st["early_dm_not_assessed"]:
+            L.append(f"- Early decision-maker rate: not assessed. On {st['early_dm_not_assessed']} deals that reached stage 2, "
+                     "a reply or meeting the file doesn't show could change the answer.")
         L.append("")
 
     if pmeta:
@@ -1923,6 +2114,9 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
                 return (f"won {num(b['won_median'])} days (n={b['won_n']}), lost {num(b['lost_median'])} days "
                         f"(n={b['lost_n']})")
             L += ["", f"From the {cl['start']} (the acceptance stage) to close, closed deals only: {cyc_txt(cl['all'])}."
+                  + (f" {cl['all']['won_without_start'] + cl['all']['lost_without_start']} closed deals never entered it "
+                     "or a later stage and are left out." if cl["all"]["won_without_start"] + cl["all"]["lost_without_start"]
+                     else "")
                   + ("".join(f" {t}: {cyc_txt(b)}." for t, b in cl["by_type"].items()) if len(cl["by_type"]) > 1 else "")]
     tls = S.get("timelines")
     if tls:
@@ -1987,7 +2181,11 @@ def prep(args):
                           ". Confirm these are the types to compare.")
     if args.stage_history:
         hrows, _ = read_table(args.stage_history, "stage_history", labels, checks, strict=False)
-        order_dates = date_order([r.get("entered", "") for r in hrows])
+        c = dates_rule.settle(hrows, dates_rule.check(hrows, ("entered",), "stage_history", cfg["date_order"],
+                                                      others=dates_rule.agreed({"opportunities": opps, "stage_history": hrows})))
+        order_dates = c["order"]
+        if c["note"]:
+            to_confirm.append(c["note"])
         hist = defaultdict(list)
         for r in hrows:
             day = parse_date(r.get("entered"), order_dates)

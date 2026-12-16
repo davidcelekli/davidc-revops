@@ -4,6 +4,7 @@
 
 ## Data check
 
+
 | File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |
 |---|---|---|---|---|
 | customers | 140 | 0 | 0 | none |
@@ -18,6 +19,21 @@
 - Reasons not in the reason map, treated as unknown (weight 0.2 [pack default]): "Other" (8). To fix: give each one a group in your reason map, then score again.
 - No currency stated (no currency column, currency sign or currency given for the run): amounts are shown with $.
 - 140 won deals, at or above the 30 won deals [vendor: Clay] needed to trust the weights.
+
+## Are the ICP's fields in the data?
+
+Share of accounts (customers and prospects) with the field blank. A model can only use what is filled in.
+
+| Field | All accounts | Customers | Prospects | Created last quarter |
+|---|---|---|---|---|
+| size | 0% (0 of 340) | 0% (0 of 140) | 0% (0 of 200) | not assessed |
+| industry | 0% (0 of 340) | 0% (0 of 140) | 0% (0 of 200) | not assessed |
+| website domain | 0% (0 of 340) | 0% (0 of 140) | 0% (0 of 200) | not assessed |
+| domain measure | not assessed | not assessed | not assessed | not assessed |
+
+Accounts created last quarter: not assessed (no account created date in the files). That is the check that shows whether new accounts come in complete.
+
+Domain measure: none named: add the measure your ICP depends on (such as clients managed) as an extra attribute.
 
 ## The ICP: attributes that separate good from poor fits
 

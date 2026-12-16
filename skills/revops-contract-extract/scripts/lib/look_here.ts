@@ -19,6 +19,7 @@ const FREE = /\b(?:free|waiv\w*|no charge|without charge|nothing to pay|not (?:b
 const DAYS = /\b(?:days?|weeks?|months?|fortnight)\b/i;
 
 const CUES: Record<string, (text: string, has: { date: boolean; money: boolean; duration: boolean }) => boolean> = {
+  order_date: (t, has) => has.date && /\b(?:sign(?:ed|ature)?|order(?:ed)?|dated?|placed|executed|made)\b/i.test(t),
   start_date: (t, has) => has.date || (/\b(?:start|begin|commenc|go(?:es)?[- ]live|effective)/i.test(t) && /\b(?:on|upon|when|once|from|after|date)\b/i.test(t)),
   end_date: (_, has) => has.date,
   term_length: (_, has) => has.duration,

@@ -7,6 +7,7 @@ import { array, bool, date, decimal, fail, InputError, integer, KEY, object, VAL
 import { decimalText, parseDecimal, TOTAL_DIGITS } from "./money.ts";
 import { readSections } from "./sections.ts";
 import { FREQUENCIES, readBilling, TIMINGS } from "./billing.ts";
+import { BLANK_KINDS } from "./wording.ts";
 
 /**
  * Reading the catalogue, the pricing rules and a quote, from CSV or JSON. The catalogue and the rules are CSV so RevOps
@@ -35,7 +36,7 @@ function rowsOf(path: string, what: string): { header: string[] | null; rows: Re
   return csvObjects(raw);
 }
 
-export const PRODUCT_COLUMNS = ["sku", "name", "family", "description", "list_price", "unit", "billing", "active", "currency", "cost"] as const;
+export const PRODUCT_COLUMNS = ["sku", "name", "family", "description", "list_price", "unit", "billing", "active", "currency", "cost", "free_item"] as const;
 export const RULE_COLUMNS = ["name", "kind", "skus", "families", "priority", "active", "starts_on", "ends_on", "config"] as const;
 const BILLING = ["recurring", "one_time", "usage"] as const;
 const cellText = (value: unknown) => (value === undefined || value === null ? "" : typeof value === "string" ? value.trim() : String(value));
@@ -67,6 +68,7 @@ export function readProductRow(raw: Record<string, unknown>, where: string): Pro
     active: bool(raw["active"], `${where} active`, true),
     currency: currency === "" ? null : text(currency, `${where} currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code" }),
     ...(cost === "" ? {} : { cost: decimal(cost, `${where} cost`, { min: 0n }) }),
+    ...(bool(raw["free_item"], `${where} free_item`, false) ? { free_item: true as const } : {}),
   };
 }
 
@@ -166,6 +168,17 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
       const raw = object(value, path, ["min_percent", "approver"]);
       return { min_percent: pct(raw["min_percent"], `${path}.min_percent`), ...approverOf(raw) };
     }
+    case "legal_wording": {
+      const raw = object(value, path, ["approver", "special_terms_approver", "custom_lines_approver", "approved_templates", "standard_values"]);
+      const one = (given: unknown, where: string) => text(given, where, { min: 1, max: 100 });
+      const each = <T>(given: unknown, where: string, read: (item: unknown, at: string) => T) => Object.fromEntries(Object.entries(object(given, where)).map(([key, item]) => [key, read(item, `${where}.${key}`)]));
+      const titles = (key: "approver" | "special_terms_approver" | "custom_lines_approver") => (raw[key] === undefined ? {} : { [key]: Array.isArray(raw[key]) ? array(raw[key], `${path}.${key}`, 1, 10).map((item, index) => one(item, `${path}.${key}[${index + 1}]`)) : [one(raw[key], `${path}.${key}`)] });
+      return {
+        ...titles("approver"), ...titles("special_terms_approver"), ...titles("custom_lines_approver"),
+        ...(raw["approved_templates"] === undefined ? {} : { approved_templates: each(raw["approved_templates"], `${path}.approved_templates`, (item, at) => array(item, at, 0, 50).map((hash, index) => text(hash, `${at}[${index + 1}]`, { pattern: /^[0-9a-f]{64}$/, hint: "must be the 64-character wording_hash template.ts show prints" }))) }),
+        ...(raw["standard_values"] === undefined ? {} : { standard_values: each(raw["standard_values"], `${path}.standard_values`, (item, at) => (typeof item === "string" ? oneOf(item, at, BLANK_KINDS) : array(item, at, 1, 100).map((value, index) => text(value, `${at}[${index + 1}]`, { min: 1, max: 4000 })))) }),
+      };
+    }
     case "payment_terms": {
       const raw = object(value, path, ["max_net_days", "frequencies", "timing", "approver"]);
       const out = {
@@ -193,8 +206,9 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
       return { min_months: integer(raw["min_months"], `${path}.min_months`, 1, 120), discount_percent: pct(raw["discount_percent"], `${path}.discount_percent`), ...whenOf(raw) };
     }
     case "bundle": {
-      const raw = object(value, path, ["skus", "discount_percent", "includes"]);
+      const raw = object(value, path, ["skus", "discount_percent", "includes", "min_quantity"]);
       return {
+        ...(raw["min_quantity"] === undefined ? {} : { min_quantity: decimal(raw["min_quantity"], `${path}.min_quantity`, { min: 0n }) }),
         skus: array(raw["skus"], `${path}.skus`, 2, 20).map((one, index) => sku(one, `${path}.skus[${index + 1}]`)),
         discount_percent: raw["discount_percent"] === undefined ? "0" : pct(raw["discount_percent"], `${path}.discount_percent`),
         includes: raw["includes"] === undefined ? [] : array(raw["includes"], `${path}.includes`, 0, 20).map((one, index) => item(one, `${path}.includes[${index + 1}]`)),
@@ -241,7 +255,12 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
   }
 }
 
-export interface RuleProblem { row: number; name: string; kind: string; reason: string }
+/** `inactive`: the row says it is switched off, so nobody relies on it. */
+export interface RuleProblem { row: number; name: string; kind: string; reason: string; inactive?: true }
+/** The kinds that send a quote to an approver. */
+const APPROVES: ReadonlySet<string> = new Set<RuleKind>(["discount_limit", "margin_floor", "payment_terms", "legal_wording"]);
+/** Does a row that does not read hold quotes back? One that asks for approval does, and so does one whose kind is unknown: it may be one. */
+export const holdsBack = (problem: RuleProblem): boolean => problem.inactive !== true && (APPROVES.has(problem.kind) || !(RULE_KINDS as readonly string[]).includes(problem.kind));
 export interface RuleSet { rules: Rule[]; rows: { row: number; rule: Rule }[]; problems: RuleProblem[] }
 
 /** One rule row (CSV cells or a JSON object), checked and its settings read for its kind; throws an InputError naming `where`. */
@@ -291,7 +310,7 @@ export function readRules(path: string): RuleSet {
       kept.push({ row, rule });
     } catch (thrown) {
       if (!(thrown instanceof InputError)) throw thrown;
-      problems.push({ row, name, kind: cellText(raw["kind"]), reason: thrown.message });
+      problems.push({ row, name, kind: cellText(raw["kind"]), reason: thrown.message, ...(/^(?:false|no|0|n)$/i.test(cellText(raw["active"])) ? { inactive: true as const } : {}) });
     }
   });
   return { rules, rows: kept, problems };
@@ -326,9 +345,10 @@ export function readLine(value: unknown, path: string, partial = false): Partial
   if (unused !== undefined) out.unused_commitment = unused;
   if (raw["starts_on"] !== undefined) out.starts_on = date(raw["starts_on"], `${path}.starts_on`);
   if (raw["upgrade_from"] !== undefined) {
-    const up = object(raw["upgrade_from"], `${path}.upgrade_from`, ["sku", "quantity", "remaining_months"]);
+    const up = object(raw["upgrade_from"], `${path}.upgrade_from`, ["sku", "quantity", "remaining_months", "unit_price"]);
     const quantity = optionalDecimal(up["quantity"], `${path}.upgrade_from.quantity`, { min: 0n });
-    out.upgrade_from = { sku: text(up["sku"], `${path}.upgrade_from.sku`, { min: 1, max: 60 }), ...(quantity === undefined ? {} : { quantity }), remaining_months: integer(up["remaining_months"], `${path}.upgrade_from.remaining_months`, 0, 120) };
+    const paid = optionalDecimal(up["unit_price"], `${path}.upgrade_from.unit_price`, { min: 0n });
+    out.upgrade_from = { ...(paid === undefined ? {} : { unit_price: paid }), sku: text(up["sku"], `${path}.upgrade_from.sku`, { min: 1, max: 60 }), ...(quantity === undefined ? {} : { quantity }), remaining_months: integer(up["remaining_months"], `${path}.upgrade_from.remaining_months`, 0, 120) };
   }
   return out;
 }
@@ -350,12 +370,13 @@ export const SIGNATORY = (value: unknown, path: string): Signatory => {
   };
 };
 
-const QUOTE_KEYS = ["template", "currency", "term_months", "start_on", "years", "lines", "customer", "values", "special_terms", "sections", "approved", "signatories", "name", "renewal_uplift_percent", "opportunity_id", "opportunity_stage", "billing", "proration", "owned_skus"] as const;
+const QUOTE_KEYS = ["template", "currency", "term_months", "start_on", "years", "lines", "customer", "values", "special_terms", "sections", "approved", "approved_free_text", "signatories", "name", "renewal_uplift_percent", "opportunity_id", "opportunity_stage", "billing", "proration", "owned_skus"] as const;
 
 /** A quote from its JSON: years of lines, or `lines` for one year per twelve months of the term. */
 export function readQuote(value: unknown, path = "quote"): Quote {
   const raw = object(value, path, QUOTE_KEYS);
-  const term_months = raw["term_months"] === undefined ? 12 : integer(raw["term_months"], `${path}.term_months`, 1, 120);
+  // Never assumed, like the currency: twelve months nobody asked for is a commitment.
+  const term_months = raw["term_months"] === undefined || raw["term_months"] === null || raw["term_months"] === "" ? fail(`${path}.term_months`, "is missing; give the term in months, such as 12 (none is assumed)") : integer(raw["term_months"], `${path}.term_months`, 1, 120);
   let years: QuoteYear[];
   const lineList = (one: unknown, where: string) => array(one, where, 0, 50).map((line, index) => readLine(line, `${where}[${index + 1}]`) as QuoteLine);
   if (raw["years"] !== undefined) {
@@ -380,9 +401,16 @@ export function readQuote(value: unknown, path = "quote"): Quote {
     if (keys.has(year.key)) fail(`${path}.years`, `the key ${year.key} is used twice`);
     keys.add(year.key);
   }
+  // An approval names its year by the label, so two years may not share one.
+  const labels = new Set<string>();
+  for (const year of years) {
+    const label = year.label.trim().replace(/\s+/g, " ").toLowerCase();
+    if (labels.has(label)) fail(`${path}.years`, `the label "${year.label}" is used twice; an approval names its year by the label, so each needs its own`);
+    labels.add(label);
+  }
   const approved: Approved[] = raw["approved"] === undefined ? [] : array(raw["approved"], `${path}.approved`, 0, 200).map((one, index) => {
     const where = `${path}.approved[${index + 1}]`;
-    const entry = object(one, where, ["year", "sku", "discount_percent", "by", "role", "at", "expires_on", "quote_hash", "requested_at", "decided_at"]);
+    const entry = object(one, where, ["year", "sku", "discount_percent", "by", "role", "roles", "at", "expires_on", "quote_hash", "wording_hash", "free_text_hash", "terms_hash", "requested_at", "decided_at"]);
     const role = optionalText(entry["role"], `${where}.role`, { max: 200 });
     const at = entry["at"] === undefined ? undefined : date(entry["at"], `${where}.at`);
     const expires_on = entry["expires_on"] === undefined ? undefined : date(entry["expires_on"], `${where}.expires_on`);
@@ -395,9 +423,11 @@ export function readQuote(value: unknown, path = "quote"): Quote {
     const requested_at = stamp("requested_at");
     const decided_at = stamp("decided_at");
     const quote_hash = entry["quote_hash"] === undefined ? undefined : text(entry["quote_hash"], `${where}.quote_hash`, { pattern: /^[0-9a-fA-F]{64}$/, hint: "must be the 64-character quote_hash price.ts prints" }).toLowerCase();
+    const terms_hash = entry["terms_hash"] === undefined ? undefined : text(entry["terms_hash"], `${where}.terms_hash`, { pattern: /^[0-9a-fA-F]{64}$/, hint: "must be the 64-character terms_hash price.ts prints" }).toLowerCase();
+    const wording_hash = entry["wording_hash"] === undefined ? undefined : text(entry["wording_hash"], `${where}.wording_hash`, { pattern: /^[0-9a-fA-F]{64}$/, hint: "must be the 64-character wording_hash price.ts prints" }).toLowerCase();
     return {
       year: text(entry["year"], `${where}.year`, { min: 1 }), sku: text(entry["sku"], `${where}.sku`, { min: 1 }), discount_percent: decimalText(parseDecimal(decimal(entry["discount_percent"], `${where}.discount_percent`, { min: 0n, max: 100n }))!), by: text(entry["by"], `${where}.by`, { min: 1, max: 200 }),
-      ...(role === undefined ? {} : { role }), ...(at === undefined ? {} : { at }), ...(expires_on === undefined ? {} : { expires_on }), ...(quote_hash === undefined ? {} : { quote_hash }),
+      ...(role === undefined ? {} : { role }), ...(entry["roles"] === undefined ? {} : { roles: array(entry["roles"], `${where}.roles`, 1, 5).map((item, at) => text(item, `${where}.roles[${at + 1}]`, { min: 1, max: 200 })) }), ...(at === undefined ? {} : { at }), ...(expires_on === undefined ? {} : { expires_on }), ...(quote_hash === undefined ? {} : { quote_hash }), ...(wording_hash === undefined ? {} : { wording_hash }), ...(entry["free_text_hash"] === undefined ? {} : { free_text_hash: text(entry["free_text_hash"], `${where}.free_text_hash`, { pattern: /^[0-9a-fA-F]{32}$/, hint: "must be the 32-character free_text_hash price.ts prints" }).toLowerCase() }), ...(terms_hash === undefined ? {} : { terms_hash }),
       ...(requested_at === undefined ? {} : { requested_at }), ...(decided_at === undefined ? {} : { decided_at }),
     };
   });
@@ -409,7 +439,8 @@ export function readQuote(value: unknown, path = "quote"): Quote {
   }
   return {
     template: raw["template"] === undefined ? "order_form" : text(raw["template"], `${path}.template`, { min: 1, max: 200 }),
-    currency: raw["currency"] === undefined ? "USD" : text(raw["currency"], `${path}.currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code such as USD" }),
+    // Never assumed: a seller with several currencies would send the wrong one without a word.
+    currency: raw["currency"] === undefined || raw["currency"] === null || raw["currency"] === "" ? fail(`${path}.currency`, "is missing; give the currency the quote is priced in, such as \"USD\" (none is assumed)") : text(raw["currency"], `${path}.currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code such as USD" }),
     term_months,
     start_on: raw["start_on"] === undefined || raw["start_on"] === null ? null : date(raw["start_on"], `${path}.start_on`),
     years,
@@ -418,6 +449,10 @@ export function readQuote(value: unknown, path = "quote"): Quote {
     special_terms: raw["special_terms"] === undefined ? [] : array(raw["special_terms"], `${path}.special_terms`, 0, 30).map((one, index) => SPECIAL_TERM(one, `${path}.special_terms[${index + 1}]`)),
     sections: raw["sections"] === undefined || raw["sections"] === null ? null : readSections(raw["sections"], `${path}.sections`),
     approved, signatories,
+    ...(raw["approved_free_text"] === undefined ? {} : { approved_free_text: array(raw["approved_free_text"], `${path}.approved_free_text`, 0, 1000).map((one, index) => {
+      const item = object(one, `${path}.approved_free_text[${index + 1}]`, ["where", "text"]);
+      return { where: text(item["where"], `${path}.approved_free_text[${index + 1}].where`, { max: 1000 }), text: text(item["text"], `${path}.approved_free_text[${index + 1}].text`, { max: 20_000 }) };
+    }) }),
     ...(raw["renewal_uplift_percent"] === undefined ? {} : { renewal_uplift_percent: decimal(raw["renewal_uplift_percent"], `${path}.renewal_uplift_percent`, { min: 0n, max: 100n }) }),
     ...(raw["name"] === undefined ? {} : { name: text(raw["name"], `${path}.name`, { min: 1, max: 300 }) }),
     ...(raw["opportunity_id"] === undefined ? {} : { opportunity_id: text(raw["opportunity_id"], `${path}.opportunity_id`, { min: 1, max: 200 }) }),

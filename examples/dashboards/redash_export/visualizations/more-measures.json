@@ -1,0 +1,38 @@
+{
+  "query": "more-measures",
+  "name": "Open deals pushed to a later period: 5.8%",
+  "description": "Definitions are in the skill's method notes.",
+  "type": "TABLE",
+  "options": {
+    "itemsPerPage": 25,
+    "columns": [
+      {
+        "name": "measure",
+        "title": "measure",
+        "visible": true,
+        "order": 0,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "value",
+        "title": "value",
+        "visible": true,
+        "order": 1,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "basis",
+        "title": "basis",
+        "visible": true,
+        "order": 2,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      }
+    ]
+  }
+}

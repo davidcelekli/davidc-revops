@@ -483,6 +483,17 @@ class Edges(Base):
         self.assertEqual(qc.money_currency("C$5,000"), "CAD")
         self.assertIsNone(qc.money_currency("$5,000"))
 
+    def test_hubspot_stored_types_count_like_their_labels(self):
+        self.assertEqual([qc.booking_type(x) for x in ("newbusiness", "existingbusiness", "Existing Business", "renewal",
+                                                       "Existing business - renewal")],
+                         ["new", "expansion", "expansion", "renewal", "renewal"])
+        self.assertIsNone(qc.booking_type("businessreview"))
+        roster = [{"rep": "Ida", "role": "AE", "start_date": "2024-01-01", "quota": "100000", "ote": "100000", "currency": "USD"}]
+        rows = [{"deal_id": f"B{i}", "rep": "Ida", "close_date": "2026-05-04", "amount": "10000", "currency": "USD", "type": t}
+                for i, t in enumerate(("newbusiness", "existingbusiness", "renewal", "misc"))]
+        s = self.go(roster, rows)
+        self.assertEqual(s["inputs"]["bookings"]["unknown_types"], {"misc": 1})
+
     def test_type_and_segment_words(self):
         self.assertEqual([qc.booking_type(x) for x in ("New Business", "Upsell", "Auto-renewal", "Renewal",
                                                        "Contracted step-up", "Self-serve", "Usage overage", "gifts")],
@@ -558,6 +569,20 @@ class Defaults(unittest.TestCase):
         self.assertEqual(qc.DEFAULTS["clawback_days"], [60, 120])
         self.assertEqual(qc.DEFAULTS["double_credit_max"], 0.10)
         self.assertEqual(qc.DEFAULTS["hire_lead_months"], 3)
+
+
+class NotMeasured(Base):
+    def test_no_measured_productivity_is_not_a_capacity_of_zero(self):
+        p = self.go(THREE, None, {"target": 3000000})["plan"]
+        self.assertEqual((p["capacity_net"], p["capacity_coverage"], p["gap"]), (None, None, None))
+        self.assertIn("Utilisation last year: not assessed: no capacity could be measured", self.report)
+        # near miss: with bookings the same team has a capacity
+        self.assertGreater(self.go(THREE, THREE_BOOKED, {"target": 3000000})["plan"]["capacity_net"], 0)
+
+    def test_booking_types(self):
+        self.assertEqual([qc.booking_type(x) for x in ("New product for existing customer", "New Business", "Renewal")],
+                         [qc.booking_type("Expansion"), qc.booking_type("New"), qc.booking_type("renewal")])
+        self.assertNotEqual(qc.booking_type("Expansion"), qc.booking_type("New"))
 
 
 if __name__ == "__main__":

@@ -109,7 +109,19 @@ class Parsing(unittest.TestCase):
         self.assertEqual(p.date("04/03/2026", "close_date"), dt.date(2026, 3, 4))   # whatever the row order
         q = m.Parse()
         q.prescan([{"start_date": "04/03/2026"}, {"start_date": "05/06/2026"}], ["start_date"])
-        self.assertEqual(q.ambiguous, {"start_date"})
+        self.assertEqual((q.checks[0]["basis"], q.checks[0]["dates_affected"]), ("assumed", 2))
+
+    def test_one_odd_date_does_not_flip_a_file(self):
+        def read(*vals):
+            p = m.Parse()
+            p.prescan([{"close_date": v} for v in vals], ["close_date"])
+            return [p.date(v, "close_date") for v in vals], p.mixed_dates()
+        got, mixed = read("31/02/2026", "03/25/2026", "04/05/2026")       # an impossible first row
+        self.assertEqual((got, mixed), ([None, dt.date(2026, 3, 25), dt.date(2026, 4, 5)], []))
+        for vals in (("25/03/2026", "03/25/2026", "03/26/2026", "04/05/2026"), ("03/26/2026", "03/25/2026", "25/03/2026", "04/05/2026")):      # 2 against 1
+            got, mixed = read(*vals)
+            self.assertEqual((got[-1], mixed), (dt.date(2026, 4, 5), ["close_date"]))     # the majority, in any row order
+        self.assertEqual(read("25/03/2026", "26/03/2026", "04/05/2026")[0][-1], dt.date(2026, 5, 4))
 
     def test_lock_values_and_rep_status(self):
         for v in ("yes", "house", "partner", "1", "x"):

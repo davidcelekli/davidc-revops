@@ -1,0 +1,32 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {},
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-482",
+      "quote_sha256": "f114ee0bbc303f3d5ffffda2cae341bc43ccc2158ad85963d638fa8ce1c7f523",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Maja Lindqvist",
+          "email": "maja@example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ravi Anand",
+          "email": "ravi@example.org"
+        }
+      ],
+      "document_sha256": "33f866c9650fc193d416842d5a4f74d3a1df278cd79972cddcba2bf80d74ad5d",
+      "manifest_sha256": "13fc806c644abb3047e5f9695b48a64b2a93f5cd17c5d2147f6f56f779e27a41",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ea966e2075fb75d0402219be107666e666901b6b6a464fb1b0b351214a7d097b"
+    }
+  ]
+}

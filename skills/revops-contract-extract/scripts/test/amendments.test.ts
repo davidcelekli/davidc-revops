@@ -71,7 +71,7 @@ test("payment within N days of invoice or receipt reads as Net N; refunds, dispu
 });
 
 test("a name stops at the next label on the line", () => {
-  assert.equal(findText("Larkmoor Systems Inc. Provider: Fernway Software Ltd.")[0]?.value, "Larkmoor Systems Inc");
+  assert.equal(findText("Larkmoor Systems Inc. Provider: Fernway Software Ltd.")[0]?.value, "Larkmoor Systems Inc.");
   assert.equal(findText("Northwind Analytics Ltd")[0]?.value, "Northwind Analytics Ltd");
   assert.equal(findText("Provider Group Holdings")[0]?.value, "Provider Group Holdings");
 });

@@ -200,6 +200,8 @@ class Sample(unittest.TestCase):
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
         hm = filecmp.dircmp(HM, os.path.join(out, "health_matrix"))
         self.assertEqual((hm.left_only, hm.right_only, hm.diff_files), ([], [], []))
+        sb = filecmp.dircmp(os.path.join(SAMPLE, "health_segments"), os.path.join(out, "health_segments"))
+        self.assertEqual((sb.left_only, sb.right_only, sb.diff_files), ([], [], []))
         for sub in sorted(os.listdir(os.path.join(SAMPLE, "doc_extract"))):
             a, b = (os.path.join(x, "doc_extract", sub, "fields.json") for x in (SAMPLE, out))
             self.assertTrue(filecmp.cmp(a, b, shallow=False), sub)
@@ -265,6 +267,37 @@ class MatrixSample(unittest.TestCase):
                                 f"examples/renewals/health_matrix/{name} is stale: regenerate it (see SKILL.md)")
                 with open(os.path.join(self.out, name), encoding="utf-8") as fh:
                     self.assertNotIn(ROOT, fh.read(), name)
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(EXAMPLES, "health_segments")), "sample data not alongside")
+class SegmentsSample(unittest.TestCase):
+    def test_examples_match_a_fresh_run(self):
+        data, kept = os.path.join(SAMPLE, "health_segments"), os.path.join(EXAMPLES, "health_segments")
+        out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out, True)
+        p = lambda n: os.path.join(data, n)  # noqa: E731
+        code, _ = run("--contracts", p("contracts.csv"), "--arr-movements", p("arr_movements.csv"), "--signals",
+                      p("health_signals.csv"), "--signals-long", p("signals_long.csv"), "--contacts", p("contacts.csv"),
+                      "--profile", p("profile.json"), "--as-of", "2026-12-01", "--out", out)
+        self.assertEqual(code, 0)
+        cmp = filecmp.dircmp(kept, out)
+        self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(EXAMPLES, "customer_checks")), "sample data not alongside")
+class CustomerChecksSample(unittest.TestCase):
+    def test_example_matches_a_fresh_run(self):
+        kept = os.path.join(EXAMPLES, "customer_checks")
+        data = os.path.join(kept, "data")
+        with tempfile.TemporaryDirectory() as out:
+            args = [x for f in ("contracts", "adoption", "activity", "opportunities")
+                    for x in (f"--{f}", os.path.join(data, f"{f}.csv"))]
+            code, res = run(*args, "--as-of", "2026-12-01", "--out", out)
+            self.assertEqual(code, 0, res)
+            for name in ("report.md", "renewals_summary.json", "adoption_depth.csv", "contact_gaps.csv", "churn_reasons.csv"):
+                with self.subTest(name=name):
+                    self.assertTrue(filecmp.cmp(os.path.join(kept, name), os.path.join(out, name), shallow=False),
+                                    f"examples/renewals/customer_checks/{name} is stale: regenerate it (see SKILL.md)")
 
 
 if __name__ == "__main__":

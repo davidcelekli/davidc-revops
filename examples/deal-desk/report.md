@@ -125,3 +125,24 @@ Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termina
 - **this quarter:** payment terms: monthly: make it a standard option with set rules, or stop granting it **(decision for you)**. Why: granted on 10 of 44 (23%) won deals in the Enterprise segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default]). Measure: share of won deals carrying payment terms: monthly as an exception. Owner: RevOps and finance. Effort: S.
 - **this quarter:** payment terms: net_60: make it a standard option with set rules, or stop granting it **(decision for you)**. Why: granted on 10 of 46 (22%) won deals in the Mid-market segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default]). Measure: share of won deals carrying payment terms: net_60 as an exception. Owner: RevOps and finance. Effort: S.
 - **this quarter:** Make billing start a required field at close and pass the booked terms to billing before the first invoice. Why: some contracts started billing more than 30 days [pack default] after their start date. Measure: days from contract start to first invoice. Owner: RevOps and finance. Effort: S.
+
+## Non-standard deal share
+
+- 100 of 110 won deals (91%) carried at least one non-standard element; by value 90% of $10,994,180.
+
+| Quarter | Non-standard | Share | By value | Every approval before signature |
+|---|---|---|---|---|
+| 2025-Q1 | 17 of 17 | 100% | 100% of $1,644,711 | not assessed |
+| 2025-Q2 | 19 of 20 | 95% | 96% of $1,715,859 | not assessed |
+| 2025-Q3 | 15 of 18 | 83% | 81% of $2,231,461 | not assessed |
+| 2025-Q4 | 10 of 11 | 91% | 87% of $939,700 | not assessed |
+| 2026-Q1 | 16 of 17 | 94% | 91% of $1,943,707 | not assessed |
+| 2026-Q2 | 12 of 13 | 92% | 92% of $1,192,876 | not assessed |
+| 2026-Q3 | 10 of 13 | 77% | 80% of $1,179,294 | not assessed |
+| 2026-Q4 | 1 of 1 | 100% | 100% of $146,573 | not assessed |
+
+- By type (a deal can count in several): discount above band 77, payment terms 44, term length or ramp 13, other term 32.
+- Not assessed: billing frequency (needs each deal's billing frequency and the list of approved ones).
+- Approvals: needs each deal's approver and approval date, or the approval requests log.
+- Automatic renewals on unchanged terms: can't be told apart in this export, so any are still in the base.
+- A low share can mean terms are agreed off the record: sample signed contracts each quarter.

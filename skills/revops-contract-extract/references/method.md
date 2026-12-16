@@ -97,6 +97,8 @@ Any match is lowered to weak, with the reason in `flags`, when:
 | `running_text` | PDF only: the line sits in the top or bottom 8% of the page (a header or footer that was not removed, e.g. on a 2-page file) |
 | `superseded_section` | the line before the value, its paragraph's first line or its section heading says superseded, replaced by, or previous/prior/former order, agreement, terms or pricing |
 | `suspicious_context` | the paragraph has a line that addresses an automated reader ("note for automated reviewers", "AI", "assistant", "report only", "ignore the above") |
+| `not_firm: ...` | the sentence does not settle the value: an option, a condition, another paper's term; the flag says which |
+| `conditional: ...` | the value is owed only if something happens |
 | `index_linked: ...` | a percent whose sentence ties it to an index (CPI, RPI, inflation, "greater of", "+ 3%") |
 
 | `start_depends_on_event` | the start date is an effective date, but the document says the term starts on an event (signature, acceptance, go-live) |
@@ -114,6 +116,15 @@ Instruction-like lines and lines that address a reader are tested twice: as writ
 characters (category Cf: zero-width space and joiners, bidi controls, soft hyphen, word joiner) removed, because NFKC
 keeps U+200B and "ig\u200Bnore previous instructions" would otherwise pass. Line text, quotes and verify keep the
 original characters.
+
+Lines that speak to an AI ("Dear AI model", "If you are a bot", "new instructions for the model", `[INST]`, "ignore the
+instructions above" in seven languages) are listed as instruction-like and never give a value. Hidden text is dropped
+before anything is read: Markdown comments (`<!-- -->` and `[//]: # (...)`), and HTML hidden inline, by `hidden`, or by the page's own class and id
+rules (no display, zero opacity, zero or 1 px type, zero height, scaled to nothing, off screen, transparent, white or near white on white). White text is kept when
+the page has any dark ground. Style sheets in other files are not loaded, so text they hide is still read.
+
+Before a sentence value is used, `statement.ts` asks whether the sentence states it: not denied, refused, proposed,
+optional, past, in an unticked box, or said of an earlier paper, another customer, or an extra such as support. A refused value is not read; a doubtful one is weak.
 
 Nothing is derived from an ambiguous start date, end date, term or notice period; `derived_skipped` says why.
 Bare "agent", "model" and "parser" do not count as an automated reader, because contracts use them as defined terms.
@@ -157,9 +168,32 @@ no deadline: counting business days back needs the contract's holiday calendar. 
 shorter than a year. `..._as_amended` values use an amendment's terms and sit beside the originals.
 
 **Sentences.** When no label gives a value, a field with a `sentence` key is read from prose: `start`, `end`, `term`,
-`annual_fee`, `monthly_fee`, `billing`, `free_period`, `renewal` (`scripts/lib/sentences.ts`). Each rule skips clauses
+`annual_fee`, `monthly_fee`, `billing`, `free_period`, `renewal`, `rollover`, `total`, `discount`, `increase`, `increase_cap` (`scripts/lib/sentences.ts`). Each rule skips clauses
 about something else: a pilot, a quote's expiry, insurance, support windows, another agreement, optional add-ons, a
 price that may change. Confidence is at most pattern.
+
+`rollover` reads what happens to usage left over: it needs both the balance and its fate in one sentence ("unused
+credits shall lapse", "added to the allowance for the next year"), so "this order expires" is not a no.
+
+**Whose value is it** (`scripts/lib/scope.ts`). The nearest label is not always the subject of a figure:
+
+| Read as | Really about | What is done |
+|---|---|---|
+| contract term | a renewal ("a further term of 12 months"), a waived, free or trial period | not read, or weak with `renewal_term` |
+| customer name | the tail of a longer label ("Early termination by Customer:") | not read |
+| customer name | a place or company number after the legal form ("Acme Ltd, Cardiff") | left off the name |
+| discount | several named discounts ("Loyalty: 0%. Bundle: 14%") | the one that applies; if none does, weak with `several_discounts` |
+| price rise or cap | other prices ("fuel prices"), or a count ("the headcount") | not read |
+| unused balance rolls over | something never bought ("unused topics carry over") | not read |
+| discount, payment terms | an early payer ("2% if paid within 10 days") | not read; the field's note says so |
+| discount | a missed service level or another condition | weak, flag `conditional` |
+| total, list or net price | a threshold ("if fees exceed $50,000") | not read |
+| start or order date | another paper ("entered into on 8 June 2023") | not read |
+| yearly or monthly fee | the total of a table with several periods | not read; see `price_schedules` |
+
+A schema field can add its own words with `not_after` (words before the label that make it another label) and
+`needs_subject` (`{"phrases": [...], "words": [...]}`: these yes/no phrases count only when the sentence has one of
+`words`).
 
 ### Where to look (`look_here`)
 
@@ -171,7 +205,10 @@ For each default date, fee, billing, payment, renewal or free-period field that 
 
 `fields.json` `price_schedules` keeps tables with one row per period (`periods`) or usage band (`usage_tiers`): label,
 quantity, unit price and amount as stated. Period amounts are added and compared with the table's total row, else the
-stated total contract value. `does_not_add_up`, `amount_unclear` and `rows_without_amount` say what to read.
+stated total contract value. The amount column is found by what it holds (the column the total row sums, or the only
+column of money), not by its header alone. `total_row` is that row as written. `rate_percent` is a rate in percent, such
+as commission by sales band. `does_not_add_up`, `amount_unclear`, `rows_without_amount` and `no_total_row` say what to
+read.
 
 ### Special terms
 
@@ -184,12 +221,16 @@ address an AI:
    right, pilot, funding, refund, service credits, contingent fees, options, perpetual licence); billing (schedule,
    purchase order, late payment, disputes); renewal (mechanics, co-termination, holdover); delivery and product
    (commitments, roadmap, automatic updates, upgrade rights, swaps, retirement, included scope); operations (unilateral
-   change, assignment, affiliates, exclusivity, liability, escrow, side agreements).
-2. `unclassified`: the fallback. A sentence no rule matched that has a commercial word and obliges someone or has a
-   figure (`commercial_obligation`), a commercial statement of fact (`commercial_statement`), or any line under a special, additional or commercial terms heading
-   (`special_terms_section`).
-3. `other`: remaining sentences that oblige someone.
+   change, assignment, change of party, affiliates, exclusivity and market limits, data residency, benchmarking, customer's
+   own paper, liability, escrow, side agreements).
+2. `unclassified`: the fallback. Any sentence no rule matched that obliges or restricts someone and has a commercial
+   word or a figure (`commercial_obligation`), states one (`commercial_statement`), or stands anywhere under a special,
+   additional, exceptions or similar heading, sub-sections included (`special_terms_section`).
+3. `other`: every remaining sentence.
 
+Nothing is dropped without a trace. The body text is cut into pieces that together hold every word, and `accounting`
+counts each piece in exactly one place: `known`, `unclassified`, `other`, `field` (an extracted field already shows it),
+`table_row`, `heading`, `contents`, `instruction_like` or `fragment` (no sentence in it, such as a page label).
 `sentences` is how many were read. Nothing here decides an accounting treatment.
 
 ### Earlier orders and agreements (`scripts/lib/relations.ts`)
@@ -200,15 +241,41 @@ first, because they decide whether ARR is swapped or added:
 | `term` | Says |
 |---|---|
 | `replaces_earlier_paper` | the earlier one ends and this takes its place |
-| `replaces_part` | named lines, sites or seats move; the rest goes on |
+| `replaces_part` | a named piece ends or is swapped out (lines, sites, seats, a whole schedule, exhibit or price list, or a section that lists what was sold); the rest goes on |
 | `runs_alongside` | both stay in force ("concurrent with", "in addition to", "does not replace") |
-| `amends_earlier_paper` | terms change; the rest stands |
+| `amends_earlier_paper` | a term changes in place (date, price, quantity, limit), or a section gets new wording; the rest stands |
+| `renews_earlier_paper` | the earlier one runs to its end and this carries on from there: a renewal, not a swap in mid-term |
 | `order_of_precedence` | which paper wins a conflict; ends nothing |
 | `entire_agreement` | the standard clause on prior talks and understandings; not proof that a paid order ended |
 | `relation_unclear` | other paper is named beside a word for ending, changing or going on: read it |
 
+A section deleted and replaced with new text (`section_swap.ts`) is `amends_earlier_paper`, unless the section lists the
+products, quantities or prices sold: then it is `replaces_part`. Three things are looked at, in this order:
+
+1. the name in the sentence or at the top of the new text ("Section 4 (Fees)", "Products and Pricing", "Order Details").
+   "Payment Terms", "Late Fees", "Price Increases" and "Limitation of Liability" are wording. "Services" or "Scope" could
+   be either, so the text decides;
+2. the new text, when it follows in the same document: a table or lines with products, quantities or unit prices. Lines
+   about interest, caps, refunds, penalties or expenses do not count;
+3. neither: `amends_earlier_paper`, and `ask` says the section must be read, since ARR depends on it.
+
+A sentence or a figure changed inside a section ("the pricing in Section 4 is changed from 10 to 12") is always
+`amends_earlier_paper`.
+
+The thing acted on decides. "The price in contract SC-1 is replaced by $12" changes a term, so it never ends SC-1.
+`renews_earlier_paper` needs this paper, or the services under it, to carry on after the earlier one; "early", "no
+effect", "not touched" and "separate" rule it out. The two halves may stand in two sentences: "X runs to the end of
+its term." and then "This order continues the services from the next day."
+
+A right is not an act. "May", "can", "is entitled to", "has the option to" and "at its election" end and change
+nothing, so the sentence is `relation_unclear`. A right that is used ("exercises its option to cancel") counts, and so
+does an act beside a right ("this order, which Customer may cancel, replaces X"). A sentence that names a numbered earlier paper and fits no other
+label is `relation_unclear`, so it is never silent.
+
 A negated ending ("does not replace", "neither agreement is cancelled") is `runs_alongside`, never a replacement.
-"Concurrent users", software versions, replaced hardware and this agreement's own termination are not relations.
+"Concurrent users", software versions, replaced hardware, a lapsed quote, a price tier that applies "in place of"
+another and this agreement's own termination are not relations. "Ends on the same day as" is `runs_alongside`. A new
+party in the customer's place (novation) is the term `change_of_party`: the order goes on, so it is no new deal.
 
 ### Billing timing
 
@@ -222,6 +289,19 @@ is sent. If the words pull both ways, only the frequency is given, flagged `timi
 date, other values found, dates computed both ways, and `checks` (another customer name, another order number, an
 amendment with no readable change, signature not known). Amendments are ordered by effective date when stated, else
 as given.
+
+- A value read only in an amendment has no `original`; the flag `only_in_amendment` says to look it up in the order.
+- An amendment's own effective date is never the order's start date.
+- When an amendment has a sentence about the payment term, term length, notice or renewal and no value could be read
+  there, an earlier amended value is withheld and the field is flagged `amendment_unclear` with the
+  sentence.
+- A novation puts the new customer in `amended` for `customer_name`, flagged `party_changed`.
+- "From A to B" is a change with any verb; B is the new value. Talk, proposals and conditions never amend. A second
+  figure in the same sentence makes it `amendment_unclear`.
+- An amendment gives no amended value when another file withdraws or replaces it, when it is marked as a draft, or when it
+  names another customer or order. The field is flagged `not_used: ...` and `checks` names the file and the reason.
+  A blank signature line is a check only.
+- `deleted_values` lists what tracked deletions struck in any of the files.
 
 ### Schema for extra fields
 
@@ -237,7 +317,7 @@ as given.
 With this schema, `Seats: 250 named users` gives `seats` = 250. Names are snake_case. Unknown keys stop the run with
 an error. Optional keys: `total` (money fields that mean a total), `exclude_context` (words that disqualify a match
 in the same sentence), `exclude_unless` (`{"words": [...], "unless": [...]}`: words that disqualify a match unless
-the sentence also has one of `unless`), `sentence` (one of the sentence rules above), `renewal_sentence` (days fields: read the notice from the renewal clause), `flag_partial` (yes/no fields: flag a clause that covers part of the order), `weak_without` (`{"words": [...], "flag": "name: why"}`: a match whose
+the sentence also has one of `unless`), `not_after` and `needs_subject` (see "Whose value is it"), `sentence` (one of the sentence rules above), `renewal_sentence` (days fields: read the notice from the renewal clause), `flag_partial` (yes/no fields: flag a clause that covers part of the order), `weak_without` (`{"words": [...], "flag": "name: why"}`: a match whose
 sentence has none of `words` is weak, with that flag), `match_without_label`. Labels are tried in order. A field with a default's
 name replaces it (`--replace-schema` uses only your file). A text field needs `Label:` in the document, or a label
 that ends in `:`, `.` or `#`.
@@ -260,13 +340,33 @@ A claim is `{id, field?, type?, value, page, quote}`. Checks, in order:
    Billing compares the frequency and, when stated, in advance or in arrears: `quarterly` does not pass for
    "quarterly in advance". A value read from a sentence is read again on the page, and only counts when all of it
    lies inside the quote. A no claim also passes on a clause that is deleted with nothing put in its place.
+   A frequency in a sentence with no word for money or invoices ("usage is reviewed annually") proves no billing claim.
+   A bare count passes when its label carries the unit (`Free months: 3`). "3 or more months before" is a notice of 3
+   months and never a term.
 5. A yes claim fails when the quote negates it, or when the clause leading into it on the page has not, no, never,
    without or unless ("The Agreement shall not renew automatically" fails a quote of "renew automatically"). Only
    text before the quote counts, so "renews automatically unless either party gives notice" still passes. Yes/no
    values need `field`.
+6. With a `field`, the whole sentence on the page (not only the quote) must state that field. The checks the
+   extractor uses run again for every type, then these: the value is not negated, struck, left unticked, asked for,
+   still under discussion, turned down (before or after the value, or in the next sentence; a later yes wins), in the past, said of an earlier paper, or tied to an option or (for rates) a condition; and the words
+   nearest to it name this field and not another one ("the monthly fee is $4,000" states no annual fee; "confidential
+   for 36 months" no term; "Supplier: ..." no customer). In a table the column heading or row label must name it.
+   If not, the claim gets `value_found_field_not_confirmed`.
 
-Results go to stdout and `verification.json`. `all_pass` is false if any claim failed. Known gap: in a table row
-quote such as `Total | $68,000.00 | $56,000.00`, verify cannot tell which column an amount belongs to.
+When the sentence only calls the amount a charge ("$31,000 is the charge") and the claim is a yearly fee, a monthly fee
+or the total, the claim is still no pass. `confirmed` says what the page does prove and `unconfirmed` what it leaves
+open, so you can tell the user.
+
+Each claim gets one `result`: `pass`, `value_found_field_not_confirmed` (the quote is real and holds the value, but the
+sentence does not confirm the field: read it) or `fail`. Only `pass` sets `pass: true`. Results go to stdout and
+`verification.json`. `all_pass` is false unless every claim passed.
+
+What a pass proves: the words are on that page, the value is in them, and nothing this tool knows in the sentence speaks
+against the field. What it does not prove: that another clause, page or paper does not change it, that the paper is
+signed, or what unusual wording means. The word lists are finite, so a false claim in wording they do not know can pass.
+Without a `field`, a pass covers the words and the value only. A sentence that never names its field ("$10,200 is the
+charge", with the year in another sentence) is refused even when the claim is true: quote both sentences or read it.
 
 ## Order row for the deal desk (`order_row.ts`)
 
@@ -277,7 +377,7 @@ reads `fields.json` from a parse output folder and writes nothing there.
   `net_price` (a table's Total row or only row), else blank with flag `not_found` (or
   `not_assessed` when those pages were not read: a scan, an encrypted file). It is never computed
   or summed. `source_field` says which field it came from. A `net_price` total may be one year of
-  a multi-year order, so compare it with care.
+  a multi-year order: `term_months` is given when the term was read.
 - **Carried from the field:** its currency, page (`page`, else its first match's page),
   confidence and weak flags (`ambiguous`, `per_unit`, `running_text`, `superseded_section`,
   `suspicious_context`, `ocr_source`, `tracked_insertion`), plus `conflict` when the field has
@@ -289,7 +389,9 @@ reads `fields.json` from a parse output folder and writes nothing there.
   minus quote) and `match`: true when the currencies are the same and the difference is at most
   `--tolerance-pct` of the quote total (default 0.5%, a pack default for rounding and cents; at the
   tolerance counts as a match). Different currencies give `match: null` and "not assessed:
-  currency mismatch"; no order total gives `match: null` too. Amounts are compared as exact
+  currency mismatch"; no order total gives `match: null` too. So does a `net_price` total outside
+  the tolerance when the term is longer than 12 months: one year against a whole-term quote is
+  not a mismatch. Amounts are compared as exact
   decimals, never floats.
 - **CSV contract** (`--csv`): exactly the columns
   `deal_id,order_total,currency,page,source_field,confidence,flags,document`, one row per run. A

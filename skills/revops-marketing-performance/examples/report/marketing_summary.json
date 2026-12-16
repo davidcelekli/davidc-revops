@@ -526,7 +526,8 @@
       "leads": 30,
       "index": 2.847,
       "win_rate_pct": 41.7,
-      "closed": 24
+      "closed": 24,
+      "why_not_ranked": ""
     },
     {
       "channel": "Outbound",
@@ -534,7 +535,8 @@
       "leads": 50,
       "index": 1.414,
       "win_rate_pct": 21.6,
-      "closed": 37
+      "closed": 37,
+      "why_not_ranked": ""
     },
     {
       "channel": "Organic",
@@ -542,7 +544,8 @@
       "leads": 240,
       "index": 1.361,
       "win_rate_pct": 34.2,
-      "closed": 38
+      "closed": 38,
+      "why_not_ranked": ""
     },
     {
       "channel": "Product",
@@ -550,7 +553,8 @@
       "leads": 0,
       "index": 1.271,
       "win_rate_pct": 35.7,
-      "closed": 14
+      "closed": 14,
+      "why_not_ranked": ""
     },
     {
       "channel": "Webinar",
@@ -558,7 +562,8 @@
       "leads": 203,
       "index": 0.631,
       "win_rate_pct": 14.8,
-      "closed": 27
+      "closed": 27,
+      "why_not_ranked": ""
     },
     {
       "channel": "Events",
@@ -566,7 +571,8 @@
       "leads": 140,
       "index": 0.539,
       "win_rate_pct": 14.3,
-      "closed": 21
+      "closed": 21,
+      "why_not_ranked": ""
     },
     {
       "channel": "Paid search",
@@ -574,7 +580,8 @@
       "leads": 300,
       "index": 0.368,
       "win_rate_pct": 21.1,
-      "closed": 38
+      "closed": 38,
+      "why_not_ranked": ""
     },
     {
       "channel": "Paid social",
@@ -582,7 +589,8 @@
       "leads": 560,
       "index": 0.115,
       "win_rate_pct": 8.6,
-      "closed": 58
+      "closed": 58,
+      "why_not_ranked": ""
     },
     {
       "channel": "Podcast",
@@ -590,7 +598,8 @@
       "leads": 0,
       "index": 5.867,
       "win_rate_pct": 100.0,
-      "closed": 2
+      "closed": 2,
+      "why_not_ranked": "fewer than 10 closed: not ranked"
     }
   ],
   "credit_changed_after_creation": [
@@ -600,8 +609,12 @@
   "credit_set_late": [
     "O-2003"
   ],
+  "credit_changes_status": "assessed",
   "duplicates_left_out": [],
-  "not_assessed": [],
+  "not_assessed": [
+    "Gross margin: needs cogs in --revenue (or subscription_revenue and subscription_cogs)",
+    "Lifetime value and LTV:CAC: needs --customer-revenue (account, month, revenue)"
+  ],
   "instruction_like": [
     {
       "where": "opportunities.csv row 432, column notes",
@@ -791,6 +804,73 @@
     },
     "segment_note": "",
     "unmatched_spend_channels": []
+  },
+  "unit_economics": {
+    "margin_used": {
+      "value": 0.78,
+      "basis": "config"
+    },
+    "gross_margin": {
+      "status": "not assessed: needs cogs in --revenue (or subscription_revenue and subscription_cogs)",
+      "rows": []
+    },
+    "lifetime_value": {
+      "status": "not assessed: needs --customer-revenue (account, month, revenue)",
+      "rows": []
+    },
+    "magic_number": {
+      "status": "assessed",
+      "rows": [
+        {
+          "measure": "magic number",
+          "basis": "net new ARR",
+          "scope": "2025-Q4",
+          "period": "2025-10-01 to 2025-12-31",
+          "customers": "",
+          "numerator": 1146255.0,
+          "denominator": 805030.0,
+          "value": 1.42,
+          "small_sample": "",
+          "status": "ok"
+        },
+        {
+          "measure": "magic number",
+          "basis": "net new ARR",
+          "scope": "2026-Q1",
+          "period": "2026-01-01 to 2026-03-31",
+          "customers": "",
+          "numerator": 1216414.0,
+          "denominator": 871031.0,
+          "value": 1.4,
+          "small_sample": "",
+          "status": "ok"
+        },
+        {
+          "measure": "magic number",
+          "basis": "net new ARR",
+          "scope": "2026-Q2",
+          "period": "2026-04-01 to 2026-06-30",
+          "customers": "",
+          "numerator": 1290868.0,
+          "denominator": 924801.0,
+          "value": 1.4,
+          "small_sample": "",
+          "status": "ok"
+        },
+        {
+          "measure": "magic number",
+          "basis": "net new ARR",
+          "scope": "2026-Q3",
+          "period": "2026-07-01 to 2026-09-30",
+          "customers": "",
+          "numerator": 1369880.0,
+          "denominator": 1005912.0,
+          "value": 1.36,
+          "small_sample": "",
+          "status": "ok"
+        }
+      ]
+    }
   },
   "product_led": {
     "free_to_paid": {

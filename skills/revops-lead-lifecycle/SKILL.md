@@ -46,7 +46,7 @@ cite the primary source when available, and separate public findings from client
 | Meetings | Optional | meeting_id, lead_id, sdr, ae, held_at, outcome (held / no-show), accepted_at, rejected_at, reject_reason, amount, currency, booked_by (an "AI agent" value marks agent-booked meetings). |
 | Owner history | Optional | lead_id, changed_at, from_owner, to_owner, reason. For the reassignment rate. |
 | Routing rules (JSON) | Optional | `{"rules": [{"id", "if": {field: value or [values]}, "assign": "account_owner" / "csm" / "opportunity_owner" / "team:X" / "owner:X" / "queue:X" / "nurture"}], "fallback": "queue:X"}`. Conditions can use any lead column plus `hand_raiser`, `customer`, `owned_account`, `open_opportunity`, `matched_account`, `personal_email`, `tier`. |
-| Config (JSON) | Optional | timezone, business hours, holidays, SLA minutes per tier, windows and thresholds. See `references/method.md`. |
+| Config (JSON) | Optional | timezone, business hours, holidays, SLA minutes per tier, windows and thresholds. See `references/method.md`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`mql_at`, `routable_at` and
 `became_mql_at` all work). Timestamps may carry an offset or `Z`; those without one are read in the config's
@@ -125,8 +125,8 @@ followed.
      days, counting only closed windows (no published benchmark).
    - **SDR handoff:** held meetings (no-shows out, meetings still inside the 8-working-hour window out) the AE
      accepted within the window [company]. Late acceptances, no decision and rejections with no reason are listed.
-     Pipeline per ramped SDR is annualised and split into meetings x conversion x average value, each currency on
-     its own. Agent-booked meetings are compared with people on the same definition; with no human meetings
+     Pipeline per ramped SDR is annualised and split into meetings held, converted, and converted x average value, each
+     currency on its own. Agent-booked meetings are compared with people on the same definition; with no human meetings
      before the agent's first one, "no baseline".
    - **Routing:** with a spec, each routable lead is run through the rules (first match wins) and its owner
      compared; rules that can never fire (a specific rule under a general one) are named. Without one, read
@@ -144,6 +144,8 @@ Test routing changes on an eligible, bounded cohort. Pair faster routing with sa
 `lead-lifecycle-report/`: `report.md`, `findings.csv` (id, check, severity, subject, metric, definition,
 evidence, threshold), `lead_timing.csv` (one row per routable lead with both clocks and verdicts),
 `rep_balance.csv`, `sdr_handoffs.csv` (with meetings), `routing_check.csv` (with a spec),
+`stage_conversion.csv` (MQL->SAL, SAL->SQL and SQL->SQO by source, on cohorts whose window has closed;
+`dated_before` and `not_passed_dated_before` count leads whose later stage is dated first),
 `routing_spec_draft.md` (the wiki template filled from the data; blanks are `___`) and
 `lead_lifecycle_summary.json` (metrics with numerator and denominator, definitions, `checks` by finding type).
 CSV text cells starting with `=`, `+`, `-`, `@`, a tab or CR get a leading `'`.

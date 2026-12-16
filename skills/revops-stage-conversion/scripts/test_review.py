@@ -121,11 +121,11 @@ class SlashDates(Case):
 
     def test_a_file_with_both_orders_is_refused(self):
         opps, hist = base(3)
-        opps[0][6], opps[1][6] = "25/01/2026", "01/25/2026"
+        opps[0][6], opps[1][6], opps[2][6] = "25/01/2026", "01/25/2026", "03/04/2026"
         code, out = self.run_dj(opps, hist)
         self.assertEqual(code, 1)
         self.assertIn("opportunities", out["error"])
-        self.assertIn("day-first and month-first", out["error"])
+        self.assertIn('"date_order"', out["error"])
 
 
 class TimeOfDay(Case):

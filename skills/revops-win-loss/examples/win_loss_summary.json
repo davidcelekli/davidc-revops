@@ -391,6 +391,16 @@
       "Quillon"
     ]
   },
+  "content_usage": {
+    "status": "not assessed: needs --content (the live pages) and --content-opens (who opened what, when, on which opportunity)",
+    "rows": [],
+    "excluded_opens": {},
+    "limits": [
+      "pasted copies, content in other tools and answers from AI agents never register as opens, so this undercounts use",
+      "use beside a win rate is a question to ask, not proof that the content changed the rate",
+      "only a page's present status is known, so a page retired since then counts as never available"
+    ]
+  },
   "interviews": {
     "truth_rate": {
       "compared": 30,
@@ -744,7 +754,9 @@
     "3 losses carry a no-decision reason without the words \"no decision\" (e.g. status quo): like revops-pipeline-health-forecast, the win rate counts them as ordinary losses, not no-decisions. Rename the reason to \"No decision - ...\" to count them as no-decisions.",
     "Loss reasons the built-in words don't recognise, kept as their own category (map them with reason_map): Acquired (2)"
   ],
-  "not_assessed": [],
+  "not_assessed": [
+    "Enablement content use: needs --content (the live pages) and --content-opens (who opened what, when, on which opportunity)."
+  ],
   "instruction_like": [
     {
       "where": "opportunities.csv row 343, column loss_detail",

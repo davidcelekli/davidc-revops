@@ -19,12 +19,15 @@ h2{font-size:16px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid 
 p{margin:0 0 10px}
 table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12px}
 th,td{border:1px solid #c0c0cc;padding:5px 7px;vertical-align:top;text-align:left}
-td.num,th.num{text-align:right;white-space:nowrap}
-.details td.label{background:#eef0fb;font-weight:700;width:22%}
+td{overflow-wrap:break-word}
+td.num,th.num,.details td.label{white-space:nowrap}
+td.num,th.num{text-align:right}
+.details td.label{background:#eef0fb;font-weight:700}
+.details td:not(.label){width:30%}
 .pricing th{background:#4338ca;color:#fff;border-color:#4338ca}
 .pricing tbody tr:nth-child(even) td{background:#f7f8fc}
 .pricing tr.total td{border:none;background:#fff}
-.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right}
+.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right;white-space:nowrap}
 .pricing tr.net td.amount,.pricing tr.net td.label{background:#eef0fb;font-weight:700}
 .signatures td{height:30px}
 .signatures td:nth-child(odd){color:#5d6070;width:16%}
@@ -63,7 +66,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <p><strong>3. Late payment</strong> If an undisputed invoice is more than thirty days overdue, the provider may, after written notice, charge interest at the lower of one percent a month or the highest rate the law allows, and may suspend the services until it is paid. The customer raises any dispute in good faith before the due date and pays the undisputed part.</p>
 <p><strong>4. Payment details</strong> The provider&#39;s bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone.</p>
 <p><strong>5. Renewal</strong> The subscription runs from the start date to the end date shown under Order. Any renewal is agreed in a new order form signed by Harbor Lane Analytics.</p>
-<p><strong>6. Additional purchases</strong> The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.</p>
+<p><strong>6. Additional purchases</strong> The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form.</p>
 <p><strong>7. Data protection</strong> Each party follows the data protection law that applies to it. Personal data is processed under the data processing agreement between the parties.</p>
 <h2>Terms of service</h2>
 <p><strong>1. Use of the services</strong> The customer may use the services during the term, for its internal business purposes and the use case above, by the permitted users and entities above.</p>

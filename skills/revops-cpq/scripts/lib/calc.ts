@@ -65,7 +65,8 @@ export function calculate(options: CalcOptions): Record<string, unknown> {
   const discount = sum(lines.map((one) => one.discount_minor));
   const net = sum(lines.map((one) => one.total_minor));
   if (net < 0n) throw new InputError(`the net comes to ${formatMoney(net, currency)}, below zero`);
-  const approval = priced.approvals[0];
+  // The calculator prices one line in one year, so the empty years around it are its own and give nothing away.
+  const approval = priced.approvals.find((one) => one.basis !== "giveaway" || one.sku === "zero_total");
   // A dated discount limit skipped for want of a start date may apply: that is not "no approval needed".
   const unchecked = priced.skipped_rules.filter((one) => one.kind === "discount_limit" && /no start_on/.test(one.reason)).map((one) => one.name);
   return {
@@ -79,7 +80,7 @@ export function calculate(options: CalcOptions): Record<string, unknown> {
     notes: priced.years[year - 1]!.notes, warnings: priced.warnings,
     rules_skipped: priced.skipped_rules.map((one) => ({ name: one.name, reason: one.reason })),
     approval: options.rules === undefined ? null
-      : approval !== undefined ? { needed: true, discount_percent: approval.discount_percent, shown_percent: approval.shown_percent, max_percent: approval.max_percent, rule: approval.rule, basis: approval.basis, ...(approval.approver === undefined ? {} : { approver: approval.approver }) }
+      : approval !== undefined && !/no start_on/.test(approval.lapsed ?? "") ? { needed: true, discount_percent: approval.discount_percent, shown_percent: approval.shown_percent, max_percent: approval.max_percent, rule: approval.rule, basis: approval.basis, ...(approval.approver === undefined ? {} : { approver: approval.approver }) }
       : unchecked.length > 0 ? { needed: null, not_assessed: `the discount limit${unchecked.length === 1 ? "" : "s"} ${unchecked.join(", ")} ${unchecked.length === 1 ? "is" : "are"} dated and was not checked; give --start-on to check ${unchecked.length === 1 ? "it" : "them"}` }
       : { needed: false },
   };

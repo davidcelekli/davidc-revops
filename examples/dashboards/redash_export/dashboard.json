@@ -259,13 +259,27 @@
       }
     },
     {
+      "visualization": "more-measures",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 65,
+          "sizeX": 12,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    },
+    {
       "visualization": null,
       "text": "## Not assessed\n\nThese parts of the dashboard had no data in the folder, so nothing is drawn for them:\n\n- No decision-maker contact: no contact role or title column, and no decision-maker column. (reported by the pipeline skill)\n- Commit with no next meeting: no next meeting date column. (reported by the pipeline skill)",
       "width": 1,
       "options": {
         "position": {
           "col": 0,
-          "row": 65,
+          "row": 70,
           "sizeX": 12,
           "sizeY": 5
         },

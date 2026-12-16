@@ -130,7 +130,7 @@ def _date(v):
         return tables.to_date(s)
 
 
-def _read(base, rel, cache):
+def _read(base, rel, cache, plain=False):
     if os.path.isabs(rel) or re.match(r"^[A-Za-z]:[\\/]", rel):
         raise InputError(f"'{rel}' must be a path relative to the spec file")
     path = os.path.normpath(os.path.join(base, rel))
@@ -139,7 +139,32 @@ def _read(base, rel, cache):
         raise InputError(f"'{rel}' must stay inside the spec's folder")
     if path not in cache:
         cache[path] = tables.read_table(path)
-    return cache[path]
+    if plain:
+        return cache[path]
+    if ("dates", path) not in cache:
+        cache[("dates", path)] = _one_order(cache[path], os.path.basename(rel))
+    return cache[("dates", path)]
+
+
+def _one_order(tbl, name):
+    """The table with its numeric dates (25/03/2026) as ISO, in one day/month order for the file. A date that can't be
+    read is left out; when the order can't be decided for more than 5% of the rows, the chart is refused."""
+    cols = tables.dates_rule.date_columns(tbl["rows"])
+    if not cols:
+        return tbl
+    rows = []
+    copies = [dict(r) for r in tbl["rows"]]
+    check = tables.dates_rule.check(copies, cols, name, tables.DATE_ORDER, others=tables.OTHER_FILES)
+    if check["withhold"]:
+        raise InputError(f"not assessed: {check['note']}")
+    tables.dates_rule.settle(copies, check)
+    for r in copies:
+        for c in cols:
+            if tables.dates_rule.NUMERIC.match(str(r.get(c) or "").strip()):
+                d = tables.dates_rule.reading(r[c], check["order"])
+                r[c] = d.isoformat() if d else ""
+        rows.append(r)
+    return {**tbl, "rows": rows, "date_note": check["note"]}
 
 
 def _col(tbl, name, what, rel):
@@ -178,10 +203,17 @@ def period_bounds(label, fy_start=1):
     return None
 
 
+def same_period(a, b):
+    """FY2027-Q1 and 2027-Q1 name the same quarter: the FY only says the year doesn't start in January."""
+    a, b = (re.sub(r"^FY(?=\d{4}-?Q)", "", str(x if x is not None else "").strip(), flags=re.I) for x in (a, b))
+    return a == b
+
+
 def quarter_label(d, fy_start=1):
+    """2026-Q1 for calendar quarters, FY2027-Q1 when the fiscal year starts in another month (as in the other skills)."""
     k = (d.month - fy_start) % 12
     fy = d.year + (1 if fy_start != 1 and d.month >= fy_start else 0)
-    return f"{fy}-Q{k // 3 + 1}"
+    return f"{'' if fy_start == 1 else 'FY'}{fy}-Q{k // 3 + 1}"
 
 
 def period_word(label):
@@ -323,7 +355,7 @@ def _tiers(base, rel, cache, period):
     tc, ac = _col(tbl, "tier", "tiers", rel), _col(tbl, "amount", "tiers", rel)
     out = {}
     for r in tbl["rows"]:
-        if pc and str(r.get(pc)) != str(period):
+        if pc and not same_period(r.get(pc), period):
             continue
         name = TIER_NAMES.get(norm(r.get(tc)).replace("_", " "))
         v = tables.to_num(r.get(ac))
@@ -355,6 +387,7 @@ def prepare_pacing(w, model, base, cache, spec):
         bounds[p] = b
     as_of = _date(spec.get("as_of")) or max(max(v) for v in by.values())
     cur = str(w.get("current") or next((p for p, (s, e) in bounds.items() if s <= as_of <= e), max(by)))
+    cur = next((p for p in bounds if same_period(p, cur)), cur)
     if cur not in bounds:
         b = period_bounds(cur, fy)
         if b is None:
@@ -1285,7 +1318,13 @@ PREPARE = {"pacing": prepare_pacing, "arr_bridge": prepare_bridge, "journey": pr
 
 
 def prepare(w, model, base, cache, spec):
-    return PREPARE[w["type"]](w, model, base, cache, spec)
+    out = PREPARE[w["type"]](w, model, base, cache, spec)
+    files = {os.path.normpath(os.path.join(base, v)) for v in w.values() if isinstance(v, str)}
+    for path in sorted(files):
+        note = (cache.get(("dates", path)) or {}).get("date_note")
+        if note and note not in model["notes"]:
+            model["notes"].append(note)
+    return out
 
 
 # ---------------------------------------------------------------- HTML pieces (no JavaScript needed to read them)

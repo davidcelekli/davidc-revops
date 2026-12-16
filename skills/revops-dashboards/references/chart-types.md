@@ -34,7 +34,14 @@ numbers stay right (means are re-divided, not averaged twice).
 ## Notes by type
 
 - **Time axes.** An x column that is 90%+ dates becomes a time axis; month-start dates are
-  labelled `Jan 2026, Feb, ...`. Day-first or month-first is decided once for the whole column.
+  labelled `Jan 2026, Feb, ...`. Day-first or month-first is decided once for the whole column
+  (`scripts/date_order.py`, the same rule in every skill): `date_order` at the top of the spec (`dmy`, `mdy`) always wins,
+  else at least two thirds of the dates that are real one way only; impossible and ISO dates don't count. Under two thirds,
+  or with no evidence, the column follows the order the dashboard's other data files agree on, else month first, and the
+  widget's note says which and for how many dates. When nothing settles an undecided column and more than 5% of its rows
+  have a date with two readings, the axis shows the labels as written (the revenue types stop with an error that names
+  `date_order`). The same when a `date_order` that was set makes more than 5% of a column's dates impossible; the note
+  gives the number. It takes one value for all columns.
 - **hbar diverging.** Bars grow left or right from zero in the two diverging colours; `band`
   shades an acceptable range (for example ±10% forecast bias). Labels sit on the side away
   from the bar. `diverging_labels` names the two sides in the legend (default "Below zero",
@@ -89,7 +96,7 @@ numbers stay right (means are re-divided, not averaged twice).
   the expected pace, a dotted projection from today and labelled horizontal lines for each tier
   and the target. Tier names in the file: commit (also "commit roll up", "range low commit"),
   base (also "point estimate", "most likely"), best case (also "range high best case"), target
-  (also "quota"). Periods are quarters (`2026-Q4`, fiscal via `fiscal_year_start_month` at the
+  (also "quota"). Periods are quarters (`2026-Q4`, or `FY2027-Q1` when the year starts in another month, fiscal via `fiscal_year_start_month` at the
   top level) or months (`2026-11`). The tooltip shows day N of M, actual, expected by now and
   % of pace. Method in `method.md`.
 - **arr_bridge.** Fixed order: starting ARR, new, expansion, contraction, churn, ending ARR.
@@ -158,6 +165,7 @@ Story order per preset (a section with no data drops out; its claim never invent
 | ICP | prospects by tier, fit scores | strongest attributes (IV), retention by tier (with intervals) | enrichment gaps | the top 10 Tier 1 prospects | back-test, existing customers (expansion), expected-value order, lost reasons that set a segment apart, not assessed |
 | data audit | score by dimension and top issues, one section | | fix plan, duplicate groups | the first 10 fixes | merges, every issue (with fingerprint), reviewed earlier, not assessed |
 | call notes | changes by status, updates by field | | objections, call outcomes | the recommendations to check | held-back reasons, lines that read like instructions, not assessed |
+| renewals | value by renewal window, notice deadlines by month | NRR and GRR by quarter | at-risk accounts by value, planned uplift against cap and escalator | contracts by notice deadline | at-risk and watch list, renewal prices to fix, usage commitments off pace, not assessed |
 | `templates/dashboard.json` | bookings by segment, ARR bridge | coverage, forecast range | discount by segment, discount spread | the 10 deepest open discounts | pipeline by source and the other 7 chart types |
 | `templates/revenue_overview.json` | ARR bridge, bookings pacing | retention, logo churn | coverage, one account's journey | accounts that cut or left | stage durations |
 

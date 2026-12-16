@@ -21,7 +21,8 @@
     "status",
     "tier"
    ],
-   "not_read": []
+   "not_read": [],
+   "unknown_types": {}
   },
   "provisioning": {
    "file": "provisioning.csv",
@@ -531,6 +532,7 @@
   ]
  },
  "notes": [
+  "2 deal(s) start on a weekend or holiday: their provisioning service level and time to provision count from the next business day, so a same-day level is due that day",
   "tickets left out: duplicate row 2, raised by staff 1, spam 1",
   "6 ticket(s) name an account not in the accounts file: counted as without an account (Unknown Startup)"
  ],

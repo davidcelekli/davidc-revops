@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -259,3 +259,31 @@ export const ORDER_FORM_FIXTURE: Record<string, unknown> = {
     }
   ]
 };
+
+/** Legal's approval of exactly the wording a run asked about, as a person would record it. */
+export const legalEntry = (pending: unknown): Record<string, unknown> => {
+  const need = (pending as { sku: string; wording_hash: string }[]).find((one) => one.sku === "legal_wording");
+  assert.ok(need !== undefined, `no legal_wording approval is asked for: ${JSON.stringify(pending)}`);
+  return { year: "all", sku: "legal_wording", discount_percent: "0", by: "Lee Park", role: "General Counsel", wording_hash: need.wording_hash };
+};
+const asks = (json: Record<string, unknown>) => ((json["approvals_pending"] ?? []) as { sku: string }[]).some((one) => one.sku === "legal_wording");
+
+/** price.ts, and when legal wording waits, again with legal's approval recorded in the quote: for tests about something else. */
+export function priceLegal(args: readonly string[]): ReturnType<typeof cli> {
+  const first = cli("price.ts", args);
+  if (!asks(first.json)) return first;
+  const at = args.indexOf("--quote") + 1;
+  const quote = JSON.parse(readFileSync(args[at]!, "utf8")) as { approved?: unknown[] };
+  const path = writeJson(scratch(), "approved.json", { ...quote, approved: [...(quote.approved ?? []), legalEntry(first.json["approvals_pending"])] });
+  return cli("price.ts", args.map((one, index) => (index === at ? path : one)));
+}
+/** document.ts, and when only the wording of this template waits, again with legal's approval in the priced quote. */
+export function documentLegal(args: readonly string[]): ReturnType<typeof cli> {
+  const first = cli("document.ts", args);
+  if (!asks(first.json)) return first;
+  const path = args[args.indexOf("--quote") + 1]!;
+  const file = JSON.parse(readFileSync(path, "utf8")) as { quote: { approved: unknown[] } };
+  file.quote.approved.push(legalEntry(first.json["approvals_pending"]));
+  writeFileSync(path, JSON.stringify(file));
+  return cli("document.ts", args);
+}

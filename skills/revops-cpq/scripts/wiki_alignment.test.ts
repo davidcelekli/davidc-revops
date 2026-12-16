@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { makeDocument, price } from "./lib/pipeline.ts";
-import { readyQuote, SAMPLES, scratch, writeJson, writeText } from "./test_helpers.ts";
+import { legalEntry, readyQuote, SAMPLES, scratch, writeJson, writeText } from "./test_helpers.ts";
 
 /**
  * The wiki-backed fixes, and the four definitions shared with revops-deal-desk: a discount at a limit stays in its
@@ -16,11 +16,16 @@ type Pending = { year: string; sku: string; discount_percent: string; basis: str
 function runner(rules = join(SAMPLES, "price_rules.csv")) {
   const dir = scratch();
   let n = 0;
-  return (quote: Record<string, unknown>) => {
+  // With legal, the wording a special term brings is approved too: these tests are about the commercial side.
+  const once = (quote: Record<string, unknown>) => {
     n += 1;
     const out = join(dir, `out${n}`);
     const result = price({ catalogue: join(SAMPLES, "products.csv"), rules, quote: writeJson(dir, `quote${n}.json`, quote), out });
     return { result, out, pending: result["approvals_pending"] as Pending[], report: readFileSync(join(out, "quote_report.md"), "utf8") };
+  };
+  return (quote: Record<string, unknown>, legal = false) => {
+    const first = once(quote);
+    return legal ? once({ ...quote, approved: [...((quote["approved"] ?? []) as unknown[]), legalEntry(first.pending)] }) : first;
   };
 }
 
@@ -29,13 +34,14 @@ test("a special term waits for approval, and the document is refused until it is
   const term = { heading: "Most favoured customer", text: "The customer gets any lower price offered to a similar customer." };
   const first = run(readyQuote({ special_terms: [term] }));
   assert.equal(first.result["status"], "needs_approval");
-  assert.equal(first.pending.length, 1);
+  // Its text is wording as well, so legal is asked beside the deal desk.
+  assert.deepEqual(first.pending.map((one) => one.basis), ["special_term", "legal_wording"]);
   const need = first.pending[0]!;
   assert.equal(need.basis, "special_term");
   assert.match(need.sku, /^special_term:[0-9a-f]{12}$/);
   assert.match(first.report, /special term/i);
   assert.throws(() => makeDocument({ quote: join(first.out, "priced_quote.json"), out: join(first.out, "doc") }), /refused/);
-  const approved = run(readyQuote({ special_terms: [term], approved: [{ year: need.year, sku: need.sku, discount_percent: need.discount_percent, by: "Deal desk" }] }));
+  const approved = run(readyQuote({ special_terms: [term], approved: [{ year: need.year, sku: need.sku, discount_percent: need.discount_percent, by: "Deal desk" }] }), true);
   assert.equal(approved.result["status"], "ready");
   // The approval is for that text: a changed term waits again.
   const changed = run(readyQuote({ special_terms: [{ ...term, text: `${term.text} For three years.` }], approved: [{ year: need.year, sku: need.sku, discount_percent: need.discount_percent, by: "Deal desk" }] }));
@@ -51,7 +57,7 @@ test("a custom (non-catalogue) line waits for approval when discount limits exis
   assert.ok(need, JSON.stringify(first.pending));
   assert.equal(need.sku, "CUSTOM-FEED");
   assert.match(first.report, /feasibility/);
-  const approved = run(readyQuote({ lines: [{ sku: "PLAT-CORE", quantity: "1" }, line], approved: [{ year: need.year, sku: need.sku, discount_percent: need.discount_percent, by: "Deal desk and engineering" }] }));
+  const approved = run(readyQuote({ lines: [{ sku: "PLAT-CORE", quantity: "1" }, line], approved: [{ year: need.year, sku: need.sku, discount_percent: need.discount_percent, by: "Deal desk", terms_hash: need.terms_hash }] }));
   assert.equal(approved.result["status"], "ready");
 });
 

@@ -33,6 +33,10 @@ Found by rule. The effect is for a person to judge: nothing here says how revenu
 |---|---|---|---|---|---|
 | discount_or_promotion | arr, renewal | 1 | 10% | Discount: 10% | Does it end, and does the price step up at renewal? |
 
+2 other sentences that no rule ties to price, term or billing: see `terms.other` in `fields.json`.
+
+Every piece of body text is counted once: 2 under a known term, 0 to read above, 2 other, 0 already a field in the table, 0 table rows, 1 headings, 0 contents lines, 0 fragments with no sentence, 1 that read like instructions to a machine (not followed).
+
 ## Not found or not assessed
 
 - customer_name: not found
@@ -60,7 +64,7 @@ Found by rule. The effect is for a person to judge: nothing here says how revenu
 
 | May hold | Page | Section | Quoted text |
 |---|---|---|---|
-| start_date, end_date | 1 | Renewal Amendment | Effective Date: June 1, 2026 |
+| order_date, start_date, end_date | 1 | Renewal Amendment | Effective Date: June 1, 2026 |
 
 ## Lines that read like instructions to an AI
 

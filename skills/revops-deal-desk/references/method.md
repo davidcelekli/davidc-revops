@@ -53,19 +53,30 @@ reported as "approver not recognised".
 - **Discounts**: when every discount value without a % sign is 1 or less, the column is read as
   fractions (0.15 = 15%) and the report says so.
 - **Dates**: ISO, US ("3/10/2026"), "Mar 10, 2026", "10 March 2026", "10.03.2026". Day-first or
-  month-first is decided once per file (deals, invoices, amendments each on their own), from the
-  numeric dates in all its date columns that can only be read one way (25/03/2026); `requested_at`,
-  `approved_at` and the discount expiry count as evidence too. One column is enough to settle the
-  whole file. A file with both kinds stops the run with a JSON error naming the columns and a value
-  from each. With no evidence, slash dates are month-first and dot or dash dates day-first, and the
-  Data check says "assumed". `date_order` in the policy (`dmy`, `mdy`, `auto`) or `--date-order`
+  month-first is decided once per file, from the numeric dates in all its date columns that are a real date one way only
+  (25/03/2026; an impossible 31/02 says nothing); `requested_at`, `approved_at` and the discount expiry count as evidence
+  too. At least two thirds of them decide, and each date that isn't real in that order is listed and left unread. Under
+  two thirds the file is undecided: a column whose own dates agree (at least 3, two thirds) is read its own way, and a
+  date with one possible reading is read that way. An undecided file and one that shows nothing (quotes, approvals and
+  booking checks often don't) follow the order the run's other files agree on. When none tells, or they disagree, slash
+  dates are month first and dot or dash dates day first. The Data check names the files followed or the assumption first,
+  with the number of dates it affects (`data_notes.date_check`; the rule is `scripts/date_order.py`, the same in every
+  skill). Only an undecided file that no other file settles, with a two-way date in more than 5% of its rows, is withheld
+  [pack default]: the deals file stops the run with an error that names `date_order`; another file's dates are not used
+  and what needs them (reconciliation, turnaround, procurement, early discounts) is not assessed. One date that can't be
+  read never stops a run. An order set in the config is followed, not judged, but when it makes more than 5% of a
+  column's dates impossible, what rests on that column is not assessed. The note gives the number of dates and
+  says that the columns may be written in different orders ("auto" reads each its own way). At 5% or under the figures
+  stand and the dates are listed. `date_order` takes one value for all columns, not one per column. `date_order` in the policy (`dmy`, `mdy`, `auto`) or `--date-order`
   (which wins) sets the order for every file. The decision per file is in the summary under
   `data_notes.date_order` (evidence in `date_order_evidence`). Unreadable values are counted per
   column in the report's "Data check". An `--as-of` that doesn't parse stops the run.
 - **Amounts** (deal list and net price, price-book list price, invoice amount, amendment change):
   a currency symbol or ISO code before or after the number (`CA$ 12,000`, `¥1,200,000`,
-  `12 000 EUR`, `USD 5,000`), a minus sign or brackets for a negative, and spaces or `'` as
-  thousands separators. A bare `$` is read as USD and a bare `¥` as JPY [pack default]; an amount
+  `12 000 EUR`, `USD 5,000`) or a `currency` column on the row (deals, price book, invoices, amendments), a minus sign or brackets for a negative, and spaces or `'` as
+  thousands separators. A bare `$` is read as USD and a bare `¥` as JPY [pack default], unless the currency
+  column says which dollar it is (CAD, AUD ...). A currency written with the amount wins over the column, and the Data
+  check counts the rows where they differ and lists column values that aren't a currency. An amount
   with no currency written fits any currency. Thousands and decimal separators are decided per
   column from values that read one way only (`1,234.56`, `8.400,50`, `9500.00`, `1.200.000`), else
   from the file's other amount columns. A single separator before three digits is a decimal mark
@@ -92,7 +103,7 @@ reported as "approver not recognised".
     "unstated" group when two or more currencies are stated, else join the one stated); R-squared on deal size is "not
     assessed: currency mismatch". Rates and shares counted from deals are unaffected.
   - deals with no currency written join the run's only currency; when the files hold two or more,
-    they are keyed "unstated" everywhere (exception `currency`, `realization.csv`, every per-currency
+    they are keyed "unstated" everywhere, also when the price book states a currency (exception `currency`, `realization.csv`, every per-currency
     figure), and their amounts are shown with no symbol. Whenever more than one currency appears
     anywhere in the run (deals, price book, invoices or amendments), the leakage, timing and
     overbilling totals are `null` with `reconciliation.by_currency` beside them, even if only one
@@ -217,7 +228,10 @@ period end, the period is one billing period long, capped at the next invoice's 
 period comes from the invoice periods, else `payment_terms` (monthly, quarterly, semi-annual,
 annual), else the spacing between invoices, else 12 months. Invoice starts within 7 days of a
 contract anniversary [pack default] are treated as on it. Amounts billed before the start or
-after the end fall into the first or last year.
+after the end fall into the first or last year. One invoice that covers two or more whole contract years on its own
+(a prepaid ramp, uplift or amendment) is the exception when days would show one year over and another under: each
+year gets its own expected amount, and a difference in the total, if it is beyond tolerance, falls on the
+latest year begun. So a correct prepayment raises nothing and a short one raises a single row for the missing amount.
 
 **One-time fees.** A deal line is one-time when its `charge_type` (deal line first, then the
 price book) says one-time, once, one-off, non-recurring, setup, implementation, onboarding or
@@ -270,6 +284,9 @@ mode "usage delivered but not billed"); steady overage is an expansion signal. U
 on the one-time fee comparison. Deal lines priced as usage stay in the contract value: what was booked
 is the commitment. The summary's `reconciliation.usage_billing` counts deals, invoices and how many were
 read from their dates.
+
+**No term on file.** A deal with a blank term is checked year by year for as long as it is invoiced, so the
+invoices of month 13 on are read as a second year, not as overbilling. A stated term is kept as stated.
 
 **Invoice status and credit notes.** With a `status` column, void, voided, failed, draft,
 uncollectible, cancelled and deleted invoices are left out of billed. Paid, open and other known
@@ -381,11 +398,10 @@ process): `late_stages`, `security_review_late_days` (30), `early_stages`, `quot
 
 ## Deal process (optional inputs)
 
-Five optional inputs, in `scripts/deal_process.py`. Each runs only when given. Without them every
-existing file, summary key and report line is exactly what it was, and none of the keys below enter
+Five optional inputs, in `scripts/deal_process.py`. Each runs only when given, and none of the keys below enter
 the policy printed in `deal_desk_summary.json` unless your policy sets them. Header-only templates:
 `templates/deal_events.csv`, `templates/quotes.csv`, `templates/signed_orders.csv`,
-`templates/approval_requests.csv`.
+`templates/approval_requests.csv`. The wiki metrics after them are in `scripts/deal_metrics.py`.
 
 ### Procurement and security review (`--deal-events`)
 
@@ -447,7 +463,10 @@ confounding caveat: hard deals can draw both an early discount and a loss.
   document, page and `source_field`. Different currencies, a blank
   order total (doc-extract's `not_found` or `not_assessed`) or a deal with no CRM quote are "not
   assessed" with the reason. Compare like with like: a one-year net on the order form against a
-  multi-year quote total is not a mismatch; read `source_field`.
+  multi-year quote total is not a mismatch. When the order row's `flags` say the value is a price per year
+  ("per_unit: per year, not a total") and the deal runs more than 12 months, or has no term, a difference is
+  "not comparable" and listed under `orders_not_assessed`; a 12-month deal is still compared. Without that
+  flag read `source_field` (`net_price` can be one year).
 
 ### Deal desk turnaround (`--approval-requests`)
 
@@ -488,6 +507,90 @@ Wiki pages: [procurement and security review](https://github.com/davidcelekli/da
 [deal desk turnaround time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/deal-desk-turnaround-time.md),
 [quote turnaround time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quote-turnaround-time.md),
 [average discount by band](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/average-discount-by-band.md).
+
+## Wiki metrics for quotes and bookings
+
+In `scripts/deal_metrics.py`, each as its wiki page defines it. All four use the period `metrics_from` to
+`metrics_to` (both days included) and never anything after the as-of date. Shares are rounded to 4
+decimals and carry `k`, `n` and a 95% Wilson interval. A missing input gives `not_assessed` with the reason.
+
+### Quote turnaround ([wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quote-turnaround-time.md))
+
+```
+turnaround     = business hours from created_at to the later of ready_at and approved_at
+approval wait  = business hours from approval_requested_at to approved_at
+building       = turnaround - approval wait
+```
+
+- For quotes with a `sent_at` in the period. The sent time is only the filter: waiting between "ready" and
+  "sent" is not in it. Business hours as in deal desk turnaround ([9, 17], Monday to Friday).
+- Median and 90th percentile (the same nearest-rank rule as deal desk turnaround, rounded to 0.1 h) overall, by `request_type` and by quarter of
+  sending. Building covers every quote whose parts are known (no approval: all of it is building); approval
+  wait covers only the quotes that went to approval.
+- Left out: drafts never sent (`drafts_never_sent`), test and template quotes, and revisions after sending:
+  `revision` says yes or, when that is blank, the quote was created after another quote of the same deal had been sent.
+  `revisions_per_deal` = those revisions / deals with a sent quote.
+- Not assessed, with the reason: a created or ready time with no time of day (a bare date can't give hours; times are
+  read as ISO, `2026-03-02 14:30`, or local, `3/2/2026 2:30 PM`, in the file's day/month order), an approval asked for with no approval time, mixed time zones, times out of order.
+
+### Booking accuracy ([wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/booking-accuracy.md))
+
+Won deals approved on first submission / won deals submitted in the period, from `--booking-checks` (one row per
+submission). The first row by `submitted_at` decides; later ones don't repair it. The result is read as a decision.
+Waiting comes first ("not yet approved", "awaiting approval", "approval still outstanding"), then a refusal. It counts as
+a yes only when a clause says so and nothing in that clause negates it, before or after: not, n't, never, nobody, without,
+withheld, refused, lapsed and the like ("hasn't been approved", "approval not given", "approved by no one", "approved?
+No"). "No comments" or "without changes" negates nothing. A yes that is asked for, expected, provisional or not needed
+("approval expected Friday", "approval not required") and any other wording is listed, not counted. What follows a leading
+"Approved" or "Accepted" is a remark ("Approved (replaces expired quote)"), unless it takes the yes back ("Approved, then
+revoked", "declined by legal"). Rejected or returned is a
+failure; so is an approval with a correction ("approved with corrections", or anything in `corrected_fields`):
+the wiki counts quiet corrections. By month and quarter of the first submission. `reasons` keeps the log's own
+words ("no reason given", "quiet correction" when blank). Left out: `self_serve` rows, deals that aren't won,
+and first checks not decided yet (listed, because they have no result to count).
+
+### Non-standard deal share ([wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/non-standard-deal-share.md))
+
+Won deals with at least one non-standard element / won deals, by count and by value, per quarter of close. Value is
+the deal's net contract value (one year of recurring value plus one-time fees), one share per currency. Types,
+a deal can have several:
+
+| Type | When |
+|---|---|
+| discount_above_band | the deal's approval discount (headline, large line or effective with free months) needs an approver under the policy's tiers |
+| payment_terms | not in `standard_payment_terms` |
+| billing_frequency | `billing_frequency` not in `standard_billing_frequencies` (not assessed without both) |
+| term_length_or_ramp | a stated term outside `term_min`-`term_max`, or a ramp term |
+| renewal_or_uplift | a non-standard term about renewal, uplift, escalator or a price cap or hold, or an uplift below the standard |
+| redlines | a redline or customer-paper term, or `redlined` saying yes, a number of rounds, or "redlined". "N/A", "-" and "unknown" count as blank; any other value is not counted and is listed (`redlined_not_read`) |
+| custom_product | a product not in the price book, or a custom product or delivery term |
+| roadmap_dependency | a roadmap term |
+| other_term | any other non-standard term (the definition's "custom terms") |
+
+**Approval completeness** = non-standard deals with every required approval dated on or before the close date /
+non-standard deals closed on a known date. Required: an approval at the level the policy asks for (any approver when the
+policy names none, as for payment terms alone), from the deal's `approver_role` and `approved_at` or the approval
+log, and every level logged for the deal in `--approval-requests` approved, going by the last request per level. The
+`decision` is read as above; a dated request with no decision word counts as approved, an unrecognised word does not and
+is named in `approval_gap`.
+Renewals with `auto_renewed` yes and `terms_changed` not yes leave both sides; without the column the report
+says they can't be told apart. Same-day approval counts as before signature, because dates carry no time.
+
+### Quote data integrity ([wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quote-data-integrity.md))
+
+| Check | Share |
+|---|---|
+| Orphan quotes | quotes with a blank deal ID / quotes created in the period |
+| Missing quotes | open deals at the quote stage or later, and apart won deals closed in the period, with no primary quote / those deals; `self_serve` deals left out |
+| Incomplete quotes | quotes with any line lacking a product, a quantity or a price (blank or zero, unless `approved_free`) / quotes sent in the period |
+| Mismatches | (a deal listed on several rows: its amounts are added, unless every row repeats the same amount and the sum doesn't match) deals whose amount, products, term, currency or start date differ from the primary quote / deals with a primary quote: open now, and apart won in the period |
+
+Test and template quotes are left out everywhere. The primary quote is the one marked `primary` (the latest by
+`created` if several); with no such column any quote counts and the latest is compared, and the report
+says so. A field is compared only when both sides have it; a deal with nothing to compare is left out and
+counted. Amounts within `quote_order_tolerance_pct` (0.5%) match, and are not compared across currencies.
+The deal's amount is its `amount` column, not the sum of its lines. A sent quote with no rows in the lines file
+stays in the base and is counted apart, so that share is a floor. Lost deals are not checked.
 
 ## Shared definitions (identical in revops-deal-desk and revops-cpq)
 

@@ -32,6 +32,7 @@ except ImportError:   # Python < 3.9
 # ---------------------------------------------------------------- config
 
 DEFAULTS = {
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     "timezone": "UTC",                    # [pack default] the zone of timestamps written without an offset
     "business_hours": {"start": "09:00", "end": "17:00", "days": [0, 1, 2, 3, 4]},   # [pack default] Mon-Fri
     "holidays": [],                       # [pack default] dates with no business hours
@@ -142,6 +143,8 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     if ZoneInfo is None:
         return "time zones need Python 3.9 or later (zoneinfo)"
     try:
@@ -334,7 +337,8 @@ def read_table(path, kind):
     return in_id_order(rows), set(chosen), [h for h in head if h not in used]
 
 
-NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})"
+                          r"(?:(?:,\s*|[T ]\s*)\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:[ap]\.?m\.?)?)?$", re.I)   # with or without a time
 TIME_PART = re.compile(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap]\.?m\.?)?$", re.I)
 
 
@@ -349,24 +353,183 @@ def to_date(v, day_first=False):
             return None
     m = NUMERIC_DATE.match(s)
     if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return numeric_date(*(int(x) for x in m.groups()[:3]), day_first)
     return None
 
 
-def day_first_for(values):
-    day_ev = month_ev = False
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
     for v in values:
-        m = NUMERIC_DATE.match(str(v).strip().split(" ")[0])
-        if m:
-            day_ev |= int(m.group(1)) > 12
-            month_ev |= int(m.group(2)) > 12
-    return day_ev and not month_ev
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
+
+
+def day_first_for(values):
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
+    for v in values:
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def file_order(values, name, notes):
+    """day_first_for, telling the reader (once) when the file's order is in doubt."""
+    values = list(values)
+    note, order = order_note(values), day_first_for(values)
+    note = f"{name}: {note}" if note and name else note
+    if note and note not in notes:
+        notes.append(note)
+    return order
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
 
 
 def to_moment(v, tz, day_first=False):
@@ -397,8 +560,8 @@ def to_moment(v, tz, day_first=False):
                 zone = dt.timezone(sign * dt.timedelta(hours=int(digits[:2]), minutes=int(digits[2:])))
             return dt.datetime(d.year, d.month, d.day, h, mi, se, tzinfo=zone), True
         return dt.datetime(d.year, d.month, d.day, h, mi, se, tzinfo=tz), True
-    parts = s.split(None, 1)
-    d = to_date(parts[0], day_first)
+    parts = [x for x in re.split(r"[T ,]\s*", s, maxsplit=1) if x]
+    d = to_date(parts[0], day_first) if parts else None
     if d is None:
         return None, False
     if len(parts) == 1:
@@ -595,9 +758,10 @@ def load_owners(path, cfg, clock):
     name = os.path.basename(path)
     if rows and "owner" not in cols:
         raise InputError(f"{name}: no owner name column (looked for: {', '.join(ALIASES['owners']['owner'])})")
-    day_first = day_first_for([r.get(f, "") for r in rows for f in ("start_date", "end_date")])
-    owners = {}
     notes = []
+    away_dates = [x for r in rows for x in re.findall(r"\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}", r.get("away", ""))]
+    day_first = file_order([r.get(f, "") for r in rows for f in ("start_date", "end_date")] + away_dates, name, notes)
+    owners = {}
     for r in rows:
         o = r.get("owner", "")
         if not o:
@@ -697,6 +861,9 @@ def stage_of(text, cfg):
     return None
 
 
+NEGATED = re.compile(r"\b(not|never|non|no|un|didn t|did not|isn t|wasn t)( yet| an?| been| be)* \w+( booked)?")
+
+
 def exit_of(text, cfg):
     k = norm_key(text)
     if not k:
@@ -706,9 +873,17 @@ def exit_of(text, cfg):
             return ex
     order = ["disqualified"] + [e for e in cfg["exit_words"] if e != "disqualified"]   # "not qualified" is not "qualified"
     for ex in order:
-        if ex in cfg["exit_words"] and words_in(text, cfg["exit_words"][ex]):
+        if ex in cfg["exit_words"] and words_in(k, cfg["exit_words"][ex]):
+            # "Not converted", "No opportunity": the word is there, the outcome isn't
+            if ex == "sql" and not words_in(NEGATED.sub(" ", k), cfg["exit_words"][ex]):
+                return "disqualified" if "qualified" in k else None
             return ex
     return None
+
+
+LEAD_TIMES = ("created_at", "routable_at", "assigned_at", "first_touch_at", "accepted_at", "rejected_at", "sql_at",
+              "sqo_at", "disposition_at", "requalified_at")
+MEETING_TIMES = ("held_at", "accepted_at", "rejected_at")
 
 
 def load_leads(path, cfg, clock):
@@ -716,10 +891,9 @@ def load_leads(path, cfg, clock):
     name = os.path.basename(path)
     if rows and "lead_id" not in cols and "email" not in cols:
         raise InputError(f"{name}: no lead id or email column")
-    time_fields = ("created_at", "routable_at", "assigned_at", "first_touch_at", "accepted_at", "rejected_at",
-                   "sql_at", "sqo_at", "disposition_at", "requalified_at")
-    day_first = day_first_for([r.get(f, "") for r in rows for f in time_fields])
+    time_fields = LEAD_TIMES
     leads, notes = [], []
+    day_first = file_order([r.get(f, "") for r in rows for f in time_fields], name, notes)
     unreadable = Counter()
     for r in rows:
         L = {k: r.get(k, "") for k in ALIASES["leads"]}
@@ -773,7 +947,7 @@ def timing(leads, owners, accounts, cfg, clock, as_of, add, cols=None):
     rows = []
     for L in leads:
         tier, start, how, start_time = classify(L, cfg)
-        L["tier"], L["start"], L["start_how"] = tier, start, how
+        L["tier"], L["start"], L["start_how"], L["start_has_time"] = tier, start, how, start_time
         acct, match_how = match_account(L, accounts, cfg)
         L["account"], L["match_how"] = acct, match_how
         if tier == "other":
@@ -1256,8 +1430,8 @@ def load_meetings(path, clock):
     name = os.path.basename(path)
     if rows and "held_at" not in cols:
         raise InputError(f"{name}: no meeting date column (looked for: {', '.join(ALIASES['meetings']['held_at'])})")
-    day_first = day_first_for([r.get(f, "") for r in rows for f in ("held_at", "accepted_at", "rejected_at")])
-    out = []
+    out, notes = [], []
+    day_first = file_order([r.get(f, "") for r in rows for f in ("held_at", "accepted_at", "rejected_at")], name, notes)
     for r in rows:
         m = {k: r.get(k, "") for k in ALIASES["meetings"]}
         m["meeting_id"] = m["meeting_id"] or f"row {r['_row']}"
@@ -1267,21 +1441,24 @@ def load_meetings(path, clock):
         m["amount_n"] = to_num(m["amount"])
         m["ccy"] = (m["currency"] or money_currency(m["amount"]) or "").upper()
         out.append(m)
-    return out, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows}
+    return out, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows,
+                 "notes": notes}
 
 
 def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
     if meetings is None:
-        return {"status": "not assessed: no meetings file (--meetings)", "per_sdr": []}
+        return {"status": "not assessed: " + absent("--meetings", "no meetings file (--meetings)"), "per_sdr": []}
     if cols is not None and not ({"accepted_at", "rejected_at"} & cols):
         return {"status": "not assessed: the meetings file has no accepted_at or rejected_at column", "per_sdr": []}
     win_min = cfg["handoff_accept_business_hours"] * 60
-    noshow_words = ["no show", "noshow", "no-show", "cancelled", "canceled", "rescheduled"]
+    noshow_words = ["no show", "noshow", "no-show", "no shows", "no showed", "cancelled", "canceled", "rescheduled", "missed", "not held", "never held", "did not attend", "didn't attend", "not attended", "did not happen",
+                    "didn't happen", "did not show", "didn't show", "unattended"]
     held, open_win, noshows = [], [], 0
     for m in meetings:
         if m["held_at_t"] is None:
             continue
-        if words_in(m["outcome"], noshow_words):
+        if words_in(m["outcome"], noshow_words) or (norm_key(m["outcome"]) in ("declined", "invite declined", "invitation declined")
+                                                    and not (m["accepted_at_t"] or m["rejected_at_t"])):
             noshows += 1
             continue
         if m["held_at_t"] > as_of:
@@ -1361,10 +1538,11 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
                         "pipeline": "; ".join(f"{k} {v:,.0f}" for k, v in sorted(c["pipeline"].items()))})
     human = [m for m in held if not m.get("is_agent")]
     agent = [m for m in held if m.get("is_agent")]
-    pipe = defaultdict(float)
+    pipe, valued = defaultdict(float), Counter()   # converted meetings with an amount, per currency
     for m in human:
         if m.get("converted") and m["amount_n"] is not None:
             pipe[m["ccy"] or "(no currency)"] += m["amount_n"]
+            valued[m["ccy"] or "(no currency)"] += 1
     annual = 365 / span_days if span_days else 0
     pps = {k: round(v * annual / fte_total) for k, v in pipe.items()} if fte_total else {}
     ai = {"status": "no agent-booked meetings"}
@@ -1392,36 +1570,81 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
             "accepted_late": late, "per_sdr": per_sdr, "pipeline_per_sdr_annualised": pps,
             "ramped_sdr_fte": round(fte_total, 2), "period": [str(period[0]), str(period[1])] if period else None,
             "decomposition": {"meetings_held": len(human), "converted": tot_acc,
-                              "avg_value": {k: round(v / tot_acc) for k, v in pipe.items()} if tot_acc else {}},
+                              "converted_by_currency": dict(sorted(valued.items())),
+                              "converted_without_amount": tot_acc - sum(valued.values()),
+                              "avg_value": {k: round(v / valued[k]) for k, v in pipe.items()}},
             "ai_agent": ai}
 
 
-def stage_conversion(leads, meetings, cfg, as_of, small):
+BEFORE_MAX = 0.1       # [pack default] over this share with the later stage first, the rate is not given
+
+
+def stage_conversion(leads, meetings, cfg, as_of, small, cols):
+    """Both ends of a step count a skipped stage as passed through, on the day of the next stage the lead reached: without
+    that the leads that skipped SAL and reached SQL are missing from SAL->SQL. A stage nobody's date records is not
+    assessed, never 0%."""
     win = dt.timedelta(days=cfg["conversion_window_days"])
     sqo_by_lead = {}
     for m in meetings or []:
         if m["accepted_at_t"] and m["lead_id"]:
-            sqo_by_lead.setdefault(m["lead_id"], m["accepted_at_t"])
+            when = (m["accepted_at_t"], m["accepted_at_has_time"])
+            sqo_by_lead[m["lead_id"]] = min(when, sqo_by_lead.get(m["lead_id"], when))       # the first one, in any row order
     pairs = [("MQL->SAL", "start", "accepted_at"), ("SAL->SQL", "accepted_at", "sql_at"), ("SQL->SQO", "sql_at", "sqo_at")]
     out = []
+
+    def reached(L, stage):
+        """(moment, has a time) the lead reached the stage or, with that one skipped, the next one it has; or None."""
+        own = {f: (L["t"][f], L["has_time"][f]) if L["t"][f] else None for f in order}
+        own["sqo_at"] = own["sqo_at"] or sqo_by_lead.get(L["lead_id"])
+        return next((own[f] for f in order[order.index(stage):] if own[f]), None)
+    order = ("accepted_at", "sql_at", "sqo_at")
+    dated = {s: any(L["t"][s] for L in leads) or (s == "sqo_at" and bool(sqo_by_lead)) for s in order}
+
+    def unrecorded(stage):
+        """Why the stage can't be read: no column, or a blank one that isn't simply the next stage nobody reached yet."""
+        if dated[stage]:
+            return ""
+        if stage not in cols:
+            return f"the leads file has no {stage} column"
+        i = order.index(stage)
+        waiting = any(dated[s] for s in order[:i]) and not any(dated[s] for s in order[i + 1:])
+        return "" if waiting else f"no lead has a {stage} date"
     for label, a, b in pairs:
-        by_src = defaultdict(lambda: [0, 0])
+        why = next((w for w in (unrecorded(s) for s in (a, b) if s != "start") if w), "")
+        if why:
+            out.append({"step": label, "source": "all", "converted": "", "entered": "", "rate": f"not assessed: {why}",
+                        "conversion_rate": "", "window_days": cfg["conversion_window_days"], "small_sample": "",
+                        "status": f"not assessed: {why}", "dated_before": "", "not_passed_dated_before": ""})
+            continue
+        by_src = defaultdict(lambda: [0, 0, 0, 0])
         for L in leads:
-            t0 = L["start"] if a == "start" else L["t"][a]
+            t0 = (L["start"], L["start_has_time"]) if a == "start" and L["start"] else None if a == "start" else reached(L, a)
             if a == "start" and L["tier"] == "other":
                 continue
-            if t0 is None or t0 + win > as_of:
+            if t0 is None or t0[0] + win > as_of:
                 continue
-            t1 = L["t"][b] if b != "sqo_at" else (L["t"]["sqo_at"] or sqo_by_lead.get(L["lead_id"]))
-            if b == "accepted_at" and t1 is None and (L["t"]["sql_at"] or L["t"]["sqo_at"]):
-                t1 = L["t"]["sql_at"] or L["t"]["sqo_at"]   # a skipped stage counts as passing through
-            src = L["source"] or "(blank)"
-            for key in (src, "all"):
+            t1, how = reached(L, b), 0
+            if t1:
+                if t0[1] and t1[1]:
+                    gap, limit = t1[0] - t0[0], win
+                else:        # a date alone: whole days
+                    gap = dt.timedelta(days=(t1[0].astimezone(as_of.tzinfo).date() - t0[0].astimezone(as_of.tzinfo).date()).days)
+                    limit = win
+                zero = dt.timedelta(0)
+                how = 1 if zero <= gap <= limit else 2 if -limit <= gap < zero and a != "start" else 3 if gap < zero else 0
+            for key in (L["source"] or "(blank)", "all"):
                 by_src[key][1] += 1
-                if t1 and t0 <= t1 <= t0 + win:
-                    by_src[key][0] += 1
-        for src, (x, n) in sorted(by_src.items(), key=lambda kv: (kv[0] != "all", kv[0])):
-            out.append({"step": label, "source": src, "converted": x, "entered": n, "rate": rate(x, n, small)["text"]})
+                by_src[key][0] += how in (1, 2)
+                by_src[key][2] += how == 2
+                by_src[key][3] += how == 3      # entered and not passed since: an earlier cycle, or a wrong date
+        for src, (x, n, early, out_of) in sorted(by_src.items(), key=lambda kv: (kv[0] != "all", kv[0])):
+            rt = rate(x, n, small)
+            bad = out_of > 1 and out_of > BEFORE_MAX * n      # so many that the two dates don't follow the stages
+            why = f"not assessed: {out_of} of {n} leads have the later stage dated before they entered the earlier one" if bad else ""
+            out.append({"step": label, "source": src, "converted": x, "entered": n, "rate": why or rt["text"],
+                        "conversion_rate": "" if bad else rt["value"], "window_days": cfg["conversion_window_days"],
+                        "small_sample": "yes" if n < small else "no", "status": why or "assessed",
+                        "dated_before": early, "not_passed_dated_before": out_of})
     return out
 
 
@@ -1710,6 +1933,13 @@ BALANCE_COLS = ["team", "month", "rep", "role", "weight", "available_business_da
                 "ratio", "hand_raiser", "mql", "verdict"]
 SDR_COLS = ["sdr", "agent", "held", "accepted_in_window", "accepted_late", "rejected", "no_decision", "conversion",
             "ramped_fte", "pipeline"]
+STAGE_COLS = ["step", "source", "converted", "entered", "conversion_rate", "window_days", "small_sample", "status", "dated_before",
+              "not_passed_dated_before"]
+STAGE_LIMITS = [
+    "cohort by the day the lead entered the earlier stage; only leads whose window has closed are counted",
+    "MAL->MQL is not assessed: the leads file has no time for entering MAL (marketing accepted)",
+    "MQL entry is the MQL or hand-raise time, else the creation time when the file has none",
+    "split by source only; compare with your own trend, as published rates use other stage definitions"]
 ROUTING_COLS = ["lead_id", "rule", "expected", "owner", "logged_rule", "verdict"]
 TIER_NAME = {"hand_raiser": "Hand-raiser", "mql": "MQL", "other": "Other"}
 
@@ -1821,9 +2051,12 @@ def report(res, cfg):
         pps = H["pipeline_per_sdr_annualised"]
         L += [f"Pipeline per ramped SDR, annualised over {H['period'][0]}..{H['period'][1]}: "
               f"{'; '.join(f'{k} {v:,}' for k, v in sorted(pps.items())) or 'no accepted amounts'} "
-              f"({H['ramped_sdr_fte']} ramped SDR FTE; meetings {H['decomposition']['meetings_held']} x converted "
-              f"{H['decomposition']['converted']} x average "
-              f"{'; '.join(f'{k} {v:,}' for k, v in sorted(H['decomposition']['avg_value'].items())) or '-'}). "
+              f"({H['ramped_sdr_fte']} ramped SDR FTE; meetings held {H['decomposition']['meetings_held']}, converted "
+              f"{H['decomposition']['converted']}; converted x average value: "
+              + ("; ".join(f"{k} {H['decomposition']['converted_by_currency'][k]} x {v:,}"
+                           for k, v in sorted(H['decomposition']['avg_value'].items())) or "-")
+              + (f"; {H['decomposition']['converted_without_amount']} converted with no amount"
+                 if H['decomposition']['converted_without_amount'] else "") + "). "
               "Each currency on its own. Survey median $3.78M a year, driven by deal size [survey: Bridge Group 2025].", ""]
         ai = H["ai_agent"]
         if "agent_meetings" in ai:
@@ -1840,6 +2073,10 @@ def report(res, cfg):
           "passed through. Published MQL-to-SQL rates differ five-fold because definitions differ: compare only "
           "with your own trend.", ""]
     L += table(["Step", "Source", "Rate"], [[r["step"], r["source"], r["rate"]] for r in s["stage_conversion"]]) + [""]
+    for r in s["stage_conversion"]:
+        if r["source"] == "all" and (r["dated_before"] or r["not_passed_dated_before"]):
+            L += [f"{r['step']}: {r['dated_before']} lead(s) have the later stage dated before the earlier one, within the window, and "
+                  f"count as passed; {r['not_passed_dated_before']} have it longer before, or before they became an MQL, and count as not passed.", ""]
     if s["routing"]:
         RT = s["routing"]
         L += ["## Routing rules", "", f"Leads checked against your spec: {RT['checked']}; owner differs from the first "
@@ -1951,6 +2188,7 @@ def run(a):
     problem = check_config(cfg)
     if problem:
         raise InputError(f"config: {problem}")
+    DATE_ORDER["set"] = cfg["date_order"]
     for p in (a.leads, a.owners, a.accounts, a.meetings, a.owner_history, a.routing_rules):
         if p and not os.path.isfile(p):
             raise InputError(f"{os.path.basename(p)}: file not found")
@@ -1966,7 +2204,9 @@ def run(a):
 
 
 def analyse(a, cfg, clock):
-    inputs, raw, notes = {}, [], []
+    inputs, raw = {}, []
+    notes = screen_dates(a, [("leads", "leads", LEAD_TIMES, True), ("owners", "owners", ("start_date", "end_date"), True),
+                             ("meetings", "meetings", MEETING_TIMES, False)])
     leads, info = load_leads(a.leads, cfg, clock)
     if not leads:
         raise InputError(f"{info['file']}: no rows")
@@ -1995,7 +2235,8 @@ def analyse(a, cfg, clock):
         raw.append((ai["file"], ai["raw"]))
     if a.meetings:
         meetings, mi = load_meetings(a.meetings, clock)
-        inputs["meetings"] = {k: v for k, v in mi.items() if k != "raw"}
+        inputs["meetings"] = {k: v for k, v in mi.items() if k not in ("raw", "notes")}
+        notes += mi["notes"]
         raw.append((mi["file"], mi["raw"]))
     if a.owner_history:
         history, hi = load_history(a.owner_history)
@@ -2054,7 +2295,7 @@ def analyse(a, cfg, clock):
     res["reassignment"] = reassignment(leads, history, owners, add, small)
     res["handoffs"] = handoffs(meetings, owners, cfg, clock, as_of, add, small,
                                set(inputs["meetings"]["columns"]) if meetings is not None else None)
-    res["stage_conversion"] = stage_conversion(leads, meetings, cfg, as_of, small)
+    res["stage_conversion"] = stage_conversion(leads, meetings, cfg, as_of, small, set(info["columns"]))
     res["routing"] = routing_check(leads, spec, owners, cfg, add) if spec else None
     res["lenses"] = lenses(leads, owners, meetings, cfg)
     if not owners:
@@ -2098,11 +2339,18 @@ def summary(res, cfg):
         "balance": {"status": res["balance"]["status"], "notes": res["balance"].get("notes", [])},
         "reassignment": {k: v for k, v in res["reassignment"].items() if k != "rate"},
         "handoffs": {k: v for k, v in H.items() if k not in ("conversion", "per_sdr", "pipeline_per_sdr_annualised")},
+        "stage_conversion": {"definition": METRICS["lead_stage_conversion_rate"],
+                             "window_days": cfg["conversion_window_days"],
+                             "status": "assessed" if any(x["status"] == "assessed" for x in res["stage_conversion"]) else
+                             res["stage_conversion"][0]["status"] if len(res["stage_conversion"]) == 3 else
+                             "not assessed: no lead entered a stage long enough ago for its window to have closed",
+                             "steps": [{k: x[k] for k in STAGE_COLS if k != "window_days"}
+                                       for x in res["stage_conversion"]], "limits": STAGE_LIMITS},
         "routing": None if not res["routing"] else {"checked": res["routing"]["checked"], "differ": res["routing"]["differ"],
                                                     "shadowed": res["routing"]["shadowed"]},
         "lenses": res["lenses"],
         "instruction_like": res["instruction_like"],
-        "notes": res["notes"],
+        "notes": assumed_first(res["notes"]),
         "config": {k: cfg[k] for k in ("timezone", "business_hours", "holidays", "sla", "accept_window_hours",
                                        "acceptance_target", "disposition_days", "handoff_accept_business_hours")},
     }
@@ -2114,6 +2362,7 @@ def write_outputs(out, res, cfg):
               TIMING_COLS)
     write_csv(os.path.join(out, "findings.csv"), res["findings"], FINDING_COLS)
     write_csv(os.path.join(out, "rep_balance.csv"), res["balance"]["rows"], BALANCE_COLS)
+    write_csv(os.path.join(out, "stage_conversion.csv"), res["stage_conversion"], STAGE_COLS)
     if res["handoffs"].get("per_sdr"):
         write_csv(os.path.join(out, "sdr_handoffs.csv"), res["handoffs"]["per_sdr"], SDR_COLS)
     if res["routing"]:

@@ -71,3 +71,8 @@ test("abstains when the best score is below the bound ratio", () => {
   assert.ok(strong.best_ratio > MIN_RATIO);
   assert.equal(strong.abstained, false);
 });
+
+test("a query for exclusivity finds a clause that says exclusive, and the other way round", () => {
+  assert.deepEqual(tokenize("exclusivity"), tokenize("exclusive"));
+  assert.notDeepEqual(tokenize("university"), tokenize("universe"));
+});

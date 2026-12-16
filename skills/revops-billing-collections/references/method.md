@@ -22,8 +22,10 @@ billing against contracts, lists inputs, and checks billings against finance's o
   "chase_after_days": 30, "chase_recency_days": 14, "owner_after_days": 60,
   "usage_billing_lag_days": 15, "usage_in_arrears": true, "first_invoice_days": 30,
   "burn_fast": 1.2, "burn_slow": 0.8, "burn_window_months": 3, "burn_runout_margin_days": 30,
+  "rpo_include_arrears": true, "price_changes": [], "price_change_months": 2, "price_change_min_accounts": 30,
+  "price_change_min_events": 5,
   "amount_tolerance_pct": 0.5, "amount_tolerance_abs": 1.0, "reconcile_tolerance_pct": 2.0,
-  "timezone": "UTC", "bookings_basis": "as in the deals file"
+  "timezone": "UTC", "fiscal_year_start_month": 1, "date_order": "auto", "bookings_basis": "as in the deals file"
 }
 ```
 
@@ -35,7 +37,17 @@ value of the wrong kind or an unknown time zone stops the run with a JSON error 
 
 - **Columns:** one column per field, chosen once per file: the config's `columns` first, then the
   built-in names (see `ALIASES` in the script). Headers not read are listed under Data notes.
-- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates; day/month order decided once per file.
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: a file the run needs
+  (invoices, contracts or payments) stops it with an error that names the setting, any other file is left out and what
+  needs it says "not assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`)
+  always wins. A time after the date (`01/02/2026, 10:15 AM`) is fine.
+- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates.
   A timestamp with an offset (`2026-03-31T23:30:00-05:00`, `...Z`) is converted to `timezone` before its
   date is taken; one without an offset keeps its written date. Billing tools differ here: Stripe's
   reports use UTC while its charts use the account's zone, so monthly totals can differ [vendor:
@@ -52,8 +64,12 @@ value of the wrong kind or an unknown time zone stops the run with a JSON error 
   (credit-note states). Other statuses are read from payments and dates only, and counted in Data notes.
   Charge type words: recurring (subscription, seat, platform, commitment, prepaid, capacity, minimum),
   usage (usage, overage, metered, consumption, pay as you go, true-up), one_time (setup,
-  implementation, services, training). A blank or unknown charge type is left out of the usage and
-  schedule checks and counted.
+  implementation, services, training). Words inside a longer text count ("Annual platform fee"),
+  and text that fits two kinds is unknown. An invoice with a blank or unknown charge type is left out of the usage checks and
+  counted. One_time also covers migration, consulting, travel, expenses, tax, interest and late fees. On a contract with a
+  fixed fee only, a blank type is read as that fee when no invoice of the contract is typed recurring, or when the amount is a
+  period's fee; a word not known never is. The schedule check is "not assessed" when those left out would close a gap; RPO is
+  "not final" (below). On a contract with usage it could be either, so RPO leaves the contract out and names it.
 - **Due date:** the file's, else invoice date + the contract's payment terms, else net 30
   (`default_terms_days`) [vendor: Common Paper, 30 days from invoice in 62% of agreements]. Marked
   "computed" in `ar_ageing.csv`.
@@ -63,14 +79,17 @@ value of the wrong kind or an unknown time zone stops the run with a JSON error 
   as-of date, but past month ends can't be rebuilt, so DSO is "not assessed" (ageing still runs).
 - **Duplicates:** an exact repeat of an invoice row (every cell the same) is counted once; two
   different rows with one invoice id are both left out of every total and named. Payments and usage
-  rows repeating a `payment_id` or `usage_id` are counted once; usage rows for the same contract and
+  rows repeating a `usage_id` are counted once, and so are payment rows repeating a `payment_id` for the same invoice
+  (one payment can settle several invoices, so each invoice it names keeps its share; repeats that differ in date or
+  amount are named); usage rows for the same contract and
   month are otherwise summed (metering exports often split a month).
 - **Contracts:** end date from the file, else start + term months - 1 day. Billing frequency:
   monthly (1), quarterly (3), semi-annual (6), annual (12), upfront (the whole term at the start).
   Billing timing: arrears if the cell says so, else advance [filing: Salesforce and Okta bill most
   subscriptions annually in advance; the wiki]. Commitment period: term (blank reads as term, and is
   listed under Usage terms missing), annual (each contract year) or monthly.
-- **Deals:** only rows whose status reads as won are used (no status column: every row). Type: new,
+- **Deals:** only rows whose status reads as won are used (no status column: every row).
+  "Closed Won - awaiting PO" is won, "Won - pending signature" isn't yet. Type: new,
   expansion (upsell, add-on, cross-sell), renewal, else other. A deal with no currency takes the only
   invoice currency when there is one, and says so.
 
@@ -100,6 +119,10 @@ value of the wrong kind or an unknown time zone stops the run with a JSON error 
   (the wiki, unsourced).
 
 ## Days sales outstanding
+
+A month counts as complete only when the as-of date is after its last day. With an as-of date that is itself a month end,
+that month is still open: DSO, bookings, billings, revenue and RPO stop at the month before, and a data note says so
+(`last_complete_month` in the JSON). Run as of the next day to include it.
 
 Per currency, at each of the last `dso_months` month ends before the as-of date:
 
@@ -180,14 +203,17 @@ The same formula and defaults as `revops-renewals` (consumption here is valued a
 
 - **Schedule:** annual value (else the commitment annualised: term commitment x 12 / term months,
   annual as is, monthly x 12) x frequency / 12 per period, periods from the start date every
-  `frequency` months to the end; upfront is one period for the term. Periods count when they have
+  `frequency` months to the end; upfront is one period for the term. A last period the end
+  date cuts short is expected pro rata (whole months, else days), as in RPO. Periods count when they have
   started (advance) or ended (arrears). Schedules come from the booked deal [operator]; commitments
   billed in advance, overage in arrears [filing: Datadog].
 - **Billed** = recurring-charge invoices for the contract issued by the as-of date, net of credit notes.
   Usage and overage invoices are not counted (shown in `usage_billed_not_compared`).
 - **Flags:** Matches (within tolerance); Schedule underbilled (with each due period that has no
   invoice within 15 days of its start, or issued from 31 days before it to its end); Billing not set up
-  (no recurring invoice at all); Schedule overbilled (possible double billing); Starts later.
+  (no recurring invoice at all); Schedule overbilled (possible double billing); Short last
+  period (a question: the cut-short last period was invoiced at the full fee, so check whether the contract bills it in
+  full; a pro-rata invoice is never flagged); Starts later.
 - Subscription line detail (uplifts, ramps, amendments, discounts) is `revops-deal-desk`'s.
 
 ## Possible double billing
@@ -224,23 +250,87 @@ question BIL-Q10 ("a customer billed twice after moving to a contract"; unsource
   [practitioner: Kellogg; filing: Okta also subtracts the change in unbilled receivables]. A month whose
   gap exceeds the larger of `amount_tolerance_abs` and `reconcile_tolerance_pct` (2%) of billings
   [pack default] is a **Reconciliation gap**. The first finance month has no prior balance and is not
-  checked. Quarter rows sum whole quarters only.
+  checked. Quarter rows sum whole quarters only; `fiscal_year_start_month` (1) sets where quarters start. With another month
+  the label is FY2027-Q1, named by the calendar year the fiscal year ends in. A plain 2026-Q1 is always a calendar quarter.
 - A finance file with no currency is read as the only invoice currency; with several invoice
   currencies, revenue is not assessed.
 
 ## RPO inputs
 
-- **RPO** = deferred revenue + unbilled non-cancellable contract value at a point in time; cRPO is the
+- **RPO** = deferred revenue + unbilled non-cancellable contract value for service still to come, at a point in time; cRPO is the
   part expected within 12 months [filing: Snowflake, Salesforce]. Exclusions differ by filer: ServiceNow
   leaves out contracts billed in arrears; Confluent and Snowflake leave out pay-as-you-go and on-demand
   use [filing]. So RPO is a floor, not a forecast (the wiki's failure mode "RPO read as a revenue
   forecast").
-- **Per open contract:** contracted total (the schedule over the whole term), recurring billed to date,
+- **Per open contract:** contracted total (the schedule over the whole term; a last period the end date cuts short counts for
+  the months, else days, it runs: 18 months billed yearly is 1.5 years of the fee), recurring billed to date,
   **unbilled contracted** = max(0, total - billed), **scheduled next 12 months** = periods starting
   (advance) or ending (arrears) in the next 12 months, capped at the unbilled value. Cancellable "yes"
   is excluded; "not stated" is included as "confirm". The 12-month figure is time-based; consumption
   businesses estimate their 12-month share from past consumption, so it can differ [filing: Snowflake].
 - The totals in the report are an input. Finance adds deferred revenue and decides what is RPO.
+
+## Remaining performance obligations
+
+Written to `rpo.csv` and `remaining_performance_obligations` in the JSON, one row per currency
+[wiki: remaining-performance-obligations]:
+
+- **RPO** = deferred revenue + unbilled non-cancellable contract value for service after that day, both at the same day: the
+  latest closed month end for which the finance file has a deferred balance. A contract whose linked deal closed later was
+  not signed yet and is left out.
+- **How the columns tie:** `rpo` = `deferred_revenue` + `unbilled_non_cancellable` - `delivered_not_billed`.
+  `unbilled_non_cancellable` is all that is contracted and not billed (the per-contract sum above, worked out again at that
+  day); `delivered_not_billed` is the part of it for service already given: contracts billed in arrears, or an advance
+  invoice that is late. The wiki's RPO is "not yet recognised", so that part is revenue earned, not RPO.
+- **Usage commitments** are in with all that is unbilled: without usage nobody knows how much of one was delivered.
+- **Counted:** only contracts stated as not cancellable. Where the contract doesn't say, the unbilled value has its own
+  column (`unbilled_cancellable_not_stated`) and is not in RPO.
+- **Left out and named** (`contracts_left_out`): no readable schedule, a later start with no signing date, and a
+  commitment that is billed as usage, or that has an invoice with no charge type (it could be the fee or usage).
+- **Not assessed:** no contracts, no finance file, no deferred balance in that currency, a negative deferred balance (a trial
+  balance shows a liability with a minus: give it as a positive one), or no fee invoice that names one of the contracts. When
+  some don't, the status says how many. Currencies are never added.
+- **cRPO** = `deferred_revenue_12m` from the finance file (the part of deferred revenue finance expects to recognise in the
+  next 12 months; balance sheets call it current deferred revenue) + the unbilled non-cancellable fees that fall in the 12
+  months after that day. As in RPO, an `annual_value` fee is spread evenly over the days of the schedule period it pays for; what is
+  billed fills the oldest periods first. Without the finance column, or with a usage commitment that runs past the 12
+  months (the customer decides when to consume it), cRPO is "not assessed" and says why. Columns `deferred_next_12m`,
+  `unbilled_next_12m`, `crpo`, `crpo_status`.
+- **Arrears:** contracts billed in arrears are in RPO by default, with their service still to come. One filer leaves them out:
+  `rpo_include_arrears: false` does that. `of_which_billed_in_arrears` shows their whole unbilled value either way.
+- **Unknown charge types:** an invoice on a counted contract typed with a word not known ("Widgets") is not guessed to be the
+  fee. The figures are given without it, it is listed (`invoices_not_counted`), and the status starts with "not final", as
+  does cRPO's: if it is the fee, the unbilled part is too high by it.
+- **contracts_counted:** the contracts whose unbilled value is in `unbilled_non_cancellable`: not cancellable, signed by that
+  day, not ended, with a readable schedule. One that is billed in full counts, with 0 unbilled. Cancellable contracts, those
+  that don't say, those in `contracts_left_out` and, with `rpo_include_arrears: false`, those billed in arrears don't.
+- **Limits:** an operating estimate, not the figure for a filing. Not a forecast either (wiki: rpo-read-as-forecast): it is
+  a committed floor that leaves out usage above a commitment, pay-as-you-go use and renewals, and longer contracts raise it
+  with no more revenue a year.
+
+## Price changes
+
+Written to `price_changes.csv` and `price_changes` in the JSON, only when the config names a change [wiki:
+pricing-change-surprises-customers]:
+
+```json
+{"price_changes": [{"name": "List price rise", "date": "2026-07-01", "notice_date": "2026-05-06"}]}
+```
+
+- **Windows:** the two months before the effective date and the two months from it (`price_change_months`, the wiki's "in
+  the following two months"). The effective date is in the second window.
+- **Measure:** customers with an event / customers billed in the window, per currency, for three events: an invoice issued
+  in the window that is disputed, a credit note issued in it, and a refund (a negative payment) dated in it. Customers are
+  counted, not invoices, so one customer disputing ten invoices is one. An event for a customer not billed in that window
+  is left out.
+- **"rose after the change"** needs all of: both windows with `price_change_min_accounts` (30) customers,
+  `price_change_min_events` (5) customers after, a higher share, and p under 0.01 in a two-sided two-proportion test [pack
+  defaults: three measures are tested at once]. Else "no clear rise", "not judged" (too few customers) or "too early" (the
+  second window has not ended by the as-of date).
+- **Not assessed:** no dispute column, no credit notes or no negative payments anywhere in the files: an absent kind of
+  record is not a zero.
+- **Limits:** a rise is not proof that the change caused it. A dispute flag cleared once settled hides older disputes.
+  Churn on the affected plans is for revops-renewals.
 
 ## IFRS 15 / ASC 606 inputs on usage contracts
 

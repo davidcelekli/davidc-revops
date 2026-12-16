@@ -292,7 +292,7 @@
         },
         {
           "heading": "Additional purchases",
-          "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+          "text": "The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form."
         }
       ]
     },
@@ -408,5 +408,23 @@
     "timing": "advance",
     "net_days": 45
   },
-  "proration": "monthly"
+  "proration": "monthly",
+  "approved_free_text": [
+    {
+      "where": "value \"entities_covered\"",
+      "text": "Harbor Lane Analytics only"
+    },
+    {
+      "where": "value \"permitted_users\"",
+      "text": "Up to 150 named users"
+    },
+    {
+      "where": "value \"remittance_details\"",
+      "text": "Bank details are printed on each invoice"
+    },
+    {
+      "where": "value \"use_case\"",
+      "text": "Operational reporting for the analytics team"
+    }
+  ]
 }

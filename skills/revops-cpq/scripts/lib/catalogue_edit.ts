@@ -95,10 +95,10 @@ export const readCatalogueChanges = (value: unknown, path = "changes"): Catalogu
 // ------------------------------------------------------------------- cells
 
 const productCells = (product: Product): string[] => [
-  product.sku, product.name, product.family ?? "", product.description, product.list_price ?? "", product.unit, product.billing ?? "recurring", String(product.active), product.currency ?? "", product.cost ?? "",
+  product.sku, product.name, product.family ?? "", product.description, product.list_price ?? "", product.unit, product.billing ?? "recurring", String(product.active), product.currency ?? "", product.cost ?? "", product.free_item === true ? "true" : "",
 ];
-/** The columns a catalogue is written with: `cost` only when some product has one, so a file without costs stays as it was. */
-const columnsFor = (products: readonly Product[]) => (products.some((one) => one.cost !== undefined) ? [...PRODUCT_COLUMNS] : PRODUCT_COLUMNS.filter((one) => one !== "cost"));
+/** The columns a catalogue is written with: `cost` and `free_item` only when some product has one, so a file without them stays as it was. */
+const columnsFor = (products: readonly Product[]) => PRODUCT_COLUMNS.filter((name) => (name !== "cost" && name !== "free_item") || products.some((one) => one[name] !== undefined));
 const ruleCells = (rule: Rule): string[] => [
   rule.name, rule.kind, rule.skus.join(","), rule.families.join(","), String(rule.priority), String(rule.active), rule.starts_on ?? "", rule.ends_on ?? "", JSON.stringify(rule.config),
 ];
@@ -133,7 +133,13 @@ const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const sortedProducts = (products: readonly Product[]) => [...products].sort((a, b) => byText(a.sku, b.sku) || byText(a.currency ?? "", b.currency ?? ""));
 const sortedRules = (rules: readonly Rule[]) => [...rules].sort((a, b) => b.priority - a.priority || byText(a.name, b.name));
 
-export const productsCsv = (products: readonly Product[]): string => toCsv([columnsFor(products), ...sortedProducts(products).map((one) => productCells(one).slice(0, columnsFor(products).length))]);
+export const productsCsv = (products: readonly Product[]): string => {
+  const columns = columnsFor(products);
+  return toCsv([columns, ...sortedProducts(products).map((one) => {
+    const cells = rawOf(PRODUCT_COLUMNS, productCells(one));
+    return columns.map((name) => String(cells[name]));
+  })]);
+};
 export const rulesCsv = (rules: readonly Rule[]): string => toCsv([[...RULE_COLUMNS], ...sortedRules(rules).map(ruleCells)]);
 
 // ------------------------------------------------------------------- applying
