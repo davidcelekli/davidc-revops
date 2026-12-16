@@ -376,7 +376,7 @@ export function findPaymentTerms(text: string): ValueMatch[] {
     const days = m[1] === undefined ? wordToNumber(m[2] ?? "") : Number(m[1]);
     if (days !== null) out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${days}`, display: `Net ${days}`, days });
   }
-  for (const m of text.matchAll(/\bhave\s+(\d{1,3})\s+days\s+to\s+pay\b/gi)) {
+  for (const m of text.matchAll(/\b(?:have|got|get|gets|allow|allows)\s+(\d{1,3})\s+days\s+to\s+(?:pay|settle)\b/gi)) {
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${Number(m[1])}`, display: `Net ${Number(m[1])}`, days: Number(m[1]) });
   }
   for (const m of text.matchAll(/\b(?:due|payable)\s+(?:up)?on\s+receipt\b/gi)) {
@@ -396,7 +396,7 @@ export function findPaymentTerms(text: string): ValueMatch[] {
 
 const PAY_WORD = /\b(?:payable|due|pay|pays|paid|payment|remit|settle[sd]?)\b/gi;
 const WITHIN = /\b(?:within|no later than|not later than|due in)\s+$/i;
-const OF_INVOICE = /^\s*(?:of|after|from|following)\s+(?:[\w'\u2019]+\s+){0,5}?(?:invoices?|receipt)\b(?:\s+date\b)?/i;
+const OF_INVOICE = /^\s*(?:of|after|from|following)\s+(?:[\w'\u2019]+\s+){0,5}?(?:invoices?|bills?|receipt)\b(?:\s+date\b)?/i;
 /** Another thing paid or done within N days: a refund, a dispute, a late charge, an answer to a request. */
 const NOT_PAYMENT = /\b(?:refund\w*|reimburs\w*|disput\w*|late|overdue|past due|interest|suspend\w*|suspension|credit note|request)\b/i;
 
@@ -413,7 +413,9 @@ function payWithin(text: string): ValueMatch[] {
     const rest = text.slice(d.end, d.end + 160).split(/[.;](?=\s|$)|\n\n/)[0] ?? "";
     // "Invoices are payable within 60 days.": the invoice comes first, and nothing else is counted from.
     const bare = after === null && !direct && /\binvoic\w*\b/i.test(lead) && !/^\s*(?:of|after|from|following|before|prior)\b/i.test(rest);
-    if ((after === null && !bare) || pay === undefined) continue;
+    // "The college pays within 30 days.", with nothing after it.
+    const plain = after === null && /\b(?:pays?|payments?)\s+(?:is\s+due\s+)?(?:within|no later than|not later than)\s+$/i.test(lead) && rest.trim() === "";
+    if ((after === null && !bare && !plain) || pay === undefined) continue;
     if (NOT_PAYMENT.test(lead) || NOT_PAYMENT.test(rest)) continue;
     const start = d.start - lead.length + (pay.index ?? 0);
     out.push({ start, end: d.end + (after?.[0].length ?? 0), value: `Net ${d.n}`, display: `Net ${d.n}`, days: d.n });

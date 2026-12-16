@@ -6,6 +6,7 @@
  * the sentence, its page and its figures are given, and a person decides. Pure.
  */
 import type { DocumentJson, Page } from "./model.ts";
+import { RELATION_ASKS, relationOf } from "./relations.ts";
 import { findDates, findDays, findDuration, findMoney, findPercent } from "./values.ts";
 import type { DateOrder, ValueMatch } from "./values.ts";
 
@@ -95,7 +96,7 @@ const RULES: Rule[] = [
   { term: "exclusivity", affects: ["operations", "revenue"], all: [/\bexclusiv(?:e|ity|ely)\b/i], none: /\b(?:exclusive (?:remedy|jurisdiction|property|owner|venue)|non-?exclusive|exclusive of|exclusively (?:by|in)|sole and exclusive)\b/i, ask: "What is excluded, where and for how long?" },
   { term: "uncapped_liability", affects: ["operations"], all: [/\b(?:unlimited|uncapped|no (?:limit|cap))\b/i, /\bliabilit\w*\b/i], ask: "Send to legal." },
   { term: "escrow", affects: ["operations", "delivery"], all: [/\bescrow\b/i], ask: "What releases it?" },
-  { term: "side_agreement", affects: ["revenue", "operations"], all: [/\b(?:side letter|separate (?:agreement|letter)|supersed\w*|takes? precedence|shall prevail|order of precedence|notwithstanding)\b/i, /\b(?:agreement|order|terms|letter|contract)\b/i], none: /\bentire agreement\b/i, ask: "Which paper governs? Read it with this one." },
+  { term: "side_agreement", affects: ["revenue", "operations"], all: [/\b(?:side letter|separate (?:agreement|letter)|notwithstanding)\b/i, /\b(?:agreement|order|terms|letter|contract)\b/i], none: /\bentire agreement\b/i, ask: "Which paper governs? Read it with this one." },
 ];
 
 const OBLIGES = /\b(?:shall|will|must|may|agrees?|entitled|obligat\w*|required|requires|has the right|have the right|reserves?|waives?|guarantees?|warrants?|commits?|subject to|provided that|unless|except|notwithstanding|in lieu of|conditional|includ(?:es|ed)|exclud(?:es|ed)|receives?|appl(?:y|ies)|grants?|limited to|fixed|begins?|starts?|is owed|are owed|if|where|when|until|once|deemed|from (?:go-live|delivery|acceptance|activation|signature)|\w+[\u2019']ll|no (?:right|fee|charge)|not)\b/i;
@@ -120,7 +121,7 @@ function* pieces(text: string, from: number, to: number): Generator<[number, num
   re.lastIndex = from;
   for (let m = re.exec(text); m !== null && m.index < to; m = re.exec(text)) {
     const before = text.slice(Math.max(0, m.index - 8), m.index);
-    if (m[0] === "." && (/\b(?:no|e\.g|i\.e|inc|ltd|co|corp|art|sec|approx|llc)$/i.test(before) || /(?:^|\s)\(?(?:\d{1,2}(?:\.\d{1,2})*|[a-z])$/.test(before))) continue;
+    if (m[0] === "." && (/\b(?:nos?|refs?|e\.g|i\.e|inc|ltd|co|corp|art|sec|approx|llc)$/i.test(before) || /(?:^|\s)\(?(?:\d{1,2}(?:\.\d{1,2})*|[a-z])$/.test(before))) continue;
     yield [at, m[0].startsWith("\n") ? m.index : m.index + 1];
     at = m.index + m[0].length;
   }
@@ -175,7 +176,9 @@ export function reviewTerms(doc: Pick<DocumentJson, "pages" | "date_order">, cov
     if (figures.length > 0) hit.figures = figures;
     const rules = RULES.filter((r) => r.all.every((re) => re.test(hit.text)) && r.none?.test(hit.text) !== true);
     for (const r of rules) out.known.push({ term: r.term, affects: r.affects, ...hit, ask: r.ask });
-    if (rules.length > 0) continue;
+    const relation = relationOf(hit.text);
+    if (relation !== null) out.known.push({ term: relation, affects: ["arr", "revenue", "billing", "renewal"], ...hit, ask: RELATION_ASKS[relation] });
+    if (rules.length > 0 || relation !== null) continue;
     const may = COMMERCIAL.filter(([, re]) => re.test(hit.text)).map(([name]) => name);
     const obliges = OBLIGES.test(hit.text);
     // A plain statement ("Tidewatch takes escalations only.") counts too; a "Label: value" line is a field, not a term.

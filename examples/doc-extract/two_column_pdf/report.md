@@ -16,7 +16,7 @@ Status: **ok**.
 | term_length | 12 months | 1 | term is twelve (12) months | exact-label | `term_length.label_value` |
 | arr | USD 42,000.00 | 1 | annual fee for the renewal term is USD 42,000.00 | pattern | `arr.label_sentence` |
 | payment_terms | Net 30 | 1 | Payment terms: Net 30 | exact-label | `payment_terms.label_value` |
-| billing_frequency | annually | 1 | 42,000.00 payable each year in | pattern (timing_not_read: no 'in advance' or 'in arrears' was read; check whether the text says it another way) | `billing_frequency.sentence_billing` |
+| billing_frequency | annually in advance | 1 | payable each year in advance | pattern | `billing_frequency.sentence_billing` |
 | price_uplift_cap | 3% | 1 | Prices may increase by up to 3% | pattern | `price_uplift_cap.label_sentence` |
 
 ## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
@@ -56,7 +56,7 @@ Found by rule. The effect is for a person to judge: nothing here says how revenu
 
 | May hold | Page | Section | Quoted text |
 |---|---|---|---|
-| billing_frequency, auto_renewal | 1 | Fees | The annual fee for the renewal term is USD 42,000.00 payable each year in advance. |
+| auto_renewal | 1 | Fees | The annual fee for the renewal term is USD 42,000.00 payable each year in advance. |
 | start_date, auto_renewal | 1 | Term | The renewal term is twelve (12) months starting on the first of July 2026. |
 | auto_renewal | 1 | Term | Prices may increase by up to 3% at the next renewal of this subscription. |
 

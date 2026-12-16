@@ -419,7 +419,15 @@
      "are forfeited",
      "is forfeited"
     ],
-    "flag_partial": true
+    "flag_partial": true,
+    "exclude_context": [
+     "carries on for another",
+     "due to roll over",
+     "agreement rolls over",
+     "contract rolls over",
+     "subscription rolls over",
+     "term rolls over"
+    ]
    },
    {
     "name": "free_months",
@@ -432,7 +440,10 @@
      "no-charge period",
      "free period"
     ],
-    "sentence": "free_period"
+    "sentence": "free_period",
+    "exclude_context": [
+     "for up to"
+    ]
    },
    {
     "name": "non_standard_clauses",
@@ -576,17 +587,14 @@
    "type": "billing",
    "status": "found",
    "candidates": 1,
-   "value": "annually",
-   "display": "annually",
+   "value": "annually in advance",
+   "display": "annually in advance",
    "page": 1,
-   "start": 97,
-   "end": 127,
-   "text": "42,000.00 payable each year in",
+   "start": 107,
+   "end": 135,
+   "text": "payable each year in\nadvance",
    "confidence": "pattern",
-   "rule": "billing_frequency.sentence_billing",
-   "flags": [
-    "timing_not_read: no 'in advance' or 'in arrears' was read; check whether the text says it another way"
-   ]
+   "rule": "billing_frequency.sentence_billing"
   },
   {
    "name": "auto_renewal",
@@ -661,7 +669,6 @@
    "text": "The annual fee for the renewal term is\nUSD 42,000.00 payable each year in\nadvance.",
    "section": "Fees",
    "fields": [
-    "billing_frequency",
     "auto_renewal"
    ]
   },

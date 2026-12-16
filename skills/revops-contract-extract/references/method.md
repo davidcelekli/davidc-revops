@@ -192,6 +192,30 @@ address an AI:
 
 `sentences` is how many were read. Nothing here decides an accounting treatment.
 
+### Earlier orders and agreements (`scripts/lib/relations.ts`)
+
+Each sentence that speaks of another order or agreement gets one label in `terms.known`, and the report puts them
+first, because they decide whether ARR is swapped or added:
+
+| `term` | Says |
+|---|---|
+| `replaces_earlier_paper` | the earlier one ends and this takes its place |
+| `replaces_part` | named lines, sites or seats move; the rest goes on |
+| `runs_alongside` | both stay in force ("concurrent with", "in addition to", "does not replace") |
+| `amends_earlier_paper` | terms change; the rest stands |
+| `order_of_precedence` | which paper wins a conflict; ends nothing |
+| `entire_agreement` | the standard clause on prior talks and understandings; not proof that a paid order ended |
+| `relation_unclear` | other paper is named beside a word for ending, changing or going on: read it |
+
+A negated ending ("does not replace", "neither agreement is cancelled") is `runs_alongside`, never a replacement.
+"Concurrent users", software versions, replaced hardware and this agreement's own termination are not relations.
+
+### Billing timing
+
+"In advance" and "in arrears" are also read from plain wording: "ahead of the quarter", "at the start of each month",
+"once the quarter is done", "for the month just gone". What the invoice covers ("for the month ahead") beats when it
+is sent. If the words pull both ways, only the frequency is given, flagged `timing_not_read`.
+
 ### Contract family (`combine.ts`)
 
 `family.json` and `family_report.md`: each field's `original` and `amended` value with document, page and effective
