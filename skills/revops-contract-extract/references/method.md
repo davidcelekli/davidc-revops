@@ -249,6 +249,16 @@ first, because they decide whether ARR is swapped or added:
 | `entire_agreement` | the standard clause on prior talks and understandings; not proof that a paid order ended |
 | `relation_unclear` | other paper is named beside a word for ending, changing or going on: read it |
 
+The sentences of a document are then read together (`relationsOf`), because one alone can mislead:
+
+- A named piece leaving an earlier paper ("Night guarding, which is line 3 of HG-2891, finishes on 4 May") is
+  `replaces_part`, though nothing says "replace".
+- A paper that goes on cannot have ended. When one sentence ends something in an order and a nearby one says the order,
+  or the rest of it, carries on, both are `replaces_part`. Sentences that name different papers are never paired, and a
+  surviving duty (confidentiality, unpaid invoices) does not count as carrying on.
+- "Otherwise the contract continues" takes the label of the change it follows: `replaces_part` after a swapped piece,
+  `amends_earlier_paper` after a changed term.
+
 A section deleted and replaced with new text (`section_swap.ts`) is `amends_earlier_paper`, unless the section lists the
 products, quantities or prices sold: then it is `replaces_part`. Three things are looked at, in this order:
 

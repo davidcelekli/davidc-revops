@@ -311,7 +311,7 @@ Last updated 15 December 2026 (Python 3, Node 24):
 | revops-board-deck-check | 154 | pass |
 | revops-call-notes-to-crm | 236 | pass |
 | revops-complete-audit | 85 | pass |
-| revops-contract-extract (Node) | 389 | pass |
+| revops-contract-extract (Node) | 398 | pass |
 | revops-cpq (Node) | 219 | pass |
 | revops-crm-data-audit | 279 | pass |
 | revops-dashboards | 379 | pass |
@@ -326,7 +326,7 @@ Last updated 15 December 2026 (Python 3, Node 24):
 | revops-stage-conversion | 134 | pass |
 | revops-territories | 179 | pass |
 | revops-win-loss | 96 | pass |
-| **all skills** | **3,467** | **pass** |
+| **all skills** | **3,476** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
