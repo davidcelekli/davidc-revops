@@ -1,6 +1,6 @@
 import type { Approved, Product, Quote } from "./types.ts";
 import type { Priced } from "./engine.ts";
-import { array, fail, object, readStamp, text } from "./check.ts";
+import { array, date, fail, object, readStamp, text } from "./check.ts";
 import { readJsonFile } from "./inputs.ts";
 import { parseDecimal } from "./money.ts";
 
@@ -9,6 +9,7 @@ import { parseDecimal } from "./money.ts";
  * - `require_opportunity_id`: a quote with no CRM `opportunity_id` is a problem (no quote, no deal);
  * - `early_stages`: opportunity stage names (any case) at which a rep-given discount is warned about (`early_discount`);
  * - `approval_sla_business_hours`: the approval service level, a number or a map by approver role (`default` for the rest).
+ * - `holidays`: dates the desk is closed, left out of the turnaround's business hours.
  * Approval turnaround is reported whenever an approval carries `requested_at` or `decided_at`, with or without a policy.
  * Defaults and their sources: references/method.md, "Deal process"; references/sources.md.
  */
@@ -18,14 +19,16 @@ export interface Policy {
   early_stages: string[];
   /** Hours by lower-cased approver role, and `default` when the policy sets one. */
   approval_sla: Record<string, number>;
+  /** Days the desk is closed (YYYY-MM-DD, on the requester's clock), left out of business hours like a weekend. */
+  holidays: string[];
 }
 
 /** GitLab's deal desk resolution target for a basic quote request (8 business hours); Sourcegraph's is one business day. */
 export const DEFAULT_SLA_BUSINESS_HOURS = 8;
-/** Business hours: Monday to Friday, 09:00 to 17:00 on the requester's clock (pack default; holidays not handled). */
+/** Business hours: Monday to Friday, 09:00 to 17:00 on the requester's clock (pack default; holidays only as the policy lists them). */
 export const WORKDAY = { start: 9, end: 17 } as const;
 
-export const NO_POLICY: Policy = { require_opportunity_id: false, early_stages: [], approval_sla: {} };
+export const NO_POLICY: Policy = { require_opportunity_id: false, early_stages: [], approval_sla: {}, holidays: [] };
 
 const hoursValue = (value: unknown, where: string): number => {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0 || value > 10_000) return fail(where, "must be a number of business hours above 0");
@@ -33,7 +36,7 @@ const hoursValue = (value: unknown, where: string): number => {
 };
 
 export function readPolicy(path: string): Policy {
-  const raw = object(readJsonFile(path, "policy"), "policy", ["require_opportunity_id", "early_stages", "approval_sla_business_hours"]);
+  const raw = object(readJsonFile(path, "policy"), "policy", ["require_opportunity_id", "early_stages", "approval_sla_business_hours", "holidays"]);
   const sla: Record<string, number> = {};
   const given = raw["approval_sla_business_hours"];
   if (typeof given === "number" || (given !== undefined && (typeof given !== "object" || given === null || Array.isArray(given)))) sla["default"] = hoursValue(given, "policy.approval_sla_business_hours");
@@ -47,6 +50,7 @@ export function readPolicy(path: string): Policy {
     require_opportunity_id: raw["require_opportunity_id"] === undefined ? false : strictBool(raw["require_opportunity_id"], "policy.require_opportunity_id"),
     early_stages: raw["early_stages"] === undefined ? [] : array(raw["early_stages"], "policy.early_stages", 0, 100).map((one, index) => text(one, `policy.early_stages[${index + 1}]`, { min: 1, max: 200 }).trim().toLowerCase()),
     approval_sla: sla,
+    holidays: raw["holidays"] === undefined ? [] : [...new Set(array(raw["holidays"], "policy.holidays", 0, 1000).map((one, index) => date(one, `policy.holidays[${index + 1}]`)))].sort(),
   };
 }
 
@@ -90,11 +94,11 @@ const DAY = 86_400_000;
 const HOUR = 3_600_000;
 
 /**
- * Business hours from a request to its decision, on the requester's clock: Monday to Friday, 09:00 to 17:00, no
- * holidays. With both offsets given, the decision is moved to the request's offset; with neither, both are read as
+ * Business hours from a request to its decision, on the requester's clock: Monday to Friday, 09:00 to 17:00, less
+ * the days in `holidays`. With both offsets given, the decision is moved to the request's offset; with neither, both are read as
  * written; with one, it is not assessed. A decision before its request is not assessed. Rounded to 2 decimals.
  */
-export function businessHours(requested: string, decided: string): { hours: number } | { not_assessed: string } {
+export function businessHours(requested: string, decided: string, holidays: readonly string[] = []): { hours: number } | { not_assessed: string } {
   const from = readStamp(requested);
   const to = readStamp(decided);
   if (from === null || to === null) return { not_assessed: "not assessed: a time does not read" };
@@ -106,7 +110,7 @@ export function businessHours(requested: string, decided: string): { hours: numb
   let total = 0;
   for (let day = Math.floor(start / DAY) * DAY; day < end; day += DAY) {
     const weekday = new Date(day).getUTCDay();
-    if (weekday === 0 || weekday === 6) continue;
+    if (weekday === 0 || weekday === 6 || holidays.includes(new Date(day).toISOString().slice(0, 10))) continue;
     const open = Math.max(start, day + WORKDAY.start * HOUR);
     const close = Math.min(end, day + WORKDAY.end * HOUR);
     if (close > open) total += close - open;
@@ -137,7 +141,7 @@ export function approvalTurnaround(quote: Quote, policy: Policy): Turnaround[] {
       requested_at: given.requested_at ?? null, decided_at: given.decided_at ?? null, sla_business_hours: sla.hours, sla_source: sla.source,
     };
     if (given.requested_at === undefined || given.decided_at === undefined) return { ...base, business_hours: null, within_sla: null, note: `not assessed: ${given.requested_at === undefined ? "requested_at" : "decided_at"} not given` };
-    const measured = businessHours(given.requested_at, given.decided_at);
+    const measured = businessHours(given.requested_at, given.decided_at, policy.holidays);
     if ("not_assessed" in measured) return { ...base, business_hours: null, within_sla: null, note: measured.not_assessed };
     return { ...base, business_hours: measured.hours, within_sla: measured.hours <= sla.hours };
   });

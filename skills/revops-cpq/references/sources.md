@@ -51,8 +51,16 @@ These are the pack's own choices; no source sets them:
   percentage.
 - **Credits and part years.**
   - A credit needs an upgrade rule and is capped at its line.
-  - A part year needs an agreed price.
+  - A part year needs `proration` or an agreed price. By days, the year's own length is the base
+    (365 or 366); by months, whole contract months over 12.
+  - Seats added mid-year take the volume tier of all the seats bought by then.
   - A total below zero blocks the quote.
+- **Product rules, margin floors, payment terms, spend discounts and conditions.** Their kinds and
+  settings follow what CPQ tools commonly offer; the wording, the code and these defaults are the
+  pack's own: a broken product rule blocks unless it says `warn`; a missing fact keeps limits on and
+  discounts off; a margin approval holds for exactly one shortfall; cost never leaves the internal files.
+- **Invoice schedule.** Periods by months, the remainder on the last invoice of the year, one-time
+  items on their start date, no invoice below zero.
 - **Rounding.**
   - The line total is rounded once from unit × quantity × (1 − discount).
   - An uplifted unit price keeps two decimals more than the currency's minor unit or its
@@ -62,7 +70,7 @@ These are the pack's own choices; no source sets them:
 - **Catalogue check.** The severities, and the worst case that stacks every automatic discount
   that can apply.
 - **Deal process.** Business hours are Monday to Friday, 09:00 to 17:00 on the requester's
-  clock, with no public holidays; mixed time zones are not assessed; at the SLA counts as within.
+  clock, less the holidays the policy lists; mixed time zones are not assessed; at the SLA counts as within.
   Which discounts count as early (rep-given ones, not the rules' automatic ones).
 - **Signing.** The default consent text. Matching a signer's email against the quote's
   signatory.

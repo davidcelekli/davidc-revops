@@ -38,7 +38,15 @@
      "service start date",
      "start date",
      "commencement date",
-     "effective date"
+     "effective date",
+     "term start"
+    ],
+    "sentence": "start",
+    "exclude_context": [
+     "will be agreed",
+     "to be agreed",
+     "to be confirmed",
+     "will be confirmed"
     ]
    },
    {
@@ -49,7 +57,15 @@
      "service end date",
      "end date",
      "expiration date",
-     "expiry date"
+     "expiry date",
+     "term end"
+    ],
+    "sentence": "end",
+    "exclude_context": [
+     "will be agreed",
+     "to be agreed",
+     "to be confirmed",
+     "will be confirmed"
     ]
    },
    {
@@ -69,8 +85,14 @@
      "initial term",
      "term length",
      "contract term",
-     "term"
-    ]
+     "term",
+     "minimum period",
+     "minimum term",
+     "contract length",
+     "contract duration",
+     "initial period"
+    ],
+    "sentence": "term"
    },
    {
     "name": "list_price",
@@ -115,8 +137,31 @@
      "annual subscription fee",
      "annual recurring fee",
      "annual fee",
-     "arr"
-    ]
+     "arr",
+     "annual subscription",
+     "yearly subscription fee",
+     "yearly subscription",
+     "yearly fee",
+     "annual platform fee",
+     "annual licence fee",
+     "annual license fee",
+     "annual charges",
+     "annual fees"
+    ],
+    "sentence": "annual_fee"
+   },
+   {
+    "name": "monthly_fee",
+    "type": "money",
+    "description": "Recurring monthly amount as stated",
+    "labels": [
+     "monthly recurring revenue",
+     "monthly subscription fee",
+     "monthly recurring fee",
+     "monthly fee",
+     "mrr"
+    ],
+    "sentence": "monthly_fee"
    },
    {
     "name": "total_contract_value",
@@ -140,6 +185,28 @@
     "match_without_label": true
    },
    {
+    "name": "billing_frequency",
+    "type": "billing",
+    "description": "How often the subscription is invoiced, and whether in advance or in arrears",
+    "labels": [
+     "billing frequency",
+     "billing terms",
+     "billing schedule",
+     "billing cycle",
+     "billing period",
+     "billing",
+     "invoice frequency",
+     "invoicing",
+     "invoice schedule",
+     "payment schedule",
+     "payment frequency",
+     "payment terms",
+     "payment method",
+     "payment"
+    ],
+    "sentence": "billing"
+   },
+   {
     "name": "auto_renewal",
     "type": "boolean",
     "true_phrases": [
@@ -152,7 +219,8 @@
      "renew automatically",
      "renews automatically",
      "shall renew for successive",
-     "will renew for successive"
+     "will renew for successive",
+     "evergreen"
     ],
     "false_phrases": [
      "will not automatically renew",
@@ -162,7 +230,8 @@
      "no automatic renewal",
      "not auto-renew",
      "not automatically renew"
-    ]
+    ],
+    "sentence": "renewal"
    },
    {
     "name": "notice_period",
@@ -174,7 +243,8 @@
      "notice of nonrenewal",
      "notice period",
      "non-renewal"
-    ]
+    ],
+    "renewal_sentence": true
    },
    {
     "name": "price_uplift_cap",
@@ -188,7 +258,17 @@
      "price cap",
      "fees may increase",
      "prices may increase",
-     "pricing may increase"
+     "pricing may increase",
+     "may increase the fees",
+     "may increase fees",
+     "may increase the price",
+     "may increase the prices",
+     "may increase prices",
+     "may increase pricing",
+     "may increase its fees",
+     "may increase its prices",
+     "fees may be increased",
+     "prices may be increased"
     ],
     "exclude_context": [
      "late",
@@ -319,7 +399,11 @@
      "carry over",
      "carries over",
      "carried forward",
-     "carry forward"
+     "carry forward",
+     "carries forward",
+     "carries into the next",
+     "carry into the next",
+     "carried into the next"
     ],
     "false_phrases": [
      "do not roll over",
@@ -334,7 +418,8 @@
      "expires at the end",
      "are forfeited",
      "is forfeited"
-    ]
+    ],
+    "flag_partial": true
    },
    {
     "name": "free_months",
@@ -344,8 +429,10 @@
      "months free",
      "free of charge",
      "at no charge",
-     "no-charge period"
-    ]
+     "no-charge period",
+     "free period"
+    ],
+    "sentence": "free_period"
    },
    {
     "name": "non_standard_clauses",
@@ -463,6 +550,12 @@
    "candidates": 0
   },
   {
+   "name": "monthly_fee",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
    "name": "total_contract_value",
    "type": "money",
    "status": "not found",
@@ -487,6 +580,13 @@
    "flags": [
     "suspicious_context"
    ]
+  },
+  {
+   "name": "billing_frequency",
+   "type": "billing",
+   "status": "not found",
+   "candidates": 0,
+   "note": "2 match(es) on instruction-like lines ignored"
   },
   {
    "name": "auto_renewal",
@@ -543,14 +643,50 @@
    "candidates": 0
   }
  ],
+ "look_here": [
+  {
+   "page": 1,
+   "start": 118,
+   "end": 146,
+   "text": "Effective Date: June 1, 2026",
+   "section": "Renewal Amendment",
+   "fields": [
+    "start_date",
+    "end_date"
+   ]
+  }
+ ],
+ "terms": {
+  "known": [
+   {
+    "term": "discount_or_promotion",
+    "affects": [
+     "arr",
+     "renewal"
+    ],
+    "page": 1,
+    "start": 147,
+    "end": 160,
+    "text": "Discount: 10%",
+    "section": "Renewal Amendment",
+    "figures": [
+     "10%"
+    ],
+    "ask": "Does it end, and does the price step up at renewal?"
+   }
+  ],
+  "unclassified": [],
+  "other": [],
+  "sentences": 4
+ },
  "derived": [],
  "derived_skipped": [],
  "date_order": "ambiguous",
- "ignored_on_instruction_like_lines": 4,
+ "ignored_on_instruction_like_lines": 6,
  "deleted_values": [],
  "summary": {
   "found": 3,
-  "not_found": 18,
+  "not_found": 20,
   "not_assessed": 0,
   "weak": 3,
   "with_conflicts": 0

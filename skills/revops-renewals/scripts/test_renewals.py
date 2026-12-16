@@ -755,6 +755,15 @@ class DocExtract(Tmp):
              if c["contract_id"] == "M1"][0]
         self.assertEqual(m["fields"]["notice_days"]["status"], "conflict")
 
+    def test_an_unconfirmed_amendment_does_not_move_the_end_date_and_is_said(self):
+        was = {"name": "end_date", "value": "2027-12-31", "from": ["start_date", "term_length"], "method": "start + term"}
+        now = {"name": "end_date_as_amended", "value": "2028-12-31", "from": ["start_date", "term_length"], "method": "x"}
+        fields_json(os.path.join(self.docs, "amd"), "amd.pdf", "Amd Ltd", [
+            fx("auto_renewal", True), fx("notice_period", 30, unit="days")], [was, now])
+        r = self.cal()["Amd Ltd"]
+        self.assertEqual(r["renewal_date"], "2027-12-31")
+        self.assertIn("2028-12-31 under the amendment; confirm it is signed", r["checks"])
+
     def test_escalator_from_a_document_is_an_obligation(self):
         fields_json(os.path.join(self.docs, "esc"), "esc.pdf", "Esc Ltd", [
             fx("end_date", "2027-03-31"), fx("price_escalator", 7, 2, "pattern", unit="percent"),

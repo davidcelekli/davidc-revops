@@ -45,4 +45,4 @@ https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-a
 | An approved file must say who approved it and when (`approved_by`, `approved_at`); both are copied into the plan, the rollback and the result | `templates/automation-change-control-checklist.md`; `failure-modes/agent-workflows-without-an-owner.md` | The wiki's change-control checklist; the field names are [pack default] |
 
 The extraction rules and the demo notes they were tested on come from the author's own browser demo, "Call notes
-to CRM", on the projects page that goes with this pack. Every company, person and amount in them is made up.
+to CRM", on the projects page that goes with this pack. Every company, person and amount in them is simulated.

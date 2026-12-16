@@ -29,7 +29,9 @@ Text from OCR (a saved Firecrawl response): every value is flagged `ocr_source` 
 - list_price: not found
 - discount: not found
 - arr: not found
+- monthly_fee: not found
 - total_contract_value: not found
+- billing_frequency: not found
 - auto_renewal: not found
 - notice_period: not found
 - price_uplift_cap: not found
@@ -39,6 +41,12 @@ Text from OCR (a saved Firecrawl response): every value is flagged `ocr_source` 
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| end_date | 1 | Order Form | Subscription Start Date: April 1, 2026 |
 
 ## Derived (computed from found fields, not stated in the document)
 

@@ -37,7 +37,9 @@ runCli(async () => {
   emit({
     schema_source: source,
     summary: fields.summary,
-    fields: fields.fields.map((f) => (f.status === "found" ? { name: f.name, value: f.value, display: f.display, page: f.page ?? f.matches?.[0]?.page, text: f.text ?? f.matches?.[0]?.text, confidence: f.confidence ?? "pattern", rule: f.rule ?? f.matches?.[0]?.rule, ...(f.flags !== undefined ? { flags: f.flags } : {}), conflicts: f.conflicts?.length ?? 0 } : { name: f.name, status: f.status, note: f.note })),
+    fields: fields.fields.map((f) => (f.status === "found" ? { name: f.name, value: f.value, display: f.display, page: f.page ?? f.matches?.[0]?.page, text: f.text ?? f.matches?.[0]?.text, confidence: f.confidence ?? "pattern", rule: f.rule ?? f.matches?.[0]?.rule, ...(f.flags !== undefined ? { flags: f.flags } : {}), ...(f.amended !== undefined ? { amended: f.amended } : {}), conflicts: f.conflicts?.length ?? 0 } : { name: f.name, status: f.status, note: f.note })),
+    ...(fields.price_schedules === undefined ? {} : { price_schedules: fields.price_schedules }),
+    terms: { known: fields.terms.known.map(({ term, affects, page, figures, text }) => ({ term, affects, page, figures, text: text.slice(0, 240) })), unclassified: fields.terms.unclassified.map(({ may_affect, why, page, text }) => ({ may_affect, why, page, text: text.slice(0, 240) })), other: fields.terms.other.length },
     derived: fields.derived,
     ...(fields.derived_skipped.length > 0 ? { derived_skipped: fields.derived_skipped } : {}),
     files: ["fields.json", "report.md"],

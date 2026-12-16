@@ -27,7 +27,9 @@ Status: **ok**.
 - renewal_date: not found
 - discount: not found
 - arr: not found
+- monthly_fee: not found
 - total_contract_value: not found
+- billing_frequency: not found
 - auto_renewal: not found
 - notice_period: not found
 - price_uplift_cap: not found
@@ -37,6 +39,12 @@ Status: **ok**.
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| start_date, end_date | 1 | Order Form | Order Date: March 3, 2026 |
 
 ## Document map
 

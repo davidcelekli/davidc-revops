@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-billing-collections skill. Every company, person and number is
+"""Generate simulated sample data for the revops-billing-collections skill. Every company, person and number is
 invented; the only domains are .example ones.
 
 Writes ONLY skills/revops-billing-collections/examples/data/:

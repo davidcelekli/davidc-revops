@@ -52,7 +52,7 @@ itself (the five sibling skills do that; this one draws it).
 
 ## Spec
 
-`templates/dashboard.json` is a complete example using the 16 standard chart types on made-up
+`templates/dashboard.json` is a complete example using the 16 standard chart types on simulated
 data (6 in the story, the rest under More detail); `templates/revenue_overview.json` adds the KPI
 row and the five revenue types. Top level: `title`, `subtitle` (the page's question), `as_of`,
 `source`, `takeaways` (three), `filters`, `widgets`, `sections`, `notes`, and optionally `targets`

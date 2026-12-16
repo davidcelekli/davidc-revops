@@ -17,6 +17,7 @@ sources behind its thresholds.
 | Project | Licence | What the pack follows |
 |---|---|---|
 | [Redash](https://github.com/getredash/redash) | BSD-2-Clause | The 12-column dashboard grid, the numeral-style format strings, and the API objects written by the dashboard export |
+| [Docling](https://github.com/docling-project/docling), [MinerU](https://github.com/opendatalab/MinerU), [Tesseract](https://github.com/tesseract-ocr/tesseract) | MIT; MinerU's own licence; Apache-2.0 | Their output file formats, read as input; no code from them is used or bundled | `skills/revops-contract-extract/scripts/lib/converted.ts`, `positioned.ts` |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) | AGPL-3.0 (API) | The shape of a parse response with per-page text, read as an input format; no Firecrawl code is used or called | `skills/revops-contract-extract/scripts/lib/firecrawl.ts` |
 
 ## Ideas only (no code, prompts or data copied)

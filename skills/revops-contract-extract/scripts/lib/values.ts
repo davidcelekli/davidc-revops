@@ -10,7 +10,9 @@
  * not read at all.
  */
 
-export type ValueType = "money" | "percent" | "duration" | "days" | "date" | "payment_terms" | "text" | "boolean" | "clause" | "count";
+import { billingIn } from "./sentences.ts";
+
+export type ValueType = "money" | "percent" | "duration" | "days" | "date" | "payment_terms" | "billing" | "text" | "boolean" | "clause" | "count";
 
 export type DateOrder = "mdy" | "dmy" | "ambiguous";
 
@@ -369,10 +371,93 @@ export function findPaymentTerms(text: string): ValueMatch[] {
     const days = Number(m[1]);
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${days}`, display: `Net ${days}`, days });
   }
-  for (const m of text.matchAll(/\bdue\s+(?:up)?on\s+receipt\b/gi)) {
+  // "60 days net", "due net thirty (30) days".
+  for (const m of text.matchAll(new RegExp(String.raw`(?<![\w.,])(\d{1,3})\s+days\s+net\b|\bnet\s+(${NUMBER_WORD})\s*(?:\(\s*\d{1,3}\s*\)\s*)?days\b`, "gi"))) {
+    const days = m[1] === undefined ? wordToNumber(m[2] ?? "") : Number(m[1]);
+    if (days !== null) out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${days}`, display: `Net ${days}`, days });
+  }
+  for (const m of text.matchAll(/\bhave\s+(\d{1,3})\s+days\s+to\s+pay\b/gi)) {
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${Number(m[1])}`, display: `Net ${Number(m[1])}`, days: Number(m[1]) });
+  }
+  for (const m of text.matchAll(/\b(?:due|payable)\s+(?:up)?on\s+receipt\b/gi)) {
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: "Due on receipt", display: "Due on receipt", days: 0 });
   }
+  // "Payment: 30 days", a "30 days from invoice date" cell, "Invoicing: annually in advance, 30 days".
+  for (const m of text.matchAll(/(?:^|\n)[ \t>*\u2022-]*(?:(?:payment(?: terms?)?|net terms)\**:?\**[ \t]*)?:?[ \t]*(\d{1,3})[ \t]+days(?:[ \t]+(?:from|of|after)[ \t]+(?:the[ \t]+)?(?:date[ \t]+of[ \t]+)?(?:the[ \t]+)?invoice(?:[ \t]+date)?)?[ \t]*[.;]?[ \t]*(?=\n|$)|\binvoic\w*\b[^.;\n]{0,40},[ \t]*(\d{1,3})[ \t]+days[ \t]*(?=\n|$)/gi)) {
+    const paid = /payment|net terms|invoic/i.test(m[0]);
+    if (!paid) continue;
+    const n = Number(m[1] ?? m[2]);
+    const from = (m.index ?? 0) + m[0].search(/\d/);
+    out.push({ start: from, end: (m.index ?? 0) + m[0].trimEnd().length, value: `Net ${n}`, display: `Net ${n}`, days: n });
+  }
+  for (const m of payWithin(text)) if (!out.some((o) => o.start < m.end && m.start < o.end)) out.push(m);
   return out.sort((x, y) => x.start - y.start);
+}
+
+const PAY_WORD = /\b(?:payable|due|pay|pays|paid|payment|remit|settle[sd]?)\b/gi;
+const WITHIN = /\b(?:within|no later than|not later than|due in)\s+$/i;
+const OF_INVOICE = /^\s*(?:of|after|from|following)\s+(?:[\w'\u2019]+\s+){0,5}?(?:invoices?|receipt)\b(?:\s+date\b)?/i;
+/** Another thing paid or done within N days: a refund, a dispute, a late charge, an answer to a request. */
+const NOT_PAYMENT = /\b(?:refund\w*|reimburs\w*|disput\w*|late|overdue|past due|interest|suspend\w*|suspension|credit note|request)\b/i;
+
+/** "payable within forty-five days of receipt", "due within 30 days after the invoice date": Net N, calendar days only. */
+function payWithin(text: string): ValueMatch[] {
+  const out: ValueMatch[] = [];
+  for (const d of durationMatches(text)) {
+    if (!/^day/.test(d.unit) || d.business || d.ambiguous !== undefined || !Number.isInteger(d.n)) continue;
+    const lead = clauseLead(text, d.start);
+    const direct = /\b(?:due|payable)\s+$/i.test(lead);
+    if (!WITHIN.test(lead) && !direct) continue;
+    const after = OF_INVOICE.exec(text.slice(d.end, d.end + 120));
+    const pay = [...lead.matchAll(PAY_WORD)].pop();
+    const rest = text.slice(d.end, d.end + 160).split(/[.;](?=\s|$)|\n\n/)[0] ?? "";
+    // "Invoices are payable within 60 days.": the invoice comes first, and nothing else is counted from.
+    const bare = after === null && !direct && /\binvoic\w*\b/i.test(lead) && !/^\s*(?:of|after|from|following|before|prior)\b/i.test(rest);
+    if ((after === null && !bare) || pay === undefined) continue;
+    if (NOT_PAYMENT.test(lead) || NOT_PAYMENT.test(rest)) continue;
+    const start = d.start - lead.length + (pay.index ?? 0);
+    out.push({ start, end: d.end + (after?.[0].length ?? 0), value: `Net ${d.n}`, display: `Net ${d.n}`, days: d.n });
+  }
+  return out;
+}
+
+/** The text before `at` back to the last sentence break or blank line, at most 200 characters. */
+function clauseLead(text: string, at: number): string {
+  return text.slice(Math.max(0, at - 200), at).split(/[.;!?](?=\s)|\n\n/).pop() ?? "";
+}
+
+// ---------------------------------------------------------------- changes from one value to another
+
+const CHANGE_VERB = /\b(?:chang|amend|reduc|increas|extend|revis|modif|lower|rais|shorten|decreas|updat|adjust)\w*\b/i;
+const OPEN = String.raw`["\u201c'\u2018(]*`;
+const CLOSE = String.raw`["\u201d'\u2019)]*`;
+/** "seven percent (" in "from seven percent (7%) to three percent (3%)": the words before the digits that are read. */
+const WORDED = String.raw`(?:[a-z]+(?:-[a-z]+)?\s+(?:percent|per cent)\s*)?`;
+const FROM_BEFORE = new RegExp(String.raw`\bfrom\s+${WORDED}${OPEN}$`, "i");
+const TO_BETWEEN = new RegExp(String.raw`^${CLOSE}\s*to\s+${WORDED}${OPEN}$`, "i");
+const CHANGED_BETWEEN = new RegExp(String.raw`^${CLOSE}\s*(?:(?:is|are|shall be|will be|has been)\s+)?(?:hereby\s+)?(?:(?:deleted|struck)\s+and\s+)?(?:(?:replaced|substituted)\s+(?:with|by)|(?:changed|amended|reduced|increased|extended|revised|lowered|raised)\s+to)\s*:?\s*${WORDED}${OPEN}$`, "i");
+const REPLACE_BEFORE = new RegExp(String.raw`\b(?:replac\w*|delet\w*|substitut\w*|strik\w*)\s+${WORDED}${OPEN}$`, "i");
+const WITH_BETWEEN = new RegExp(String.raw`^${CLOSE}\s*(?:with|by|and\s+(?:inserting|substituting|replacing\s+(?:it|them)\s+with))\s+${WORDED}${OPEN}$`, "i");
+
+/**
+ * Matches that a sentence changes to another value: "changed from 30 days to 90 days", "Net 30 is replaced with Net
+ * 60", "replacing 7% with 3%". The old side is returned: it is no longer what the document says.
+ */
+export function replacedValues(text: string, matches: readonly ValueMatch[]): { old: ValueMatch; new: ValueMatch }[] {
+  const out: { old: ValueMatch; new: ValueMatch }[] = [];
+  for (let i = 0; i + 1 < matches.length; i += 1) {
+    const a = matches[i] as ValueMatch;
+    const b = matches[i + 1] as ValueMatch;
+    if (b.start < a.end || b.start - a.end > 80) continue;
+    const between = text.slice(a.end, b.start);
+    const lead = clauseLead(text, a.start);
+    const changed =
+      CHANGED_BETWEEN.test(between) ||
+      (FROM_BEFORE.test(lead) && TO_BETWEEN.test(between) && CHANGE_VERB.test(lead)) ||
+      (REPLACE_BEFORE.test(lead) && WITH_BETWEEN.test(between));
+    if (changed) out.push({ old: a, new: b });
+  }
+  return out;
 }
 
 /** Words that make a short phrase a payment schedule ("Annual upfront", "quarterly in advance"). */
@@ -397,9 +482,13 @@ export function findText(text: string): ValueMatch[] {
   const m = /^[ \t]*([^\n|]{1,120}?)[ \t.;,]*(?:\n|\||$)/.exec(text);
   if (m === null || (m[1] ?? "").trim() === "") return [];
   const start = (m.index ?? 0) + (m[0].length - m[0].trimStart().length);
-  const value = (m[1] ?? "").trim();
+  // "Customer: Acme Inc. Provider: Beta Ltd": the name stops where the next label starts.
+  const value = ((m[1] ?? "").trim().split(NEXT_LABEL)[0] ?? "").replace(/[ \t.;,]+$/, "");
+  if (value === "") return [];
   return [{ start, end: start + value.length, value, display: value }];
 }
+
+const NEXT_LABEL = /\s+(?=(?:provider|supplier|vendor|seller|customer|client|bill to|ship to|address|attn|attention|contact|e-?mail|phone|(?:effective |order |start |end |signature )?date|order (?:form|no\.?|number)|term|currency|account(?: id| number)?|po(?: number| no\.?)?)[ \t]*:)/i;
 
 export function finderFor(type: ValueType, options: FindOptions = {}): ((text: string) => ValueMatch[]) | null {
   switch (type) {
@@ -415,6 +504,12 @@ export function finderFor(type: ValueType, options: FindOptions = {}): ((text: s
       return (text) => findDates(text, options);
     case "payment_terms":
       return findPaymentTerms;
+    case "billing":
+      // A table cell or the rest of a labelled line; in running text the sentence rule reads it.
+      return (text) => {
+        const m = text.length <= 60 ? billingIn(text) : null;
+        return m === null ? [] : [m];
+      };
     case "text":
       return findText;
     case "count":

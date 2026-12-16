@@ -1,0 +1,93 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-2027-0107",
+      "quote_sha256": "a13bc8916d2eef738ddfcbc1c79cd119f724e825a4cb2c7956214beae0f5f717",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dana Rivers",
+          "email": "dana.rivers@example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sam Okafor",
+          "email": "sam.okafor@example.org"
+        }
+      ],
+      "approvals": [
+        {
+          "year": "all",
+          "sku": "payment_terms:quarterly-advance-net45",
+          "discount_percent": "0",
+          "by": "Marta Finch",
+          "role": "CFO",
+          "at": "2026-12-08",
+          "expires_on": "2027-01-31",
+          "quote_hash": "3f6e67bb3681de76d170076412cb678c28d85a64a8a07a97604ed8e621b23593"
+        }
+      ],
+      "document_sha256": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d",
+      "manifest_sha256": "a9117854354d38e7c443d4a20813b255203f347cb92d9aa0aa1a31715c361409",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8bab20beb521b081a34b5c0cb1162fe55d2816ebf0bec410427f096cd114e11c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "signature_text": "Dana Rivers",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-10T10:00:00Z",
+      "document_sha256": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d",
+      "manifest_sha256": "a9117854354d38e7c443d4a20813b255203f347cb92d9aa0aa1a31715c361409",
+      "prev_hash": "8bab20beb521b081a34b5c0cb1162fe55d2816ebf0bec410427f096cd114e11c",
+      "hash": "6c6386329a4c1c5fe245ca942a7e29109e3cec0009a19b3fb16477fc51f16e42"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "signature_text": "Sam Okafor",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-10T15:00:00Z",
+      "document_sha256": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d",
+      "manifest_sha256": "a9117854354d38e7c443d4a20813b255203f347cb92d9aa0aa1a31715c361409",
+      "prev_hash": "6c6386329a4c1c5fe245ca942a7e29109e3cec0009a19b3fb16477fc51f16e42",
+      "hash": "3ecf656481b7c5110a6840f19e129bafdbc4bcf1aacd7592b45c50ff899b304c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-10T15:00:00Z",
+      "document_sha256": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d",
+      "manifest_sha256": "a9117854354d38e7c443d4a20813b255203f347cb92d9aa0aa1a31715c361409",
+      "prev_hash": "3ecf656481b7c5110a6840f19e129bafdbc4bcf1aacd7592b45c50ff899b304c",
+      "hash": "05c2c0aadb07b37877e91e6b4cdf9a9023031be1c166f619a63b07a30546f532"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "972f556749198df0055fc0a8f2dfcd7f13f1f174d01976e4349ffd8e274bc32a",
+      "at": "2026-12-10T15:00:00Z",
+      "document_sha256": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d",
+      "manifest_sha256": "a9117854354d38e7c443d4a20813b255203f347cb92d9aa0aa1a31715c361409",
+      "prev_hash": "05c2c0aadb07b37877e91e6b4cdf9a9023031be1c166f619a63b07a30546f532",
+      "hash": "ba56afa59855f0a40f9cc038e1f96c5c8192d265f13884eecb39cf2edda5a6c4"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Sample data
 
-Every company, rep, contact and amount here is made up. Company domains end in `.example`; a few
+Every company, rep, contact and amount here is simulated. Company domains end in `.example`; a few
 prospects and contacts use public free-mail domains (gmail.com and similar) on purpose, so the
 free-mail checks have something to find. Each generator is deterministic: same seed, same files.
 

@@ -447,6 +447,33 @@ function columnsFor(header: Seg[], width: number): number[] {
   });
 }
 
+/**
+ * The column of each cell in a row. A cell belongs to the header it lines up with on its left edge, right edge or
+ * centre (amounts are usually right-aligned, so their left edge falls under the column before). When that does not
+ * give every cell its own column in order, each cell goes by where its left edge falls.
+ */
+function columnsOfRow(row: Seg[], header: Seg[], bounds: number[]): number[] {
+  const TOLERANCE = 3;
+  const byEdge = row.map((seg) => {
+    let best = -1;
+    let gap = TOLERANCE;
+    header.forEach((h, i) => {
+      if (seg.x1 < h.x0 || h.x1 < seg.x0) return;
+      const d = Math.min(Math.abs(seg.x0 - h.x0), Math.abs(seg.x1 - h.x1), Math.abs((seg.x0 + seg.x1 - h.x0 - h.x1) / 2));
+      if (d < gap) {
+        best = i;
+        gap = d;
+      }
+    });
+    return best;
+  });
+  if (byEdge.every((col, i) => col >= 0 && (i === 0 || col > (byEdge[i - 1] as number)))) return byEdge;
+  return row.map((seg) => {
+    const col = bounds.findIndex((bound) => seg.x0 < bound);
+    return col < 0 ? bounds.length - 1 : col;
+  });
+}
+
 /** Build the canonical page text and spans from planned blocks. Resolved marks are pushed to `marks`. */
 function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedBlock, number>, marks: LayoutResult["marks"]): Page {
   let text = "";
@@ -464,15 +491,13 @@ function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedB
       let cells: Cell[] | undefined;
       if (proto.segs.length >= 2) {
         cells = [];
+        const cols = block.kind === "table" ? columnsOfRow(proto.segs, header, bounds) : [];
         proto.segs.forEach((seg, c) => {
           if (c > 0) text += " | ";
           const cs = text.length;
           text += seg.text;
           const cell: Cell = { text: seg.text, start: cs, end: text.length };
-          if (block.kind === "table") {
-            const col = bounds.findIndex((bound) => seg.x0 < bound);
-            cell.col = col < 0 ? bounds.length - 1 : col;
-          }
+          if (cols[c] !== undefined) cell.col = cols[c];
           cells?.push(cell);
         });
       } else text += lineText(proto);

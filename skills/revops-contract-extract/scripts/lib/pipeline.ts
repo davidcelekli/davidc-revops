@@ -18,6 +18,8 @@ import { decodeText, htmlToMarkdown, textPage } from "./text_formats.ts";
 import { readDocx } from "./docx.ts";
 import { ZipError } from "./zip.ts";
 import { FirecrawlError, readFirecrawl } from "./firecrawl.ts";
+import { convertedBy, readDocling, readMineru } from "./converted.ts";
+import { isOcrJson, readOcrJson, readTesseractTsv } from "./positioned.ts";
 import type { Revision } from "./model.ts";
 import { buildTree } from "./tree.ts";
 
@@ -46,17 +48,31 @@ export class InputError extends Error {
 
 type Format = DocumentJson["source"]["format"];
 
+/** Which tool's JSON this is. Anything not recognised goes to the Firecrawl reader, which says what it needs. */
+function jsonFormat(bytes: Uint8Array): Format {
+  try {
+    const raw: unknown = JSON.parse(decodeText(bytes));
+    if (isOcrJson(raw)) return "ocr_json";
+    const tool = convertedBy(raw);
+    if (tool !== null) return `${tool}_json`;
+  } catch {
+    // Not JSON: the reader reports it.
+  }
+  return "firecrawl_json";
+}
+
 function formatOf(path: string, bytes: Uint8Array): Format {
   const head = Buffer.from(bytes.subarray(0, 1024)).toString("latin1");
   if (head.includes("%PDF-")) return "pdf";
   const ext = extname(path).toLowerCase();
   if (ext === ".pdf") return "pdf";
   if (ext === ".docx") return "docx";
-  if (ext === ".json") return "firecrawl_json";
+  if (ext === ".json") return jsonFormat(bytes);
+  if (ext === ".tsv") return "tesseract_tsv";
   if (ext === ".md" || ext === ".markdown") return "markdown";
   if (ext === ".html" || ext === ".htm" || ext === ".xhtml") return "html";
   if (ext === ".txt" || ext === ".text" || ext === "") return "text";
-  throw new InputError("unsupported", `unsupported file type "${ext}": give a PDF, .docx, .txt, .md or .html file, or a saved Firecrawl response (.json) (export other office files to PDF first)`);
+  throw new InputError("unsupported", `unsupported file type "${ext}": give a PDF, .docx, .txt, .md or .html file, or a saved Firecrawl, Docling, MinerU or text recognition result (.json, or Tesseract .tsv) (export other office files to PDF first)`);
 }
 
 function emptyDoc(name: string, format: Format, bytes: Uint8Array, sha256: string, reason: string): DocumentJson {
@@ -118,6 +134,23 @@ export async function parseBytes(name: string, bytes: Uint8Array, options: Parse
       protoPages = ocr.pages;
       metaTitle = ocr.title;
       notes.push("Text from OCR (a saved Firecrawl response): every value is flagged ocr_source and kept at pattern confidence or lower; check values against the scan.");
+    } catch (error) {
+      if (error instanceof FirecrawlError) throw new InputError(error.kind, error.message);
+      throw error;
+    }
+  } else if (format === "ocr_json" || format === "tesseract_tsv" || format === "docling_json" || format === "mineru_json") {
+    try {
+      const text = decodeText(bytes);
+      if (format === "ocr_json" || format === "tesseract_tsv") {
+        const ocr = format === "ocr_json" ? readOcrJson(JSON.parse(text), options.maxPages) : readTesseractTsv(text, options.maxPages);
+        protoPages = ocr.pages;
+        notes.push("Text from OCR run on this machine: every value is flagged ocr_source and kept at pattern confidence or lower; check values against the scan.", ...ocr.notes);
+      } else {
+        const read = format === "docling_json" ? readDocling(JSON.parse(text), options.maxPages) : readMineru(JSON.parse(text), options.maxPages);
+        protoPages = read.pages;
+        metaTitle = read.title;
+        notes.push(`Text as ${read.tool} read it, not read from the document here: every value is flagged converted_source and kept at pattern confidence or lower; check values against the original.`, ...read.notes);
+      }
     } catch (error) {
       if (error instanceof FirecrawlError) throw new InputError(error.kind, error.message);
       throw error;
@@ -205,6 +238,16 @@ export async function parseBytes(name: string, bytes: Uint8Array, options: Parse
     notes.push(`Printed table of contents on page ${layout.printedToc.toc_pages.join(", ")}: its lines are kept as text but give no field value or search hit; printed page = PDF page - ${layout.printedToc.offset}.`);
   }
   if (options.dateOrder !== undefined) doc.date_order = options.dateOrder;
+  else {
+    // "01/02/2027 (dd/mm/yyyy)": the paper names its own order.
+    const text = doc.pages.map((p) => p.text).join("\n");
+    const day = /\bdd\s?[\/.-]\s?mm\s?[\/.-]\s?yy(?:yy)?\b/i.test(text);
+    const month = /\bmm\s?[\/.-]\s?dd\s?[\/.-]\s?yy(?:yy)?\b/i.test(text);
+    if (day !== month) {
+      doc.date_order = day ? "dmy" : "mdy";
+      doc.notes.push(`Dates like 03/04/2026 are read ${day ? "day" : "month"} first, as the document says.`);
+    }
+  }
   return doc;
 }
 

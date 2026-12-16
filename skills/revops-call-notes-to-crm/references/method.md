@@ -317,7 +317,7 @@ order form" doesn't match "signed the order form". There is at most one outcome 
 ## 9. How the rules were tested
 
 The rules are a port of the browser demo's rules: "Call notes to CRM" on the projects page. A test
-holds the port to the browser version's output on all 45 of the demo's made-up notes (360 fields).
+holds the port to the browser version's output on all 45 of the demo's simulated notes (360 fields).
 There are two deliberate differences, both on "signed this morning": the port reads "this morning"
 as the call date instead of marking the date **Check**.
 
@@ -343,7 +343,7 @@ The port also adds three guards the browser rules lack, each with a test:
 - "Marcus is pushing for us" at the start of a sentence is a name.
 - An agent's date with no date words in its quote is held back.
 
-The set is small and every note is made up, so these numbers show the rules work as designed.
+The set is small and every note is simulated, so these numbers show the rules work as designed.
 They aren't a benchmark. Re-score on the user's own calls before trusting **Update** rows without a
 look.
 
@@ -471,6 +471,6 @@ with date, sender, side and lines removed, skipped messages, hidden HTML text, a
 email counts. `report.md` gains a call line "email from <address> (<side>)" and an "Email threads"
 section. A run on notes alone writes exactly what it wrote before.
 
-Tested on `sample-data/call_notes_email/` (made up by `tools/make_call_notes_email_data.py`, every
+Tested on `sample-data/call_notes_email/` (simulated by `tools/make_call_notes_email_data.py`, every
 domain an example one), with planted values and near-miss decoys (`scripts/test_email_intake.py`).
 

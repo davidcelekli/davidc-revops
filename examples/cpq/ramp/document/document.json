@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Harbor Lane Analytics, 18-month ramp",
+  "template": "order_form",
+  "date": "2027-01-01",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "title": "Head of Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "files": {
+    "document.md": "ad0f74e618cfabe6f2aeb8fdb69ed03dc7ce4fe8a80360995175fd7e23bb72b7",
+    "document.html": "bade1be784192fc9e107baff5a8747ca30cda3c1e680dd18613a410aebedc432",
+    "document.pdf": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d"
+  },
+  "replaced_characters": []
+}

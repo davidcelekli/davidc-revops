@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write sample-data/call_notes_email/: made-up email threads (emails/*.eml) for revops-call-notes-to-crm, a records file with
+"""Write sample-data/call_notes_email/: simulated email threads (emails/*.eml) for revops-call-notes-to-crm, a records file with
 account domains, and a config. Deterministic: fixed dates, boundaries and bytes, so a re-run is byte-identical.
 
-Every domain is an example.com / example.org / example.net name. Every company, person and amount is made up.
+Every domain is an example.com / example.org / example.net name. Every company, person and amount is simulated.
 
 Planted (the skill must find these):
   - Northgate: amount and competitor from Dana's own new text; economic buyer from an inline reply between quotes;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-onboarding-support skill. Every company and number is invented.
+"""Generate simulated sample data for the revops-onboarding-support skill. Every company and number is invented.
 
 Writes ONLY skills/revops-onboarding-support/examples/data/:
   deals.csv          closed-won deals: close and start dates, product type, tier, ARR, motion, pricing, deal type

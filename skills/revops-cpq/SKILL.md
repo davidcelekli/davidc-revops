@@ -55,10 +55,11 @@ cite the primary source when available, and separate public findings from client
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Catalogue (`--catalogue`, CSV or JSON) | Required | `sku, name, family, description, list_price, unit, billing (recurring, one_time, usage), active, currency`. One list price per product, zero or more; a different `currency` is warned about, never converted. |
+| Catalogue (`--catalogue`, CSV or JSON) | Required | `sku, name, family, description, list_price, unit, billing (recurring, one_time, usage), active, currency`, and optionally `cost` (per unit, in the row's currency, for margin floors). To sell in several currencies, give a SKU one row per currency; the quote uses its own. Nothing is converted: a product with one price in another currency is warned about, and a price book with no row for the quote's currency blocks it. |
 | Pricing rules (`--rules`, CSV or JSON) | Required (may be header only) | `name, kind, skus, families, priority, active, starts_on, ends_on, config` (config is JSON). Kinds and settings: `references/method.md`. |
-| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. A usage line also gives `overage_unit_price` and `unused_commitment`. |
-| Who approves what | For approvals | Without `approvers` on a discount limit, anyone recorded approves. Ask for the approval matrix (who may approve up to which discount) and put it on the limit as `approvers`; ask whether small and enterprise deals use different bands (one limit rule per family or SKU set). |
+| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. A usage line also gives `overage_unit_price` and `unused_commitment`. Optional: `billing` (frequency, advance or arrears, net days), `proration` (monthly or daily), a line's `starts_on` (seats added mid-year, co-terming) and `owned_skus` (what the customer already has). |
+| Who approves what | For approvals | Without `approvers` on a discount limit, anyone recorded approves. Ask for the approval matrix (who may approve up to which discount) and put it on the limit as `approvers`; ask whether small and enterprise deals use different bands (one limit rule per family or SKU set, or `applies_when` on a customer value). Ask too who approves a low margin and payment terms past the standard. |
+| What may be sold together | Optional | Products that need or exclude each other, minimums and pack sizes: `requires`, `excludes` and `quantity_rule` rules. |
 | Changes (`--changes`, JSON) | Optional | Typed changes applied in order, all or nothing: to a quote, a template or the catalogue (`references/method.md`). |
 | CRM opportunity, approval times, deal-process policy (`--policy`, JSON) | Optional | `opportunity_id` and `opportunity_stage` on the quote; `requested_at` and `decided_at` on an approval; a policy can require an opportunity, name early stages and set the approval SLA. Without them nothing changes (`references/method.md`, "Deal process"). |
 | Who signs, their emails, the seller's name and address | For the document | Every signer role needs a signatory, and every template variable a value. |
@@ -68,7 +69,7 @@ templates: `templates/order_form.json`, `templates/amendment.json`,
 `templates/enterprise_agreement.json` and `templates/dpa.json`. Worked inputs are in
 `examples-input/`. Ask for the quote's start date: rules with dates are checked against it, and
 a dated rule on an undated quote is skipped and said. For a term that is not whole years, ask
-for the part year's agreed prices.
+whether part years are priced by month or by day (`proration`), or for the part year's agreed prices.
 
 ## Commands
 
@@ -78,7 +79,8 @@ refusal prints `{"error": ..., ...}` with the details (for example `approvals_pe
 and exits 1.
 
 ```bash
-# 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes); prints quote_hash
+# 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes); prints quote_hash.
+#    With billing terms and a start date, also invoice_schedule.csv
 node scripts/price.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
   --quote examples-input/quote_annual.json [--changes changes.json] [--lint lint.json] [--policy policy.json] --out out/quote
 
@@ -142,7 +144,8 @@ discount. Never compute a price or a discount yourself; every amount comes from 
 
 - **Status.** `ready`, `needs_approval`, `missing_values` or `problems`. Problems block the
   document: an unknown SKU, a negative price, years that do not match the term, a part year at a
-  full year's list price, a credit with no upgrade rule, or a total below zero.
+  full year's list price, a credit with no upgrade rule, a total below zero, a broken product rule (a missing or barred
+  product, a quantity not allowed), or payment terms that contradict the quote's own words.
 - **Warnings and rules not applied** (`quote_report.md`). An expired, inactive or unreadable rule
   is skipped. Graduated bands that start above 1 price the units below at the first band's
   price, and a credit larger than its line is capped. Read both lists before quoting a number.
@@ -157,6 +160,16 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   pending entry says who must approve, and an approval whose `role` (or title in `by`) ranks
   lower is refused. Run `catalogue_check.ts`: `tier_over_limit` lists tier prices that send every
   quote at that volume for approval.
+- **Margin (internal).** With a `cost` in the catalogue, `quote_report.md` and `priced_quote.json` show the
+  margin, and a line under a `margin_floor` waits for approval as `margin:<sku>`. Cost and margin never
+  go on the document, its audit or the signing certificate. Send the customer the document folder's
+  files, never `priced_quote.json` or the report. A product with no cost is warned about, not passed.
+- **Payment terms.** With a `payment_terms` rule, billing terms outside it wait for approval of exactly
+  those terms (`payment_terms:quarterly-advance-net45`), and a quote that states none is a problem.
+- **Invoice schedule.** Its invoices add up to the TCV exactly. Read the dates: usage above the
+  commitment and taxes are not on it, and it is a plan for billing, not an invoice.
+- **Conditional rules** (`applies_when`). When the quote does not say (no billing terms, no such customer
+  value), a limit still applies and a discount is not given. "Rules not applied" lists each one.
 - **Special terms and custom lines.** Every special term waits for approval of its exact text
   (`special_term:<id>`), and a line not in the catalogue waits for approval after a product or
   engineering feasibility check, whenever any discount limit exists. Approve by copying the
@@ -185,7 +198,7 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   problem, so the document is refused ("no quote, no deal"). With `early_stages`, a discount the
   rep gave at one of those stages adds an `early_discount` warning (Ebsta, correlational). With
   `requested_at` and `decided_at` on approvals, `approval_turnaround` gives each one's business
-  hours (Monday to Friday, 09:00 to 17:00, no holidays) against the SLA, 8 hours by default
+  hours (Monday to Friday, 09:00 to 17:00, less any `holidays` the policy lists) against the SLA, 8 hours by default
   (GitLab's basic quote target). None of these moves `quote_hash`.
 - **The effective discount** is the recurring lines' net against the same lines at catalogue
   list price (not uplifted). It is lower than the line discounts suggest when uplifts apply;
@@ -244,14 +257,18 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   stops only the lazy edit. Whether a typed-name e-signature binds the parties depends on the
   jurisdiction and the agreement. Use it for drafts, internal approvals and demos. Details:
   `references/esignature.md`.
-- **Pricing scope.** One list price per product and no FX conversion. No proration by day: a
-  part year needs an agreed price on the line, as `examples-input/quote_upgrade.json` does. No
-  taxes. Usage lines price the committed quantity given; overage is stated, not priced.
+- **Pricing scope.** No FX conversion: each currency needs its own list price. A part year needs
+  `proration` or an agreed price on the line. No taxes. Usage lines price the committed quantity
+  given; overage is stated, not priced. Graduated bands start again for units added mid-year, with a
+  warning. A spend discount reads each contract year's list value, not spend over several quotes.
+- **Product rules** check what is on the quote and in `owned_skus`. They do not choose products,
+  fill in missing ones or read what the customer owns from a CRM.
 - **Renewal uplift** goes in `renewal_uplift_percent`, which prints its own clause; never put it in a
   special term (that waits for approval).
-- **Not covered yet:** structured payment and billing terms (payment terms are only checked as
-  present). The `opportunity_id` is carried as given, never looked up or written to a CRM.
-  Approval turnaround skips no public holidays, and times only approvals, not the whole quote.
+- **Not covered:** custom milestone billing dates (the frequencies are monthly, quarterly, every six
+  months, annual and upfront). The `opportunity_id` is carried as given, never looked up or written
+  to a CRM. Approval turnaround skips only the holidays the policy lists, and times only approvals,
+  not the whole quote.
 - **Trusted input.** `document.ts` trusts `priced_quote.json` as `price.ts` wrote it. It checks
   again what it can (status, problems, the years against the term, signers and their fields),
   but re-run `price.ts` after any hand edit.
@@ -269,8 +286,10 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   the quote must also state the overage rate and what happens to unused commitment, so billing can
   invoice overage from day one.
 - **Segment:** limits apply per SKU or family; for different SMB and enterprise bands, use separate
-  limit rules (or catalogue families) per segment, each with its own `approvers`. A spend ladder or
-  "no discount on monthly plans" can't be expressed yet.
+  limit rules (or catalogue families) per segment, each with its own `approvers`, or one per customer
+  value with `applies_when`. A spend ladder is a `spend_discount` rule; "no discount on monthly plans"
+  is a `discount_limit` of 0 with `applies_when: {"billing_frequency": ["monthly"]}`. Both are worked in
+  `examples-input/price_rules_deal_terms.csv` with `quote_ramp.json`.
 
 ## Shared definitions with revops-deal-desk
 

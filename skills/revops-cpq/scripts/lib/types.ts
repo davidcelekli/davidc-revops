@@ -1,6 +1,7 @@
 /** The shapes every script shares. Inputs are checked by hand in inputs.ts; nothing here validates. */
 
-export const RULE_KINDS = ["volume_tier", "term_discount", "bundle", "package", "upgrade", "discount_limit", "minimum", "year_uplift"] as const;
+export const RULE_KINDS = ["volume_tier", "term_discount", "bundle", "package", "upgrade", "discount_limit", "minimum", "year_uplift",
+  "requires", "excludes", "quantity_rule", "spend_discount", "margin_floor", "payment_terms"] as const;
 export type RuleKind = (typeof RULE_KINDS)[number];
 
 export interface Product {
@@ -13,6 +14,8 @@ export interface Product {
   billing: string | null;
   active: boolean;
   currency: string | null;
+  /** What one unit costs you for the same period as the list price. Internal: it never reaches a document. */
+  cost?: string;
 }
 
 export interface Rule {
@@ -48,6 +51,8 @@ export interface QuoteLine {
   overage_unit_price?: string;
   /** A usage line: what happens to committed units not used (e.g. "expires at the end of each year", "rolls over once"). */
   unused_commitment?: string;
+  /** The line starts inside its contract year (a ramp, or an add-on that ends with the contract): its first day. */
+  starts_on?: string;
 }
 
 export interface QuoteYear { key: string; label: string; period?: string; lines: QuoteLine[] }
@@ -62,6 +67,8 @@ export interface Approved {
   /** When approval was asked for and when it was given (ISO date and time): for turnaround only, never hashed or bound. */
   requested_at?: string; decided_at?: string;
 }
+/** How the quote is billed, as fields. `net_days`: days from the invoice to its due date. */
+export interface BillingTerms { frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "upfront"; timing: "advance" | "arrears"; net_days: number }
 export interface Signatory { role: string; name: string; email: string; title?: string; label?: string }
 
 export interface Quote {
@@ -86,6 +93,11 @@ export interface Quote {
   /** The CRM opportunity this quote belongs to, and its stage when priced (optional; not part of quote_hash). */
   opportunity_id?: string;
   opportunity_stage?: string;
+  billing?: BillingTerms;
+  /** How part of a year is priced from a yearly list price: by whole months or by days. Without it, a part year needs an agreed price. */
+  proration?: "monthly" | "daily";
+  /** Products the customer already has, for the `requires` and `excludes` rules. */
+  owned_skus?: string[];
 }
 
 /** One line as a pricing table shows it: decimal strings, never floats. */

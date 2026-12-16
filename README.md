@@ -121,7 +121,7 @@ top-level `sample-data/` and `examples/`: `examples/data/` and the output beside
 
 ## Try it in a minute
 
-Every company, rep and number in `sample-data/` is made up.
+Every company, rep and number in `sample-data/` is simulated.
 
 ```bash
 python3 skills/revops-icp-scoring/scripts/icp_score.py \
@@ -311,8 +311,8 @@ Last updated 15 December 2026 (Python 3, Node 24):
 | revops-board-deck-check | 154 | pass |
 | revops-call-notes-to-crm | 236 | pass |
 | revops-complete-audit | 85 | pass |
-| revops-contract-extract (Node) | 294 | pass |
-| revops-cpq (Node) | 182 | pass |
+| revops-contract-extract (Node) | 356 | pass |
+| revops-cpq (Node) | 219 | pass |
 | revops-crm-data-audit | 279 | pass |
 | revops-dashboards | 379 | pass |
 | revops-deal-desk | 247 | pass |
@@ -322,11 +322,11 @@ Last updated 15 December 2026 (Python 3, Node 24):
 | revops-onboarding-support | 98 | pass |
 | revops-pipeline-health-forecast | 237 | pass |
 | revops-quota-capacity | 95 | pass |
-| revops-renewals | 207 | pass |
+| revops-renewals | 208 | pass |
 | revops-stage-conversion | 134 | pass |
 | revops-territories | 179 | pass |
 | revops-win-loss | 96 | pass |
-| **all skills** | **3,334** | **pass** |
+| **all skills** | **3,434** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
@@ -345,7 +345,7 @@ The [blind paired retrieval evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md) compar
 synthetic scenarios. GPT-6.2 Sol with live skill and wiki retrieval passed 291 of 300 rubric checks.
 The baseline passed 229 of 300. A separate blinded model judged the reports, and practitioner ratings are pending.
 
-`bench/` tests the first twelve skills (under their current names) against 50 fictional companies of different sizes, industries, eras
+`bench/` tests the first twelve skills (under their current names) against 50 simulated companies of different sizes, industries, eras
 and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and
 transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
 document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
@@ -359,7 +359,7 @@ quota and capacity, billing and collections, onboarding and support, marketing p
 complete audit. Together the two cohorts exercise all 19 skills. The open scenarios run in CI with reformatted exports.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
-six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
+six simulated companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
 `python3 tools/check_eval_data.py` runs the skills against the keys (232 findings pass).
 [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
 cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)

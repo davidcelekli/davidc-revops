@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import type { Template } from "./types.ts";
 import { InputError, KEY } from "./check.ts";
-import { readCatalogue, readJsonFile, readQuote, readRules } from "./inputs.ts";
+import { productsIn, readCatalogue, readJsonFile, readQuote, readRules } from "./inputs.ts";
 import { quoteSections, quoteValues, servicesOf } from "./quote.ts";
 import { compileSections, fillVariables, readTemplate, sectionProblems } from "./sections.ts";
 import { renderHtml } from "./html.ts";
@@ -76,7 +76,7 @@ export function previewTemplate(options: { template: string; catalogue?: string;
   const { quote, priced, pending } = priceWith({ ...given, template: template.slug, sections: structuredClone(template.sections) }, catalogue, ruleSet);
   const built = quoteSections(quote, quote.sections ?? template.sections, priced);
   const problems = [...new Set([...priced.blockers, ...sectionProblems(built.sections, built.line_items), ...templateProblems(template)])];
-  const compiled = compileSections(built.sections, built.line_items, servicesOf(priced, catalogue.products));
+  const compiled = compileSections(built.sections, built.line_items, servicesOf(priced, productsIn(catalogue, quote.currency)));
   const values = quoteValues(quote);
   const unfilled = fillVariables(compiled, values).missing;
   // One fill: real values, and for the rest a visible placeholder (neutralised like any value).

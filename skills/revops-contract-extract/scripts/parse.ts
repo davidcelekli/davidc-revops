@@ -51,6 +51,7 @@ runCli(async () => {
               page: f.page ?? f.matches?.[0]?.page,
               confidence: f.confidence ?? "pattern",
               ...(f.flags !== undefined ? { flags: f.flags } : {}),
+              ...(f.amended !== undefined ? { amended: { value: f.amended.value, ...(f.amended.unit !== undefined ? { unit: f.amended.unit } : {}), page: f.amended.page, amendment: f.amended.amendment, effective: f.amended.effective ?? null } } : {}),
               ...(f.conflicts !== undefined ? { conflicts: f.conflicts.map((c) => ({ value: c.value, page: c.page, confidence: c.confidence, ...(c.flags !== undefined ? { flags: c.flags } : {}) })) } : {}),
             }
           : f.status,
@@ -58,6 +59,8 @@ runCli(async () => {
     ),
     fields_weak: built.fields.summary.weak,
     fields_with_conflicts: built.fields.summary.with_conflicts,
+    ...(built.fields.price_schedules === undefined ? {} : { price_schedules: built.fields.price_schedules.map((s) => ({ kind: s.kind, page: s.page, rows: s.rows.map(({ label, item, quantity, unit_price, amount, currency }) => ({ label, item, quantity, unit_price, amount, currency })), check: s.check, flags: s.flags })) }),
+    terms: { known: built.fields.terms.known.map(({ term, affects, page, figures, text }) => ({ term, affects, page, figures, text: text.slice(0, 240) })), unclassified: built.fields.terms.unclassified.map(({ may_affect, why, page, text }) => ({ may_affect, why, page, text: text.slice(0, 240) })), other: built.fields.terms.other.length },
     derived: built.fields.derived,
     ...(built.fields.derived_skipped.length > 0 ? { derived_skipped: built.fields.derived_skipped } : {}),
     suspicious_lines: doc.suspicious.length,

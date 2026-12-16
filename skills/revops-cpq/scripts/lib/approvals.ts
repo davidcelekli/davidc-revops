@@ -1,6 +1,6 @@
 import type { Approved, Quote } from "./types.ts";
 import type { Approval, Priced } from "./engine.ts";
-import { approvalCovers } from "./engine.ts";
+import { approvalCovers, PAYMENT_TERMS_APPROVER } from "./engine.ts";
 import { canonicalJson, sha256 } from "./esign.ts";
 import { approverRank } from "./ranks.ts";
 
@@ -15,11 +15,17 @@ import { approverRank } from "./ranks.ts";
 const usageTerms = (quote: Quote) => quote.years.flatMap((year) => year.lines.filter((line) => line.overage_unit_price !== undefined || line.unused_commitment !== undefined)
   .map((line) => ({ year: year.key, sku: line.sku, overage_unit_price: line.overage_unit_price ?? null, unused_commitment: line.unused_commitment ?? null })));
 
+const lineStarts = (priced: Priced) => priced.years.flatMap((year) => year.lines.flatMap((one, index) => (one.starts_on === undefined ? [] : [{ year: year.key, line: index + 1, starts_on: one.starts_on }])));
+
 export function quoteHash(quote: Quote, priced: Priced): string {
   return sha256(canonicalJson({
     currency: quote.currency, term_months: quote.term_months, start_on: quote.start_on, customer: quote.customer, special_terms: quote.special_terms,
     // usage terms bind too, only when a quote has any, so the hash of every other quote is unchanged
     ...(usageTerms(quote).length === 0 ? {} : { usage_terms: usageTerms(quote) }),
+    // the billing terms, a line's start inside a year and how part years are priced bind the same way
+    ...(quote.billing === undefined ? {} : { billing: quote.billing }),
+    ...(quote.proration === undefined ? {} : { proration: quote.proration }),
+    ...(lineStarts(priced).length === 0 ? {} : { line_starts: lineStarts(priced) }),
     ...(quote.renewal_uplift_percent === undefined ? {} : { renewal_uplift_percent: quote.renewal_uplift_percent }),
     years: priced.years.map((year) => ({ key: year.key, label: year.label, period: year.period, months: year.months, net_minor: year.net_minor, lines: year.lines.map((one) => ({ line: one.line, list_minor: one.list_minor, discount_minor: one.discount_minor, total_minor: one.total_minor })) })),
     totals: priced.totals,
@@ -39,6 +45,8 @@ export function bindingProblem(given: Approved, hash: string, startOn: string | 
 /** Why an approval that matches cannot release this need: its approver ranks below the one the limit names. */
 export function rankProblem(given: Approved, need: Approval): string | null {
   if (need.approver === undefined || need.basis === "special_term" || need.basis === "custom_line") return null;
+  // Finance as a department, or any title, may approve payment terms unless the rule names a ranked title.
+  if (need.basis === "payment_terms" && need.approver === PAYMENT_TERMS_APPROVER) return null;
   // A limit naming a title with no rank releases nothing: fail closed, and say why.
   const needed = approverRank(need.approver);
   if (needed === null) return `the limit names "${need.approver}", which has no rank; name a title such as Manager, Director, VP Sales, CRO, CFO or CEO in the rule`;

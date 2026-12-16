@@ -17,6 +17,14 @@ Status: **ok**.
 | discount | 10% | 1 | Discount: 10% | weak (suspicious_context) | `discount.label_value` |
 | payment_terms | Net 30 | 1 | Payment terms: Net 30 | weak (suspicious_context) | `payment_terms.label_value` |
 
+## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
+
+Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.
+
+| Term | Can affect | Page | Figures | Quoted text | Settle |
+|---|---|---|---|---|---|
+| discount_or_promotion | arr, renewal | 1 | 10% | Discount: 10% | Does it end, and does the price step up at renewal? |
+
 ## Not found or not assessed
 
 - customer_name: not found
@@ -27,7 +35,9 @@ Status: **ok**.
 - list_price: not found
 - net_price: not found
 - arr: not found
+- monthly_fee: not found
 - total_contract_value: not found
+- billing_frequency: not found (2 match(es) on instruction-like lines ignored)
 - auto_renewal: not found
 - notice_period: not found
 - price_uplift_cap: not found
@@ -37,6 +47,12 @@ Status: **ok**.
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| start_date, end_date | 1 | Renewal Amendment | Effective Date: June 1, 2026 |
 
 ## Lines that read like instructions to an AI
 
@@ -54,7 +70,7 @@ Tree from the detected headings. Read a section by its span in `tree.json` or it
 
 - 1 chunks (about 4 characters a token, at most 88 tokens each, no overlap); tables are chunks of their own.
 - Body text size 10 pt; headings found by size, bold font names and numbering.
-- 4 match(es) on instruction-like lines were ignored.
+- 6 match(es) on instruction-like lines were ignored.
 
 ## Before using a value
 

@@ -27,10 +27,32 @@ Status: **ok**.
 | notice_period | 60 days | 1 | notice of non-renewal at least sixty (60) days | pattern | `notice_period.label_sentence` |
 | price_uplift_cap | 5% | 1 | Renewal pricing may increase by no more than five percent (5%) | pattern | `price_uplift_cap.label_sentence` |
 
+## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
+
+Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.
+
+| Term | Can affect | Page | Figures | Quoted text | Settle |
+|---|---|---|---|---|---|
+| included_scope | delivery, operations | 1 | USD 8,000.00 | Premium Support (annual) \| 1 \| $8,000.00 \| $8,000.00 | Who delivers it, and is the cost covered in the price? |
+| discount_or_promotion | arr, renewal | 1 | 17.6% | Discount: 17.6% off list price on the annual fees above. | Does it end, and does the price step up at renewal? |
+| renewal_mechanics | renewal, arr | 1 | 12 months; 60 days | 2.2 This Order Form will automatically renew for successive twelve (12) month periods unless either party gives written notice of non-renewal at least sixty (60) days before the end of the then-current term. | Automatic or by agreement, for how long, with what notice and price? |
+| price_increase | arr, renewal | 1 | 5% | 2.3 Renewal pricing may increase by no more than five percent (5%) per year. | Is it a ceiling or a required rise, on what base, and from when? |
+| renewal_mechanics | renewal, arr | 1 | 5% | 2.3 Renewal pricing may increase by no more than five percent (5%) per year. | Automatic or by agreement, for how long, with what notice and price? |
+
+## Terms no rule knows (read each one)
+
+Commercial obligations, and everything under a special terms heading, that match no rule above. An effect guessed from the words is only a start.
+
+| Page | Section | May affect | Quoted text |
+|---|---|---|---|
+| 1 | 2. Term and Renewal | arr | 2.1 The Subscription Term is thirty-six (36) months from the Subscription Start Date. |
+
 ## Not found or not assessed
 
 - renewal_date: not found
+- monthly_fee: not found
 - total_contract_value: not found
+- billing_frequency: not found
 - price_escalator: not found
 - usage_commitment: not found
 - overage_rate: not found

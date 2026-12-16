@@ -84,8 +84,8 @@ test("make_examples.ts writes the same bytes twice, with no absolute path in any
     assert.ok(!/\/(Users|home|private|tmp)\//.test(bytes.toString("latin1")), `${name} holds an absolute path`);
   }
   const index = JSON.parse(first.get("index.json")!.toString("utf8"));
-  assert.deepEqual(Object.keys(index), ["catalogue", "annual", "three_year", "over_limit", "upgrade", "target_total", "template_edit", "catalogue_edit"]);
+  assert.deepEqual(Object.keys(index), ["catalogue", "annual", "three_year", "over_limit", "upgrade", "target_total", "ramp", "template_edit", "catalogue_edit"]);
   assert.equal(index.over_limit.document.refused, true);
-  for (const name of ["annual", "three_year", "upgrade", "target_total"]) assert.equal(index[name].signed.verified, true);
+  for (const name of ["annual", "three_year", "upgrade", "target_total", "ramp"]) assert.equal(index[name].signed.verified, true);
   assert.deepEqual([index.template_edit.applied, index.template_edit.problems, index.catalogue_edit.applied], [7, [], 4]);
 });

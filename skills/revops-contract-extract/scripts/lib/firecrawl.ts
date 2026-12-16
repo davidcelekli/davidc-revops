@@ -33,7 +33,7 @@ export function readFirecrawl(text: string, maxPages: number): FirecrawlPages {
   const list = data["pages"];
   if (!Array.isArray(list)) {
     if (typeof data["markdown"] === "string") throw new FirecrawlError("invalid_input", "the Firecrawl response has no per-page text, so nothing could be cited by page: parse again with the PDF parser's pages: true option");
-    throw new FirecrawlError("invalid_input", "the JSON input is not a Firecrawl parse or scrape response with per-page text ({data: {pages: [{pageNumber, markdown}]}})");
+    throw new FirecrawlError("invalid_input", "the JSON input is not a Firecrawl parse or scrape response with per-page text ({data: {pages: [{pageNumber, markdown}]}}), and not one of the other JSON files read here: Docling's document JSON, MinerU's content_list.json or structured content, or revops-ocr@1");
   }
   const byNumber = new Map<number, string>();
   list.forEach((item, i) => {

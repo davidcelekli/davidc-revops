@@ -185,7 +185,7 @@ Summarise in chat in this order:
 ## Examples
 
 `examples/` is a full run on the invented sample data in `sample-data/` (built by `tools/make_win_loss_data.py`;
-every company, person and competitor is made up). It shows:
+every company, person and competitor is simulated). It shows:
 - a 33% broad win rate (n=356), the same as revops-pipeline-health-forecast on the same file
 - 23% of losses blank or "Other"
 - 12 price losses in Discovery

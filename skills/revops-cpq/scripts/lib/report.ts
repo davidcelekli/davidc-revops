@@ -36,8 +36,21 @@ export function quoteReport(file: PricedFile): string {
       L.push("");
     }
   }
+  if (file.invoice_schedule !== undefined) {
+    L.push("## Invoice schedule", "", "| Invoice | Invoice date | Due date | Covers | Amount |", "| ---: | --- | --- | --- | ---: |");
+    for (const one of file.invoice_schedule) L.push(`| ${one.number} | ${one.invoice_on} | ${one.due_on} | ${one.covers_from === one.covers_to ? one.covers_from : `${one.covers_from} to ${one.covers_to}`} | ${one.amount} |`);
+    L.push(`| | | | **Total** | **${t.tcv}** |`, "", "Each instalment is cut to the minor unit, with the remainder on the last of its contract year, so the invoices add up to the TCV. One-time items are on the first invoice they fall with. Taxes and usage above the commitment are not included.", "");
+  }
+  if (priced.margin !== undefined) {
+    const m = priced.margin;
+    L.push("## Margin (internal, not on the document)", "", `Lines with a known cost: ${m.net} net, ${m.cost} cost, ${m.margin_percent === null ? "no margin to show" : `${m.margin_percent}% margin`}.${m.lines_without_cost.length === 0 ? "" : ` No cost is known for ${m.lines_without_cost.map(say).join(", ")}, left out of these figures.`}`, "");
+  }
   L.push("## Approvals", "");
-  if (priced.approvals.length === 0) L.push("No discount is above a discount limit, and there is no special term or custom line.");
+  if (priced.approvals.length === 0) {
+    // The floor and the payment terms are named only where they could have been checked.
+    const more = [...(priced.margin === undefined ? [] : ["no line checked is under a margin floor"]), ...(quote.billing === undefined ? [] : ["the payment terms need no approval"])];
+    L.push(`No discount is above a discount limit, ${more.map((one) => `${one}, `).join("")}and there is no special term or custom line.`);
+  }
   for (const need of priced.approvals) {
     const found = approvalFor(quote, need, file.quote_hash);
     const who = need.approver === undefined ? "" : `; needs ${say(need.approver)}`;
@@ -51,15 +64,22 @@ export function quoteReport(file: PricedFile): string {
       L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what} (approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent 0${who}): ${state(found.held)}.`);
       continue;
     }
+    if (need.basis === "margin" || need.basis === "payment_terms") {
+      const what = need.basis === "margin"
+        ? `${say(need.note ?? "")}, below the ${need.max_percent}% floor by ${need.shown_percent} points (${say(need.rule)})`
+        : `${say(need.note ?? "")} (${say(need.rule)})`;
+      L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}; approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent ${need.discount_percent}${who}: ${state(found.held)}.`);
+      continue;
+    }
     const what = need.basis === "net_vs_list" ? `the net is ${need.shown_percent}% below catalogue list (approve as ${need.discount_percent})` : `${need.discount_percent}% off`;
     L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}, above the ${need.max_percent}% limit (${say(need.rule)}${who}): ${state(found.held)}.`);
   }
   if (priced.approvals.length > 0) L.push("", `Quote hash: \`${file.quote_hash}\`. Bind an approval to this exact quote by giving it as \`quote_hash\`, with \`at\` (the day it was given) and, if it lapses, \`expires_on\`. Any change to a priced line, the term, the dates, the customer or the special terms changes the hash, and a bound approval then releases nothing.`);
   if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the exact percentage in brackets: an approval holds for exactly the discount it saw. In a later year the list is the uplifted list: uplift never absorbs a discount.");
-  if (priced.approvals.some((need) => need.approver !== undefined && need.basis !== "special_term" && need.basis !== "custom_line")) L.push("", "Where a limit names approvers, give the approver's title as `role` on the approval (or in `by`). A title ranked below the one named releases nothing. Ranks: 1 manager, sales manager, director; 2 VP, head of sales, CRO; 3 CFO, CEO.");
+  if (priced.approvals.some((need) => need.approver !== undefined && need.basis !== "special_term" && need.basis !== "custom_line" && need.basis !== "payment_terms")) L.push("", "Where a limit names approvers, give the approver's title as `role` on the approval (or in `by`). A title ranked below the one named releases nothing. Ranks: 1 manager, sales manager, director; 2 VP, head of sales, CRO; 3 CFO, CEO.");
   L.push("");
   if (file.approval_turnaround !== undefined) {
-    L.push("## Approval turnaround", "", "Business hours from request to decision, Monday to Friday 09:00 to 17:00 on the requester's clock; public holidays are not taken out.", "");
+    L.push("## Approval turnaround", "", `Business hours from request to decision, Monday to Friday 09:00 to 17:00 on the requester's clock; ${file.holidays_counted === undefined ? "public holidays are not taken out" : `the policy's ${file.holidays_counted} holiday${file.holidays_counted === 1 ? "" : "s"} taken out`}.`, "");
     for (const one of file.approval_turnaround) {
       const measured = one.business_hours === null ? say(one.note ?? "not assessed") : `${one.business_hours} business hours, ${one.within_sla === true ? "within" : "over"} the ${one.sla_business_hours}-hour service level (${say(one.sla_source)})`;
       L.push(`- ${say(one.year)}, ${say(one.sku)}, approved by ${say(one.by)}: ${measured}.`);

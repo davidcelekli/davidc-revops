@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-win-loss skill. Every company, person, competitor and number is
+"""Generate simulated sample data for the revops-win-loss skill. Every company, person, competitor and number is
 invented.
 
 Writes ONLY skills/revops-win-loss/sample-data/:

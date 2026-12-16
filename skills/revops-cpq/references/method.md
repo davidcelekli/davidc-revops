@@ -10,9 +10,10 @@ a year of 12 and a year of 6. The quote must have exactly ⌈term ÷ 12⌉ years
 
 1. **Product.** An unknown SKU is a problem and the line is left out, unless the line has its own
    `description` and `unit_price`, which makes it a custom line. An inactive product is priced
-   and warned about. A list price in another currency is used as is and warned about. A
-   recurring catalogue line in a part year needs an agreed `unit_price`; at a full year's list
-   price it is a problem.
+   and warned about. A SKU with one row per currency uses the quote's currency; with none, the
+   line is a problem. A single list price in another currency is used as is and warned about. A
+   recurring catalogue line in a part year needs `proration` on the quote (step 3a) or an agreed
+   `unit_price`; without either, a full year's list price on it is a problem.
 2. **Base price.** The line's agreed `unit_price`, or the list price, or a volume tier:
    - `volume` mode prices the whole quantity at the tier it reaches (a price, a discount or
      both); a quantity exactly at a tier's `from` takes that tier;
@@ -30,7 +31,15 @@ a year of 12 and a year of 6. The quote must have exactly ⌈term ÷ 12⌉ years
    currency's minor unit, or than the starting price when that has more: 315 at 7% becomes
    337.05, then 360.6435, and 0.0015 becomes 0.001605. [pack default] The document shows the
    price as stored, and the line total uses it. An agreed price is kept as agreed.
-4. **Automatic discounts, added up:** tier discount, term discount, every bundle whose SKUs are
+3a. **Part years.** With `proration`, the year's price is cut to the part the line covers, then
+   rounded as in step 3. `monthly` counts whole contract months over 12; `daily` counts days over
+   the days in that contract year (366 when it holds 29 February). A line's `starts_on` starts it
+   inside its year: by month it must be the first day of a contract month. Seats added that way
+   take the volume tier of all the seats bought by then, while graduated bands start again, with a
+   warning. List price, cost and the discount limit are measured for the same part, so proration
+   alone is never a discount. An agreed price is for the part already. On a one-time or usage line,
+   `starts_on` only sets when it is billed. [pack default]
+4. **Automatic discounts, added up:** spend discount (see Rule kinds), tier discount, term discount, every bundle whose SKUs are
    all bought on the year (quantity above 0), and the line's package. The term discount is the
    rule with the longest `min_months` the term reaches; priority, then name, break a tie. A
    `discount_percent` agreed on the line replaces them all, and so does a `total` agreed on the
@@ -72,6 +81,15 @@ a year of 12 and a year of 6. The quote must have exactly ⌈term ÷ 12⌉ years
    reports that (`no_discount_limit`). Sources: GitLab approves every non-standard element on
    the quote [company]; reps can't add a product or change a list price on a quote [operator,
    wiki].
+5b. **Margin floor.** Where a `margin_floor` covers the line, (net − cost) ÷ net below `min_percent`
+   waits for approval as `{"year": <year>, "sku": "margin:<sku>", "discount_percent": <points short>}`
+   (`basis: margin`). Exactly at the floor passes. The strictest floor decides. The shortfall is
+   part of the approval, so a lower price or a higher cost waits again; approving the discount does
+   not approve the margin. A product with no cost in the quote's currency is warned about. An
+   upgrade credit and a bundle's free items are not in the figure. [pack default]
+5c. **Payment terms.** Where a `payment_terms` rule applies, billing terms outside it wait for approval as
+   `{"year": "all", "sku": "payment_terms:<frequency>-<timing>-net<days>", "discount_percent": "0"}`
+   (`basis: payment_terms`), by the rule's `approver`, else "finance" (anyone recorded in `by`).
 6. **Upgrade credit.** A line with `upgrade_from {sku, quantity?, remaining_months}` adds a
    one-time credit, truncated to millionths:
 
@@ -135,6 +153,31 @@ reason. A dated rule on a quote with no `start_on` is skipped too.
 | `discount_limit` | `max_percent`; optional `approvers` [{`up_to`, `approver`}], ascending, each `up_to` inclusive and above the one before, the last at 100 | no approvers: anyone recorded in `by` approves |
 | `minimum` | `min_quantity` (a smaller quantity is warned about) | |
 | `year_uplift` | `percent` (-100 to 100) | |
+| `requires` | `all_of` [skus] and/or `any_of` [skus]; `level`, `reason` | level `block` |
+| `excludes` | `skus`; `level`, `reason` | level `block` |
+| `quantity_rule` | any of `min`, `max`, `multiple_of`, `match_sku` (the same quantity as that SKU); `level`, `reason` | level `block` |
+| `spend_discount` | `tiers` [{`from`, `discount_percent`}] 1-20; `currency`, `applies_when` | |
+| `margin_floor` | `min_percent`; `approver` | no approver: anyone recorded in `by` approves |
+| `payment_terms` | any of `max_net_days`, `frequencies`, `timing`; `approver` | approver "finance" |
+
+**Product rules.** `requires`, `excludes` and `quantity_rule` must name the SKUs or families they are
+about, and are checked on each contract year. `level: "block"` makes a broken rule a problem; `"warn"`
+only a warning; `reason` is shown beside it. A SKU counts as present when its quantity on the year is
+above 0, when it is in the quote's `owned_skus`, or when a bundle on the year includes it free.
+Quantities are summed over all of a SKU's lines in the year. `excludes` works from either side.
+
+**Spend discount.** The year's covered recurring and usage lines, at catalogue list price for a full
+year and before any discount, reach the highest tier whose `from` they meet. It is added to each
+covered line's automatic discounts. One-time items neither count nor get it. [pack default]
+
+**Currency on a rule.** `volume_tier` and `spend_discount` take `currency`; the rule then applies only to
+quotes in it. For a SKU with a price per currency it is needed: without it, tier prices block the line
+and a spend discount is not given.
+
+**Conditions.** `discount_limit`, `term_discount` and `spend_discount` take
+`applies_when: {"billing_frequency": [...], "customer": {"segment": ["enterprise"]}}`. Every condition
+must hold; customer values are compared without case. When the quote does not say, a limit applies and
+a discount is not given, so a missing fact never loosens a price. [pack default]
 
 Unknown keys in `config` make the rule unreadable: it is listed with its problem and never
 applied, so a typo is never silently ignored. In CSV, `skus` and `families` hold several values
@@ -165,6 +208,23 @@ separated by commas (quote the cell), semicolons or pipes.
   "signatories": [{ "role": "client", "name": "...", "email": "...", "title": "..." }]
 }
 ```
+
+**Billing terms.** `billing: {"frequency": "quarterly", "timing": "advance", "net_days": 30}`. Frequencies:
+`monthly`, `quarterly`, `semiannual`, `annual`, `upfront`. `timing` is `advance` (the default) or
+`arrears`; `net_days` is 0-365. They fill the document's payment terms and billing frequency, so leave
+`values.payment_terms` and `values.billing_frequency` out; words that disagree are a problem. With a
+`start_on`, the quote gets an invoice schedule: `invoice_schedule.csv`, `invoice_schedule` in
+`priced_quote.json`, and a table on the document. The rules [pack default]:
+- each contract year's recurring total is spread over its billing periods by months, and by days in
+  the period a line starts inside; each amount is cut to the minor unit and the remainder goes on the
+  year's last invoice, so the invoices add up to the TCV exactly;
+- one-time items are billed on their start, whatever the timing; what falls on one day is one invoice;
+- a credit larger than its invoice carries to the next, so none is below zero;
+- a start on the 31st bills on the last day of shorter months;
+- a usage line's commitment is on it; usage above the commitment, and taxes, are not.
+
+**Part years and owned products.** `proration` (`monthly` or `daily`), a line's `starts_on`, and
+`owned_skus` (up to 200 SKUs the customer already has, for the product rules).
 
 **Renewal uplift.** `renewal_uplift_percent` (0-100, optional) is the cap on the price increase at
 renewal. It prints as its own "Renewal uplift" clause and is part of the quote hash. It is a standard
@@ -238,7 +298,8 @@ apply, they all fail, with its number and reason, and nothing is written.
 | `set_discount` | `year?`, `sku?`, `discount_percent` (null puts back the rules' discounts); clears an agreed `total` |
 | `set_line_total` | `year?`, `sku`, `total` (the line's agreed net; null puts back the rules' discounts); clears `discount_percent` |
 | `set_years` | `count`, `copy_lines` (default true); sets the term to 12 × count unless it already needs that many years |
-| `set_term` | `term_months?`, `start_on?`, `currency?` |
+| `set_term` | `term_months?`, `start_on?`, `currency?`, `proration?` (null removes) |
+| `set_billing` | `billing` (null removes) |
 | `set_values` | `values` (`customer.x` keys set customer values; null removes; a reserved or dotted name is refused) |
 | `add_special_term` / `remove_special_term` | `heading?`, `text` / `index` (1-based) |
 | `set_signatories` | `signatories` [{role, name, email, title?, label?}]; also sets the signature block's parties |
@@ -347,8 +408,8 @@ Tiers, term discounts, bundles, packages, uplifts and limits are all rules.
 | Action | Fields |
 |---|---|
 | `add_product` | `product` (catalogue columns, checked as the catalogue reader checks them) |
-| `update_product` | `sku`, `set` (any column but `sku`; null clears) |
-| `remove_product` | `sku`; refused while a rule names it (the rules are listed; set `active: false` instead) |
+| `update_product` | `sku`, `currency?` (which row, for a price per currency), `set` (any column but `sku`; null clears) |
+| `remove_product` | `sku`, `currency?`; refused while a rule names it (the rules are listed; set `active: false` instead) |
 | `add_rule` | `rule` {`name`, `kind`, `skus?`, `families?`, `priority?`, `active?`, `starts_on?`, `ends_on?`, `config`}; config checked for the kind |
 | `update_rule` | `name`, `set` (top-level fields; `config` replaces the whole config and is checked) |
 | `remove_rule` | `name` |
@@ -403,7 +464,8 @@ names approvers). Three optional keys bind it:
 - `quote_hash`: the content hash of the priced quote it approved. `price.ts` prints it as
   `quote_hash` (stdout, `priced_quote.json` and the report's Approvals section). It is the
   SHA-256 of the canonical JSON of the currency, term, start date, customer values, special
-  terms, the usage terms (only when a line has them), and each year's priced lines and nets with the totals. Approvals, signatories, the
+  terms, the usage terms, billing terms, proration and lines' start dates (each only when the quote has
+  them), and each year's priced lines and nets with the totals. Approvals, signatories, the
   other values and the sections are left out, so adding an approval or a signer does not move
   it; any change to a priced line does. [pack default]
 
@@ -414,8 +476,8 @@ approval stays on the quote, so the record shows what was tried. `document.ts` r
 hash from the quote and its prices as read, never from a stored field. An entry without
 `quote_hash` still works as before; the report marks it "approval not bound to this quote".
 
-When the quote has approvals, `document.ts` writes them into the audit's `created` event
-(`approvals`), and the signing certificate lists each one: the discount, who approved it, when,
+When the quote has approvals, `document.ts` writes them, except margin approvals, into the audit's
+`created` event (`approvals`), and the signing certificate lists each one: the discount, who approved it, when,
 its expiry and the quote hash. A quote with none keeps the created event as before.
 
 ## Deal process (optional): opportunity, early discount, approval turnaround
@@ -437,8 +499,8 @@ not part of the quote hash and do not change which approval holds. When any kept
 and the report gets an "Approval turnaround" section. Approvals that cover no discount on the
 quote are dropped before this, as they are for the audit.
 - Business hours are Monday to Friday, 09:00 to 17:00, counted on the requester's clock, to two
-  decimals. [pack default] Public holidays are not taken out: a request over a holiday counts it
-  as a working day.
+  decimals. [pack default] Public holidays are taken out only when the policy lists them
+  (`holidays`: ["2026-12-25", ...]); otherwise a holiday counts as a working day.
 - Time zones: with an offset on both, `decided_at` is moved to `requested_at`'s offset; with
   neither, both are read as written; with only one, the entry says "not assessed: mixed time
   zones". A decision before its request, or a missing time, is "not assessed" too
@@ -648,6 +710,10 @@ The PDF is written by `scripts/lib/pdf.ts`:
 | Graduated bands that start above 1 (units below take the first band's price, with a warning on every quote) | high |
 | Graduated bands that start at 0 (read as 1) | medium |
 | A tier price that rises with volume | medium |
+| A product costs more than its list price (`cost_above_list`) | high |
+| A product needs another that an `excludes` rule bars it from (`rules_contradict`) | high |
+| Tier prices with no currency on a product with a price per currency (`tier_without_currency`) | high |
+| A product under a margin floor has no cost (`no_cost`) | medium |
 | Tier price plus automatic discounts below list by more than the limit (`tier_over_limit`: every quote at that volume waits for approval) | medium (low for a graduated top band) |
 | No limit covers a product the rules discount | medium (high when no limit exists at all) |
 | Automatic discounts alone above the limit (every such quote queues for approval) | low |

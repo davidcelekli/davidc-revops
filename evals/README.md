@@ -1,6 +1,6 @@
 # Eval datasets
 
-Six made-up B2B tech companies, each with a full set of CRM, quoting and billing exports, for testing the
+Six simulated B2B tech companies, each with a full set of CRM, quoting and billing exports, for testing the
 skills in this pack against known answers. Every company, person, domain and number is invented. Company
 domains end in `.example`; a few prospects use free-mail domains on purpose so the free-mail check has
 something to find.

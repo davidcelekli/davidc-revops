@@ -19,7 +19,8 @@ Read on 2026-12-06; wiki-backed rows added 2026-12-11.
 
 ## Ideas taken from other open-source projects
 
-Two projects were read for ideas only: RAGFlow (Apache-2.0) and PageIndex (MIT). No code, prompts or data were
+RAGFlow (Apache-2.0) and PageIndex (MIT) were read for ideas only; the file formats of Docling, MinerU, Tesseract and
+Firecrawl are read as input. No code, prompts or data were
 copied. The code here was written fresh. The pack-level credits name both projects and their licences.
 
 | Idea | Where it came from | How it is used here |
@@ -32,6 +33,10 @@ copied. The code here was written fresh. The pack-level credits name both projec
 | Read a .docx from its XML parts: paragraph styles as heading levels, tables with gridSpan and vMerge, header/footer parts left out | RAGFlow (Apache-2.0): `internal/parser/parser/docx_ir.go` and `docx_postprocess.go` (heading outline stack, table cell joining); here a fresh tag scanner with tracked-change handling, which the source does not do | `readDocx` in `scripts/lib/docx.ts`, `ZipReader` in `zip.ts` |
 | Tracked changes: inserted text is current, deleted text is not; ZIP entry and size limits | Office Open XML, ECMA-376 Part 1, the revision elements `w:ins`, `w:del`, `w:moveFrom`, `w:moveTo` (section number not checked), and the ZIP application note (APPNOTE.TXT, PKWARE) [convention] | `readDocx`, `ZipReader` |
 | Per-page OCR text as input: the parse/scrape response shape (`data.pages[].pageNumber`, `data.pages[].markdown`, present only with the PDF parser's `pages` option) and the `zeroDataRetention` request flag | Firecrawl API v2 types (AGPL-3.0): `apps/api/src/controllers/v2/types.ts` (`Document`, `ScrapeResponse`, the PDF parser options, `parseRequestSchema`). Only the documented data format is used; no code was read into the skill [vendor docs] | `readFirecrawl` in `scripts/lib/firecrawl.ts`; the "Scanned PDFs" steps in `SKILL.md` |
+| Read another converter's output instead of bundling one: the document format (body order, text labels, table cells, page provenance) | Docling (MIT): the `DoclingDocument` JSON format. No code copied, not a dependency | `readDocling` in `scripts/lib/converted.ts` |
+| The same for content lists and structured content (page index, block type, table HTML or Markdown) | MinerU (its own licence, based on Apache-2.0 with extra terms): the published output file formats only. No code read into the skill, not a dependency | `readMineru` in `scripts/lib/converted.ts` |
+| Word-level TSV (level, page, box, confidence, text) | Tesseract (Apache-2.0) documented TSV output | `scripts/lib/positioned.ts` |
+| On-device text recognition and PDF page rendering | Apple Vision and PDFKit system frameworks [vendor docs] | `scripts/ocr_mac.swift` |
 | Navigate a long document through a tree of sections (title, pages, summary) instead of by vector similarity | a reasoning-based tree index for document retrieval (MIT) | `tree.json` and the agent workflow in `SKILL.md` (map, pick sections, then read) |
 | Build the tree from a flat list of headings with a level stack, and prefer the document's own table of contents when it has one | the same tree index | `buildTree` in `tree.ts`: PDF outline first, detected headings second |
 | Check that a table-of-contents entry's title really appears on the page it points to | the same tree index (it verifies its page mapping) | `title_found` on outline nodes |

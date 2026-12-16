@@ -1,5 +1,5 @@
 {
- "about": "Made-up call notes from the browser demo (call notes to CRM), each with the CRM record before the call, the right answers (gold: a value, null = no change is right, \"none\" = should be cleared, \"*\" = not scored) and the rows the browser rules produced for it (js). The Python port must give the same rows, apart from the known improvements listed in test_rules.py.",
+ "about": "Simulated call notes from the browser demo (call notes to CRM), each with the CRM record before the call, the right answers (gold: a value, null = no change is right, \"none\" = should be cleared, \"*\" = not scored) and the rows the browser rules produced for it (js). The Python port must give the same rows, apart from the known improvements listed in test_rules.py.",
  "sets": {
   "notes": {
    "call_date": "2026-11-18",

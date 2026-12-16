@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up revenue and customer-journey data for the revops-dashboards revenue template.
+"""Generate simulated revenue and customer-journey data for the revops-dashboards revenue template.
 Every company, person and number is invented; nothing comes from a real CRM.
 
 Writes sample-data/revenue_*.csv and sample-data/journey_*.csv, plus identical copies under
@@ -22,7 +22,7 @@ skills/revops-dashboards/templates/data/ so the template spec runs where it stan
                               current quarter (2026-10 to 2026-11), largest first: the dashboard's action list
   revenue_pipeline_coverage.csv quarter, open_pipeline, target, needed_coverage, coverage
   revenue_finance.csv         quarter, sm_expense, net_burn, gross_margin_pct, revenue, free_cash_flow, cash,
-                              headcount, customers_start, customers_churned, ltv, cac: a made-up P&L summary for
+                              headcount, customers_start, customers_churned, ltv, cac: a simulated P&L summary for
                               the board metrics (magic number, CAC payback, burn multiple, Rule of 40, runway,
                               ARR per employee, logo churn rate, LTV:CAC). Derived from the bridge and retention
                               files, no random draws. 2026-Q4 runs to 2026-11-30 only (two months of burn).
@@ -224,9 +224,9 @@ OPENING_CASH = 14000000.0   # made up: cash before 2025-Q1
 def finance(bridge, retention):
     """Quarterly S&M, burn, gross margin, revenue and free cash flow, derived from the bridge (no random draws, so
     the other files are unchanged). Revenue is the quarter's average ARR / 4; S&M runs at 1.1x the ARR added
-    by new and expansion; R&D and G&A at 55% of revenue. Cash falls by each quarter's burn from a made-up
+    by new and expansion; R&D and G&A at 55% of revenue. Cash falls by each quarter's burn from a simulated
     opening balance; headcount is ending ARR / $175K; customers come from the retention file's logo counts;
-    LTV and CAC are a made-up finance team's figures, given with no churn basis on purpose."""
+    LTV and CAC are a simulated finance team's figures, given with no churn basis on purpose."""
     logos = {r[0]: (r[5], r[6]) for r in retention}
     rows, cash = [], OPENING_CASH
     for k, (q, start, new, exp, _con, _chu, end, _nn) in enumerate(bridge):

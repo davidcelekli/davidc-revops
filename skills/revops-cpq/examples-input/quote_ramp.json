@@ -1,0 +1,121 @@
+{
+  "name": "Order form: Harbor Lane Analytics, 18-month ramp",
+  "template": "order_form",
+  "currency": "GBP",
+  "term_months": 18,
+  "start_on": "2027-01-01",
+  "proration": "monthly",
+  "billing": {
+    "frequency": "quarterly",
+    "timing": "advance",
+    "net_days": 45
+  },
+  "years": [
+    {
+      "key": "year_1",
+      "label": "Year 1",
+      "lines": [
+        {
+          "sku": "PLAT-CORE",
+          "quantity": "1"
+        },
+        {
+          "sku": "SEAT",
+          "quantity": "100"
+        },
+        {
+          "sku": "SEAT",
+          "quantity": "50",
+          "starts_on": "2027-07-01"
+        },
+        {
+          "sku": "SSO",
+          "quantity": "1"
+        },
+        {
+          "sku": "ONBOARD",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "key": "year_2",
+      "label": "Year 2 (6 months)",
+      "lines": [
+        {
+          "sku": "PLAT-CORE",
+          "quantity": "1"
+        },
+        {
+          "sku": "SEAT",
+          "quantity": "150"
+        },
+        {
+          "sku": "SSO",
+          "quantity": "1"
+        }
+      ]
+    }
+  ],
+  "customer": {
+    "name": "Harbor Lane Analytics",
+    "billing_address": "12 Example Quay, Springfield",
+    "company_number": "HLA-00412",
+    "registered_address": "12 Example Quay, Springfield",
+    "tax_id": "EX-TAX-104412",
+    "phone": "555-0142",
+    "billing_contact": "Morgan Lee",
+    "billing_email": "accounts.harborlane@example.com",
+    "po_number": "PO-HLA-2027-07"
+  },
+  "values": {
+    "seller_name": "Example Software Ltd",
+    "seller_address": "1 Sample Street, Exampleton",
+    "order_number": "Q-2027-0107",
+    "offer_expires": "2026-12-31",
+    "agreement_date": "2026-11-02",
+    "use_case": "Operational reporting for the analytics team",
+    "permitted_users": "Up to 150 named users",
+    "entities_covered": "Harbor Lane Analytics only",
+    "data_region": "United Kingdom",
+    "payment_method": "Bank transfer",
+    "seller_legal_name": "Example Software Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
+  },
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "title": "Head of Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "approved": [
+    {
+      "year": "Year 1",
+      "sku": "margin:ONBOARD",
+      "discount_percent": "30",
+      "by": "Marta Finch",
+      "role": "CFO",
+      "at": "2026-12-08",
+      "expires_on": "2027-01-31",
+      "quote_hash": "3f6e67bb3681de76d170076412cb678c28d85a64a8a07a97604ed8e621b23593"
+    },
+    {
+      "year": "all",
+      "sku": "payment_terms:quarterly-advance-net45",
+      "discount_percent": "0",
+      "by": "Marta Finch",
+      "role": "CFO",
+      "at": "2026-12-08",
+      "expires_on": "2027-01-31",
+      "quote_hash": "3f6e67bb3681de76d170076412cb678c28d85a64a8a07a97604ed8e621b23593"
+    }
+  ]
+}

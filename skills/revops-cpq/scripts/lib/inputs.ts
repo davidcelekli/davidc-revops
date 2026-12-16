@@ -6,6 +6,7 @@ import { csvObjects } from "./csv.ts";
 import { array, bool, date, decimal, fail, InputError, integer, KEY, object, VALUE_KEY_PATTERN, oneOf, optionalDate, optionalDecimal, optionalText, readStamp, text, textRecord, valueKeyProblem } from "./check.ts";
 import { decimalText, parseDecimal, TOTAL_DIGITS } from "./money.ts";
 import { readSections } from "./sections.ts";
+import { FREQUENCIES, readBilling, TIMINGS } from "./billing.ts";
 
 /**
  * Reading the catalogue, the pricing rules and a quote, from CSV or JSON. The catalogue and the rules are CSV so RevOps
@@ -34,13 +35,20 @@ function rowsOf(path: string, what: string): { header: string[] | null; rows: Re
   return csvObjects(raw);
 }
 
-export const PRODUCT_COLUMNS = ["sku", "name", "family", "description", "list_price", "unit", "billing", "active", "currency"] as const;
+export const PRODUCT_COLUMNS = ["sku", "name", "family", "description", "list_price", "unit", "billing", "active", "currency", "cost"] as const;
 export const RULE_COLUMNS = ["name", "kind", "skus", "families", "priority", "active", "starts_on", "ends_on", "config"] as const;
 const BILLING = ["recurring", "one_time", "usage"] as const;
 const cellText = (value: unknown) => (value === undefined || value === null ? "" : typeof value === "string" ? value.trim() : String(value));
 
 export interface ProductRow { row: number; product: Product }
-export interface Catalogue { products: Map<string, Product>; rows: ProductRow[]; duplicates: string[] }
+/** `price_books`: the SKUs listed once per currency, each row with its own currency; not duplicates. */
+export interface Catalogue { products: Map<string, Product>; rows: ProductRow[]; duplicates: string[]; price_books: Map<string, Map<string, Product>> }
+
+/** The catalogue as a quote in `currency` sees it: for a SKU with a price per currency, that currency's row. */
+export function productsIn(catalogue: Catalogue, currency: string): Map<string, Product> {
+  if (catalogue.price_books.size === 0) return catalogue.products;
+  return new Map([...catalogue.products].map(([sku, first]) => [sku, catalogue.price_books.get(sku)?.get(currency) ?? first]));
+}
 
 /** One catalogue row (CSV cells or a JSON object), checked and defaults filled; throws an InputError naming `where`. */
 export function readProductRow(raw: Record<string, unknown>, where: string): Product {
@@ -48,6 +56,7 @@ export function readProductRow(raw: Record<string, unknown>, where: string): Pro
   const price = cellText(raw["list_price"]);
   const billing = cellText(raw["billing"]).toLowerCase().replace(/[\s-]+/g, "_");
   const currency = cellText(raw["currency"]).toUpperCase();
+  const cost = cellText(raw["cost"]);
   return {
     sku, name: text(cellText(raw["name"]) || sku, `${where} name`, { max: 200 }),
     family: cellText(raw["family"]) === "" ? null : text(cellText(raw["family"]), `${where} family`, { max: 100 }),
@@ -57,6 +66,7 @@ export function readProductRow(raw: Record<string, unknown>, where: string): Pro
     billing: billing === "" ? "recurring" : oneOf(billing, `${where} billing`, BILLING),
     active: bool(raw["active"], `${where} active`, true),
     currency: currency === "" ? null : text(currency, `${where} currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code" }),
+    ...(cost === "" ? {} : { cost: decimal(cost, `${where} cost`, { min: 0n }) }),
   };
 }
 
@@ -76,10 +86,23 @@ export function readCatalogue(path: string): Catalogue {
     const product = readProductRow(raw, where);
     const sku = product.sku;
     out.push({ row: index + (header === null ? 1 : 2), product });
-    if (products.has(sku)) duplicates.push(sku);
-    else products.set(sku, product);
+    if (!products.has(sku)) products.set(sku, product);
   });
-  return { products, rows: out, duplicates };
+  // A SKU on several rows is a price book when every row names its own currency; otherwise it is a duplicate.
+  const price_books = new Map<string, Map<string, Product>>();
+  const bySku = new Map<string, Product[]>();
+  for (const { product } of out) bySku.set(product.sku, [...(bySku.get(product.sku) ?? []), product]);
+  for (const [sku, own] of bySku) {
+    if (own.length < 2) continue;
+    const book = new Map(own.flatMap((one) => (one.currency === null ? [] : [[one.currency, one] as const])));
+    if (book.size === own.length) price_books.set(sku, book);
+  }
+  const seen = new Set<string>();
+  for (const { product } of out) {
+    if (seen.has(product.sku) && !price_books.has(product.sku)) duplicates.push(product.sku);
+    seen.add(product.sku);
+  }
+  return { products, rows: out, duplicates, price_books };
 }
 
 const list = (value: unknown) => cellText(value).split(/[,;|]/).map((one) => one.trim()).filter(Boolean);
@@ -92,9 +115,69 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
     const raw = object(one, where, ["sku", "quantity"]);
     return { sku: sku(raw["sku"], `${where}.sku`), quantity: raw["quantity"] === undefined ? "1" : decimal(raw["quantity"], `${where}.quantity`, { min: 0n }) };
   };
+  const skus = (one: unknown, where: string) => array(one, where, 1, 50).map((each, index) => sku(each, `${where}[${index + 1}]`));
+  const currencyOf = (raw: Record<string, unknown>) => (raw["currency"] === undefined ? {} : { currency: text(raw["currency"], `${path}.currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code" }) });
+  // How much a broken rule matters, and the words a person reads beside it.
+  const levelOf = (raw: Record<string, unknown>) => ({
+    level: raw["level"] === undefined ? "block" : oneOf(raw["level"], `${path}.level`, ["block", "warn"] as const),
+    ...(raw["reason"] === undefined ? {} : { reason: text(raw["reason"], `${path}.reason`, { min: 1, max: 300 }) }),
+  });
+  const approverOf = (raw: Record<string, unknown>) => (raw["approver"] === undefined ? {} : { approver: text(raw["approver"], `${path}.approver`, { min: 1, max: 100 }) });
+  const whenOf = (raw: Record<string, unknown>) => {
+    if (raw["applies_when"] === undefined) return {};
+    const where = `${path}.applies_when`;
+    const when = object(raw["applies_when"], where, ["billing_frequency", "customer"]);
+    if (Object.keys(when).length === 0) fail(where, "needs billing_frequency or customer");
+    const customer = when["customer"] === undefined ? undefined : Object.fromEntries(Object.entries(object(when["customer"], `${where}.customer`)).map(([key, allowed]) =>
+      [key, array(allowed, `${where}.customer.${key}`, 1, 50).map((one, index) => text(one, `${where}.customer.${key}[${index + 1}]`, { min: 1, max: 200 }))]));
+    return { applies_when: {
+      ...(when["billing_frequency"] === undefined ? {} : { billing_frequency: array(when["billing_frequency"], `${where}.billing_frequency`, 1, 5).map((one, index) => oneOf(one, `${where}.billing_frequency[${index + 1}]`, FREQUENCIES)) }),
+      ...(customer === undefined ? {} : { customer }),
+    } };
+  };
   switch (kind) {
+    case "requires": {
+      const raw = object(value, path, ["all_of", "any_of", "level", "reason"]);
+      if (raw["all_of"] === undefined && raw["any_of"] === undefined) fail(path, "needs all_of or any_of");
+      return { ...(raw["all_of"] === undefined ? {} : { all_of: skus(raw["all_of"], `${path}.all_of`) }), ...(raw["any_of"] === undefined ? {} : { any_of: skus(raw["any_of"], `${path}.any_of`) }), ...levelOf(raw) };
+    }
+    case "excludes": {
+      const raw = object(value, path, ["skus", "level", "reason"]);
+      return { skus: skus(raw["skus"], `${path}.skus`), ...levelOf(raw) };
+    }
+    case "quantity_rule": {
+      const raw = object(value, path, ["min", "max", "multiple_of", "match_sku", "level", "reason"]);
+      const number = (key: string) => (raw[key] === undefined ? {} : { [key]: decimal(raw[key], `${path}.${key}`, { min: 0n }) });
+      const out: Record<string, unknown> = { ...number("min"), ...number("max"), ...number("multiple_of"), ...(raw["match_sku"] === undefined ? {} : { match_sku: sku(raw["match_sku"], `${path}.match_sku`) }) };
+      if (Object.keys(out).length === 0) fail(path, "needs min, max, multiple_of or match_sku");
+      if (out["multiple_of"] !== undefined && parseDecimal(out["multiple_of"] as string) === 0n) fail(`${path}.multiple_of`, "must be above 0");
+      if (out["min"] !== undefined && out["max"] !== undefined && parseDecimal(out["min"] as string)! > parseDecimal(out["max"] as string)!) fail(`${path}.max`, "is below min");
+      return { ...out, ...levelOf(raw) };
+    }
+    case "spend_discount": {
+      const raw = object(value, path, ["tiers", "currency", "applies_when"]);
+      return { tiers: array(raw["tiers"], `${path}.tiers`, 1, 20).map((one, index) => {
+        const where = `${path}.tiers[${index + 1}]`;
+        const tier = object(one, where, ["from", "discount_percent"]);
+        return { from: decimal(tier["from"], `${where}.from`, { min: 0n }), discount_percent: pct(tier["discount_percent"], `${where}.discount_percent`) };
+      }), ...currencyOf(raw), ...whenOf(raw) };
+    }
+    case "margin_floor": {
+      const raw = object(value, path, ["min_percent", "approver"]);
+      return { min_percent: pct(raw["min_percent"], `${path}.min_percent`), ...approverOf(raw) };
+    }
+    case "payment_terms": {
+      const raw = object(value, path, ["max_net_days", "frequencies", "timing", "approver"]);
+      const out = {
+        ...(raw["max_net_days"] === undefined ? {} : { max_net_days: integer(raw["max_net_days"], `${path}.max_net_days`, 0, 365) }),
+        ...(raw["frequencies"] === undefined ? {} : { frequencies: array(raw["frequencies"], `${path}.frequencies`, 1, 5).map((one, index) => oneOf(one, `${path}.frequencies[${index + 1}]`, FREQUENCIES)) }),
+        ...(raw["timing"] === undefined ? {} : { timing: array(raw["timing"], `${path}.timing`, 1, 2).map((one, index) => oneOf(one, `${path}.timing[${index + 1}]`, TIMINGS)) }),
+      };
+      if (Object.keys(out).length === 0) fail(path, "needs max_net_days, frequencies or timing");
+      return { ...out, ...approverOf(raw) };
+    }
     case "volume_tier": {
-      const raw = object(value, path, ["mode", "tiers"]);
+      const raw = object(value, path, ["mode", "tiers", "currency"]);
       const tiers = array(raw["tiers"], `${path}.tiers`, 1, 20).map((one, index) => {
         const where = `${path}.tiers[${index + 1}]`;
         const tier = object(one, where, ["from", "unit_price", "discount_percent"]);
@@ -103,11 +186,11 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
         if (unitPrice === undefined && discount === undefined) fail(where, "needs a unit_price or a discount_percent");
         return { from: decimal(tier["from"], `${where}.from`, { min: 0n }), ...(unitPrice === undefined ? {} : { unit_price: unitPrice }), ...(discount === undefined ? {} : { discount_percent: discount }) };
       });
-      return { mode: raw["mode"] === undefined ? "volume" : oneOf(raw["mode"], `${path}.mode`, ["volume", "graduated"] as const), tiers };
+      return { mode: raw["mode"] === undefined ? "volume" : oneOf(raw["mode"], `${path}.mode`, ["volume", "graduated"] as const), tiers, ...currencyOf(raw) };
     }
     case "term_discount": {
-      const raw = object(value, path, ["min_months", "discount_percent"]);
-      return { min_months: integer(raw["min_months"], `${path}.min_months`, 1, 120), discount_percent: pct(raw["discount_percent"], `${path}.discount_percent`) };
+      const raw = object(value, path, ["min_months", "discount_percent", "applies_when"]);
+      return { min_months: integer(raw["min_months"], `${path}.min_months`, 1, 120), discount_percent: pct(raw["discount_percent"], `${path}.discount_percent`), ...whenOf(raw) };
     }
     case "bundle": {
       const raw = object(value, path, ["skus", "discount_percent", "includes"]);
@@ -129,9 +212,9 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
       return { from_sku: sku(raw["from_sku"], `${path}.from_sku`), to_sku: sku(raw["to_sku"], `${path}.to_sku`), credit_percent: raw["credit_percent"] === undefined ? "100" : pct(raw["credit_percent"], `${path}.credit_percent`) };
     }
     case "discount_limit": {
-      const raw = object(value, path, ["max_percent", "approvers"]);
+      const raw = object(value, path, ["max_percent", "approvers", "applies_when"]);
       const max_percent = pct(raw["max_percent"], `${path}.max_percent`);
-      if (raw["approvers"] === undefined) return { max_percent };
+      if (raw["approvers"] === undefined) return { max_percent, ...whenOf(raw) };
       // Who approves above the limit, band by band: each up_to is inclusive ("up to 30%"), ascending, the last at 100.
       let floor = parseDecimal(max_percent)!;
       const approvers = array(raw["approvers"], `${path}.approvers`, 1, 10).map((one, index) => {
@@ -145,7 +228,7 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
         return { up_to: upTo, approver: text(band["approver"], `${where}.approver`, { min: 1, max: 100 }) };
       });
       if (floor !== 100n * 1_000_000n) fail(`${path}.approvers`, "the last band must go up to 100");
-      return { max_percent, approvers };
+      return { max_percent, approvers, ...whenOf(raw) };
     }
     case "minimum": {
       const raw = object(value, path, ["min_quantity"]);
@@ -174,8 +257,12 @@ export function readRuleRow(raw: Record<string, unknown>, where: string): Rule {
       fail(`${where} config`, "is not valid JSON");
     }
   }
+  const skus = list(raw["skus"]);
+  const families = list(raw["families"]);
+  // These say something about the products they name; one that names none would hit every quote.
+  if ((kind === "requires" || kind === "excludes" || kind === "quantity_rule") && skus.length + families.length === 0) fail(`${where} skus`, `a ${kind} rule must name the SKUs or families it is about`);
   return {
-    name, kind, skus: list(raw["skus"]), families: list(raw["families"]),
+    name, kind, skus, families,
     priority: cellText(raw["priority"]) === "" ? 0 : integer(raw["priority"], `${where} priority`, -1_000_000, 1_000_000),
     active: bool(raw["active"], `${where} active`, true),
     starts_on: optionalDate(cellText(raw["starts_on"]), `${where} starts_on`), ends_on: optionalDate(cellText(raw["ends_on"]), `${where} ends_on`),
@@ -212,7 +299,8 @@ export function readRules(path: string): RuleSet {
 
 // ------------------------------------------------------------------- the quote
 
-const LINE_KEYS = ["sku", "quantity", "unit_price", "discount_percent", "total", "description", "one_time", "package", "upgrade_from", "overage_unit_price", "unused_commitment"] as const;
+export const PRORATIONS = ["monthly", "daily"] as const;
+const LINE_KEYS = ["sku", "quantity", "unit_price", "discount_percent", "total", "description", "one_time", "package", "upgrade_from", "overage_unit_price", "unused_commitment", "starts_on"] as const;
 export function readLine(value: unknown, path: string, partial = false): Partial<QuoteLine> {
   const raw = object(value, path, LINE_KEYS);
   const out: Partial<QuoteLine> = {};
@@ -236,6 +324,7 @@ export function readLine(value: unknown, path: string, partial = false): Partial
   if (overage !== undefined) out.overage_unit_price = overage;
   const unused = optionalText(raw["unused_commitment"], `${path}.unused_commitment`, { max: 500 });
   if (unused !== undefined) out.unused_commitment = unused;
+  if (raw["starts_on"] !== undefined) out.starts_on = date(raw["starts_on"], `${path}.starts_on`);
   if (raw["upgrade_from"] !== undefined) {
     const up = object(raw["upgrade_from"], `${path}.upgrade_from`, ["sku", "quantity", "remaining_months"]);
     const quantity = optionalDecimal(up["quantity"], `${path}.upgrade_from.quantity`, { min: 0n });
@@ -261,7 +350,7 @@ export const SIGNATORY = (value: unknown, path: string): Signatory => {
   };
 };
 
-const QUOTE_KEYS = ["template", "currency", "term_months", "start_on", "years", "lines", "customer", "values", "special_terms", "sections", "approved", "signatories", "name", "renewal_uplift_percent", "opportunity_id", "opportunity_stage"] as const;
+const QUOTE_KEYS = ["template", "currency", "term_months", "start_on", "years", "lines", "customer", "values", "special_terms", "sections", "approved", "signatories", "name", "renewal_uplift_percent", "opportunity_id", "opportunity_stage", "billing", "proration", "owned_skus"] as const;
 
 /** A quote from its JSON: years of lines, or `lines` for one year per twelve months of the term. */
 export function readQuote(value: unknown, path = "quote"): Quote {
@@ -333,6 +422,9 @@ export function readQuote(value: unknown, path = "quote"): Quote {
     ...(raw["name"] === undefined ? {} : { name: text(raw["name"], `${path}.name`, { min: 1, max: 300 }) }),
     ...(raw["opportunity_id"] === undefined ? {} : { opportunity_id: text(raw["opportunity_id"], `${path}.opportunity_id`, { min: 1, max: 200 }) }),
     ...(raw["opportunity_stage"] === undefined ? {} : { opportunity_stage: text(raw["opportunity_stage"], `${path}.opportunity_stage`, { min: 1, max: 200 }) }),
+    ...(raw["billing"] === undefined ? {} : { billing: readBilling(raw["billing"], `${path}.billing`) }),
+    ...(raw["proration"] === undefined ? {} : { proration: oneOf(raw["proration"], `${path}.proration`, PRORATIONS) }),
+    ...(raw["owned_skus"] === undefined ? {} : { owned_skus: array(raw["owned_skus"], `${path}.owned_skus`, 0, 200).map((one, index) => text(one, `${path}.owned_skus[${index + 1}]`, { min: 1, max: 60 })) }),
   };
 }
 

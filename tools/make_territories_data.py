@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-territories skill. Every company, rep and number
+"""Generate simulated sample data for the revops-territories skill. Every company, rep and number
 is invented; domains end in .example.
 
 Writes ONLY these files (the shared sample-data/README.md belongs to make_sample_data.py):
