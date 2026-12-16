@@ -27,6 +27,9 @@
      "order date",
      "signature date",
      "date signed",
+     "signed on:",
+     "date of signature",
+     "date of order",
      "agreement date"
     ]
    },
@@ -39,7 +42,9 @@
      "start date",
      "commencement date",
      "effective date",
-     "term start"
+     "term start",
+     "subscription start",
+     "service start"
     ],
     "sentence": "start",
     "exclude_context": [
@@ -58,7 +63,11 @@
      "end date",
      "expiration date",
      "expiry date",
-     "term end"
+     "term end",
+     "subscription end",
+     "service end",
+     "renewal end date",
+     "renewal end"
     ],
     "sentence": "end",
     "exclude_context": [
@@ -90,9 +99,42 @@
      "minimum term",
      "contract length",
      "contract duration",
-     "initial period"
+     "length of contract",
+     "length of the contract",
+     "length of agreement",
+     "length of the agreement",
+     "duration of contract",
+     "duration of the contract",
+     "duration of agreement",
+     "duration of the agreement",
+     "minimum commitment",
+     "initial period",
+     "runs for:",
+     "duration:",
+     "initial commitment",
+     "commitment period",
+     "commitment term"
     ],
-    "sentence": "term"
+    "sentence": "term",
+    "not_after": [
+     "further",
+     "additional",
+     "successive",
+     "subsequent",
+     "another",
+     "each",
+     "every",
+     "new",
+     "extended",
+     "extension",
+     "any",
+     "preceding",
+     "previous",
+     "prior",
+     "pilot",
+     "trial",
+     "payment"
+    ]
    },
    {
     "name": "list_price",
@@ -126,6 +168,19 @@
      "discount",
      "discounted by",
      "reduction"
+    ],
+    "sentence": "discount",
+    "not_after": [
+     "early payment",
+     "early settlement",
+     "prompt payment",
+     "payment",
+     "settlement",
+     "cash",
+     "volume",
+     "further",
+     "additional",
+     "no"
     ]
    },
    {
@@ -146,7 +201,11 @@
      "annual licence fee",
      "annual license fee",
      "annual charges",
-     "annual fees"
+     "annual fees",
+     "annual price",
+     "yearly price",
+     "annual cost",
+     "yearly cost"
     ],
     "sentence": "annual_fee"
    },
@@ -159,7 +218,10 @@
      "monthly subscription fee",
      "monthly recurring fee",
      "monthly fee",
-     "mrr"
+     "mrr",
+     "monthly price",
+     "monthly cost",
+     "monthly charge"
     ],
     "sentence": "monthly_fee"
    },
@@ -170,9 +232,18 @@
      "total contract value",
      "tcv",
      "contract value",
-     "total fees"
+     "total fees",
+     "total award amount",
+     "total award",
+     "total payable",
+     "total amount payable",
+     "total contract price",
+     "total contract amount",
+     "total contract cost",
+     "total order value"
     ],
-    "total": true
+    "total": true,
+    "sentence": "total"
    },
    {
     "name": "payment_terms",
@@ -182,7 +253,12 @@
      "payment term",
      "payment"
     ],
-    "match_without_label": true
+    "match_without_label": true,
+    "not_after": [
+     "early",
+     "late",
+     "prompt"
+    ]
    },
    {
     "name": "billing_frequency",
@@ -253,9 +329,16 @@
     "labels": [
      "uplift",
      "price increase",
+     "price increases",
+     "fee increases",
      "fee increase",
      "renewal pricing",
      "price cap",
+     "renewal cap",
+     "fees may go up",
+     "prices may go up",
+     "fees may rise",
+     "prices may rise",
      "fees may increase",
      "prices may increase",
      "pricing may increase",
@@ -270,6 +353,7 @@
      "fees may be increased",
      "prices may be increased"
     ],
+    "sentence": "increase_cap",
     "exclude_context": [
      "late",
      "overdue",
@@ -306,6 +390,8 @@
       "capped",
       "ceiling",
       "limited to",
+      "never exceed",
+      "cannot exceed",
       "more than",
       "no more than",
       "not exceed",
@@ -328,6 +414,10 @@
      "annual escalator",
      "price escalator",
      "escalator",
+     "fees rise",
+     "prices rise",
+     "fees go up",
+     "prices go up",
      "price escalation",
      "fees will increase",
      "prices will increase",
@@ -341,6 +431,7 @@
      "will be increased",
      "shall be increased"
     ],
+    "sentence": "increase",
     "exclude_context": [
      "late",
      "overdue",
@@ -420,6 +511,65 @@
      "is forfeited"
     ],
     "flag_partial": true,
+    "sentence": "rollover",
+    "needs_subject": {
+     "phrases": [
+      "expire at the end",
+      "expires at the end",
+      "roll over",
+      "rolls over",
+      "rollover",
+      "carry over",
+      "carries over",
+      "carried forward",
+      "carry forward",
+      "carries forward",
+      "carries into the next",
+      "carry into the next",
+      "carried into the next"
+     ],
+     "words": [
+      "unspent",
+      "unconsumed",
+      "credit",
+      "credits",
+      "balance",
+      "balances",
+      "entitlement",
+      "entitlements",
+      "allowance",
+      "commitment",
+      "commitments",
+      "committed",
+      "usage",
+      "units",
+      "hours",
+      "days",
+      "quota",
+      "volume",
+      "volumes",
+      "amount",
+      "amounts",
+      "funds",
+      "spend",
+      "prepaid",
+      "prepayment",
+      "calls",
+      "transactions",
+      "tokens",
+      "messages",
+      "minutes of",
+      "capacity",
+      "consumption",
+      "seats",
+      "licences",
+      "licenses",
+      "points",
+      "unused portion",
+      "shortfall",
+      "surplus"
+     ]
+    },
     "exclude_context": [
      "carries on for another",
      "due to roll over",
@@ -641,7 +791,18 @@
   "known": [],
   "unclassified": [],
   "other": [],
-  "sentences": 0
+  "sentences": 0,
+  "accounting": {
+   "known": 0,
+   "unclassified": 0,
+   "other": 0,
+   "field": 0,
+   "table_row": 0,
+   "heading": 0,
+   "contents": 0,
+   "instruction_like": 0,
+   "fragment": 0
+  }
  },
  "derived": [],
  "derived_skipped": [],

@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSy
 import { basename, dirname, join, resolve } from "node:path";
 import type { Quote, Role, Section, ServiceRow, Template } from "./types.ts";
 import type { Approval, Priced } from "./engine.ts";
-import { approvalCovers, MARGIN_PREFIX, priceQuote, rulesInForce, shapeBlockers } from "./engine.ts";
+import { approvalCovers, BOUND_BASES, MARGIN_PREFIX, priceQuote, rulesInForce, shapeBlockers, shapeWarnings } from "./engine.ts";
 import type { Refused } from "./approvals.ts";
 import { bindingProblem, checkApprovals } from "./approvals.ts";
 import type { LintConfig, LintScope } from "./lint.ts";
@@ -12,14 +12,20 @@ import { approvalTurnaround, earlyDiscountWarnings, NO_POLICY, opportunityProble
 import { array, date, InputError, object, text } from "./check.ts";
 import { checkCatalogue, hygieneReport } from "./hygiene.ts";
 import type { Catalogue, RuleSet } from "./inputs.ts";
-import { productsIn, readCatalogue, readJsonFile, readQuote, readRules } from "./inputs.ts";
+import { holdsBack, productsIn, readCatalogue, readJsonFile, readQuote, readRuleConfig, readRules } from "./inputs.ts";
 import type { Instalment } from "./billing.ts";
-import { invoiceSchedule } from "./billing.ts";
+import { invoiceSchedule, scheduleProblem } from "./billing.ts";
 import { toCsv } from "./csv.ts";
 import { applyChanges, quoteSections, quoteValues, readChanges, servicesOf } from "./quote.ts";
 import { compileSections, fillVariables, readTemplate, sectionProblems } from "./sections.ts";
+import { personName } from "./facts.ts";
+import { plainWording } from "./grants.ts";
+import { approvedFreeText, checkWording, DEFAULT_WORDING_POLICY, freeHalf, freeTextOf, isApprovedTemplate, isOlder, recordProblem, speaksForSpecialTerms, STARTER_HASHES, templateWordingHash, textSeen, WORDING_SKU, wordingOf, wordingPolicy, wordingRecord } from "./wording.ts";
+import type { Wording, WordingChange, WordingCheck, WordingPolicy } from "./wording.ts";
+import { NOT_ASSESSED, olderChanges, signedTextProblem } from "./older.ts";
 import { renderHtml } from "./html.ts";
 import { renderPdf } from "./pdf.ts";
+import { drawsOtherwise, headersOf, pagesOf, streamOf, textDifference } from "./pdf_text.ts";
 import { quoteReport } from "./report.ts";
 import type { Audit, AuditEvent, CompletedEvent, CreatedEvent, Manifest, SignedEvent } from "./esign.ts";
 import {
@@ -163,6 +169,11 @@ export interface PricedFile {
   changes_applied: number;
   /** The content hash an approval binds to with `quote_hash` (approvals.ts). */
   quote_hash: string;
+  /** The wording the customer will see, against the approved template: its own hash, the policy and each change (wording.ts). */
+  wording_hash: string;
+  /** The quote hash without the facts that are not terms (a contact, an address, a PO number). */
+  terms_hash: string;
+  wording: Wording;
   /** Approvals that match a discount but do not hold: expired, or given for a quote whose content has changed. */
   approvals_refused: Refused[];
   /** Quote lint warnings on the filled document: urgency and claims nobody can check (its errors are in `problems`). */
@@ -213,15 +224,40 @@ function documentCheck(quote: Quote, sections: readonly Section[], priced: Price
  * The engine on a quote: priced, catalogue and rule problems said, approvals pruned to the discounts they saw, the ones
  * that are stale refused (kept on the quote, so the record says what was tried), and what still waits.
  */
-export function priceWith(start: Quote, catalogue: Catalogue, ruleSet: RuleSet): { quote: Quote; priced: Priced; pending: Approval[]; refused: Refused[]; quote_hash: string } {
+export function priceWith(start: Quote, catalogue: Catalogue, ruleSet: RuleSet): { quote: Quote; priced: Priced; pending: Approval[]; refused: Refused[]; quote_hash: string; terms_hash: string } {
   const priced = priceQuote(start, productsIn(catalogue, start.currency), ruleSet.rules, new Set(catalogue.price_books.keys()));
+  priced.warnings.push(...shapeWarnings(start, productsIn(catalogue, start.currency)));
   if (catalogue.duplicates.length > 0) priced.warnings.unshift(`the catalogue lists ${[...new Set(catalogue.duplicates)].join(", ")} more than once; the first row of each is used`);
+  // A limit nobody could read is not a missing limit: the quote waits for the row to be fixed.
+  for (const problem of ruleSet.problems.filter(holdsBack)) priced.blockers.push(`rules row ${problem.row}, "${problem.name}" (${problem.kind === "" ? "no kind" : problem.kind}), does not read, so what it limits is not checked: ${problem.reason}; fix the row or set active to false`);
   for (const problem of ruleSet.problems) priced.skipped_rules.push({ name: problem.name, kind: problem.kind, reason: `its settings do not read (${problem.reason})` });
   // Approvals given stay only for exactly the discounts they approved.
-  const quote = { ...start, approved: start.approved.filter((one) => priced.approvals.some((need) => approvalCovers(one, need))) };
+  const quote = { ...start, approved: start.approved.filter((one) => one.sku === WORDING_SKU || priced.approvals.some((need) => approvalCovers(one, need))) };
   const checked = checkApprovals(quote, priced);
-  return { quote, priced, pending: checked.pending, refused: checked.refused, quote_hash: checked.quote_hash };
+  return { quote, priced, pending: checked.pending, refused: checked.refused, quote_hash: checked.quote_hash, terms_hash: checked.terms_hash };
 }
+
+/** The quote's wording against the approved template: this file's, or the skill's starter of the same name when the file is not approved. */
+function wordingFor(quote: Quote, sections: readonly Section[], services: readonly ServiceRow[], template: Template, policy: WordingPolicy) {
+  const path = Object.hasOwn(STARTER_HASHES, template.slug) ? join(TEMPLATES_DIR, `${template.slug}.json`) : null;
+  let starter: Section[] | null = null;
+  if (path !== null && existsSync(path) && !isApprovedTemplate(policy, template)) {
+    // A starter that does not read cannot be compared with; the wording then waits as a whole.
+    try {
+      starter = loadTemplate(path).sections;
+    } catch (thrown) {
+      if (!(thrown instanceof InputError)) throw thrown;
+    }
+  }
+  return wordingOf(quote, sections, services, template, starter, policy);
+}
+
+/** The special terms one person released with the wording: legal's approval that also names the deal desk's title. */
+const withoutSpecialTerms = (pending: readonly Approval[], worded: WordingCheck, policy: WordingPolicy): Approval[] =>
+  pending.filter((need) => !(need.basis === "special_term" && worded.held !== null && speaksForSpecialTerms(worded.held, policy)));
+
+/** Each commercial approval still needed, with the free text as it stands: copied into the approval, it shows later that the text changed. */
+const withTextSeen = (pending: readonly Approval[], wording: { hash: string }, termsHash: string) => pending.map((need) => ({ ...need, free_text_hash: freeHalf(wording.hash), ...(BOUND_BASES.has(need.basis) ? { terms_hash: termsHash } : {}) }));
 
 /** Quote lint on a filled document body, once nothing else is missing from it. */
 function lintBody(body: string, quote: Quote, template: string, config: LintConfig) {
@@ -237,13 +273,28 @@ export function price(options: { catalogue: string; rules: string; quote: string
   const template = loadTemplate(quote.template);
   if (quote.sections === null) quote = { ...quote, sections: structuredClone(template.sections) };
   const changes = options.changes === undefined ? [] : readChanges(readJsonFile(options.changes, "changes"));
+  const asGiven = quote;
   quote = applyChanges(quote, changes, rulesInForce(ruleSet.rules, quote.start_on).rules);
   const engine = priceWith(quote, catalogue, ruleSet);
   quote = engine.quote;
-  const { priced, pending } = engine;
+  const { priced } = engine;
   priced.warnings.push(...earlyDiscountWarnings(quote, priced, productsIn(catalogue, quote.currency), policy));
   const services = servicesOf(priced, productsIn(catalogue, quote.currency));
   const checked = documentCheck(quote, quote.sections ?? template.sections, priced, services);
+  // The wording is judged apart from the prices: one approval of its own, bound to its own hash.
+  const policyOfWords = wordingPolicy(rulesInForce(ruleSet.rules, quote.start_on).rules);
+  const { texts, ...words } = wordingFor(quote, quote.sections ?? template.sections, services, template, policyOfWords);
+  // An approval came with the quote as it was given, before these changes: that text is what it saw, unless it says which.
+  if (changes.length > 0 && asGiven.approved.length > 0 && asGiven.approved_free_text === undefined && textSeen(asGiven.approved).length === 0) {
+    quote = { ...quote, approved_free_text: freeTextOf(asGiven, asGiven.sections ?? template.sections, services, template.name, policyOfWords) };
+  }
+  const worded = checkWording(quote, { ...words, texts }, engine.quote_hash, engine.terms_hash);
+  const wording: Wording = { ...words, changes: worded.changes };
+  const seen = approvedFreeText(quote, { ...words, texts }, worded.held);
+  if (seen !== undefined) quote = { ...quote, approved_free_text: seen };
+  const bound = checkApprovals(quote, priced, wording.hash, policyOfWords);
+  const pending: Approval[] = [...withTextSeen(withoutSpecialTerms(bound.pending, worded, policyOfWords), wording, engine.terms_hash), ...worded.pending];
+  const refused = [...bound.refused, ...worded.refused];
   // Lint once the body is whole: an unfilled variable is already listed as missing.
   const linted = checked.missing.length === 0 && checked.problems.length === 0 ? lintBody(checked.body, quote, template.slug, lintConfig) : null;
   const lint = linted ?? { errors: [], warnings: [], required_checked: false };
@@ -259,12 +310,14 @@ export function price(options: { catalogue: string; rules: string; quote: string
     ...(turnaround.length === 0 || policy.holidays.length === 0 ? {} : { holidays_counted: policy.holidays.length }),
   };
   const invoices = priced.blockers.length > 0 ? null : invoiceSchedule(quote, priced);
+  const unbalanced = scheduleProblem(invoices, priced.totals.tcv_minor, quote.currency);
+  if (unbalanced !== null) checked.problems.push(unbalanced);
   const billed = invoices === null ? {} : { invoice_schedule: invoices };
   const file: PricedFile = {
     format: PRICED_FORMAT, status: statusOf(pending, checked.missing, checked.problems), quote,
     template: { slug: template.slug, name: template.name, roles: template.roles, ...templateSource(quote.template) }, priced, services, approvals_pending: pending,
     missing_values: checked.missing, problems: checked.problems, rules_not_read: ruleSet.problems.map((one) => ({ row: one.row, name: one.name, reason: one.reason })), changes_applied: changes.length,
-    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess, ...billed,
+    quote_hash: engine.quote_hash, terms_hash: engine.terms_hash, wording_hash: wording.hash, wording, approvals_refused: refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess, ...billed,
   };
   const dir = outDir(options.out);
   write(dir, "priced_quote.json", `${JSON.stringify(file, null, 2)}\n`);
@@ -278,7 +331,7 @@ export function price(options: { catalogue: string; rules: string; quote: string
     currency: quote.currency, years: priced.years.map((year) => ({ label: year.label, net: year.net })),
     tcv: priced.totals.tcv, acv: priced.totals.acv, effective_discount_percent: priced.totals.effective_discount_percent,
     warnings: priced.warnings.length, problems: checked.problems, rules_skipped: priced.skipped_rules.length, approvals_pending: pending, missing_values: checked.missing, changes_applied: changes.length,
-    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess, ...(invoices === null ? {} : { invoices: invoices.length }), ...(priced.margin === undefined ? {} : { margin_percent: priced.margin.margin_percent }),
+    quote_hash: engine.quote_hash, terms_hash: engine.terms_hash, wording_hash: wording.hash, wording_changes: wording.changes.length, free_text: wording.free_text, facts: wording.facts, approvals_refused: refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess, ...(invoices === null ? {} : { invoices: invoices.length }), ...(priced.margin === undefined ? {} : { margin_percent: priced.margin.margin_percent }),
   };
 }
 
@@ -301,6 +354,14 @@ function readPriced(path: string): PricedFile {
   return { ...raw, quote: readQuote(raw.quote, "priced_quote.quote"), services: readServices(raw.services, `${path}: services`) };
 }
 
+/** The wording policy price.ts recorded from the rules; a priced quote from before wording was checked gets the default, which approves nothing extra. */
+function recordedPolicy(file: PricedFile): WordingPolicy {
+  const policy = (file.wording as Partial<Wording> | undefined)?.policy;
+  if (policy === undefined) return DEFAULT_WORDING_POLICY;
+  const read = readRuleConfig("legal_wording", policy, "priced_quote.wording.policy") as Partial<WordingPolicy>;
+  return { ...DEFAULT_WORDING_POLICY, ...read };
+}
+
 export function makeDocument(options: { quote: string; template?: string; lint?: string; policy?: string; out: string }): Record<string, unknown> {
   const lintConfig = options.lint === undefined ? DEFAULT_LINT : readLintConfig(options.lint);
   const policy = options.policy === undefined ? NO_POLICY : readPolicy(options.policy);
@@ -315,8 +376,13 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
   const own = (options.template === undefined || isPricedTemplate(options.template, file)) && quote.sections !== null;
   const sections = own ? quote.sections! : template.sections;
   // The binding is checked again from the quote and its prices as read, never from a stored hash.
-  const approvals = checkApprovals(quote, file.priced);
-  const pending = approvals.pending;
+  // The wording is read again from the sections this document will print, against the approved template.
+  const policyOfWords = recordedPolicy(file);
+  const wording = wordingFor(quote, sections, file.services, template, policyOfWords);
+  const commercial = checkApprovals(quote, file.priced, wording.hash, policyOfWords);
+  const worded = checkWording(quote, wording, commercial.quote_hash, commercial.terms_hash, own);
+  const approvals = { quote_hash: commercial.quote_hash, refused: [...commercial.refused, ...worded.refused] };
+  const pending: Approval[] = [...withTextSeen(withoutSpecialTerms(commercial.pending, worded, policyOfWords), wording, commercial.terms_hash), ...worded.pending];
   const checked = documentCheck(quote, sections, file.priced, file.services);
   const undeclared = sections.flatMap((section) => (section.kind === "signatures" ? section.parties.map((party) => party.role) : [])).filter((role) => !template.roles.some((one) => one.slug === role));
   const signers = template.roles.filter((role) => role.kind === "signer");
@@ -324,6 +390,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
   // below zero, and a signer with no signatory or no field to sign.
   const problems = [...new Set([
     ...(file.status === "problems" ? file.problems : []), ...(file.priced.blockers ?? []), ...shapeBlockers(quote), ...checked.problems,
+    ...[(file.priced.blockers ?? []).length > 0 ? null : scheduleProblem(invoiceSchedule(quote, file.priced), file.priced.totals.tcv_minor, quote.currency)].filter((one) => one !== null),
     ...(BigInt(file.priced.totals.tcv_minor) < 0n ? [`the quote's total is ${file.priced.totals.tcv}`] : []),
     ...undeclared.map((role) => `a signature block names the role ${role}, which the template ${template.slug} does not declare`),
     ...signers.filter((role) => !quote.signatories.some((one) => one.role === role.slug)).map((role) => `the quote names no signatory for the signer role ${role.slug}`),
@@ -334,7 +401,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
   const lint = linted ?? { errors: [], warnings: [], required_checked: false };
   problems.push(...lint.errors.filter((one) => !problems.includes(one)));
   if (pending.length > 0 || checked.missing.length > 0 || problems.length > 0) {
-    throw new InputError("the document is refused until every discount over its limit is approved, every template variable has a value and every problem below is fixed", {
+    throw new InputError("the document is refused until every discount over its limit and any wording that differs from the approved template is approved, every template variable has a value and every problem below is fixed", {
       approvals_pending: pending, missing_values: checked.missing, problems, approvals_refused: approvals.refused,
     });
   }
@@ -344,7 +411,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
   }
   // The approvals that hold go into the audit; a refused one beside them does not, and neither does one about margin:
   // the audit and its certificate go to the customer.
-  const held = quote.approved.filter((one) => !one.sku.startsWith(MARGIN_PREFIX) && bindingProblem(one, approvals.quote_hash, quote.start_on) === null
+  const held = quote.approved.filter((one) => one.sku === WORDING_SKU ? one === worded.held : !one.sku.startsWith(MARGIN_PREFIX) && bindingProblem(one, approvals.quote_hash, quote.start_on, wording.hash, commercial.terms_hash) === null
     && !approvals.refused.some((no) => no.year === one.year && no.sku === one.sku && no.discount_percent === one.discount_percent && no.by === one.by));
   const customerName = quote.customer["name"] === undefined ? "" : `: ${quote.customer["name"]}`;
   const title = !own || quote.name === undefined ? `${template.name}${customerName}` : quote.name;
@@ -356,7 +423,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
     format: DOCUMENT_FORMAT, title, template: template.slug, date, roles: template.roles,
     signatories: quote.signatories.filter((one) => template.roles.some((role) => role.slug === one.role)),
     files: { "document.md": sha256(markdown), "document.html": sha256(html), "document.pdf": sha256(pdf.bytes) },
-    replaced_characters: pdf.replaced,
+    replaced_characters: pdf.replaced, wording: wordingRecord(wording, worded),
     ...(quote.opportunity_id === undefined ? {} : { opportunity_id: quote.opportunity_id }),
     ...(quote.opportunity_stage === undefined ? {} : { opportunity_stage: quote.opportunity_stage }),
   };
@@ -374,7 +441,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
     ok: true, out: options.out, files: ["document.md", "document.html", "document.pdf", "document.json", "document.sha256", "audit.json"],
     title, template: template.slug, sections_from: own ? "quote" : "template", pages: pdf.pages, document_sha256: manifest.files["document.pdf"],
     signers: template.roles.filter((role) => role.kind === "signer").map((role) => ({ role: role.slug, step: role.step })),
-    replaced_characters: pdf.replaced, lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
+    replaced_characters: pdf.replaced, wording_hash: wording.hash, wording_approval: worded.held === null ? "not_needed" : "approved", free_text: wording.free_text, facts: wording.facts, lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
   };
 }
 
@@ -393,19 +460,55 @@ function loadDocument(dir: string): { manifest: Manifest; manifestText: string; 
   const html = readFileSync(join(dir, "document.html"));
   const changed = [["document.md", sha256(markdown)], ["document.html", sha256(html)], ["document.pdf", sha256(pdf)]].filter(([name, hash]) => manifest.files[name as keyof Manifest["files"]] !== hash).map(([name]) => name);
   if (changed.length > 0) throw new InputError(`${changed.join(", ")} changed after the document was made`);
+  for (const one of sameWords(manifest, markdown, pdf, html.toString("utf8"), !manifest.wording)) if (one.why !== null) throw new InputError(`${one.file} does not say what document.md says: ${one.why}. Make the document again with document.ts`);
   return { manifest, manifestText, pdf, markdown };
 }
 
-/** The signed PDF: the document with each role's typed signature and date filled, then the certificate page. */
-export function signedPdf(manifest: Manifest, markdown: string, audit: Audit, completed: CompletedEvent): Buffer {
+const htmlWords = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, "").replace(/\s+/g, "");
+/**
+ * Do the PDF and the page the customer reads say what document.md says? Both are made again from it and must be the same
+ * bytes; a folder from before wording was recorded, whose version laid pages out differently, is held to the same text.
+ */
+function sameWords(manifest: Manifest, markdown: string, pdf: Buffer, html: string, older: boolean): { file: "document.pdf" | "document.html"; why: string | null }[] {
+  try {
+    const page = renderHtml(markdown, manifest.title);
+    const made = renderPdf(markdown, { title: manifest.title, date: manifest.date }).bytes;
+    return [
+      { file: "document.pdf", why: made.equals(pdf) ? null : !older ? "it is not the file document.md makes (a folder from another version of this script may need that version)" : drawsOtherwise(pdf) ? "it draws text this skill did not write" : textDifference(streamOf(pagesOf(pdf)), streamOf(pagesOf(made)), headersOf(markdown)) },
+      { file: "document.html", why: page === html || (older && htmlWords(page) === htmlWords(html)) ? null : older ? "its text differs" : "it is not the page document.md makes (a folder from another version of this script may need that version)" },
+    ];
+  } catch (thrown) {
+    return [{ file: "document.pdf", why: `document.md does not read (${(thrown as Error).message})` }];
+  }
+}
+
+/**
+ * A document that needed no legal approval says what its template says: read back line by line against the very template
+ * its record names, when that one is here (a starter, or --template). What fills the blanks was judged when it was made.
+ */
+function templateWords(manifest: Manifest, markdown: string, given?: string): { compared: boolean; changes: WordingChange[] } {
+  const hash = manifest.wording?.template_hash;
+  if (manifest.wording?.approval !== "not_needed" || hash === undefined) return { compared: false, changes: [] };
+  const own = given === undefined ? [] : [loadTemplate(given).sections];
+  const base = [...own, ...(Object.hasOwn(STARTER_HASHES, manifest.template) ? releasesOf(manifest.template, undefined, DEFAULT_WORDING_POLICY) : [])].find((one) => templateWordingHash(one) === hash);
+  return base === undefined ? { compared: false, changes: [] } : { compared: true, changes: olderChanges(markdown, [base], DEFAULT_WORDING_POLICY).filter((one) => one.change !== "filled") };
+}
+const TEMPLATE_NOT_HERE = "its record was read; the template it was made from is not here, so its clauses were not compared with it again";
+
+/** What each role typed, for the fields of the document. */
+function signatureFill(audit: Audit) {
   const signed = new Map(audit.events.filter((event): event is SignedEvent => event.type === "signed").map((event) => [event.role, event]));
-  const fill = (field: "signature" | "date", role: string) => {
+  return (field: "signature" | "date", role: string): string | null => {
     const event = signed.get(role);
     if (event === undefined) return null;
     return field === "signature" ? event.signature_text : event.at.slice(0, 10);
   };
+}
+
+/** The signed PDF: the document with each role's typed signature and date filled, then the certificate page. */
+export function signedPdf(manifest: Manifest, markdown: string, audit: Audit, completed: CompletedEvent): Buffer {
   const body = `${markdown.trimEnd()}\n\n${certificateMarkdown(manifest, audit, completed)}\n`;
-  return renderPdf(body, { title: manifest.title, date: completed.at, footer: `Unsigned PDF SHA-256 ${completed.document_sha256}`, fill }).bytes;
+  return renderPdf(body, { title: manifest.title, date: completed.at, footer: `Unsigned PDF SHA-256 ${completed.document_sha256}`, fill: signatureFill(audit) }).bytes;
 }
 
 /** Why an audit cannot be built on: its first event is not the `created` event for this document and roster. */
@@ -418,7 +521,37 @@ function createdProblem(manifest: Manifest, events: readonly AuditEvent[], docum
   return null;
 }
 
-export function sign(options: { document: string; role: string; name: string; email: string; consentText?: string; now?: string; decline?: boolean; reason?: string; out: string }): Record<string, unknown> {
+/** Every approved release of a template: the file given, or for a starter the one in templates/ and those in scripts/earlier_templates/. */
+function releasesOf(slug: string, given: string | undefined, policy: WordingPolicy): Section[][] {
+  if (given !== undefined) {
+    const template = loadTemplate(given);
+    if (template.slug !== slug) throw new InputError(`the document was made from the template ${slug}, and --template is ${template.slug}`);
+    if (!isApprovedTemplate(policy, template)) throw new InputError(`the template ${slug} given with --template is not on the approved list; list its wording_hash (template.ts show) under approved_templates in a legal_wording rule and give the rules file with --rules`);
+    return [template.sections];
+  }
+  if (!Object.hasOwn(STARTER_HASHES, slug)) return [];
+  const earlier = join(SKILL_DIR, "scripts", "earlier_templates");
+  const files = [join(TEMPLATES_DIR, `${slug}.json`), ...(existsSync(earlier) ? readdirSync(earlier).filter((name) => name.startsWith(`${slug}.`) && name.endsWith(".json")).sort().reverse().map((name) => join(earlier, name)) : [])];
+  return files.filter((path) => existsSync(path)).map((path) => loadTemplate(path)).filter((one) => one.slug === slug && isApprovedTemplate(policy, one)).map((one) => one.sections);
+}
+
+/** A document from before wording approval existed is compared with its template now; throws when the wording differs. */
+function checkOlder(manifest: Manifest, markdown: string, template: string | undefined, rules: string | undefined): void {
+  const policy = rules === undefined ? DEFAULT_WORDING_POLICY : wordingPolicy(rulesInForce(readRules(rules).rules, manifest.date).rules);
+  const releases = releasesOf(manifest.template, template, policy);
+  const asks = `it needs legal wording approval (by ${policy.approver.join(" or ")}) before anyone signs it. Price its quote again with price.ts, record the approval it asks for, and make the document again with document.ts`;
+  if (releases.length === 0) throw new InputError(`the document cannot be signed: it was made before wording approval existed, and no approved copy of its template ${manifest.template} is here to compare its wording with. Give the template with --template and the rules file that approves it with --rules, or ${asks.slice(3)}`);
+  const changes = olderChanges(markdown, releases, policy);
+  if (changes.length > 0) throw new InputError(`the document cannot be signed: it was made before wording approval existed, and its wording now differs from the approved template ${manifest.template} in ${changes.length} place${changes.length === 1 ? "" : "s"} (wording_changes), so ${asks}`, { wording_changes: changes });
+}
+
+/** The typed name beside the one the quote names, when they are not the same but for case, accents and punctuation. */
+function nameDiffers(role: string, named: string, typed: string): { name_differs?: { role: string; named: string; typed: string } } {
+  const letters = (value: string) => value.normalize("NFD").replace(/[^\p{L}]/gu, "").toLowerCase();
+  return letters(named) === letters(typed) ? {} : { name_differs: { role, named, typed } };
+}
+
+export function sign(options: { template?: string; rules?: string; document: string; role: string; name: string; email: string; consentText?: string; now?: string; decline?: boolean; reason?: string; out: string }): Record<string, unknown> {
   const doc = loadDocument(options.document);
   const dir = outDir(options.out);
   const auditPath = join(dir, "audit.json");
@@ -443,6 +576,13 @@ export function sign(options: { document: string; role: string; name: string; em
   if (serialiseAudit(audit) !== raw) throw new InputError("audit.json was changed after it was written; run verify.ts");
   const createdWhy = createdProblem(doc.manifest, audit.events, documentHash, manifestHash);
   if (createdWhy !== null) throw new InputError(`audit.json cannot be signed: ${createdWhy}`);
+  const { approvals } = audit.events[0] as CreatedEvent;
+  const older = isOlder(doc.manifest.wording, approvals);
+  if (older && options.decline !== true) checkOlder(doc.manifest, doc.markdown, options.template, options.rules);
+  const wordingWhy = older ? null : recordProblem(doc.manifest.wording, approvals);
+  if (wordingWhy !== null && options.decline !== true) throw new InputError(`the document cannot be signed: ${wordingWhy}`);
+  const words = older ? null : templateWords(doc.manifest, doc.markdown, options.template);
+  if (words !== null && words.changes.length > 0 && options.decline !== true) throw new InputError(`the document cannot be signed: its record says it needed no legal approval, and its wording differs from the template ${doc.manifest.template} in ${words.changes.length} place${words.changes.length === 1 ? "" : "s"} (wording_changes)`, { wording_changes: words.changes });
   if (audit.events.some((event) => event.document_sha256 !== documentHash || event.manifest_sha256 !== manifestHash)) throw new InputError("audit.json belongs to a different version of this document");
   const state = stateOf(doc.manifest, audit.events);
   const why = refusal(doc.manifest, state, options.role);
@@ -450,8 +590,10 @@ export function sign(options: { document: string; role: string; name: string; em
   const name = options.name.replace(/\s+/g, " ").trim();
   const email = options.email.trim();
   if (name === "" || name.length > 200) throw new InputError("--name must be the signer's typed name, 1 to 200 characters");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) throw new InputError("--email must be an email address");
   const expected = rosterOf(doc.manifest).find((one) => one.role === options.role);
+  // What is typed here is printed as the signature, and no approval ever sees it: a name and nothing else.
+  if (!personName(name) && plainWording(name) !== plainWording(expected?.name ?? "")) throw new InputError("--name must be the signer's own name and nothing more: letters, spaces, hyphens, apostrophes and full stops, up to 9 words. A condition or a note does not belong in a signature; a signer who does not agree uses --decline --reason");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) throw new InputError("--email must be an email address");
   if (expected === undefined || expected.email === "") throw new InputError(`the quote named no signatory for ${options.role}, so nobody can sign for it`);
   if (expected.email.toLowerCase() !== email.toLowerCase()) throw new InputError(`--email does not match the email the quote names for ${options.role}`);
   const consent = options.consentText === undefined ? DEFAULT_CONSENT : readFileSync(options.consentText, "utf8");
@@ -482,7 +624,7 @@ export function sign(options: { document: string; role: string; name: string; em
   write(dir, "audit.json", serialiseAudit(audit));
   const final = stateOf(doc.manifest, audit.events);
   return {
-    ok: true, status, out: options.out, event_hash: recorded.hash,
+    ok: true, status, out: options.out, ...(older && options.decline !== true ? { wording: "made before wording approval existed; compared with the approved template now, and it matches" } : {}), ...(words !== null && !words.compared && doc.manifest.wording?.approval === "not_needed" ? { wording: TEMPLATE_NOT_HERE } : {}), event_hash: recorded.hash, ...nameDiffers(options.role, expected.name, name),
     signed: [...final.signed.keys()], waiting_for: status === "waiting" ? final.next.map((role) => role.slug) : [],
     chain_head: audit.events.at(-1)?.hash, files: status === "complete" ? ["audit.json", "signed.pdf"] : ["audit.json"],
     ...(status === "complete" ? { keep_elsewhere: "email chain_head to the parties; verify.ts --expect-head checks the folder against it later" } : {}),
@@ -522,6 +664,7 @@ export function verify(options: { signed: string; expectHead?: string }): Record
   const pdf = readFileSync(join(dir, "document.pdf"));
   const hashes: Record<string, string> = { "document.md": sha256(readFileSync(join(dir, "document.md"))), "document.html": sha256(readFileSync(join(dir, "document.html"))), "document.pdf": sha256(pdf) };
   for (const [name, hash] of Object.entries(hashes)) add(`${name} matches its manifest hash`, manifest.files[name as keyof Manifest["files"]] === hash, hash);
+  for (const one of sameWords(manifest, readFileSync(join(dir, "document.md"), "utf8"), pdf, readFileSync(join(dir, "document.html"), "utf8"), !manifest.wording)) add(`${one.file} says what document.md says`, one.why === null, one.why ?? undefined);
   const manifestHash = sha256(manifestText);
   add("document.sha256 lists the same hashes", readFileSync(join(dir, "document.sha256"), "utf8") === checksumFile({ "document.pdf": hashes["document.pdf"]!, "document.md": hashes["document.md"]!, "document.html": hashes["document.html"]!, "document.json": manifestHash }));
 
@@ -561,6 +704,17 @@ export function verify(options: { signed: string; expectHead?: string }): Record
   const createdWhy = createdProblem(manifest, audit.events, hashes["document.pdf"]!, manifestHash);
   add("the chain starts with the document's created event and roster", createdWhy === null, createdWhy ?? undefined);
 
+  // A document from before wording was recorded is not faulted for it: the result says it was not assessed.
+  const approvals = audit.events.find((event): event is CreatedEvent => event.type === "created")?.approvals;
+  const older = isOlder(manifest.wording, approvals);
+  if (!older) {
+    const wordingWhy = recordProblem(manifest.wording, approvals);
+    add("the wording is the approved template's, or legal approved it", wordingWhy === null, wordingWhy ?? undefined);
+    const words = templateWords(manifest, readFileSync(join(dir, "document.md"), "utf8"));
+    const [first] = words.changes;
+    if (words.compared) add("document.md reads as its template does", first === undefined, first === undefined ? undefined : `${first.change}: ${first.where}${first.after === null ? "" : `, "${first.after.slice(0, 160)}"`}`);
+  }
+
   // The events in the order the roles allow, each signer the one the roster names: replayed one by one against the rules.
   const roster = rosterOf(manifest);
   let orderOk = true;
@@ -589,7 +743,12 @@ export function verify(options: { signed: string; expectHead?: string }): Record
     const present = existsSync(signedPath);
     add("signed.pdf matches the sealed hash", present && sha256(readFileSync(signedPath)) === state.sealed.signed_pdf_sha256);
     const again = signedPdf(manifest, readFileSync(join(dir, "document.md"), "utf8"), { ...audit, events: audit.events.filter((event) => event.seq < state.sealed!.seq) }, state.completed);
-    add("signed.pdf regenerates to the same bytes", present && again.equals(readFileSync(signedPath)), "a folder signed with an older version of this script may need that version");
+    const same = present && again.equals(readFileSync(signedPath));
+    if (older && present && !same) {
+      // An older version laid its pages out differently: held against the folder's own document.pdf instead.
+      const why = signedTextProblem(readFileSync(signedPath), pdf, readFileSync(join(dir, "document.md"), "utf8"), signatureFill(audit));
+      add("signed.pdf holds the same text as document.pdf, with the signatures", why === null, why ?? "an older version of this script laid out its pages, so it is not made again here");
+    } else add("signed.pdf regenerates to the same bytes", same, "a folder signed with an older version of this script may need that version");
   } else {
     if (state.completed !== null) add("the completed document is sealed", false);
     add("no signed.pdf before every signer has signed", !existsSync(signedPath));
@@ -598,7 +757,7 @@ export function verify(options: { signed: string; expectHead?: string }): Record
   if (options.expectHead !== undefined) add("the chain head is the one kept elsewhere (--expect-head)", head === options.expectHead.trim().toLowerCase(), head ?? "no events");
   const out = result();
   return {
-    ...out, signing_status: status, declined: state.declined === null ? null : { role: state.declined.role, name: state.declined.name, reason: state.declined.reason, at: state.declined.at },
+    ...out, ...(older ? { wording: NOT_ASSESSED } : {}), signing_status: status, declined: state.declined === null ? null : { role: state.declined.role, name: state.declined.name, reason: state.declined.reason, at: state.declined.at },
     signed: [...state.signed.keys()], chain_head: head, anchored: options.expectHead !== undefined,
     events: audit.events.map((event) => ({ seq: event.seq, type: event.type, ...("role" in event ? { role: event.role, name: event.name } : {}), ...(timed(event) ? { at: event.at } : {}), hash: event.hash })),
   };

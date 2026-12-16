@@ -13,17 +13,25 @@
     {
       "check": "document.md matches its manifest hash",
       "ok": true,
-      "detail": "5361726744557c258e59024f2419565d770b38297d841b34b02b8ddc336f75b4"
+      "detail": "7791ab1ac0c3c50be7516b8d9c9a385eaccf79defc8784763220e9b145d8d9d9"
     },
     {
       "check": "document.html matches its manifest hash",
       "ok": true,
-      "detail": "33c92c36780beb3c0831bb8371e4f0fe09254b0119c79f893e2c58742403854f"
+      "detail": "983e45e0bca1df07343c75a14dc70dc89237f954d09f2b6a0d3ab9994327c318"
     },
     {
       "check": "document.pdf matches its manifest hash",
       "ok": true,
-      "detail": "94305496ef5c415e4cd9c05e505a22bc8fde03f91bdd7dc59af8f5aba942c697"
+      "detail": "fe2571797f49b1e50bf21ddc08f498831724b4214c68feb624f9ec0c66b4b759"
+    },
+    {
+      "check": "document.pdf says what document.md says",
+      "ok": true
+    },
+    {
+      "check": "document.html says what document.md says",
+      "ok": true
     },
     {
       "check": "document.sha256 lists the same hashes",
@@ -39,6 +47,14 @@
     },
     {
       "check": "the chain starts with the document's created event and roster",
+      "ok": true
+    },
+    {
+      "check": "the wording is the approved template's, or legal approved it",
+      "ok": true
+    },
+    {
+      "check": "document.md reads as its template does",
       "ok": true
     },
     {
@@ -61,13 +77,13 @@
     "client",
     "provider"
   ],
-  "chain_head": "b40a677b04b7d2a0ece9eed34900d013fb9499c1a57f6d3e7fc1454c57a958f6",
+  "chain_head": "1b71eb8c207b49c591d25fabff697e62619884f77b85c20e0233bf0e1098538c",
   "anchored": false,
   "events": [
     {
       "seq": 1,
       "type": "created",
-      "hash": "db29f45551659fb09a1918696c67ac7996d55316ebb5dcb76d801c79dea8bd26"
+      "hash": "515b8da378701cfe0731f284ce0223a4b3917b3c663d89e5bca0b5f133c325af"
     },
     {
       "seq": 2,
@@ -75,7 +91,7 @@
       "role": "client",
       "name": "Dana Rivers",
       "at": "2027-04-20T14:00:00Z",
-      "hash": "96bdab634388112493cd02db6f0f1ea514339ab3b382be4e2c8dc45ba760b70b"
+      "hash": "1a168001ac03574826d60088df09e1094e787c64868df11d58a9c485ee571741"
     },
     {
       "seq": 3,
@@ -83,19 +99,19 @@
       "role": "provider",
       "name": "Sam Okafor",
       "at": "2027-04-21T10:15:00Z",
-      "hash": "dc3e8ca0636cbabf97eb99beb76f1348b3353bb1b2c47df34c6bb936737e1004"
+      "hash": "8013ba0fe9a39f1038a527ed80d18a19c0724fbe2ae48306a4201de95dfbe741"
     },
     {
       "seq": 4,
       "type": "completed",
       "at": "2027-04-21T10:15:00Z",
-      "hash": "f173716e31c03acd993ee0aea0e9073fb3e2f022004674511333dac838d9658b"
+      "hash": "12e115016b8529c5d67af15bf351372bc2649a03c458c98a9d9747abee5fcad9"
     },
     {
       "seq": 5,
       "type": "sealed",
       "at": "2027-04-21T10:15:00Z",
-      "hash": "b40a677b04b7d2a0ece9eed34900d013fb9499c1a57f6d3e7fc1454c57a958f6"
+      "hash": "1b71eb8c207b49c591d25fabff697e62619884f77b85c20e0233bf0e1098538c"
     }
   ]
 }

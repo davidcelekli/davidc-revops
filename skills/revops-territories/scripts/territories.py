@@ -31,9 +31,11 @@ import random
 import re
 import statistics
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import date_order as dates_rule  # noqa: E402
 import revops_labels as rl  # noqa: E402
 
 ALIASES = {
@@ -99,7 +101,7 @@ DEFAULTS = {
     "concentration_share": 40,
     "quota_ote_range": [4, 5], "quota_ote_range_smb": [2.5, 3.5],
     "small_sample": 30,
-    "currency": None, "quota_cover_min": 0.8, "max_hire_multiple": 3, "exclude_house_owners": True,
+    "date_order": "auto", "currency": None, "quota_cover_min": 0.8, "max_hire_multiple": 3, "exclude_house_owners": True,
 }
 # A cell a spreadsheet would run as a formula; plain numbers such as "-12%" or "+15%" are left alone.
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
@@ -136,6 +138,17 @@ NOT_WORKLOAD = ("Without activity or call-time data this can't measure workload 
                 "It balances on potential, tier-weighted account count and pipeline instead.")
 
 
+def one_way(a, b, y):
+    """"dmy" or "mdy" when a/b/y is a real date that way only, else None."""
+    def real(mo, d):
+        try:
+            return bool(dt.date(y, mo, d))
+        except ValueError:
+            return False
+    d, m = real(b, a), real(a, b)
+    return None if d == m else "dmy" if d else "mdy"
+
+
 class Parse:
     """Counts values that could not be parsed, per field, so nothing is dropped silently."""
 
@@ -145,8 +158,11 @@ class Parse:
         self.date_monthfirst = Counter()
         self.unknown_status = Counter()
         self.notes = []
-        self.order = {}            # field -> "dmy" or "mdy", decided once per file (prescan) or learned
-        self.ambiguous = set()     # fields whose slash dates read validly both ways
+        self.order = {}            # field -> "dmy", "mdy" or None (can't be decided), once per file (prescan)
+        self.checks = []           # date_order.check of each file with such dates
+        self.mixed = set()         # fields of a file that holds both day-first and month-first dates
+        self.why = {}              # why a field's dates are not used
+        self.withheld = set()      # fields whose dates are not used: too many could be read two ways
 
     def num(self, v, field):
         if v is None or str(v).strip() == "":
@@ -169,27 +185,23 @@ class Parse:
     def date(self, v, field):
         if v is None or str(v).strip() == "":
             return None
+        if field in self.withheld:
+            return None
         s = str(v).strip()
         try:
             return dt.date.fromisoformat(s[:10])
         except ValueError:
             pass
-        m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", s[:10])
-        if m:
-            a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-            if a > 12:
-                self.date_dayfirst[field] += 1
-                self.order.setdefault(field, "dmy")
-            elif b > 12:
-                self.date_monthfirst[field] += 1
-                self.order.setdefault(field, "mdy")
-            if self.order.get(field) == "dmy" or a > 12:
-                a, b = b, a
-            try:
-                return dt.date(y, a, b)
-            except ValueError:
-                self.fail[field] += 1
-                return None
+        if dates_rule.NUMERIC.match(s):
+            as_day, as_month = dates_rule.reading(s, "dmy"), dates_rule.reading(s, "mdy")
+            self.date_dayfirst[field] += bool(as_day and not as_month)
+            self.date_monthfirst[field] += bool(as_month and not as_day)
+            if field in self.order:         # decided for the whole file
+                got = dates_rule.reading(s, self.order[field])
+            else:                           # one value on its own, such as --as-of
+                got = as_month or as_day
+            self.fail[field] += got is None
+            return got
         m = re.fullmatch(r"([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})", s) or None
         if m and m.group(1).lower() in MONTHS:
             return self._mk(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)), field)
@@ -206,32 +218,24 @@ class Parse:
             self.fail[field] += 1
             return None
 
-    def prescan(self, rows, fields):
-        """Decide day/month order once for a file, across all its date columns."""
-        dmy = mdy = amb = 0
-        for r in rows:
-            for f in fields:
-                m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", str(r.get(f) or "")[:10])
-                if not m:
-                    continue
-                a, b = int(m.group(1)), int(m.group(2))
-                dmy += a > 12
-                mdy += b > 12
-                amb += a <= 12 and b <= 12 and a != b
-        if dmy and not mdy:
-            order = "dmy"
-        elif mdy and not dmy:
-            order = "mdy"
-        elif not dmy and not mdy and amb:
-            order = "mdy"
-            self.ambiguous.update(fields)
-        else:
-            return   # no slash dates, or a mix: decided value by value and flagged
+    def prescan(self, rows, fields, name="", stated="auto", others=None):
+        """Decide the day/month order once for a file, across all its date columns (the rule is in date_order.py;
+        others: what the run's other files agree on). When nothing settles it and more than 5% of the rows could be read
+        two ways, no date of the file is used, so what rests on them is "not assessed" instead of a guess."""
+        c = dates_rule.settle(rows, dates_rule.check(rows, fields, name or ", ".join(fields), stated, others=others))
+        if c["day_votes"] and c["month_votes"]:
+            self.mixed.update(fields)
+        if c["basis"] == "none":
+            return
+        self.checks.append(c)
         for f in fields:
-            self.order[f] = order
+            self.order[f] = c["order"]
+            if c["withhold"]:
+                self.withheld.add(f)
+                self.why[f] = "doesn't fit the order set in the config" if c["basis"] == "stated" else "can't be decided"
 
     def mixed_dates(self):
-        return sorted(f for f in self.date_dayfirst if self.date_monthfirst[f])
+        return sorted(self.mixed | {f for f, n in self.date_dayfirst.items() if n and self.date_monthfirst[f]})
 
 
 def norm_header(h):
@@ -312,9 +316,10 @@ def outcome(v, p):
     s = re.sub(r"[^a-z]", "", (v or "").lower())
     if s in ("won", "closedwon", "win", "booked", "signed"):
         return "won"
-    if s in ("lost", "closedlost", "loss", "dead", "disqualified"):
+    if s in ("lost", "closedlost", "loss", "dead", "disqualified", "notwon", "closednotwon", "unwon"):
         return "lost"
-    if s in ("churned", "churn", "cancelled", "canceled", "notrenewed"):
+    if s in ("churned", "churn", "cancelled", "canceled", "notrenewed", "nonrenewed", "nonrenewal", "didnotrenew", "didntrenew",
+             "closednotrenewed"):
         return "churned"
     if s not in ("open", ""):
         p.unknown_status[v] += 1
@@ -930,9 +935,12 @@ def load_reps(rows, p, units, as_of, cfg):
             continue
         reps[rid] = {"rep": rid, "role": r.get("role", ""), "segment": r.get("segment", ""),
                      "start": p.date(r.get("start_date"), "start_date"), "quota": p.num(r.get("quota"), "quota"),
+                     "quota_unreadable": False,
                      "ote": p.num(r.get("ote"), "ote"), "location": r.get("location", ""),
                      "active": is_active(r.get("active")),
                      "in_roster": True}
+        reps[rid]["quota_unreadable"] = reps[rid]["quota"] is None and (
+            str(r.get("quota") or "").strip().lower() not in ("", "-", "n/a", "na", "none", "not applicable", "no quota"))
     for u in units.values():
         o = u["owner"]
         if o and o not in reps:
@@ -976,7 +984,7 @@ def assign_peer_groups(reps, accts, keys, sec_keys=None):
                 spot[o][sec_keys[a["root"]]] += a["potential"]
         combo = {}
         for rid, r in reps.items():
-            if r["active"] and spot[rid] and r["peer"] != UNASSIGNED:
+            if r["active"] and spot[rid] and r["peer"] != UNASSIGNED and not r.get("house_excluded"):
                 combo[rid] = f"{r['peer']} / {max(sorted(spot[rid]), key=lambda k: spot[rid][k])}"
         counts = Counter(combo.values())
         for rid, c in combo.items():
@@ -984,6 +992,86 @@ def assign_peer_groups(reps, accts, keys, sec_keys=None):
                 reps[rid]["peer"] = c
         combined = sorted(c for c, n in counts.items() if n >= 2)
     return combined
+
+
+# Titles of people who lead the company, and of people who lead sellers. Neither is a seller without a quota.
+EXEC_TITLE = re.compile(r"\b(co ?)?founder\b|\bc[efortmpc]o\b|\bchief\b.*\bofficer\b|(?<!vice )\bpresident\b|\bmanaging director\b|"
+                        r"\bchair(man|woman|person)?\b|^(business |company )?owner$|\b(mit)?grunder(in)?\b|\bgeschaftsfuhrer(in)?\b|"
+                        r"\b(co ?)?fond(ateur|atrice)\b|\b(co ?)?fundador(a)?\b|\bdirect(eur|rice) general\w*\b|\bpdg\b")
+LEAD_TITLE = re.compile(r"\b[es]?vp\b|\bvice president\b|\bhead of\b|\bsales (director|manager|leader)\b|"
+                        r"\b(director|manager) of (the )?(sales|revenue)\b|\bteam lead(er)?\b")
+# Someone with one of these words in the title may well sell, so a blank quota is a question, not an answer.
+SELLER_TITLE = re.compile(r"\b(sales\w*|sell\w*|account(?!ant|ing|s (payable|receivable))\w*|reps?|representative|territory|business development|partner\w*|"
+                          r"channel|regional|area|commercial|closer|agent)\b")
+# Other functions. Only these are left out for a blank quota: a title on neither list ("BDM", "Hunter", one in another
+# language) is a question for the user.
+OTHER_TITLE = re.compile(r"\b(financ\w*|finanz\w*|accountants?|accounting|accounts (payable|receivable)|controller|controlling|treasur\w*|"
+                         r"payroll|bookkeep\w*|buchhalt\w*|comptab\w*|operations?|ops|\w+ops|engineer\w*|developer|software|it|data|"
+                         r"analy\w*|scien\w*|research\w*|technical|security|systems?|integration|hr|human resources|people|talent|"
+                         r"recruit\w*|legal|counsel|lawyer|attorney|compliance|marketing|communications|design\w*|"
+                         r"product (manager|owner|lead|director)|project manager|admin\w*|assistant|office|support|"
+                         r"customer service|procurement|purchasing|logistics|facilities|quality|warehouse)\b")
+SMALL_BOOK = 0.5        # a leader's book under half the other owners' median is "a few accounts"
+
+
+def not_sellers(reps, books=None):
+    """Account owners who aren't sellers, by role and quota: ({rep: reason}, {rep: why kept}, status).
+
+    Left out, with no quota: a company leader (CEO, founder, president ...); a sales leader, or a title from another
+    function (finance, operations, engineering, HR ...), when nobody with the same title has a quota and the roster
+    gives them no segment. Anyone with a quota stays, whatever the title: that is a player-coach. So does a seller
+    whose quota is blank or unreadable, and a title not recognised, which is a question for the user. With no quota
+    anywhere a leader is left out only when the book is small next to the others' (books: {rep: companies owned}).
+    With no role on any row nobody can be told apart."""
+    def words(v):
+        s = unicodedata.normalize("NFKD", str(v or "").lower().replace("ß", "ss"))
+        s = "".join(c for c in s if not unicodedata.combining(c))
+        return " ".join(re.sub(r"[^a-z ]", " ", s).split())
+    act = {k: r for k, r in reps.items() if r["active"]}
+    if not any(words(r.get("role")) for r in act.values()):
+        return {}, {}, "not possible: the files give no role or title, so nobody could be left out by role"
+    quotas = any(r.get("quota") for r in act.values())
+    with_quota = {words(r.get("role")) for r in reps.values() if r.get("quota")}
+    out, kept = {}, {}
+    chiefs = {k for k, r in act.items() if EXEC_TITLE.search(words(r.get("role")))}
+    sizes = sorted((books or {}).get(k, 0) for k in act if k not in chiefs and (books or {}).get(k))
+    usual = statistics.median(sizes) if sizes else None
+    for rid, r in sorted(act.items()):
+        role, shown = words(r.get("role")), str(r.get("role") or "").strip()
+        chief, lead = bool(EXEC_TITLE.search(role)), bool(LEAD_TITLE.search(role))
+        if r.get("quota"):
+            if chief:
+                kept[rid] = f"{shown} with a quota: counted as a rep"
+            continue
+        if r.get("quota_unreadable"):
+            kept[rid] = "the quota can't be read" + (f" (role {shown})" if shown else "")
+        elif chief and quotas:
+            out[rid] = f"role {shown}, no quota"
+        elif chief and not r.get("segment"):
+            n = (books or {}).get(rid, 0)
+            if usual is not None and n >= SMALL_BOOK * usual:
+                kept[rid] = (f"role {shown}; the files have no quotas, and {n} companies is a book like the others' "
+                             f"(median {usual:g}), so they may sell")
+            else:
+                out[rid] = f"role {shown}, no roster segment (the files have no quotas)" + (
+                    f", {n} companies against a median of {usual:g}" if usual is not None else "")
+        elif not quotas:
+            continue                             # no quota anywhere: a blank one says nothing
+        elif not role:
+            kept[rid] = "no quota and no role on file" + ("" if r["in_roster"] else " (not in the roster)")
+        elif role_code(role):
+            continue                             # a known role with a blank quota: a gap in the roster, not a non-seller
+        elif role not in with_quota and not r.get("segment") and (
+                lead or (OTHER_TITLE.search(role) and not SELLER_TITLE.search(role))):
+            out[rid] = f"role {shown}, no quota and no roster segment; nobody with that role has a quota"
+        else:
+            kept[rid] = f"no quota, but the role ({shown}) may sell"
+    owners = [k for k in act if (books or {}).get(k)] if books else list(act)
+    if out and (all(k in out for k in owners) or all(
+            EXEC_TITLE.search(words(act[k].get("role"))) or LEAD_TITLE.search(words(act[k].get("role"))) for k in owners)):
+        # only leaders own accounts, whatever their titles: they are the sales team
+        return {}, {k: "the only owners are leaders, so they are the sales team" for k in owners}, "assessed"
+    return out, kept, "assessed"
 
 
 def house_owners(reps, books, metric):
@@ -1254,14 +1342,17 @@ def remaining_target(r, won_deals, as_of, cfg):
     return max(0.0, r["quota"] * adj - closed)
 
 
-def idle_owned(accts, acc_cols, as_of, cfg, median_cycle, inactive=()):
+def idle_owned(accts, acc_cols, as_of, cfg, median_cycle, inactive=(), dates=None):
     """Idle owned account rate: owned accounts with no open pipeline and no activity for longer than idle_days.
     The period is set beyond the sales cycle (60 days in the wiki's operator example)."""
     if "last_activity" not in acc_cols:
         return {"status": "not assessed (no last activity date column)"}
+    if dates and "last_activity" in dates.withheld:
+        return {"status": f"not assessed (the day/month order of the last activity dates {dates.why['last_activity']})"}
     days = cfg["idle_days"] or max(60, math.ceil(median_cycle or 0))
     cut = as_of - dt.timedelta(days=days)
     p = Parse()
+    p.order = dict(dates.order) if dates else {}
     by_rep = defaultdict(lambda: {"owned": 0, "idle": 0})
     no_date = 0
     for x in accts.values():
@@ -1305,6 +1396,9 @@ def capacity(reps, history, p, cfg, as_of, target):
            "roles_unknown_counted": sorted(r["rep"] for r in cap_reps if role_ok[r["rep"]] is None and r["quota"]),
            "reference": {"reps_at_quota": "48% (Bridge Group 2026)", "median_saas_quota": 875_000,
                          "average_ramp_months": 6.2, "quota_to_ote_note": "roughly 4-5x (Bridge Group 2026: 4.6x across B2B)"}}
+    if "start_date" in p.withheld:
+        res["status"] = f"not assessed: the day/month order of the start dates {p.why['start_date']}, so ramp is unknown"
+        return res
     if not quotas:
         res["status"] = ("not assessed: no quotas (no rep roster, or no quota column)" if not excluded_roles else
                          "not assessed: no rep in a quota-carrying role (quota_roles) has a quota")
@@ -1540,6 +1634,10 @@ def size_rank(name):
     return min(hits) if hits else None
 
 
+OPEN_WORDS = re.compile(r"(?<![a-z])(?:open|active|progress|pipeline|\bnew\b|prospect|qualif|discover|demo|propos|quot|negotiat|commit|contract|"
+                        r"evaluat|trial|pilot|verbal|stage ?\d)", re.I)
+
+
 def prep(a, cfg):
     """Profile the files and propose a config in the team's words. Changes nothing."""
     files = {k: v for k, v in (("accounts", a.accounts), ("reps", a.reps), ("history", a.history)) if v}
@@ -1581,6 +1679,17 @@ def prep(a, cfg):
     else:
         lines.append("No rep segment column found, so segments keep the standard names: "
                      + ", ".join(cfg["size_labels"]) + ". size_labels renames them.")
+    known_groups = {v.lower() for f in ((prof.get("accounts") or {}).get("values") or {}).values() for v in f}
+    for v, n in segs.items():
+        if size_rank(v) is None and v.lower() not in known_groups:
+            confirm.append(f"rep segment '{v}' ({n} rep{'s' if n != 1 else ''}) is not a size word and no account column holds it: what "
+                           "does it cover? Until it matches a group, each of those reps is compared with the group holding most of "
+                           "their accounts")
+    seen = Parse()
+    for v, n in ((prof.get("history") or {}).get("values", {}).get("outcome") or {}).items():
+        if outcome(v, seen) == "open" and re.sub(r"[^a-z]", "", v.lower()) != "open" and not OPEN_WORDS.search(v):
+            confirm.append(f"deal outcome '{v}' ({n} rows) is read as open, so those rows count as neither won nor lost: is it open, "
+                           "won, lost or churned?")
     lines.append("Other group names (Startup, Commercial, Enterprise for --segment-by size_class; Named, Territory "
                  "for named_tier) can be renamed under names.")
     return emit(rl.write_prep(a.out, "revops-territories", prof, proposal, confirm, [("Segments", lines)]))
@@ -1676,11 +1785,15 @@ def main(argv=None):
         cur_check["source"] = "config currency"
     CURRENCY.update(code=cur_check["code"], mixed=cur_check["mixed"])
 
+    if dates_rule.problem(cfg["date_order"]):
+        return fail("config: " + dates_rule.problem(cfg["date_order"]))
+    others = dates_rule.agreed({"accounts": acc_rows, "reps": rep_rows, "history": hist_rows})
+    for rows, col, name in ((acc_rows, "last_activity", "accounts"), (rep_rows, "start_date", "reps"), (hist_rows, "close_date", "history")):
+        p.prescan(rows, [col], name, cfg["date_order"], others)      # before sorting, so row numbers are the file's
+
     def sort_rows(rows):   # file order must never change a result
         return sorted(rows, key=lambda r: sorted(r.items()))
     acc_rows, rep_rows, hist_rows = sort_rows(acc_rows), sort_rows(rep_rows), sort_rows(hist_rows)
-    p.prescan(rep_rows, ["start_date"])
-    p.prescan(hist_rows, ["close_date"])
     if not acc_rows:
         return fail("the accounts file has no rows")
     if "account_id" not in acc_cols or "owner" not in acc_cols:
@@ -1710,6 +1823,7 @@ def main(argv=None):
             o = outcome(h.get("outcome"), Parse())
             if o in ("won", "lost"):
                 q = Parse()
+                q.order, q.withheld, q.why = p.order, p.withheld, p.why
                 team_deals.append({"won": o == "won", "amount": q.num(h.get("amount"), "amount"),
                                    "cycle": q.num(h.get("cycle_days"), "cycle_days"), "rep": h.get("rep", ""),
                                    "date": q.date(h.get("close_date"), "close_date")})
@@ -1781,6 +1895,14 @@ def main(argv=None):
 
     # balance on the applied segmentation
     sec_keys = next(r for r in explorer if r["dimension"] == seg_by[1])["keys"] if len(seg_by) > 1 else None
+    # a CEO who owns a few accounts is no peer of the reps: left out before any group is formed
+    non_sellers, kept_owners, role_check = not_sellers(
+        reps, Counter({o: len({x["root"] for x in accts.values() if x["owner"] == o}) for o in {x["owner"] for x in accts.values()} if o})
+    ) if rep_rows else (
+        {}, {}, "not possible: no rep roster, so there is no role to go by")
+    if cfg["exclude_house_owners"]:
+        for rid in non_sellers:
+            reps[rid]["house_excluded"] = True
     combined = assign_peer_groups(reps, accts, keys, sec_keys)
     owner_before = {aid: x["owner"] for aid, x in accts.items()}
     before = {rid: book_accounts(rid, accts, units, owner_before) for rid in reps}
@@ -1788,7 +1910,11 @@ def main(argv=None):
     metric = cfg["balance_on"]
     # a catch-all owner's book would set the peer mean and drain into moves; flagged always, left out by default
     house = house_owners(reps, before, metric) if rep_rows else []
-    excluded = set(house) if cfg["exclude_house_owners"] else set()
+    house_out = set(house) if cfg["exclude_house_owners"] else set()
+    owning = {o for o in owner_before.values() if o}
+    non_sellers = {k: v for k, v in non_sellers.items() if k in owning and k not in house}   # house owners have their own line
+    kept_owners = {k: v for k, v in kept_owners.items() if k in owning and k not in house}
+    excluded = house_out | (set(non_sellers) if cfg["exclude_house_owners"] else set())
     for rid in excluded:
         reps[rid]["house_excluded"] = True
     peer = defaultdict(list)
@@ -1894,6 +2020,7 @@ def main(argv=None):
             "trailing_12m_attainment": "" if rid not in t12 or t12[rid]["attainment"] is None else f"{t12[rid]['attainment']:.0%}",
             "off_segment_companies": off_seg[rid], "peer_group_indicative": "yes" if gs.get("indicative") else "",
             "house_account": "likely" if rid in house else "",
+            "not_a_seller": non_sellers.get(rid, ""),
         })
     os.makedirs(a.out, exist_ok=True)
     write_csv(os.path.join(a.out, "balance_scorecard.csv"), score_rows, list(score_rows[0]))
@@ -1928,8 +2055,9 @@ def main(argv=None):
     ba = []
     for rid in sorted(active, key=lambda r: (reps[r]["peer"], r)):
         b0, b1 = before[rid], after[rid]
-        m0 = gstats_before[reps[rid]["peer"]].get("mean")
-        m1 = gstats_after[reps[rid]["peer"]].get("mean")
+        # a group whose only owners are left out of the peer means has no stats: no mean to compare with
+        m0 = gstats_before.get(reps[rid]["peer"], {}).get("mean")
+        m1 = gstats_after.get(reps[rid]["peer"], {}).get("mean")
         ba.append({"rep": rid, "peer_group": reps[rid]["peer"],
                    "companies_before": b0["companies"], "companies_after": b1["companies"],
                    "accounts_before": b0["accounts"], "accounts_after": b1["accounts"],
@@ -1995,7 +2123,11 @@ def main(argv=None):
             if col not in hist_cols:
                 not_assessed.append(what)
     no_start = sorted(r for r, v in reps.items() if v["active"] and v["in_roster"] and v["start"] is None)
-    if no_start:
+    if "close_date" in p.withheld:
+        not_assessed.append("everything that rests on close dates (the history file's day/month order " + p.why["close_date"] + ")")
+    if "start_date" in p.withheld:
+        not_assessed.append(f"ramp (the day/month order of the start dates {p.why['start_date']})")
+    elif no_start:
         not_assessed.append("ramp for " + ", ".join(no_start[:8]) + " (no start date; counted as fully ramped)")
     if not rep_rows:
         not_assessed.append("ramp, quota, pipeline / quota and capacity (no rep roster)")
@@ -2012,9 +2144,9 @@ def main(argv=None):
 
     if need["required"] is None and any(r["quota"] for r in reps.values()):
         not_assessed.append("pipeline coverage: " + need["status"].replace("not assessed: ", ""))
-    idle = idle_owned(accts, acc_cols, as_of, cfg, need["median_won_cycle_days"], set(leavers))
+    idle = idle_owned(accts, acc_cols, as_of, cfg, need["median_won_cycle_days"], set(leavers), p)
     if idle["status"] != "assessed":
-        not_assessed.append("idle owned accounts (no last activity date column)")
+        not_assessed.append("idle owned accounts " + idle["status"].replace("not assessed ", ""))
     n_quota_reps = cap.get("reps_with_quota", 0)
     premature = territories_premature(n_quota_reps, cfg)
 
@@ -2060,7 +2192,13 @@ def main(argv=None):
         recs.append({"when": "this quarter", "what": f"Confirm whether {', '.join(house)} {'is a house or catch-all owner' if len(house) == 1 else 'are house or catch-all owners'}; "
                      "if so, decide which of those companies go to segment reps and which stay as house accounts",
                      "why": "no quota, no roster segment and the largest book in the peer group"
-                            + ("; left out of the peer means and balance moves until you decide" if excluded else ""),
+                            + ("; left out of the peer means and balance moves until you decide" if house_out else ""),
+                     "measure": "companies held by owners with no quota", "owner": "sales leader and RevOps",
+                     "effort": "S", "decision": True})
+    if non_sellers:
+        n = sum(before[k]["companies"] for k in non_sellers)
+        recs.append({"when": "this quarter", "what": f"Decide who takes the {n} compan{'y' if n == 1 else 'ies'} owned by {', '.join(sorted(non_sellers))}, or confirm that they sell them or that the accounts stay there",
+                     "why": "; ".join(f"{k}: {v}" for k, v in sorted(non_sellers.items())),
                      "measure": "companies held by owners with no quota", "owner": "sales leader and RevOps",
                      "effort": "S", "decision": True})
     if unowned:
@@ -2151,7 +2289,7 @@ def main(argv=None):
         "currency": cur_check["code"], "currency_check": cur_check,
         "data": {**dq, "companies": len(units), "potential_unit": unit_kind, "potential_proxy_accounts": proxy_n,
                  "potential_missing_accounts": no_pot, "coverage": coverage, "parse_failures": dict(sorted(p.fail.items())),
-                 "mixed_date_formats": p.mixed_dates(), "unknown_statuses_as_open": dict(sorted(p.unknown_status.items())),
+                 "mixed_date_formats": p.mixed_dates(), "date_check": [dates_rule.public(c) for c in p.checks], "unknown_statuses_as_open": dict(sorted(p.unknown_status.items())),
                  "history_rows_unmatched": unmatched, "closed_deals": len(deals), "churned_companies": len(churn),
                  "not_assessed": not_assessed},
         "segments": {"primary": primary["dimension"] if primary else None, "primary_basis": primary_basis,
@@ -2161,7 +2299,12 @@ def main(argv=None):
                      "options": [{k: v for k, v in r.items() if k not in ("keys", "tests")} for r in explorer + second_rows],
                      "separation": {"applied": applied_sep}},
         "balance": {"before": gstats_before, "after": gstats_after, "stop_reasons": stop,
-                    "house_owners": house, "house_owners_excluded": bool(excluded)},
+                    "house_owners": house, "house_owners_excluded": bool(house_out),
+                    "left_out": [{"rep": k, "role": reps[k]["role"], "reason": v, "companies": before[k]["companies"],
+                                  "potential": round(before[k]["potential"], 2)} for k, v in sorted(non_sellers.items())],
+                    "left_out_applied": bool(non_sellers) and cfg["exclude_house_owners"],
+                    "kept_owners": [{"rep": k, "reason": v} for k, v in sorted(kept_owners.items())],
+                    "role_check": role_check},
         "moves": {"balance": len({m["company_id"] for m in moves if m["type"] == "balance"}),
                   "balance_accounts": sum(1 for m in moves if m["type"] == "balance"), "roll_up": len(roll), "held": len(holds),
                   "handover_notes": sum(1 for m in moves if m["handover_note"])},
@@ -2182,6 +2325,7 @@ def main(argv=None):
          f"Balanced on **{metric}** within peer groups set by **{', '.join(seg_by)}**"
          + ("" if a.segment_by else " (the default; confirm the segmentation below before acting on any move)") + ".",
          "", f"*Limit:* {NOT_WORKLOAD}", "", "## Data checks", "",
+         *[f"- **Dates:** {c['note']}" for c in dates_rule.first(p.checks)],
          f"- Rows read: {dq['rows']}. Duplicates removed: {dq['duplicate_ids']} repeated IDs, {dq['duplicate_domains']} repeated domains"
          + (" (" + ", ".join(f"{k} merged into {v}" for k, v in list(dq["merged_ids"].items())[:6]) + "; history and locks follow the kept ID)"
             if dq["merged_ids"] else "") + ". Subsidiaries sharing a parent's domain are kept.",
@@ -2209,15 +2353,9 @@ def main(argv=None):
     for c in dq["owner_conflicts"][:5]:
         L.append(f"- Duplicate rows with different owners: {', '.join(c['ids'])} ({c['kind']}; owners "
                  f"{', '.join(c['owners'])}; kept {c['kept'] or 'none'}). Confirm the owner.")
-    if p.ambiguous:
-        L.append("- Dates in " + ", ".join(sorted(p.ambiguous)) + " read either way (no day or month above 12): "
-                 "read month-first. Confirm the format.")
     L += [f"- {n}" for n in p.notes]
     if p.fail:
         L.append("- Values that could not be read (left blank, not guessed): " + ", ".join(f"{k} {v}" for k, v in sorted(p.fail.items())) + ".")
-    if p.mixed_dates():
-        L.append("- **Mixed date formats** (day-first and month-first in one column): " + ", ".join(p.mixed_dates())
-                 + ". Check these before trusting ramp or attainment.")
     if p.unknown_status:
         L.append("- Outcomes not recognised, treated as open and left out: " + ", ".join(f'"{k}" ({v})' for k, v in sorted(p.unknown_status.items())) + ".")
     if hist_rows:
@@ -2346,7 +2484,7 @@ def main(argv=None):
             f"{g} ({gstats_before[g]['cv']} to {gstats_mid[g]['cv']})" for g in worse)
               + ". Balance moves then start from the rolled-up books."]
     # The count in the table leaves excluded house owners out; so does this list (they have their own line below).
-    out_reps = [r for r in score_rows if r["in_band"] == "no" and not (excluded and r["house_account"])]
+    out_reps = [r for r in score_rows if r["in_band"] == "no" and r["rep"] not in excluded]
     if out_reps:
         L += ["", "Reps outside the band: " + ", ".join(f"{r['rep']} ({r[f'{metric}_vs_peer_mean']}, {r['peer_group']})" for r in out_reps) + "."]
     if house:
@@ -2356,8 +2494,18 @@ def main(argv=None):
                              "the other reps' mean)" for r in score_rows if r["house_account"]) + ". "
                  + ("They are left out of the peer means and balance moves (the run can be set to balance them like "
                     "any rep); roll-ups and off-segment review rows still apply to their companies. "
-                    if excluded else "They are balanced like any rep, as the settings for this run asked. ")
+                    if house_out else "They are balanced like any rep, as the settings for this run asked. ")
                  + "Column `house_account` in `balance_scorecard.csv`. Confirm who owns these books.")
+    if non_sellers:
+        L.append(("Left out of the peer means and balance moves, because by role they lead the company or work in another function, with no quota on file: " if excluded else
+                  "Own accounts but don't look like reps; counted as reps, as the settings for this run asked: ")
+                 + "; ".join(f"{k} ({before[k]['companies']} companies; {v})" for k, v in sorted(non_sellers.items()))
+                 + ". Column `not_a_seller` in `balance_scorecard.csv`. If one of them does sell, put a quota in the roster.")
+    elif not role_check.startswith("assessed"):
+        L.append(f"Leaving out leaders who own accounts was {role_check}" + (
+            " (the likely house owner above is flagged by its book)." if house else "."))
+    if kept_owners:
+        L.append("Counted as reps, to confirm: " + "; ".join(f"{k} ({v})" for k, v in sorted(kept_owners.items())) + ".")
     act_rows = [r for r in score_rows if r["active"] == "yes"]
     L.append("Customers (companies with ARR above 0) and the largest company's share of potential, per rep: "
              + ", ".join(f"{r['rep']} {r['customers']}" + (f" / {r['largest_company_share']}" if r["largest_company_share"] else "")

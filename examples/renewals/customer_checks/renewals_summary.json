@@ -1,0 +1,360 @@
+{
+ "skill": "revops-renewals",
+ "as_of": "2026-12-01",
+ "inputs": {
+  "contracts": {
+   "file": "contracts.csv",
+   "rows": 4,
+   "columns": [
+    "account",
+    "annual_value",
+    "contract_id",
+    "currency",
+    "owner",
+    "renewal_date",
+    "start_date"
+   ],
+   "not_matched": []
+  },
+  "opportunities": {
+   "file": "opportunities.csv",
+   "rows": 4,
+   "columns": [
+    "account",
+    "churn_explanation",
+    "churn_flag",
+    "churn_outcome",
+    "churn_reason",
+    "close_date",
+    "contract_id",
+    "created_date",
+    "opportunity_id",
+    "owner",
+    "owner_role",
+    "segment",
+    "stage",
+    "type"
+   ],
+   "not_matched": []
+  },
+  "adoption": {
+   "file": "adoption.csv",
+   "rows": 11,
+   "columns": [
+    "account",
+    "active",
+    "activity",
+    "bought",
+    "date",
+    "environment",
+    "item",
+    "unit",
+    "window_days"
+   ],
+   "not_matched": []
+  },
+  "activity": {
+   "file": "activity.csv",
+   "rows": 6,
+   "columns": [
+    "account",
+    "date",
+    "status",
+    "type"
+   ],
+   "not_matched": []
+  }
+ },
+ "contracts": 4,
+ "open": 4,
+ "buckets": {
+  "Past renewal": 0,
+  "T-30": 1,
+  "T-60": 0,
+  "T-90": 1,
+  "Later": 2
+ },
+ "arr_at_stake": [
+  {
+   "bucket": "T-30",
+   "currency": "USD",
+   "contracts": 1,
+   "annual_value": 64000.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  },
+  {
+   "bucket": "T-90",
+   "currency": "USD",
+   "contracts": 1,
+   "annual_value": 48000.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  },
+  {
+   "bucket": "Later",
+   "currency": "USD",
+   "contracts": 2,
+   "annual_value": 52000.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  }
+ ],
+ "missed_notice_windows": [],
+ "notices_due_soon": [],
+ "notice_soon_days": 14,
+ "traps": {
+  "missed_window": [],
+  "deadline_close": [],
+  "at_risk_if_business_days": [],
+  "count_by_hand": [
+   "K-03",
+   "K-01",
+   "K-02"
+  ],
+  "window_days": 30
+ },
+ "deadlines": {
+  "computed": 0,
+  "basis_assumed": [],
+  "business_days": [],
+  "not_found": 0,
+  "not_assessed": 4
+ },
+ "uplift": {
+  "over_cap": [],
+  "not_applied": [],
+  "below_escalator": [],
+  "within_cap": [],
+  "not_assessed": 4
+ },
+ "at_risk": [],
+ "at_risk_action": [],
+ "watch_list": [],
+ "at_risk_notice_open": [],
+ "champion_flags": [],
+ "health": {
+  "accounts_scored": 0,
+  "bands": {},
+  "weights": {
+   "usage": 30,
+   "seat_utilisation": 25,
+   "support": 20,
+   "nps": 15,
+   "late_payment": 10,
+   "champion": 20
+  },
+  "weights_sum": 120,
+  "backtest": {
+   "status": "not tested on your data: no signals file, so there is no score to test"
+  }
+ },
+ "retention": {
+  "currency": null,
+  "latest_month": null,
+  "latest_quarter": null,
+  "notes": []
+ },
+ "conflicts": [],
+ "instruction_like": [],
+ "usage": {
+  "status": "not assessed: no usage file (give --usage to check commitment burn)",
+  "used_up": [],
+  "early_renewal": [],
+  "slow_burn": [],
+  "on_pace": [],
+  "pay_as_you_go": [],
+  "burn_fast": 1.2,
+  "burn_slow": 0.8,
+  "window_months": 3
+ },
+ "opportunities": {
+  "renewal_lead_days": 120,
+  "renewal_horizon_days": 180,
+  "renewal_opportunities_matched": {
+   "x": 1,
+   "n": 4,
+   "pct": 25.0,
+   "low": 4.6,
+   "high": 69.9,
+   "small_sample": true
+  },
+  "renewal_missing": [
+   "K-03",
+   "K-01"
+  ],
+  "renewal_late": [],
+  "renewal_on_time": [
+   "K-02"
+  ],
+  "not_created_at_close": [],
+  "expansion_open": 0,
+  "expansion_no_owner_role": [],
+  "expansion_mixed_owner": [],
+  "expansion_off_rule": [],
+  "ownership_rule": null
+ },
+ "adoption_depth": {
+  "status": "assessed",
+  "accounts_matched": {
+   "x": 4,
+   "n": 4,
+   "pct": 100.0,
+   "low": 51.0,
+   "high": 100.0,
+   "small_sample": true
+  },
+  "definition": "units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract",
+  "source": "adoption file",
+  "window_days": 30,
+  "by_unit": {
+   "api keys": {
+    "accounts": 1,
+    "bought": 1.0,
+    "active": 1.0,
+    "depth_pct": 100.0,
+    "median_depth_pct": 100.0
+   },
+   "products": {
+    "accounts": 2,
+    "bought": 4.0,
+    "active": 3.0,
+    "depth_pct": 75.0,
+    "median_depth_pct": 75.0,
+    "accounts_using": {
+     "2+": {
+      "x": 1,
+      "n": 2,
+      "pct": 50.0,
+      "low": 9.5,
+      "high": 90.5,
+      "small_sample": true
+     },
+     "4+": {
+      "x": 0,
+      "n": 2,
+      "pct": 0.0,
+      "low": 0.0,
+      "high": 65.8,
+      "small_sample": true
+     },
+     "6+": {
+      "x": 0,
+      "n": 2,
+      "pct": 0.0,
+      "low": 0.0,
+      "high": 65.8,
+      "small_sample": true
+     }
+    }
+   },
+   "seats": {
+    "accounts": 3,
+    "bought": 250.0,
+    "active": 119.0,
+    "depth_pct": 47.6,
+    "median_depth_pct": 55.0
+   }
+  },
+  "left_out": {
+   "onboarding": 1,
+   "no_open_contract": 0,
+   "test_or_sandbox_rows": 1,
+   "unreadable_date_rows": 0,
+   "not_assessed": 0
+  },
+  "limits": [
+   "a login is not adoption: depth is only as good as the action that counts as active in your data"
+  ]
+ },
+ "contact_only_at_renewal": {
+  "status": "assessed",
+  "accounts": 3,
+  "new_customers_left_out": 1,
+  "log_starts": "2026-05-12",
+  "no_meeting_60_days": {
+   "x": 2,
+   "n": 3,
+   "pct": 66.7,
+   "low": 20.8,
+   "high": 93.9,
+   "small_sample": true
+  },
+  "no_meeting_90_days": {
+   "x": 1,
+   "n": 3,
+   "pct": 33.3,
+   "low": 6.1,
+   "high": 79.2,
+   "small_sample": true
+  },
+  "accounts_without_contact": [
+   "Sorrelby"
+  ],
+  "meetings_by_type": true,
+  "activity_rows_matched": {
+   "x": 6,
+   "n": 6,
+   "pct": 100.0,
+   "low": 61.0,
+   "high": 100.0,
+   "small_sample": true
+  },
+  "types_not_counted": {
+   "Email": 1
+  },
+  "statuses_not_known": {},
+  "limits": [
+   "meetings that were held but not logged look like no contact: sync calendars first",
+   "pooled or in-product contact for small accounts is not a meeting"
+  ]
+ },
+ "churn_not_classified": {
+  "status": "assessed",
+  "source": "renewal opportunities",
+  "period": [
+   "2025-12-02",
+   "2026-12-01"
+  ],
+  "lost_renewals": 3,
+  "reason_blank": 1,
+  "reason_catch_all": 1,
+  "not_classified": {
+   "x": 2,
+   "n": 3,
+   "pct": 66.7,
+   "low": 20.8,
+   "high": 93.9,
+   "small_sample": true
+  },
+  "with_outcome": {
+   "x": 2,
+   "n": 3,
+   "pct": 66.7,
+   "low": 20.8,
+   "high": 93.9,
+   "small_sample": true
+  },
+  "with_avoidable_flag": {
+   "x": 1,
+   "n": 3,
+   "pct": 33.3,
+   "low": 6.1,
+   "high": 79.2,
+   "small_sample": true
+  },
+  "with_explanation": {
+   "x": 1,
+   "n": 3,
+   "pct": 33.3,
+   "low": 6.1,
+   "high": 79.2,
+   "small_sample": true
+  },
+  "open_past_close_date": 0,
+  "stages_read_as_open": {}
+ }
+}

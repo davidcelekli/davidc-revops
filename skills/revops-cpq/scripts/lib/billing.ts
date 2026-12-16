@@ -1,13 +1,14 @@
 import type { BillingTerms, Quote, Rule } from "./types.ts";
 import type { Priced } from "./engine.ts";
+import { billingFrequency, paymentDays } from "./choices.ts";
 import { integer, object, oneOf } from "./check.ts";
-import { addDays, daysInclusive, monthlyAnniversary, yearDates } from "./dates.ts";
+import { addDays, addMonths, daysInclusive, endOf, yearDates } from "./dates.ts";
 import { formatMoney } from "./money.ts";
 
 /**
  * Billing terms as fields, and the invoices they lead to. The schedule splits what the engine priced: its amounts add
- * up to the quote's total exactly, each instalment cut to the minor unit and the remainder on the last one. Usage above
- * the commitment is billed as used and is not on it, and neither are taxes.
+ * up to the quote's total exactly, each contract year's recurring total spread over its invoices, each invoice cut once
+ * to the minor unit and the remainder on the year's last one. Usage above the commitment is billed as used and is not on it, and neither are taxes.
  */
 
 export const FREQUENCIES = ["monthly", "quarterly", "semiannual", "annual", "upfront"] as const;
@@ -35,17 +36,15 @@ export function billingProblems(quote: Quote): string[] {
   const out: string[] = [];
   const terms = quote.values["payment_terms"];
   if (terms !== undefined) {
-    const days = /\bnet\s*-?\s*(\d{1,3})\b/i.exec(terms)?.[1];
-    if (days === undefined ? terms.trim().toLowerCase() !== paymentTermsText(billing).toLowerCase() : Number(days) !== billing.net_days) {
+    if (paymentDays(terms) !== billing.net_days) {
       out.push(`values.payment_terms says "${terms}", and billing says ${paymentTermsText(billing)}; leave payment_terms out to use the billing terms`);
     }
   }
   const words = quote.values["billing_frequency"];
   if (words !== undefined) {
-    const text = words.toLowerCase();
-    const said = [["monthly", /\bmonthly\b|each month|every month/], ["quarterly", /quarter/], ["semiannual", /semi-?annual|half-?year|six months|twice a year/], ["annual", /(?<!semi-?)\bannual|yearly|each year|every year/], ["upfront", /up-?front|\bonce\b|whole term|prepaid/]] as const;
-    const found = said.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
-    if (found.length !== 1 || found[0] !== billing.frequency || (billing.timing === "arrears") !== /arrears/.test(text) && /arrears|advance/.test(text)) {
+    const said = billingFrequency(words);
+    // Words that name no side of the period say nothing against billing in advance, the usual one.
+    if (said === null || said.frequency !== billing.frequency || (said.timing ?? "advance") !== billing.timing) {
       out.push(`values.billing_frequency says "${words}", and billing says ${frequencyText(billing)}; leave billing_frequency out to use the billing terms`);
     }
   }
@@ -81,15 +80,18 @@ export function invoiceSchedule(quote: Pick<Quote, "billing" | "start_on" | "cur
     const periods: { from: string; to: string; months: number }[] = [];
     if (every !== undefined) {
       for (let at = 0; at < year.months; at += every) {
-        const last = at + every >= year.months;
-        periods.push({ from: monthlyAnniversary(span.from, at), to: last ? span.to : addDays(monthlyAnniversary(span.from, at + every), -1), months: Math.min(every, year.months - at) });
+        const months = Math.min(every, year.months - at);
+        periods.push({ from: addMonths(quote.start_on!, 12 * index + at), to: endOf(quote.start_on!, 12 * index + at + months), months });
       }
     }
+    // The year's recurring total, by the day its lines start: what starts together is spread together.
+    const starting = new Map<string, bigint>();
     for (const line of year.lines) {
       const total = BigInt(line.total_minor);
       if (total === 0n) continue;
       const from = line.starts_on ?? span.from;
-      if (line.line.one_time === true) {
+      // With one invoice for the whole term, a credit comes off it, whichever year it is given in.
+      if (line.line.one_time === true && !(billing.frequency === "upfront" && total < 0n)) {
         parts.push({ invoice_on: from, covers_from: from, covers_to: from, minor: total });
         continue;
       }
@@ -98,20 +100,35 @@ export function invoiceSchedule(quote: Pick<Quote, "billing" | "start_on" | "cur
         parts.push({ invoice_on: quote.start_on!, covers_from: quote.start_on!, covers_to: termEnd, minor: total });
         continue;
       }
-      // Each period's share by months, or by days for the period a line starts inside. Scaled so every weight is whole.
-      const covered = periods.filter((one) => one.to >= from).map((one) => {
-        const start = one.from < from ? from : one.from;
-        const whole = daysInclusive(one.from, one.to);
-        return { from: start, to: one.to, weight: (BigInt(one.months) * 1_000_000n * BigInt(daysInclusive(start, one.to))) / BigInt(whole) };
-      });
-      const weights = covered.reduce((sum, one) => sum + one.weight, 0n);
-      let left = total;
+      starting.set(from, (starting.get(from) ?? 0n) + total);
+    }
+    // Each period's share by months, and by days in the period a line starts inside, kept as exact fractions until
+    // everything on one invoice is added up.
+    const invoices = new Map<string, { from: string; to: string; num: bigint; den: bigint }>();
+    for (const [from, total] of starting) {
+      const covered = periods.filter((one) => one.to >= from);
+      const first = covered[0]!;
+      const days = BigInt(daysInclusive(first.from < from ? from : first.from, first.to));
+      const whole = BigInt(daysInclusive(first.from, first.to));
+      const weights = covered.map((one, at) => BigInt(one.months) * (at === 0 ? days : whole));
+      const den = weights.reduce((sum, one) => sum + one, 0n);
       covered.forEach((one, at) => {
-        const minor = at === covered.length - 1 ? left : (total * one.weight) / weights;
-        left -= minor;
-        parts.push({ invoice_on: billing.timing === "advance" ? one.from : one.to, covers_from: one.from, covers_to: one.to, minor });
+        const start = one.from < from ? from : one.from;
+        const day = billing.timing === "advance" ? start : one.to;
+        const share = total * weights[at]!;
+        const same = invoices.get(day);
+        if (same === undefined) invoices.set(day, { from: start, to: one.to, num: share, den });
+        else invoices.set(day, { from: start < same.from ? start : same.from, to: one.to > same.to ? one.to : same.to, num: same.num * den + share * same.den, den: same.den * den });
       });
     }
+    let left = [...starting.values()].reduce((sum, one) => sum + one, 0n);
+    const days = [...invoices.keys()].sort();
+    days.forEach((day, at) => {
+      const one = invoices.get(day)!;
+      const minor = at === days.length - 1 ? left : one.num / one.den;
+      left -= minor;
+      parts.push({ invoice_on: day, covers_from: one.from, covers_to: one.to, minor });
+    });
   });
   // One invoice a day: everything that falls due together.
   const byDay = new Map<string, Part>();
@@ -132,8 +149,21 @@ export function invoiceSchedule(quote: Pick<Quote, "billing" | "start_on" | "cur
     credit = minor < 0n ? minor : 0n;
     if (minor > 0n) invoices.push({ ...part, minor });
   }
-  return invoices.map((one, index) => ({
+  // What no later invoice could take comes off the last ones, back from the end: the invoices add up to the total.
+  for (let at = invoices.length - 1; at >= 0 && credit < 0n; at -= 1) {
+    const taken = -credit < invoices[at]!.minor ? -credit : invoices[at]!.minor;
+    invoices[at]!.minor -= taken;
+    credit += taken;
+  }
+  return invoices.filter((one) => one.minor > 0n).map((one, index) => ({
     number: index + 1, invoice_on: one.invoice_on, due_on: addDays(one.invoice_on, billing.net_days), covers_from: one.covers_from, covers_to: one.covers_to,
     amount: formatMoney(one.minor, quote.currency), amount_minor: one.minor.toString(),
   }));
+}
+
+/** Why the invoices cannot go out, or null: they must add up to the contract total, to the minor unit. */
+export function scheduleProblem(invoices: readonly Instalment[] | null, tcvMinor: string, currency: string): string | null {
+  if (invoices === null) return null;
+  const billed = invoices.reduce((sum, one) => sum + BigInt(one.amount_minor), 0n);
+  return billed === BigInt(tcvMinor) ? null : `the invoices add up to ${formatMoney(billed, currency)} and the contract total is ${formatMoney(BigInt(tcvMinor), currency)}; change the billing terms or the credit so they agree`;
 }

@@ -413,6 +413,54 @@ def build_matrix_book(rng):
     return contracts, moves, wide, long, usage, opps, profile
 
 
+def build_segment_book(rng):
+    """A book for one health matrix per segment. Small customers log in less before they churn; large ones log in more
+    (they export their data) while their integrations go quiet. Plus a segment too small to calibrate, a label the
+    profile doesn't map, blanks, and one account with two labels."""
+    plan = [("SMB", 44, 14, "Corner"), ("Enterprise", 36, 12, "Summit"), ("Partner", 8, 3, "Bridge"),
+            ("Public sector", 3, 0, "Civic"), ("", 2, 0, "Plain"), ("SMB", 1, 0, "Twofold")]
+    contracts, moves, wide, long, contacts = [], [], [], [], []
+    months = [add_months(dt.date(2025, 6, 1), i) for i in range(18)]
+    n = 0
+    for label, size, churns, stem in plan:
+        for i in range(size):
+            n += 1
+            a = f"{stem} {i + 1:02d}" if size > 1 else stem
+            big = label == "Enterprise"
+            value = (60000 + 5000 * (i % 9)) if big else 3000 + 400 * (i % 8)
+            gone = add_months(dt.date(2026, 4, 1), i % 6) if i < churns else None
+            slow_now = not gone and churns and i < churns + 3       # at risk today, on their own segment's signal
+            contracts.append([a, f"SG-{3000 + n}", "2025-06-01", "2027-03-01" if slow_now else "2027-06-01", "24", "yes",
+                              "60", "calendar", value, "USD", "Cancelled" if gone else "", "seat", OWNERS[i % 4], label])
+            moves.append([a, "2025-06", value, "0", "0", "0", "0", ""])
+            if gone:
+                moves.append([a, gone.strftime("%Y-%m"), "", "0", "0", "0", value, "A2 low adoption"])
+            if a == "Twofold":
+                contacts.append([a, "Rae Lind", "Champion", "2026-11-20", "", "Enterprise"])
+            seats = 200 + i if big else 10 + i % 6
+            for m in months:
+                if gone and m >= gone:
+                    break
+                fading = (gone and m >= add_months(gone, -8)) or (slow_now and m >= dt.date(2026, 8, 1))
+                before, integrations = 100, rng.choice([5, 6, 7])
+                logins = rng.randint(82, 100)
+                if fading:
+                    logins = rng.randint(96, 112) if big else rng.randint(30, 60)
+                    integrations = rng.choice([1, 2]) if big else integrations
+                wide.append([a, month_end(m).isoformat(), logins, before, seats - rng.randint(0, 2), seats,
+                             rng.choice([0, 0, 1, 4]), rng.choice([7, 8, 9, 10]), 0])
+                long.append([a, month_end(m).isoformat(), "integrations_live", integrations])
+    profile = {"pricing": "seat", "motion": "sales-led", "product": "application",
+               "signals": {"integrations_live": {"weight": 20}}, "weights": "start",
+               "segments": {
+                   "small business": {"labels": ["SMB", "Self-serve"], "segment": "smb", "motion": "plg",
+                                      "weights": "recommended", "bands": {"green": 85, "red": 65}},
+                   "enterprise": {"segment": "enterprise", "weights": "recommended",
+                                  "signals": {"nps": {"weight": 5}}},
+                   "partner": {"weights": "recommended"}}}
+    return contracts, moves, wide, long, contacts, profile
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -451,6 +499,21 @@ def main():
                                     "owner", "owner_role", "segment", "contract_id"], ho)
     with open(os.path.join(hm, "profile.json"), "w", encoding="utf-8") as fh:
         json.dump(hp, fh, indent=1)
+        fh.write("\n")
+    sb = os.path.join(a.out, "health_segments")
+    os.makedirs(sb, exist_ok=True)
+    sc, smv, sw, sl, sct, sp = build_segment_book(random.Random(a.seed + 2000))
+    write(sb, "contracts.csv", ["account", "contract_id", "start", "renewal_date", "term_months", "auto_renew",
+                                "notice_days", "notice_basis", "annual_value", "currency", "status", "pricing_model",
+                                "owner", "customer_segment"], sc)
+    write(sb, "arr_movements.csv", ["account", "month", "starting", "new", "expansion", "contraction", "churn",
+                                    "churn_reason"], smv)
+    write(sb, "health_signals.csv", ["account", "date", "logins_30d", "logins_prev_30d", "seats_used",
+                                     "seats_purchased", "open_tickets", "nps", "days_late"], sw)
+    write(sb, "signals_long.csv", ["account", "date", "signal", "value"], sl)
+    write(sb, "contacts.csv", ["account", "contact", "role", "last_activity", "left", "segment"], sct)
+    with open(os.path.join(sb, "profile.json"), "w", encoding="utf-8") as fh:
+        json.dump(sp, fh, indent=1)
         fh.write("\n")
     print(json.dumps({"out": os.path.basename(os.path.normpath(a.out)), "contracts": len(crow),
                       "movements": len(moves), "signals": len(sig), "contacts": len(contacts), "usage": len(usage),

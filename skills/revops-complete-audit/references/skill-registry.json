@@ -79,7 +79,8 @@
     "scored_prospects.csv",
     "expansion_list.csv",
     "lost_reasons.csv",
-    "rank_comparison.csv"
+    "rank_comparison.csv",
+    "icp_field_blanks.csv"
    ],
    "sample_data": "scripts/fixtures",
    "notes": "Analysis mode only: never pass --prep. Read-only, standard library; openpyxl only for .xlsx. No findings.csv: findings are flags in icp_model.json and tier values in scored_prospects.csv. Sample data is the small test fixture set (timing_customers.csv, timing_prospects.csv, timing_lost.csv): map them to customers, prospects and lost; it yields model_is_weak true and backtest 'NOT passed'. model_is_weak is true when the backtest did not pass (including 'inconclusive') or the IV floor had to be lowered, so with under 30 won deals it is weak evidence. A config 'names' key renames tier values in scored_prospects.csv and expansion_list.csv, so run without it (or map the renamed value) for the 'Enrich first' match. lost:unknown / churn:unknown keys exist only when at least one lost deal or churned customer has a blank or unmapped reason; the skill itself flags the problem above 30%. The skill needs no --as-of. out_of_time.verdict is 'holds', 'drifting' or 'not assessed' (needs won_date and at least 10 wins in the last 90 days); the 'ran' check treats 'not assessed' as not run. Not mappable: suggested_cutoffs (a dict when the Tier 1-2 share is outside 15-35%). Not mapped (no clear wiki match): 'Check record' tier (free-mail domain) and 'Excluded'. The website and pricing-page reading step in SKILL.md is manual and not part of the command.",
@@ -320,7 +321,8 @@
     "sdr_handoffs.csv",
     "routing_check.csv",
     "routing_spec_draft.md",
-    "lead_lifecycle_summary.json"
+    "lead_lifecycle_summary.json",
+    "stage_conversion.csv"
    ],
    "sample_data": "examples/data",
    "notes": "Analysis mode only: never pass --prep (it profiles files and proposes a config, no findings). Read-only, standard library; openpyxl only for .xlsx. findings.csv severity is high/medium/low; hand-raiser breaches are high, MQL breaches medium. A missing column or file makes its section 'not assessed' and writes no findings, so use the 'ran' paths (metric .value is null when n=0) before reading absence as a pass. sdr_handoffs.csv appears only with --meetings, routing_check.csv only with --routing-rules. --as-of is midnight at the start of that day in the config time zone; without it the latest time in the files. Sample run: --as-of 2026-12-01 with examples/data/config.json gives 31 findings. Deliberately not mapped (no clear wiki match): the JSON list lenses.signups_owned_by_reps_without_mql (product signups owned by a rep with no MQL or PQL). Owned-account routing has no positive 'ran' signal; it needs --accounts. Stage definitions, scoring recalibration and AI-agent shadow periods are never read from data (ask LLC-Q01, LLC-Q03, SDR-Q10).",
@@ -1087,7 +1089,8 @@
     "mql_acceptance.csv",
     "cac_payback.csv",
     "credit_changes.csv",
-    "plg.csv"
+    "plg.csv",
+    "unit_economics.csv"
    ],
    "sample_data": "examples/data",
    "notes": "Analysis mode only: never pass --prep. Read-only, standard library; openpyxl only for .xlsx. The canonical findings list is marketing_summary.json 'findings' (each with id, severity high/medium/info, and its own 'failure_mode' slug); the locate entries above point at derived lists and CSV rows because the locate forms cannot filter that list by id. If the orchestrator can match findings[].id directly, prefer it: ids are fixed strings, except 'mql-acceptance-low:<grain>:<key>' and 'payback-over-target:<segment>'. most-leads-lowest-quality, mql-acceptance-low:*, volume-up-acceptance-down, accepted-not-qualified and score-bands-dont-separate are located with json_list on findings[].id; accepted-not-qualified needs an opportunity_id column in leads, score-bands-dont-separate a score column (score_bands.lines_up exists only then); most-leads-lowest-quality needs --leads and at least 3 ranked channels. Not mapped: payback-over-target:<segment> (high severity, metric cac-payback-period; cac_payback.csv rows grain=segment, verdict='over target'; the skill names no failure mode for it) and instruction-like-text (info, data safety). Caveats: sourced_pipeline.csv sourced_by 'not mapped' also counts unknown values, not only channel or import values; plg.csv x=0 means no opportunity within the PQA window (the finding itself requires 'never contacted', which sits in the detail text). Credit checks need --history or an original_sourced_by column, CAC payback needs --spend and gross_margin in the config, PLG checks need --signups; otherwise the section is listed in not_assessed. Sample run: --config examples/data/config.json --as-of 2026-12-01 gives 14 findings (2 high).",
@@ -1770,7 +1773,8 @@
     "cutoff_compliance.csv",
     "category_conversion.csv",
     "category_rule_breaks.csv",
-    "review_actions.csv"
+    "review_actions.csv",
+    "close_date_push_rate.csv"
    ],
    "sample_data": "../../sample-data",
    "notes": "Analysis mode only; never pass --prep (profiling, writes prep.md/prep.json/config.proposed.json instead of findings). --targets is enforced by the script outside prep. Sample inputs are the pipeline_*.csv files in the pack-level sample-data folder (two levels above the skill dir), run with --as-of 2026-11-30. Forecast-discipline outputs (cutoff_compliance.csv, category_conversion.csv, category_rule_breaks.csv, review_actions.csv and the forecast_discipline block of the summary) appear only with --call-calendar, --field-history or --actions-log; without them forecast_discipline is null, so those entries count as not run. call_trajectory.csv is always written but has rows only with --forecast-calls. Severity semantics: the json counts (open_past_close, slippage.flagged, push_reasons.without_reason, coverage.current.stale_pipeline, aging.flag, cutoff not_updated / changed_after_cutoff, stage_regressions) fire on any count above zero; the skill sets no pass mark for cutoff compliance, so treat a small count as a question, not a failure. Booleans below_goal (commit close rate under the 90% goal with 20+ deals), call_below_won and p10_above_best_case are already thresholded by the script. Without snapshots commit_quality uses each closed deal's last category and runs high. stage_regressions and aging need --stage-history (null or zero otherwise). Not mapped (no clear wiki failure mode, or no machine-readable locate): deal_risks.csv as a whole (free-text reasons mixing several causes; the specific counts above cover it), coverage gap vs own target (coverage.next.gap; no failure mode), stage_design.skipped_stages, by_source.concentrated, losses_by_reason.csv stands_out, hygiene duplicate/missing-field counts, the usage lens (usage block, null on the sample so unverified), and the forecast range/point estimate (informational). Per-rep bias (check over-optimistic) matches accuracy.reps items whose verdict starts with over-optimistic or under-calling (3+ completed quarters, mean bias beyond 10%, consistent direction) or reports a tracking-signal drift (calls run persistently high/low, needs 5+ quarters); it needs --forecast-calls, otherwise accuracy is null. Stated coverage rule (fixed-coverage-rule, PIP-Q05): the company's rule has no input placeholder; put it in config.json as coverage_target (one multiple, applied to every segment without its own) and/or coverage_target_by_segment ({segment: multiple}); the CLI --coverage-target does the same. coverage_rule.differs lists the team and segments whose stated multiple is more than 25% (coverage_rule_tolerance) off 1 / their own week-3 conversion (1 / win rate by value without snapshots, labelled indicative); segments under segment_min_n closed deals are not assessed. Without a stated rule the coverage_rule key is absent, and assessed is null when no row could be judged, so the check did not run.",
@@ -2339,7 +2343,8 @@
     "reason_trend.csv",
     "competitors.csv",
     "win_reasons.csv",
-    "interviews_compare.csv"
+    "interviews_compare.csv",
+    "content_usage.csv"
    ],
    "sample_data": "sample-data",
    "notes": "Analysis mode only; never pass --prep (profiling, proposes a config, no findings). Sample run: --opportunities sample-data/opportunities.csv --stage-history sample-data/stage_history.csv --interviews sample-data/interviews.csv --battlecards sample-data/battlecards.csv --config sample-data/config.json --as-of 2026-12-15 (examples/ holds that run's expected output). Every crosswalk entry locates the skill's own thresholded finding by id in win_loss_summary.json findings; each item carries severity (high, medium, review), metric, definition, value, threshold with source, and evidence deal IDs. Thresholds (pack defaults, deals closed in the 4 full quarters before the as-of quarter): WL-LRQ-1 blank or catch-all 20%+, WL-LRQ-2 outcome reasons 25%+, WL-LRQ-3 no no-decision reason with 30+ losses, WL-LRQ-4 single reasons only with 30+ recorded, WL-LRQ-5 20%+ of large losses without detail, WL-LRQ-6 10%+ stage mismatch, WL-LRQ-7 top two reasons above the concentration flag, WL-INT-1 buyer truth rate under 50%, WL-CMP-1 competitor recorded mainly on losses. WL-LRQ-0 (no loss reason column) is high severity and has no ran signal. Row-level detail stays in lost_deals.csv (catch_all, outcome, fit columns), interviews_compare.csv and competitors.csv. interviews_compare.csv is written only with --interviews; the battlecards and interviews summary blocks are null without their files, so those entries count as not run. Stage fit (WL-LRQ-6) needs stage_order in the config plus --stage-history or a stage_at_loss column. Not mapped (no clear wiki failure mode): WL-CMP-3 (a competitor's win rate below the reference: competitive-win-rate evidence, not a failure mode), WL-TRD-1 reason shifts, WL-WIN-1 blank win reasons, win rates by segment, type and owner (informational).",
@@ -2935,7 +2940,11 @@
     "early_discounts.csv",
     "quote_checks.csv",
     "approval_turnaround.csv",
-    "discount_by_band.csv"
+    "discount_by_band.csv",
+    "quote_turnaround.csv",
+    "booking_checks.csv",
+    "non_standard_deals.csv",
+    "quote_integrity_exceptions.csv"
    ],
    "sample_data": "scripts/fixtures",
    "notes": "Analysis mode only: never pass --prep (proposes a config, analyses nothing). Read-only; writes only into --out. reconciliation_exceptions.csv is written only when --invoices is given and reconciliation is assessed; otherwise deal_desk_summary.json has reconciliation null and reconciliation_not_assessed set, so the reconciliation checks did not run. rule_counts.under_approved, approver_unrecognised and nonstandard_unapproved are null when the deals have no approver column (not assessed). Under 30 won deals the summary sets indicative_only true. Every exception is 'possible' until finance confirms: reconciliation rows carry label 'possible leakage', 'possible timing difference' or 'possible overbilling (customer risk)'; 'not assessed: usage billed in arrears' rows (check 'usage billed in arrears') are not findings and are excluded from the mapping. The 'no invoice' / 'late billing start' entry includes timing-difference rows (first invoice late but within the window). Reconciliation check names are built per contract year ('year 1 underbilled', ...); the mapping lists years 1-10. deal_checks.csv carries per-deal issues as joined message text (no codes), so per-check location uses deal_desk_summary.json rule_counts. Checks not mapped (no clear wiki match or informational): no_reason_code, non_standard_terms (presence only), line_discounts, multi_year, payment_terms, term_range, effective_discount_tier, no_discount_expiry, uplift_below_standard, approver_unrecognised, discounts.quarter_end, discounts.bunching, repeat_exceptions, rep_outliers. Sample data: scripts/fixtures holds small test fixtures (book.csv with monthly_deals.csv and monthly_invoices.csv, or approver_text.csv); templates/ holds header-only input files. Verified by a run on synthetic data and on the fixtures: all mapped json paths and the csv check/label columns appeared as described. Deal process (deal_process.py, run by deal_check.py): early_discounting needs --quotes and security_review needs --deal-events; without them the early_discounting and procurement keys are absent, so those checks did not run. early_discounting.early lists deals whose first discount over 5% came at a stage before negotiation (early_stages in the policy, else stage words); it ran when early_discounts.csv judged at least one deal and no row says 'not assessed' (stages it couldn't place: name them in early_stages). The win-rate gap between early and later discounting is correlational. procurement.security_review.late lists reviews first asked for at a late stage (late_stages) or 30 days or less before close; late_rate.ci_low is null when no review could be judged (no close date and not a late stage), so the check did not run. Not mapped: contract cycle time and redline rounds, quote_integrity, approval_turnaround (no failure mode settled by them alone). A deal_events file without deal_id, event and date columns stops the whole deal-desk run with an error (a quotes file without its columns does not): if <data>/deal_events.csv is some other export, move or rename it.",
@@ -3655,7 +3664,9 @@
     "contract_billing.csv",
     "first_invoice.csv",
     "bookings_billings_revenue.csv",
-    "rpo_inputs.csv"
+    "rpo_inputs.csv",
+    "rpo.csv",
+    "price_changes.csv"
    ],
    "sample_data": "examples/data",
    "notes": "Analysis mode only: never pass --prep in an audit run (it proposes a config and stops). Read-only; writes only into --out. findings.csv has no 'check' column: the identifier is the 'kind' column, and the crosswalk matches on it. Entries whose match lists several kinds use the first kind as 'check' and its line as defined_at; the other kinds are emitted at scripts/billing_collections.py:1188 (Billed above usage), 1199 (Underbilled usage), 1294 (Early renewal), 1298 (Slow burn), 1396 (Billing not set up), 1405 (Schedule overbilled), 1481 (Late first invoice). Every findings row is a problem flag (no severity column); informational statuses (Matches, On pace, Within commitment, Not yet due) stay in the section CSVs. Verified on examples/data with --as-of 2026-12-01 (18 findings, identical to examples/report). Billed above usage, Early renewal and Schedule overbilled did not fire on the sample and were verified from code only. Not chased and No owner have no 'ran' signal: they are 'not assessed' without a chases file or owner column, and billing_summary.json ageing.chase_assessed/owner_assessed are booleans (false still exists). Section CSVs (usage_billing, commitment_burn, contract_billing, first_invoice, rpo_inputs) are written only when their input exists; dso.csv is header-only when DSO is not assessed. Skipped, no clear wiki failure mode: Failed payment, Disputed, Reconciliation gap (metric bookings-billings-revenue), Long payment terms. Commitment burn uses the same rule as revops-renewals; mapping its flags to usage-forecast-as-bookings is a judgement call. File-name collision: contracts.csv, usage.csv and deals.csv are also read by other RevOps skills with different columns (this skill's usage has quantity per contract and month). --config (thresholds, timezone, bookings_basis, column map) is optional; defaults in templates/config.json. Never sums across currencies; revenue and RPO are finance's figures.",
@@ -3808,7 +3819,8 @@
        "kind": [
         "Schedule underbilled",
         "Billing not set up",
-        "Schedule overbilled"
+        "Schedule overbilled",
+        "Short last period"
        ]
       }
      },
@@ -4555,7 +4567,11 @@
     "health_matrix.json",
     "health_matrix.md",
     "renewal_opportunities.csv",
-    "expansion_ownership.csv"
+    "expansion_ownership.csv",
+    "adoption_depth.csv",
+    "contact_gaps.csv",
+    "churn_reasons.csv",
+    "health_accounts.csv"
    ],
    "sample_data": null,
    "notes": "Analysis mode only: never pass --prep in an audit run. Read-only; writes only into --out. There is no findings.csv: findings are rows of the section CSVs' 'flag' column and lists in renewals_summary.json. Entries whose match lists several flags use the first as 'check'; the others are set at scripts/renewals.py:3059 (Created late), 3101 (Off rule), 3108 (Mixed owners), 1337 (Early renewal), 1343 (Slow burn), 1185 (Uplift not applied). Sample data sits outside the skill folder, at the pack root under sample-data/renewals (base book) and sample-data/renewals/health_matrix (fitted book with profile.json, signals_long.csv and opportunities.csv); both were run with --as-of 2026-12-01 and every locate was checked against that output, except Commitment used up and Off rule (code only). 'predicts nothing' exists only in fitted mode (with --profile or --signals-long); the key under health_matrix.flags contains a space. The pack-default back-test verdict (health.backtest.verdict 'does not separate') is a string, so it cannot be located with the json form and is not in the crosswalk; an orchestrator wanting it should read health.backtest.verdict directly (evidence for health-score-not-validated, CSM-Q02). uplift.csv is always written and its unassessed rows carry 'not found: ...' or 'not assessed: ...' in flag, so the uplift entries have no ran signal; conflicts (contract file vs document, or two documents) also has none. champion_flags lists champions or sponsors who left or went quiet: mapping it to contact-only-at-renewal is a judgement call. Commitment burn uses the same rule as revops-billing-collections; mapping it to usage-forecast-as-bookings is a judgement call. Skipped, no clear wiki failure mode: notices_due_soon and traps.deadline_close (urgency, not a failure), at_risk/at_risk_action/watch_list (account risk tiers), retention.csv GRR/NRR (metrics only: gross-revenue-retention, net-revenue-retention, logo-churn-rate). File-name collision: contracts.csv, usage.csv and opportunities.csv are read by other RevOps skills with different columns (this skill's usage has 'consumed', billing's has 'quantity'). Unknown profile keys stop the run with a JSON error. --config is optional (windows, weights, thresholds, column map). Never sums ARR across currencies.",

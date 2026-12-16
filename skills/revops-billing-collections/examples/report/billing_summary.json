@@ -2,6 +2,7 @@
   "skill": "revops-billing-collections",
   "as_of": "2026-12-01",
   "timezone": "UTC",
+  "last_complete_month": "2026-11",
   "inputs": {
     "contracts": {
       "file": "contracts.csv",
@@ -483,7 +484,8 @@
     "overbilled": [],
     "not_set_up": [
       "C-3009"
-    ]
+    ],
+    "short_last_period": []
   },
   "double_billing": [
     {
@@ -524,6 +526,61 @@
   "rpo_inputs": {
     "EUR": 7500.0,
     "USD": 72000.0
+  },
+  "remaining_performance_obligations": {
+    "definition": "deferred revenue + unbilled non-cancellable contract value, at a month end",
+    "crpo_definition": "the part of RPO expected as revenue in the next 12 months",
+    "rows": [
+      {
+        "as_at": "",
+        "currency": "EUR",
+        "deferred_revenue": "",
+        "unbilled_non_cancellable": "",
+        "rpo": "",
+        "unbilled_cancellable_not_stated": "",
+        "of_which_billed_in_arrears": "",
+        "contracts_counted": "",
+        "contracts_left_out": "",
+        "status": "not assessed: no month-end deferred revenue in this currency in the finance file",
+        "deferred_next_12m": "",
+        "unbilled_next_12m": "",
+        "crpo": "",
+        "crpo_status": "not assessed: no RPO",
+        "delivered_not_billed": "",
+        "invoices_not_counted": ""
+      },
+      {
+        "as_at": "2026-11-30",
+        "currency": "USD",
+        "deferred_revenue": 429907.77,
+        "unbilled_non_cancellable": 72000.0,
+        "rpo": 487784.04,
+        "unbilled_cancellable_not_stated": 0.0,
+        "of_which_billed_in_arrears": 0.0,
+        "contracts_counted": 27,
+        "contracts_left_out": "U-2003 (no readable billing frequency)",
+        "status": "assessed: 1 contract(s) left out; 21 of 130 fee invoice(s) name no known contract, so some unbilled value may already be billed",
+        "deferred_next_12m": "",
+        "unbilled_next_12m": 55158.46,
+        "crpo": "",
+        "crpo_status": "not assessed: the finance file has no deferred_revenue_12m for that month",
+        "delivered_not_billed": 14123.73,
+        "invoices_not_counted": ""
+      }
+    ],
+    "status": "partly assessed",
+    "crpo": "not assessed: the finance file has no deferred_revenue_12m for that month",
+    "contracts_billed_in_arrears": "included",
+    "limits": [
+      "an operating estimate from contracts and invoices, not the figure for a filing",
+      "a committed floor, not a revenue forecast: usage above a commitment, pay-as-you-go use and renewals are outside it",
+      "deferred revenue is finance's month-end balance; the unbilled part is worked out from the contracts at that same day",
+      "only contracts stated as not cancellable are in RPO; those that don't say are shown apart",
+      "service already delivered and not yet billed (arrears, or an advance invoice that is late) is revenue earned, not an obligation, so it is out of RPO and stated apart",
+      "a usage commitment is in with all that is unbilled: without usage nobody knows how much of it was delivered",
+      "contracts now marked cancelled or ended are left out, also when they were still live on that day",
+      "each unbilled fee is spread evenly over the days of the period it pays for, in RPO and cRPO alike"
+    ]
   },
   "usage_terms_missing": [
     "U-2006"

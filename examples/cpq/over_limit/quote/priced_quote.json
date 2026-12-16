@@ -272,7 +272,7 @@
           },
           {
             "heading": "Additional purchases",
-            "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+            "text": "The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form."
           }
         ]
       },
@@ -382,7 +382,7 @@
     ],
     "starter": "order_form",
     "file": null,
-    "sha256": "59570eaf34ec7706f221fa9424475082e84b04fd72692dcca36ff47934c26739"
+    "sha256": "01f2ff3240e6c72f782f1b8fa76da119c8b8ed3ac58c754e1f3cbe9f1f971c2f"
   },
   "priced": {
     "years": [
@@ -524,7 +524,8 @@
       "shown_percent": "30.00",
       "max_percent": "20",
       "rule": "Rep discount limit",
-      "basis": "discount"
+      "basis": "discount",
+      "free_text_hash": "59d2b908753195703a2b6a540526a1bb"
     },
     {
       "year": "Year 1",
@@ -533,7 +534,8 @@
       "shown_percent": "15.00",
       "max_percent": "10",
       "rule": "Services discount limit",
-      "basis": "discount"
+      "basis": "discount",
+      "free_text_hash": "59d2b908753195703a2b6a540526a1bb"
     }
   ],
   "missing_values": [],
@@ -541,6 +543,154 @@
   "rules_not_read": [],
   "changes_applied": 0,
   "quote_hash": "6dd856dc6c53ce889703ef21fe76943ab3f804752a41fd27b51622724d8b8375",
+  "terms_hash": "5fbd8c01658900b7c94f3cbec3ebd496d0608cd4fc11ede6e7ca85571d3fa647",
+  "wording_hash": "3a457f2df4338e2280cc7cbb3c54423759d2b908753195703a2b6a540526a1bb",
+  "wording": {
+    "hash": "3a457f2df4338e2280cc7cbb3c54423759d2b908753195703a2b6a540526a1bb",
+    "template": "order_form",
+    "template_approved": true,
+    "template_hash": "a8dabf66a96e0d759ebc86403322a2df6656599928b76deb6f9080aec8c50304",
+    "policy": {
+      "approver": [
+        "General Counsel",
+        "Legal Counsel"
+      ],
+      "special_terms_approver": [
+        "Deal desk"
+      ],
+      "custom_lines_approver": [
+        "Custom product desk"
+      ],
+      "approved_templates": {},
+      "standard_values": {}
+    },
+    "changes": [],
+    "free_text": [
+      {
+        "where": "value \"data_region\"",
+        "text": "United States",
+        "reason": null
+      },
+      {
+        "where": "value \"entities_covered\"",
+        "text": "Copperleaf Health and its two sample clinics",
+        "reason": null
+      },
+      {
+        "where": "value \"permitted_users\"",
+        "text": "Named staff users on the order form",
+        "reason": null
+      },
+      {
+        "where": "value \"remittance_details\"",
+        "text": "Bank details are printed on each invoice",
+        "reason": null
+      },
+      {
+        "where": "value \"use_case\"",
+        "text": "Clinic operations dashboards (no patient records)",
+        "reason": null
+      }
+    ],
+    "facts": [
+      {
+        "where": "value \"agreement_date\"",
+        "text": "2026-09-01"
+      },
+      {
+        "where": "value \"billing_frequency\"",
+        "text": "Annually in advance"
+      },
+      {
+        "where": "value \"customer.billing_address\"",
+        "text": "8 Example Row, Sampleville"
+      },
+      {
+        "where": "value \"customer.billing_contact\"",
+        "text": "Priya Natarajan"
+      },
+      {
+        "where": "value \"customer.billing_email\"",
+        "text": "ap.copperleaf@example.com"
+      },
+      {
+        "where": "value \"customer.company_number\"",
+        "text": "CLH-20931"
+      },
+      {
+        "where": "value \"customer.name\"",
+        "text": "Copperleaf Health"
+      },
+      {
+        "where": "value \"customer.phone\"",
+        "text": "555-0177"
+      },
+      {
+        "where": "value \"customer.po_number\"",
+        "text": "PO-CLH-5521"
+      },
+      {
+        "where": "value \"customer.registered_address\"",
+        "text": "8 Example Row, Sampleville"
+      },
+      {
+        "where": "value \"customer.tax_id\"",
+        "text": "EX-TAX-220931"
+      },
+      {
+        "where": "value \"offer_expires\"",
+        "text": "2027-01-10"
+      },
+      {
+        "where": "value \"order_number\"",
+        "text": "Q-2027-0115"
+      },
+      {
+        "where": "value \"payment_method\"",
+        "text": "ACH transfer"
+      },
+      {
+        "where": "value \"payment_terms\"",
+        "text": "Net 30"
+      },
+      {
+        "where": "value \"seller_address\"",
+        "text": "1 Sample Street, Exampleton"
+      },
+      {
+        "where": "value \"seller_legal_name\"",
+        "text": "Example Software Ltd"
+      },
+      {
+        "where": "value \"seller_name\"",
+        "text": "Example Software Ltd"
+      },
+      {
+        "where": "signatory client, name",
+        "text": "Lee Marsh"
+      },
+      {
+        "where": "signatory client, title",
+        "text": "COO"
+      },
+      {
+        "where": "signatory client, email",
+        "text": "lee.marsh@example.com"
+      },
+      {
+        "where": "signatory provider, name",
+        "text": "Sam Okafor"
+      },
+      {
+        "where": "signatory provider, title",
+        "text": "VP Sales"
+      },
+      {
+        "where": "signatory provider, email",
+        "text": "sam.okafor@example.org"
+      }
+    ]
+  },
   "approvals_refused": [],
   "lint_warnings": [],
   "lint_scope": "all"

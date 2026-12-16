@@ -36,7 +36,8 @@ error naming the key.
 ## Reading the data
 
 - **Fiscal quarters:** a fiscal year is named for the calendar year it ends in. With a February
-  start, November 2026 to January 2027 is 2027-Q4. Works for any start month. The report states
+  start, November 2026 to January 2027 is FY2027-Q4. The label carries FY whenever the year
+  doesn't start in January (a calendar quarter is 2026-Q4), as in the other skills. Works for any start month. The report states
   this convention on its first line. Target periods can be quarter labels (`2026-Q4`, `Q4 2026`,
   `FY27 Q4`), a `period_start` date, or calendar months (`2026-10`), which are summed into quarters.
 - **Statuses:** the status column is read first, then the stage name. "lost", "no decision" and
@@ -91,10 +92,26 @@ week-3 conversion compares like with like. A usage deal with no committed amount
   and counted; stage order ties are broken alphabetically; two calls for the same rep, quarter and
   date keep the higher one; sums use exact float summation.
 - **No-decisions:** a status or loss reason containing "no decision".
-- **Dates:** ISO, US, day-first and text dates ("Mar 10, 2026"). Day/month order is decided once
-  per file, from every date column in it, so "05/12/2026" reads the same way in every column. A
-  file whose numeric dates show both day-first and month-first evidence is reported as mixed.
-  Unreadable values are counted, left blank and never guessed.
+- **Dates:** ISO, US, day-first and text dates ("Mar 10, 2026"). Day/month order is decided once per file from
+  all its date columns (`scripts/date_order.py`, the same rule in every skill). `date_order` in the config (`"dmy"` or
+  `"mdy"`) always wins. Otherwise only dates that are real one way vote (25/03 is day first, 03/25 month first); ISO
+  dates and impossible ones (31/02, 45/13) don't. At least two thirds of the votes decide, and each date that isn't real
+  in that order is listed and left unread. Under two thirds the file is undecided: a column whose own dates agree (at
+  least 3 votes, two thirds) is read its own way, and a date with one possible reading is read that way. An undecided
+  file and one with no vote follow the order the run's other files agree on. When none tells, or they disagree, dates
+  read month first. The data notes name the files followed or the assumption first, with the number of dates it affects
+  and the config key. Only an undecided file that no other file settles, with a two-way date in more than 5% of its
+  rows, is withheld [pack default]: the opportunity file (or a targets file with only dates) stops the run, any other
+  file is not assessed. An order set in the config is followed, not judged, but when it makes more than 5% of a
+  column's dates impossible, what rests on that column is not assessed (close dates carry every total, so
+  there the run stops with that reason; without created dates, cycle, velocity and pipeline created are not assessed). The note gives the number of dates and
+  says that the columns may be written in different orders ("auto" reads each its own way). At 5% or under the figures
+  stand and the dates are listed. `date_order` takes one value for all columns, not one per column.
+- **IDs that don't join:** stage history, snapshots and close-date history are matched to the opportunity export by ID. A
+  Salesforce ID of 18 characters is matched on its first 15 when its check characters hold. The share of rows matched is in
+  `id_join`. A file where nothing matches is not used. A snapshot with under 90% of its open pipeline value found in the
+  export is not used [pack default]: its deals would all look lost. When that leaves no week-3 snapshot, target coverage is
+  not assessed; the win rate does not stand in for it.
 - **Amounts:** currency symbols and codes, `%` and accounting parentheses are stripped. Only
   plain numbers (`1234.5`, `1,234.50`) are read; a value whose decimal separator is ambiguous
   (`1.234,50`, `120.001,20`) is a parse failure, reported and left blank, never guessed.
@@ -251,6 +268,8 @@ open coverage        = open pipeline closing in the quarter / target   (summary 
 won + open coverage  = (won so far + open pipeline closing in the quarter) / target   (won_plus_open)
 to-go coverage   = open pipeline closing in the quarter / (target - won so far)
 target coverage  = 1 / own conversion
+own conversion   = value of the deals open at week 3 and due in the quarter that closed won in it
+                   / value of all the deals open at week 3 and due in the quarter
 gap              = target coverage x (target - won so far) - open pipeline
 ```
 
@@ -258,9 +277,19 @@ gap              = target coverage x (target - won so far) - open pipeline
   the target is nearly met; won + open coverage shows the whole picture. The summary keeps the old
   key `total` for open coverage, so dashboards and other readers don't change.
 - To-go coverage, and the advice to track its trend: Kellogg [practitioner].
-- Own conversion is the week-3 pipeline conversion when snapshots exist: bookings in the quarter
-  / pipeline in the first snapshot taken on days 14-20 of the quarter (`week3_days`), averaged over
-  up to 4 quarters. Week 3 and the example of 34% conversion, about 2.9x, are Kellogg's
+- Own conversion follows the wiki's [pipeline coverage](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md):
+  the share of pipeline open at a fixed point that closed won in the period. The fixed point is the first
+  snapshot taken on days 14-20 of the quarter (`week3_days`); both sides use the snapshot's amounts, and the
+  share is averaged over up to 4 quarters. This changed: the rate used to be all of the quarter's bookings /
+  week-3 pipeline, so a deal created and won after week 3 raised it and lowered the coverage a team was told it
+  needs. That figure is still given under its own name (`bookings_to_pipeline` and `all_bookings_coverage`).
+- Each quarter in `coverage.week3` has `pipeline`, `won_from_pipeline` and `conversion`, and the other wins
+  apart: `won_created_later` (created after the snapshot), `won_pulled_in` (open then, but due in a later
+  quarter, or not in the snapshot) and `won_before_snapshot`. `won` is still all bookings of the quarter.
+- A conversion of 0% is a result, not a missing one: no multiple covers the target, and `target_coverage_why_not` says so.
+- With no snapshot at today's point in past quarters, the forecast's historical conversion uses this week-3
+  share. After week 3 it is labelled as running high, because the deals that close early are still in it.
+- Week 3 and the example of 34% conversion, about 2.9x, are Kellogg's
   [practitioner]; the exact day window is a [pack default].
 - Without snapshots, the fallback is 1 / the used win rate by value: Salesforce and Outreach
   [vendor]. The recommendation says "1 / win rate" was used and that it ignores how far deals
@@ -282,7 +311,7 @@ summary has no `coverage_rule` key and the report no section.
   applies to: its own `coverage_target_by_segment` value, else `coverage_target`. Holding every segment
   to one multiple is the wiki failure mode fixed-coverage-rule.
 - Implied multiple: the team uses target coverage above. A segment uses 1 / its own week-3 conversion
-  (the same snapshot per quarter, pipeline and bookings of that segment) and, without snapshots,
+  (the same snapshot per quarter and the same rule, deals of that segment only) and, without snapshots,
   1 / its used win rate by value, labelled indicative: the wiki's pipeline-coverage page lists 1 / win
   rate as a pitfall because it leaves out slipped deals. Kellogg [practitioner] via the wiki.
 - Under `segment_min_n` closed deals (10) a segment is "not assessed". `assessed` is null when no row
@@ -312,6 +341,16 @@ velocity ($/day) = open deals x average won deal x win rate / median won cycle d
 net new          = pipeline created in the quarter - pipeline lost in the quarter
 ```
 
+**Sales cycle** (wiki [sales cycle length](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sales-cycle-length.md)):
+median days from acceptance to close, for won deals and separately for lost ones. With `acceptance_stage`
+set and stage history given, the clock starts when a deal first entered that stage or a later one; a deal
+with no such entry is left out and counted (`won_without_start`), never started at its created date.
+Without the stage or the history the created date starts it, and that includes time before qualification.
+Velocity and `median_won_cycle_days` use this cycle. `sales_cycle` in the summary also keeps the median
+from the created date. Time to win (below) always runs from the created date.
+When most won deals reached the acceptance stage on the day they closed, the median is 0: acceptance was logged at close. The
+report says so (`sales_cycle.won_same_day`), and velocity is not assessed rather than infinite.
+
 Velocity formula: Salesforce; split it by segment over at least a quarter: HubSpot [vendor].
 Segments with under 10 closed deals are not scored [pack default]. Net new pipeline as a leading
 indicator: a16z [practitioner]. Wins are conversion, not removal, so they aren't subtracted.
@@ -328,6 +367,15 @@ indicator: a16z [practitioner]. Wins are conversion, not removal, so they aren't
 | Commit pushed | a commit deal with 2+ pushes (`commit_push_count`) or pushed out of the quarter | Revspire: no deal pushed more than twice without a manager review; lower the category until the buyer confirms [vendor] |
 | Stale | any open deal with no activity in 30 days (`stale_activity_days`); commit keeps its own 14-day check | [operator] 14-30 days, via the wiki's [stale pipeline](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md); coverage is also given without stale deals (`open_pipeline_not_stale`, `total_not_stale`) |
 | Historical check | win rate of pushed vs other closed deals, each with 10+ deals; two-proportion z-test, a difference only at p < 0.05 (`alpha`), else "no clear difference"; n and p shown | [research] standard test; threshold [pack default] |
+
+**Close-date push rate** (wiki [close-date push rate](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/close-date-push-rate.md)), `close_date_push_rate.csv`
+and `slippage.push_rate`: open deals whose close date is now in a later month or quarter than the first one
+set / all open deals; open deals past their close date / all open deals; and pushes per deal. Overall, by rep
+and by stage. It is narrower than "pushed" above: a move inside the same month doesn't count, and a date brought forward doesn't either.
+The first date is `original_close_date`, else the earliest in the close-date history, else a snapshot taken within 31
+days of the created date [pack default]: a later snapshot shows the date on that day, not the first one set. A move to a
+later period that the snapshots do show counts anyway. A deal with no first date stays in the denominator and is counted in `first_date_unknown`, so the rate is then a floor. No
+source gives a healthy rate.
 
 **Pushes without a reason:** with a reason column in the close-date history (`reason`,
 `push_reason` or `comment`), each change that moves a close date later than the one before it
@@ -530,7 +578,8 @@ and the spread between reps.
   since the previous cutoff are left out of the share, as the wiki leaves them out of part (a). The first call's
   previous cutoff is a week earlier (the weekly cadence). The cutoff is the calendar's `cutoff`, else
   `cutoff_days_before_call` (1) day before the call [pack default: the sources say only "before the call"].
-  Changes after the cutoff and on or before the call day are counted as "changed after the cutoff": the number
+  Changes after the cutoff and on or before the call day are counted as "changed after the cutoff", whether or
+  not the deal was also updated before it (`changed_only_after_cutoff` counts those that were not): the number
   moved under the call (wiki [forecast call on stale data](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/forecast-call-on-stale-data.md)); they
   count for the following week. Field history is read for those fields only, because automations also touch a
   record (the wiki's pitfall); rows for other fields are counted and left out. With only a last-modified column,

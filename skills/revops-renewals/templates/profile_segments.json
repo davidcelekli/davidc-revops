@@ -1,0 +1,38 @@
+{
+ "pricing": "seat",
+ "motion": "sales-led",
+ "product": "application",
+ "signals": {},
+ "weights": "start",
+ "segments": {
+  "small business": {
+   "labels": [
+    "SMB",
+    "Self-serve"
+   ],
+   "segment": "smb",
+   "motion": "plg",
+   "signals": {
+    "usage": {
+     "weight": 40
+    }
+   },
+   "bands": {
+    "green": 80,
+    "red": 60
+   }
+  },
+  "enterprise": {
+   "labels": [
+    "Commercial"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "weight": 5
+    }
+   },
+   "weights": "recommended"
+  }
+ }
+}

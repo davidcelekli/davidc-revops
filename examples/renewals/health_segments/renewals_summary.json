@@ -1,0 +1,589 @@
+{
+ "skill": "revops-renewals",
+ "as_of": "2026-12-01",
+ "inputs": {
+  "contracts": {
+   "file": "contracts.csv",
+   "rows": 94,
+   "columns": [
+    "account",
+    "annual_value",
+    "auto_renew",
+    "contract_id",
+    "currency",
+    "notice_basis",
+    "notice_days",
+    "owner",
+    "pricing_model",
+    "renewal_date",
+    "start_date",
+    "status",
+    "term_months"
+   ],
+   "not_matched": []
+  },
+  "contacts": {
+   "file": "contacts.csv",
+   "rows": 1,
+   "columns": [
+    "account",
+    "contact",
+    "last_activity",
+    "left",
+    "role"
+   ],
+   "not_matched": []
+  },
+  "signals": {
+   "file": "health_signals.csv",
+   "rows": 1524,
+   "columns": [
+    "account",
+    "date",
+    "days_late",
+    "logins_30d",
+    "logins_prev_30d",
+    "nps",
+    "open_tickets",
+    "seats_purchased",
+    "seats_used"
+   ],
+   "not_matched": [],
+   "dated": true
+  },
+  "signals_long": {
+   "file": "signals_long.csv",
+   "rows": 1524,
+   "columns": [
+    "account",
+    "date",
+    "signal",
+    "value"
+   ],
+   "not_matched": [],
+   "dated": true
+  },
+  "arr_movements": {
+   "file": "arr_movements.csv",
+   "rows": 123,
+   "unreadable_rows": 0,
+   "columns": [
+    "account",
+    "churn",
+    "churn_reason",
+    "contraction",
+    "expansion",
+    "month",
+    "new",
+    "starting"
+   ],
+   "not_matched": [],
+   "has_starting": true
+  }
+ },
+ "contracts": 94,
+ "open": 65,
+ "buckets": {
+  "Past renewal": 0,
+  "T-30": 0,
+  "T-60": 0,
+  "T-90": 9,
+  "Later": 56
+ },
+ "arr_at_stake": [
+  {
+   "bucket": "T-90",
+   "currency": "USD",
+   "contracts": 9,
+   "annual_value": 268000.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  },
+  {
+   "bucket": "Later",
+   "currency": "USD",
+   "contracts": 56,
+   "annual_value": 1872800.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  }
+ ],
+ "missed_notice_windows": [],
+ "notices_due_soon": [],
+ "notice_soon_days": 14,
+ "traps": {
+  "missed_window": [],
+  "deadline_close": [
+   "SG-3084",
+   "SG-3085",
+   "SG-3086",
+   "SG-3015",
+   "SG-3016",
+   "SG-3017",
+   "SG-3057",
+   "SG-3058",
+   "SG-3059"
+  ],
+  "at_risk_if_business_days": [],
+  "count_by_hand": [],
+  "window_days": 30
+ },
+ "deadlines": {
+  "computed": 94,
+  "basis_assumed": [],
+  "business_days": [],
+  "not_found": 0,
+  "not_assessed": 0
+ },
+ "uplift": {
+  "over_cap": [],
+  "not_applied": [],
+  "below_escalator": [],
+  "within_cap": [],
+  "not_assessed": 65
+ },
+ "at_risk": [
+  "Summit 18",
+  "Summit 35",
+  "Summit 16",
+  "Summit 15",
+  "Summit 33",
+  "Summit 14",
+  "Summit 32",
+  "Summit 13",
+  "Summit 29",
+  "Summit 19",
+  "Summit 28",
+  "Bridge 08",
+  "Corner 16",
+  "Bridge 07",
+  "Corner 15",
+  "Bridge 05",
+  "Bridge 04",
+  "Corner 17"
+ ],
+ "at_risk_action": [
+  "Summit 18",
+  "Summit 35",
+  "Summit 16",
+  "Summit 15",
+  "Summit 33",
+  "Summit 14",
+  "Summit 32",
+  "Summit 13",
+  "Summit 29",
+  "Summit 19",
+  "Summit 28",
+  "Bridge 08",
+  "Corner 16",
+  "Bridge 07",
+  "Corner 15",
+  "Bridge 05",
+  "Bridge 04",
+  "Corner 17"
+ ],
+ "watch_list": [],
+ "at_risk_notice_open": [
+  "Summit 18",
+  "Summit 35",
+  "Summit 16",
+  "Summit 15",
+  "Summit 33",
+  "Summit 14",
+  "Summit 32",
+  "Summit 13",
+  "Summit 29",
+  "Summit 19",
+  "Summit 28",
+  "Bridge 08",
+  "Corner 16",
+  "Bridge 07",
+  "Corner 15",
+  "Bridge 05",
+  "Bridge 04",
+  "Corner 17"
+ ],
+ "champion_flags": [],
+ "health": {
+  "accounts_scored": 94,
+  "bands": {
+   "Red": 46,
+   "Green": 34,
+   "Yellow": 14
+  },
+  "weights": {
+   "usage": 30,
+   "seat_utilisation": 25,
+   "support": 20,
+   "nps": 15,
+   "late_payment": 10,
+   "champion": 20
+  },
+  "weights_sum": 120,
+  "backtest": {
+   "retired": [],
+   "file_months": [
+    "2025-06",
+    "2026-09"
+   ],
+   "lead_days": 120,
+   "churn_events": 29,
+   "unscored_churns": 0,
+   "unscored_renewed": 0,
+   "excluded_new": 0,
+   "excluded_unavoidable": 0,
+   "auc_bar": 0.7,
+   "min_churns": 10,
+   "min_accounts": 30,
+   "churns_scored": 29,
+   "status": "tested: does not separate",
+   "verdict": "does not separate",
+   "accounts_tested": 94,
+   "churned_tested": 29,
+   "base_rate": {
+    "x": 29,
+    "n": 94,
+    "pct": 30.9,
+    "low": 22.4,
+    "high": 40.8,
+    "small_sample": false
+   },
+   "lift": {
+    "Green": {
+     "accounts": 74,
+     "churned": 16,
+     "churn_rate": {
+      "x": 16,
+      "n": 74,
+      "pct": 21.6,
+      "low": 13.8,
+      "high": 32.3,
+      "small_sample": false
+     },
+     "lift": 0.7,
+     "share_of_churn": 55.2
+    },
+    "Yellow": {
+     "accounts": 20,
+     "churned": 13,
+     "churn_rate": {
+      "x": 13,
+      "n": 20,
+      "pct": 65.0,
+      "low": 43.3,
+      "high": 81.9,
+      "small_sample": true
+     },
+     "lift": 2.11,
+     "share_of_churn": 44.8
+    },
+    "Red": {
+     "accounts": 0,
+     "churned": 0,
+     "churn_rate": {
+      "x": 0,
+      "n": 0,
+      "pct": null,
+      "low": null,
+      "high": null,
+      "small_sample": true
+     },
+     "lift": null,
+     "share_of_churn": 0.0
+    }
+   },
+   "auc": 0.66,
+   "usage_auc": 0.62,
+   "missed_churn": 16,
+   "false_alarms": 0,
+   "no_band": 0
+  }
+ },
+ "retention": {
+  "currency": "USD",
+  "latest_month": {
+   "grain": "month",
+   "period": "2026-09",
+   "cohort": "",
+   "quarters_since": "",
+   "start": 2305000.0,
+   "new": 0.0,
+   "expansion": 0.0,
+   "contraction": 0.0,
+   "churn": 164200.0,
+   "end": 2140800.0,
+   "bridge_nrr_pct": 92.9,
+   "bridge_grr_pct": 92.9,
+   "cohort_expansion": 0.0,
+   "cohort_contraction": 0.0,
+   "cohort_churn": 164200.0,
+   "nrr_pct": 92.9,
+   "grr_pct": 92.9,
+   "logos_start": 69,
+   "logos_churned": 4,
+   "logo_churn_pct": 5.8,
+   "logo_churn_low": 2.3,
+   "logo_churn_high": 14.0,
+   "revenue_churn_pct": 7.1,
+   "status": "ok",
+   "currency": "USD"
+  },
+  "latest_quarter": {
+   "grain": "quarter",
+   "period": "2026-Q3",
+   "cohort": "",
+   "quarters_since": "",
+   "start": 2601000.0,
+   "new": 0.0,
+   "expansion": 0.0,
+   "contraction": 0.0,
+   "churn": 460200.0,
+   "end": 2140800.0,
+   "bridge_nrr_pct": 82.3,
+   "bridge_grr_pct": 82.3,
+   "cohort_expansion": 0.0,
+   "cohort_contraction": 0.0,
+   "cohort_churn": 460200.0,
+   "nrr_pct": 82.3,
+   "grr_pct": 82.3,
+   "logos_start": 77,
+   "logos_churned": 12,
+   "logo_churn_pct": 15.6,
+   "logo_churn_low": 9.1,
+   "logo_churn_high": 25.3,
+   "revenue_churn_pct": 17.7,
+   "status": "ok",
+   "currency": "USD"
+  },
+  "notes": [
+   "the movements state no currency: amounts are read in USD, the currency of their accounts' contracts",
+   "2025-Q2 is only partly in the file (1 of 3 months), so it has no quarter row, and no cohort row ends in it"
+  ]
+ },
+ "conflicts": [],
+ "instruction_like": [],
+ "usage": {
+  "status": "not assessed: no usage file (give --usage to check commitment burn)",
+  "used_up": [],
+  "early_renewal": [],
+  "slow_burn": [],
+  "on_pace": [],
+  "pay_as_you_go": [],
+  "burn_fast": 1.2,
+  "burn_slow": 0.8,
+  "window_months": 3
+ },
+ "health_matrix": {
+  "mode": "fitted to your profile",
+  "weights_used": "start",
+  "profile": {
+   "pricing": "seat",
+   "motion": "sales-led",
+   "segment": null,
+   "product": "application"
+  },
+  "weights": {
+   "usage": 30,
+   "seat_utilisation": 25,
+   "support": 20,
+   "nps": 15,
+   "late_payment": 10,
+   "champion": 20,
+   "integrations_live": 20,
+   "support_by_tier": 0
+  },
+  "flags": {
+   "mismatch": [
+    "integrations_live"
+   ],
+   "missing": [],
+   "predicts nothing": [
+    "usage",
+    "seat_utilisation",
+    "support",
+    "late_payment",
+    "support_by_tier"
+   ],
+   "wrong direction": [
+    "nps"
+   ]
+  },
+  "calibration": {
+   "status": "tested",
+   "small_sample": false,
+   "score_auc": 0.8,
+   "recommended_weights": {
+    "usage": 0,
+    "seat_utilisation": 0,
+    "support": 0,
+    "nps": 0,
+    "late_payment": 0,
+    "integrations_live": 100,
+    "support_by_tier": 0
+   }
+  },
+  "segments": {
+   "caution": "Each segment has its own weights, percentiles and bands, so a score of 70 in one does not mean the same risk as 70 in another. Compare bands across segments, not scores: the at-risk list is ranked by band, then annual value",
+   "company_wide_by_reason": {
+    "conflicting segments": 1,
+    "no segment": 2,
+    "segment not in the profile": 3
+   },
+   "unmapped_labels": {
+    "Public sector": 3
+   },
+   "conflicts": [
+    "Twofold"
+   ],
+   "differences": [
+    {
+     "signal": "usage",
+     "kind": "opposite directions",
+     "predicts_in": "small business",
+     "other": "enterprise"
+    },
+    {
+     "signal": "integrations_live",
+     "kind": "predicts in one only",
+     "predicts_in": "enterprise",
+     "other": "small business"
+    }
+   ],
+   "matrices": {
+    "small business": {
+     "accounts": 44,
+     "weights_used": "recommended",
+     "weights": {
+      "usage": 100,
+      "seat_utilisation": 0,
+      "support": 0,
+      "nps": 0,
+      "late_payment": 0,
+      "champion": 20,
+      "integrations_live": 0,
+      "support_by_tier": 0
+     },
+     "score_auc": 0.88,
+     "small_sample": false,
+     "recommended_weights": {
+      "usage": 100,
+      "seat_utilisation": 0,
+      "support": 0,
+      "nps": 0,
+      "late_payment": 0,
+      "integrations_live": 0,
+      "support_by_tier": 0
+     },
+     "fallback": ""
+    },
+    "enterprise": {
+     "accounts": 36,
+     "weights_used": "recommended",
+     "weights": {
+      "usage": 0,
+      "seat_utilisation": 0,
+      "support": 0,
+      "nps": 0,
+      "late_payment": 0,
+      "champion": 20,
+      "integrations_live": 100,
+      "support_by_tier": 0
+     },
+     "score_auc": 0.76,
+     "small_sample": false,
+     "recommended_weights": {
+      "usage": 0,
+      "seat_utilisation": 0,
+      "support": 0,
+      "nps": 0,
+      "late_payment": 0,
+      "integrations_live": 100,
+      "support_by_tier": 0
+     },
+     "fallback": ""
+    },
+    "partner": {
+     "accounts": 8,
+     "weights_used": "recommended, company-wide",
+     "weights": {
+      "usage": 0,
+      "seat_utilisation": 0,
+      "support": 0,
+      "nps": 0,
+      "late_payment": 0,
+      "champion": 20,
+      "integrations_live": 100,
+      "support_by_tier": 0
+     },
+     "score_auc": 0.93,
+     "small_sample": true,
+     "recommended_weights": null,
+     "fallback": "company-wide calibration"
+    }
+   }
+  }
+ },
+ "adoption_depth": {
+  "status": "assessed",
+  "accounts_matched": {
+   "x": 65,
+   "n": 94,
+   "pct": 69.1,
+   "low": 59.2,
+   "high": 77.6,
+   "small_sample": false
+  },
+  "definition": "units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract",
+  "source": "seats_used / seats_purchased in the signals file",
+  "window_days": 30,
+  "by_unit": {
+   "seats": {
+    "accounts": 65,
+    "bought": 5866.0,
+    "active": 5797.0,
+    "depth_pct": 98.8,
+    "median_depth_pct": 99.1
+   }
+  },
+  "left_out": {
+   "onboarding": 0,
+   "no_open_contract": 29,
+   "test_or_sandbox_rows": 0,
+   "unreadable_date_rows": 0,
+   "not_assessed": 0
+  },
+  "limits": [
+   "a login is not adoption: depth is only as good as the action that counts as active in your data",
+   "the signals file doesn't say over how many days a seat counts as used"
+  ]
+ },
+ "contact_only_at_renewal": {
+  "status": "not assessed: needs --activity (customer meetings: account, date, type)"
+ },
+ "churn_not_classified": {
+  "status": "assessed",
+  "source": "churn rows of the ARR movements",
+  "period": [
+   "2025-12-02",
+   "2026-12-01"
+  ],
+  "lost_renewals": 29,
+  "reason_blank": 0,
+  "reason_catch_all": 0,
+  "not_classified": {
+   "x": 0,
+   "n": 29,
+   "pct": 0.0,
+   "low": 0.0,
+   "high": 11.7,
+   "small_sample": true
+  },
+  "with_outcome": "not assessed: no such column",
+  "with_avoidable_flag": "not assessed: no such column",
+  "with_explanation": "not assessed: no such column",
+  "open_past_close_date": "not assessed: needs renewal opportunities",
+  "stages_read_as_open": {}
+ }
+}

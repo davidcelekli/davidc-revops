@@ -2,14 +2,18 @@
  * Citation check: does each quoted text exist on the page the claim names (whitespace, case, quote and dash
  * variants ignored, never inside a larger word or number), is the quote long enough to locate the value, and
  * does the value parsed from the quote by the field's type equal the claim (amount and currency, percent,
- * months, days, "Net N", date)? A yes claim fails when its sentence negates it. Every claim gets pass or fail. Pure.
+ * months, days, "Net N", date)? A yes claim fails when its sentence negates it. With a
+ * field, the whole sentence on the page must also state that field, or the claim gets its own result, which is no pass. Pure.
  */
 import { billingIn, sentenceValues } from "./sentences.ts";
 import type { ValueMatch } from "./values.ts";
 import type { FieldSpec, Schema } from "./fields.ts";
-import { answerAfter, negatedBefore, sentenceEnd, sentenceStart } from "./fields.ts";
+import { answerAfter, countAfterLabel, negatedBefore, sentenceEnd, sentenceStart } from "./fields.ts";
 import { findAllLoose, findLoose, normalizeSpace } from "./loose.ts";
-import type { DocumentJson } from "./model.ts";
+import type { DocumentJson, Page } from "./model.ts";
+import { chargeOnly, notAbout } from "./field_subject.ts";
+import { doubtOf, placeOf, valueSpans } from "./place.ts";
+import { conditionalOn, otherSubject, settlesEarly } from "./scope.ts";
 import type { DateOrder, ValueType } from "./values.ts";
 import { finderFor, findDates, findMoney, findPaymentTerms, findPaymentTermsText, numbersIn, replacedValues } from "./values.ts";
 
@@ -26,9 +30,14 @@ export interface ClaimResult {
   id: string;
   field?: string;
   page: number;
+  /** `value_found_field_not_confirmed`: the quote is there and holds the value, but its sentence does not state this field. */
+  result: "pass" | "value_found_field_not_confirmed" | "fail";
   pass: boolean;
   checks: { page_exists: boolean; quote_found: boolean; value_in_quote: boolean };
   reason: string;
+  /** With `value_found_field_not_confirmed`: what the sentence does prove, and what it leaves open. */
+  confirmed?: string;
+  unconfirmed?: string;
   found_on_pages?: number[];
   span?: { start: number; end: number };
 }
@@ -122,6 +131,12 @@ function sentenceInQuote(text: string, spec: FieldSpec | undefined, context?: { 
   return sentenceValues(context.page, spec.sentence, context.dateOrder).filter((m) => m.start >= context.at && m.end <= context.at + text.length);
 }
 
+/** "Usage is reviewed annually": a whole sentence with a rhythm in it and no word for money or invoices. */
+function aboutAnotherThing(text: string, context?: { page: string; at: number }): boolean {
+  const sentence = context === undefined ? text : context.page.slice(sentenceStart(context.page, context.at), Math.max(context.at + text.length, sentenceEnd(context.page, context.at)));
+  return sentence.trim().split(/\s+/).length >= 6 && !/\b(?:invoic\w*|bill(?:s|ed|ing)?|pay\w*|paid|prepaid|charg\w*|fees?|prices?|instal?ments?|amounts?|collect\w*|due|sums?|subscription|rent|costs?)\b/i.test(sentence);
+}
+
 function sameDecimal(a: string, b: string): boolean {
   return Number(a) === Number(b) && Number.isFinite(Number(a));
 }
@@ -179,7 +194,11 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
     // "Payment | 30 days from invoice date": the value's own cell.
     const cell = text.lastIndexOf(" | ") + 3;
     const own = cell < 3 ? [] : typed(text.slice(cell)).map((m) => ({ ...m, start: m.start + cell, end: m.end + cell }));
-    const all = [...typed(text), ...inside, ...own, ...(kind === "duration" ? sentenceInQuote(text, spec, context).map((m) => ({ ...m, start: m.start - (context?.at ?? 0), end: m.end - (context?.at ?? 0) })) : [])];
+    const labelled = (spec?.labels ?? []).flatMap((label) => findAllLoose(text, label).flatMap((hit) => {
+      const m = countAfterLabel(text.slice(hit.end), kind, label);
+      return m === null ? [] : [{ ...m, start: hit.end + m.start, end: hit.end + m.end }];
+    }));
+    const all = [...typed(text), ...labelled, ...inside, ...own, ...(kind === "duration" ? sentenceInQuote(text, spec, context).map((m) => ({ ...m, start: m.start - (context?.at ?? 0), end: m.end - (context?.at ?? 0) })) : [])];
     // "changed from 30 days to 90 days": 30 days is what the document no longer says. Checked on the page, so a quote
     // cropped after the old value does not hide the change.
     const onPage = context === undefined ? { text, at: 0 } : { text: context.page, at: context.at };
@@ -210,7 +229,7 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
   }
   if (kind === "billing") {
     const want = normalizeSpace(asString).toLowerCase();
-    const read = [...sentenceInQuote(text, spec, context), ...[billingIn(text.replace(/^[^:|\n]{1,40}[:|]/, ""))].filter((m) => m !== null)];
+    const read = [...sentenceInQuote(text, spec, context), ...(aboutAnotherThing(text, context) ? [] : [billingIn(text.replace(/^[^:|\n]{1,40}[:|]/, ""))].filter((m) => m !== null))];
     if (read.some((m) => m.value === want)) return { ok: true, why: "" };
     return { ok: false, why: `no billing frequency equal to "${asString}" in the quote (read there: ${read.map((m) => m.display).join(", ") || "none"})` };
   }
@@ -229,9 +248,45 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
   return { ok: false, why: `"${asString}" is not stated in the quote` };
 }
 
+/**
+ * Why the quote does not state the claimed field, or undefined when one place in it does: the guards the extractor uses
+ * (another subject, a condition, a discount for paying early, words that shut the field out), then what the sentence
+ * does with the value, then whether it names the field. Always on the whole sentence of the page, never on the quote alone.
+ */
+function fieldDoubt(page: Page, hit: { start: number; end: number }, value: Claim["value"], spec: FieldSpec, order: DateOrder | undefined): string | undefined {
+  let first: string | undefined;
+  for (const span of valueSpans(page, hit, value, spec, order)) {
+    const why = doubtAt(page, span, value, spec);
+    if (why === undefined) return undefined;
+    first ??= why;
+  }
+  return first;
+}
+
+function doubtAt(page: Page, span: { start: number; end: number }, value: Claim["value"], spec: FieldSpec): string | undefined {
+  if (spec.type === "clause") return undefined;
+  const place = placeOf(page, span);
+  const { from, to } = place;
+  const upTo = page.text.slice(from, span.end);
+  const rest = page.text.slice(span.end, to);
+  const sentence = page.text.slice(from, to);
+  const doubt = doubtOf(page, span, value, spec, place);
+  if (doubt !== undefined) return doubt.why;
+  if ((spec.type === "payment_terms" || spec.type === "percent") && settlesEarly(upTo, rest, spec.type)) return "it is the term of a discount for paying early";
+  if (spec.type !== "boolean" && otherSubject(upTo, rest, spec.type)) return "its clause is about something else";
+  if (spec.type === "percent" && conditionalOn(sentence)) return "it holds only if something happens";
+  const said = (words: readonly string[] | undefined): string | undefined => words?.find((w) => findLoose(sentence, w) !== null);
+  const shut = said(spec.exclude_context) ?? (said(spec.exclude_unless?.unless) === undefined ? said(spec.exclude_unless?.words) : undefined);
+  if (shut !== undefined) return `its sentence says "${shut}", which is not this field`;
+  // "The renewal term is 12 months" is this paper's term only when the paper names no first term.
+  if (spec.name === "term_length" && /\brenewal\s+(?:term|period)\b/i.test(place.before) && !/\b(?:initial|first|original|subscription|minimum|contract)\s+(?:term|period)\b/i.test(page.text)) return undefined;
+  // "The first month is free": the words for the field stand inside the value itself.
+  return notAbout(spec, spec.name === "free_months" ? { ...place, before: upTo } : place);
+}
+
 export function verifyClaims(doc: DocumentJson, claims: Claim[], schema: Schema | null): ClaimResult[] {
   return claims.map((claim) => {
-    const result: ClaimResult = { id: claim.id, page: claim.page, pass: false, checks: { page_exists: false, quote_found: false, value_in_quote: false }, reason: "" };
+    const result: ClaimResult = { id: claim.id, page: claim.page, result: "fail", pass: false, checks: { page_exists: false, quote_found: false, value_in_quote: false }, reason: "" };
     if (claim.field !== undefined) result.field = claim.field;
     const page = doc.pages.find((p) => p.n === claim.page);
     if (page === undefined) {
@@ -266,8 +321,25 @@ export function verifyClaims(doc: DocumentJson, claims: Claim[], schema: Schema 
     if (doc.date_order !== undefined) context.dateOrder = doc.date_order;
     const check = valueInText(claim.value, page.text.slice(hit.start, hit.end), claim.type, spec, context);
     result.checks.value_in_quote = check.ok;
-    result.pass = check.ok;
-    result.reason = check.ok ? "quote found on the page and the value is in it" : check.why;
+    if (!check.ok) {
+      result.reason = check.why;
+      return result;
+    }
+    const doubt = spec === undefined ? undefined : fieldDoubt(page, hit, claim.value, spec, doc.date_order);
+    if (doubt !== undefined) {
+      result.result = "value_found_field_not_confirmed";
+      result.reason = `the value is in the quote, but ${doubt}: read the sentence on the page`;
+      const part = spec === undefined || !doubt.startsWith("nothing in the sentence names") ? undefined : valueSpans(page, hit, claim.value, spec, doc.date_order).map((s) => chargeOnly(spec, placeOf(page, s))).find((p) => p !== undefined);
+      if (part !== undefined) {
+        result.confirmed = part.confirmed;
+        result.unconfirmed = part.unconfirmed;
+        result.reason = `${part.confirmed}. Not confirmed: ${part.unconfirmed}. Tell the user so, or quote the clause that says it`;
+      }
+      return result;
+    }
+    result.result = "pass";
+    result.pass = true;
+    result.reason = spec === undefined ? "quote found on the page and the value is in it (no field was named, so what the value means was not checked)" : "quote found on the page and the value is in it";
     return result;
   });
 }

@@ -45,8 +45,13 @@ def _has(text, words):
 def lane_of(activity_type, comm_types):
     """The lane an activity type goes in: Email, Phone, Meeting, Event, Note, Product usage or Other."""
     t = _text(activity_type)
-    for lane, key in (("Email", "email"), ("Phone", "call"), ("Meeting", "meeting")):
-        if _has(t, comm_types.get(key, [])):
+    lanes = (("Email", "email"), ("Phone", "call"), ("Meeting", "meeting"))
+    for lane, key in lanes:     # the same order as comm_kind in deal_journeys.py: whole types and phrases first
+        words = comm_types.get(key, [])
+        if any(w.startswith("=") and t == _text(w) for w in words) or _has(t, [w for w in words if " " in _text(w)]):
+            return lane
+    for lane, key in lanes:
+        if _has(t, [w for w in comm_types.get(key, []) if not w.startswith("=")]):
             return lane
     for lane in ("Event", "Note", "Product usage"):
         if _has(t, LANE_WORDS[lane]):
@@ -66,7 +71,9 @@ def deal_kind(deal_type):
 
 def _direction(s):
     t = _text(s)
-    return "inbound" if t.startswith("in") else "outbound" if t.startswith("out") else ""
+    if re.match(r"(in|inb\w*|incom\w*|received|reply|replied)\b(?! person| progress)", t):
+        return "inbound"
+    return "outbound" if re.match(r"(out|outb\w*|outg\w*|sent)\b", t) else ""
 
 
 def usage_weeks(rows, as_of):

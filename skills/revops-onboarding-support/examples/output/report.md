@@ -117,6 +117,7 @@ CSAT 81.5% satisfied (233 responses, response rate 53.7%); AI-resolved 78.6%, hu
 
 ## Data notes
 
+- 2 deal(s) start on a weekend or holiday: their provisioning service level and time to provision count from the next business day, so a same-day level is due that day
 - tickets left out: duplicate row 2, raised by staff 1, spam 1
 - 6 ticket(s) name an account not in the accounts file: counted as without an account (Unknown Startup)
 

@@ -481,9 +481,14 @@
     "decomposition": {
       "meetings_held": 63,
       "converted": 47,
+      "converted_by_currency": {
+        "EUR": 4,
+        "USD": 43
+      },
+      "converted_without_amount": 0,
       "avg_value": {
-        "USD": 31660,
-        "EUR": 2809
+        "USD": 34605,
+        "EUR": 33000
       }
     },
     "ai_agent": {
@@ -509,6 +514,206 @@
       "definition": "same definition for both: held meetings accepted by the AE within the window",
       "status": "compared on one definition"
     }
+  },
+  "stage_conversion": {
+    "definition": "leads that entered the earlier stage in the cohort and reached the later one within the window / leads that entered the earlier stage, window closed",
+    "window_days": 30,
+    "status": "assessed",
+    "steps": [
+      {
+        "step": "MQL->SAL",
+        "source": "all",
+        "converted": 150,
+        "entered": 190,
+        "conversion_rate": 0.7895,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "MQL->SAL",
+        "source": "Demo request",
+        "converted": 35,
+        "entered": 44,
+        "conversion_rate": 0.7955,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "MQL->SAL",
+        "source": "Ebook",
+        "converted": 6,
+        "entered": 6,
+        "conversion_rate": 1.0,
+        "small_sample": "yes",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "MQL->SAL",
+        "source": "Paid search",
+        "converted": 34,
+        "entered": 44,
+        "conversion_rate": 0.7727,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "MQL->SAL",
+        "source": "Partner referral",
+        "converted": 34,
+        "entered": 44,
+        "conversion_rate": 0.7727,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "MQL->SAL",
+        "source": "Webinar",
+        "converted": 41,
+        "entered": 52,
+        "conversion_rate": 0.7885,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SAL->SQL",
+        "source": "all",
+        "converted": 53,
+        "entered": 150,
+        "conversion_rate": 0.3533,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SAL->SQL",
+        "source": "Demo request",
+        "converted": 15,
+        "entered": 35,
+        "conversion_rate": 0.4286,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SAL->SQL",
+        "source": "Ebook",
+        "converted": 0,
+        "entered": 6,
+        "conversion_rate": 0.0,
+        "small_sample": "yes",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SAL->SQL",
+        "source": "Paid search",
+        "converted": 10,
+        "entered": 34,
+        "conversion_rate": 0.2941,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SAL->SQL",
+        "source": "Partner referral",
+        "converted": 15,
+        "entered": 34,
+        "conversion_rate": 0.4412,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SAL->SQL",
+        "source": "Webinar",
+        "converted": 13,
+        "entered": 41,
+        "conversion_rate": 0.3171,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SQL->SQO",
+        "source": "all",
+        "converted": 33,
+        "entered": 50,
+        "conversion_rate": 0.66,
+        "small_sample": "no",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SQL->SQO",
+        "source": "Demo request",
+        "converted": 10,
+        "entered": 14,
+        "conversion_rate": 0.7143,
+        "small_sample": "yes",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SQL->SQO",
+        "source": "Paid search",
+        "converted": 9,
+        "entered": 9,
+        "conversion_rate": 1.0,
+        "small_sample": "yes",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SQL->SQO",
+        "source": "Partner referral",
+        "converted": 10,
+        "entered": 14,
+        "conversion_rate": 0.7143,
+        "small_sample": "yes",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      },
+      {
+        "step": "SQL->SQO",
+        "source": "Webinar",
+        "converted": 4,
+        "entered": 13,
+        "conversion_rate": 0.3077,
+        "small_sample": "yes",
+        "status": "assessed",
+        "dated_before": 0,
+        "not_passed_dated_before": 0
+      }
+    ],
+    "limits": [
+      "cohort by the day the lead entered the earlier stage; only leads whose window has closed are counted",
+      "MAL->MQL is not assessed: the leads file has no time for entering MAL (marketing accepted)",
+      "MQL entry is the MQL or hand-raise time, else the creation time when the file has none",
+      "split by source only; compare with your own trend, as published rates use other stage definitions"
+    ]
   },
   "routing": {
     "checked": 286,

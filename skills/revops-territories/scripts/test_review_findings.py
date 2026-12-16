@@ -83,7 +83,7 @@ class Findings(unittest.TestCase):
 
     def test_day_first_column_is_parsed_day_first(self):
         p = T.Parse()
-        p.date("25/03/2026", "close_date")
+        p.prescan([{"close_date": "25/03/2026"}, {"close_date": "04/03/2026"}], ["close_date"])
         self.assertEqual(p.date("04/03/2026", "close_date").isoformat(), "2026-03-04")
 
     def test_percent_one_means_one_percent(self):

@@ -214,5 +214,18 @@ class Sample(unittest.TestCase):
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
 
 
+@unittest.skipUnless(os.path.isdir(os.path.join(EXAMPLES, "enablement")), "sample data not alongside")
+class EnablementSample(unittest.TestCase):
+    def test_the_kept_run_matches_a_fresh_one(self):
+        data = os.path.join(EXAMPLES, "enablement", "data")
+        with tempfile.TemporaryDirectory() as out:
+            code, res = run(*ARGS, "--content", os.path.join(data, "content.csv"), "--content-opens",
+                            os.path.join(data, "content_opens.csv"), "--reps", os.path.join(data, "reps.csv"), "--out", out)
+            self.assertEqual(code, 0, res)
+            self.assertTrue(filecmp.cmp(os.path.join(EXAMPLES, "enablement", "content_usage.csv"),
+                                        os.path.join(out, "content_usage.csv"), shallow=False),
+                            "examples/enablement/content_usage.csv is stale: regenerate it (see SKILL.md)")
+
+
 if __name__ == "__main__":
     unittest.main()

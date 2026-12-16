@@ -114,6 +114,15 @@ Each service below is provided as described in the provider's service documentat
 
 :::
 
+## Contract total
+
+| Contract year | Net total |
+| --- | ---: |
+| Year 1: 2027-02-01 to 2028-01-31 | $68,210.00 |
+| Year 2: 2028-02-01 to 2029-01-31 | $73,466.20 |
+| Year 3: 2029-02-01 to 2030-01-31 | $78,608.51 |
+| **Total contract value** | **$220,284.71** |
+
 ## Payment
 
 :::details
@@ -126,11 +135,11 @@ Each service below is provided as described in the provider's service documentat
 
 ## Usage terms
 
-**1. Year 1: API-CALLS** Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
+**1. Year 1: API-CALLS** Use above the committed quantity of 2,500,000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
 
-**2. Year 2: API-CALLS** Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
+**2. Year 2: API-CALLS** Use above the committed quantity of 2,500,000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
 
-**3. Year 3: API-CALLS** Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
+**3. Year 3: API-CALLS** Use above the committed quantity of 2,500,000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
 
 ## Special terms
 
@@ -148,7 +157,7 @@ Each service below is provided as described in the provider's service documentat
 
 **5. Renewal** At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any.
 
-**6. Additional purchases** The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.
+**6. Additional purchases** The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form.
 
 ## Terms of service
 

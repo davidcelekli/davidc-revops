@@ -106,5 +106,6 @@ test("an approval holds for exactly the discount it saw: a changed discount asks
 
 test("dates: a term ends the day before its anniversary", () => {
   assert.equal(endOf("2027-01-01", 12), "2027-12-31");
-  assert.equal(endOf("2027-01-31", 1), "2027-03-02");
+  // No 31 February: the month's last day is the anniversary, and the term ends the day before it.
+  assert.equal(endOf("2027-01-31", 1), "2027-02-27");
 });

@@ -12,7 +12,7 @@ Wiki root: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops
 
 ```json
 {
-  "timezone": "UTC", "business_hours": ["09:00", "17:00"], "weekend": [5, 6], "holidays": [],
+  "timezone": "UTC", "date_order": "auto", "business_hours": ["09:00", "17:00"], "weekend": [5, 6], "holidays": [],
   "window_days": 90, "cohort_days": 180, "wwp_window_days": 90,
   "provision_sla_business_days": {"standard": 0, "custom": 10},
   "kickoff_target_days": 14,
@@ -30,7 +30,8 @@ Wiki root: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops
 
 `templates/config.json` holds the same defaults. Keys left out keep them. `first_value_target_days` and
 `onboarding_target_days` take product types as keys (`{"default": 30, "api": 60}`); `support_targets` takes
-tier names, each as hours or `{"hours": 8, "clock": "business"}`. Also read: `columns` and `names` (SKILL.md).
+tier names, each as hours or `{"hours": 8, "clock": "business"}`, from the highest tier down: the first one is the top
+tier in the checks below, and a data note says so when a later tier on the same clock has a tighter target. Also read: `columns` and `names` (SKILL.md).
 An unknown key or a value of the wrong kind stops the run with a JSON error naming it (exit 1).
 
 ## Reading the data
@@ -38,9 +39,18 @@ An unknown key or a value of the wrong kind stops the run with a JSON error nami
 - **Columns:** one column per field per file: the config's `columns` first, then built-in names (`closed_won_date`,
   `opportunity_id`, `case_id`, `first_reply_at` ...). Headers not read are listed by `--prep`.
 - **Dates and times:** ISO (`2026-11-02`, `2026-11-02 14:05`, `2026-11-02T14:05:00Z`, with or without an offset),
-  `YYYY/MM/DD`, US or day-first numeric dates (decided once per column: day first only when a value can only
-  be read that way), and text dates. A time with an offset is converted to `timezone`; a time without one is
+  `YYYY/MM/DD`, US or day-first numeric dates (one order per file, see the next line), and text dates. A time with an offset is converted to `timezone`; a time without one is
   read as `timezone` wall-clock time. Hours are counted on the local wall clock.
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: with neither deals
+  nor tickets left the run stops with an error that names the setting, any other file is left out and what needs it
+  says "not assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`) always
+  wins. A time after the date (`01/02/2026, 10:15 AM`) is fine.
 - **Amounts:** `.` decimal point, optional `,` thousands, an optional currency sign or code. A prefixed dollar
   (C$, A$, US$ ...) names its currency; a bare `$` leaves it to the currency column. ARR is never summed across
   currencies: with more than one, revenue share is "not assessed".
@@ -48,7 +58,12 @@ An unknown key or a value of the wrong kind stops the run with a JSON error nami
 - **Matching** provisioning, onboarding and handoff rows to deals: on `deal_id`; a row with only an account
   matches when that account has exactly one won deal, else it is listed as unmatched. The wiki: "with no shared
   ID between the CRM and the product, matching is guesswork; fix the ID first" (won-without-provisioning).
-- **Won deals:** status Closed Won, Won, Signed, Booked or blank. Reversed, Cancelled or Void bookings are left
+- **Does the file join?** The share of rows that match no won deal is noted. With rows and not one match, that check is "not
+  assessed: no row ... matches a won deal": "no record" for every deal would be about the IDs. An empty file is still judged.
+- **Won deals:** status Closed Won, Won, Signed, Booked or blank; negated forms ("Closed - Not Won") are not won.
+  "Closed Won - awaiting PO" is won, "Won - pending signature" isn't yet. Stages not
+  known as won or lost (such as HubSpot's numeric codes) are listed, and with no won deal at all provisioning, onboarding and
+  handoff are not assessed. Reversed, Cancelled or Void bookings are left
   out, as the wiki's won-without-provisioning formula excludes deals reversed by the booking check.
 - **Self-serve deals** (`motion` self-serve, PLG, online, checkout, in app) are left out of provisioning and the
   handoff: the product provisions them [wiki formula exclusion], and the handoff template says Part B shrinks to
@@ -70,8 +85,8 @@ Business days (provisioning) are working days: not in `weekend`, not in `holiday
 
 | Measure | Formula | Threshold | Source |
 |---|---|---|---|
-| Time to provision | business days d with start_ref < d <= provisioned date, where start_ref = later of close date and contract start; 0 when provisioned on or before start_ref. Median and nearest-rank p90, split by product type, standard vs custom and method | -- | wiki working definition [unsourced] on metrics/time-to-provision.md ("the later of the closed-won timestamp and the contract start date"; median and p90; split standard/custom and automatic/manual) |
-| Provisioning service level | standard products: `provision_sla_business_days.standard` = 0 (the same business day) | 0 | [operator] "Standard products are provisioned automatically, the same day" (time-to-provision) |
+| Time to provision | business days d with start_ref < d <= provisioned date, where start_ref = later of close date and contract start, moved to the next business day when it falls on a weekend or holiday; 0 when provisioned on or before start_ref. Median and nearest-rank p90, split by product type, standard vs custom and method | -- | wiki working definition [unsourced] on metrics/time-to-provision.md ("the later of the closed-won timestamp and the contract start date"; median and p90; split standard/custom and automatic/manual) |
+| Provisioning service level | standard products: `provision_sla_business_days.standard` = 0 (the same business day; for a start on a weekend or holiday, the next business day, and a note counts those deals) | 0 | [operator] "Standard products are provisioned automatically, the same day" (time-to-provision) |
 | | custom products (`custom` = yes): 10 business days | 10 | **[pack default]**: the wiki says only that custom products "have a written service level"; set yours |
 | Won without provisioning | deals won in the last `wwp_window_days` (90) whose service level has passed (as-of date after the due date) with no completed provisioning record ÷ all such deals past their service level. A record whose status is failed, pending or in progress, or with no completion date, is not a completion. List every deal with its owner | any deal is a finding | wiki working definition [unsourced] on metrics/won-without-provisioning.md: 90-day window, exclusions (future starts, self-serve, reversed), "report the list as well as the rate"; [operator] daily list of unprovisioned deals |
 | Metering not confirmed | usage, hybrid, credit or pay-as-you-go deals with no `metering_live_at` on or before the later of start_ref and provisioning | any | [filing] usage revenue arrives only as customers consume (Snowflake 10-K), via won-without-provisioning and manual-provisioning-after-close ("metering and contract rates are live before a usage deal's start date") |
@@ -83,7 +98,10 @@ Business days (provisioning) are working days: not in `weekend`, not in `holiday
 
 ## Onboarding and time to value
 
-New customers only (deal type new; not renewals, expansions, self-serve or reversed deals), with a start in the
+New customers only (deal type new, read after renewal and expansion words, so "New product for existing customer" is an
+expansion: blank, "New Business", "New logo" and HubSpot's stored `newbusiness` read as new;
+`existingbusiness` as expansion; any other word ("Logo", "Neukunde") is not guessed and is listed in the data notes
+  and the JSON (`inputs.deals.unknown_types`); not renewals, expansions, self-serve or reversed deals), with a start in the
 last `cohort_days` (180, **[pack default]**). Onboarding start = the later of the contract start date and the
 provisioning date (with no provisioning file, the contract start date, and the report says so).
 

@@ -92,6 +92,15 @@ describe("order_row.ts", () => {
     assert.ok(!("difference" in r.json));
   });
 
+  test("a one-year net against a longer term is not assessed, never a mismatch; the contract's own total still is compared", () => {
+    const order = (term: number, extra = ""): string => parsed(write(`y${term}${extra.length}.md`, `# Order Form\n\nTerm: ${term} months\n${extra}\n| Item | Annual fee |\n|---|---|\n| Looms module | $24,000.00 |\n| Net total | $24,000.00 |\n`), `y${term}${extra.length}`);
+    const against = (doc: string, total: string) => run("order_row.ts", ["--doc", doc, "--deal-id", "D-9", "--quote-total", total, "--quote-currency", "USD"]).json;
+    const long = against(order(36), "72000");
+    assert.equal(long["match"], null);
+    assert.match(String(long["note"]), /not assessed/);
+    assert.equal(against(order(12), "72000")["match"], false, "a one-year term has only one year to be");
+    assert.equal(against(order(36, "\nTotal contract value: $70,000.00\n"), "72000")["match"], false, "the contract's own total is the whole term");
+  });
   test("reads the TCV from a CPQ priced_quote.json", () => {
     const quote = write("priced_quote.json", JSON.stringify({ format: "revops-cpq/priced-quote@1", quote: { currency: "USD" }, priced: { totals: { tcv: "$168,840.00", tcv_minor: "16884000" } } }));
     const r = run("order_row.ts", ["--doc", pdf, "--deal-id", "D-1", "--quote", quote]);

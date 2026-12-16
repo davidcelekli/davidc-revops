@@ -1,6 +1,8 @@
+import { FREE_TEXT_NOTE, speaksForSpecialTerms, wordingProblem } from "./wording.ts";
 import type { PricedFile } from "./pipeline.ts";
 import { formatPercent, formatQuantity, formatUnitPrice } from "./money.ts";
 import { approvalFor } from "./approvals.ts";
+import { OVERAGE_PREFIX } from "./engine.ts";
 import { neutralise } from "./sections.ts";
 
 /** quote_report.md: the priced quote as a person reads it. Every value from an input file is neutralised. */
@@ -46,13 +48,16 @@ export function quoteReport(file: PricedFile): string {
     L.push("## Margin (internal, not on the document)", "", `Lines with a known cost: ${m.net} net, ${m.cost} cost, ${m.margin_percent === null ? "no margin to show" : `${m.margin_percent}% margin`}.${m.lines_without_cost.length === 0 ? "" : ` No cost is known for ${m.lines_without_cost.map(say).join(", ")}, left out of these figures.`}`, "");
   }
   L.push("## Approvals", "");
+  const titles = (one: { role?: string; roles?: string[] }) => { const all = [...(one.role === undefined ? [] : [one.role]), ...(one.roles ?? [])].map(say).join(" and "); return all === "" ? "" : ` (${all})`; };
+  const legal = quote.approved.find((one) => one.sku === "legal_wording" && wordingProblem(one, file.wording, file.quote_hash, file.terms_hash, quote.start_on) === null);
+  const both = legal !== undefined && speaksForSpecialTerms(legal, file.wording.policy) ? `approved by ${say(legal.by)}${titles(legal)}, with the legal wording` : null;
   if (priced.approvals.length === 0) {
     // The floor and the payment terms are named only where they could have been checked.
     const more = [...(priced.margin === undefined ? [] : ["no line checked is under a margin floor"]), ...(quote.billing === undefined ? [] : ["the payment terms need no approval"])];
     L.push(`No discount is above a discount limit, ${more.map((one) => `${one}, `).join("")}and there is no special term or custom line.`);
   }
   for (const need of priced.approvals) {
-    const found = approvalFor(quote, need, file.quote_hash);
+    const found = approvalFor(quote, need, file.quote_hash, file.wording_hash, file.terms_hash, file.wording.policy);
     const who = need.approver === undefined ? "" : `; needs ${say(need.approver)}`;
     const state = (held: typeof found.held) => held !== undefined
       ? `approved by ${say(held.by)}${held.role === undefined ? "" : ` (${say(held.role)})`}${held.at === undefined ? "" : ` on ${held.at}`}${held.expires_on === undefined ? "" : `, until ${held.expires_on}`}${held.quote_hash === undefined ? " (approval not bound to this quote: it names no quote_hash)" : ", bound to this quote"}`
@@ -61,7 +66,11 @@ export function quoteReport(file: PricedFile): string {
       const what = need.basis === "special_term"
         ? `special term "${say(need.note ?? "")}" is non-standard`
         : `custom line "${say(need.note ?? need.sku)}" is not in the catalogue: approve it after a product or engineering feasibility check`;
-      L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what} (approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent 0${who}): ${state(found.held)}.`);
+      L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what} (approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent 0${need.basis === "custom_line" ? ", with `terms_hash`" : ""}${who}): ${found.held === undefined && need.basis === "special_term" && both !== null ? both : state(found.held)}.`);
+      continue;
+    }
+    if (need.basis === "upgrade_credit" || need.basis === "giveaway") {
+      L.push(`- ${say(need.year)}, ${say(need.sku)}: ${say(need.note ?? "")} (${say(need.rule)}); approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent ${need.discount_percent}, with \`terms_hash\`${who}: ${state(found.held)}.`);
       continue;
     }
     if (need.basis === "margin" || need.basis === "payment_terms") {
@@ -71,13 +80,39 @@ export function quoteReport(file: PricedFile): string {
       L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}; approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent ${need.discount_percent}${who}: ${state(found.held)}.`);
       continue;
     }
-    const what = need.basis === "net_vs_list" ? `the net is ${need.shown_percent}% below catalogue list (approve as ${need.discount_percent})` : `${need.discount_percent}% off`;
+    const what = need.basis === "net_vs_list" ? `${need.sku.startsWith(OVERAGE_PREFIX) ? `${say(need.note ?? "")}, ` : "the net is "}${need.shown_percent}% below catalogue list (approve as ${need.discount_percent})` : `${need.discount_percent}% off`;
     L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}, above the ${need.max_percent}% limit (${say(need.rule)}${who}): ${state(found.held)}.`);
   }
   if (priced.approvals.length > 0) L.push("", `Quote hash: \`${file.quote_hash}\`. Bind an approval to this exact quote by giving it as \`quote_hash\`, with \`at\` (the day it was given) and, if it lapses, \`expires_on\`. Any change to a priced line, the term, the dates, the customer or the special terms changes the hash, and a bound approval then releases nothing.`);
   if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the exact percentage in brackets: an approval holds for exactly the discount it saw. In a later year the list is the uplifted list: uplift never absorbs a discount.");
-  if (priced.approvals.some((need) => need.approver !== undefined && need.basis !== "special_term" && need.basis !== "custom_line" && need.basis !== "payment_terms")) L.push("", "Where a limit names approvers, give the approver's title as `role` on the approval (or in `by`). A title ranked below the one named releases nothing. Ranks: 1 manager, sales manager, director; 2 VP, head of sales, CRO; 3 CFO, CEO.");
+  if (priced.approvals.some((need) => need.approver !== undefined && need.basis !== "special_term" && need.basis !== "custom_line" && need.basis !== "payment_terms" && need.basis !== "upgrade_credit" && need.basis !== "giveaway")) L.push("", "Where a limit names approvers, give the approver's title as `role` on the approval (or in `by`). The whole title is matched, and one ranked below the one named releases nothing. Ranks: 1 manager, sales manager, director; 2 VP, head of sales, CRO; 3 CFO, CEO.");
   L.push("");
+  L.push("## Legal wording", "");
+  const waiting = file.approvals_pending.some((one) => one.basis === "legal_wording");
+  const { changes, template, template_approved, policy } = file.wording;
+  const fromTemplate = changes.filter((one) => one.change !== "changed").length;
+  if (changes.length === 0) L.push(`The wording is the approved template's (${say(template)}), with nothing added. It needs no approval.${legal === undefined ? "" : ` Approved by ${say(legal.by)}${titles(legal)}.`}`);
+  else {
+    const parts = [
+      ...(template_approved ? (fromTemplate === 0 ? [] : [`${fromTemplate} difference${fromTemplate === 1 ? "" : "s"} from the approved template ${say(template)}`]) : [`The template ${say(template)} is not on the approved list, so all of its wording counts`]),
+      ...(fromTemplate === changes.length ? [] : ["free text that changed after the quote was approved, which legal approves again whatever it says"]),
+    ];
+    L.push(`${parts.join("; ").replace(/^f/, "F")}: ${waiting ? `**waiting for approval** by ${policy.approver.map(say).join(" or ")}` : `approved by ${say(legal?.by ?? "")}${legal === undefined ? "" : titles(legal)}`}.`, "");
+    L.push("| Change | Where | Before | After | Why |", "| --- | --- | --- | --- | --- |");
+    for (const one of changes) L.push(`| ${one.change} | ${say(one.where)} | ${one.before === null ? "-" : say(one.before)} | ${one.after === null ? "-" : say(one.after)}${one.characters === undefined ? "" : ` (characters: ${say(one.characters.join(", "))})`} | ${one.reason === undefined ? "not the template's" : say(one.reason)} |`);
+    for (const no of file.approvals_refused.filter((one) => one.sku === "legal_wording")) L.push("", `The approval by ${say(no.by)} was refused: ${say(no.reason)}.`);
+  }
+  const { free_text } = file.wording;
+  if (free_text.length > 0) {
+    L.push("", `**${FREE_TEXT_NOTE}.** No check proves these harmless: read them before you approve or send the quote.`, "", "| Where | Text | Needs legal |", "| --- | --- | --- |");
+    for (const one of free_text) L.push(`| ${say(one.where)} | ${say(one.text)} | ${one.reason === null ? "no" : say(one.reason)} |`);
+  }
+  const facts = file.wording.facts ?? [];
+  if (facts.length > 0) {
+    L.push("", "**Names, addresses and other facts the customer will see, as typed.** They need no approval while they are what the blank asks for; read them all the same.", "", "| Where | Text |", "| --- | --- |");
+    for (const one of facts) L.push(`| ${say(one.where)} | ${say(one.text)} |`);
+  }
+  L.push("", `Wording hash: \`${file.wording_hash}\`. A legal approval is year all, sku legal\\_wording, discount_percent 0, with this \`wording_hash\` and the approver's title as \`role\`. Any change to the wording changes the hash. The commercial terms have their own: \`quote_hash\`, or \`terms_hash\` (\`${file.terms_hash}\`), which a new contact, address, tax id or PO number does not change.`, "");
   if (file.approval_turnaround !== undefined) {
     L.push("## Approval turnaround", "", `Business hours from request to decision, Monday to Friday 09:00 to 17:00 on the requester's clock; ${file.holidays_counted === undefined ? "public holidays are not taken out" : `the policy's ${file.holidays_counted} holiday${file.holidays_counted === 1 ? "" : "s"} taken out`}.`, "");
     for (const one of file.approval_turnaround) {

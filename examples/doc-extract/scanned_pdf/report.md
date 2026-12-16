@@ -13,6 +13,8 @@ Nothing was extracted. Every field below is "not assessed", not "not found".
 
 None.
 
+Every piece of body text is counted once: 0 under a known term, 0 to read above, 0 other, 0 already a field in the table, 0 table rows, 0 headings, 0 contents lines, 0 fragments with no sentence.
+
 ## Not found or not assessed
 
 - customer_name: not assessed (needs OCR: no text layer on any page)

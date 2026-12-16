@@ -4,7 +4,7 @@
 
 Title: Order Form
 
-Source: `order_form.pdf` (pdf, 2 pages, sha256 88911dc58fac).
+Source: `order_form.pdf` (pdf, 2 pages, sha256 0dcea7e3d8ec).
 Status: **ok**.
 
 ## Fields found
@@ -13,7 +13,7 @@ Status: **ok**.
 
 | Field | Value | Page | Quoted text | Confidence | Rule |
 |---|---|---|---|---|---|
-| customer_name | Northwind Analytics Ltd | 1 | Customer: Northwind Analytics Ltd | exact-label | `customer_name.label_value` |
+| customer_name | Northwind Analytics Ltd. | 1 | Customer: Northwind Analytics Ltd. | exact-label | `customer_name.label_value` |
 | order_date | 2026-03-03 | 1 | Order Date: March 3, 2026 | exact-label | `order_date.label_value` |
 | start_date | 2026-04-01 | 1 | Subscription Start Date: April 1, 2026 | exact-label | `start_date.label_value` |
 | end_date | 2029-03-31 | 1 | Subscription End Date: March 31, 2029 | exact-label | `end_date.label_value` |
@@ -52,6 +52,10 @@ Commercial obligations, and everything under a special terms heading, that match
 |---|---|---|---|
 | 2 | 2. Term and Renewal | arr | 2.1 The Subscription Term is thirty-six (36) months from the Subscription Start Date. |
 | 2 | 3. Payment | arr, billing | 3.2 Prices exclude taxes. |
+
+3 other sentences that no rule ties to price, term or billing: see `terms.other` in `fields.json`.
+
+Every piece of body text is counted once: 6 under a known term, 2 to read above, 3 other, 7 already a field in the table, 2 table rows, 5 headings, 0 contents lines, 0 fragments with no sentence.
 
 ## Not found or not assessed
 

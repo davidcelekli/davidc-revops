@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lindqvist Tools",
+  "template": "order_form",
+  "date": "2026-10-01",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Maja Lindqvist",
+      "email": "maja@example.com",
+      "title": "CEO"
+    },
+    {
+      "role": "provider",
+      "name": "Ravi Anand",
+      "email": "ravi@example.org",
+      "title": "CRO"
+    }
+  ],
+  "files": {
+    "document.md": "706d49eb4ef81ee11bf06e80e5dd59a3a807c465a49aa7184c6c23b0f2f11a78",
+    "document.html": "80a1d33f617b25bcb94ba18ad4e56bc8aa47edca33281e45199d4baab1ace207",
+    "document.pdf": "83feac875b0931dfac9321406b0d5fd54c29a1323131ede8631d5ac42b3a9507"
+  },
+  "replaced_characters": []
+}

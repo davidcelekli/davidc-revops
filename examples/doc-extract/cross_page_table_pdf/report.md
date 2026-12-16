@@ -58,6 +58,8 @@ Commercial obligations, and everything under a special terms heading, that match
 | 1 | Order Form | delivery | Schedule note 22: the services listed below are described in the product catalogue. |
 | 3 | 3. Term | arr | The Subscription Term is twelve (12) months from the Subscription Start Date. |
 
+Every piece of body text is counted once: 1 under a known term, 23 to read above, 0 other, 4 already a field in the table, 2 table rows, 4 headings, 0 contents lines, 0 fragments with no sentence.
+
 ## Not found or not assessed
 
 - order_date: not found
@@ -82,7 +84,7 @@ Commercial obligations, and everything under a special terms heading, that match
 
 | May hold | Page | Section | Quoted text |
 |---|---|---|---|
-| end_date | 1 | Order Form | Subscription Start Date: July 1, 2026 |
+| order_date, end_date | 1 | Order Form | Subscription Start Date: July 1, 2026 |
 | arr | 1 | 1. Fees | Analytics Platform (annual) \| 50 \| $60,000.00 \| $48,000.00 |
 | arr | 1 | 1. Fees | Premium Support (annual) \| 1 \| $8,000.00 \| $8,000.00 |
 

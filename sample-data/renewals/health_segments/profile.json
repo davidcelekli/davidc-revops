@@ -1,0 +1,38 @@
+{
+ "pricing": "seat",
+ "motion": "sales-led",
+ "product": "application",
+ "signals": {
+  "integrations_live": {
+   "weight": 20
+  }
+ },
+ "weights": "start",
+ "segments": {
+  "small business": {
+   "labels": [
+    "SMB",
+    "Self-serve"
+   ],
+   "segment": "smb",
+   "motion": "plg",
+   "weights": "recommended",
+   "bands": {
+    "green": 85,
+    "red": 65
+   }
+  },
+  "enterprise": {
+   "segment": "enterprise",
+   "weights": "recommended",
+   "signals": {
+    "nps": {
+     "weight": 5
+    }
+   }
+  },
+  "partner": {
+   "weights": "recommended"
+  }
+ }
+}

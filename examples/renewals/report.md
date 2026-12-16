@@ -216,6 +216,44 @@ Renewed or ended contracts, for the record; nothing here needs a notice.
 | 2026-09-30 | Kestrel | R-1011 | renewed (status column) | yes | $38,000 |
 | 2026-10-31 | Harborview | R-1008 | renewed (successor R-1108) | yes | $70,000 |
 
+## Adoption depth, contact and churn reasons
+
+### Product adoption depth
+
+Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; window 30 days. Left out: 5 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
+
+| Unit | Accounts | Bought | In active use | Depth | Median account |
+|---|---|---|---|---|---|
+| seats | 41 | 2200 | 1988 | 90.4% | 90.0% |
+
+Lowest depth:
+
+| Account | Unit | Depth | Bought | In use | Change (points) | Renewal |
+|---|---|---|---|---|---|---|
+| Pinecrest | seats | 20.0% | 20 | 4 | -10.0 | 2027-02-28 |
+| Lakemont | seats | 82.0% | 100 | 82 | -16.0 | 2027-01-31 |
+| Belley | seats | 82.5% | 40 | 33 | -17.5 | 2027-01-27 |
+| Tormere | seats | 82.5% | 40 | 33 | -5.0 | 2027-08-18 |
+| Brookvale Data | seats | 83.3% | 60 | 50 | -13.3 | 2027-03-31 |
+| Kelbrook | seats | 85.0% | 20 | 17 | -5.0 | 2026-12-13 |
+| Northgate | seats | 85.0% | 40 | 34 | -7.5 | 2027-05-31 |
+| Ostfield | seats | 85.0% | 40 | 34 | -12.5 | 2027-02-21 |
+| Tidewell | seats | 85.0% | 20 | 17 | 0.0 | 2027-01-31 |
+| Umberlane | seats | 85.0% | 20 | 17 | -15.0 | - |
+
+Limits: a login is not adoption: depth is only as good as the action that counts as active in your data; the signals file doesn't say over how many days a seat counts as used. No benchmark across companies exists.
+
+### Contact only at renewal
+
+Not assessed: needs --activity (customer meetings: account, date, type).
+
+### Churn reasons
+
+Lost renewals 2025-12-02 to 2026-12-01 (churn rows of the ARR movements): 8. Blank or catch-all reason: 87.5% (7 of 8; 95% CI 52.9-97.8%; small sample) (7 blank, 0 catch-all).
+- Churn outcome filled: not assessed: no such column
+- Avoidable or unavoidable flag filled: not assessed: no such column
+- Written explanation filled: not assessed: no such column
+
 ## Data notes
 
 Conflicting values, listed and not resolved (settle each against the signed papers):

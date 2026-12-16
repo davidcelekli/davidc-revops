@@ -95,8 +95,9 @@ class Cli(unittest.TestCase):
         self.full()
         eng = {r["opportunity_id"]: r for r in read_csv(os.path.join(self.d, "out", "deal_engagement.csv"))}
         # X1: the Jan 5 email and the ACME account-only call; the email after the close is left out
-        self.assertEqual((eng["X1"]["touchpoints"], eng["X1"]["communications"], eng["X1"]["contacts_engaged"]),
+        self.assertEqual((eng["X1"]["touchpoints"], eng["X1"]["communications"], eng["X1"]["contacts_touched"]),
                          ("2", "2", "2"))
+        self.assertEqual(eng["X1"]["contacts_engaged"], "1")      # one of the two only got something from us
         self.assertEqual((eng["X3"]["touchpoints"], eng["X3"]["communications"]), ("1", "0"))   # a webinar is a touchpoint only
         with open(os.path.join(self.d, "out", "deal_journeys_summary.json"), encoding="utf-8") as fh:
             dropped = json.load(fh)["data_checks"]["dropped"]

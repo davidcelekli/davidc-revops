@@ -26,5 +26,12 @@
   "amount_tolerance_abs": 1.0,
   "reconcile_tolerance_pct": 2.0,
   "timezone": "UTC",
+  "fiscal_year_start_month": 1,
+  "date_order": "auto",
+  "rpo_include_arrears": true,
+  "price_changes": [],
+  "price_change_months": 2,
+  "price_change_min_accounts": 30,
+  "price_change_min_events": 5,
   "bookings_basis": "as in the deals file"
 }

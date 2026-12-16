@@ -40,8 +40,8 @@ class FiscalQuarters(unittest.TestCase):
 
     def test_february_start(self):
         # FY starting Feb is named for the year it ends in: Nov 2026 - Jan 2027 is FY2027 Q4
-        self.assertEqual(m.fiscal_quarter(D(2026, 12, 15), 2), ("2027-Q4", D(2026, 11, 1), D(2027, 1, 31)))
-        self.assertEqual(m.fiscal_quarter(D(2026, 2, 1), 2), ("2027-Q1", D(2026, 2, 1), D(2026, 4, 30)))
+        self.assertEqual(m.fiscal_quarter(D(2026, 12, 15), 2), ("FY2027-Q4", D(2026, 11, 1), D(2027, 1, 31)))
+        self.assertEqual(m.fiscal_quarter(D(2026, 2, 1), 2), ("FY2027-Q1", D(2026, 2, 1), D(2026, 4, 30)))
 
     def test_every_start_month(self):
         for fy in range(1, 13):
@@ -434,10 +434,10 @@ class EdgeCases(unittest.TestCase):
                 report = fh.read()
             with open(os.path.join(out, "pipeline_summary.json")) as fh:
                 s = json.load(fh)
-            self.assertIn("Mixed day-first and month-first", report)
+            self.assertIn("some dates are written day first", report)
             self.assertIn("1 deals have a status", report)
             self.assertEqual(s["hygiene"]["duplicate_ids"], 1)
-            self.assertEqual(s["current_quarter"], "2027-Q1")      # Feb fiscal year from the config
+            self.assertEqual(s["current_quarter"], "FY2027-Q1")      # Feb fiscal year from the config
             self.assertEqual(s["config"]["push_days"], 10)
             self.assertIsNone(s["forecast"]["current"]["point"])
             self.assertNotIn("None", report)
@@ -852,7 +852,7 @@ class ReviewParsing(unittest.TestCase):
             rc, s, report, out = run_case(tmp, deals)
         self.assertEqual(rc, 0, out)
         self.assertIn("opportunities", s["mixed_date_formats"])
-        self.assertIn("Mixed day-first and month-first", report)
+        self.assertIn("some dates are written day first", report)
 
     def test_ambiguous_decimals_fail(self):
         for v in ("€1.200,50", "1.200,50", "1 200,00 €", "1,20", "1.2k"):

@@ -44,6 +44,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import date_order as dates_rule  # noqa: E402
 import revops_labels as rl  # noqa: E402
 
 ALIASES = {
@@ -638,7 +639,7 @@ DATE_COLUMNS = {"opportunity": ["close_date", "created_date", "last_activity", "
 
 def parse_date(v, order="mdy"):
     """ISO (with or without time), numeric day/month/year in the given order, or text like 'Mar 10, 2026'."""
-    if v is None:
+    if v is None or isinstance(v, Unread):
         return None
     s = str(v).strip()
     if not s:
@@ -668,43 +669,57 @@ def date(v):
     return parse_date(v)
 
 
-def date_style(values):
-    """Decide day-first or month-first for a column of numeric dates. Returns (order, mixed)."""
-    dmy = mdy = 0
-    for v in values:
-        m = NUMERIC_DATE.match(str(v).strip().split(" ")[0])
-        if m:
-            a, b = int(m.group(1)), int(m.group(2))
-            dmy += a > 12
-            mdy += b > 12
-    return ("dmy" if dmy > mdy else "mdy"), bool(dmy and mdy)
+class Unread(str):
+    """A date cell that can't be read in its file's day/month order: kept as written, never read again."""
 
 
-def prepare_dates(rows, kind):
+def prepare_dates(rows, kind, stated="auto", others=None):
     """Rewrite each date column to ISO in place. Day/month order is decided once per file from every date
-    column together. Values that can't be read are kept as-is and listed in rec['_unreadable_values'].
-    Returns per-column stats (parsed, failed) plus '_file': the order used and whether evidence was mixed."""
+    column together, else from the run's other files (the rule is in date_order.py). Values that can't be read are kept
+    as-is and listed in rec['_unreadable_values']. When nothing settles the order and more than 5% of the rows have a date
+    with two readings, none of the file's numeric dates are used ("withhold").
+    Returns per-column stats (parsed, failed) plus '_file': the order used, whether evidence was mixed, the check."""
     stats = {}
     cols = [c for c in DATE_COLUMNS.get(kind, []) if any(r.get(c) for r in rows)]
-    order, mixed = date_style([r[c] for r in rows for c in cols if r.get(c)])
-    other = "mdy" if order == "dmy" else "dmy"
+    check = dates_rule.check(rows, cols, kind.replace("_", " "), stated, others=others)
+    undecided = check["withhold"] and check["basis"] == "undecided"
+    order = None if undecided else check["order"]
+    if not undecided:
+        dates_rule.settle(rows, check)
+    held = cols if undecided else check["columns_withheld"]     # an order that was set can fit one column and not another
     for col in cols:
         ok = bad = 0
         for r in rows:
             if not r.get(col):
                 continue
-            # with mixed evidence, a date that can only be read one way (25/12) is read that way
-            d = parse_date(r[col], order) or (parse_date(r[col], other) if mixed else None)
+            v = str(r[col]).strip()
+            if dates_rule.NUMERIC.match(v):
+                d = dates_rule.reading(v, order)
+                if col in held:
+                    d = d or dates_rule.reading(v, None)
+                    r[col] = Unread(r[col])
+                    if d or dates_rule.two_ways(v):      # a real date, so no format issue
+                        continue
+            else:
+                d = parse_date(v)
             if d:
                 r[col] = d.isoformat()
                 ok += 1
             else:
                 r.setdefault("_unreadable_values", []).append((col, r[col]))
+                r[col] = Unread(r[col])
                 bad += 1
         stats[col] = {"parsed": ok, "failed": bad, "order": order}
     if cols:
-        stats["_file"] = {"order": order, "mixed": mixed}
+        stats["_file"] = {"order": order, "mixed": bool(check["day_votes"] and check["month_votes"]), "check": check,
+                          "held": held}
     return stats
+
+
+def says_won(text):
+    """A stage or status that ends in won ("Closed Won", "closedwon"), but not "Closed - Not Won", "closednotwon" or "Unwon"."""
+    t = " ".join(re.sub(r"[^a-z]+", " ", (text or "").lower()).split())
+    return t.endswith("won") and not re.search(r"\b((closed)?(not|un)|not |never |no )won$", t)
 
 
 def outcome(o, settings):
@@ -712,26 +727,25 @@ def outcome(o, settings):
     s = (o.get("stage") or "").strip().lower()
     if s in STAGE_VALUES:
         return STAGE_VALUES[s], "your stage_values"
-    key = re.sub(r"[^a-z]", "", s)
     st = settings.get(s)
     if st and (st.get("is_closed") or "") != "":
         if not closed_flag(st["is_closed"]):
             return "open", "stage settings"
-        won = truthy(st.get("is_won")) if (st.get("is_won") or "") != "" else key.endswith("won")
+        won = truthy(st.get("is_won")) if (st.get("is_won") or "") != "" else says_won(s)
         return ("won" if won else "lost"), "stage settings"
     if o.get("is_won") and truthy(o["is_won"]):
         return "won", "won flag"
     if o.get("is_closed"):
         if not closed_flag(o["is_closed"]):
             return "open", "closed flag"
-        return ("won" if key.endswith("won") else "lost"), "closed flag"
+        return ("won" if says_won(s) else "lost"), "closed flag"
     for v, src in ((o.get("status"), "status column"), (o.get("stage"), "stage name")):
         k = re.sub(r"[^a-z]", "", (v or "").lower())
         if not k:
             continue
-        if k.endswith("won") or k in ("won", "booked", "closedwon"):
+        if says_won(v) or k == "booked":
             return "won", src
-        if "lost" in k or k in ("closed", "dead", "disqualified"):
+        if "lost" in k or k.endswith("won") or k in ("closed", "dead", "disqualified"):
             return "lost", src
         if src == "status column" and k in ("open", "active", "inprogress", "pipeline"):
             return "open", src
@@ -1031,7 +1045,12 @@ class Audit:
         self.accounts = data.get("account") or []
         self.contacts = data.get("contact") or []
         self.cols = {k: columns(v, k) for k, v in data.items() if v is not None}
-        self.date_stats = {k: prepare_dates(v, k) for k, v in data.items() if v}
+        others = dates_rule.agreed({k: [{c: r.get(c) for c in DATE_COLUMNS.get(k, [])} for r in v] for k, v in data.items() if v})
+        self.date_stats = {k: prepare_dates(v, k, self.cfg.get("date_order") or "auto", others) for k, v in data.items() if v}
+        self.no_dates = [k for k, s in self.date_stats.items() if s.get("_file", {}).get("check", {}).get("withhold")]
+        for k in self.no_dates:         # what rests on these dates is "not assessed", with the reason, not a small number
+            self.cols[k] = self.cols[k] - set(self.date_stats[k]["_file"]["held"] if self.date_stats[k]["_file"]["check"]["basis"] == "stated"
+                                              else DATE_COLUMNS[k])
         self.acc_by_id = {a["id"]: a for a in self.accounts if a.get("id")}
         # an ID that appears twice can't be merged or rolled back by ID: those records stay out of merge groups
         self.dup_ids = {k: {i for i, n in Counter(r.get("id") for r in rows if r.get("id")).items() if n > 1}
@@ -1079,6 +1098,10 @@ class Audit:
 
     def skip(self, check, reason):
         if check not in self.assessed:
+            if self.no_dates and re.search(r"\bdate|activity|last.modified|push", reason):
+                reason = (f"the day/month order of the dates in the {', '.join(k.replace('_', ' ') for k in self.no_dates)} "
+                          "export " + ("doesn't fit the order set in the config" if self.date_stats[self.no_dates[0]]["_file"]["check"]["basis"]
+                                       == "stated" else "can't be decided"))
             self.not_assessed.setdefault(check, reason)
 
     def has(self, kind, col):
@@ -1739,6 +1762,22 @@ class Audit:
                 out[st] = (v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (q - lo), len(v))
         return out
 
+    def stage_entry_from_history(self):
+        """{deal id: date it entered its latest stage} from the stage-history export, only when that stage is the one on
+        the opportunity row and the visit has no exit date: otherwise the two files disagree and neither date is used."""
+        now = {o["id"]: (o.get("stage") or "").strip().lower() for o in self.open_opps if o.get("id")}
+        visits = defaultdict(list)
+        for r in self.d.get("stage_history") or []:
+            en = date(r.get("entered"))
+            if r.get("opportunity_id") in now and en and en <= self.as_of:
+                visits[r["opportunity_id"]].append((en, (r.get("stage") or "").strip().lower(), bool(r.get("exited"))))
+        out = {}
+        for oid, v in visits.items():
+            last = max(x[0] for x in v)
+            if now[oid] and (last, now[oid], False) in v:
+                out[oid] = last
+        return out
+
     def check_timeliness(self):
         if self.has("opportunity", "close_date"):
             self.ran("past_close_date", ["opportunity"])
@@ -1754,14 +1793,18 @@ class Audit:
         if act_col == "last_modified":
             self.notes.append("No last-activity column, so staleness uses last modified date. Edits that aren't "
                               "sales activity (imports, automation) can hide stale deals.")
-        med = {}
-        if self.has("opportunity", "stage_entered"):
-            days = defaultdict(list)
+        med, hist = {}, self.d.get("stage_history") is not None
+        entry = {"opportunity row": 0, "stage history": 0, "neither": 0}
+        if self.has("opportunity", "stage_entered") or hist:
+            days, from_hist = defaultdict(list), self.stage_entry_from_history()
             for o in self.open_opps:
                 se = date(o.get("stage_entered"))
+                src = "opportunity row" if se else "stage history" if o.get("id") in from_hist else "neither"
+                entry[src] += 1
+                se = se or from_hist.get(o.get("id"))
                 if se:
-                    o["_dis"] = (self.as_of - se).days
-                    days[(o.get("stage") or "").lower()].append(o["_dis"])
+                    o["_dis"], o["_dis_from"] = (self.as_of - se).days, src
+                    days[(o.get("stage") or "").strip().lower()].append(o["_dis"])
             med = {s: statistics.median(v) for s, v in days.items() if len(v) >= self.cfg["min_deals_for_stage_median"]}
         won_med, won_n, won_lim = None, 0, None
         if self.has("opportunity", "created_date") and self.has("opportunity", "close_date"):
@@ -1776,7 +1819,12 @@ class Audit:
                 self.notes.append(f"Only {won_n} won deals have created and close dates (under "
                                   f"{self.cfg['min_won_for_age']}), so open deals weren't aged against won deals.")
         stage_p = self.won_stage_times()
-        hist = self.d.get("stage_history") is not None
+        if hist and self.open_opps:
+            n = len(self.open_opps)
+            self.notes.append(f"Time in the current stage: the entry date comes from the opportunity export for {entry['opportunity row']} "
+                              f"of {n} open deals and from the stage history for {entry['stage history']}."
+                              + (f" {entry['neither']} have no entry date in either file (or the files name different stages), "
+                                 "so their time in stage wasn't checked." if entry["neither"] else ""))
         if not hist and med is not None and any(o.get("_dis") is not None for o in self.open_opps):
             self.notes.append(f"No stage history export, so time in stage wasn't compared with the "
                               f"{self.cfg['won_stage_percentile']:g}th percentile of won deals' time in that stage "
@@ -1793,6 +1841,8 @@ class Audit:
                         "median_days": won_med, "days": won_lim, "won_deals": won_n,
                         "stage_percentile": self.cfg["won_stage_percentile"], "stage_history": hist,
                         "stage_days": {s: v[0] for s, v in sorted(stage_p.items())}}
+        if hist:  # only with the export, so a run without one gives the same summary as before
+            self.won_age["stage_entry_from"] = entry
         if act_col or med or won_lim is not None or stage_p:
             self.ran("stale_deal", ["opportunity"])
             for o in self.open_opps:
@@ -1801,15 +1851,16 @@ class Audit:
                 unreadable = act_col and o.get(act_col) and last is None   # reported as a format problem
                 if act_col and not unreadable and (last is None or (self.as_of - last).days >= self.cfg["stale_days"]):
                     why.append(f"no activity for {(self.as_of - last).days} days" if last else "no activity recorded")
-                st = (o.get("stage") or "").lower()
+                st = (o.get("stage") or "").strip().lower()
                 m = med.get(st)
+                by_hist = " (entry date from the stage history)" if o.get("_dis_from") == "stage history" else ""
                 if m and o.get("_dis") is not None and o["_dis"] >= self.cfg["stage_median_multiple"] * m:
                     why.append(f"aged: {o['_dis']} days in stage, at or over {self.cfg['stage_median_multiple']:g}x "
-                               f"the stage median of {m:g} days")
+                               f"the stage median of {m:g} days{by_hist}")
                 sp = stage_p.get(st)
                 if sp and o.get("_dis") is not None and o["_dis"] > sp[0]:
                     why.append(f"aged: {o['_dis']} days in stage, past the {self.cfg['won_stage_percentile']:g}th "
-                               f"percentile of won deals' time in {o.get('stage')} ({sp[0]:g} days, {sp[1]} won deals)")
+                               f"percentile of won deals' time in {o.get('stage')} ({sp[0]:g} days, {sp[1]} won deals){by_hist}")
                 cr = date(o.get("created_date"))
                 if won_lim is not None and cr and (self.as_of - cr).days > won_lim:
                     why.append(f"aged: open {(self.as_of - cr).days} days, over "
@@ -2578,6 +2629,7 @@ class Audit:
 
     def check_dates(self):
         any_dates = False
+        self.date_notes = []
         if self.has("opportunity", "amount"):
             any_dates = True
             self.ran("unreadable_value", ["opportunity"])
@@ -2604,19 +2656,22 @@ class Audit:
                              f"{col} '{v}' can't be read as a date (a format problem, not a missing value)", key=col)
             f = stats.get("_file")
             if f and f["mixed"]:
-                way = "day-first" if f["order"] == "dmy" else "month-first"
+                way = {"dmy": "were read day-first", "mdy": "were read month-first"}.get(f["order"], "were left unread")
                 self.add(f"{kind}.dates", "field", "unreadable_value", "medium", 0, "",
                          f"the {kind} export mixes day-first and month-first dates; dates like 03/04 are ambiguous "
-                         f"and were read {way}")
-                self.notes.append(f"The {kind} export mixes day-first and month-first dates across its date "
-                                  f"columns. Dates that can only be read one way (25/12) were read that way; "
-                                  f"ambiguous ones (03/04) were read {way}. Check them.")
+                         f"and {way}")
+                self.date_notes.append(f"The {kind} export mixes day-first and month-first dates. " + f["check"]["note"]
+                                       + (" No numeric date of this export was used, so what rests on them is not assessed."
+                                          if f["check"]["withhold"] and f["check"]["basis"] == "undecided" else ""))
+            elif f and f["check"]["note"] and (f["check"]["dates_affected"] or f["check"]["withhold"]):
+                self.date_notes.append(f"The {kind} export's dates: " + f["check"]["note"])
             for col, s in sorted(stats.items()):
                 if col == "_file":
                     continue
                 if s["failed"]:
                     self.notes.append(f"{kind} {col}: {s['failed']} of {s['parsed'] + s['failed']} values couldn't be "
                                       "read as dates.")
+        self.notes[:0] = self.date_notes       # the first thing to settle
         if not any_dates:
             self.skip("unreadable_value", "no date or amount columns found")
 
@@ -3777,6 +3832,8 @@ def load_config(path):
         if mo not in ("", "plg", "hybrid", "sales-led"):
             raise ValueError("motion must be plg, hybrid, sales-led or blank (detected from contact sources)")
         cfg["motion"] = mo
+        if dates_rule.problem(cfg.get("date_order")):
+            raise ValueError(dates_rule.problem(cfg["date_order"]))
         seg = str(cfg.get("segment") or "").strip().lower()
         if seg and seg not in SEGMENT_MAX_STAGES:
             raise ValueError("segment must be one of " + ", ".join(SEGMENT_MAX_STAGES))
@@ -3794,6 +3851,12 @@ SIGNUP_SOURCE = re.compile(r"\b(?:sign(?:ed)?[\s_-]?ups?|signups?|self[\s_-]?ser
 
 CLOSED_STAGE = re.compile(r"\b(closed|signed|booked|cancel+ed|dead|churned|disqualified|rejected|executed|"
                           r"won|lost|no decision|unqualified)\b")
+
+
+# Usual words for a deal still being worked. Any other word that reads as open is put to the person in --prep.
+OPEN_WORDS = re.compile(r"(?<![a-z])(?:open|active|progress|pipeline|\bnew\b|lead|prospect|qualif|discover|demo|meeting|contact|need|scop|"
+                        r"evaluat|trial|pilot|\bpoc\b|proof|propos|quot|present|negotiat|commit|contract|legal|procure|review|"
+                        r"verbal|decision|solution|validat|best case|upside|develop|appointment|stage ?\d)", re.I)
 
 
 def prep(a, kinds):
@@ -3829,10 +3892,17 @@ def prep(a, kinds):
                 mine[v] = "lost" if re.search(r"cancel|dead|churn|disqual|reject|lost|no decision|unqualified",
                                               v.lower()) else "won"
                 confirm.append(f"stage '{v}' would be assumed open; proposed {mine[v]}")
+            elif why.startswith("assumed") and not OPEN_WORDS.search(v):
+                confirm.append(f"stage '{v}' ({n} deals) is not a word the audit knows and is read as open: is it open, won or "
+                               "lost? (stage_values)")
         if mine or STAGE_VALUES:
             proposal["stage_values"] = {**STAGE_VALUES, **mine}
         sections.append(("Stages", ["How each stage reads. Open deals get the pipeline checks (next step, "
                                     "close date, stale); closed ones don't.", "", *lines]))
+    for v, n in (prof["opportunity"]["values"].get("status") or {}).items():
+        if outcome({"status": v}, {})[1].startswith("assumed") and not OPEN_WORDS.search(v) and v not in stages:
+            confirm.append(f"status '{v}' ({n} deals) is not a word the audit knows, so the stage decides and else the deal "
+                           "is read as open: what does it mean?")
     result = rl.write_prep(a.out, "revops-crm-data-audit", prof, proposal, confirm, sections)
     print(json.dumps(result, indent=1))
     return 0
@@ -3911,11 +3981,14 @@ def main(argv=None):
     else:
         ds = []
         cols = ("last_modified", "last_activity", "created_date")
-        order, mixed = date_style([o.get(c) for o in opps for c in DATE_COLUMNS["opportunity"] if o.get(c)])
-        other = "mdy" if order == "dmy" else "dmy"
+        seen = {k: [{c: r.get(c) for c in DATE_COLUMNS.get(k, [])} for r in v] for k, v in data.items() if v}   # copies
+        check = dates_rule.check(seen["opportunity"], DATE_COLUMNS["opportunity"], "opportunity", cfg.get("date_order") or "auto",
+                                 others=dates_rule.agreed(seen))
+        dates_rule.settle(seen["opportunity"], check)
+        order = None if check["withhold"] else check["order"]
         for c in cols:
-            ds += [d for d in (parse_date(o.get(c), order) or (parse_date(o.get(c), other) if mixed else None)
-                               for o in opps) if d]
+            ds += [d for d in (dates_rule.reading(o.get(c), order) if dates_rule.NUMERIC.match(str(o.get(c) or "").strip())
+                               else parse_date(o.get(c)) for o in seen["opportunity"]) if d]
         as_of = max(ds) if ds else dt.date.today()
         as_of_source = "latest date in the export; pass --as-of to set it"
 

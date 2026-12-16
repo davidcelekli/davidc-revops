@@ -1,7 +1,7 @@
 /**
  * verify.ts --doc <out dir> --claims claims.json
  * For each claim (value, page, quote), checks the quote is on that page (whitespace, case, quote and dash
- * variants ignored) and the value is in the quote. Writes verification.json next to the document.
+ * variants ignored), the value is in the quote, and the page's sentence states the claimed field. Writes verification.json next to the document.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -34,7 +34,7 @@ runCli(async () => {
   }
   const results = verifyClaims(doc, claims, schema);
   const passed = results.filter((r) => r.pass).length;
-  const report = { document: doc.source.name, claims: results.length, passed, failed: results.length - passed, all_pass: passed === results.length, results };
+  const report = { document: doc.source.name, claims: results.length, passed, failed: results.length - passed, not_confirmed: results.filter((r) => r.result === "value_found_field_not_confirmed").length, all_pass: passed === results.length, results };
   writeFileSync(join(dir, "verification.json"), `${JSON.stringify(report, null, 1)}\n`);
-  emit({ ...report, file: "verification.json", rule: "Report only values whose claim passed." });
+  emit({ ...report, file: "verification.json", rule: "Report only values whose claim passed. A pass proves the words and the value on that page, not that no other clause changes them. For value_found_field_not_confirmed, read the sentence." });
 });

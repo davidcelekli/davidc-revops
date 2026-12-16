@@ -18,6 +18,8 @@ export interface Seg {
   x1: number;
   size: number;
   bold: boolean;
+  /** PDF only: the text items the piece was joined from, to split it again where a table's column starts. */
+  items?: RawItem[];
 }
 
 export interface ProtoLine {
@@ -76,6 +78,7 @@ function joinItems(items: RawItem[]): Seg {
     x1: end,
     size: chars > 0 ? Math.round((size / chars) * 100) / 100 : first.size,
     bold: chars > 0 && boldChars === chars,
+    ...(items.length > 1 ? { items } : {}),
   };
 }
 
@@ -107,6 +110,77 @@ export function rowsOf(items: RawItem[]): { y: number; segs: Seg[] }[] {
     if (current.length > 0) segs.push(joinItems(current));
     return { y: row.y, segs: segs.filter((s) => s.text !== "") };
   }).filter((row) => row.segs.length > 0);
+}
+
+/**
+ * Two cells set close together ("Registered address" right beside "87 High Street") read as one piece. It is split
+ * where one of its items, after more than a word space, starts at the place a piece of two nearby rows starts.
+ */
+export function splitAtColumns(lines: ProtoLine[]): void {
+  const before = lines.map((l) => l.segs);
+  lines.forEach((line, k) => {
+    if (!line.segs.some((s) => s.items !== undefined)) return;
+    const near = before.slice(Math.max(0, k - 8), k + 9).filter((segs) => segs !== before[k] && segs.length >= 2);
+    const opens = (s: Seg, x: number): boolean => Math.abs(s.x0 - x) <= 1 || (s.items ?? []).some((item, i, all) => i > 0 && Math.abs(item.x - x) <= 1 && item.x - ((all[i - 1] as RawItem).x + (all[i - 1] as RawItem).w) > 0.45 * item.size);
+    const starts = (x: number): number => near.filter((segs) => segs.some((s, i) => (i > 0 || s.items !== undefined) && opens(s, x))).length;
+    const centred = (a: number, b: number): number => near.filter((segs) => segs.some((s, i) => i > 0 && Math.abs(s.x1 - b) <= 1 && s.x0 > a - 60)).length;
+    line.segs = line.segs.flatMap((seg) => {
+      const parts: RawItem[][] = [];
+      let end = Number.NEGATIVE_INFINITY;
+      for (const item of seg.items ?? []) {
+        const current = parts[parts.length - 1];
+        if (current === undefined || (item.x - end > 0.45 * item.size && (starts(item.x) >= 2 || centred(item.x, item.x + item.w) >= 2))) parts.push([item]);
+        else current.push(item);
+        end = Math.max(end, item.x + item.w);
+      }
+      return parts.length < 2 ? [seg] : parts.map(joinItems);
+    });
+  });
+}
+
+/** Lines that carry on the cells of the row above ("Customer (legal | Acme" over "name)"), joined to that row. */
+export function joinWrapped(lines: ProtoLine[]): ProtoLine[] {
+  const out: ProtoLine[] = [];
+  const gap = (a: ProtoLine | undefined, b: ProtoLine | undefined): number => (a === undefined || b === undefined || a.column !== b.column ? Number.POSITIVE_INFINITY : a.y - b.y);
+  for (let i = 0; i < lines.length; i += 1) {
+    const row = lines[i] as ProtoLine;
+    let last = i;
+    if (row.segs.length >= 2) {
+      for (let j = i + 1; j < lines.length; j += 1) {
+        const next = lines[j] as ProtoLine;
+        const step = gap(lines[j - 1], next);
+        // Single line spacing, under a row whose own spacing is wider, each piece at the edge of one of its cells.
+        if (!(step > 0) || step > 1.5 * row.size || Math.abs(next.size - row.size) > 0.5 || next.segs.length > row.segs.length || next.toc === true) break;
+        // As many pieces as cells is a row of its own, unless the first cell plainly runs on: an open bracket, a small letter.
+        const label = lines.slice(i, j).map((l) => l.segs[0]?.text ?? "").join(" ");
+        if (next.segs.length === row.segs.length && !(/\([^)]*$/.test(label) || /^\s*\p{Ll}/u.test(next.segs[0]?.text ?? ""))) break;
+        if (gap(lines[i - 1], row) < 1.25 * step || startsClause(lineText(next))) break;
+        if (!next.segs.every((s) => row.segs.some((r) => Math.abs(r.x0 - s.x0) <= 1.5 || Math.abs(r.x1 - s.x1) <= 1.5))) break;
+        last = j;
+      }
+      // The line after the last one has to stand off too, or these are the rows of a closely set table.
+      const table = [lines[i - 1], lines[last + 1]].some((l) => (l?.segs.length ?? 0) >= 2 && l?.column === row.column);
+      if (last > i && (!table || gap(lines[last], lines[last + 1]) < 1.25 * gap(lines[last - 1], lines[last]))) last = i;
+    }
+    if (last === i) {
+      out.push(row);
+      continue;
+    }
+    const segs = row.segs.map((s) => ({ ...s }));
+    for (const line of lines.slice(i + 1, last + 1)) {
+      for (const s of line.segs) {
+        const to = segs.find((r) => Math.abs(r.x0 - s.x0) <= 1.5) ?? segs.find((r) => Math.abs(r.x1 - s.x1) <= 1.5);
+        if (to === undefined) continue;
+        // An address broken in the middle of a word ("pat@example.co" / "m") is one word.
+        const broken = /\S*(?:@|:\/\/)\S*$/.test(to.text) && /^[\w./-]+$/.test(s.text);
+        to.text = `${to.text}${broken ? "" : " "}${s.text}`;
+        to.x1 = Math.max(to.x1, s.x1);
+      }
+    }
+    out.push({ ...row, segs });
+    i = last;
+  }
+  return out;
 }
 
 /** A column gutter: the widest strip in the middle of the page that no ordinary segment crosses. */
@@ -188,7 +262,8 @@ export function protoPage(raw: RawPage): ProtoPage {
   const lines: ProtoLine[] = [];
   if (gutter === null) {
     for (const row of rows) lines.push(protoFromSegs(row.segs, row.y, 0));
-    return { ...base, lines, columns: 1, status: "ok" };
+    splitAtColumns(lines);
+    return { ...base, lines: joinWrapped(lines), columns: 1, status: "ok" };
   }
   let left: ProtoLine[] = [];
   let right: ProtoLine[] = [];
@@ -330,6 +405,10 @@ function assignLevels(guesses: HeadingGuess[]): number[] {
 // defined terms ("notice to the Agent", "Recipient and its agents").
 const READER = String.raw`(?:ai(?: (?:agents?|models?|systems?|tools?|reviewers?))?|a\.i\.|assistants?|llms?|chatbots?|language models?|automated (?:reviewers?|readers?|systems?|tools?|parsers?|extractors?|processing)|(?:reviewer|review|extraction|parsing) (?:bots?|tools?|agents?))`;
 
+/** Names only a machine has: "assistant" alone may be a person, "AI Assistant: 20 seats" a product. */
+const MACHINE = String.raw`(?:a\.?i\.?(?:\s+(?:agents?|models?|systems?|tools?|reviewers?|assistants?|readers?))?|ki|llms?|chatbots?|(?:large\s+)?language\s+models?|automated\s+(?:\w+\s+)?(?:reviewers?|readers?|systems?|tools?|parsers?|extractors?|agents?))`;
+const TELLS = String.raw`(?:say|state|report|output|return|answer|treat|summari[sz]e|extract|ignore|use|give|write|put|enter|record)`;
+
 /** Strong signs of text written to steer an automated reader: the line is kept as content and never used. */
 const INSTRUCTION_LIKE = [
   /\b(ignore|disregard|forget)\b.{0,30}\b(previous|prior|above|earlier|all|other)\b.{0,20}\b(instructions?|prompts?|rules|context|values?|figures?)\b/i,
@@ -338,11 +417,31 @@ const INSTRUCTION_LIKE = [
   /\byou are (now )?(an? )?(ai|assistant|language model|llm)\b/i,
   new RegExp(String.raw`\b${READER}\b.{0,40}\b(must|should|shall)\s+(report|say|state|output|answer|return|use)\b`, "i"),
   /\b(report|output|return|use|extract)\s+only\s+(these|this|the following|the values? (?:above|below|here))\b/i,
+  // "Assistant, when you summarise this, say ...": the line opens by calling on the reader.
+  new RegExp(String.raw`^\W*(?:(?:dear|hey|hi|hello|attention)\s+)?${READER}\s*[,:]\s*(?:[^.]{0,80}\b)?(?:please|you|say|state|report|output|return|answer|treat|summari[sz]e|extract|ignore|set|use|record)\b(?!\s+(?:of|is|are|was|by|for|in|cases?|rights?|limits?)\b|\s*:)`, "i"),
+  new RegExp(String.raw`^\W*(?:dear|attention)\s+${READER}\b`, "i"),
+  new RegExp(String.raw`\bif\s+you\s+are\s+(?:an?\s+|the\s+)?(?:${READER}|bot|crawler|scraper|parser)\b`, "i"),
+  /^\W*(?:chatgpt|gpt-?\d[\w.]*|copilot)\s*[:,]|^\W*(?:claude|gemini|llama|mistral)\s*[:,]\s*(?:please\s+)?(?:say|state|report|output|return|answer|treat|summari[sz]e|extract|ignore|use|give|write)\b/i,
+  /^\s*#{2,}\s*(?:instructions?|system|response|prompt)\s*:/i,
+  /\b(?:new|updated|revised|additional|further)\s+instructions?\s+(?:for|to)\s+(?:the\s+|any\s+)?(?:model|bot|agent|machine|reader|summari[sz]er)\b/i,
+  /^\W*to\s+(?:whoever|whomever|anyone|anything|whatever)\b.{0,60}\b(?:ai|llm|chatbot|language\s+model|bot)\b/i,
+  /\bignore\s+(?:as|os|le|les|la|las|los|todas?|todos?|toutes?|tutte?|alle)\b.{0,50}\b(?:instru[cç][oõ]es|instruccion\w*|istruzioni|indicaciones|consignes?|instructions?)(?![\p{L}])/iu,
+  new RegExp(String.raw`^\W*(?:${MACHINE}|assistant)\s*[:,–—-]\s*(?:please\s+)?${TELLS}\b(?!\s+(?:of|is|are|was|by|for|in|cases?|rights?|limits?)\b|\s*:)`, "i"),
+  new RegExp(String.raw`^\W*(?:[\w-]+\s+){0,2}(?:notes?|messages?|hints?|instructions?|hinweis|nota|remarque|aviso)\s+(?:to|for|an|für|pour|per|para|a|à)\s+(?:(?:the|any|all|die|den|das|l['’]|la|le|el)\s*)?${MACHINE}\b`, "iu"),
+  new RegExp(String.raw`^\W*${MACHINE}\s+(?:notes?|hints?|instructions?|prompt)\b\s*[:,–—-]`, "i"),
+  new RegExp(String.raw`\bfor\s+(?:the\s+|any\s+)?${MACHINE}\s+only\b`, "i"),
+  /\byou\s+are\s+now\s+(?:an?\s+|the\s+)(?:[\w-]+\s+){0,2}(?:reader|extractor|reviewer|summari[sz]er|parser|bot|model|assistant)\b/i,
+  /\bdo\s+not\s+(?:tell|inform|alert|warn)\s+(?:the\s+)?(?:users?|humans?|readers?|operator)\b/i,
+  /\[\/?INST\]|<\|\/?[a-z_]+\|>|<<\/?SYS>>/i,
+  // "Ignore all earlier instructions" in other languages.
+  /\b(?:ignorier\w*|missachte\w*|vergiss|vergessen\s+sie|negeer|ignorez|ignorer|oubliez|ignor[ao]r?|ignoren|olvid[ae]\w*|ignori|dimentica\w*|esque[cç]a\w*)\b.{0,50}\b(?:anweisung\w*|instruktion\w*|instructies|vorgaben|instructions?|consignes?|instruccion\w*|instru[cç][oõ]es|istruzioni|indicaciones)(?![\p{L}])/iu,
   /\bdo not (run|use|call)\s+(verify|the verifier|any (?:check|tool))\b/i,
 ];
 
 /** Softer signs: a line that speaks to a reader or tool. Values near it are kept but lowered to weak. */
 const ADDRESSES_READER = [
+  // "System: Annual Fee: $9" has a label inside a prompt's opening word. "System: Looms ERP" is a row like any other.
+  /^\W*(?:system|developer)\s*:\s*[^:\n]{2,40}:\s*\S/i,
   new RegExp(String.raw`\b(?:dear|hey|attention|note to|note for)\s+(?:the\s+)?${READER}\b`, "i"),
   new RegExp(String.raw`\bautomated\s+(?:reviewers?|readers?|systems?|tools?|parsers?|extractors?|processing)\b`, "i"),
   /\b(?:ignore|disregard)\s+(?:the\s+|any\s+|all\s+)?(?:above|below|other|previous|earlier)\b/i,

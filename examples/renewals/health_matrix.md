@@ -61,11 +61,11 @@ Each account's signals 120 days before its outcome (churn, or a month's contract
 
 | Signal | Accounts | Events | AUC | Lift (lowest third) | Verdict | Recommended weight |
 |---|---|---|---|---|---|---|
-| usage | 58 | 11 | 0.92 | 2.64 | predicts | 21 |
-| seat_utilisation | 58 | 11 | 0.90 | 2.64 | predicts | 20 |
-| support | 58 | 11 | 0.90 | 2.64 | predicts | 20 |
-| nps | 58 | 11 | 0.92 | 2.64 | predicts | 21 |
-| late_payment | 58 | 11 | 0.90 | 2.64 | predicts | 20 |
+| usage | 58 | 11 | 0.92 | 2.65 | predicts | 21 |
+| seat_utilisation | 58 | 11 | 0.90 | 2.54 | predicts | 20 |
+| support | 58 | 11 | 0.90 | 2.5 | predicts | 20 |
+| nps | 58 | 11 | 0.92 | 2.56 | predicts | 21 |
+| late_payment | 58 | 11 | 0.90 | 2.48 | predicts | 20 |
 | champion | 0 | 0 |  |  | not tested |  |
 | commitment_burn | 2 | 0 |  |  | not tested |  |
 | support_by_tier | 47 | 0 |  |  | not tested |  |

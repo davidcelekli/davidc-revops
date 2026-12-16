@@ -33,8 +33,8 @@ PACK = {"catch_all_flag", "outcome_flag", "concentration_flag", "detail_missing_
         "stage_mismatch_flag", "catch_all_categories", "min_quality_losses", "competitor_min_n",
         "competitor_fill_ratio", "fill_min_n", "no_competitor_words", "unnamed_competitor_words", "trend_min_losses",
         "shift_min_points", "win_reason_missing_flag", "battlecard_max_age_days", "battlecard_drop_points",
-        "battlecard_min_deals", "truth_rate_flag", "truth_min_n"}
-SETTINGS = {"reason_map"}
+        "battlecard_min_deals", "tenure_bands_months", "truth_rate_flag", "truth_min_n"}
+SETTINGS = {"date_order", "reason_map", "enablement_people"}
 
 
 def method_rows():

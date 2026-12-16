@@ -190,6 +190,19 @@ RPO = deferred revenue + unbilled non-cancellable contract value. This lists the
 **EUR**: €7,500 unbilled contracted on 2 contract(s), €7,500 of it scheduled to bill in the next 12 months.
 **USD**: $72,000 unbilled contracted on 20 contract(s), $32,000 of it scheduled to bill in the next 12 months.
 
+## Remaining performance obligations
+
+RPO = deferred revenue (finance's balance) + unbilled non-cancellable contract value for service after that day, at the latest closed month end finance gives; cRPO = the part expected as revenue in the next 12 months. An operating estimate, not the figure for a filing, and a committed floor, not a forecast. Contracts billed in arrears: included.
+
+| At | Currency | Deferred revenue | Unbilled, not cancellable | Of it delivered | RPO | cRPO | Cancellable not stated | Contracts | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| - | EUR | - | - | - | - | not assessed: no RPO | - |  | not assessed: no month-end deferred revenue in this currency in the finance file |
+| 2026-11-30 | USD | $429,908 | $72,000 | $14,124 | $487,784 | not assessed: the finance file has no deferred_revenue_12m for that month | $0 | 27 | assessed: 1 contract(s) left out; 21 of 130 fee invoice(s) name no known contract, so some unbilled value may already be billed |
+
+USD: $429,908 deferred + $72,000 unbilled - $14,124 of it delivered already = $487,784. The delivered part only waits for its invoice: it is revenue earned, not an obligation still to perform.
+
+Limits: an operating estimate from contracts and invoices, not the figure for a filing; a committed floor, not a revenue forecast: usage above a commitment, pay-as-you-go use and renewals are outside it; deferred revenue is finance's month-end balance; the unbilled part is worked out from the contracts at that same day; only contracts stated as not cancellable are in RPO; those that don't say are shown apart; service already delivered and not yet billed (arrears, or an advance invoice that is late) is revenue earned, not an obligation, so it is out of RPO and stated apart; a usage commitment is in with all that is unbilled: without usage nobody knows how much of it was delivered; contracts now marked cancelled or ended are left out, also when they were still live on that day; each unbilled fee is spread evenly over the days of the period it pays for, in RPO and cRPO alike.
+
 ## Usage terms missing
 
 | Contract | Account | Missing |

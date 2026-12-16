@@ -150,7 +150,7 @@ Index = win rate x average won value / median won cycle days, relative to all ch
 | 8 | Paid social | 560 | 61 | 8.6% (5 of 58; 95% CI 3.7-18.6%) | $12,760 | 54 | 0.11x |
 | not ranked | Podcast | 0 | 3 | 100.0% (2 of 2; 95% CI 34.2-100.0%; small sample) | $52,000 | 50.0 | 5.87x |
 
-Channels with fewer than 10 closed deals [pack default] are listed, not ranked.
+Channels with fewer than 10 closed deals [pack default] are listed, not ranked. A channel with enough closed deals and no win has an index of 0 and ranks last.
 
 ## MQL acceptance
 
@@ -218,6 +218,29 @@ Targets: under 12 months SMB, 18 mid-market, 24 enterprise (Bessemer, 2021). Con
 
 These leave out people and tools, so they are lower than fully loaded CAC; compare channels with each other, never with a benchmark.
 
+## Gross margin, lifetime value and magic number
+
+Gross margin used for payback and lifetime value: 78.0% (config).
+
+### Gross margin = (revenue - COGS) / revenue
+
+Not assessed: needs cogs in --revenue (or subscription_revenue and subscription_cogs).
+
+### Lifetime value (gross profit per new customer)
+
+Not assessed: needs --customer-revenue (account, month, revenue).
+
+### Magic number = net new recurring revenue / the quarter before's S&M
+
+| Measure | Basis | Scope | Value | Customers | Status |
+|---|---|---|---|---|---|
+| magic number | net new ARR | 2025-Q4 | 1.42 | - | ok |
+| magic number | net new ARR | 2026-Q1 | 1.40 | - | ok |
+| magic number | net new ARR | 2026-Q2 | 1.40 | - | ok |
+| magic number | net new ARR | 2026-Q3 | 1.36 | - | ok |
+
+The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input. The 3:1 guideline (Skok, 2013) is for whole-lifetime value, so don't hold a 12-month ratio to it.
+
 ## Product-led funnel
 
 - Free-to-paid within 6 months, mature monthly cohorts only: 6.6% (23 of 347; 95% CI 4.5-9.7%) (113 newer sign-ups left out).
@@ -235,6 +258,11 @@ These leave out people and tools, so they are lower than fully loaded CAC; compa
 | O-2004 | lost | set at creation | (blank) | Marketing | 2026-05-05 09:12:00 | source_history.csv row 5 |
 
 'Set at creation' and 'corrected at creation' (within 1 day [pack default]) are not flagged.
+
+## Not assessed
+
+- Gross margin: needs cogs in --revenue (or subscription_revenue and subscription_cogs)
+- Lifetime value and LTV:CAC: needs --customer-revenue (account, month, revenue)
 
 ## Text that reads like an instruction
 

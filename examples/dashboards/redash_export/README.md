@@ -22,6 +22,7 @@ Written by the revops-dashboards skill. Nothing here has been sent anywhere.
 - `queries/time-to-win.json`: built from `data/time_to_win.csv`
 - `queries/win-rate-by-source.json`: built from `data/win_rate_by_source.csv`
 - `queries/win-rates.json`: built from `data/win_rates.csv`
+- `queries/more-measures.json`: built from `data/more_measures.csv`
 
 ## Steps
 

@@ -7,19 +7,23 @@
 import { billingIn, SENTENCE_RULES, sentenceValues } from "./sentences.ts";
 import type { SentenceRule } from "./sentences.ts";
 import { type LookHere, lookHere } from "./look_here.ts";
-import { reviewTerms } from "./terms.ts";
+import { reviewTerms, sentencesOf } from "./terms.ts";
 import type { TermReview } from "./terms.ts";
 import { priceSchedules } from "./schedules.ts";
 import type { PriceSchedule } from "./schedules.ts";
+import { isPeriodCell } from "./schedules.ts";
+import { conditionalOn, foreignGap, longerLabel, opensValue, otherSubject, settlesEarly } from "./scope.ts";
 import { readFileSync } from "node:fs";
 import type { Amended } from "./amendments.ts";
 import { ownEffectiveDate, readAmendment, sectionOf, sectionsOf, type Section } from "./amendments.ts";
+import { doubtOf, placeOf, valueSpans } from "./place.ts";
+import { type Doubt, hangsOn } from "./statement.ts";
 import { looseSource } from "./loose.ts";
 import { addressesReader } from "./layout.ts";
 import type { Block, DocumentJson, Line, Page, TableInfo } from "./model.ts";
 import { SCHEMA_VERSION } from "./model.ts";
 import type { DateOrder, ValueMatch, ValueType } from "./values.ts";
-import { finderFor, findPaymentTermsText, findPercent, isoDate, replacedValues } from "./values.ts";
+import { finderFor, findDates, findDays, findDuration, findMoney, findPaymentTermsText, findPercent, isoDate, replacedValues } from "./values.ts";
 
 export interface FieldSpec {
   name: string;
@@ -47,6 +51,10 @@ export interface FieldSpec {
   flag_partial?: boolean;
   /** Also read the value from a sentence with no label, by the named rule (see sentences.ts). */
   sentence?: SentenceRule;
+  /** Words that turn a label into another one when they stand right before it: "further term", "cash discount". */
+  not_after?: string[];
+  /** Yes/no only: these phrases count only when their sentence names one of `words` ("expires at the end" of what?). */
+  needs_subject?: { phrases: string[]; words: string[] };
 }
 
 export interface Schema {
@@ -147,8 +155,8 @@ export interface FieldsJson {
 // ---------------------------------------------------------------- schema
 
 const TYPES: ValueType[] = ["money", "percent", "duration", "days", "date", "payment_terms", "billing", "text", "boolean", "clause", "count"];
-const RULE_TYPE: Record<SentenceRule, ValueType> = { start: "date", end: "date", term: "duration", annual_fee: "money", monthly_fee: "money", billing: "billing", free_period: "duration", renewal: "boolean" };
-const KEYS = new Set(["name", "type", "description", "labels", "true_phrases", "false_phrases", "phrases", "match_without_label", "total", "exclude_context", "exclude_unless", "weak_without", "renewal_sentence", "flag_partial", "sentence"]);
+const RULE_TYPE: Record<SentenceRule, ValueType> = { start: "date", end: "date", term: "duration", annual_fee: "money", total: "money", monthly_fee: "money", billing: "billing", free_period: "duration", renewal: "boolean", rollover: "boolean", discount: "percent", increase: "percent", increase_cap: "percent" };
+const KEYS = new Set(["name", "type", "description", "labels", "true_phrases", "false_phrases", "phrases", "match_without_label", "total", "exclude_context", "exclude_unless", "weak_without", "renewal_sentence", "flag_partial", "sentence", "not_after", "needs_subject"]);
 
 function stringList(value: unknown, where: string): string[] {
   if (!Array.isArray(value) || value.some((v) => typeof v !== "string" || v.trim() === "" || v.length > 80)) {
@@ -210,6 +218,13 @@ export function validateSchema(raw: unknown, where: string): Schema {
       if (!SENTENCE_RULES.includes(o["sentence"] as SentenceRule)) throw new Error(`${at}.sentence must be one of ${SENTENCE_RULES.join(", ")}`);
       if (RULE_TYPE[o["sentence"] as SentenceRule] !== spec.type) throw new Error(`${at}.sentence "${o["sentence"]}" needs a ${RULE_TYPE[o["sentence"] as SentenceRule]} field`);
       spec.sentence = o["sentence"] as SentenceRule;
+    }
+    if (o["not_after"] !== undefined) spec.not_after = stringList(o["not_after"], `${at}.not_after`);
+    if (o["needs_subject"] !== undefined) {
+      const x = o["needs_subject"];
+      if (spec.type !== "boolean" || typeof x !== "object" || x === null || Array.isArray(x) || Object.keys(x).some((k) => k !== "phrases" && k !== "words")) throw new Error(`${at}.needs_subject must be {"phrases": [...], "words": [...]}, on a boolean field`);
+      const xo = x as Record<string, unknown>;
+      spec.needs_subject = { phrases: stringList(xo["phrases"], `${at}.needs_subject.phrases`), words: stringList(xo["words"], `${at}.needs_subject.words`) };
     }
     if (o["exclude_context"] !== undefined) spec.exclude_context = stringList(o["exclude_context"], `${at}.exclude_context`);
     if (o["exclude_unless"] !== undefined) {
@@ -287,7 +302,21 @@ export function sentenceStart(text: string, at: number): number {
   return 0;
 }
 
-const CONNECTOR = /^[ \t]*(?:\([^)\n]{0,24}\)[ \t]*)?(?::|-(?=\s)|\u2013|=|(?:is|are|of|shall be|will be|equals)(?=\s))?[ \t]*/i;
+const CONNECTOR = /^[*_]{0,3}[ \t]*(?:\([^)\n]{0,24}\)[ \t]*)?(?:[:\uff1a]|-(?=\s)|\u2013|=|(?:is|are|of|shall be|will be|equals)(?=\s))?[*_]{0,3}[ \t]*/i;
+
+/** "Free months: 3": the label carries the unit, so the count alone is the value. */
+export function countAfterLabel(rest: string, type: ValueType, label: string): ValueMatch | null {
+  if (type !== "duration") return null;
+  // "Initial Term (months): 30": the unit stands in the label's bracket.
+  const bracket = /^\s{0,3}\(\s*(?:in\s+)?months?\s*\)/i.exec(rest);
+  if (bracket === null && !/\bmonths?\b/i.test(label)) return null;
+  if (bracket !== null) {
+    const m = countAfterLabel(rest.slice(bracket[0].length), type, "months");
+    return m === null ? null : { ...m, start: m.start + bracket[0].length, end: m.end + bracket[0].length };
+  }
+  const m = /^[*_]{0,3}[ \t]*[:=|][*_]{0,3}[ \t]*(\d{1,2})(?=[ \t]*(?:$|[,;.)|\n](?!\d)))/.exec(rest);
+  return m === null ? null : { start: m[0].length - (m[1] ?? "").length, end: m[0].length, value: Number(m[1]), display: `${Number(m[1])} months`, unit: "months" };
+}
 
 function candidate(page: Page, start: number, rawEnd: number, m: ValueMatch, confidence: Confidence, rule: string, label?: string): Candidate {
   // Close a bracket the value sits in: "five percent (5%)" rather than "five percent (5%".
@@ -315,6 +344,17 @@ function blockAt(page: Page, offset: number): Page["blocks"][number] | undefined
 
 const SUPERSEDED = /\b(?:superseded|replaced by|no longer (?:applies|in effect)|(?:previous|prior|former|old|expired)\s+(?:order|order form|agreement|quote|version|contract|schedule|price list))\b/i;
 
+const READER_BLOCKS = new WeakMap<Block, boolean>();
+/** Asked once for each block, not once for each value in it. */
+function blockAddressesReader(page: Page, block: Block): boolean {
+  let known = READER_BLOCKS.get(block);
+  if (known === undefined) {
+    known = block.lines.some((i) => page.lines[i]?.suspicious === true || addressesReader(page.lines[i]?.text ?? ""));
+    READER_BLOCKS.set(block, known);
+  }
+  return known;
+}
+
 /**
  * Context that makes a match unsafe to report above weak: text in the top or bottom 8% of a PDF page (running
  * headers and footers that survived removal), a section or paragraph marked previous or superseded, and a
@@ -322,13 +362,13 @@ const SUPERSEDED = /\b(?:superseded|replaced by|no longer (?:applies|in effect)|
  */
 function contextFlags(doc: DocumentJson, page: Page, c: Candidate): void {
   const line = lineAt(page, c.start);
-  if (doc.source.format === "pdf" && line !== undefined && page.height > 0 && (line.y > 0.92 * page.height || line.y < 0.08 * page.height)) lower(c, "running_text");
+  if (doc.source.format === "pdf" && line !== undefined && line.size > 0 && page.height > 0 && (line.y > 0.92 * page.height || line.y < 0.08 * page.height)) lower(c, "running_text");
   const block = blockAt(page, c.start);
-  const blockLines = (block?.lines ?? []).map((i) => page.lines[i]).filter((l): l is Line => l !== undefined);
+  const firstLine = page.lines[block?.lines[0] ?? -1];
   const heading = page.blocks.filter((b) => b.kind === "heading" && b.start <= c.start).pop();
-  const scope = [page.text.slice(line?.start ?? c.start, c.start), blockLines[0]?.text ?? "", heading?.title ?? ""];
+  const scope = [page.text.slice(line?.start ?? c.start, c.start), firstLine === line ? "" : firstLine?.text ?? "", heading?.title ?? ""];
   if (scope.some((t) => SUPERSEDED.test(t))) lower(c, "superseded_section");
-  if (blockLines.some((l) => l.suspicious === true || addressesReader(l.text)) || (line !== undefined && addressesReader(line.text))) lower(c, "suspicious_context");
+  if ((block !== undefined && blockAddressesReader(page, block)) || (line !== undefined && addressesReader(line.text))) lower(c, "suspicious_context");
   // A Word redline: the value sits in a tracked insertion that is not accepted yet. Kept at its confidence, flagged.
   const inserted = (doc.revisions ?? []).find((r) => r.kind === "insertion" && r.page === page.n && r.start !== undefined && r.end !== undefined && r.start < c.end && c.start < r.end);
   if (inserted !== undefined) c.flags = [...(c.flags ?? []), `tracked_insertion: inserted by ${inserted.author || "unknown"}${inserted.date === "" ? "" : ` on ${inserted.date.slice(0, 10)}`}, not accepted yet`];
@@ -341,8 +381,14 @@ function contextFlags(doc: DocumentJson, page: Page, c: Candidate): void {
 
 const INDEX_LINKED = /\b(?:CPI|RPI|HICP|consumer price index|retail price index|inflation|indexed|greater of|higher of)\b|\+\s*\d/i;
 
+const SUSPICIOUS_LINES = new WeakMap<Page, Line[]>();
 function overlapsSuspicious(page: Page, start: number, end: number): boolean {
-  return page.lines.some((l) => l.suspicious === true && l.start < end && start < l.end);
+  let marked = SUSPICIOUS_LINES.get(page);
+  if (marked === undefined) {
+    marked = page.lines.filter((l) => l.suspicious === true);
+    SUSPICIOUS_LINES.set(page, marked);
+  }
+  return marked.some((l) => l.start < end && start < l.end);
 }
 
 /** Finds values, leaving out the old side of a change ("from 30 days" in "changed from 30 days to 90 days"). */
@@ -354,6 +400,11 @@ function currentValues(page: Page, find: (t: string) => ValueMatch[]): (from: nu
 const RENEWS = /\brenew(?:s|al|als|ed|ing)?\b|\b(?:extend(?:ed|s)?|continues?)\b[^.;]{0,60}\b(?:additional|successive|further|subsequent|from year to year)\b|\b(?:carries on|rolls (?:over|on)|continues)\b[^.;]{0,20}\buntil\b/i;
 const STOPS = /\bunless\b|\bsave (?:where|that|if)\b|\bstop(?:s|ped)? (?:the|a) renewal\b|\buntil (?:either|one|you|ended)\b|\b(?:not|against|decline|declines)\s+(?:to\s+)?renew\w*\b|\bnon-?renew\w*\b|\bopt(?:s|ing)?[- ]out\b/i;
 const NOTICE = /\bnotice\b|\bcancel(?:s|led|ed|lation)?\b|\bopts? out\b|\bstop(?:s|ped)? (?:the|a) renewal\b|\bnotif(?:y|ies|ied|ication)\b/i;
+/** "Cancellation must reach us 60 days before the end of the contract", "tell us ... if you do not want to renew". */
+const STOPS_END = /\bcancel\w*\b[^.;]{0,60}\bbefore\s+(?:the\s+)?(?:end|expiry|last\s+day)\s+of\s+(?:the|this|your|our)\s+(?:\w+\s+)?(?:contract|agreement|term|subscription|order|year|period)\b|\bcancel\w*\s+(?:the|a|any|your|this)\s+(?:automatic\s+)?renewal\b/i;
+const NO_WISH = /\b(?:do|does|did)\s*(?:not|n['\u2019]t)\s+(?:want|wish|intend|plan)\s+to\s+(?:renew\b|(?:continue|extend|carry\s+on)\b(?:\s+with)?(?:\s+(?:the|this|your|our)\s+(?:\w+\s+)?(?:contract|agreement|subscription|order|term|service|plan)\b|\s*,))/i;
+const TELLS = /\b(?:tell|inform|write|writing|email\w*|contact|let\s+\w+\s+know|say\s+so)\b/i;
+const BEFORE_END = /^\s*(?:before|prior\s+to|ahead\s+of|in\s+advance\s+of)\s+(?:the\s+|this\s+|your\s+|our\s+)?(?:[\w-]+\s+){0,2}?(?:ends?\b|expir\w*|renew\w*|last\s+day)/i;
 /** A notice about something else: a price change, a breach, ending for convenience. */
 const OTHER_NOTICE = /\bnotice\s+of\s+(?:an?\s+|any\s+|the\s+|such\s+)?(?:price|pricing|fee|rate|increase|change|breach|default)|\b(?:breach|cure|cured|convenience)\b/i;
 const NOTICE_AFTER = /^['\u2019]?s?['\u2019]?\s*(?:(?:prior|advance|written)\s+){0,3}(?:notice|notification)\b|^\s*(?:prior|before|in advance|ahead)\b/i;
@@ -364,14 +415,22 @@ const NOTICE_AFTER = /^['\u2019]?s?['\u2019]?\s*(?:(?:prior|advance|written)\s+)
  */
 function renewalNotices(page: Page, values: (from: number, to: number) => ValueMatch[]): ValueMatch[] {
   const out: ValueMatch[] = [];
-  for (const hit of page.text.matchAll(new RegExp(NOTICE.source, "gi"))) {
+  for (const hit of page.text.matchAll(new RegExp(`${NOTICE.source}|${NO_WISH.source}`, "gi"))) {
     const at = hit.index ?? 0;
     const from = sentenceStart(page.text, at);
     const to = sentenceEnd(page.text, at);
     if (out.some((m) => from <= m.start && m.start < to)) continue;
     const sentence = page.text.slice(from, to);
-    if (!RENEWS.test(sentence) || !STOPS.test(sentence) || OTHER_NOTICE.test(sentence)) continue;
-    const m = values(from, to).find((v) => NOTICE_AFTER.test(page.text.slice(from + v.end, to)));
+    if (OTHER_NOTICE.test(sentence)) continue;
+    if (STOPS_END.test(sentence) || (NO_WISH.test(sentence) && TELLS.test(sentence))) {
+      const near = values(from, to).find((v) => BEFORE_END.test(page.text.slice(from + v.end, to)));
+      if (near !== undefined) {
+        out.push({ ...near, start: from + near.start, end: from + near.end });
+        continue;
+      }
+    }
+    if (!RENEWS.test(sentence) || !STOPS.test(sentence)) continue;
+    const m = values(from, to).find((v) => NOTICE_AFTER.test(page.text.slice(from + v.end, to).replace(/^\s*(?:,\s*)?(?:and|but|nor)\s+(?:no|not)\s+(?:more|earlier|sooner)\s+than\s+[^.;]{1,40}?\bdays\b/i, "")));
     if (m !== undefined) out.push({ ...m, start: from + m.start, end: from + m.end });
   }
   return out;
@@ -417,11 +476,13 @@ function tableRows(page: Page, block: Block, pages: Page[]): { page: Page; line:
  * end of its line or cell; `at` is its offset in the page text.
  */
 function directValue(page: Page, ls: number, at: number, rest: string, spec: FieldSpec, find: (t: string) => ValueMatch[], label: string): Candidate | null {
-  const colon = /^[ \t]*[:\-–]/.test(rest);
+  const colon = /^[*_]{0,3}[ \t]*[:\-–]/.test(rest);
   if (spec.type === "text" && !colon && !/[:.#]$/.test(label)) return null;
   const connector = CONNECTOR.exec(rest)?.[0].length ?? 0;
   const direct = find(rest.slice(connector))[0];
   if (direct !== undefined && direct.start === 0) return candidate(page, ls, at + connector + direct.end, direct, "exact-label", `${spec.name}.label_value`, label);
+  const counted = countAfterLabel(rest, spec.type, label);
+  if (counted !== null) return candidate(page, ls, at + counted.end, counted, "exact-label", `${spec.name}.label_value`, label);
   if (spec.type === "billing") {
     const own = /^[^.;\n|]{0,80}/.exec(rest.slice(connector))?.[0] ?? "";
     const m = colon ? billingIn(own) : null;
@@ -468,6 +529,13 @@ function tableCandidates(page: Page, line: Line, labelStart: number, labelEnd: n
   if (block?.table === undefined || block.table.continues_from !== undefined || page.lines[block.table.rows[0] ?? -1] !== line || cell.col === undefined) return out;
   const rows = tableRows(page, block, ctx.pages ?? [page]);
   const total = rows.find((r) => /^(grand\s+)?total\b/i.test(r.line.cells?.[0]?.text ?? r.line.text));
+  // A yearly or monthly amount is never the total of several periods: "Annual fee" over three years adds up to the
+  // contract's value, not to a year's. price_schedules holds each period's amount.
+  const periods = rows.filter((r) => r !== total && isPeriodCell(r.line.cells?.[0]?.text ?? ""));
+  if ((spec.sentence === "annual_fee" || spec.sentence === "monthly_fee") && periods.length > 1) {
+    ctx.notes.add(`column "${cell.text}" on page ${page.n} gives an amount per period; see price_schedules`);
+    return out;
+  }
   const target = total ?? (rows.length === 1 ? rows[0] : undefined);
   if (target === undefined) {
     if (rows.length > 1) ctx.notes.add(`column "${cell.text}" found in the table on page ${page.n}, but the table has no Total row`);
@@ -567,8 +635,17 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
       }
       const line = lineAt(page, ls);
       if (line === undefined) continue;
+      const cell = line.cells?.find((c) => c.start <= ls && ls < c.end);
+      const lead = page.text.slice(Math.max(cell?.start ?? 0, sentenceStart(page.text, ls), cell === undefined && opensValue(page.text.slice(le, line.end)) ? line.start : 0), ls);
+      // "Early termination by Customer:" is not the label "Customer"; a "further term" is not the term.
+      if (longerLabel(lead, page.text.slice(le, line.end), spec.type, spec.not_after ?? [])) continue;
+      const had = out.length;
+      const renewal = (): void => {
+        if (spec.sentence === "term" && /\brenewal\s+$/i.test(lead)) for (const c of out.slice(had)) lower(c, "renewal_term: the length of a renewal, not of the first term");
+      };
       if (line.cells !== undefined && line.cells.length >= 2) {
         out.push(...tableCandidates(page, line, ls, le, spec, find, label, ctx));
+        renewal();
         continue;
       }
       // exact-label: the value right after the label (and an optional connector) on the same line. Free text is
@@ -578,12 +655,17 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
       const direct = directValue(page, ls, le, rest, spec, find, label);
       if (direct !== null && (spec.type === "text" || current(direct.start, direct.end).length > 0 || find(page.text.slice(direct.start, direct.end)).length === 0)) {
         out.push(direct);
+        renewal();
         continue;
       }
       if (spec.type === "text") continue;
       // pattern: a typed value later in the same sentence, else earlier in it.
       const sEnd = sentenceEnd(page.text, le);
-      const after = current(le, sEnd).filter((m) => !overlapsSuspicious(page, le + m.start, le + m.end))[0];
+      const first = current(le, sEnd).filter((m) => !overlapsSuspicious(page, le + m.start, le + m.end))[0];
+      // "if the total fees paid exceed $X", "at the start of the Initial Term, hire is waived for 2 months": the words
+      // between the two give the value to something else.
+      const after = first !== undefined && foreignGap(page.text.slice(le, le + first.start), spec.type, page.text.slice(le + first.end, sEnd)) ? undefined : first;
+      if (first !== undefined && after === undefined) continue;
       // "at no charge, and the fee reflects ten months": a period further on is not the free one; the sentence rule reads those.
       if (after !== undefined && !(spec.sentence === "free_period" && after.start > 20)) {
         out.push(candidate(page, ls, le + after.end, after, "pattern", `${spec.name}.label_sentence`, label));
@@ -633,10 +715,23 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
     }
   }
   const kept = out.filter((c) => {
+    const [from, to] = [sentenceStart(page.text, c.start), sentenceEnd(page.text, c.end)];
+    // A discount for paying early is neither the price discount nor the day the invoice is due.
+    if ((spec.type === "payment_terms" || (spec.type === "percent" && spec.not_after !== undefined)) && settlesEarly(page.text.slice(from, c.end), page.text.slice(c.end, to), spec.type)) {
+      ctx.notes.add(`a match on page ${page.n} was dropped: it is the term of a discount for paying early`);
+      return false;
+    }
+    if ((spec.sentence === "term" || (spec.type === "percent" && spec.not_after !== undefined) || (spec.type === "money" && spec.total === true)) && otherSubject(page.text.slice(from, c.end), page.text.slice(c.end, to), spec.type)) {
+      ctx.notes.add(`a match on page ${page.n} was dropped: its clause is about something else`);
+      return false;
+    }
     if (!excludedByContext(page, spec, c)) return true;
     ctx.notes.add(`a match on page ${page.n} was dropped: its sentence mentions ${[...(spec.exclude_context ?? []), ...(spec.exclude_unless?.words ?? [])].join(", ")}`);
     return false;
   });
+  if (spec.type === "percent" && spec.not_after !== undefined) {
+    for (const c of kept) if (conditionalOn(page.text.slice(sentenceStart(page.text, c.start), sentenceEnd(page.text, c.end)))) lower(c, "conditional: it is owed only if something happens; read the sentence");
+  }
   const ww = spec.weak_without;
   if (ww !== undefined) {
     for (const c of kept) {
@@ -644,13 +739,25 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
       if (!ww.words.some((w) => phraseRegex(w)?.test(sentence) === true)) lower(c, ww.flag);
     }
   }
-  return kept.map((c) => totalOrUnit(page, spec, c, find));
+  return (spec.name === "discount" ? severalDiscounts(page, kept, spec) : kept).map((c) => totalOrUnit(page, spec, c, find));
+}
+
+/** "Loyalty discount: 0%. Bundle discount: 14%": a named discount of nothing gives way to one that applies. With none, it is a lead. */
+function severalDiscounts(page: Page, kept: Candidate[], spec: FieldSpec): Candidate[] {
+  const others = kept.filter((c) => typeof c.value === "number" && c.value > 0);
+  const zeros = kept.filter((c) => c.value === 0);
+  if (others.length === 0 || zeros.length === 0) return kept;
+  const named = (c: Candidate): boolean => /[\p{L}-]{3,}\s+$/u.test(page.text.slice(Math.max(lineAt(page, c.start)?.start ?? 0, sentenceStart(page.text, c.start)), c.start));
+  const applies = others.some((c) => c.confidence !== "weak" && doubtOf(page, c, c.value, spec) === undefined);
+  if (applies) return kept.filter((c) => c.value !== 0 || !named(c));
+  for (const c of zeros) if (named(c)) lower(c, "several_discounts: the paper names more than one discount; read which one applies");
+  return kept;
 }
 
 /** A negation shortly before a phrase, in the same clause ("does not renew automatically", "shall not be renewed"). */
 export function negatedBefore(text: string, start: number): boolean {
   const before = text.slice(Math.max(0, start - 40), start);
-  const clause = before.split(/[.;:!?]/).pop() ?? before;
+  const clause = before.split(/[.;:!?[\]☐☑☒□■]/).pop() ?? before;
   return /\b(not|no|never|neither|nor|without)\b(\s+\S+){0,3}\s*$/i.test(clause) || /n't\b(\s+\S+){0,3}\s*$/i.test(clause);
 }
 
@@ -692,6 +799,9 @@ function booleanCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate
           continue;
         }
         if (value && falseSpans.some((s) => s.start < end && start < s.end)) continue;
+        // "This Order Form expires at the end of the Term" is not about unused credits.
+        const needs = spec.needs_subject;
+        if (needs?.phrases.includes(phrase) === true && !needs.words.some((w) => phraseRegex(w)?.test(page.text.slice(sentenceStart(page.text, start), sentenceEnd(page.text, end))) === true)) continue;
         // "does not renew automatically": a true phrase under a negation reads as false.
         if (value && negatedBefore(page.text, start)) {
           const from = Math.max(sentenceStart(page.text, start), start - 40);
@@ -702,6 +812,13 @@ function booleanCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate
           continue;
         }
         // "Auto-renew: No", "Auto-Renewal: [ ] Yes [X] No", "Auto-renewal does not apply".
+        // "The standard auto-renewal clause is excluded", an option with an empty box: no yes, and nothing to hide the
+        // sentence that does say it.
+        const doubt = value ? doubtOf(page, { start, end }, true, spec) : undefined;
+        if (doubt?.kind === "refused" && !/\b(?:deleted|removed|struck)\b/i.test(page.text.slice(end, sentenceEnd(page.text, end)))) {
+          ctx.notes.add(`a match on page ${page.n} was dropped: ${doubt.why}`);
+          continue;
+        }
         const answer = value ? answerAfter(page.text.slice(end, lineAt(page, start)?.end ?? end)) : null;
         if (answer !== null) {
           if (!answer.value) falseSpans.push({ start, end: end + answer.end });
@@ -776,7 +893,50 @@ export function secondHand(format: DocumentJson["source"]["format"]): string | u
   return undefined;
 }
 
+/** "The term starts on the Launch Date", "on delivery": an event, unless it is one of the paper's own dates. */
+const STARTS_ON_EVENT = /\b(?:[Tt]erm|[Ss]ubscription|[Ss]ervices?|[Ff]ees?|[Cc]ontract)\b[^.;]{0,60}?\b(?:starts?|begins?|commences?|runs?)\s+(?:on|from|with|upon|after)\s+(?:the\s+)?(?:(?!(?:Effective|Start|Order|Commencement|Subscription|Signature|Agreement|Contract)\b)((?:[A-Z][\w-]*\s+){1,3}Date)\b|(?:go[- ]live|acceptance|delivery|activation|installation|completion|handover|first\s+(?:use|login))\b)/;
+/** The event's name, when the page gives it no date of its own. */
+const startsOnEvent = (text: string): boolean => {
+  const m = STARTS_ON_EVENT.exec(text);
+  return m !== null && (m[1] === undefined || !new RegExp(`${m[1].replace(/\s+/g, "\\s+")}\\s*(?::|\\||is|means)\\s*\\W?\\s*\\d`, "i").test(text));
+};
 const WAITS = /\b(?:term|fees?|subscription)\b[^.;]{0,40}\b(?:shall|will|do|does)\s+not\s+(?:commence|begin|start|accrue)\b[^.;]{0,80}\buntil\b/i;
+
+/**
+ * Whether the sentence states the value. One that is negated, struck, unticked, asked for or turned down is no match;
+ * one that depends on an option, an event or another paper is weak, with the reason.
+ */
+function stated(pages: readonly Page[], spec: FieldSpec, c: Candidate, ctx: Context): boolean {
+  const page = pages.find((p) => p.n === c.page);
+  if (page === undefined) return true;
+  let doubt: Doubt | undefined;
+  for (const span of valueSpans(page, c, c.value, spec, ctx.dateOrder)) {
+    const one = doubtOf(page, span, c.value, spec);
+    if (one === undefined) return true;
+    doubt ??= one;
+  }
+  if (doubt === undefined) return true;
+  if (doubt.kind === "refused") {
+    ctx.notes.add(`a match on page ${page.n} was dropped: ${doubt.why}`);
+    return false;
+  }
+  lower(c, `not_firm: ${doubt.why}; read the sentence`);
+  return true;
+}
+
+/** "$80,000 less a 15% discount, i.e. $68,000": the fee is the result. */
+function resultOf(page: Page, c: Candidate): void {
+  const line = /^[^\n]{0,200}/.exec(page.text.slice(c.end))?.[0] ?? "";
+  const sum = /^\W{0,3}(?:less|minus|reduced\s+by|after|net\s+of|with)\b[^;\n]{0,90}?(?:\bi\.\s?e\.?|=|\bthat\s+is|\bbeing|\bmakes|\bmaking|\bcomes\s+to|\bgiving|\bso)\s*[:,]?\s*/i.exec(line);
+  if (sum === null) return;
+  const m = findMoney(line.slice(sum[0].length))[0];
+  if (m === undefined || m.start > 1 || m.unit !== undefined) return lower(c, "reduced: the sentence takes something off this amount; read it");
+  c.value = m.value;
+  c.display = m.display;
+  c.end += sum[0].length + m.end;
+  c.text = page.text.slice(c.start, c.end);
+  c.confidence = "pattern";
+}
 
 export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): FieldResult {
   const result: FieldResult = { name: spec.name, type: spec.type, status: "not found", candidates: 0 };
@@ -797,17 +957,22 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
     else all.push(...labelCandidates(page, spec, local));
   }
   ctx.ignored += local.ignored;
+  if (spec.type === "money" && spec.name !== "list_price") for (const c of all) {
+    const page = readable.find((p) => p.n === c.page);
+    if (page !== undefined) resultOf(page, c);
+  }
+  if (spec.type !== "clause") all = all.filter((c) => stated(readable, spec, c, local));
   // A printed table of contents names sections, not terms: nothing on its lines is a value.
   const onToc = (c: Candidate): boolean => readable.find((p) => p.n === c.page)?.lines.some((l) => l.toc === true && l.start < c.end && c.start < l.end) === true;
   all = all.filter((c) => !onToc(c));
   const sections = ctx.sections ?? [];
-  // Only when the original states its own date: in a file that is just an amendment, its date is the one there is.
-  if (all.some((c) => sectionOf(sections, c)?.kind === "original")) all = all.filter((c) => !ownEffectiveDate(spec, c, sections));
+  // An amendment's own date is never the order's start, read or not. (A file that is nothing but an amendment has no sections.)
+  all = all.filter((c) => !ownEffectiveDate(spec, c, sections));
   for (const c of all) {
     const page = readable.find((p) => p.n === c.page);
     if (page !== undefined) contextFlags(doc, page, c);
     // The paper's date is not the term's start when the term or the fees wait for an event.
-    if (spec.sentence === "start" && c.label === "effective date" && readable.some((p) => WAITS.test(p.text))) lower(c, "start_depends_on_event: the term or the fees begin only after an event; read the clause");
+    if (spec.sentence === "start" && c.label === "effective date" && readable.some((p) => WAITS.test(p.text) || startsOnEvent(p.text))) lower(c, "start_depends_on_event: the term or the fees begin only after an event; read the clause");
   }
   // Drop exact duplicates (two labels hitting the same value span).
   all = all.filter((c, i) => all.findIndex((d) => d.page === c.page && d.start === c.start && d.end === c.end && sameValue(c, d)) === i);
@@ -835,8 +1000,15 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
       c.flags = [...(c.flags ?? []), second];
     }
   }
+  // A paper that is withdrawn, a draft or somebody else's sets nothing; what it says is named.
+  const aside = all.filter((c) => sectionOf(sections, c)?.withheld !== undefined);
+  all = all.filter((c) => !aside.includes(c));
+  const unused = aside.filter((c, i) => (all[0] === undefined || !sameValue(c, all[0])) && aside.findIndex((d) => sameValue(c, d)) === i).map((c) => `not_used: ${sectionOf(sections, c)?.title}, page ${c.page} says ${c.display}, and ${sectionOf(sections, c)?.withheld}`);
   const best = all[0];
-  if (best === undefined) return result;
+  if (best === undefined) {
+    if (unused.length > 0) result.flags = unused;
+    return result;
+  }
   result.status = "found";
   for (const key of ["value", "display", "unit", "currency", "days", "page", "start", "end", "text", "confidence", "rule", "label", "flags"] as const) {
     if (best[key] !== undefined) (result as unknown as Record<string, unknown>)[key] = best[key];
@@ -845,6 +1017,7 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
   const conflicts = all.filter((c) => c !== best && (c.confidence !== "weak" || (c.flags ?? []).some((f) => f !== second)) && !sameValue(c, best));
   if (conflicts.length > 0) result.conflicts = conflicts;
   if (sections.length > 0) noteAmendment(doc, spec, result, best, all, sections);
+  if (unused.length > 0) result.flags = [...(result.flags ?? []), ...unused];
   return result;
 }
 
@@ -854,29 +1027,85 @@ const REPLACES = /\b(?:replac\w*|restat\w*|supersed\w*|in lieu of|(?:chang|amend
 /** Set the latest amendment's value beside the original's, or say why a person has to read the amendment. */
 function noteAmendment(doc: DocumentJson, spec: FieldSpec, result: FieldResult, best: Candidate, all: Candidate[], sections: Section[]): void {
   const inAmendment = (c: Candidate): boolean => sectionOf(sections, c)?.kind === "amendment";
-  // The field is stated only in an amendment: nothing to compare it with.
-  if (inAmendment(best) && !all.some((c) => !inAmendment(c))) return;
-  const original = inAmendment(best) ? (all.find((c) => !inAmendment(c)) as Candidate) : best;
+  // Stated only in an amendment: the original may say it in words no rule reads, so the value is never called its own.
+  const original = inAmendment(best) ? all.find((c) => !inAmendment(c)) : best;
   const replaces = (c: Candidate): boolean => {
     const text = doc.pages.find((p) => p.n === c.page)?.text ?? "";
-    return REPLACES.test(text.slice(sentenceStart(text, c.start), sentenceEnd(text, c.end)));
+    const sentence = text.slice(sentenceStart(text, c.start), sentenceEnd(text, c.end));
+    const find = finderFor(spec.type, {});
+    return REPLACES.test(sentence) || (find !== null && replacedValues(sentence, find(sentence)).some((r) => r.new.value === c.value));
   };
-  const reading = readAmendment(spec, original, all, sections, sameValue, replaces);
-  if (reading.amended === undefined && reading.unclear === undefined) return;
-  if (original !== best) {
+  // Another value of the same kind in the amendment's sentence, apart from the old one it names.
+  const others = (c: Candidate): string | undefined => {
+    const page = doc.pages.find((p) => p.n === c.page);
+    const find = finderFor(spec.type, {});
+    if (page === undefined || find === null || spec.type === "money" || spec.type === "date" || spec.type === "text") return undefined;
+    const { from, to } = placeOf(page, { start: Math.max(c.start, c.end - 1), end: c.end });
+    const text = page.text.slice(from, to);
+    const found = find(text);
+    const old = replacedValues(text, found).map((r) => r.old);
+    return found.find((m) => !old.includes(m) && m.value !== c.value && !(original !== undefined && m.value === original.value))?.display;
+  };
+  // "If Customer renews, Payment Terms will become Net 90": nothing is amended yet.
+  for (const c of all) {
+    const text = doc.pages.find((p) => p.n === c.page)?.text ?? "";
+    if (spec.type !== "boolean" && spec.type !== "days" && inAmendment(c) && hangsOn(text.slice(sentenceStart(text, c.start), sentenceEnd(text, c.end)))) lower(c, "conditional: the amendment changes this only if something happens");
+  }
+  const reading = readAmendment(spec, original, all, sections, sameValue, replaces, others);
+  if (original === undefined) {
+    const title = sectionOf(sections, best)?.title ?? "an amendment";
+    result.flags = [...(result.flags ?? []), `only_in_amendment: ${title} states this and nothing was read in the original; look it up there`];
+  }
+  // An amendment that speaks of this field in words no rule reads: the value set beside the original may be out of date.
+  const unread = unreadAmendment(doc, spec, all, sections, reading.amended);
+  if (unread !== undefined) {
+    delete reading.amended;
+    reading.unclear = unread;
+  }
+  if (original !== undefined && original !== best) {
     for (const key of ["value", "display", "unit", "currency", "days", "page", "start", "end", "text", "confidence", "rule", "label", "flags"] as const) {
       const v = original[key];
       if (v === undefined) delete (result as unknown as Record<string, unknown>)[key];
       else (result as unknown as Record<string, unknown>)[key] = v;
     }
-    result.conflicts = all.filter((c) => c !== original && !sameValue(c, original));
+    const others = all.filter((c) => c !== original && !sameValue(c, original));
+    if (others.length > 0) result.conflicts = others;
+    else delete result.conflicts;
   }
+  if (reading.amended === undefined && reading.unclear === undefined) return;
   if (reading.amended !== undefined) {
     const a = reading.amended;
     result.amended = a;
     result.flags = [...(result.flags ?? []), `amended: ${a.display} in ${a.amendment}, page ${a.page}${a.effective === undefined ? "" : `, effective ${a.effective}`}; confirm it is signed`];
   } else result.flags = [...(result.flags ?? []), `amendment_unclear: ${reading.unclear}`];
 }
+
+/** The later amendment whose sentence is about this field, when no value could be read there. */
+function unreadAmendment(doc: DocumentJson, spec: FieldSpec, all: readonly Candidate[], sections: readonly Section[], amended: Amended | undefined): string | undefined {
+  const about = AMENDS[spec.name];
+  if (about === undefined) return undefined;
+  const at = amended === undefined ? -1 : sections.findIndex((s) => s === sectionOf(sections, { page: amended.page, start: amended.start }));
+  for (const sentence of sentencesOf(doc.pages)) {
+    const section = sectionOf(sections, sentence);
+    if (section?.kind !== "amendment" || section.withheld !== undefined || !about(sentence.text)) continue;
+    const i = sections.indexOf(section);
+    const later = amended === undefined || (section.effective !== undefined && amended.effective !== undefined ? section.effective > amended.effective : i > at);
+    if (!later || all.some((c) => sectionOf(sections, c) === section)) continue;
+    return `${section.title}, page ${sentence.page} may change this, and no value was read there: read "${sentence.text.replace(/\s+/g, " ").slice(0, 160)}"`;
+  }
+  return undefined;
+}
+
+/** Sentences in an amendment that are about a field, however they put it. Narrow: boilerplate must not trigger them. */
+const AMENDS: Record<string, (text: string) => boolean> = {
+  price_uplift_cap: (t) => /\b(?:uplift|cap(?:ped)?|(?:price|fee|renewal)\s+increases?|increases?\s+(?:in|of|to)\s+(?:the\s+)?(?:fees?|prices?))\b/i.test(t) && (findPercent(t).length > 0 || /\b(?:waiv\w*|remov\w*|delet\w*|no\s+longer|no\s+(?:\w+\s+)?(?:uplift|increases?|cap)|not\s+apply|lifted|dropped|frozen)\b/i.test(t)) && !/\b(?:late|overdue|interest|discount|liabilit\w*)\b/i.test(t),
+  arr: (t) => findMoney(t).length > 0 && /\b(?:annual|yearly|per\s+(?:year|annum)|a\s+year|every\s+year|each\s+year)\b/i.test(t) && /\b(?:fees?|charg\w*|pric\w*|subscription|pays?|costs?)\b/i.test(t) && !/\b(?:liabilit\w*|insur\w*|budget|travel|expenses)\b/i.test(t),
+  end_date: (t) => findDates(t).length > 0 && /\b(?:term|order|subscription|agreement|contract|services?)\b/i.test(t) && /\b(?:ends?|expir\w*|until|last\s+day|runs?\s+to|finish\w*|clos\w*)\b/i.test(t) && !/\b(?:invoic\w*|offer|quote|trial|pilot)\b/i.test(t),
+  term_length: (t) => findDuration(t).length > 0 && /\b(?:term|duration|period|last day|ends?|until|in all|runs?|lasts?)\b/i.test(t) && !/\b(?:renew\w*|notice|objection|free|waiv\w*|pilot|trial|warrant\w*|further|additional|successive|follows?|invoic\w*|pay(?:ment|able)?|surviv\w*|preceding|prior|previous)\b/i.test(t),
+  notice_period: (t) => findDays(t).length > 0 && /\b(?:notice|objection|objects?|cancel\w*|opt(?:ing)? out|non-?renewal)\b/i.test(t) && /\b(?:end|expir\w*|last day|current (?:term|period)|renew\w*|continu\w*)\b/i.test(t) && !/\b(?:breach|cure|remed\w*|invoic\w*|insolven\w*)\b/i.test(t),
+  payment_terms: (t) => findDays(t).length > 0 && /\b(?:invoic\w*|bill\w*)\b/i.test(t) && /\b(?:pay\w*|paid|due|settle\w*|credit)\b/i.test(t) && !/\b(?:late|overdue|past due|interest|disput\w*|refund\w*|suspend\w*|discount|deduct)\b/i.test(t),
+  auto_renewal: (t) => /\b(?:term|order|agreement|contract|subscription|plan)\b/i.test(t) && /\b(?:renew(?:s|ed|al)?|extend(?:s|ed)?|prolong\w*|roll(?:s|ed)?\s+(?:over|on)|comes? to an end|simply runs to its end|when the term is over)\b/i.test(t) && !/\b(?:fees?|prices?|rates?|increase|charges?|uplift)\b/i.test(t),
+};
 
 function addDays(iso: string, days: number): string | null {
   const [y, m, d] = iso.split("-").map(Number);
@@ -926,7 +1155,9 @@ export function skippedDerivations(fields: FieldResult[]): SkippedDerivation[] {
   return out;
 }
 
-const isAmbiguous = (f: FieldResult | undefined): boolean => (f?.flags ?? []).some((x) => x.startsWith("ambiguous"));
+/** Not to be computed with: two readings, or the length of a renewal and not of the term. */
+/** Nothing is computed from a date or a period that has two readings, waits for an event or is not firmly stated. */
+const isAmbiguous = (f: FieldResult | undefined): boolean => (f?.flags ?? []).some((x) => /^(?:ambiguous|renewal_term|start_depends_on_event|not_firm|conditional)/.test(x));
 
 const AMENDABLE_INPUTS = ["start_date", "end_date", "term_length", "notice_period"];
 
@@ -1049,7 +1280,7 @@ export function extractFields(doc: DocumentJson, schema: Schema, schemaSource: s
     fields,
     ...(schedules.length === 0 ? {} : { price_schedules: schedules }),
     look_here: lookHere(doc, fields.filter((f) => f.status === "not found" || f.confidence === "weak" || (f.flags ?? []).some((x) => x.startsWith("timing_not_read"))).map((f) => f.name)),
-    terms: reviewTerms(doc, fields.filter((f) => f.status === "found" && f.confidence !== "weak").flatMap((f) => (f.page === undefined || f.start === undefined || f.end === undefined ? [] : [{ page: f.page, start: f.start, end: f.end }]))),
+    terms: reviewTerms(doc, fields.filter((f) => f.status === "found" && f.confidence !== "weak").flatMap((f) => (f.page === undefined || f.start === undefined || f.end === undefined ? [] : [{ page: f.page, start: f.start, end: f.end }])), new Set(fields.flatMap((f) => (f.status === "found" && f.confidence !== "weak" ? (schema.fields.find((s) => s.name === f.name)?.labels ?? []) : [])))),
     derived: deriveFields(fields),
     derived_skipped: skippedDerivations(fields),
     date_order: dateOrder,

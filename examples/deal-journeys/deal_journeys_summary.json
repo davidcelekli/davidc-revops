@@ -244,7 +244,17 @@
       "won_median": 2,
       "won_n": 355
     },
+    "direction": {
+      "emails_and_calls": 12533,
+      "inbound": 6228,
+      "mode": "used",
+      "share_with_direction": 1.0,
+      "used": true,
+      "why": "",
+      "with_direction": 12533
+    },
     "early_window_days": 30,
+    "engaged_means": "attended a meeting or replied (inbound); a contact we only emailed or called is touched, not engaged",
     "exposure_only": [
       {
         "bases": [
@@ -416,7 +426,12 @@
         "won_n": 355
       }
     ],
+    "not_assessed_deals": {
+      "contacts engaged": [],
+      "single-threaded": []
+    },
     "type_mix": [],
+    "types_not_read": {},
     "verdicts": [
       {
         "bands": 3,
@@ -673,7 +688,8 @@
   },
   "single_threading": {
     "early_dm_n": 999,
-    "early_dm_rate": 0.355,
+    "early_dm_not_assessed": 0,
+    "early_dm_rate": 0.352,
     "ids": [
       "OPP-0102",
       "OPP-0245",
@@ -710,10 +726,12 @@
       "OPP-1408",
       "OPP-1512",
       "OPP-1524",
-      "OPP-1530"
+      "OPP-1530",
+      "OPP-9001",
+      "OPP-9003"
     ],
     "late_open": 59,
-    "single_threaded": 36,
+    "single_threaded": 38,
     "won_with_early_dm": [
       133,
       326
@@ -755,7 +773,7 @@
       "closed_won": 190,
       "deal_created": 967,
       "expansion": 132,
-      "first_reply": 559,
+      "first_reply": 12,
       "first_touch": 966,
       "renewal": 61
     },

@@ -63,7 +63,7 @@ NUM_RE = re.compile(
 # label only next to a period word ("in 2026", "Total 2026 to date", "| 2026 |"); "2040 new customers" is a number.
 NOT_AMOUNT_RE = re.compile(
     r"\b(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b|\b(?:19|20)\d\d-Q[1-4]\b|\bQ[1-4](?:[ -]?(?:FY ?\d{2}(?:\d{2})?|(?:19|20)\d{2}))?\b(?![.,]\d|%)"
-    r"|\bFY ?\d{2}(?:\d{2})?(?: ?Q[1-4])?\b|\b(?:19|20)\d\d-(?:0[1-9]|1[0-2])\b(?!-\d)|\bH[12]\b"
+    r"|\bFY ?\d{2}(?:\d{2})?(?:[ -]?Q[1-4])?\b|\b(?:19|20)\d\d-(?:0[1-9]|1[0-2])\b(?!-\d)|\bH[12]\b"
     r"|(?<![\d.,])\b(?:90|95|99)%(?=\s?CI\s+[-+$€£]?\d)")
 YEAR_RE = re.compile(r"(?<![$€£\d.,\w])(?:19|20)\d{2}(?![.,]?\d|\w|\s?(?:%|[kKmMB]|bn|million|billion|x)\b)")
 YEAR_BEFORE = re.compile(
@@ -289,6 +289,12 @@ def norm_period(p):
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
         return s
     return s
+
+
+def bare_label(v):
+    """The label when a source writes a quarter or year without FY ("2025-Q3"), else None."""
+    s = str(v or "").strip()
+    return s if period_kind(norm_period(s)) in ("quarter", "year") and not re.search("FY", s, re.I) else None
 
 
 def period_kind(p):
@@ -531,6 +537,7 @@ class Result:
         self.value, self.problem, self.data_period, self.confirmed = value, problem, data_period, confirmed
         self.n, self.k, self.rows, self.data_range = n, k, rows, data_range
         self.window = window   # the window the data says it covers ("trailing 12 months", "quarter"), if it says
+        self.bare = None       # a quarter or year label in the source that doesn't say FY ("2025-Q3")
         self.basis = None      # the churn or lifetime basis the data states (LTV, LTV:CAC), if it says
 
 
@@ -595,9 +602,11 @@ def compute(spec, period, src, cfg):
         if not b.value:
             return Result(problem="the denominator is zero")
         both_counts = _sub(spec, num).get("agg") == "count" and _sub(spec, den).get("agg") == "count"
-        return Result(value=a.value / b.value, data_period=a.data_period or b.data_period,
-                      confirmed=a.confirmed and b.confirmed, n=int(b.value) if both_counts else None,
-                      k=int(a.value) if both_counts else None)
+        out = Result(value=a.value / b.value, data_period=a.data_period or b.data_period,
+                     confirmed=a.confirmed and b.confirmed, n=int(b.value) if both_counts else None,
+                     k=int(a.value) if both_counts else None)
+        out.bare = a.bare or b.bare
+        return out
     if agg in ("change_pct", "difference"):
         cur, prev = spec.get("current"), spec.get("previous")
         if not isinstance(cur, dict) or not isinstance(prev, dict):
@@ -619,11 +628,12 @@ def compute(spec, period, src, cfg):
         for r in (a, b):
             if r.problem:
                 return r
-        if agg == "difference":
-            return Result(value=a.value - b.value, confirmed=a.confirmed and b.confirmed)
-        if not b.value:
+        if agg != "difference" and not b.value:
             return Result(problem="the previous value is zero, so a change in percent has no meaning")
-        return Result(value=(a.value / b.value - 1) * 100, confirmed=a.confirmed and b.confirmed)
+        out = Result(value=a.value - b.value if agg == "difference" else (a.value / b.value - 1) * 100,
+                     confirmed=a.confirmed and b.confirmed)
+        out.bare = a.bare or b.bare
+        return out
 
     if "file" in spec:
         return _compute_file(spec, period, src, cfg)
@@ -644,7 +654,7 @@ def _compute_file(spec, period, src, cfg):
             return Result(problem=f"column '{c}' is not in {rel} (columns: {', '.join(heads)}): "
                                   "name the right column, or map it with config columns")
     pc = rl.norm_header(spec.get("period_column") or "")
-    confirmed, data_range = False, None
+    confirmed, data_range, bare = False, None, None
     if pc:
         if pc not in cols:
             return Result(problem=f"period column '{pc}' is not in {rel} (columns: {', '.join(heads)})")
@@ -671,7 +681,7 @@ def _compute_file(spec, period, src, cfg):
                 span = f"{seen[0]} to {seen[-1]}" if seen else "no readable periods"
                 return Result(problem=f"{rel} has no rows for {p} (it covers {span}): supply data for {p}",
                               data_range=data_range)
-            confirmed = True
+            confirmed, bare = True, next((x for x in (bare_label(r.get(pc)) for r in rows) if x), None)
     filt = {rl.norm_header(c): v for c, v in (spec.get("filter") or {}).items()}
     rows = [r for r in rows if all(_cell_match(r.get(c), v) for c, v in filt.items())]
     sub = dict(spec, measure=rl.norm_header(spec["measure"]) if spec.get("measure") else None)
@@ -684,7 +694,7 @@ def _compute_file(spec, period, src, cfg):
             bs = {str(x.get(k) or "").strip() for x in rows}
             r.basis = bs.pop() if len(bs) == 1 and "" not in bs else None
             break
-    r.confirmed = confirmed
+    r.confirmed, r.bare = confirmed, bare
     r.data_period = norm_period(period) if confirmed else None
     r.data_range = data_range
     return r
@@ -698,16 +708,16 @@ def _compute_json(spec, period, src):
     val, chain, problem = resolve(data, spec.get("path", ""))
     if problem:
         return Result(problem=f"{rel}: {problem}")
-    data_period = None
+    data_period = bare = None
     if spec.get("period_path"):
         pv, _, pp = resolve(data, spec["period_path"])
         if pp:
             return Result(problem=f"{rel}: {pp}")
-        data_period = norm_period(pv) if isinstance(pv, str) else None
+        data_period, bare = (norm_period(pv), bare_label(pv)) if isinstance(pv, str) else (None, None)
     else:
         for obj in reversed(chain):
             if isinstance(obj, dict) and isinstance(obj.get("period"), str):
-                data_period = norm_period(obj["period"])
+                data_period, bare = norm_period(obj["period"]), bare_label(obj["period"])
                 break
     if isinstance(val, (dict, list)) and spec.get("agg"):
         items = list(val.values()) if isinstance(val, dict) else list(val)
@@ -726,7 +736,7 @@ def _compute_json(spec, period, src):
             return Result(problem=f"{rel}: '{spec.get('path')}' is not a number ({type(val).__name__}): "
                                   "point at a number, or add an agg")
         r = Result(value=x)
-    r.data_period = data_period
+    r.data_period, r.bare = data_period, bare
     r.confirmed = bool(data_period) and (period is None or norm_period(period) == data_period)
     for obj in reversed(chain):
         if isinstance(obj, dict) and isinstance(obj.get("window"), str) and obj["window"].strip():
@@ -1319,6 +1329,16 @@ def check_claim(c, doc_norm, src, cfg, defs=None):
                          "source if it is one")
         return out
     ok = matches(rec, stated, unit, cfg)
+    start = cfg["fiscal_year_start_month"]
+    if r.bare and start != 1 and spec.get("quarters") != "fiscal" and (
+            re.search("FY", str(c.get("period") or ""), re.I) or
+            any(norm_period(x) == period for x in re.findall(r"\bFY ?\d{2,4}(?:[ -]?Q[1-4])?\b|\bQ[1-4][ -]?FY ?\d{2,4}\b", c["text"], re.I))):
+        out["verdict"] = "PARTIAL" if ok else "UNVERIFIED"
+        out["settle"] = (f"the source writes {r.bare} with no FY, and with a fiscal year that starts in month {start} a plain "
+                         "quarter or year is usually the calendar one, which covers other months than the claim"
+                         + (": the number matches, the period isn't shown to" if ok else "")
+                         + ". Use dates, or add \"quarters\": \"fiscal\" to the source if its labels are fiscal")
+        return out
     mismatch = bool(period and r.data_period and r.data_period != period)
     if ok and mismatch:
         out["verdict"] = "PARTIAL"

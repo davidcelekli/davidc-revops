@@ -28,7 +28,7 @@ Only the items below change. Everything else in the customer's current order for
 
 | SKU | Item | Quantity | Unit price | Discount | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| PLAT-PRO | Pro platform, 8 months prorated | 1 | $32,000.00 | - | $32,000.00 |
+| PLAT-PRO | Pro platform, prorated to the end of the term | 1 | $32,000.00 | - | $32,000.00 |
 | PLAT-CORE | Credit for 8 unused months of Core platform | 1 | -$16,000.00 | - | -$16,000.00 |
 |  |  |  |  | List price | $32,000.00 |
 |  |  |  |  | One-time items | -$16,000.00 |

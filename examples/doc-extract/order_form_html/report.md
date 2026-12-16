@@ -13,12 +13,14 @@ Status: **ok**.
 
 | Field | Value | Page | Quoted text | Confidence | Rule |
 |---|---|---|---|---|---|
-| customer_name | Northwind Analytics Ltd | 1 | Customer: Northwind Analytics Ltd | exact-label | `customer_name.label_value` |
+| customer_name | Northwind Analytics Ltd. | 1 | Customer: Northwind Analytics Ltd. | exact-label | `customer_name.label_value` |
 | order_date | 2026-03-03 | 1 | Order Date: March 3, 2026 | exact-label | `order_date.label_value` |
 | term_length | 36 months | 1 | Subscription Term is thirty-six (36) months | exact-label | `term_length.label_value` |
 | list_price | USD 60,000.00 | 1 | Total \| $60,000.00 \| $48,000.00 | exact-label | `list_price.table_total` |
 | net_price | USD 48,000.00 | 1 | Total \| $60,000.00 \| $48,000.00 | exact-label | `net_price.table_total` |
 | payment_terms | Net 45 | 1 | Payment terms: Net 45 | exact-label | `payment_terms.label_value` |
+
+Every piece of body text is counted once: 0 under a known term, 0 to read above, 0 other, 5 already a field in the table, 2 table rows, 3 headings, 0 contents lines, 0 fragments with no sentence.
 
 ## Not found or not assessed
 

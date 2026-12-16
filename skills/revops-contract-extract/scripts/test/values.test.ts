@@ -51,8 +51,9 @@ test("number words and numbers", () => {
   assert.deepEqual(numbersIn("thirty-six (36) months, $56,000.00"), [36, 56000, 36]);
 });
 
-test("free text stops at the line end and drops trailing punctuation", () => {
-  assert.equal(findText(" Northwind Analytics Ltd.\nOrder Date")[0]?.value, "Northwind Analytics Ltd");
+test("free text stops at the line end and keeps only the punctuation that is its own", () => {
+  assert.equal(findText(" Northwind Analytics Ltd.\nOrder Date")[0]?.value, "Northwind Analytics Ltd.");
+  assert.equal(findText(" Northwind Analytics.\nOrder Date")[0]?.value, "Northwind Analytics");
   assert.equal(findText("   \n").length, 0);
 });
 

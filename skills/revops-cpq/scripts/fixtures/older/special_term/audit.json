@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {},
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-482",
+      "quote_sha256": "b04e7d02b16d212f3d0c9a7236fdd874b95549a50394603480988fd1155f4215",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Maja Lindqvist",
+          "email": "maja@example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ravi Anand",
+          "email": "ravi@example.org"
+        }
+      ],
+      "approvals": [
+        {
+          "year": "all",
+          "sku": "special_term:75f5f95244a2",
+          "discount_percent": "0",
+          "by": "Deal desk"
+        }
+      ],
+      "document_sha256": "8aad9deddeb94e1ca83ee8b1544de5c965fbb72e163fe7fcb57eaf1ce2c70a8f",
+      "manifest_sha256": "c4f92d68b5479693816f746e5287368461c7b3db0c9e83eed48ea7a528991df4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3db43ef0c0e21cf843772c68c072b233caf25a455b8ac2e7ce77fe18000cc975"
+    }
+  ]
+}

@@ -47,8 +47,8 @@ cite the primary source when available, and separate public findings from client
 | Usage | Optional | contract_id (or account), month, quantity; metric; usage_id dedupes. Rows for one month are summed. |
 | Deals (won) | Optional | deal_id, account, close_date, amount, currency, status (only won rows are read), type (new, expansion, renewal), start_date, contract_id. |
 | Chases | Optional | invoice_id, date, action, owner: the collections log (emails, calls, dunning steps). |
-| Finance | Optional | month, revenue, deferred_revenue, unbilled_receivables, currency: finance's own monthly figures, used only to check billings against them. |
-| Config (JSON) | Optional | thresholds, `timezone`, `bookings_basis`, `columns`, `names`. Defaults in `templates/config.json`; every key in `references/method.md`. |
+| Finance | Optional | month, revenue, deferred_revenue, deferred_revenue_12m (the part due as revenue within 12 months, for cRPO), unbilled_receivables, currency: finance's own monthly figures, used only to check billings against them. |
+| Config (JSON) | Optional | thresholds, `timezone`, `fiscal_year_start_month`, `bookings_basis`, `columns`, `names`. Defaults in `templates/config.json`; every key in `references/method.md`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates for every file are in `templates/`. Column names are matched loosely
 (`issue_date`, `invoice_date` and `date` all work). Dates may be ISO, US, day-first, text, or
@@ -87,6 +87,8 @@ time zone finance closes the books in. Save the answers as a config and run with
    python3 scripts/billing_collections.py --invoices $D/invoices.csv --payments $D/payments.csv \
      --contracts $D/contracts.csv --usage $D/usage.csv --deals $D/deals.csv --chases $D/chases.csv \
      --finance $D/finance.csv --as-of 2026-12-01 --out examples/report
+   # with the optional inputs (cRPO, a price change): --finance examples/optional/data/finance.csv
+   #   --config examples/optional/data/config.json --out optional-report/ (rpo.csv and price_changes.csv are kept in examples/optional/report)
    ```
    The same command (and `--prep ... --out examples/prep`) regenerates the examples; a test fails
    when they are stale. `tools/make_billing_collections_data.py` (pack root) rebuilds `examples/data`.
@@ -118,7 +120,8 @@ time zone finance closes the books in. Save the answers as a config and run with
    - **Contract billing schedule:** recurring and commitment invoices (net of credit notes) against
      annual value (else the commitment) x billing frequency, in advance unless the contract says
      arrears. Usage invoices are never counted here, so arrears overage is not "overbilling".
-     Schedule underbilled names the missing period; Billing not set up; Schedule overbilled.
+     Schedule underbilled names the missing period; Billing not set up; Schedule overbilled. Short last
+     period is a question for the contract's owner, not an error: ask whether it is billed in full.
    - **Possible double billing:** a self-serve recurring charge (no contract id) in a month a contract
      for the same account also bills.
    - **Closed won to first invoice:** from billing start (the later of close and contract start; for
@@ -130,8 +133,14 @@ time zone finance closes the books in. Save the answers as a config and run with
      by more than 2% [pack default] is a **Reconciliation gap**.
    - **RPO inputs** per open contract: contracted total, recurring billed to date, unbilled contracted
      value, the part scheduled in the next 12 months, cancellable or not. RPO = deferred revenue +
-     unbilled non-cancellable value: finance adds deferred revenue and decides; usage above the
+     unbilled non-cancellable value for service still to come: finance adds deferred revenue and decides; usage above the
      commitment, pay-as-you-go and (at some filers) arrears-billed contracts are outside it.
+   - **Remaining performance obligations** (contracts and finance files): deferred revenue + unbilled
+     non-cancellable value for service still to come, at finance's latest closed month end, per currency. Service delivered
+     and not billed is stated apart. A status "not final" means an invoice's charge type is unknown: ask, then rerun. A check for finance, not the
+     reported figure and not a forecast. cRPO needs `deferred_revenue_12m` in the finance file.
+   - **Price changes** (only with `price_changes` in the config): customers with a dispute, credit note or refund,
+     two months before and after each change. Small numbers are "not judged".
    - **Usage terms missing** (rate, overage rate, commitment period, rollover) and **Long payment
      terms** (over net 30), with the payment method mix.
    - **Data notes:** duplicates (exact repeats counted once; conflicting rows for one invoice id left out
@@ -157,7 +166,7 @@ If an invoice hinges on entity mapping, a credit disposition or a disputed usage
 
 `billing-report/`: `report.md`, `findings.csv` (id, kind, subject, currency, amount, evidence, definition,
 source), `ar_ageing.csv`, `dso.csv`, `usage_billing.csv`, `commitment_burn.csv`, `contract_billing.csv`,
-`first_invoice.csv`, `bookings_billings_revenue.csv` (`grain` month or quarter), `rpo_inputs.csv`, and
+`first_invoice.csv`, `bookings_billings_revenue.csv` (`grain` month or quarter), `rpo_inputs.csv`, `rpo.csv` (`delivered_not_billed` and `invoices_not_counted` beside the figure), `price_changes.csv` (with a price change in the config), and
 `billing_summary.json` (findings, counts, ageing totals and flagged ids, DSO latest with verdict, usage
 rate, burn, schedule, double billing, first invoice, reconciliation gaps, RPO input totals, data notes).
 CSVs written only when their section has rows. Text cells that a spreadsheet would run as a formula get

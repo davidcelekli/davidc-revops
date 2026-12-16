@@ -330,7 +330,7 @@
           },
           {
             "heading": "Additional purchases",
-            "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+            "text": "The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form."
           }
         ]
       },
@@ -412,6 +412,16 @@
         "by": "Deal desk",
         "role": "Deal desk",
         "at": "2026-10-21"
+      },
+      {
+        "year": "all",
+        "sku": "legal_wording",
+        "discount_percent": "0",
+        "by": "Lee Park",
+        "role": "General Counsel",
+        "at": "2026-10-22",
+        "wording_hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+        "terms_hash": "42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b"
       }
     ],
     "signatories": [
@@ -428,7 +438,41 @@
         "title": "VP Sales"
       }
     ],
-    "name": "Order form: Meridian Freight (three years)"
+    "name": "Order form: Meridian Freight (three years)",
+    "approved_free_text": [
+      {
+        "where": "value \"entities_covered\"",
+        "text": "Meridian Freight and its wholly owned subsidiaries"
+      },
+      {
+        "where": "value \"permitted_users\"",
+        "text": "Named users up to the seats on this order"
+      },
+      {
+        "where": "value \"remittance_details\"",
+        "text": "Bank details are printed on each invoice"
+      },
+      {
+        "where": "value \"use_case\"",
+        "text": "Fleet and shipment reporting across regions"
+      },
+      {
+        "where": "special term 1",
+        "text": "Price hold for added seats: Seats added during the term are priced at the seat unit price of the year they are added in."
+      },
+      {
+        "where": "Year 1, API-CALLS, unused commitment",
+        "text": "expires at the end of each contract year"
+      },
+      {
+        "where": "Year 2, API-CALLS, unused commitment",
+        "text": "expires at the end of each contract year"
+      },
+      {
+        "where": "Year 3, API-CALLS, unused commitment",
+        "text": "expires at the end of each contract year"
+      }
+    ]
   },
   "template": {
     "slug": "order_form",
@@ -449,7 +493,7 @@
     ],
     "starter": "order_form",
     "file": null,
-    "sha256": "59570eaf34ec7706f221fa9424475082e84b04fd72692dcca36ff47934c26739"
+    "sha256": "01f2ff3240e6c72f782f1b8fa76da119c8b8ed3ac58c754e1f3cbe9f1f971c2f"
   },
   "priced": {
     "years": [
@@ -820,6 +864,174 @@
   "rules_not_read": [],
   "changes_applied": 3,
   "quote_hash": "7ce833d9d206d57714e0943019d9d11eeeb757eae75833232964e2b1acfabba8",
+  "terms_hash": "42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b",
+  "wording_hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+  "wording": {
+    "hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+    "template": "order_form",
+    "template_approved": true,
+    "template_hash": "a8dabf66a96e0d759ebc86403322a2df6656599928b76deb6f9080aec8c50304",
+    "policy": {
+      "approver": [
+        "General Counsel",
+        "Legal Counsel"
+      ],
+      "special_terms_approver": [
+        "Deal desk"
+      ],
+      "custom_lines_approver": [
+        "Custom product desk"
+      ],
+      "approved_templates": {},
+      "standard_values": {}
+    },
+    "changes": [
+      {
+        "change": "filled",
+        "where": "special term 1",
+        "before": null,
+        "after": "Price hold for added seats: Seats added during the term are priced at the seat unit price of the year they are added in.",
+        "reason": "a clause the template does not have"
+      }
+    ],
+    "free_text": [
+      {
+        "where": "value \"data_region\"",
+        "text": "European Union",
+        "reason": null
+      },
+      {
+        "where": "value \"entities_covered\"",
+        "text": "Meridian Freight and its wholly owned subsidiaries",
+        "reason": null
+      },
+      {
+        "where": "value \"permitted_users\"",
+        "text": "Named users up to the seats on this order",
+        "reason": null
+      },
+      {
+        "where": "value \"remittance_details\"",
+        "text": "Bank details are printed on each invoice",
+        "reason": null
+      },
+      {
+        "where": "value \"use_case\"",
+        "text": "Fleet and shipment reporting across regions",
+        "reason": null
+      }
+    ],
+    "facts": [
+      {
+        "where": "value \"agreement_date\"",
+        "text": "2026-10-20"
+      },
+      {
+        "where": "value \"billing_frequency\"",
+        "text": "Annually in advance"
+      },
+      {
+        "where": "value \"customer.billing_address\"",
+        "text": "400 Example Avenue, Port Sample"
+      },
+      {
+        "where": "value \"customer.billing_contact\"",
+        "text": "Jonas Weller"
+      },
+      {
+        "where": "value \"customer.billing_email\"",
+        "text": "ap.meridian@example.com"
+      },
+      {
+        "where": "value \"customer.company_number\"",
+        "text": "MF-778120"
+      },
+      {
+        "where": "value \"customer.name\"",
+        "text": "Meridian Freight"
+      },
+      {
+        "where": "value \"customer.phone\"",
+        "text": "555-0123"
+      },
+      {
+        "where": "value \"customer.po_number\"",
+        "text": "PO-MF-2027-001"
+      },
+      {
+        "where": "value \"customer.registered_address\"",
+        "text": "400 Example Avenue, Port Sample"
+      },
+      {
+        "where": "value \"customer.tax_id\"",
+        "text": "EX-TAX-778120"
+      },
+      {
+        "where": "value \"offer_expires\"",
+        "text": "2027-01-15"
+      },
+      {
+        "where": "value \"order_number\"",
+        "text": "Q-2027-0207-B"
+      },
+      {
+        "where": "value \"payment_method\"",
+        "text": "Bank transfer"
+      },
+      {
+        "where": "value \"payment_terms\"",
+        "text": "Net 45"
+      },
+      {
+        "where": "value \"seller_address\"",
+        "text": "1 Sample Street, Exampleton"
+      },
+      {
+        "where": "value \"seller_legal_name\"",
+        "text": "Example Software Ltd"
+      },
+      {
+        "where": "value \"seller_name\"",
+        "text": "Example Software Ltd"
+      },
+      {
+        "where": "signatory client, name",
+        "text": "Priya Natarajan"
+      },
+      {
+        "where": "signatory client, title",
+        "text": "CFO"
+      },
+      {
+        "where": "signatory client, email",
+        "text": "priya.n@example.com"
+      },
+      {
+        "where": "signatory provider, name",
+        "text": "Sam Okafor"
+      },
+      {
+        "where": "signatory provider, title",
+        "text": "VP Sales"
+      },
+      {
+        "where": "signatory provider, email",
+        "text": "sam.okafor@example.org"
+      },
+      {
+        "where": "Year 1, API-CALLS, unused commitment",
+        "text": "expires at the end of each contract year"
+      },
+      {
+        "where": "Year 2, API-CALLS, unused commitment",
+        "text": "expires at the end of each contract year"
+      },
+      {
+        "where": "Year 3, API-CALLS, unused commitment",
+        "text": "expires at the end of each contract year"
+      }
+    ]
+  },
   "approvals_refused": [],
   "lint_warnings": [],
   "lint_scope": "all"

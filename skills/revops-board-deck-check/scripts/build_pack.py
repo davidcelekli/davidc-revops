@@ -162,6 +162,20 @@ def retention_window(nums, path, period):
     return ws.pop(), ""
 
 
+def fiscal_labels(nums, path):
+    """{"quarters": "fiscal"} for the revenue files: their documented quarters are fiscal, with or without FY.
+    Nothing when a window_end in revenue_retention.csv falls outside the fiscal quarter its row is labelled with:
+    those labels follow another calendar, so they can't stand for fiscal quarters."""
+    _, rows, _ = nums.src.table(nums.rel(path))
+    start = nums.cfg["fiscal_year_start_month"]
+    for r in rows or []:
+        end = cc.row_periods(str(r.get("window_end") or ""), start) or {}
+        label = cc.row_periods(str(r.get("quarter") or ""), start) or {}
+        if end.get("quarter") and label.get("quarter") and end["quarter"] != label["quarter"]:
+            return {}
+    return {"quarters": "fiscal"}
+
+
 def retention_words(ctx, p):
     """How a sentence names the retention window, in words with no digits (a digit would be an unclaimed number)."""
     w = cc.window_key(ctx.get("retention_window"))
@@ -297,9 +311,10 @@ def collect(inputs, nums):
             rq = labels[-1] if labels else None
             ctx["period"] = rq
         ctx["revenue_period"] = rq
+        fiscal = fiscal_labels(nums, ret) if nums.cfg["fiscal_year_start_month"] != 1 else {}
 
         def csvv(name, measure, metric, kind, key, flt=None, scale=None, agg="value", pc="quarter"):
-            spec = {"file": nums.rel(os.path.join(R, name)), "period_column": pc, "agg": agg}
+            spec = {"file": nums.rel(os.path.join(R, name)), "period_column": pc, "agg": agg, **fiscal}
             if measure:
                 spec["measure"] = measure
             if flt:
@@ -343,12 +358,12 @@ def collect(inputs, nums):
         bridge = nums.rel(os.path.join(R, "revenue_arr_bridge.csv"))
         targets = nums.rel(os.path.join(R, "revenue_targets.csv"))
         nums.add("arr_attainment", "ARR vs target",
-                 {"agg": "ratio", "scale": 100,
+                 {"agg": "ratio", "scale": 100, **fiscal,
                   "numerator": {"file": bridge, "period_column": "quarter", "measure": "end", "agg": "value"},
                   "denominator": {"file": targets, "period_column": "period", "filter": {"metric": "arr"},
                                   "measure": "target", "agg": "value"}}, "pct", period=rq)
         nums.add("net_new_attainment", "net new ARR vs target",
-                 {"agg": "ratio", "scale": 100,
+                 {"agg": "ratio", "scale": 100, **fiscal,
                   "numerator": {"file": bridge, "period_column": "quarter", "measure": "net_new", "agg": "value"},
                   "denominator": {"file": targets, "period_column": "period", "filter": {"metric": "net_new_arr"},
                                   "measure": "target", "agg": "value"}}, "pct", period=rq)
@@ -671,7 +686,7 @@ def deck_text(html_text, skip_appendix=True):
 
 def pack_years(md_body):
     """Years the pack's own period labels and dates name: only these may stand bare as period labels."""
-    return set(re.findall(r"\b((?:19|20)\d\d)-(?:Q[1-4]|\d\d)\b", md_body))
+    return set(re.findall(r"\b(?:FY)?((?:19|20)\d\d)-(?:Q[1-4]|\d\d)\b", md_body))
 
 
 def _gate(md_body, deck_html, claims_doc, root, cfg, labels=None, definitions=None):

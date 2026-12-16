@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-482",
+      "quote_sha256": "f114ee0bbc303f3d5ffffda2cae341bc43ccc2158ad85963d638fa8ce1c7f523",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Maja Lindqvist",
+          "email": "maja@example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ravi Anand",
+          "email": "ravi@example.org"
+        }
+      ],
+      "document_sha256": "33f866c9650fc193d416842d5a4f74d3a1df278cd79972cddcba2bf80d74ad5d",
+      "manifest_sha256": "13fc806c644abb3047e5f9695b48a64b2a93f5cd17c5d2147f6f56f779e27a41",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ea966e2075fb75d0402219be107666e666901b6b6a464fb1b0b351214a7d097b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Maja Lindqvist",
+      "email": "maja@example.com",
+      "signature_text": "Maja Lindqvist",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-09-10T09:00:00Z",
+      "document_sha256": "33f866c9650fc193d416842d5a4f74d3a1df278cd79972cddcba2bf80d74ad5d",
+      "manifest_sha256": "13fc806c644abb3047e5f9695b48a64b2a93f5cd17c5d2147f6f56f779e27a41",
+      "prev_hash": "ea966e2075fb75d0402219be107666e666901b6b6a464fb1b0b351214a7d097b",
+      "hash": "ee6d16e208893fdc295f64a1ac2f3f39f26dab5e7c0c4d46c03e077feb46c9b5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ravi Anand",
+      "email": "ravi@example.org",
+      "signature_text": "Ravi Anand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-09-11T09:00:00Z",
+      "document_sha256": "33f866c9650fc193d416842d5a4f74d3a1df278cd79972cddcba2bf80d74ad5d",
+      "manifest_sha256": "13fc806c644abb3047e5f9695b48a64b2a93f5cd17c5d2147f6f56f779e27a41",
+      "prev_hash": "ee6d16e208893fdc295f64a1ac2f3f39f26dab5e7c0c4d46c03e077feb46c9b5",
+      "hash": "d5d0f0c4384490d869b875c57039bfa49fc10ae35e7261febc8c0c91c733e904"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-09-11T09:00:00Z",
+      "document_sha256": "33f866c9650fc193d416842d5a4f74d3a1df278cd79972cddcba2bf80d74ad5d",
+      "manifest_sha256": "13fc806c644abb3047e5f9695b48a64b2a93f5cd17c5d2147f6f56f779e27a41",
+      "prev_hash": "d5d0f0c4384490d869b875c57039bfa49fc10ae35e7261febc8c0c91c733e904",
+      "hash": "c2b35ef5463de4bf62e27ed8a62dcc954dbad6b91244f9c3a0b0eb0e49c39a9c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f9bd467b527964bcba99a0670e62b2ef70e6a8fd72b9eeb38f8cdc26a91470c7",
+      "at": "2026-09-11T09:00:00Z",
+      "document_sha256": "33f866c9650fc193d416842d5a4f74d3a1df278cd79972cddcba2bf80d74ad5d",
+      "manifest_sha256": "13fc806c644abb3047e5f9695b48a64b2a93f5cd17c5d2147f6f56f779e27a41",
+      "prev_hash": "c2b35ef5463de4bf62e27ed8a62dcc954dbad6b91244f9c3a0b0eb0e49c39a9c",
+      "hash": "f102ca4525d7ebb670611ab80d9e296950faaec7e4ef5cde5a3cfd067a50949d"
+    }
+  ]
+}

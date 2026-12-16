@@ -36,6 +36,30 @@ domains, and a count of values that couldn't be read per column (for example `em
   error asking for an outcome field. Customers are never ranked by file order: ties break on ARR,
   then the shorter sales cycle.
 
+**Are the ICP's fields in the data?** (wiki failure mode [ICP not usable in data](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/icp-not-in-data.md)).
+The share of accounts with a blank size (`employees`), `industry` or domain measure: the measure specific to your market
+that the ICP depends on, named in `extra_attributes`. Without one it is "not assessed", because no
+column says which measure that is. The blank share of the website domain is given too, as its own row: it is
+not the wiki's domain measure, but matching needs it. Accounts are the rows of the customers and prospects files (lost deals are deals,
+so they are left out; a company in both files counts in each). Blank means empty or a filler such as `-`, `n/a`,
+`none`, `unknown` or `tbd`. A size that is filled in but unreadable is counted apart (`unreadable`), not as blank.
+A file without the column is left out of that field's base. The wiki's check looks at accounts created last quarter: with a
+`created_date` (or `created_at`, `account_created`) column the same shares are given for the calendar quarter before
+the one holding `as_of` (config; else the latest created date in the files). Output: `icp_field_blanks.csv`
+and `icp_fields` in `icp_model.json`, shares to 4 decimals. The wiki gives no threshold for "many".
+
+**Dates** (`won_date`, `created_date`): ISO, numeric dates with `/`, `.` or `-`, 2-digit years and month names
+(`Jan 5, 2026`) are read, and a time of day is dropped. The day/month order is decided once per file (`scripts/date_order.py`,
+the same rule in every skill): `date_order` in the config always wins, else at least two thirds of the dates that
+are real one way only; impossible dates and ISO dates don't vote. Under two thirds, or with no evidence, the file follows
+the order the other files (customers, prospects, lost deals) agree on. When none tells, or they disagree, month first
+(this was day first), and the report says first that it was assumed, for how many dates and which setting decides it. In
+an undecided file that no other file settles, with a two-way date in more than 5% of its rows, those dates stay unread. An order set in the config is followed, not judged, but when it makes more than 5% of a
+column's dates impossible, what rests on that column is not assessed. The note gives the number of dates and
+says that the columns may be written in different orders ("auto" reads each its own way). At 5% or under the figures
+stand and the dates are listed. `date_order` takes one value for all columns, not one per column. The Data check counts the dates that can't be read; when that is more than 5% of a column, what rests on it
+(accounts created last quarter, the out-of-time test) is "not assessed". `dates` in `icp_model.json` has the counts.
+
 ## 1. Labelling the training data
 
 | Record | Positive weight | Negative weight | Why |
@@ -128,7 +152,8 @@ optional statistical model for large histories is **not built** in this version.
   customer's domain or one of its `aliases` (separated by `;`, `,` or `|`) gets the status
   **"Existing customer: expansion"** and the routing "account owner: expansion". It is not tiered,
   ranked or enriched as a new prospect, and it is listed in `expansion_list.csv` with the customer
-  it matched and how (`domain` or `alias x.com`). Churned customers don't match: they are prospects
+  it matched and how (`domain` or `alias x.com`). Customers that left don't match (a status of churned, cancelled, lost, inactive, former, terminated, expired or not renewed;
+  "at risk of churn" and "pending cancellation" are still customers): they are prospects
   again. Free-mail domains never match. The mechanism follows an internal account-ranking method
   (matching on domains and aliases); no names or numbers were taken from it.
 - **Order:** already a customer, then competitor domain, then your exclude rules, then free-mail, then "Enrich first", then

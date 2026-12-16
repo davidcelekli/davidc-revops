@@ -2,7 +2,7 @@
 """Rebuild the revops-dashboards examples.
 
 Writes only examples/dashboards/:
-  <skill>.html            one --from-skill dashboard for each of the five example folders (the pipeline one
+  <skill>.html            one --from-skill dashboard for each example folder in PRESETS (the pipeline one
                           also reads sample-data/ through --source-data, for its bookings pacing chart)
   template.html           the full spec in skills/revops-dashboards/templates/dashboard.json
   revenue.html            skills/revops-dashboards/templates/revenue_overview.json (data from tools/make_revenue_data.py)
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "revops-dashboards")
 BUILD = os.path.join(SKILL, "scripts", "build_dashboard.py")
 OUT = os.path.join(ROOT, "examples", "dashboards")
-PRESETS = ("pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit", "call-notes")
+PRESETS = ("pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit", "call-notes", "renewals")
 EXPORT_FROM = "pipeline-forecast"
 
 

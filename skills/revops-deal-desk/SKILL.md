@@ -49,12 +49,16 @@ cite the primary source when available, and separate public findings from client
 | Approval timestamps | Optional | `requested_at`, `approved_at` columns enable approval cycle time, and an approval dated after the close date is flagged ("approved after close"). |
 | Deal events (`--deal-events`) | Optional | `deal_id, event, date`, optional `stage`, `segment`: security review requested and completed, contract sent, redline rounds, signed. Enables contract and security-review cycle time by segment, redlines per deal and security reviews found late. |
 | Quote history (`--quotes`) | Optional | `deal_id, stage, created, discount_pct`, optional `quote_id, quote_total, currency, primary`. Enables early discounting and discount by stage; with `quote_id`, won deals with no CRM quote and quotes with no opportunity. |
+| Quote times and details (more columns in `--quotes`) | Optional | `created_at, ready_at, sent_at` with a time of day, and `approval_requested_at, approved_at, request_type`: quote turnaround. `status` or `sent_at`, `primary`, `term_months`, `start_date`, `test_quote`: quote data integrity. `revision` (yes/no) marks a change the customer asked for after sending. |
+| Quote lines (`--quote-lines`) | Optional | `quote_id, product, quantity, net_price`, optional `approved_free`. Enables incomplete quotes and the product comparison. |
+| Booking checks (`--booking-checks`) | Optional | Order management's log, one row per submission: `deal_id, submitted_at, result`, optional `reason, corrected_fields, self_serve`. Enables booking accuracy. |
+| More deal columns | Optional | `stage` and `amount` (missing quotes and mismatches), `self_serve`, `auto_renewed`, `terms_changed`, `redlined`, `billing_frequency` (non-standard deal share). |
 | Signed orders (`--orders`) | Optional | `deal_id, order_total, currency` (with `--quotes`): the file `revops-contract-extract`'s `order_row.ts` writes from each order form. Enables quote vs signed order. |
 | Approval requests (`--approval-requests`) | Optional | `request_id, deal_id, level, requested_at, decided_at`. Enables deal desk turnaround in business hours by level against a service level. |
 | `--discount-bands` | Optional flag | Average discount by deal size, segment, approval level and week of quarter (`discount_by_band.csv`). |
 
 Amounts can carry a currency symbol or code before or after the number (`CA$ 12,000`, `12 000 EUR`,
-`£9,500.00`, `(1,200)` for a negative), with either `1,234.56` or `1.234,56` separators. The script
+`£9,500.00`, `(1,200)` for a negative), with either `1,234.56` or `1.234,56` separators, or a `currency` column can give the code. The script
 records each row's currency and never adds or compares two currencies: a deal priced in GBP against a USD
 price book, or invoiced in another currency, is "not assessed: currency mismatch", and value-weighted
 figures come one per currency. To convert instead, give rates in the policy (`fx_rates`, see the table
@@ -66,7 +70,8 @@ spaces don't matter). Column names are matched loosely; if a required one is mis
 by name. Header-only templates: `templates/deals.csv`, `templates/price_book.csv`,
 `templates/invoices.csv`, `templates/amendments.csv`, and for the optional deal-process inputs
 `templates/deal_events.csv`, `templates/quotes.csv`, `templates/signed_orders.csv`,
-`templates/approval_requests.csv`. Without those inputs every output is exactly as before.
+`templates/approval_requests.csv`, `templates/quote_lines.csv`, `templates/booking_checks.csv`. A metric whose
+input is missing says "not assessed" and why, never 0.
 
 ## Your names: the prep run
 
@@ -79,6 +84,7 @@ python3 scripts/deal_check.py --prep --deals deals.csv --price-book price_book.c
 ```
 
 It writes `prep/prep.md` for the person, and `prep/prep.json` and `prep/config.proposed.json` for you.
+A deal status it doesn't know is listed under "To confirm": read as open, the deal would not be checked.
 
 1. Read `prep.md`. Each line under "To confirm" is a guess. Ask the user about all of them in one
    message, quoting the values and row counts; don't settle them yourself.
@@ -103,6 +109,8 @@ Every key is optional, and without them each output is exactly what it was befor
 | `late_stages`, `security_review_late_days` | Stages at which a security review is a late find, and the window before close (30 days) that also makes it late. |
 | `early_stages` | Your stages before negotiation, where a discount counts as early. Without it, stage names are read by their words and any name that can't be placed is listed, not guessed. |
 | `approval_sla_hours`, `business_hours` | Decision service level in business hours by approver title or rank (default 8 for managers, 16 above), and the business day ([9, 17]). |
+| `metrics_from`, `metrics_to` | The period for quote turnaround, booking accuracy, non-standard deal share and quote data integrity (`YYYY-MM-DD`). Without them, everything up to the as-of date. |
+| `quote_stages`, `standard_billing_frequencies` | Your open stages at which a deal should have a primary quote (default: proposal, quote, negotiation, commit, contract and later words), and the billing frequencies finance approved, e.g. `["annual"]` (without it billing frequency is not assessed). |
 | `redline_floor`, `quote_order_tolerance_pct`, `size_bands` | Annual value below which redlines are listed (off), the quote vs order tolerance (0.5%), deal-size band edges ([25000, 100000]). |
 
 Discounts are compared within each segment under the segment names in the file, so Startups, SMB or
@@ -126,9 +134,10 @@ Named Accounts all work as they are.
 
 1. **Check the files.** The report's "Data check" section lists rows, deals, date range, missing
    columns, unreadable values, the currencies found and the date order. Day-first or month-first is
-   decided once per file from all its date columns; a file whose dates disagree (25/03 in one column,
-   03/25 in another) stops with an error naming them. "Assumed" means no date showed the order: ask the
-   user and set `date_order`. Also check products not in the price
+   decided once per file from all its date columns; a file that can't tell follows the run's
+   other files. A line that says "assumed" means no file showed the order: ask the user and set `date_order`. A deals file
+   with both orders (25/03 in one row, 03/25 in another, and many like 03/04) stops with an error that names the setting;
+   another such file is set aside as not assessed. Also check products not in the price
    book and whether status covers lost deals. Say which analyses are "not assessed" (no approver
    column, no lost deals, no invoice deal ID). Under 30 won deals everything is "indicative only".
 2. **Confirm the policy.** If the user has one, write it to `policy.json` (see
@@ -177,7 +186,13 @@ Named Accounts all work as they are.
      present the win-rate gap as the discount's effect.
    - "Won with no CRM quote" can be a quote kept in another tool: ask where it lives before calling
      it a control gap. A quote vs order mismatch is "possible" until both documents are read; a
-     one-year net on the order form against a multi-year quote total is not one (`source_field`).
+     one-year net on the order form against a multi-year quote total is not one. When the order's `flags` say
+     the value is a price per year, the script lists it as "not comparable"; when they don't, read `source_field`.
+   - Quote turnaround ends when the quote is approved, if it needed approval, and ready to send, not when
+     it was sent. Quote the approval wait apart: only that part is the deal desk's.
+   - Booking accuracy needs order management's own log. Don't offer the quote vs order match as a stand-in.
+   - Non-standard share: give it by count and by value, and read the types, not the total. A high share with the
+     default policy may only mean the policy isn't the company's.
    - Turnaround counts business hours from the complete request; a desk that is fast but sent back
      by finance is not fast. Public holidays are not known to the script.
    - "Possible double billing" means two invoices bill the same period for the same amount. Check
@@ -241,6 +256,10 @@ Hand back the `deal-desk-report/` folder and a summary in chat:
    discount), `quote_checks.csv` (won deals with no quote, quotes with no opportunity, quote vs
    signed order), `approval_turnaround.csv` (business hours vs service level) and
    `discount_by_band.csv`, each with its summary key and report section.
+   **Wiki metrics:** `non_standard_deals.csv` (always: each won deal, its non-standard types, whether every
+   approval came before signature), `quote_turnaround.csv` and `quote_integrity_exceptions.csv` (with
+   `--quotes`) and `booking_checks.csv` (with `--booking-checks`). Summary keys `non_standard_share`,
+   `quote_turnaround`, `quote_data_integrity`, `booking_accuracy`.
 7. **Deal desk process note**: whether they need one yet (signal: frequent order-form errors and
    approval delays, not company size), who owns it, intake checklist, service levels, metrics.
 Every CSV row carries its `currency` as a last column (`deal_checks.csv` also `source_currency`, the

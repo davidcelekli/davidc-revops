@@ -23,7 +23,7 @@ Every threshold can be changed in the config JSON. Sources are in `sources.md`.
   "conversion_window_days": 90,
   "ramp_months": 3,
   "balance_band": [0.8, 1.25], "balance_min_expected": 5, "balance_skip_teams": [],
-  "small_sample": 20,
+  "small_sample": 20, "date_order": "auto",
   "default_owner_roles": ["queue", "integration", "admin", "system", "default", "api", "unassigned"],
   "sdr_roles": [...], "ae_roles": [...], "csm_roles": [...], "agent_words": [...],
   "hand_raiser_sources": ["demo request", "contact sales", "contact us", "talk to sales", "pricing request", ...],
@@ -42,9 +42,19 @@ with a JSON error naming it (exit 1).
 
 - **Columns:** one column per field, chosen once per file: the config's `columns` first, then built-in names.
 - **Timestamps:** ISO (`2026-11-10 10:00`, `2026-11-10T10:00:00`), with `Z` or an offset (`+01:00`, `+0100`),
-  or US / day-first text with an optional AM/PM. Day/month order is decided once per file. A value with an offset
+  or US / day-first text with an optional AM/PM. A value with an offset
   keeps it; one without is read in `timezone`. The system time zone is never used. A date with no time can't be
   timed in minutes: "not assessed".
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: a file the run needs
+  (leads or owners) stops it with an error that names the setting, any other file is left out and what needs it says
+  "not assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`) always wins. A
+  time after the date (`01/02/2026, 10:15 AM`) is fine.
 - **Amounts:** `.` decimal point, optional `,` thousands, an optional sign or code. A prefixed dollar (C$, A$, ...)
   or `€`/`£` names the currency; a bare `$` takes the currency column. Pipeline is summed per currency only.
 - **Duplicates:** repeated lead ids and repeated emails are noted under Data notes; each row is still counted.
@@ -128,7 +138,8 @@ with a JSON error naming it (exit 1).
   lead-disposition-coverage].
 - **N = 10** calendar days [vendor: ShoutEx; some teams allow 14]. Target close to 100% [operator].
 - An exit with no reason is listed separately; an outcome after day N is "no outcome by day N" with the late date
-  shown. The SQL time comes from `sql_at` or a disposition word in `exit_words`.
+  shown. The SQL time comes from `sql_at` or a disposition word in `exit_words` (a
+  negated one, such as "Not converted", is not that exit).
 
 ## Stages and statuses
 
@@ -172,7 +183,8 @@ with a JSON error naming it (exit 1).
 ## SDR handoff, meeting conversion and pipeline per SDR
 
 - **Held:** meetings with a held time not after the as-of moment and an outcome that is not a no-show,
-  cancellation or reschedule (no-shows are counted separately) [wiki: sdr-meeting-conversion-rate].
+  cancellation, reschedule, "not held", "did not attend" or "missed" (counted apart as no-shows); "Declined" is one too,
+  unless the meeting has an accepted or rejected time, which makes it the rep's decision [wiki: sdr-meeting-conversion-rate].
 - **Window:** the AE accepts or rejects within 8 working hours of the meeting [company: GitLab], counted in
   business minutes. Meetings still inside it with no decision are left out. A meeting with a date but no time
   can't be timed: any acceptance counts, no decision is judged from the next day, and the status says how many.
@@ -182,7 +194,9 @@ with a JSON error naming it (exit 1).
   measured) [survey: Bridge Group]; shown for context only.
 - **Pipeline per SDR:** the amount on meetings accepted in the window, per currency, x 365 / days in the period,
   / ramped SDR FTE (each SDR's average ramp fraction over the period, employed days only). Split into meetings
-  held x converted x average value [wiki: pipeline-per-sdr]. Agent-booked meetings are left out of the human
+  held, converted, and converted x average value per currency [wiki: pipeline-per-sdr]: the average divides a
+  currency's pipeline by the converted meetings with an amount in that currency, never by all of them. Converted
+  meetings with no readable amount are counted apart. Agent-booked meetings are left out of the human
   figure. Survey median $3.78M a year, driven by deal size [survey: Bridge Group 2025]: context, not a target.
 - **AI agent:** meetings whose `booked_by` or SDR name holds an agent word. Conversion on the same definition as
   people; human meetings in the same period and before the agent's first meeting are shown. No human meeting
@@ -193,7 +207,20 @@ with a JSON error naming it (exit 1).
 - **Pairs:** MQL->SAL, SAL->SQL, SQL->SQO; cohort by the date the lead entered the earlier stage; converted if the
   later stage came within `conversion_window_days` (90) [wiki: lead-stage-conversion-rate]; cohorts whose window
   has not closed are left out. SQO comes from `sqo_at` or a meeting the AE accepted for that lead.
-- A hand-raiser that skips straight to SQL counts as passing through SAL [wiki pitfall].
+- A skipped stage counts as passed through [wiki pitfall], on the day of the next stage the lead reached, at both ends: a
+  hand-raiser that went straight to SQL is converted in MQL->SAL and has entered SAL->SQL. The same holds for an SQO time with
+  no SQL time.
+- A stage with no column, or with a blank one, is "not assessed" for both steps it belongs to, never 0%. A blank column after
+  a dated stage, with nothing dated later, is a stage nobody has reached yet: that is a real 0%.
+- A date without a time is compared by day. A later stage dated before the earlier one, within the window, was filled
+  in late: the lead counts as passed (`dated_before`). One from longer before, or an acceptance from before the lead
+  became an MQL, is an earlier cycle or a wrong date: the lead entered the stage and has not passed it since, so it
+  stays in `entered` only (`not_passed_dated_before`). With more than one such lead and over 10% of the step [pack
+  default], it is "not assessed". The report gives both numbers. With several accepted meetings the first one counts.
+- Output: the report table, `stage_conversion.csv` (step, source, converted, entered, conversion_rate as a share,
+  window_days, small_sample, status, dated_before, not_passed_dated_before) and `stage_conversion` in the JSON, with
+  these limits: MAL->MQL is not assessed (no time for entering MAL in the file), and the split is by source only, not
+  by segment or motion.
 - Published MQL-to-SQL figures differ five-fold because definitions differ, and the "13%" figure was lead to
   opportunity [vendor: Visionary Marketing; practitioner: MarketScale]: the report compares only with the
   company's own trend.

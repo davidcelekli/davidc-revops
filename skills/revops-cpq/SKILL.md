@@ -55,9 +55,9 @@ cite the primary source when available, and separate public findings from client
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Catalogue (`--catalogue`, CSV or JSON) | Required | `sku, name, family, description, list_price, unit, billing (recurring, one_time, usage), active, currency`, and optionally `cost` (per unit, in the row's currency, for margin floors). To sell in several currencies, give a SKU one row per currency; the quote uses its own. Nothing is converted: a product with one price in another currency is warned about, and a price book with no row for the quote's currency blocks it. |
+| Catalogue (`--catalogue`, CSV or JSON) | Required | `sku, name, family, description, list_price, unit, billing (recurring, one_time, usage), active, currency`, and optionally `cost` (per unit, in the row's currency, for margin floors) and `free_item` (`true` for a product meant to cost nothing). To sell in several currencies, give a SKU one row per currency; the quote uses its own. Nothing is converted: a product with one price in another currency is warned about, and a price book with no row for the quote's currency blocks it. |
 | Pricing rules (`--rules`, CSV or JSON) | Required (may be header only) | `name, kind, skus, families, priority, active, starts_on, ends_on, config` (config is JSON). Kinds and settings: `references/method.md`. |
-| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. A usage line also gives `overage_unit_price` and `unused_commitment`. Optional: `billing` (frequency, advance or arrears, net days), `proration` (monthly or daily), a line's `starts_on` (seats added mid-year, co-terming) and `owned_skus` (what the customer already has). |
+| Quote (`--quote`, JSON) | Required | Template, currency and `term_months` (both required, none is assumed), start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. A usage line also gives `overage_unit_price` and `unused_commitment`. Optional: `billing` (frequency, advance or arrears, net days), `proration` (monthly or daily), a line's `starts_on` (seats added mid-year, co-terming) and `owned_skus` (what the customer already has). For an upgrade, `upgrade_from` gives the old product, its quantity, the months left (12 at most) and `unit_price`, what the customer paid. |
 | Who approves what | For approvals | Without `approvers` on a discount limit, anyone recorded approves. Ask for the approval matrix (who may approve up to which discount) and put it on the limit as `approvers`; ask whether small and enterprise deals use different bands (one limit rule per family or SKU set, or `applies_when` on a customer value). Ask too who approves a low margin and payment terms past the standard. |
 | What may be sold together | Optional | Products that need or exclude each other, minimums and pack sizes: `requires`, `excludes` and `quantity_rule` rules. |
 | Changes (`--changes`, JSON) | Optional | Typed changes applied in order, all or nothing: to a quote, a template or the catalogue (`references/method.md`). |
@@ -79,7 +79,7 @@ refusal prints `{"error": ..., ...}` with the details (for example `approvals_pe
 and exits 1.
 
 ```bash
-# 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes); prints quote_hash.
+# 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes); prints quote_hash, terms_hash and wording_hash.
 #    With billing terms and a start date, also invoice_schedule.csv
 node scripts/price.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
   --quote examples-input/quote_annual.json [--changes changes.json] [--lint lint.json] [--policy policy.json] --out out/quote
@@ -143,12 +143,15 @@ discount. Never compute a price or a discount yourself; every amount comes from 
 ## What to check before trusting the output
 
 - **Status.** `ready`, `needs_approval`, `missing_values` or `problems`. Problems block the
-  document: an unknown SKU, a negative price, years that do not match the term, a part year at a
+  document: no lines, an unknown SKU, a negative price, years that do not match the term, a part year at a
   full year's list price, a credit with no upgrade rule, a total below zero, a broken product rule (a missing or barred
   product, a quantity not allowed), or payment terms that contradict the quote's own words.
-- **Warnings and rules not applied** (`quote_report.md`). An expired, inactive or unreadable rule
-  is skipped. Graduated bands that start above 1 price the units below at the first band's
-  price, and a credit larger than its line is capped. Read both lists before quoting a number.
+- **Warnings and rules not applied** (`quote_report.md`). An expired or inactive price rule
+  is skipped. A limit never drops out that way: one that does not read makes the quote `problems`, and one that ran
+  out, or names other customer segments, still applies with a warning until another limit covers the line. To end one, set
+  `active` to false. Graduated bands that start above 1 price the units below at the first band's
+  price, a credit larger than its line is capped, and a one-time item on several years is charged in
+  each. Read both lists before quoting a number.
 - **Notes per line** say why each price is what it is: a tier, the term, a bundle, a package, an
   uplift, or an agreed price or discount. An agreed price on a line switches off its tiers and
   uplift; confirm it was meant.
@@ -158,7 +161,7 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   from rules needs approval like a percentage does. A discount exactly at the limit needs none.
   An approval holds for exactly the percentage it names. When the limit names `approvers`, the
   pending entry says who must approve, and an approval whose `role` (or title in `by`) ranks
-  lower is refused. Run `catalogue_check.ts`: `tier_over_limit` lists tier prices that send every
+  lower is refused. A title counts only whole: "Assistant to the CFO" or "Former CEO" approves nothing. Run `catalogue_check.ts`: `tier_over_limit` lists tier prices that send every
   quote at that volume for approval.
 - **Margin (internal).** With a `cost` in the catalogue, `quote_report.md` and `priced_quote.json` show the
   margin, and a line under a `margin_floor` waits for approval as `margin:<sku>`. Cost and margin never
@@ -166,6 +169,8 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   files, never `priced_quote.json` or the report. A product with no cost is warned about, not passed.
 - **Payment terms.** With a `payment_terms` rule, billing terms outside it wait for approval of exactly
   those terms (`payment_terms:quarterly-advance-net45`), and a quote that states none is a problem.
+- **Total contract value.** An order form over one year ends its price tables with each year's net and
+  the total contract value. Check it against what was agreed.
 - **Invoice schedule.** Its invoices add up to the TCV exactly. Read the dates: usage above the
   commitment and taxes are not on it, and it is a plan for billing, not an invoice.
 - **Conditional rules** (`applies_when`). When the quote does not say (no billing terms, no such customer
@@ -173,9 +178,14 @@ discount. Never compute a price or a discount yourself; every amount comes from 
 - **Special terms and custom lines.** Every special term waits for approval of its exact text
   (`special_term:<id>`), and a line not in the catalogue waits for approval after a product or
   engineering feasibility check, whenever any discount limit exists. Approve by copying the
-  pending entry's `year`, `sku` and `discount_percent`. Prefer a catalogue product or a
+  pending entry's `year`, `sku` and `discount_percent`; a custom line, a credit or a giveaway also needs its `terms_hash`, since
+  it was approved at one price and quantity. The deal desk or a product or engineering head releases a custom line. Prefer a catalogue product or a
   structured field to a special term where one exists.
-- **Usage lines.** A usage product's line is priced at the committed quantity. It needs
+- **Credits and giveaways.** With a discount limit in force these wait for the deal desk too: an upgrade credit for more units
+  than are bought or cut to the line's price (`credit:<sku>`), a year with nothing on it (`empty_year`), an order for nothing
+  (`zero_total`). Check a credit's quantity, months and price paid against the old order.
+- **Usage lines.** A usage product's line is priced at the committed quantity. An overage price below list is
+  a discount, held to the line's limit (`overage:<sku>`). It needs
   `overage_unit_price` and `unused_commitment` (listed in `missing_values` until given); both are
   printed under "Usage terms" on the document. Ask what overage costs and whether unused units
   expire or roll over; never invent a premium.
@@ -184,7 +194,36 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   Any later change to a priced line, the term, the dates, the customer or the special terms
   refuses it, and so does an `expires_on` before the quote's start date; `approvals_refused`
   says why. An entry without `quote_hash` still works, but the report says "approval not bound
-  to this quote". Approver and date go into the audit and the signing certificate.
+  to this quote". `terms_hash` binds the same terms but leaves out contacts, addresses, tax id and PO number,
+  so correcting one of those keeps the approval. Approver and date go into the audit and the signing certificate.
+- **Legal wording.** What the customer will read is held against the approved template. A clause or
+  section edited, added, removed or moved, a special term or a field the template never had waits for
+  one approval, `legal_wording`, with each change before and after. Filling the template's own blanks with what they ask
+  for (a date, a region, a plain use case) needs none, nor does moving from one usual choice to another ("Net 30" to
+  "45 days from invoice"; a `payment_terms` rule still applies), nor untouched wording. The approver is Legal unless a `legal_wording` rule names another, and must be given as
+  `role`. Copy the pending entry's `year`, `sku`, `discount_percent` and `wording_hash` into
+  `approved`; add `terms_hash` to bind the price as well. Any later change to the wording reopens it.
+  A new contact, address, PO number or signatory does not, while it has the plain shape of one. "N/A" or "None" will do where there is none. Show the person every change and never record an approval nobody gave. Read `characters`
+  on a change: it names look-alike and invisible letters. A house template's own blanks
+  need a kind or a list of texts under `standard_values`. `document.ts`, `sign.ts` and `verify.ts` check again.
+- **Free text and facts the customer will see.** `free_text` lists the wordy values (use case, permitted users, data
+  region, remittance details, custom line descriptions, year labels), "not checked as terms"; `facts` lists every name,
+  address, title, contact and number as typed. Both are in the output, the report and the pending approval. Show the
+  person both lists before they approve or send. Free text waits for legal when it grants, limits or promises something, is not
+  clearly in English, holds an amount, a time span or a count of what is sold, or is over 160 characters. What the
+  customer does, or how big it is, passes ("Scheduling for 3 clinics", "Refund tracking"). A fact waits when it holds a clause.
+  The use case prints on the form: keep deal notes ("platform fee stays flat") out of it.
+  Once a quote has an approval, any change to its free text waits for legal, whatever it says. To let the skill see
+  that, carry on from the `quote.json` that `price.ts` wrote (it keeps `approved_free_text`), or copy `free_text_hash` from
+  each pending entry into its approval. An approval with neither, on a source quote edited by hand, shows no change.
+- **Special terms need the deal desk and legal.** Two entries, or one when the same person holds both
+  roles: on the `legal_wording` entry give `"roles": ["General Counsel", "Deal desk"]`. Never write
+  a role the person does not hold. A `legal_wording` rule can rename
+  the desks (`approver`, `special_terms_approver`, `custom_lines_approver`).
+- **Documents made before wording approval existed** stay valid: `verify.ts` reports an intact one as
+  intact and adds "wording not assessed". `sign.ts` compares an unsigned one with the template first and signs when it
+  matches; if not, it lists what differs and asks for legal's approval. For your own template give it
+  `--template` and `--rules`.
 - **Quote lint.** `problems` lists any placeholder left in the filled document (`[fill: ...]`,
   `TODO`, `TBD`, live `{{...}}`) and, for an order form, a missing price total, start date or
   term, payment terms or party name. `lint_warnings` flags urgency and claims nobody can check
@@ -216,6 +255,9 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   lands on it to the cent: 47,250.00 to 40,000.00 is 15.34392%. When none does (graduated bands
   each round to the cent), the closest is used and a warning gives the difference. The derived
   percentage is checked against the discount limits like any discount.
+- **The typed signature** must be a name: `sign.ts` refuses a condition typed into it, and prints `name_differs` when it is
+  not the name on the quote. Ask whether that person may sign. It also refuses a PDF or HTML page that does not say what
+  `document.md` says.
 - **The signed folder.** Run `verify.ts`, with `--expect-head` when you have the emailed chain
   head. Its `events` and `declined` show what happened. "Intact" means unchanged since signing,
   not that the signer is who they typed.
@@ -265,6 +307,11 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   fill in missing ones or read what the customer owns from a CRM.
 - **Renewal uplift** goes in `renewal_uplift_percent`, which prints its own clause; never put it in a
   special term (that waits for approval).
+- **What the wording check cannot see.** It compares text, not meaning, and takes the title an approval
+  gives as true. Names, addresses and titles are judged by shape, so an odd phrase in one can pass: that is why `facts` lists them all. A term in unusual English can pass in a free-text blank of a quote
+  nobody approved yet: that is why all free text is listed as not checked, and a listed value is an open question for a person. Catalogue names and descriptions count as already approved.
+  `priced_quote.json` and the rules file can be edited by anyone who holds them.
+- **Offer dates** (`offer_expires`, a price hold) are printed, not enforced: signing after one is not refused.
 - **Not covered:** custom milestone billing dates (the frequencies are monthly, quarterly, every six
   months, annual and upfront). The `opportunity_id` is carried as given, never looked up or written
   to a CRM. Approval turnaround skips only the holidays the policy lists, and times only approvals,

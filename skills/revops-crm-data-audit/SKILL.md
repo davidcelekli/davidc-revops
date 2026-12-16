@@ -55,7 +55,7 @@ cite the primary source when available, and separate public findings from client
 | `--automations` | Optional (governance) | Validation rules, flows and workflows: name, object, type, active, last modified, modified by, owner, tested flag, change record ID. Turns on changes with no change record or test (last 90 days) and automations owned by departed or unknown users (needs `--users`). Template: `templates/automations.csv`. |
 | `--automation-runs` | Optional (governance) | Run log: automation, run time, status. Turns on the automation failure rate (last 7 days and whole log), automations with errors this week, and idle automations (on, no run in 90 days; needs `--automations` and a log covering 90 days). Template: `templates/automation_runs.csv`. |
 | `--stage-requirements` | Optional (governance) | Stage, required fields, exit criteria, control (hard block, warning, shown...). Turns on stages with no required fields or exit criteria, requirements listed but not enforced, and stage values that are statuses ("On hold") or seller activities ("Demo"). Its required fields are checked on deals like the stage settings'. Template: `templates/stage_requirements.csv`. |
-| `--stage-history` | Optional | One row per deal per stage visit: opportunity ID, stage, entered date, exited date. Turns on the time-in-stage "aged" signal: days in the current stage past the 75th percentile of won deals' time in that stage (needs 5+ won deals in the stage). Without it that signal is skipped with a note. |
+| `--stage-history` | Optional | One row per deal per stage visit: opportunity ID, stage, entered date, exited date. Turns on the time-in-stage "aged" signal: days in the current stage past the 75th percentile of won deals' time in that stage (needs 5+ won deals in the stage). The stage-entered date on the opportunity row is used first; when it is blank or missing, the entry date of the deal's latest visit in this file, if that is the stage the deal is in now and it has no exit date. A note says how many came from each, and how many had neither. Without it that signal is skipped with a note. |
 
 Each governance input is optional and switches on only its own checks. Without them every output is
 byte-for-byte what it was before (a test pins this). Config `field_governance: true` runs the label and
@@ -65,7 +65,8 @@ Column names are matched loosely per object, including Salesforce and HubSpot ex
 (`StageName`, `OwnerId`, `IsActive`, `Deal Stage`, `Deal owner` all work). `templates/` has a
 header-only CSV for every input; the readiness table lists columns that weren't recognised. Dates
 can be ISO, US, day-first or text ("Mar 10, 2026"); the day/month order and the decimal separator
-for amounts are detected once per file. Files are read as UTF-8; a line that isn't UTF-8 is read as
+for amounts are detected once per file (config `date_order`: `dmy` or `mdy` settles the order when the
+report says it can't be decided). Files are read as UTF-8; a line that isn't UTF-8 is read as
 Windows-1252 (what Excel often saves), and the report says how many lines in which file. If a required column is missing,
 ask for it by name; don't guess.
 
@@ -80,6 +81,7 @@ python3 scripts/data_audit.py --prep --opportunities opportunities.csv --account
 ```
 
 It writes `prep/prep.md` for the person, and `prep/prep.json` and `prep/config.proposed.json` for you.
+A stage or status word the audit doesn't know is listed under "To confirm", because it would be read as open.
 
 1. Read `prep.md`. Each line under "To confirm" is a guess. Ask the user about all of them in one
    message, quoting the values and row counts; don't settle them yourself.
@@ -145,7 +147,7 @@ when it is given.
    - Stage share comes from each deal's current stage. A stage deals pass through quickly can
      look unused. Ask before calling it dead.
    - Any file that mixes day-first and month-first dates, or decimal commas and points: confirm
-     the format with the user (set `decimal_separator` in the config for amounts).
+     the format with the user (set `decimal_separator` in the config for amounts, `date_order` for dates).
    - Likely duplicate deals: same account, similar amount and close date can also be a genuine
      second deal (a renewal and an expansion). Check with the owner.
    - If the scorecard says "indicative only", say so in the summary and name the missing inputs.

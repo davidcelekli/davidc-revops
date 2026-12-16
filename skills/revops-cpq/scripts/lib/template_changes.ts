@@ -1,3 +1,4 @@
+import { DEFAULT_WORDING_POLICY, isApprovedTemplate, templateWordingHash } from "./wording.ts";
 import type { Role, Section, SignatureLine, Template } from "./types.ts";
 import { SIGNATURE_LINES } from "./types.ts";
 import { array, fail, InputError, integer, KEY, object, oneOf, optionalText, text } from "./check.ts";
@@ -408,6 +409,7 @@ export function templateOutline(template: Template): Outline {
   });
   return {
     slug: template.slug, name: template.name, note: template.note ?? null, roles: template.roles,
+    wording_hash: templateWordingHash(template.sections), approved_starter: isApprovedTemplate(DEFAULT_WORDING_POLICY, template),
     sections: template.sections.map((section, index) => ({ n: index + 1, kind: section.kind, summary: summaryOf(section) })),
     variables: [...where.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((name) => ({ name, where: where.get(name)! })),
     problems: templateProblems(template),

@@ -81,11 +81,12 @@ class Unchanged(unittest.TestCase):
         self.assertEqual(sorted(set(files1) - set(files0)),
                          ["category_conversion.csv", "category_rule_breaks.csv", "cutoff_compliance.csv",
                           "review_actions.csv"])
-        # the summary only gains the new key and the new files' row counts
+        # the summary only gains the new key, and the new files' row counts and matched share
         s1 = dict(s1)
         s1.pop("forecast_discipline")
         for k in ("call_calendar", "field_history", "actions_log"):
             s1["rows"].pop(k)
+        self.assertEqual(s1["id_join"].pop("field_history")["matched_share"], 1.0)
         s1["recommendations"] = [r for r in s1["recommendations"] if not r.get("discipline")]
         for s in (s0, s1):
             for r in s["recommendations"]:

@@ -431,5 +431,66 @@
   "burn_fast": 1.2,
   "burn_slow": 0.8,
   "window_months": 3
+ },
+ "adoption_depth": {
+  "status": "assessed",
+  "accounts_matched": {
+   "x": 46,
+   "n": 60,
+   "pct": 76.7,
+   "low": 64.6,
+   "high": 85.6,
+   "small_sample": false
+  },
+  "definition": "units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract",
+  "source": "seats_used / seats_purchased in the signals file",
+  "window_days": 30,
+  "by_unit": {
+   "seats": {
+    "accounts": 41,
+    "bought": 2200.0,
+    "active": 1988.0,
+    "depth_pct": 90.4,
+    "median_depth_pct": 90.0
+   }
+  },
+  "left_out": {
+   "onboarding": 5,
+   "no_open_contract": 14,
+   "test_or_sandbox_rows": 0,
+   "unreadable_date_rows": 0,
+   "not_assessed": 0
+  },
+  "limits": [
+   "a login is not adoption: depth is only as good as the action that counts as active in your data",
+   "the signals file doesn't say over how many days a seat counts as used"
+  ]
+ },
+ "contact_only_at_renewal": {
+  "status": "not assessed: needs --activity (customer meetings: account, date, type)"
+ },
+ "churn_not_classified": {
+  "status": "assessed",
+  "source": "churn rows of the ARR movements",
+  "period": [
+   "2025-12-02",
+   "2026-12-01"
+  ],
+  "lost_renewals": 8,
+  "reason_blank": 7,
+  "reason_catch_all": 0,
+  "not_classified": {
+   "x": 7,
+   "n": 8,
+   "pct": 87.5,
+   "low": 52.9,
+   "high": 97.8,
+   "small_sample": true
+  },
+  "with_outcome": "not assessed: no such column",
+  "with_avoidable_flag": "not assessed: no such column",
+  "with_explanation": "not assessed: no such column",
+  "open_past_close_date": "not assessed: needs renewal opportunities",
+  "stages_read_as_open": {}
  }
 }

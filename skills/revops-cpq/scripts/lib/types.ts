@@ -1,7 +1,7 @@
 /** The shapes every script shares. Inputs are checked by hand in inputs.ts; nothing here validates. */
 
 export const RULE_KINDS = ["volume_tier", "term_discount", "bundle", "package", "upgrade", "discount_limit", "minimum", "year_uplift",
-  "requires", "excludes", "quantity_rule", "spend_discount", "margin_floor", "payment_terms"] as const;
+  "requires", "excludes", "quantity_rule", "spend_discount", "margin_floor", "payment_terms", "legal_wording"] as const;
 export type RuleKind = (typeof RULE_KINDS)[number];
 
 export interface Product {
@@ -16,6 +16,8 @@ export interface Product {
   currency: string | null;
   /** What one unit costs you for the same period as the list price. Internal: it never reaches a document. */
   cost?: string;
+  /** Its list price of 0 is meant (a free plan, a trial), so nothing flags it. Absent unless the catalogue says so. */
+  free_item?: true;
 }
 
 export interface Rule {
@@ -30,7 +32,8 @@ export interface Rule {
   config: Record<string, unknown>;
 }
 
-export interface UpgradeFrom { sku: string; quantity?: string; remaining_months: number }
+/** `unit_price`: what the customer pays a year for one now; without it the credit is taken at list price, with a warning. */
+export interface UpgradeFrom { sku: string; quantity?: string; remaining_months: number; unit_price?: string }
 
 export interface QuoteLine {
   sku: string;
@@ -64,12 +67,23 @@ export interface SpecialTerm { heading?: string; text: string }
  */
 export interface Approved {
   year: string; sku: string; discount_percent: string; by: string; role?: string; at?: string; expires_on?: string; quote_hash?: string;
+  /** The wording the approver read (price.ts prints it). A legal_wording approval needs it; on any other approval it binds the wording too. */
+  wording_hash?: string;
+  /** The free text the customer would see when this was given (price.ts prints it on every pending entry). It does not bind this approval: it shows legal when that text changed. */
+  free_text_hash?: string;
+  /** The quote hash without the facts that are not terms. Given, it binds the commercial terms in place of quote_hash. */
+  terms_hash?: string;
+  /** The approver's titles when one person holds several: with legal's and the deal desk's, a legal_wording approval releases the special terms too. */
+  roles?: string[];
   /** When approval was asked for and when it was given (ISO date and time): for turnaround only, never hashed or bound. */
   requested_at?: string; decided_at?: string;
 }
 /** How the quote is billed, as fields. `net_days`: days from the invoice to its due date. */
 export interface BillingTerms { frequency: "monthly" | "quarterly" | "semiannual" | "annual" | "upfront"; timing: "advance" | "arrears"; net_days: number }
 export interface Signatory { role: string; name: string; email: string; title?: string; label?: string }
+
+/** Free text a quote puts in front of the customer, and where it stands. */
+export interface FreeText { where: string; text: string }
 
 export interface Quote {
   /** What the quote is called; the document's title when given. */
@@ -89,6 +103,8 @@ export interface Quote {
   /** The quote's own copy of its template's sections, once taken (price.ts takes it). */
   sections: Section[] | null;
   approved: Approved[];
+  /** The free text the quote was approved with, written by price.ts: any change to it reopens legal's approval. */
+  approved_free_text?: FreeText[];
   signatories: Signatory[];
   /** The CRM opportunity this quote belongs to, and its stage when priced (optional; not part of quote_hash). */
   opportunity_id?: string;
@@ -127,7 +143,7 @@ export type Section =
   | { kind: "title"; text: string }
   | { kind: "details"; title?: string; columns: 1 | 2; rows: { label: string; value: string }[] }
   | { kind: "pricing"; key: string; title?: string; period?: string; currency: string; columns: PricingColumn[]; items: PriceLine[]; show_list_total: boolean; show_discount_total: boolean; note?: string }
-  | { kind: "table"; title?: string; columns: string[]; rows: string[][] }
+  | { kind: "table"; title?: string; columns: string[]; rows: string[][]; /** Columns of amounts, set right-aligned; only the engine's own tables have them. */ amounts?: number[] }
   | { kind: "text"; title?: string; body: string }
   | { kind: "terms"; title?: string; numbered: boolean; clauses: { heading?: string; text: string }[] }
   | { kind: "signatures"; title?: string; intro?: string; parties: { role: string; label: string; lines: SignatureLine[] }[] }

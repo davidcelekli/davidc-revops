@@ -29,7 +29,7 @@ FILES = ["--opportunities", "opportunities.csv", "--history", "source_history.cs
          "--spend", "spend.csv", "--revenue", "revenue.csv", "--leads", "leads.csv", "--signups", "signups.csv"]
 ARGS = [os.path.join(DATA, a) if a.endswith(".csv") else a for a in FILES]
 OUTPUTS = ("report.md", "marketing_summary.json", "sourced_pipeline.csv", "channels.csv", "attribution.csv",
-           "mql_acceptance.csv", "cac_payback.csv", "credit_changes.csv", "plg.csv")
+           "mql_acceptance.csv", "cac_payback.csv", "credit_changes.csv", "plg.csv", "unit_economics.csv")
 
 
 def run(*argv):
@@ -169,6 +169,20 @@ class Sample(unittest.TestCase):
                 self.assertTrue(filecmp.cmp(os.path.join(REPORT, name), os.path.join(self.out, name), shallow=False),
                                 f"examples/report/{name} is stale: regenerate it (see SKILL.md)")
 
+    def test_prep_asks_about_a_proposed_channel_column_and_does_not_call_it_missing(self):
+        for head, says, never in (("Main Channel", "column 'Main Channel' is proposed as channel", "no channel column"),
+                                  ("Colour", "no channel column", "is proposed as channel")):
+            with self.subTest(head=head):
+                path, out = os.path.join(self.tmp, "deals.csv"), os.path.join(self.tmp, "prep-" + head.split()[0])
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(f"Deal ID,Stage,Amount,Close Date,Created Date,{head}\n1,Closed Won,10,2026-05-01,2026-01-01,Events\n")
+                code, _ = run("--prep", "--opportunities", path, "--out", out)
+                self.assertEqual(code, 0)
+                with open(os.path.join(out, "prep.md"), encoding="utf-8") as fh:
+                    text = fh.read()
+                self.assertIn(says, text)
+                self.assertNotIn(never, text)
+
     def test_prep_example_matches(self):
         out = os.path.join(self.tmp, "prep")
         code, _ = run("--prep", *ARGS, "--out", out)
@@ -198,6 +212,19 @@ class Sample(unittest.TestCase):
         subprocess.run([sys.executable, "-B", GENERATOR, "--out", out], check=True, capture_output=True)
         cmp = filecmp.dircmp(DATA, out)
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(SKILL, "examples", "unit_economics")), "sample data not alongside")
+class UnitEconomicsSample(unittest.TestCase):
+    def test_the_kept_run_matches_a_fresh_one(self):
+        kept = os.path.join(SKILL, "examples", "unit_economics")
+        args = [x for f in ("opportunities", "spend", "revenue", "customer_revenue")
+                for x in ("--" + f.replace("_", "-"), os.path.join(kept, "data", f + ".csv"))]
+        with tempfile.TemporaryDirectory() as out:
+            code, res = run(*args, "--as-of", "2026-12-01", "--out", out)
+            self.assertEqual(code, 0, res)
+            self.assertTrue(filecmp.cmp(os.path.join(kept, "unit_economics.csv"), os.path.join(out, "unit_economics.csv"),
+                                        shallow=False), "examples/unit_economics/unit_economics.csv is stale (see SKILL.md)")
 
 
 if __name__ == "__main__":

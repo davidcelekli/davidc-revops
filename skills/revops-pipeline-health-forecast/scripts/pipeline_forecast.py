@@ -18,6 +18,8 @@ Writes to --out:
   stage_conversion.csv    per-stage reach, skip share, conversion, win probability, median days, intervals
   losses_by_reason.csv    lost deals by reason (and competitor), overall and per segment, source and owner
   stage_path_diff.csv     won vs lost deals' stage moves over the same early window
+  close_date_push_rate.csv  share of open deals pushed into a later month or quarter, and past due, by rep and stage
+                          (only with close-date history, snapshots or a first close date)
   call_trajectory.csv     each rep's first, middle and latest call per completed quarter vs the result
   pipeline_summary.json   the numbers behind the report
   cutoff_compliance.csv, category_conversion.csv, category_rule_breaks.csv, review_actions.csv
@@ -30,6 +32,8 @@ Exit codes: 0 ok, 1 bad input.
 import argparse
 import csv
 import datetime as dt
+import importlib
+import importlib.util
 import json
 import math
 import os
@@ -39,14 +43,19 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-try:
-    import forecast_discipline as fdisc
-except ImportError:   # loaded by file path from elsewhere: read the module beside this file
-    import importlib.util
-    _spec = importlib.util.spec_from_file_location(
-        "forecast_discipline", os.path.join(os.path.dirname(os.path.abspath(__file__)), "forecast_discipline.py"))
-    fdisc = importlib.util.module_from_spec(_spec)
-    _spec.loader.exec_module(fdisc)
+def _beside(name):
+    """A module of this folder, also when this file itself was loaded by its path."""
+    try:
+        return importlib.import_module(name)
+    except ImportError:
+        spec = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+
+fdisc = _beside("forecast_discipline")
+dates_rule = _beside("date_order")
 
 ALIASES = {
     "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id", "hs_object_id"],
@@ -272,6 +281,8 @@ def check_config(cfg):
             return "pricing_model must be null, 'seat', 'usage' or 'hybrid'"
         if cfg["acceptance_stage"] is not None and not isinstance(cfg["acceptance_stage"], str):
             return "acceptance_stage must be a stage name"
+        if dates_rule.problem(cfg.get("date_order")):
+            return dates_rule.problem(cfg.get("date_order"))
         for k in ("excluded_stage_words", "unqualified_stage_words"):
             if not isinstance(cfg[k], list) or not all(isinstance(w, str) for w in cfg[k]):
                 return f"{k} must be a list of words"
@@ -357,7 +368,7 @@ def columns(rows):
 
 
 def new_stats():
-    return {"parse_failures": Counter(), "mixed_date_formats": [], "notes": [], "unmatched": {}, "encodings": {}}
+    return {"parse_failures": Counter(), "mixed_date_formats": [], "date_checks": [], "date_withheld": {}, "joined": {}, "notes": [], "unmatched": {}, "encodings": {}}
 
 
 NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
@@ -366,24 +377,34 @@ TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%
 
 
 def detect_date_order(values):
-    """(day_first, mixed) for dates like 03/04/2026: day-first if any first part is over 12 and no second part is."""
-    day_ev = month_ev = False
-    for v in values:
-        mm = NUMERIC_DATE.match(str(v).strip())
-        if mm:
-            a, b = int(mm.group(1)), int(mm.group(2))
-            day_ev |= a > 12
-            month_ev |= b > 12
-    return (day_ev and not month_ev), (day_ev and month_ev)
+    """(day_first, mixed) for dates like 03/04/2026 (date_order.py): day_first is True, False, or None when neither order
+    has two thirds of the dates that are real one way only. No evidence reads month first."""
+    day_n, month_n = dates_rule.votes(values)
+    order = dates_rule.decide(day_n, month_n)
+    return (None if order is None else order == "dmy"), bool(day_n and month_n)
 
 
-def file_date_order(rows, fields, label, stats):
-    """One day/month order for the whole file, from every date column in it."""
-    vals = [r.get(f) for r in rows for f in fields if r.get(f)]
-    day_first, mixed = detect_date_order(vals)
-    if mixed:
+def file_date_order(rows, fields, label, stats, needed=None):
+    """One day/month order for the whole file: the config's date_order, else its own dates, else the other files'
+    (stats["other_files"]), else month first. Returns True for day first; what the reader must know goes to
+    stats["date_checks"]."""
+    c = dates_rule.settle(rows, dates_rule.check(rows, fields, label, stats.get("stated_order") or "auto", needed=needed,
+                                                 others=stats.get("other_files")))
+    dates_rule.drop(rows, c)
+    for r in rows if c["columns_withheld"] else []:
+        r["_cols"] = r.get("_cols", set()) - set(c["columns_withheld"])
+    if c["day_votes"] and c["month_votes"]:
         stats["mixed_date_formats"].append(label)
-    return day_first
+    if c["note"]:
+        stats["date_checks"].append(c)
+    stats["date_withheld"][label] = c["withhold"]
+    return c["order"] == "dmy"
+
+
+def undecided_note(label, stats):
+    """Why a file's totals are withheld, or None: too many of its dates have two readings and no file settles them."""
+    c = next((x for x in stats["date_checks"] if x["file"] == label and x["withhold"]), None)
+    return c and f"{label.replace('_', ' ')}: not assessed, the dates can't be read. {c['note']}"
 
 
 def to_date(v, day_first=False):
@@ -401,11 +422,7 @@ def to_date(v, day_first=False):
     if mm:
         a, b, y = int(mm.group(1)), int(mm.group(2)), int(mm.group(3))
         y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return dates_rule.reading(f"{a}/{b}/{y}", None if day_first is None else "dmy" if day_first else "mdy")
     for fmt in TEXT_FORMATS:
         try:
             return dt.datetime.strptime(s, fmt).date()
@@ -482,8 +499,8 @@ def to_num(v):
     return plain_number(v)
 
 
-def parse_dates(rows, field, label, stats, day_first=None):
-    if day_first is None:
+def parse_dates(rows, field, label, stats, day_first="auto"):
+    if day_first == "auto":
         day_first = file_date_order(rows, [field], label, stats)
     out = []
     for r in rows:
@@ -517,8 +534,12 @@ def norm_fractions(values):
 HUBSPOT_CLOSED = re.compile(r"\bclosed(won|lost)\b")   # HubSpot's internal stage names
 
 
+NOT_WON = re.compile(r"\b(closed ?)?(not ?won|unwon)\b")
+
+
 def _text(s):
-    return HUBSPOT_CLOSED.sub(r"closed \1", re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower()))
+    t = re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+    return HUBSPOT_CLOSED.sub(r"closed \1", NOT_WON.sub("not won", t))
 
 
 def is_won_text(s):
@@ -632,7 +653,10 @@ OPP_DATES = ("created", "close_date", "original_close_date", "next_step_date", "
 
 
 def load_deals(rows, cfg, stats):
-    day_first = file_date_order(rows, OPP_DATES, "opportunities", stats)
+    day_first = file_date_order(rows, OPP_DATES, "opportunities", stats, needed=("created", "close_date"))
+    if undecided_note("opportunities", stats) and stats["date_checks"][-1]["columns_withheld"] != ["created"]:
+        # every total here rests on the close dates; without created dates the rest still stands
+        raise InputError(undecided_note("opportunities", stats))
     dates = {f: parse_dates(rows, f, "opportunities." + f, stats, day_first)
              for f in OPP_DATES}
     amount = parse_nums(rows, "amount", "opportunities.amount", stats)
@@ -727,13 +751,14 @@ def add_months(d, n):
 
 
 def fiscal_quarter(day, fy_start):
-    """(label, start, end). The fiscal year is named for the calendar year in which it ends."""
+    """(label, start, end): 2026-Q1 for calendar quarters, FY2027-Q1 when the fiscal year starts in another month (named
+    for the calendar year in which it ends, as in the other skills)."""
     start_year = day.year if day.month >= fy_start else day.year - 1
     fy = start_year if fy_start == 1 else start_year + 1
     q = (day.month - fy_start) % 12 // 3 + 1
     start = add_months(dt.date(start_year, fy_start, 1), 3 * (q - 1))
     end = add_months(start, 3) - dt.timedelta(days=1)
-    return f"{fy}-Q{q}", start, end
+    return f"{'' if fy_start == 1 else 'FY'}{fy}-Q{q}", start, end
 
 
 def quarter_from_label(text, fy_start):
@@ -788,6 +813,35 @@ def apply_exclusions(deals, hist, order, cfg):
             "open_stage_values": dict(sorted(Counter(d["stage"] or "(blank)" for d in kept
                                                      if d["status"] == "open").items()))}
     return kept, info
+
+
+def accepted_on(entries, order, stage):
+    """The day a deal was accepted: its first entry to the acceptance stage or any later one. None when it never
+    got that far (the wiki starts the sales cycle at a stamped acceptance date, so nothing stands in for it)."""
+    idx = {s_: i for i, s_ in enumerate(order or [])}
+    if stage not in idx:
+        return None
+    days = [day for s_, day in entries if s_ in idx and idx[s_] >= idx[stage]]
+    return min(days) if days else None
+
+
+def sales_cycle(closed, hist, order, cfg):
+    """Median days to close for won and for lost deals (wiki metrics/sales-cycle-length.md). The clock starts at
+    acceptance when acceptance_stage is set and stage history is given, else at the created date. Sets d["cycle"]."""
+    acc = cfg.get("acceptance_stage")
+    on = bool(hist) and acc in (order or [])
+    out = {"start": f"entry to {acc} or a later stage" if on else "created date"}
+    for d in closed:
+        start = accepted_on(hist.get(d["id"], []), order, acc) if on else d["created"]
+        d["cycle"] = (d["close"] - start).days if start and d["close"] else None
+    for st in ("won", "lost"):
+        ds = [d for d in closed if d["status"] == st]
+        got = [d["cycle"] for d in ds if d["cycle"] is not None]
+        born = [(d["close"] - d["created"]).days for d in ds if d["created"] and d["close"]]
+        out.update({f"{st}_median": statistics.median(got) if got else None, f"{st}_n": len(got),
+                    f"{st}_without_start": len(ds) - len(got), f"{st}_same_day": sum(1 for x in got if x == 0),
+                    f"{st}_median_from_created": statistics.median(born) if born else None})
+    return out
 
 
 def build_history(rows, stats, cfg=None):
@@ -1007,6 +1061,74 @@ def win_rates(closed, cfg, nd_known):
     return out
 
 
+def id_key(v):
+    """An ID to join on. Salesforce writes the same record as 15 characters or as 18, where the last 3 only check the
+    upper case of the first 15: an 18-character ID whose check holds is joined on its first 15."""
+    s = str(v or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9]{18}", s):
+        tail = "".join("ABCDEFGHIJKLMNOPQRSTUVWXYZ012345"[sum(1 << k for k, ch in enumerate(s[i:i + 5]) if "A" <= ch <= "Z")]
+                       for i in (0, 5, 10))
+        if s[15:].upper() == tail:
+            return s[:15]
+    return s
+
+
+def join_ids(rows, ids, label, stats):
+    """Write each row's ID the way the opportunity export does, and record the share of rows that join it. ids: {id_key:
+    ID in the export}."""
+    n = hit = 0
+    for r in rows:
+        if r.get("id"):
+            n += 1
+            own = ids.get(id_key(r["id"]))
+            hit += own is not None
+            r["id"] = own or r["id"]
+    if n:
+        stats["joined"][label] = {"rows": n, "matched": hit, "matched_share": round(hit / n, 4)}
+
+
+JOIN_MIN = 0.9   # [pack default] below this share of a snapshot's pipeline found in the export, it isn't used
+
+
+def joined_share(snap, ids):
+    """Share of a snapshot's open pipeline value (of its rows when it has no value) whose deals are in the export."""
+    rows = [(k, r) for k, r in snap.items() if r["status"] == "open"] or list(snap.items())
+    total = math.fsum(r["amount"] for _k, r in rows)
+    if total <= 0:
+        return sum(k in ids for k, _r in rows) / len(rows) if rows else 1.0
+    return math.fsum(r["amount"] for k, r in rows if k in ids) / total
+
+
+def in_quarter_open(snap, qs, qe):
+    """{id: row} of the deals open in a snapshot with a close date in the quarter: the pipeline at a fixed point."""
+    return {k: r for k, r in snap.items()
+            if r["status"] == "open" and r["close"] and qs <= r["close"] <= qe and r["category"] != "omitted"}
+
+
+def fixed_point_conversion(snap, s0, qs, qe, by_id, won_deals):
+    """What became of the pipeline open at a fixed point: the share of its value that closed won by quarter end
+    (wiki metrics/pipeline-coverage.md), at the snapshot's amounts on both sides. Wins of the quarter that were not in
+    it are given apart: created after the snapshot, pulled in from a later quarter, or won before it. None when the
+    snapshot holds no pipeline for the quarter. won_deals: deals closed won in the quarter."""
+    rows = in_quarter_open(snap, qs, qe)
+    pipe = math.fsum(r["amount"] for r in rows.values())
+    if not pipe:
+        return None
+    hit = [k for k in rows if k in by_id and by_id[k]["status"] == "won" and by_id[k]["close"]
+           and qs <= by_id[k]["close"] <= qe]
+    rest = [d for d in won_deals if d["id"] not in rows]
+    parts = {"late": 0.0, "before": 0.0, "pulled": 0.0}
+    for d in rest:
+        parts["late" if d["created"] and d["created"] > s0 else "before" if d["close"] <= s0 else "pulled"] += amt(d)
+    if rest and not any(d["created"] for d in by_id.values()):      # created later or pulled in can't be told apart
+        parts["late"] = parts["pulled"] = None
+    kept = math.fsum(rows[k]["amount"] for k in hit)
+    total = math.fsum(map(amt, won_deals))
+    return {"pipeline": pipe, "won": total, "won_from_pipeline": kept, "conversion": kept / pipe,
+            "won_created_later": parts["late"], "won_before_snapshot": parts["before"], "won_pulled_in": parts["pulled"],
+            "bookings_to_pipeline": total / pipe}
+
+
 def target_coverage(conversion):
     return 1 / conversion if conversion else None
 
@@ -1055,11 +1177,11 @@ def check_coverage_rule(cfg):
     return None
 
 
-def coverage_rule(cfg, team_conv, team_basis, closed, closed_all, snaps, week3_snaps, by_id, segments, nd_known):
+def coverage_rule(cfg, team_conv, team_basis, team_why, closed, closed_all, snaps, week3_snaps, by_id, segments, nd_known):
     """None without a stated rule. Otherwise one row for the team (when coverage_target is set) and one per
     segment that a rule applies to (its own coverage_target_by_segment value, else coverage_target), each with
-    the stated multiple, the multiple its own history implies (1 / week-3 pipeline conversion where snapshots
-    allow, else 1 / win rate by value) and a verdict. 'differs' lists the rows more than the tolerance apart."""
+    the stated multiple, the multiple its own history implies (1 / the share of week-3 pipeline that closed won
+    where snapshots allow, else 1 / win rate by value) and a verdict. 'differs' lists the rows more than the tolerance apart."""
     team = cfg.get("coverage_target")
     by_seg = cfg.get("coverage_target_by_segment") or {}
     if team is None and not by_seg:
@@ -1077,13 +1199,13 @@ def coverage_rule(cfg, team_conv, team_basis, closed, closed_all, snaps, week3_s
                        verdict="in line" if abs(diff) <= tol + 1e-9 else
                        "above what its own history implies" if diff > 0 else "below what its own history implies")
         elif why is None:
-            row["why"] = "no won value in its closed history"
+            row["why"] = "nothing won: " + ("0% of its week-3 pipeline" if "week-3" in basis else "no won value in its closed history")
         return row
 
     rows = []
     if team is not None:
         rows.append(judge("all", team, "coverage_target", team_conv, team_basis or "", len(closed),
-                          None if team_conv else "no closed history to measure your own conversion"))
+                          None if team_conv else team_why))
     for seg in segments:
         stated = by_seg.get(seg, team)
         if stated is None:
@@ -1096,13 +1218,11 @@ def coverage_rule(cfg, team_conv, team_basis, closed, closed_all, snaps, week3_s
             continue
         quarters = []
         for qs, qe, s0 in week3_snaps:
-            pipe = math.fsum(r["amount"] for k, r in snaps[s0].items()
-                             if r["status"] == "open" and r["close"] and qs <= r["close"] <= qe
-                             and r["category"] != "omitted" and k in by_id and by_id[k]["segment"] == seg)
-            won_q = math.fsum(amt(d) for d in closed_all if d["status"] == "won" and d["segment"] == seg
-                              and qs <= d["close"] <= qe)
-            if pipe:
-                quarters.append(won_q / pipe)
+            row = fixed_point_conversion(
+                {k: r for k, r in snaps[s0].items() if k in by_id and by_id[k]["segment"] == seg}, s0, qs, qe, by_id,
+                [d for d in closed_all if d["status"] == "won" and d["segment"] == seg and qs <= d["close"] <= qe])
+            if row:
+                quarters.append(row["conversion"])
         if quarters:
             conv = statistics.mean(quarters)
             basis = f"week-3 pipeline conversion, mean of {len(quarters)} quarter(s)"
@@ -1148,12 +1268,13 @@ def velocity(n_open, avg_won, win_rate, cycle_days):
 
 
 def net_new(deals, labels, fy):
-    rows = []
+    """Created, lost and net per quarter; created and net are None when no deal has a created date."""
+    rows, dated = [], any(d["created"] for d in deals) or not deals
     for lab in labels:
         _, qs, qe = quarter_from_label(lab, fy)
-        created = math.fsum(amt(d) for d in deals if d["created"] and qs <= d["created"] <= qe)
+        created = math.fsum(amt(d) for d in deals if d["created"] and qs <= d["created"] <= qe) if dated else None
         removed = math.fsum(amt(d) for d in deals if d["status"] == "lost" and d["close"] and qs <= d["close"] <= qe)
-        rows.append({"quarter": lab, "created": created, "removed": removed, "net": created - removed})
+        rows.append({"quarter": lab, "created": created, "removed": removed, "net": None if created is None else created - removed})
     return rows
 
 
@@ -1166,6 +1287,37 @@ def slip(first_close, close, pushes, cfg, fy):
     return {"days": days, "out_of_quarter": out_q, "pushes": pushes, "later_month": later_month,
             "flagged": days >= cfg["push_days"] or out_q or later_month,
             "repeated": pushes is not None and pushes >= cfg["repeat_push_count"]}
+
+
+FIRST_SNAPSHOT_DAYS = 31   # [pack default] a snapshot this soon after creation shows the first close date set
+PUSH_RATE_HEAD = ["scope", "group", "open_deals", "pushed_later_period", "push_rate", "past_due", "past_due_rate",
+                  "pushes", "pushes_per_deal", "first_date_unknown"]
+
+
+def push_rates(open_deals, as_of, groups):
+    """Wiki metrics/close-date-push-rate.md, over all open deals: the share whose close date is now in a later month
+    or quarter than the first one set, the share whose close date has passed, and pushes per deal; then by group.
+    A deal with no first close date can't be seen to have moved: it stays in the denominator and is counted, so the
+    push rate is then a floor."""
+    def row(scope, group, ds):
+        # a move to a later period that was seen counts even when the first date of all is not known
+        known = [d for d in ds if d["slip"] and (d["first_close_known"] or d["slip"]["later_month"] or
+                                                 d["slip"]["out_of_quarter"])]
+        counted = [d["slip"]["pushes"] for d in ds if d["slip"] and d["slip"]["pushes"] is not None]
+        moved = sum(1 for d in known if d["slip"]["later_month"] or d["slip"]["out_of_quarter"])
+        late = sum(1 for d in ds if d["close"] and d["close"] < as_of)
+        return {"scope": scope, "group": group, "open_deals": len(ds), "pushed_later_period": moved if known else None,
+                "push_rate": round(moved / len(ds), 4) if known else None, "past_due": late,
+                "past_due_rate": round(late / len(ds), 4), "pushes": sum(counted) if counted else None,
+                "pushes_per_deal": round(sum(counted) / len(counted), 2) if counted else None,
+                "first_date_unknown": len(ds) - len(known)}
+    if not open_deals:
+        return []
+    rows = [row("all", "all", open_deals)]
+    for scope, key in groups:
+        for g in sorted({d[key] or "(blank)" for d in open_deals}):
+            rows.append(row(scope, g, [d for d in open_deals if (d[key] or "(blank)") == g]))
+    return rows
 
 
 def pushes_from_timeline(timeline):
@@ -1965,6 +2117,9 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
     if cal_raw and "call_date" not in columns(cal_raw):
         raise InputError("call calendar needs a call_date column (one row per forecast call; optional cutoff)")
     df = file_date_order(cal_raw, ["call_date", "cutoff"], "call_calendar", stats)
+    if undecided_note("call_calendar", stats):
+        notes.append("CRM update cutoff compliance: " + undecided_note("call_calendar", stats))
+        cal_raw = []
     calls = list(zip(parse_dates(cal_raw, "call_date", "call_calendar.call_date", stats, df),
                      parse_dates(cal_raw, "cutoff", "call_calendar.cutoff", stats, df)))
     bad_cut = sum(1 for c, k in calls if c and k and k > c)
@@ -1980,8 +2135,12 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
         when = "changed_at" if "changed_at" in fcols else "created" if "created" in fcols else None
         if "id" not in fcols or not when:
             raise InputError("field history needs opportunity_id and changed_at columns (and ideally field)")
+        join_ids(fh_raw, {id_key(i): i for i in by_id}, "field_history", stats)
         dates_ = parse_dates(fh_raw, when, "field_history." + when, stats)
         changes = defaultdict(list)
+        if undecided_note("field_history", stats):
+            notes.append("CRM update cutoff compliance: " + undecided_note("field_history", stats))
+            changes, fh_raw = None, []
         for r, d0 in zip(fh_raw, dates_):
             if not d0 or not r.get("id"):
                 continue
@@ -1991,7 +2150,7 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
                 other_fields += 1
             else:
                 changes[r["id"]].append(d0)
-        if "field" not in fcols:
+        if "field" not in fcols and changes is not None:
             notes.append("The field history has no field column, so every change counts, including automations'.")
     last_mod = None
     if changes is None and "last_modified" in found:
@@ -2030,6 +2189,9 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
         if "call_date" not in acols or "action" not in acols:
             raise InputError("actions log needs call_date and action columns (plus owner, due, done)")
         da = file_date_order(act_raw, ["call_date", "due"], "actions_log", stats)
+    if act_raw and undecided_note("actions_log", stats):
+        notes.append("Review actions: " + undecided_note("actions_log", stats))
+    elif act_raw:
         cds = parse_dates(act_raw, "call_date", "actions_log.call_date", stats, da)
         dues = parse_dates(act_raw, "due", "actions_log.due", stats, da)
         items = []
@@ -2067,7 +2229,7 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
         recs.append({"when": "this quarter", "discipline": True, "decision": True,
                      "what": "Hold a written CRM update cutoff before each forecast call and run the call from a snapshot "
                              "taken at the cutoff; changes after it count next week",
-                     "why": f"{late} in-scope deals were changed only after the cutoff, before the call, so the call ran "
+                     "why": f"{late} in-scope deals were changed after the cutoff, up to the call, so the call ran "
                             "on data that moved under it",
                      "measure": "CRM update cutoff compliance per call, by rep", "owner": "RevOps (sets it) and sales "
                      "managers (enforce it)", "effort": "S"})
@@ -2076,10 +2238,11 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
               ([dict(r, owner="all") for r in comp["calls"]] +
                [{"call_date": "all assessed calls", "owner": o["owner"], "assessed": o["assessed"],
                  "updated": o["updated"], "share": o["share"], "changed_after_cutoff": o["changed_after_cutoff"],
+                 "changed_only_after_cutoff": o["changed_only_after_cutoff"],
                  "basis": comp["basis"]} for o in comp["by_owner"]])
               if comp else [],
               ["call_date", "cutoff", "previous_cutoff", "owner", "basis", "scope_basis", "in_scope",
-               "new_since_last_cutoff", "assessed", "updated", "not_updated", "share", "changed_after_cutoff", "unknown",
+               "new_since_last_cutoff", "assessed", "updated", "not_updated", "share", "changed_after_cutoff", "changed_only_after_cutoff", "unknown",
                "commit_past_close", "not_updated_ids"]),
              ("category_conversion.csv", conv["rows"] if conv else [],
               ["quarter", "snapshot", "category", "deals", "won", "count_rate", "value", "won_value", "value_rate"]),
@@ -2110,7 +2273,7 @@ def discipline_lines(disc, cfg):
               + (f"the calendar's, or {plural(disc['settings']['cutoff_days_before_call'], 'day')} before the call where "
                  "it gives none [pack default].") + " Full list: `cutoff_compliance.csv`.", "",
               f"| Call | Cutoff | In scope | New since last cutoff | Updated by the cutoff | Share | Changed after the "
-              f"cutoff, before the call | {C} past close date |",
+              f"cutoff, up to the call | {C} past close date |",
               "|---|---|---|---|---|---|---|---|"]
         for r in comp["calls"]:
             L.append(f"| {r['call_date']} | {r['cutoff']} | {r['in_scope']} | {r['new_since_last_cutoff']} | "
@@ -2122,7 +2285,7 @@ def discipline_lines(disc, cfg):
         if comp["by_owner"]:
             L.append("- By rep, all assessed calls: " + ", ".join(
                 f"{o['owner']} {pct(o['share'])} ({o['updated']} of {o['assessed']}"
-                + (f"; {o['changed_after_cutoff']} changed only after the cutoff" if o["changed_after_cutoff"] else "")
+                + (f"; {o['changed_after_cutoff']} changed after the cutoff" if o["changed_after_cutoff"] else "")
                 + ")" for o in comp["by_owner"]) + ".")
         if comp["basis"] == "last-modified date":
             L.append("- Approximate: a record's last-modified date also changes when automations run, so this runs high, "
@@ -2137,8 +2300,12 @@ def discipline_lines(disc, cfg):
         if any(r["scope_basis"].startswith("current") for r in comp["calls"]):
             L.append("- Without a snapshot at the cutoff, scope uses each deal's current category: approximate.")
         if any(r["changed_after_cutoff"] for r in comp["calls"]):
-            L.append("- Deals changed after the cutoff and before the call mean the number moved while it was "
-                     "discussed; such changes count next week.")
+            only = [r["changed_only_after_cutoff"] for r in comp["calls"] if r["changed_only_after_cutoff"] is not None]
+            L.append("- Deals changed after the cutoff and up to the call mean the number moved under the call"
+                     + (f" ({sum(r['changed_after_cutoff'] for r in comp['calls'])} in all; {sum(only)} of them had "
+                        "not been updated before it)" if only else "")
+                     + ". A deal also updated before the cutoff is in both counts; the late change counts as an "
+                       "update for the next call.")
     L += [f"- {n}" for n in disc["notes"] if n.startswith("CRM update")]
     conv = disc["category_conversion"]
     L += [""]
@@ -2189,9 +2356,9 @@ def discipline_lines(disc, cfg):
                      f"{r['flags']}.")
         L.append("- Every action: `review_actions.csv`.")
     else:
-        L.append("- Not assessed: no actions log (--actions-log: call_date, action, owner, due, done)."
-                 if not any(n.startswith("Review actions") for n in disc["notes"]) else
-                 "- Not assessed: the actions log has no rows.")
+        why = next((n[len("Review actions: "):] for n in disc["notes"] if n.startswith("Review actions: ")), None)
+        L.append("- Not assessed: no actions log (--actions-log: call_date, action, owner, due, done)." if not why else
+                 "- Not assessed: " + why.replace("actions log: not assessed, ", ""))
     return L
 
 
@@ -2276,7 +2443,17 @@ def run():
         return err(f"--currency: '{a.currency}' is not a three-letter ISO code such as USD or EUR")
     cur_check = resolve_currency(raw, a.currency)
     CURRENCY.update(code=cur_check["code"], mixed=cur_check["mixed"])
+    hrows = read_table(a.stage_history, "stage_history", stats) if a.stage_history else []
+    snaps_raw = read_table(a.snapshots, "snapshots", stats) if a.snapshots else []
+    cdh_raw = read_table(a.close_date_history, "close_date_history", stats) if a.close_date_history else []
+    calls_raw = read_table(a.forecast_calls, "forecast_calls", stats) if a.forecast_calls else []
+    stats["stated_order"] = cfg.get("date_order")
+    stats["other_files"] = dates_rule.agreed({
+        "opportunities": raw, "targets": traw, "stage_history": hrows, "snapshots": snaps_raw, "close_date_history": cdh_raw,
+        "forecast_calls": calls_raw, **{k: read_table(getattr(a, k), k) for k in ("call_calendar", "field_history", "actions_log")
+                                        if getattr(a, k, None)}})
     deals_all = load_deals(raw, cfg, stats)
+    found = columns(raw)            # without a date column the set order doesn't fit
     seen, deals, dupes, no_id = set(), [], 0, 0
     for d in deals_all:
         if not d["id"]:
@@ -2288,11 +2465,6 @@ def run():
         seen.add(d["id"])
         deals.append(d)
 
-    hrows = read_table(a.stage_history, "stage_history", stats) if a.stage_history else []
-    hist = build_history(hrows, stats, cfg) if hrows else {}
-    snaps_raw = read_table(a.snapshots, "snapshots", stats) if a.snapshots else []
-    cdh_raw = read_table(a.close_date_history, "close_date_history", stats) if a.close_date_history else []
-    calls_raw = read_table(a.forecast_calls, "forecast_calls", stats) if a.forecast_calls else []
     not_assessed = []
     for label, rows_, need in (("Stage history", hrows, ("id", "stage", "entered")),
                                ("Snapshots", snaps_raw, ("id", "snapshot_date", "amount", "close_date")),
@@ -2303,6 +2475,23 @@ def run():
             key = label.lower().replace(" ", "_").replace("-", "_")
             not_assessed.append(f"{label}: the file has rows but no {', '.join(gone)} column (columns not matched: "
                                 f"{', '.join(stats['unmatched'].get(key, [])) or 'none'}).")
+    export_ids = {d["id"] for d in deals}
+    by_key = {id_key(i): i for i in export_ids}
+    for label, rows_ in (("stage_history", hrows), ("snapshots", snaps_raw), ("close_date_history", cdh_raw)):
+        join_ids(rows_, by_key, label, stats)
+        j = stats["joined"].get(label)
+        if j and not j["matched"]:
+            not_assessed.append(f"{label.replace('_', ' ').capitalize()}: the IDs don't join: none of its {j['rows']} rows "
+                                "has an ID that is in the opportunity export, so the file was not used. Export both "
+                                "with the same record ID.")
+            rows_.clear()
+        elif j and j["matched_share"] < JOIN_MIN:
+            stats["notes"].append(f"{label.replace('_', ' ').capitalize()}: only {j['matched']} of {j['rows']} rows "
+                                  f"({j['matched_share']:.0%}) have an ID that is in the opportunity export.")
+    hist = build_history(hrows, stats, cfg) if hrows else {}
+    if undecided_note("stage_history", stats):
+        not_assessed.append(undecided_note("stage_history", stats))
+        hist, hrows = {}, []
 
     if a.as_of:
         as_of = to_date(a.as_of)
@@ -2324,6 +2513,9 @@ def run():
         sd = parse_dates(snaps_raw, "snapshot_date", "snapshots.snapshot_date", stats, day_first)
         sc = parse_dates(snaps_raw, "close_date", "snapshots.close_date", stats, day_first)
         sa = parse_nums(snaps_raw, "amount", "snapshots.amount", stats)
+        if undecided_note("snapshots", stats):
+            not_assessed.append(undecided_note("snapshots", stats))
+            sd = [None] * len(sd)
         for r, d0, c0, a0 in zip(snaps_raw, sd, sc, sa):
             if d0 and d0 > as_of:
                 snaps_after += 1
@@ -2339,6 +2531,14 @@ def run():
             if oid in usage_ratio:
                 r["amount"] = (r["amount"] * usage_ratio[oid] if usage_ratio[oid] is not None
                                else by_amount(deals, oid))
+    unjoined = {s: share for s, share in ((s, joined_share(x, export_ids)) for s, x in snaps.items()) if share < JOIN_MIN}
+    for s in unjoined:       # its deals can't be followed to their outcome: they would all look lost
+        del snaps[s]
+    if unjoined:
+        not_assessed.append(f"Snapshots: {len(unjoined)} of {len(unjoined) + len(snaps)} were not used because their IDs "
+                            f"don't join the opportunity export: {min(unjoined.values()):.0%} to "
+                            f"{max(unjoined.values()):.0%} of their open pipeline was found there "
+                            f"({JOIN_MIN:.0%} needed). Export both with the same record ID.")
     snap_dates = sorted(snaps)
     timeline = defaultdict(list)
     for sdate in snap_dates:
@@ -2352,6 +2552,9 @@ def run():
         day_first = file_date_order(cdh_raw, ["changed_at", "close_date"], "close_date_history", stats)
         ch = parse_dates(cdh_raw, "changed_at", "close_date_history.changed_at", stats, day_first)
         cc = parse_dates(cdh_raw, "close_date", "close_date_history.close_date", stats, day_first)
+        if undecided_note("close_date_history", stats):
+            not_assessed.append(undecided_note("close_date_history", stats))
+            ch, cdh_raw = [], []
         for r, t0, c0 in zip(cdh_raw, ch, cc):
             if t0 and t0 > as_of:
                 cdh_after += 1
@@ -2473,12 +2676,21 @@ def run():
     if not nd_known:
         not_assessed.append("Broad win rate: no loss reason or status marks no-decisions.")
     won_hist = [d for d in closed if d["status"] == "won"]
-    cycle = statistics.median([(d["close"] - d["created"]).days for d in won_hist if d["created"]]) \
-        if any(d["created"] for d in won_hist) else None
+    cycles = sales_cycle(closed, hist, order if hist else [], cfg)
+    cycle = cycles["won_median"]
+    if cfg["acceptance_stage"] and cycles["start"] == "created date":
+        not_assessed.append("Sales cycle from acceptance: " + ("acceptance_stage is not in the stage order" if hist else
+                            "no stage history") + ", so the cycle runs from the created date and includes time "
+                            "before qualification.")
+    if cycle is not None and cycle <= 0 and (cycles["won_median_from_created"] or 0) > 0:
+        not_assessed.append(f"Sales cycle from acceptance: {cycles['won_same_day']} of {cycles['won_n']} won deals reached "
+                            f"{cfg['acceptance_stage']} on the day they closed, so acceptance was logged at close and the "
+                            "median is 0 days. Velocity is left blank. From the created date the median is "
+                            f"{num_txt(cycles['won_median_from_created'])} days.")
     # Kaplan-Meier time to win: won deals closed in the window are events; open deals are censored at their age
     ttw = km_quantiles([((d["close"] - d["created"]).days, True) for d in won_hist if d["created"]] +
                        [((as_of - d["created"]).days, False) for d in live if d["created"]])
-    ttw["won_only_median"] = cycle
+    ttw["won_only_median"] = cycles["won_median_from_created"]   # the same clock as the estimate beside it
     ttw["small_sample"] = ttw["n"] < cfg["small_sample_n"]
 
     # ----- losses by reason -----
@@ -2544,6 +2756,7 @@ def run():
 
     # ----- conversion for coverage -----
     conv_rows, conversion, conv_basis = [], None, None
+    conv_why = "no closed history to measure your own conversion"
     week3_snaps = []   # (quarter start, end, week-3 snapshot) per history quarter, for the stated coverage rule
     w3a, w3b = cfg["week3_days"]
     for lab in hist_labels:
@@ -2553,18 +2766,25 @@ def run():
             continue
         s0 = cands[0]
         week3_snaps.append((qs, qe, s0))
-        pipe = math.fsum(r["amount"] for r in snaps[s0].values()
-                   if r["status"] == "open" and r["close"] and qs <= r["close"] <= qe and r["category"] != "omitted")
-        won_q = math.fsum(amt(d) for d in closed_all if d["status"] == "won" and qs <= d["close"] <= qe)
-        if pipe:
-            conv_rows.append({"quarter": lab, "snapshot": s0.isoformat(), "pipeline": pipe, "won": won_q,
-                              "conversion": won_q / pipe})
+        row = fixed_point_conversion(snaps[s0], s0, qs, qe, by_id,
+                                     [d for d in closed_all if d["status"] == "won" and qs <= d["close"] <= qe])
+        if row:
+            conv_rows.append({"quarter": lab, "snapshot": s0.isoformat(), **row})
+    all_bookings = statistics.mean(r["bookings_to_pipeline"] for r in conv_rows) if conv_rows else None
     if conv_rows:
         conversion = statistics.mean(r["conversion"] for r in conv_rows)
         conv_basis = f"week-3 pipeline conversion, mean of {len(conv_rows)} quarter(s)"
     elif wr["used_value"]:
         conversion = wr["used_value"]
         conv_basis = f"{wr['used']} win rate by value, the fallback when there are no week-3 snapshots"
+    elif closed:
+        conv_why = f"none of the {plural(len(closed), 'deal')} closed in the window was won with an amount"
+    if not conv_rows and (unjoined or stats["joined"].get("snapshots", {}).get("matched") == 0):
+        conversion, conv_basis = None, None          # no stand-in: the file that measures it is there but doesn't join
+        conv_why = "the snapshots' IDs don't join the opportunity export, see Data readiness"
+    elif conversion == 0:
+        conv_why = (f"none of the pipeline open at week 3 closed won in the quarter, in {len(conv_rows)} quarter(s): at 0% "
+                    "no coverage multiple covers the target")
     tcov = target_coverage(conversion)
 
     # same point in past quarters: share of the open in-quarter pipeline that then closed won that quarter
@@ -2576,8 +2796,7 @@ def run():
         if not near:
             continue
         s0 = min(near, key=lambda s: abs((s - qs).days - offset))
-        rows_ = {k: r for k, r in snaps[s0].items()
-                 if r["status"] == "open" and r["close"] and qs <= r["close"] <= qe and r["category"] != "omitted"}
+        rows_ = in_quarter_open(snaps[s0], qs, qe)
         pipe = math.fsum(r["amount"] for r in rows_.values())
         won_after = math.fsum(amt(by_id[k]) for k in rows_ if k in by_id and by_id[k]["status"] == "won"
                         and by_id[k]["close"] and s0 < by_id[k]["close"] <= qe)
@@ -2589,12 +2808,14 @@ def run():
                     "that closed won that quarter")
     else:
         fc_conv, fc_basis = conversion, conv_basis or ""
-        if conv_rows:   # a week-3 rate counts bookings from deals created after week 3, so it overstates this
+        if conv_rows and offset > w3b:   # later in the quarter, the good deals have already closed
             fc_basis += "; there was no snapshot at this point in past quarters, so this runs high"
 
     # ----- targets and coverage -----
     tdates = parse_dates(traw, "period_start", "targets.period_start", stats,
                          file_date_order(traw, ["period_start"], "targets", stats))
+    if undecided_note("targets", stats) and not (stats["date_checks"][-1]["columns_withheld"] or any(r.get("period") for r in traw)):
+        raise InputError(undecided_note("targets", stats))
     tvals = parse_nums(traw, "target", "targets.target", stats)
     team_t, rep_t, type_t = defaultdict(float), defaultdict(float), defaultdict(float)
     for r, d0, v in zip(traw, tdates, tvals):
@@ -2676,7 +2897,7 @@ def run():
         not_assessed.append("By source: no source column in the opportunities file.")
     if "segment" in found:
         by_segment = by_group("segment")
-    cov_rule = coverage_rule(cfg, conversion, conv_basis, closed, closed_all, snaps, week3_snaps, by_id,
+    cov_rule = coverage_rule(cfg, conversion, conv_basis, conv_why, closed, closed_all, snaps, week3_snaps, by_id,
                              sorted({d["segment"] for d in closed + live if d["segment"]}) if "segment" in found else [],
                              nd_known)
 
@@ -2689,8 +2910,8 @@ def run():
         w = win_rates(cl, cfg, nd_known)
         wn = [d for d in cl if d["status"] == "won"]
         avg = statistics.mean(map(amt, wn)) if wn else None
-        cyc = statistics.median([(d["close"] - d["created"]).days for d in wn if d["created"]]) \
-            if any(d["created"] for d in wn) else None
+        days = [d["cycle"] for d in wn if d["cycle"] is not None]
+        cyc = statistics.median(days) if days else None
         enough = len(cl) >= cfg["segment_min_n"]
         vel.append({"segment": seg or "all", "open_deals": len(op), "avg_won": avg, "win_rate": w["used_count"],
                     "cycle_days": cyc, "closed_n": len(cl), "enough": enough,
@@ -2739,8 +2960,13 @@ def run():
         not_assessed.append("Slippage: no close-date history, snapshots, push count or original close date.")
     slippage = {"basis": slip_basis, "flagged": 0, "out_of_quarter": 0, "repeated": 0, "historical": None,
                 "dated_deals": 0}
+    dated_changes = {oid for oid, *_ in cdh_rows}
     for d in deals:
         d["slip"] = None
+        # a snapshot shows the close date on its day: the first one set only if the deal was new then
+        tl = timeline.get(d["id"])
+        d["first_close_known"] = bool(d["original_close"] or d["id"] in dated_changes or (
+            tl and d["created"] and (min(tl)[0] - d["created"]).days <= FIRST_SNAPSHOT_DAYS))
         if timeline.get(d["id"]):
             first, pushes = pushes_from_timeline(timeline[d["id"]])
             d["slip"] = slip(first, d["close"], pushes, cfg, fy)
@@ -2753,6 +2979,8 @@ def run():
             slippage["flagged"] += s["flagged"]
             slippage["out_of_quarter"] += s["out_of_quarter"]
             slippage["repeated"] += s["repeated"]
+    prates = push_rates(open_deals, as_of, (("owner", "owner"),) * bool(owner_known) + (("stage", "stage"),))
+    slippage["push_rate"] = prates[0] if prates else None
     if slip_basis:
         hs = [d for d in closed if d["slip"]]
         p_ = [d for d in hs if d["slip"]["flagged"]]
@@ -2827,6 +3055,9 @@ def run():
     if calls_raw:
         cd = parse_dates(calls_raw, "call_date", "forecast_calls.call_date", stats,
                          file_date_order(calls_raw, ["call_date"], "forecast_calls", stats))
+        if undecided_note("forecast_calls", stats):
+            not_assessed.append(undecided_note("forecast_calls", stats))
+            calls_raw, cd = [], []
         cf = parse_nums(calls_raw, "forecast", "forecast_calls.forecast", stats)
         ca = parse_nums(calls_raw, "actual", "forecast_calls.actual", stats)
         for r, d0, f0, a0 in zip(calls_raw, cd, cf, ca):
@@ -3034,6 +3265,8 @@ def run():
                "trusted", "median_days", "open_deals", "open_amount", "below_earlier_stage", "conversion_n",
                "conversion_low", "conversion_high", "win_probability_low", "win_probability_high", "small_sample",
                "km_median_days", "km_p75_days", "km_n", "km_censored"])
+    if slip_basis and prates:
+        write_csv(os.path.join(a.out, "close_date_push_rate.csv"), prates, PUSH_RATE_HEAD)
     write_csv(os.path.join(a.out, "losses_by_reason.csv"), loss_rows or [],
               ["group_by", "group", "reason", "competitor", "lost_count", "lost_amount", "share", "share_text",
                "amount_share", "rest_share", "rest_text", "differential", "p_value", "small_sample", "tested",
@@ -3049,7 +3282,7 @@ def run():
     recs = []
     nq = cov["next"]
     if nq["gap"]:
-        past = [r["created"] for r in nn if r["quarter"] != cur_label]
+        past = [r["created"] for r in nn if r["quarter"] != cur_label and r["created"] is not None]
         avg_created = statistics.mean(past) if past else None
         recs.append({"when": "this quarter", "what": f"Have {money(nq['needed_pipeline'])} of pipeline closing in {nxt_label} "
                      f"by week 3 of {nxt_label} (day {w3b}); {money(nq['gap'])} more than today",
@@ -3152,11 +3385,14 @@ def run():
         "history": {"quarters_with_closed_deals": quarters_with_history, "window": hist_labels, "closed_in_window": len(closed),
                     "indicative_only": indicative},
         "parse_failures": dict(stats["parse_failures"]), "mixed_date_formats": stats["mixed_date_formats"],
+        "date_order": [dates_rule.public(c) for c in stats["date_checks"]], "id_join": stats["joined"],
         "hygiene": {k: (len(v) if isinstance(v, list) and k != "open_stage_not_in_order" else v) for k, v in hyg.items()},
         "stage_order": {"stages": order, "source": order_src},
-        "win_rate": wr, "exclusions": excl, "by_type": by_type, "usage": stats.get("usage"), "median_won_cycle_days": cycle, "stage_probability_source": prob_src,
+        "win_rate": wr, "exclusions": excl, "by_type": by_type, "usage": stats.get("usage"), "median_won_cycle_days": cycle, "sales_cycle": cycles, "stage_probability_source": prob_src,
         "probability_conflicts": prob_conflicts,
-        "coverage": {"conversion": conversion, "conversion_basis": conv_basis, "target_coverage": tcov,
+        "coverage": {"conversion": conversion, "conversion_basis": conv_basis, "target_coverage": tcov, "target_coverage_why_not": None if tcov else conv_why,
+                     # the quarter's whole bookings / week-3 pipeline: deals created after week 3 lift it
+                     "bookings_to_pipeline": all_bookings, "all_bookings_coverage": target_coverage(all_bookings),
                      "rule_of_thumb": cfg["rule_of_thumb_coverage"], "week3": conv_rows, **cov},
         "velocity": vel, "net_new": nn, "aging": aging, "slippage": slippage, "waterfall": wf,
         "commit_quality": cq, "category_rates": crates, "category_weight_basis": weight_basis or None, "forecast": fcs, "accuracy": acc,
@@ -3183,6 +3419,7 @@ def run():
          f"next quarter {nxt_label}. A fiscal year is named for the calendar year in which it ends, so with a "
          f"start month of {fy} the quarter starting {cq_start} is {cur_label}.", ""]
     L += ["## Data readiness", "",
+          *[f"- **Dates:** {c['note']}" for c in dates_rule.first(stats["date_checks"])],
           f"- Opportunities: {plural(len(raw), 'row')}, {plural(len(deals), 'unique ID')} ({len(open_deals)} open, "
           f"{sum(d['status'] == 'won' for d in deals)} won, {sum(d['status'] == 'lost' for d in deals)} lost).",
           f"- Optional files: stage history {plural(len(hrows), 'row')}, snapshots {plural(len(snaps_raw), 'row')}, "
@@ -3241,9 +3478,6 @@ def run():
     if stats["parse_failures"]:
         L.append("- Values that could not be read (left blank, not guessed): " +
                  ", ".join(f"{k} {v}" for k, v in sorted(stats["parse_failures"].items()) if v) + ".")
-    if stats["mixed_date_formats"]:
-        L.append("- **Mixed day-first and month-first dates** in: " + ", ".join(stats["mixed_date_formats"]) +
-                 ". Check these columns; ambiguous dates were read month-first.")
     for k, v in sorted(stats["unmatched"].items()):
         if v:
             L.append(f"- Columns not recognised in {k.replace('_', ' ')} (ignored; rename to use): {', '.join(v)}.")
@@ -3300,7 +3534,13 @@ def run():
               f"- Intervals are 95% Wilson intervals on the count; under {cfg['small_sample_n']} deals a rate is marked "
               "small sample.",
               f"- Used below: the **{wr['used']}** rate. No-decisions use up pipeline, so leaving them out flatters coverage.",
-              f"- Median won cycle: {num_txt(cycle)} days." if cycle is not None else "- Median won cycle: not assessed."]
+              f"- Median won cycle: {num_txt(cycle)} days from {cycles['start']} to close (n={cycles['won_n']})"
+              + (f"; lost deals {num_txt(cycles['lost_median'])} (n={cycles['lost_n']})" if cycles["lost_n"] else "")
+              + (f". From the created date it is {num_txt(cycles['won_median_from_created'])} days. "
+                 f"{plural(cycles['won_without_start'], 'won deal')} never entered that stage or a later one and "
+                 f"{'is' if cycles['won_without_start'] == 1 else 'are'} left out"
+                 if cycles["start"] != "created date" else "")
+              + "." if cycle is not None else "- Median won cycle: not assessed."]
 
     L += ["", "## Losses by reason", ""]
     if loss_rows is None:
@@ -3386,9 +3626,19 @@ def run():
 
     L += ["", "## Coverage", "",
           (f"Target coverage = 1 / your own conversion ({conv_basis}) = **{ratio(tcov)}**. " if tcov else
-           "Target coverage: not assessed (no closed history to measure your own conversion). ") +
-          f"The common {cfg['rule_of_thumb_coverage']:g}x rule is shown for reference only.", "",
-          "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. "
+           f"Target coverage: not assessed ({conv_why}). ") +
+          f"The common {cfg['rule_of_thumb_coverage']:g}x rule is shown for reference only.", ""]
+    if conv_rows:
+        L += ["Only deals open in the week-3 snapshot count on both sides. Wins that were not in it are shown apart: they "
+              "help the quarter, but pipeline you hold at week 3 did not produce them.", "",
+              "| Quarter | Open at week 3 | Won from it | Share | Won, created later | Won, pulled in | "
+              "Won before week 3 |", "|---|---|---|---|---|---|---|"]
+        L += [f"| {r['quarter']} | {money(r['pipeline'])} | {money(r['won_from_pipeline'])} | {pct(r['conversion'])} | "
+              f"{money(r['won_created_later'])} | {money(r['won_pulled_in'])} | {money(r['won_before_snapshot'])} |"
+              for r in conv_rows]
+        L += ["", f"All bookings of those quarters / week-3 pipeline would give {ratio(target_coverage(all_bookings))}: "
+              "a lower bar that only holds if as much is created and won inside the quarter again.", ""]
+    L += [          "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. "
           "To-go coverage = open pipeline / (target - won so far).", "",
           "| Quarter | Target | Won so far | Open pipeline | Open coverage | Won + open coverage | To-go coverage | "
           "Your target | Gap |",
@@ -3459,7 +3709,7 @@ def run():
     for v in vel:
         L.append(f"| {v['segment']} | {v['open_deals']} | {money(v['avg_won']) if v['avg_won'] else '-'} | "
                  f"{in_cell(v['win_rate'], v['win_rate_low'], v['win_rate_high'], v['win_rate_n'], cfg['small_sample_n'])} | {num_txt(v['cycle_days'])} | "
-                 f"{v['closed_n']} | {money(v['velocity_per_day']) if v['velocity_per_day'] else 'too few'} |")
+                 f"{v['closed_n']} | {money(v['velocity_per_day']) if v['velocity_per_day'] else 'not assessed' if v['enough'] else 'too few'} |")
     L += ["", "Net new pipeline (created minus lost in the quarter; wins are conversion, not removal):", "",
           "| Quarter | Created | Lost | Net |", "|---|---|---|---|"]
     for r in nn:
@@ -3484,6 +3734,15 @@ def run():
         L.append(f"- Slippage ({'approximate: from push count and first close date, pushes not dated' if slip_basis == 'approximate' else slip_basis}): "
                  f"{slippage['flagged']} open deals pushed {cfg['push_days']}+ days, into a later month or out of the quarter "
                  f"({slippage['out_of_quarter']} out of the quarter); {slippage['repeated']} pushed {cfg['repeat_push_count']}+ times.")
+        pr = slippage["push_rate"]
+        if pr and pr["push_rate"] is not None:
+            L.append(f"- Close-date push rate: {'at least ' if pr['first_date_unknown'] else ''}{pct(pr['push_rate'])} of open "
+                     f"deals ({pr['pushed_later_period']} of {pr['open_deals']}) now close in a later month or quarter than "
+                     f"first set; {pct(pr['past_due_rate'])} ({pr['past_due']}) are past their close date"
+                     + (f"; {pr['pushes_per_deal']:g} pushes per deal" if pr["pushes_per_deal"] is not None else "")
+                     + (f". {plural(pr['first_date_unknown'], 'open deal')} with no first close date can't be seen to have "
+                        "moved" if pr["first_date_unknown"] else "")
+                     + ". No source gives a healthy rate. By rep and stage: `close_date_push_rate.csv`.")
         h = slippage["historical"]
         if h:
             L.append(f"- In your closed history, pushed deals won {h['pushed_win']:.0%} "
@@ -3693,7 +3952,8 @@ def run():
     to_go_amt = (cov["current"]["target"] or 0) - cov["current"]["won"]
     cur_open = sorted((d for d in live if in_q(d, cq_start, cq_end)), key=lambda d: (-amt(d), d["id"]))
     swing = [d for d in cur_open if to_go_amt > 0 and amt(d) >= cfg["swing_share"] * to_go_amt][:5] or cur_open[:3]
-    L += [f"1. **What changed since {wk}:** {len(new_wk)} deals created ({money(math.fsum(map(amt, new_wk)))}), "
+    L += [f"1. **What changed since {wk}:** " + (f"{len(new_wk)} deals created ({money(math.fsum(map(amt, new_wk)))}), "
+                                                  if any(d["created"] for d in deals) else "deals created not assessed, ")
           + (f"{moved} stage moves, " if hist else "")
           + 
           f"{sum(d['status'] == 'won' for d in closed_wk)} won and {sum(d['status'] == 'lost' for d in closed_wk)} lost."

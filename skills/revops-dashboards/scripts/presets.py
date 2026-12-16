@@ -29,6 +29,7 @@ KINDS = (("pipeline_summary.json", "pipeline"), ("deal_desk_summary.json", "deal
          ("lead_lifecycle_summary.json", "lead_lifecycle"),
          ("quota_capacity_summary.json", "quota_capacity"),
          ("billing_summary.json", "billing_collections"),
+         ("renewals_summary.json", "renewals"),
          ("onboarding_support_summary.json", "onboarding_support"),
          ("marketing_summary.json", "marketing_performance"),
          ("win_loss_summary.json", "win_loss"),
@@ -39,7 +40,8 @@ SKILL_NAMES = {"pipeline": "revops-pipeline-health-forecast", "deal_desk": "revo
                "territories": "revops-territories", "icp": "revops-icp-scoring", "data_audit": "revops-crm-data-audit",
                "call_notes": "revops-call-notes-to-crm", "deal_journeys": "revops-stage-conversion",
                "lead_lifecycle": "revops-lead-lifecycle", "quota_capacity": "revops-quota-capacity",
-               "billing_collections": "revops-billing-collections", "onboarding_support": "revops-onboarding-support",
+               "billing_collections": "revops-billing-collections", "renewals": "revops-renewals",
+               "onboarding_support": "revops-onboarding-support",
                "marketing_performance": "revops-marketing-performance", "win_loss": "revops-win-loss",
                "complete_audit": "revops-complete-audit"}
 
@@ -101,7 +103,7 @@ def table_cols(tbl, wanted, money_cols=(), labels=None, money_fmt="$0,0", unit="
 def quarter_elapsed(label_text, as_of, fy_start=1):
     """Share of a fiscal quarter gone on as_of (inclusive), or None. Quarters are named for the
     calendar year in which the fiscal year ends, the pipeline skill's convention."""
-    m = re.fullmatch(r"(\d{4})-Q([1-4])", str(label_text or ""))
+    m = re.fullmatch(r"(?:FY)?(\d{4})-Q([1-4])", str(label_text or ""))
     try:
         day = dt.date.fromisoformat(str(as_of))
     except ValueError:
@@ -236,7 +238,7 @@ class Ctx:
             if k["value"] is None:
                 w["missing"] = "Not assessed: " + (k["missing"] or "the folder has no data for it")
             for opt in ("target_label", "target_range", "target_source", "value_labels", "elapsed", "period",
-                        "period_label", "delta_good", "detail", "neutral"):
+                        "period_label", "delta_good", "detail", "neutral", "window"):
                 if k.get(opt) is not None:
                     w[opt] = k[opt]
             if k.get("target_range"):
@@ -417,7 +419,8 @@ def pipeline(c):
         cp = cur if not cur.get("late") else (periods[1] if len(periods) > 1 else None)
         if cp:
             c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), cp.get("target_coverage"),
-                  "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion"), "0.0x",
+                  "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion")
+                  if cp.get("target_coverage") is not None else None, "0.0x",
                   explains="why" if pace_id else "where",
                   target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None,
                   missing=f"{cp['period']} has no target" if cp.get("target") is None else None,
@@ -425,14 +428,18 @@ def pipeline(c):
         else:
             c.kpi("coverage", "Pipeline coverage", cur.get("total"), None, None, "0.0x", explains="where",
                   period=cur["period"], detail="Past week 3: judge the quarter by the forecast")
-        x = lambda v: fmt.format_value(v or 0, "0.0x")
+        x = lambda v: "no figure" if v is None else fmt.format_value(v, "0.0x")
+        # with no multiple from their own history there is nothing to compare with: say why, never "0.0x"
+        no_need = (g(cov, "target_coverage_why_not") or "there is no week-3 conversion history").rstrip(".")
+        needs = lambda p: p.get("target_coverage") is not None
         nxt = periods[1] if len(periods) > 1 else None
         # no coverage figure (no target for the quarter) is not 0.0x
         nxt_none = bool(nxt) and nxt.get("total") is None
         why_none = lambda p: "has no target" if p.get("target") is None else "has no coverage figure"
         nxt_txt = ("" if not nxt else f"{nxt['period']} {why_none(nxt)}, so its coverage is not assessed" if nxt_none else
-                   f"{nxt['period']} has {x(nxt.get('total'))} against the {x(nxt.get('target_coverage'))} your week-3 "
-                   f"conversion history says is needed")
+                   f"{nxt['period']} has {x(nxt.get('total'))}" + (
+                       f" against the {x(nxt.get('target_coverage'))} your week-3 conversion history says is needed"
+                       if needs(nxt) else f"; how much it needs is not assessed ({no_need})"))
         cur_none = cur.get("total") is None
         cur_cov = (f"{cur['period']} {why_none(cur)}, so its coverage is not assessed" if cur_none else
                    f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target")
@@ -443,19 +450,22 @@ def pipeline(c):
                        + (f" and {x(cur.get('to_go'))} of what is left to close" if cur.get("to_go") is not None else "")
                        + "; past week 3 the week-3 multiple no longer applies, so judge the quarter by the forecast")
         else:
-            cur_txt = (cur_cov + f", against the {x(cur.get('target_coverage'))} your week-3 conversion history says "
-                       "is needed")
+            cur_txt = cur_cov + (f", against the {x(cur.get('target_coverage'))} your week-3 conversion history says "
+                                 "is needed" if needs(cur) else f"; how much it needs is not assessed ({no_need})")
         cov_title = (cur_cov + ("" if not nxt else f"; {nxt['period']} {why_none(nxt)}" if nxt_none else
                                 f"; {nxt['period']} has {x(nxt.get('total'))}"))
         cov_next = ("Check the forecast for the rest of the quarter." if not nxt else
                     f"{nxt['period']} {why_none(nxt)} yet, so its coverage can't be judged." if nxt_none else
+                    f"How much {nxt['period']} needs is not assessed: {no_need}." if not needs(nxt) else
                     f"{nxt['period']} needs {x(nxt.get('target_coverage'))} by its week 3: build pipeline for it now.")
         wpo = "; ".join(f"{p['period']} {x(p['won_plus_open'])}" for p in periods if p.get("won_plus_open") is not None)
         facts["cov_txt"] = cov_title
-        c.add(type="bullet", id="coverage", title=cov_title, data=data, category="period",
-              value="total", value_label="Open coverage", target="target_coverage", format="0.0x",
-              target_label="Needed at week 3",
-              subtitle="Open pipeline ÷ target (x); the tick is the multiple your week-3 conversion history needs",
+        bars = (dict(type="bullet", category="period", value="total", value_label="Open coverage", target="target_coverage",
+                     target_label="Needed at week 3") if any(needs(p) for p in periods) else
+                dict(type="column", x="period", y="total", y_label="Open coverage", sort="none"))
+        c.add(id="coverage", title=cov_title, data=data, format="0.0x", **bars,
+              subtitle="Open pipeline ÷ target (x)" + ("; the tick is the multiple your week-3 conversion history needs"
+                                                       if any(needs(p) for p in periods) else ""),
               so_what=(f"Past week 3 the week-3 multiple no longer applies, so {cur['period']} is judged by the forecast. "
                        if cur.get("late") else "") + cov_next, position={"sizeX": 6, "sizeY": 7},
               note=("Coverage is open pipeline divided by target; won deals are not counted in it."
@@ -669,6 +679,7 @@ def pipeline(c):
         take.append(f"The win rate used is {pct(wr, '0.0%')} over {g(s, 'history', 'closed_in_window') or 'the'} closed deals."
                     if wr is not None and len(take) == 2 else f"{g(s, 'risks', 'count') or 0} open deals carry risk points.")
     _pipeline_story(c, facts)
+    pipeline_measures(c)
     return c.spec("pipeline", "Pipeline and forecast", take[:3],
                   [{"column": "owner", "label": "Rep"}, {"column": "group", "label": "Source"}],
                   question=f"Will {facts.get('cur') or 'this quarter'} reach its target, and which deals need a "
@@ -750,13 +761,13 @@ def upper1(text):
 
 
 def win_window(s):
-    """The quarters the pipeline skill's win rate counts, as "2025-Q4 to 2026-Q3", or "in fiscal 2026-Q2 to
-    2027-Q1" when the fiscal year doesn't start in January (None when not stated)."""
+    """The quarters the pipeline skill's win rate counts, as "2025-Q4 to 2026-Q3", or "FY2026-Q2 to
+    FY2027-Q1" when the fiscal year doesn't start in January (None when not stated)."""
     w = g(s, "history", "window") or []
     if not w:
         return None
     span = w[0] if len(w) == 1 else f"{w[0]} to {w[-1]}"
-    return span if (g(s, "fiscal_year_start_month") or 1) == 1 else f"in fiscal {span}"
+    return span if (g(s, "fiscal_year_start_month") or 1) == 1 or span.startswith("FY") else f"in fiscal {span}"
 
 
 def pipeline_time_to_win(c):
@@ -903,7 +914,7 @@ def pipeline_pacing(c, cur):
     tdata = c.write("forecast_tiers.csv", ["quarter", "tier", "amount"], tiers)
     c.top["fiscal_year_start_month"] = int(c.s.get("fiscal_year_start_month") or 1)
     fy = c.top["fiscal_year_start_month"]
-    won_now = sum(v for d, v in by.items() if rt.quarter_label(dt.date.fromisoformat(d), fy) == cur["period"])
+    won_now = sum(v for d, v in by.items() if rt.same_period(rt.quarter_label(dt.date.fromisoformat(d), fy), cur["period"]))
     nm = cat_names(c.s)
     note = (f"{nm('commit', 'Commit')} is the reps' {nm('commit', 'commit')} roll-up (the forecast's range low), base is the model "
             f"point estimate and {nm('best case', 'best case')} the range high, from forecast.csv.") \
@@ -1259,6 +1270,7 @@ def deal_desk(c):
               else "0 risks could be measured.", ["approval-gaps", "billing-exceptions"])
     c.section("act", "What to do", (f"Get retro sign-off on the {f['viol']} deals missing an approval, largest first."
                                     if f.get("viol") else "1 list to work: deals missing a required approval."), ["approvals-below"])
+    deal_desk_measures(c)
     return c.spec("deal_desk", "Deal desk: discounts, approvals and billing", take[:3],
                   [{"column": "rep", "label": "Rep"}, {"column": "close_date", "label": "Close date", "type": "date"}],
                   question="Are discounts within policy, signed at the right level and billed as booked?")
@@ -1402,9 +1414,12 @@ def territories(c):
     house = set(g(s, "balance", "house_owners") or []) | {r.get("rep") for r in (card or {}).get("rows", [])
                                                          if str(r.get("house_account") or "").strip()}
     house_out = house if g(s, "balance", "house_owners_excluded") is not False and house else set()
+    # leaders who own accounts without a quota (summary balance.left_out): out of the means, so not drawn either
+    leaders = {r.get("rep") for r in g(s, "balance", "left_out") or []} if g(s, "balance", "left_out_applied") else set()
+    out_names = house_out | leaders
     n_card = sum(1 for r in (card or {}).get("rows", []) if tables.to_num(r.get("potential_vs_peer_mean")) is not None)
     if card:
-        card = {**card, "rows": [r for r in card["rows"] if r.get("rep") not in house_out]}
+        card = {**card, "rows": [r for r in card["rows"] if r.get("rep") not in out_names]}
     pv = [tables.to_num(r.get("potential_vs_peer_mean")) for r in (card or {}).get("rows", [])]
     pv = [v for v in pv if v is not None]
     c.kpi("in_band", f"Reps inside the ±{band}% band", sum(1 for v in pv if abs(v) <= band) if pv else None,
@@ -1454,7 +1469,9 @@ def territories(c):
               note=" ".join(x for x in (
                   (f"The {len(vals) - len(far)} reps closest to their peer mean are not drawn; the scorecard in More "
                    "detail lists everyone." if len(vals) > len(far) else None),
-                  house_note(house, house_out)) if x) or None,
+                  house_note(house, house_out),
+                  f"{', '.join(sorted(leaders))} {'is' if len(leaders) == 1 else 'are'} left out: accounts but no quota (the scorecard file gives the reason in not_a_seller)."
+                  if leaders else None) if x) or None,
               position={"sizeX": 12, "sizeY": 8})
         if vals:
             worst = max(vals, key=lambda v: abs(v[1]))
@@ -1482,7 +1499,7 @@ def territories(c):
         mv_reps = {r.get("rep") for r in moved}
         data = c.write("before_after_long.csv", ["rep", "peer_group", "when", "potential_vs_mean"],
                        [r for r in rows if r[0] in mv_reps])
-        after_out = sum(1 for r in ba["rows"] if r.get("rep") not in house_out
+        after_out = sum(1 for r in ba["rows"] if r.get("rep") not in out_names
                         and abs(tables.to_num(r.get("potential_vs_mean_after")) or 0) > band)
         facts.update(moved=len(moved), after_out=after_out)
         c.add(type="grouped_bar", id="before-after",
@@ -1844,6 +1861,7 @@ def icp(c):
     c.section("act", "What to do", f"Work the {f.get('call', 0)} Tier 1 prospects this week." if f.get("verdict") in ("passed", None)
               else f"The back-test is {f['verdict']}: check the {f.get('call', 0)} Tier 1 prospects by hand before routing them.",
               ["prospects"])
+    icp_measures(c)
     return c.spec("icp", "Ideal customer profile and prospect tiers", take[:3], [{"column": "tier", "label": "Tier"}],
                   question="Which prospects look like your best customers, and what data is stopping the rest?")
 
@@ -2257,6 +2275,62 @@ JOURNEY_LANES = ["Email", "Phone", "Meeting", "Event", "Note", "Product usage", 
 MILESTONE_WORDS = (("first_touch", "First touch"), ("first_reply", "First reply"), ("deal_created", "Deal opened"),
                    ("closed_won", "Closed won"), ("closed_lost", "Closed lost"), ("expansion", "Expansion"),
                    ("renewal", "Renewal"))
+
+
+def share_row(name, x):
+    """[measure, value, basis] for a share the skill reports as {share, k, n}, or None when it wasn't assessed."""
+    if not isinstance(x, dict) or x.get("share") is None or not x.get("n"):
+        return None
+    return [name, f"{x['share'] * 100:.1f}%", f"{x['k']} of {x['n']}" + (", small sample" if x.get("small_sample") else "")]
+
+
+def measures(c, rows):
+    """A small table under More detail for figures the skill reports and no tile shows. Only assessed figures
+    get a row; with none, no table."""
+    rows = [r for r in rows if r]
+    if rows:
+        c.add(type="table", id="more-measures", title=f"{rows[0][0]}: {rows[0][1]}", data=c.write("more_measures.csv", ["measure", "value", "basis"], rows),
+              columns=["measure", "value", "basis"], so_what="Definitions are in the skill's method notes.",
+              position={"sizeX": 12, "sizeY": 3 + min(8, len(rows))})
+
+
+def deal_desk_measures(c):
+    s, rows = c.s, []
+    qt = g(s, "quote_turnaround", "all") or {}
+    if qt.get("n"):
+        rows.append(["Quote turnaround, created to ready to send", f"{qt['median']:g} business hours median, {qt['p90']:g} at the "
+                     "90th percentile", f"{qt['n']} sent quotes"])
+    rows += [share_row("Bookings right first time", g(s, "booking_accuracy", "all")),
+             share_row("Won deals with a non-standard element", g(s, "non_standard_share", "all")),
+             share_row("Non-standard deals fully approved before signature",
+                       g(s, "non_standard_share", "all", "approval_completeness"))]
+    q = g(s, "quote_data_integrity") or {}
+    rows += [share_row("Quotes with no deal", q.get("orphan_quotes")),
+             share_row("Won deals with no primary quote", g(q, "missing_quotes", "won")),
+             share_row("Open quote-stage deals with no primary quote", g(q, "missing_quotes", "open")),
+             share_row("Sent quotes with an incomplete line", q.get("incomplete_quotes")),
+             share_row("Deals that differ from their primary quote", g(q, "mismatches", "all"))]
+    measures(c, rows)
+
+
+def pipeline_measures(c):
+    pr, rows = g(c.s, "slippage", "push_rate") or {}, []
+    if pr.get("push_rate") is not None and pr.get("open_deals"):
+        rows.append(["Open deals pushed to a later period", f"{pr['push_rate'] * 100:.1f}%",
+                     f"{pr['pushed_later_period']} of {pr['open_deals']}"])
+    sc = g(c.s, "sales_cycle") or {}
+    if sc.get("won_median") is not None and sc.get("won_n"):
+        rows.append(["Sales cycle, won deals", f"{sc['won_median']:g} days median",
+                     f"{sc['won_n']} won deals, from {sc.get('start')}"])
+    measures(c, rows)
+
+
+def icp_measures(c):
+    f = g(c.s, "icp_fields", "prospects") or {}
+    measures(c, [
+        [f"Prospects with no {k.replace('domain measure: ', '')}", f"{x['blank_share'] * 100:.1f}%", f"{x['blank']} of {x['accounts']}"]
+        for k, x in sorted(f.items(), key=lambda kv: -((kv[1] or {}).get("blank_share") or 0))
+        if isinstance(x, dict) and x.get("blank_share") is not None and x.get("accounts")])
 
 
 def closed_window_words(s):
@@ -2805,6 +2879,263 @@ def billing_collections(c):
                   question="Where is revenue leaking between contract, usage and invoice, and how fast is cash collected?")
 
 
+# ---------------------------------------------------------------- renewals
+RENEWAL_BUCKETS = ("Past renewal", "T-30", "T-60", "T-90", "Later")
+NEXT_90 = ("T-30", "T-60", "T-90")
+UPLIFT_FLAGS = ("Over cap", "Below escalator", "Uplift not applied", "Within cap")
+
+
+def month_span(days):
+    """Every month from the first date to the last, as 'YYYY-MM-01', so a month with nothing in it shows as 0."""
+    y, m, out = min(days).year, min(days).month, []
+    while (y, m) <= (max(days).year, max(days).month):
+        out.append(f"{y}-{m:02d}-01")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def plural(n, one, many=None):
+    return f"{n} {one if n == 1 else many or one + 's'}"
+
+
+def renewals(c):
+    s = c.s
+    stake = [r for r in s.get("arr_at_stake") or [] if isinstance(r, dict) and r.get("annual_value") is not None]
+    by_cur = {}
+    for r in stake:
+        by_cur[r.get("currency") or ""] = by_cur.get(r.get("currency") or "", 0) + r["annual_value"]
+    ccy = max(sorted(by_cur), key=lambda k: by_cur[k]) if by_cur else None
+    c.s = dict(s, currency=ccy)
+    c.set_currency()
+    others = sorted(k for k in by_cur if k != ccy)
+    if others:
+        c.top["notes"] = (f"Contracts in {len(by_cur)} currencies ({', '.join(k or 'not stated' for k in sorted(by_cur))}) "
+                          f"are never added: money charts show {ccy or 'the contracts with no currency'} only, counts cover "
+                          f"every contract. The tables and the CSV files have the rest.")
+    inputs = s.get("inputs") or {}
+    buckets = s.get("buckets") or {}
+    cal = c.table("renewal_calendar.csv")
+    open_rows = [r for r in (cal or {}).get("rows", []) if r.get("status") == "open"]
+
+    n90 = sum(buckets.get(b) or 0 for b in NEXT_90) if buckets else None
+    v90 = {}
+    for r in stake:
+        if r.get("bucket") in NEXT_90:
+            v90[r.get("currency") or ""] = v90.get(r.get("currency") or "", 0) + r["annual_value"]
+    known = g(s, "deadlines", "computed")
+    missed = s.get("missed_notice_windows")
+    if missed is not None and not known:
+        missed = None
+    bands = g(s, "health", "bands")       # accounts_scored can count accounts whose band is "not assessed"
+    scored = g(s, "health", "accounts_scored")
+    if bands and scored != 0:
+        scored = sum(n for b, n in bands.items() if b != "not assessed")
+    risk_seen = bool(scored or inputs.get("contacts") or s.get("at_risk"))
+    action = s.get("at_risk_action") if risk_seen else None
+    ret = s.get("retention") or {}
+    quarter = ret.get("latest_quarter") or {}
+    nrr, grr, per = quarter.get("nrr_pct"), quarter.get("grr_pct"), quarter.get("period")
+    no_ret = ("no ARR movements in the run" if not inputs.get("arr_movements") else
+              str(quarter.get("status")) if quarter.get("status") else "no complete quarter in the ARR movements")
+
+    c.kpi("due_90", "Renewals due in 90 days", n90, explains="calendar", missing="no renewal dates", neutral=True,
+          detail=(f"{c.money(v90[ccy])} of annual value" + (f" in {ccy}" if others else "")) if ccy in v90 else None)
+    c.kpi("missed", "Notice deadlines passed", len(missed) if missed is not None else None, delta_good="down",
+          explains="calendar", missing="no notice deadline could be computed",
+          detail=(plural(s["deadlines"]["not_found"], "contract has", "contracts have") + " no notice period on file")
+          if g(s, "deadlines", "not_found") else None)
+    c.kpi("at_risk", "At-risk accounts to act on", len(action) if action is not None else None, delta_good="down",
+          explains="risk", missing="no health signals or contacts in the run")
+    for key, name, v in (("nrr", "Net revenue retention", nrr), ("grr", "Gross revenue retention", grr)):
+        c.kpi(key, name, v, fmt_="0.0%", period=per if v is not None else None, window="quarter", explains="retention",
+              missing=no_ret)
+
+    if stake:
+        rows = [[b, round(sum(r["annual_value"] for r in stake if r["bucket"] == b and (r.get("currency") or "") == ccy), 2)]
+                for b in RENEWAL_BUCKETS if any(r["bucket"] == b for r in stake)]
+        near = [r for r in rows if r[0] in NEXT_90]
+        top = max(near or rows, key=lambda r: r[1])
+        c.add(type="column", id="value-by-bucket", data=c.write("renewal_value.csv", ["bucket", "annual_value"], rows),
+              title=f"{c.money(top[1])} of annual value renews in the {top[0]} window" if top[0] in NEXT_90
+              else f"{c.money(top[1])} of annual value sits in {top[0]}",
+              x="bucket", y="annual_value", format=c.mfmt, sort="none", highlight=[top[0]], x_label="Renewal window",
+              y_label=f"Annual value{c.cur_label}",
+              subtitle="Annual value of open contracts by days to renewal" + (f" ({ccy} contracts)" if others else ""),
+              so_what="Work the nearest window first; T-90 is where a plan still changes the outcome.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Value by renewal window: no open contract has both a renewal date and an annual value.")
+
+    dated = []
+    for r in open_rows:
+        left = tables.to_num(r.get("days_to_deadline"))
+        day = tables.to_date(r.get("notice_deadline") or "", False)
+        if left is not None and day and left >= 0:
+            dated.append((day, left, r))
+    dated.sort(key=lambda x: (x[0], x[2].get("account") or ""))
+    if dated:
+        counts = {}
+        for day, _, _ in dated:
+            counts[f"{day.year}-{day.month:02d}-01"] = counts.get(f"{day.year}-{day.month:02d}-01", 0) + 1
+        rows = [[m, counts.get(m, 0)] for m in month_span([d for d, _, _ in dated])]
+        first = dated[0]
+        c.add(type="column", id="deadlines-by-month", data=c.write("notice_deadlines_by_month.csv", ["month", "contracts"], rows),
+              title=f"{plural(len(dated), 'notice deadline')} still ahead, the next on {first[0].isoformat()}",
+              x="month", y="contracts", format="0,0", y_label="Contracts",
+              subtitle="Open contracts by the month their notice deadline falls in",
+              so_what="After the deadline an auto-renewal can't be stopped and a no-renewal contract can lapse: "
+                      "decide before it.", position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Notice deadlines ahead: no open contract has a notice deadline still to come"
+                  + ("." if cal else " (renewal_calendar.csv is not in the folder)."))
+
+    if cal:
+        soon = [r for r in open_rows if tables.to_num(r.get("days_to_renewal")) is not None
+                and (r.get("bucket") in NEXT_90 or r.get("bucket") == "Past renewal")]
+        urgent = {id(r) for r in soon} | {id(r) for _, left, r in dated if left <= 90}
+        order = sorted((r for r in open_rows if id(r) in urgent),
+                       key=lambda r: (r.get("notice_deadline") or "9999", r.get("renewal_date") or "", r.get("account") or ""))
+        cols = [x for x in ("account", "owner", "notice_deadline", "days_to_deadline", "renewal_date", "auto_renew",
+                            "annual_value", "currency", "bucket", "contract_id") if x in cal["columns"]]
+        if order:
+            data = c.write("notice_calendar.csv", cols, [[r.get(x) for x in cols] for r in order])
+            passed = sum((tables.to_num(r.get("days_to_deadline")) or 0) < 0 for r in order)
+            latest = sum("latest possible" in (r.get("deadline_status") or "") for r in order)
+            c.add(type="table", id="notice-calendar", data=data,
+                  title=f"{plural(len(order), 'contract')} with a deadline or a renewal in the next 90 days",
+                  columns=table_cols({"columns": cols}, ["account", "owner", "notice_deadline", "days_to_deadline",
+                                                         "renewal_date", "annual_value", "currency"],
+                                     ("annual_value",), {"days_to_deadline": "Days to deadline"}, "0,0"),
+                  subtitle="Open contracts, earliest notice deadline first; a blank deadline has no notice period or is "
+                           "counted in business days"
+                           + (f"; {plural(latest, 'date is', 'dates are')} the latest possible, earlier if the contract "
+                              "counts business days" if latest else ""), limit=ACTION_ROWS,
+                  so_what=(f"{plural(passed, 'deadline')} already passed (negative days): check whether it renewed itself "
+                           "or needs a new paper." if passed else "Call the owners in this order."),
+                  position={"sizeX": 12, "sizeY": 8})
+    else:
+        c.missing("The notice calendar: renewal_calendar.csv is not in the folder.")
+
+    risk = c.table("at_risk.csv")
+    if risk and risk["rows"]:
+        rows = [[r["account"], v, r.get("reasons"), r.get("owner"), r.get("bucket")] for r in risk["rows"]
+                for v in [tables.to_num(r.get("annual_value"))]
+                if v is not None and (r.get("currency") or "") == (ccy or "") and r.get("tier") != "watch"]
+        merged = {}
+        for r in rows:
+            merged.setdefault(r[0], r)
+        rows = sorted(merged.values(), key=lambda r: (-r[1], r[0]))
+        out_n = len({r["account"] for r in risk["rows"] if r.get("tier") != "watch"}) - len(rows)
+        if rows:
+            c.add(type="hbar", id="at-risk-value", data=c.write("at_risk_value.csv", ["account", "annual_value", "reasons",
+                                                                                     "owner", "bucket"], rows),
+                  title=f"{rows[0][0]} is the largest account at risk: {c.money(rows[0][1])} a year",
+                  x="account", y="annual_value", format=c.mfmt, highlight=[rows[0][0]], limit=10,
+                  y_label=f"Annual value{c.cur_label}",
+                  subtitle="Annual value of the accounts to act on" + left_out(out_n, "another currency or no value"),
+                  so_what=upper1(str(rows[0][2] or "see the at-risk list")) + ".", position={"sizeX": 6, "sizeY": 7})
+        c.add(type="table", id="at-risk-list", data="data/at_risk.csv", limit=ACTION_ROWS,
+              title=f"{plural(len(risk['rows']), 'account')} on the at-risk and watch list",
+              columns=table_cols(risk, ["account", "reasons", "health_score", "renewal_date", "annual_value", "owner", "tier"],
+                                 ("annual_value",), None, "0,0"),
+              so_what="Each reason names the signal behind it; check it with the account owner.",
+              position={"sizeX": 12, "sizeY": 7})
+    elif not risk_seen:
+        c.missing("At-risk accounts: the run had no health signals and no contacts.")
+    elif not risk:
+        c.missing("At-risk accounts: at_risk.csv is not in the folder.")
+
+    up = c.table("uplift.csv")
+    if up and up["rows"]:
+        flags = [(f, sum(r.get("flag") == f for r in up["rows"])) for f in UPLIFT_FLAGS]
+        checked, unknown = sum(n for _, n in flags), len(up["rows"]) - sum(n for _, n in flags)
+        bad = checked - dict(flags)["Within cap"]
+        if checked:
+            c.add(type="hbar", id="uplift-check", data=c.write("uplift_flags.csv", ["flag", "contracts"],
+                                                              [list(x) for x in flags if x[1]]),
+                  title=f"{bad} of {plural(checked, 'planned uplift')} "
+                        + ("needs" if bad == 1 else "need") + " a new price"
+                  if bad else f"All {checked} planned uplifts are within the cap" if checked > 1
+                  else "The one planned uplift is within the cap",
+                  x="flag", y="contracts", format="0,0", sort="none", highlight=[f for f, n in flags[:3] if n] or None,
+                  y_label="Contracts", subtitle="Planned renewal price against the contract's cap and escalator"
+                  + left_out(unknown, "no planned price, or terms that can't be read"),
+                  so_what="Fix an over-cap price before the quote goes out; the other two ask for less than the contract allows.",
+                  position={"sizeX": 6, "sizeY": 7})
+        else:
+            c.missing(f"Uplift against the cap: none of the {len(up['rows'])} open contracts has both a planned renewal "
+                      "price and readable terms.")
+        hits = [r for r in up["rows"] if r.get("flag") in UPLIFT_FLAGS[:3]]
+        if hits:
+            cols = [x for x in ("account", "flag", "uplift_pct", "uplift_cap_pct", "escalator_pct", "annual_value",
+                                "renewal_price", "currency", "over_cap_amount", "allowed_uplift_amount",
+                                "short_of_escalator_amount", "owner", "contract_id") if x in up["columns"]]
+            # a cap the contract doesn't state carries the reason in words: the table shows a blank, uplift.csv the reason
+            blank = ("uplift_cap_pct", "escalator_pct")
+            c.add(type="table", id="uplift-list", data=c.write("uplift_to_fix.csv", cols, [
+                      [("" if x in blank and tables.to_num(r.get(x)) is None else r.get(x)) for x in cols] for r in hits]),
+                  title=f"{plural(len(hits), 'renewal price')} to fix",
+                  columns=table_cols({"columns": cols}, ["account", "flag", "uplift_pct", "uplift_cap_pct", "escalator_pct",
+                                                         "renewal_price", "currency"], ("renewal_price",),
+                                     {"uplift_pct": "Planned uplift (%)", "uplift_cap_pct": "Cap (%)",
+                                      "escalator_pct": "Escalator (%)"}, "0,0"),
+                  so_what="A blank cap or escalator is not in the contract data.", position={"sizeX": 12, "sizeY": 6})
+    else:
+        c.missing("Uplift against the cap: uplift.csv is " + ("empty." if up else "not in the folder."))
+
+    rt = c.table("retention.csv")
+    qs = [(r["period"], tables.to_num(r.get("nrr_pct")), tables.to_num(r.get("grr_pct")))
+          for r in (rt or {}).get("rows", []) if r.get("grain") == "quarter"
+          and (r.get("currency") or "") == (ret.get("currency") or "")]
+    shown = [q for q in qs if q[1] is not None and q[2] is not None]
+    if shown:
+        data = c.write("retention_quarters.csv", ["quarter", "measure", "retention_pct"],
+                       [[q[0], m, v] for q in shown for m, v in (("NRR", q[1]), ("GRR", q[2]))])
+        c.add(type="line", id="retention-trend", data=data, x="quarter", y="retention_pct", series="measure", format="0.0%",
+              title=f"NRR was {shown[-1][1]:.1f}% and GRR {shown[-1][2]:.1f}% in {shown[-1][0]}", y_label="Retention (%)",
+              subtitle="Net and gross revenue retention over one quarter, customers at the quarter's start"
+              + left_out(len(qs) - len(shown), "not assessed"),
+              so_what="These are single quarters, not trailing twelve months: don't set them beside an annual figure.",
+              position={"sizeX": 12, "sizeY": 7})
+    else:
+        c.missing(f"NRR and GRR: {no_ret}.")
+
+    burn = c.table("usage_burn.csv")
+    burn_hits = [r for r in (burn or {}).get("rows", []) if r.get("flag") in ("Used up", "Early renewal", "Slow burn")]
+    if burn_hits:
+        cols = [x for x in ("account", "flag", "consumed_pct", "term_elapsed_pct", "projected_run_out", "renewal_date",
+                            "owner") if x in burn["columns"]]
+        c.add(type="table", id="usage-burn", data=c.write("usage_to_check.csv", cols, [[r.get(x) for x in cols] for r in burn_hits]),
+              title=f"{plural(len(burn_hits), 'usage commitment')} off pace",
+              columns=table_cols({"columns": cols}, cols, (), {"consumed_pct": "Commitment used (%)",
+                                                               "term_elapsed_pct": "Term gone (%)"}),
+              so_what="Fast burn is an early renewal; slow burn is a renewal that may shrink.",
+              position={"sizeX": 12, "sizeY": 5})
+
+    have = {w["id"]: w for w in c.widgets}
+    due = (f"{plural(n90, 'open contract renews', 'open contracts renew')} in the next 90 days" if n90 is not None
+           else "0 contracts have a renewal date")
+    if ccy in v90:
+        due += f", worth {c.money(v90[ccy])} a year" + (f" in {ccy} alone" if others else "")
+    if missed is not None:
+        due += f"; {plural(len(missed), 'notice deadline has', 'notice deadlines have')} already passed"
+    risk_line = (f"{plural(len(action), 'account needs', 'accounts need')} action before renewal"
+                 + (f"; {have['at-risk-value']['title']}" if "at-risk-value" in have else "")) if action is not None else (
+        f"At-risk accounts are not assessed for the {s.get('open') or 0} open contracts: no health signals or contacts")
+    ret_line = (have["retention-trend"]["title"] if shown else
+                f"NRR and GRR are not assessed for the {s.get('open') or 0} open contracts: {no_ret}")
+    take = [x + "." for x in (due, risk_line, ret_line)]
+    c.section("calendar", "What renews and when", take[0], ["value-by-bucket", "deadlines-by-month"])
+    c.section("risk", "What is at risk", (have["uplift-check"]["title"] + "." if "at-risk-value" not in have
+                                          and "uplift-check" in have else take[1]), ["at-risk-value", "uplift-check"])
+    c.section("retention", "What we keep", take[2], ["retention-trend"])
+    if "notice-calendar" in have:
+        c.section("act", "Who to call first", have["notice-calendar"]["title"] + ".", ["notice-calendar"])
+    return c.spec("renewals", "Renewals, notice deadlines and retention", take,
+                  [{"column": "owner", "label": "Owner"}, {"column": "bucket", "label": "Renewal window"}],
+                  question="Which renewals need a decision now, which are at risk, and how much revenue do we keep?")
+
+
 # ---------------------------------------------------------------- onboarding-support
 def onboarding_support(c):
     s = c.s
@@ -2827,7 +3158,12 @@ def onboarding_support(c):
           fmt_="0.0%", missing="no onboarding plans checked", explains="handoff")
     c.kpi("unlinked", "Unlinked support tickets", round(unlinked * 100, 1) if unlinked is not None else None,
           fmt_="0.0%", delta_good="down", missing="no ticket account linkage checked", explains="support")
-    c.kpi("findings", "Delivery & support findings", len(f_list), fmt_="0,0", delta_good="down", explains="act")
+    # no finding in a run where nothing could be checked is not "0 findings"
+    checked = bool(f_list) or not all(str(x.get("status") or "").startswith("not assessed") for x in (prov, onb, hnd, sup))
+    c.kpi("findings", "Delivery & support findings", len(f_list) if checked else None, fmt_="0,0", delta_good="down",
+          missing="no section could be assessed", explains="act")
+    found = (f"{len(f_list)} delivery, handoff and support findings were flagged." if checked else
+             "Delivery, handoff and support are not assessed: 0 of 4 sections had the records they need.")
 
     take = []
     if wwp is not None:
@@ -2898,10 +3234,10 @@ def onboarding_support(c):
         if unlinked is not None and not any("unlinked" in t.lower() for t in take):
             take.append(f"{round(unlinked * 100, 1)}% of support tickets are not linked to an account.")
         else:
-            take.append(f"{len(f_list)} delivery, handoff and support findings were flagged.")
+            take.append(found)
     c.section("handoff", "Provisioning, handoff and onboarding", take[0], ["findings-by-check"])
     c.section("support", "Support SLA and load", take[1], ["support-by-tier", "support-trend"])
-    c.section("act", "Action queue", f"Resolve {len(f_list)} onboarding and support findings.", ["findings-table"])
+    c.section("act", "Action queue", f"Resolve {len(f_list)} onboarding and support findings." if checked else found, ["findings-table"])
     return c.spec("onboarding_support", "Onboarding, handoff and customer support", take[:3],
                   [{"column": "severity", "label": "Severity"}],
                   question="Do closed-won customers get provisioned, onboarded and supported on time?")
@@ -3238,6 +3574,7 @@ def complete_audit(c):
 BUILDERS = {"pipeline": pipeline, "deal_desk": deal_desk, "territories": territories, "icp": icp, "data_audit": data_audit,
             "call_notes": call_notes, "deal_journeys": deal_journeys,
             "lead_lifecycle": lead_lifecycle, "quota_capacity": quota_capacity,
-            "billing_collections": billing_collections, "onboarding_support": onboarding_support,
+            "billing_collections": billing_collections, "renewals": renewals,
+            "onboarding_support": onboarding_support,
             "marketing_performance": marketing_performance, "win_loss": win_loss,
             "complete_audit": complete_audit}

@@ -327,7 +327,7 @@
         },
         {
           "heading": "Additional purchases",
-          "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+          "text": "The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form."
         }
       ]
     },
@@ -409,6 +409,16 @@
       "by": "Deal desk",
       "role": "Deal desk",
       "at": "2026-10-21"
+    },
+    {
+      "year": "all",
+      "sku": "legal_wording",
+      "discount_percent": "0",
+      "by": "Lee Park",
+      "role": "General Counsel",
+      "at": "2026-10-22",
+      "wording_hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+      "terms_hash": "42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b"
     }
   ],
   "signatories": [
@@ -425,5 +435,39 @@
       "title": "VP Sales"
     }
   ],
-  "name": "Order form: Meridian Freight (three years)"
+  "name": "Order form: Meridian Freight (three years)",
+  "approved_free_text": [
+    {
+      "where": "value \"entities_covered\"",
+      "text": "Meridian Freight and its wholly owned subsidiaries"
+    },
+    {
+      "where": "value \"permitted_users\"",
+      "text": "Named users up to the seats on this order"
+    },
+    {
+      "where": "value \"remittance_details\"",
+      "text": "Bank details are printed on each invoice"
+    },
+    {
+      "where": "value \"use_case\"",
+      "text": "Fleet and shipment reporting across regions"
+    },
+    {
+      "where": "special term 1",
+      "text": "Price hold for added seats: Seats added during the term are priced at the seat unit price of the year they are added in."
+    },
+    {
+      "where": "Year 1, API-CALLS, unused commitment",
+      "text": "expires at the end of each contract year"
+    },
+    {
+      "where": "Year 2, API-CALLS, unused commitment",
+      "text": "expires at the end of each contract year"
+    },
+    {
+      "where": "Year 3, API-CALLS, unused commitment",
+      "text": "expires at the end of each contract year"
+    }
+  ]
 }
