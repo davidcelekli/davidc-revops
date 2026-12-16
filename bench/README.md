@@ -1,6 +1,6 @@
 # bench: a synthetic GTM benchmark for twelve of the revops skills
 
-`bench/` tests the first twelve skills in this pack against 26 simulated companies (the five added in
+`bench/` tests the first twelve skills in this pack against 100 simulated companies (the five added in
 December 2026, lead lifecycle, quota and capacity, billing and collections, onboarding and support and marketing
 performance, are not in it yet). Each company is simulated from `max(founding, 2022-01-01)` to the fixed as-of
 date 2026-11-30: org chart, reps who are hired, ramp and leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
@@ -14,7 +14,7 @@ skill gets worse than the frozen baseline.
 
 ## The 26 original companies
 
-The 24 tech companies added later are listed in [HELDOUT.md](HELDOUT.md); all 50 are graded together.
+The 24 tech companies added later are listed in [HELDOUT.md](HELDOUT.md); the 50 of cohort 3 have [their own section](#cohort-3-companies-51-to-100).
 
 All names, people and domains are invented. Company domains are `<slug>.example`. CRM styles: `SF` and
 `HS` follow the header and stage naming of the two most common CRM exports; `X` is custom naming.
@@ -53,6 +53,38 @@ profiles, messy-data kinds and the traces each event must leave. `bench/archetyp
 bands per archetype (win rate, median cycle, median discount, gross churn, rep attainment spread, fiscal-Q4
 share of bookings, ACV). `bench/fixtures/tiny/` is a hand-written three-account company (`tinmarsh`) for
 fast tests.
+
+## Cohort 3: companies 51 to 100
+
+Fifty more companies, marked `"cohort": 3` in `roster.json`, take the benchmark beyond tech: farm inputs, hospital
+devices, public tenders, schools, freight, energy, hotels, media, staffing, legal services, construction, pharma
+services, marketplaces, API and AI vendors, data products and franchises. Each entry names the wiki segment pages it
+stands for (`wiki_segments`) and the case and failure-mode pages whose situation it borrows (`wiki_cases`,
+`wiki_failure_modes`); no name or figure comes from a real company. Entries with an `awkward` note are hard on
+purpose: one rep, very long cycles, strong seasons, few closed deals, zero-decimal currencies, repeated acquisitions,
+very large or very small deals.
+
+Four more roster fields shape each world and can slice results: `org_shape` (18 shapes, with the chain of command, teams
+and specialists in `org_chart`), `revops_maturity` (1 ad hoc to 5 optimised, with `maturity_notes`), `catalogue_kind`
+(11 kinds of price list, items in `catalogue`) and `customer_base`. Maturity decides how complete the CRM is: loss
+reasons, next steps, skipped stages, passed close dates, silent deals, unlogged approvals, duplicate accounts, missed
+forecast calls, undefined fields and the number of messy kinds. [gen/cohort3.py](gen/cohort3.py) holds the rates;
+records a plant or decoy uses keep their planted state. `top_customer_share` gives two companies a customer above 40% of
+recurring revenue.
+
+What the generator does only for this cohort: yen and won amounts carry no fractions, exchange rates keep six
+significant digits, Danish and Indian customers are billed in their own currency, and a team may have one rep.
+Seven archetypes are new. The ACV band is stated in dollar-sized units, so for a home currency in
+`acv_unit_scale` (`archetypes.json`) the audit scales the band. `coverage.py` reports wiki segments, currencies,
+fiscal-year starts and these fields in a separate breadth section. [gen/ext/README.md](gen/ext/README.md) describes this cohort's extra inputs.
+
+To rebuild only this cohort, pass its slugs; `export_all.py` without `--world` rewrites every company's data:
+
+```sh
+slugs=$(python3 -c "import json; print(' '.join(c['slug'] for c in json.load(open('bench/roster.json'))['companies'] if c.get('cohort') == 3))")
+python3 bench/gen/world.py $(for s in $(echo $slugs); do echo --only $s; done)
+python3 bench/gen/export_all.py $(for s in $(echo $slugs); do echo --world bench/worlds/$s/world.json; done)
+```
 
 ## How to run
 

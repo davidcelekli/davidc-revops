@@ -21,6 +21,10 @@ Minimums (DESIGN section 5):
   dashboards x source skill: every company
   currency sign: >= 6 single-currency non-USD companies per money-reporting skill (pipeline-forecast,
     territories, renewals); territories decoys in a peer group with a ramping rep: >= 3 companies
+Breadth (reported in its own section, from the companies that have a key): every wiki segment page
+  (skills/revops-complete-audit/references/wiki/segments) has >= 2 companies; every non-USD currency in the roster is
+  sold in by >= 2 companies and is the home currency of >= 1; every fiscal-year start month in use has >= 2;
+  every org shape, RevOps maturity level, kind of price list and customer base in use (cohort 3 fields) has >= 2.
 Cells an archetype cannot host are lowered or waived in bench/coverage_exemptions.json (with a reason).
 
 Usage: python3 bench/coverage.py [--keys DIR] [--roster FILE] [--worlds DIR] [--exemptions FILE] [--out DIR]
@@ -95,7 +99,8 @@ def claim_verdict(chk):
             if isinstance(v, str) and ok:
                 return v.strip().upper()
     # a true claim is graded as "the verdict is anything but X" with hit false (bench/gen/keys.py cc_true)
-    neg = ((chk.get("locate") or {}).get("regex") or {}).get("verdict")
+    regex = (chk.get("locate") or {}).get("regex")  # a dict for rows, a plain string for text locators
+    neg = regex.get("verdict") if isinstance(regex, dict) else None
     if hit is False and isinstance(neg, str):
         m = re.fullmatch(r"\^\(\?!([A-Z]+)\$\)", neg)
         if m:
@@ -120,10 +125,13 @@ def claim_id(chk):
 
 
 def facts(key):
-    """Flatten a key into one fact dict per check."""
+    """Flatten a key into one fact dict per check. Cohort 3's extension checks (gen/ext: runs named x-, and skills
+    outside the twelve) have their own minimums in gen/ext/README.md and wiki_coverage.py, so they get no cells here."""
     slug = key["slug"]
     out = []
     for chk in key.get("checks", []):
+        if chk["skill"] not in SKILLS or (chk.get("run") or "").startswith("x-"):
+            continue
         tags = dict(key.get("tags") or {})
         tags.update({k: v for k, v in (chk.get("tags") or {}).items() if v is not None})
         loc = chk.get("locate") or {}
@@ -274,7 +282,9 @@ def build(keys, roster, worlds_messy, ex, minimums=None):
         # company-level checks with no plant (currency, calls vs won, per-deal cycles) are not planted findings and
         # need no planted decoys
         pos_units = {(f["slug"], f["unit"]) for f in fs if not f["decoy"] and f["class"] in ("recall", "numeric")
-                     and f["finding_type"] not in COMPANY_CHECKS}
+                     and f["finding_type"] not in COMPANY_CHECKS
+                     # a recomputed wiki metric is one number for the whole company, not a planted finding
+                     and not (f["class"] == "numeric" and f["finding_type"].startswith("wm_"))}
         dec_units = {(f["slug"], f["unit"]) for f in fs if f["decoy"]}
         want = int(-(-len(pos_units) * mins["decoy_ratio"] // 1))
         record("decoy_ratio", skill, "*", "overall", None, len(dec_units), want,
@@ -359,7 +369,8 @@ def build(keys, roster, worlds_messy, ex, minimums=None):
     record("peer_has_ramping", "territories", "*", "overall", None, len(ramp), mins["peer_has_ramping"],
            "territories decoys whose peer group includes a ramping rep")
     db = by_skill.get("dashboards", [])
-    sources = sorted({f["run"] for f in db if f["run"]})
+    # extension runs (x-...) test single behaviours at chosen companies; only the standing runs must cover everyone
+    sources = sorted({f["run"] for f in db if f["run"] and not f["run"].startswith("x-")})
     special["dashboards"] = {}
     for src in sources:
         have = sorted({f["slug"] for f in db if f["run"] == src})
@@ -382,6 +393,37 @@ def build(keys, roster, worlds_messy, ex, minimums=None):
                           "unknown_keys": sorted(set(key_slugs) - set(companies))},
             "checks": len(all_facts), "matrix": matrix, "special": special, "cells": cells_out,
             "short": shorts, "unused_exemptions": unused}
+
+
+WIKI_SEGMENTS = os.path.join(REPO, "skills", "revops-complete-audit", "references", "wiki", "segments")
+BREADTH_MINIMUMS = {"wiki_segment": 2, "currency": 2, "home_currency": 1, "fy_start": 2, "org_shape": 2,
+                    "revops_maturity": 2, "catalogue_kind": 2, "customer_base": 2}
+
+
+def breadth(roster, with_key, segments_dir=WIKI_SEGMENTS):
+    """Cells over the roster itself rather than over plants; a company without a key is graded nowhere and does not
+    count. Rosters that carry none of a field (test rosters) get no cells for it."""
+    companies = [c for c in roster.get("companies", []) if c["slug"] in set(with_key)]
+    every = roster.get("companies", [])
+    cells = []
+
+    def add(rule, value, hosts):
+        need = BREADTH_MINIMUMS[rule]
+        cells.append({"rule": rule, "value": value, "have": len(hosts), "need": need, "ok": len(hosts) >= need,
+                      "companies": sorted(hosts)})
+    if any(c.get("wiki_segments") for c in every):
+        pages = {n[:-3] for n in os.listdir(segments_dir) if n.endswith(".md")} if os.path.isdir(segments_dir) else set()
+        for seg in sorted(pages | {s for c in every for s in c.get("wiki_segments") or []}):
+            add("wiki_segment", seg, [c["slug"] for c in companies if seg in (c.get("wiki_segments") or [])])
+    for cur in sorted({x for c in every for x in c.get("currencies") or []} - {"USD"}):
+        add("currency", cur, [c["slug"] for c in companies if cur in c["currencies"]])
+        add("home_currency", cur, [c["slug"] for c in companies if c.get("home_currency") == cur])
+    for m in sorted({c["fy_start_month"] for c in every if c.get("fy_start_month")}):
+        add("fy_start", m, [c["slug"] for c in companies if c.get("fy_start_month") == m])
+    for field in ("org_shape", "revops_maturity", "catalogue_kind", "customer_base"):
+        for v in sorted({c[field] for c in every if c.get(field)}):
+            add(field, v, [c["slug"] for c in companies if c.get(field) == v])
+    return {"minimums": BREADTH_MINIMUMS, "cells": cells, "short": [c for c in cells if not c["ok"]]}
 
 
 def cell_name(c):
@@ -444,6 +486,13 @@ def render_md(res):
              f"{res['companies']['roster']} / {m['claim_refused']} |")
     for src, n in sp["dashboards"].items():
         L.append(f"| dashboards source | {src} | {n} companies | | {res['companies']['roster']} |")
+    br = res.get("breadth") or {"cells": [], "short": []}
+    if br["cells"]:
+        L += ["", "## Breadth of the roster", "", f"{len(br['short'])} short of {len(br['cells'])} cells. `*` marks a "
+              "short cell. Segments, org shape, maturity, price list and customer base count cohort 3 companies.", "",
+              "| cell | value | companies | need |", "|---|---|---|---|"]
+        for c in br["cells"]:
+            L.append(f"| {c['rule']} | {c['value']} | {c['have']}{'' if c['ok'] else '*'} | {c['need']} |")
     exempt = [c for c in res["cells"] if c.get("exempt_reason")]
     if exempt:
         L += ["", "## Exempted cells", "", "| cell | have | need | reason |", "|---|---|---|---|"]
@@ -493,6 +542,7 @@ def main(argv=None):
     roster = read_json(a.roster)
     wm = worlds_messy(a.worlds, [c["slug"] for c in roster.get("companies", [])])
     res = build(keys, roster, wm, load_exemptions(a.exemptions))
+    res["breadth"] = breadth(roster, [k["slug"] for k in keys])
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "coverage.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1, sort_keys=True)
@@ -504,7 +554,10 @@ def main(argv=None):
         print(f"SHORT {cell_name(c)}: have {c['have']}, need {c['need']}; could host: {sug}")
     print(f"coverage: {len(res['short'])} short cells of {len(res['cells'])} -> "
           f"{os.path.join(os.path.relpath(a.out, os.getcwd()), 'COVERAGE.md')}")
-    return 0 if res["ok"] else 1
+    for c in res["breadth"]["short"]:
+        print(f"SHORT breadth {c['rule']}={c['value']}: have {c['have']}, need {c['need']}")
+    print(f"breadth: {len(res['breadth']['short'])} short cells of {len(res['breadth']['cells'])}")
+    return 0 if res["ok"] and not res["breadth"]["short"] else 1
 
 
 if __name__ == "__main__":

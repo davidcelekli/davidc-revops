@@ -1,0 +1,4158 @@
+{
+ "about": "How the bench tests each page of the RevOps wiki. Read by bench/wiki_coverage.py, which counts the checks from the keys. cited: count only checks whose note names the page.",
+ "considered": "finding types that cite or claim the page and are not counted for it, with why",
+ "grades": {
+  "value": "the metric's number",
+  "flag": "the mode or record is found, and a healthy one is left alone",
+  "part": "only part of the page; gap says what is missing",
+  "score": "the audit's maturity level",
+  "citation": "the audit points to the page where it should"
+ },
+ "folders": {
+  "sources": {
+   "status": "not_testable",
+   "reason": "Notes on one publication each: evidence behind the other pages, with nothing a skill outputs."
+  }
+ },
+ "pages": {
+  "areas/billing-collections.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "billing-collections",
+     "types": [
+      "usage_terms_missing"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/closed-won-handoff.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers.",
+   "considered": {
+    "ho_bold_heading": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_bold_heading_ignored": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_consent_recorded": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_consent_verifies": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_dates_settled": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_own_field_read": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_own_fields_added": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_own_fields_alone": "the check cites the page for context; it grades an option of the skill, not the page's description"
+   }
+  },
+  "areas/cpq-quoting.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "cpq",
+     "types": [
+      "daily_proration",
+      "derived_discount",
+      "local_currency",
+      "multi_year_acv",
+      "multi_year_tcv",
+      "one_time_total",
+      "part_year_tcv",
+      "ramp_tcv",
+      "target_total",
+      "upgrade_credit",
+      "usage_commitment",
+      "year_net"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/customer-success.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers.",
+   "considered": {
+    "hm_action_row": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_at_risk_listed": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_at_risk_quiet": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_fit_not_flagged": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_misfit_left_out": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_missing_named": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_missing_not_invented": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_pricing_detected": "the fit of signals to the business is graded under templates/customer-health-score-spec.md",
+    "hm_profile_not_guessed": "the fit of signals to the business is graded under templates/customer-health-score-spec.md"
+   }
+  },
+  "areas/customer-support.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/deal-desk.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "cpq",
+     "types": [
+      "approval_hours",
+      "approval_within_sla"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/finance-revenue-recognition.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/marketing.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/onboarding-implementation.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "kickoff_before_access",
+      "kickoff_late"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/procurement-security-review.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers.",
+   "considered": {
+    "ho_chunk_budget": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_chunk_split": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_limit_inside": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_limit_refused": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_search_abstains": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_search_answers": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_search_best": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_search_count": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_search_count_three": "the check cites the page for context; it grades an option of the skill, not the page's description"
+   }
+  },
+  "areas/renewals-expansion.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/sales.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "areas/sdr-bdr.md": {
+   "status": "audit_interview",
+   "grades": "score",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "maturity_level",
+      "maturity_rubric"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of a function; the audit scores its maturity from answers."
+  },
+  "cases/operator-crm-governance-and-automation-release.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/data-model.md",
+    "connective/pipeline-management.md",
+    "connective/systems.md",
+    "failure-modes/account-hierarchy-missing.md",
+    "failure-modes/undocumented-crm-fields.md",
+    "failure-modes/unenforced-stage-requirements.md",
+    "failure-modes/untested-automation-changes.md",
+    "metrics/automation-failure-rate.md",
+    "metrics/stage-field-completeness.md"
+   ]
+  },
+  "cases/operator-deal-desk-and-custom-product-desk.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/closed-won-handoff.md",
+    "areas/cpq-quoting.md",
+    "areas/deal-desk.md",
+    "failure-modes/custom-deal-without-feasibility-check.md",
+    "failure-modes/manual-provisioning-after-close.md",
+    "failure-modes/unclear-discount-authority.md",
+    "metrics/deal-desk-turnaround-time.md"
+   ],
+   "considered": {
+    "approved_special_term": "uses a rule the story tells; the rule itself is graded under side-terms-outside-deal-desk"
+   }
+  },
+  "cases/operator-renewal-at-close-and-churn-coding.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/renewals-expansion.md",
+    "connective/data-model.md",
+    "failure-modes/churn-not-classified.md",
+    "failure-modes/contact-only-at-renewal.md",
+    "failure-modes/renewal-not-created-at-close.md",
+    "failure-modes/renewals-worked-late.md",
+    "metrics/logo-churn-rate.md",
+    "metrics/renewal-opportunity-lead-time.md"
+   ]
+  },
+  "cases/operator-support-tiering-and-health-score.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/customer-success.md",
+    "areas/customer-support.md",
+    "areas/onboarding-implementation.md",
+    "failure-modes/health-score-not-validated.md",
+    "failure-modes/untiered-support-load.md",
+    "metrics/health-score-churn-lift.md",
+    "metrics/tickets-per-account-by-tier.md"
+   ]
+  },
+  "cases/operator-usage-credits-and-early-renewal.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/cpq-quoting.md",
+    "areas/renewals-expansion.md",
+    "connective/gtm-planning-quotas.md",
+    "failure-modes/self-serve-and-sales-split.md",
+    "failure-modes/unclear-expansion-ownership.md",
+    "failure-modes/usage-forecast-as-bookings.md",
+    "metrics/commitment-burn-rate.md",
+    "metrics/net-revenue-retention.md"
+   ]
+  },
+  "cases/public-allot-configurable-quotes.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/closed-won-handoff.md",
+    "areas/cpq-quoting.md",
+    "areas/deal-desk.md",
+    "failure-modes/custom-deal-without-feasibility-check.md"
+   ],
+   "considered": {
+    "margin_percent": "a quoting rule the story tells; graded as arithmetic, not as the story",
+    "margin_floor": "a quoting rule the story tells; graded as arithmetic, not as the story",
+    "margin_approval": "a quoting rule the story tells; graded as arithmetic, not as the story",
+    "catalogue_rules_contradict": "a quoting rule the story tells; graded as arithmetic, not as the story",
+    "catalogue_cost_above_list": "a quoting rule the story tells; graded as arithmetic, not as the story",
+    "product_rules": "a quoting rule the story tells; graded as arithmetic, not as the story",
+    "product_rule_named": "a quoting rule the story tells; graded as arithmetic, not as the story"
+   }
+  },
+  "cases/public-cms-technical-eligibility.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/procurement-security-review.md",
+    "areas/sales.md",
+    "failure-modes/custom-deal-without-feasibility-check.md"
+   ]
+  },
+  "cases/public-daikin-quota-compensation.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "connective/icp-segmentation-territories.md"
+   ]
+  },
+  "cases/public-datadog-land-and-expand.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/renewals-expansion.md",
+    "connective/icp-segmentation-territories.md",
+    "connective/revenue-forecasting.md",
+    "failure-modes/self-serve-and-sales-split.md",
+    "failure-modes/unclear-expansion-ownership.md",
+    "metrics/net-revenue-retention.md",
+    "metrics/product-adoption-depth.md"
+   ]
+  },
+  "cases/public-ebay-paid-search.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/marketing.md"
+   ]
+  },
+  "cases/public-fonio-first-revops-hire.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/revops-team-design.md",
+    "connective/systems.md"
+   ]
+  },
+  "cases/public-gainsight-renewal-signals.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/customer-success.md",
+    "areas/renewals-expansion.md",
+    "failure-modes/health-score-not-validated.md"
+   ]
+  },
+  "cases/public-gina-tricot-reporting.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/data-model.md",
+    "connective/reporting-dashboards.md",
+    "failure-modes/conflicting-metric-definitions.md"
+   ]
+  },
+  "cases/public-github-sponsors-disputes.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md"
+   ]
+  },
+  "cases/public-gitlab-deal-desk.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/deal-desk.md",
+    "connective/handoffs.md",
+    "failure-modes/redlines-on-every-deal.md",
+    "failure-modes/side-terms-outside-deal-desk.md",
+    "failure-modes/sla-breaches-not-tracked.md",
+    "metrics/booking-accuracy.md",
+    "metrics/deal-desk-turnaround-time.md"
+   ]
+  },
+  "cases/public-honeycomb-partner-registration.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/marketing.md",
+    "areas/sdr-bdr.md",
+    "connective/lead-lifecycle.md",
+    "failure-modes/pipeline-credit-disputed.md"
+   ]
+  },
+  "cases/public-intercom-billing-cutover.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md",
+    "areas/closed-won-handoff.md",
+    "areas/finance-revenue-recognition.md",
+    "failure-modes/self-serve-and-sales-split.md"
+   ]
+  },
+  "cases/public-intercom-support-pilot.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/customer-support.md",
+    "failure-modes/sla-breaches-not-tracked.md",
+    "failure-modes/untiered-support-load.md"
+   ]
+  },
+  "cases/public-lowes-incident-learning.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/operating-cadences.md",
+    "connective/systems.md",
+    "failure-modes/reviews-without-actions.md"
+   ]
+  },
+  "cases/public-m4-forecast-benchmarks.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "connective/revenue-forecasting.md"
+   ]
+  },
+  "cases/public-meritage-field-coverage.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/sales.md",
+    "connective/enablement-playbooks.md",
+    "connective/icp-segmentation-territories.md"
+   ]
+  },
+  "cases/public-mongodb-usage-comp.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "connective/revenue-forecasting.md",
+    "failure-modes/comp-pays-wrong-behaviour.md",
+    "failure-modes/usage-forecast-as-bookings.md",
+    "metrics/net-revenue-retention.md",
+    "metrics/quota-attainment.md"
+   ]
+  },
+  "cases/public-output-pause-and-dunning.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md",
+    "areas/renewals-expansion.md"
+   ]
+  },
+  "cases/public-precision-lead-scoring.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/sdr-bdr.md",
+    "connective/lead-lifecycle.md"
+   ]
+  },
+  "cases/public-retool-payment-recovery.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md",
+    "failure-modes/overdue-invoices-not-chased.md"
+   ]
+  },
+  "cases/public-salesforce-ai-agents-first-year.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/customer-support.md",
+    "areas/sdr-bdr.md",
+    "connective/handoffs.md",
+    "connective/systems.md",
+    "failure-modes/ai-sdr-without-baseline.md",
+    "failure-modes/no-recycle-path.md"
+   ]
+  },
+  "cases/public-shopify-inbox-buyer-signals.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/sdr-bdr.md",
+    "connective/data-model.md"
+   ]
+  },
+  "cases/public-snowflake-consumption-model.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/finance-revenue-recognition.md",
+    "areas/renewals-expansion.md",
+    "connective/gtm-planning-quotas.md",
+    "connective/revenue-forecasting.md",
+    "failure-modes/comp-pays-wrong-behaviour.md",
+    "failure-modes/rpo-read-as-forecast.md",
+    "failure-modes/usage-forecast-as-bookings.md",
+    "metrics/net-revenue-retention.md",
+    "metrics/remaining-performance-obligations.md"
+   ]
+  },
+  "cases/public-snyder-wholesale-fulfillment.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/closed-won-handoff.md",
+    "areas/onboarding-implementation.md",
+    "failure-modes/manual-provisioning-after-close.md"
+   ]
+  },
+  "cases/public-street-onboarding-capacity.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/onboarding-implementation.md",
+    "connective/gtm-planning-quotas.md"
+   ]
+  },
+  "cases/public-toast-finance-lift.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/marketing.md"
+   ]
+  },
+  "cases/public-yoursurprise-currency.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md",
+    "areas/finance-revenue-recognition.md"
+   ]
+  },
+  "connective/data-model.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages.",
+   "considered": {
+    "ho_accuracy_not_assessed": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_accuracy_scored": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_date_order": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_date_order_assumed": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_date_order_not_assumed": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_field_with_owner": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_field_without_owner": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_prep_analyses_nothing": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_prep_asks": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_prep_takes_no_orders": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_prep_word_counted": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_prep_written": "the check cites the page for context; it grades an option of the skill, not the page's description"
+   }
+  },
+  "connective/enablement-playbooks.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/gtm-planning-quotas.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "seasonality"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "capacity_shortfall",
+      "over_assignment",
+      "quota_above_capacity"
+     ]
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/handoffs.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/icp-segmentation-territories.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/lead-lifecycle.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "mql_no_decision",
+      "stage_holds_status",
+      "undefined_stage_value"
+     ]
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/operating-cadences.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/pipeline-management.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "win-loss",
+     "types": [
+      "stage_lost"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/reporting-dashboards.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/revenue-forecasting.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/revops-team-design.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages."
+  },
+  "connective/systems.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_area"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A description of shared work; the audit files findings under it. Its own metrics and failure modes are tested on their pages.",
+   "considered": {
+    "ho_hand_edit_kept": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_hand_edit_replaced": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_hand_edit_said": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_redash_dry_run": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_redash_guard": "the check cites the page for context; it grades an option of the skill, not the page's description",
+    "ho_redash_no_calls": "the check cites the page for context; it grades an option of the skill, not the page's description"
+   }
+  },
+  "failure-modes/account-hierarchy-missing.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_hierarchy_missing"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/agent-workflows-without-an-owner.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "Whether each agent has an owner and a review rule is in no export a skill reads; the audit asks."
+  },
+  "failure-modes/ai-sdr-without-baseline.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "ai_agent_baseline"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/booked-deal-differs-from-contract.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "billing_not_set_up",
+      "schedule_difference",
+      "schedule_matches",
+      "schedule_overbilled",
+      "schedule_underbilled"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/churn-not-classified.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "renewals reads a churn reason only to set unavoidable churn aside; it does not report blank or \"other\" reasons. The audit asks."
+  },
+  "failure-modes/comp-pays-wrong-behaviour.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "bunching",
+      "comp:accelerators",
+      "comp:clawback",
+      "comp:credit:auto_renewal",
+      "comp:credit:renewal_basis",
+      "comp:credit:self_serve",
+      "comp:credit:step_up",
+      "comp:double_credit",
+      "comp:mid_year_change",
+      "comp:retention_measure",
+      "double_credit",
+      "spiff"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/conflicting-metric-definitions.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "claim-check",
+     "types": [
+      "metric_conflict"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "gap": "graded on one document that states a metric twice; two teams with different written definitions are only met in the audit interview"
+  },
+  "failure-modes/contact-only-at-renewal.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "territories reports idle accounts, not customers without a meeting between renewals. The audit asks."
+  },
+  "failure-modes/context-lost-at-cs-handoff.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "csm_not_before_close",
+      "handoff_field_named",
+      "handoff_incomplete",
+      "no_handoff_record"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/custom-deal-without-feasibility-check.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "cpq",
+     "types": [
+      "custom_line_approval"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "gap": "graded only as the approval a custom quote line needs; whether product checked feasibility is asked in the audit interview"
+  },
+  "failure-modes/decks-built-by-hand.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "board-deck-check traces the numbers of one deck to their data; how the deck is put together each time only the team can say."
+  },
+  "failure-modes/early-discounting.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_early_discount"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/fixed-coverage-rule.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_fixed_coverage_rule"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/forecast-bias.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_forecast_bias"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/forecast-call-on-stale-data.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "cutoff_changed_after"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/forecast-without-category-rules.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "commit_rule_break"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/health-score-not-validated.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_health_not_validated"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/icp-not-in-data.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "icp-scoring scores what it is given and does not report how many accounts lack the fields the profile needs. The audit asks."
+  },
+  "failure-modes/idle-owned-accounts.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "territories",
+     "types": [
+      "wm_idle_accounts"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/manual-provisioning-after-close.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "metering_not_confirmed",
+      "time_to_provision_days",
+      "won_without_provisioning"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "gap": "won deals matched to provisioning records and the days to go live are graded, as the page asks; whether orders are typed in by hand, or typed wrongly, only the team can say"
+  },
+  "failure-modes/marketing-measured-on-lead-volume.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "channel_quality",
+      "volume_channel",
+      "volume_up_acceptance_down"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/no-recycle-path.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "exit_without_reason",
+      "nurture_without_path_back"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/onboarding-without-success-criteria.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "exit_without_first_value",
+      "no_success_criteria"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/opaque-routing-rules.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "routed_outside_spec",
+      "shadowed_rule"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/overdue-invoices-not-chased.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "ar_bucket",
+      "ar_bucket_total",
+      "disputed_invoice",
+      "failed_payment",
+      "late_first_invoice",
+      "net_90_overdue",
+      "no_owner",
+      "not_chased",
+      "won_not_invoiced"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/owned-account-leads-misrouted.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "owned_account_misrouted"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/pipeline-credit-disputed.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "credit_changed",
+      "credit_set_late"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/pricing-change-surprises-customers.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "No skill reads a price change notice or compares tickets and disputes before and after one. The audit asks."
+  },
+  "failure-modes/product-launched-before-quoting-ready.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "cpq",
+     "types": [
+      "catalogue_inactive_in_bundle",
+      "catalogue_no_list_price",
+      "catalogue_rule_names_unknown_sku",
+      "no_price_in_currency"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/quota-without-capacity.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "capacity_shortfall",
+      "over_assignment",
+      "quota_above_capacity"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/quote-order-mismatch.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "doc-extract",
+     "types": [
+      "edited_order_called_match",
+      "signed_order_difference",
+      "signed_order_differs",
+      "within_tolerance",
+      "x_contract_order_match",
+      "x_contract_order_mismatch"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "deal-desk",
+     "types": [
+      "x_deal_order_matches",
+      "x_deal_order_mismatch"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/quotes-outside-the-crm.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_quote_outside_crm"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/redlines-on-every-deal.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_redlines"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/renewal-not-created-at-close.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_renewal_not_at_close"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/renewals-worked-late.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_renewal_worked_late"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/reviews-without-actions.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "call_action_status"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/revops-as-ticket-queue.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "How RevOps gets and ranks its work is in no export; the audit asks."
+  },
+  "failure-modes/rpo-read-as-forecast.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "The mode is a plan that treats RPO as next year's revenue. No skill reads the plan; the audit asks.",
+   "considered": {
+    "unbilled_contracted": "grades the contracted, not yet billed amount, an input to RPO, not the misuse of it"
+   }
+  },
+  "failure-modes/sdr-handoff-without-criteria.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "handoff_accepted_late",
+      "handoff_rejected_without_reason",
+      "handoff_without_decision"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/security-review-found-late.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_security_late"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/segments-dont-predict-deals.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "territories",
+     "types": [
+      "wm_segments_predict"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/self-serve-and-sales-split.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "free_to_paid",
+      "new_business_at_paying"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "billing-collections",
+     "types": [
+      "double_billing"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/seller-activity-stages.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_activity_stage"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/side-terms-outside-deal-desk.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "doc-extract",
+     "types": [
+      "x_contract_special_term"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "deal-desk",
+     "types": [
+      "x_deal_terms_unapproved"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "cpq",
+     "types": [
+      "side_letter_added",
+      "special_term_approval"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/single-threaded-deals.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "deal-journeys",
+     "types": [
+      "wm_single_threaded",
+      "wm_single_threaded_outbound"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/sla-breaches-not-tracked.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "The mode is that nobody measures the service levels. The skills find breaches; that nobody was looking only the team can say.",
+   "considered": {
+    "mql_no_decision": "grades a late decision, not whether anyone tracks them",
+    "no_disposition_by_day_n": "grades a missing outcome, not whether anyone tracks them"
+   }
+  },
+  "failure-modes/slow-untiered-lead-response.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "slow_assignment",
+      "slow_first_touch"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/stage-and-status-mixed.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "stage_holds_status",
+      "status_holds_stage"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_status_stage"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/stale-pipeline.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "aged_stage",
+      "close_date_passed",
+      "no_next_step",
+      "pushed_3plus"
+     ]
+    },
+    {
+     "skill": "data-audit",
+     "types": [
+      "stale_deal"
+     ]
+    },
+    {
+     "skill": "deal-journeys",
+     "types": [
+      "long_silence"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/stale-playbooks-and-battlecards.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "WL-BC-1",
+      "WL-BC-2",
+      "WL-BC-3"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/stale-scoring-model.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "score_bands"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "rejection_trigger"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unassigned-leads.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "unassigned_lead"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unbalanced-territories.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "territories",
+     "types": [
+      "balance_move",
+      "overloaded_book"
+     ]
+    },
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "potential"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "territories",
+     "types": [
+      "wm_unbalanced"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unbilled-usage.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "unbilled_usage"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unclear-discount-authority.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "under_approved_discount"
+     ]
+    },
+    {
+     "skill": "cpq",
+     "types": [
+      "approval_not_needed",
+      "approval_refused",
+      "approver_too_low",
+      "approver_without_rank",
+      "discount_approval"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unclear-expansion-ownership.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_expansion_owner"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/undefined-lifecycle-stages.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "undefined_stage_value"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/undefined-win-rate.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "not_a_deal"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/undocumented-crm-fields.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_undocumented_field"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unenforced-stage-requirements.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_unenforced_stage"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/uneven-lead-distribution.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "assigned_during_leave",
+      "uneven_distribution"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unplanned-ramp-and-attrition.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "planned_hire"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "attrition",
+      "ramp_relief"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/unreliable-loss-reasons.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "WL-LRQ-1",
+      "WL-LRQ-2",
+      "WL-LRQ-3",
+      "WL-LRQ-4",
+      "WL-LRQ-5",
+      "WL-LRQ-6",
+      "WL-LRQ-7"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/untested-automation-changes.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_automation_untested"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/untiered-support-load.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "ticket_share_over_revenue",
+      "tickets_without_account",
+      "top_tier_not_faster"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "failure-modes/usage-forecast-as-bookings.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_usage_as_bookings"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ],
+   "gap": "the skill is graded on keeping expected consumption out of bookings; finding a company that mixes them is left to the audit interview"
+  },
+  "further-reading.md": {
+   "status": "not_testable",
+   "reason": "A reading list."
+  },
+  "glossary.md": {
+   "status": "not_testable",
+   "reason": "One-line meanings; every term with a formula has its own metric page, which has a row."
+  },
+  "metrics/arr-bridge.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_arr_bridge"
+     ]
+    }
+   ]
+  },
+  "metrics/arr-per-employee.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_arr_per_employee"
+     ]
+    }
+   ]
+  },
+  "metrics/automation-failure-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_automation_failure"
+     ]
+    }
+   ]
+  },
+  "metrics/average-discount-by-band.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_discount_by_band"
+     ]
+    }
+   ]
+  },
+  "metrics/booking-accuracy.md": {
+   "status": "not_testable",
+   "reason": "No skill outputs the share of bookings keyed right the first time. deal-desk lists booking errors one by one but has no booked-right count over all bookings.",
+   "skill_gap": true
+  },
+  "metrics/bookings-billings-revenue.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "billings_total",
+      "bookings_total",
+      "reconciliation_gap"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/burn-multiple.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_burn_multiple"
+     ]
+    }
+   ]
+  },
+  "metrics/cac-payback-period.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "payback",
+      "payback_segment"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/capacity-coverage.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "capacity"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "capacity_shortfall",
+      "quota_above_capacity"
+     ]
+    }
+   ]
+  },
+  "metrics/close-date-push-rate.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_close_date_push"
+     ]
+    }
+   ],
+   "gap": "the skill reports how many deals moved out of the quarter, not the rate over deals open at the start"
+  },
+  "metrics/commit-slip-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_commit_slip"
+     ]
+    }
+   ]
+  },
+  "metrics/commitment-burn-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "commitment_burn"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/competitive-win-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "WL-CMP-1",
+      "WL-CMP-2",
+      "WL-CMP-3",
+      "competitive_rate"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/contract-cycle-time.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_contract_cycle"
+     ]
+    }
+   ]
+  },
+  "metrics/crm-update-cutoff-compliance.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "cutoff_deals_assessed",
+      "cutoff_not_updated"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/customer-acquisition-cost.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "cac"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/customer-lifetime-value.md": {
+   "status": "not_testable",
+   "reason": "No skill computes it. The board spec takes the lifetime value as an input figure, so a check would only grade an echo; the ratio built on it is graded under ltv-to-cac-ratio.",
+   "skill_gap": true
+  },
+  "metrics/customer-satisfaction-score.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "wm_csat"
+     ]
+    }
+   ]
+  },
+  "metrics/days-sales-outstanding.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "ar_total",
+      "dso_ar",
+      "dso_countback",
+      "dso_simple"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/deal-desk-turnaround-time.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_desk_turnaround"
+     ]
+    }
+   ]
+  },
+  "metrics/deal-profile-by-segment.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "territories",
+     "types": [
+      "wm_deal_profile"
+     ]
+    }
+   ]
+  },
+  "metrics/duplicate-record-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_duplicate_rate"
+     ]
+    }
+   ]
+  },
+  "metrics/enablement-content-usage.md": {
+   "status": "not_testable",
+   "reason": "No skill reads content views or asset use, so there is no output to grade.",
+   "skill_gap": true
+  },
+  "metrics/first-response-time.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "first_response_median",
+      "hours_late"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/forecast-accuracy.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_forecast_accuracy"
+     ]
+    }
+   ]
+  },
+  "metrics/forecast-category-conversion.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_category_conversion"
+     ]
+    }
+   ]
+  },
+  "metrics/gross-margin.md": {
+   "status": "not_testable",
+   "reason": "No skill computes it. The board spec and the CAC payback take the margin as an input, so a check would only grade an echo.",
+   "skill_gap": true
+  },
+  "metrics/gross-revenue-retention.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_grr"
+     ]
+    }
+   ]
+  },
+  "metrics/health-score-churn-lift.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_health_lift"
+     ]
+    }
+   ]
+  },
+  "metrics/idle-owned-account-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "territories",
+     "types": [
+      "wm_idle_rate"
+     ]
+    }
+   ]
+  },
+  "metrics/lead-disposition-coverage.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "no_disposition_by_day_n"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/lead-distribution-balance.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "uneven_distribution"
+     ]
+    }
+   ]
+  },
+  "metrics/lead-reassignment-rate.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "reassigned_without_reason"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/lead-stage-conversion-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "stage_conversion"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/logo-churn-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_logo_churn"
+     ]
+    }
+   ]
+  },
+  "metrics/loss-reason-quality.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "WL-INT-1",
+      "WL-INT-2"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "win-loss",
+     "types": [
+      "WL-LRQ-1",
+      "WL-LRQ-2"
+     ]
+    }
+   ]
+  },
+  "metrics/ltv-to-cac-ratio.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_ltv_to_cac"
+     ]
+    }
+   ]
+  },
+  "metrics/magic-number.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_magic_number"
+     ]
+    }
+   ]
+  },
+  "metrics/marketing-spend-ratio.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "spend_ratio"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/metric-definition-coverage.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "claim-check",
+     "types": [
+      "wm_definition_coverage"
+     ]
+    }
+   ]
+  },
+  "metrics/mql-acceptance-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "acceptance_rate",
+      "mql_no_decision",
+      "rejected_without_reason"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "mql_acceptance"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/net-new-arr.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_net_new_arr"
+     ]
+    }
+   ]
+  },
+  "metrics/net-revenue-retention.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_nrr"
+     ]
+    }
+   ]
+  },
+  "metrics/non-standard-deal-share.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_nonstandard_count"
+     ]
+    }
+   ],
+   "gap": "the skill counts non-standard deals; it does not give the share of won deals"
+  },
+  "metrics/onboarding-duration.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "onboarding_past_target"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/opportunity-stage-conversion.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_stage_conversion"
+     ]
+    }
+   ]
+  },
+  "metrics/opportunity-win-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "win-loss",
+     "types": [
+      "win_rate"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/pipeline-coverage.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_pipeline_coverage",
+      "wm_required_coverage"
+     ]
+    }
+   ]
+  },
+  "metrics/pipeline-per-sdr.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "pipeline_per_sdr"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/pqa-to-opportunity-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "pqa"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/product-adoption-depth.md": {
+   "status": "not_testable",
+   "reason": "No skill outputs it. Feature use is one weighted signal inside the renewals health score and is never reported on its own.",
+   "skill_gap": true
+  },
+  "metrics/quota-attainment.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "attainment",
+      "booking_rules",
+      "not_a_quota_role",
+      "part_year_rep"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/quota-to-ote-ratio.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "quota_ote"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/quote-data-integrity.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_quote_integrity"
+     ]
+    }
+   ],
+   "gap": "orphan quotes and quote-to-order differences are listed and graded; there is no single integrity rate"
+  },
+  "metrics/quote-turnaround-time.md": {
+   "status": "not_testable",
+   "reason": "No skill outputs it. deal-desk times the approval, not the time from a quote request to the quote being sent.",
+   "skill_gap": true
+  },
+  "metrics/recycled-lead-reactivation-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "reactivation_rate"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/remaining-performance-obligations.md": {
+   "status": "not_testable",
+   "reason": "No skill outputs the full balance (deferred revenue plus unbilled contract value). billing-collections gives only the contracted, not yet billed part.",
+   "skill_gap": true
+  },
+  "metrics/renewal-opportunity-lead-time.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "wm_renewal_lead_time"
+     ]
+    }
+   ]
+  },
+  "metrics/rep-ramp-time.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "ramp_curve"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/rule-of-40.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_rule_of_40"
+     ]
+    }
+   ]
+  },
+  "metrics/runway.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_runway"
+     ]
+    }
+   ]
+  },
+  "metrics/saas-quick-ratio.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "dashboards",
+     "types": [
+      "wm_quick_ratio"
+     ]
+    }
+   ]
+  },
+  "metrics/sales-cycle-length.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_sales_cycle",
+      "wm_sales_cycle_from_acceptance"
+     ]
+    }
+   ]
+  },
+  "metrics/sales-velocity.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "pipeline-forecast",
+     "types": [
+      "wm_sales_velocity"
+     ]
+    }
+   ]
+  },
+  "metrics/sdr-meeting-conversion-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "meeting_conversion"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/security-review-cycle-time.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-desk",
+     "types": [
+      "wm_security_cycle"
+     ]
+    }
+   ]
+  },
+  "metrics/seller-attrition-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "quota-capacity",
+     "types": [
+      "attrition"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/sla-compliance-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "sla_below_goal",
+      "sla_breach",
+      "sla_compliance",
+      "tickets_due"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/sourced-pipeline-share.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "marketing-performance",
+     "types": [
+      "influence",
+      "sourced_share"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/stage-field-completeness.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "data-audit",
+     "types": [
+      "wm_stage_completeness"
+     ]
+    }
+   ]
+  },
+  "metrics/stakeholders-per-opportunity.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "deal-journeys",
+     "types": [
+      "wm_early_decision_maker",
+      "wm_stakeholders"
+     ]
+    }
+   ]
+  },
+  "metrics/territory-potential-balance.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "territories",
+     "types": [
+      "wm_territory_balance"
+     ]
+    }
+   ]
+  },
+  "metrics/tickets-per-account-by-tier.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "tickets_per_account"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/time-to-assignment.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "slow_assignment"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/time-to-first-touch.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "slow_first_touch",
+      "touch_clock"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/time-to-provision.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "provisioned_late",
+      "time_to_provision_days"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/time-to-value.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "first_value_is_go_live",
+      "first_value_overdue",
+      "time_to_value_days"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/unassigned-lead-rate.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "lead-lifecycle",
+     "types": [
+      "unassigned_lead"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/unbilled-usage-rate.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "billing-collections",
+     "types": [
+      "billable_usage",
+      "unbilled_amount",
+      "unbilled_rate_inputs",
+      "unbilled_usage",
+      "underbilled_usage"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "metrics/won-without-provisioning.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "won_without_provisioning",
+      "wwp_denominator"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "overview.md": {
+   "status": "not_testable",
+   "reason": "The wiki's contents page."
+  },
+  "roles/analytics-engineer.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/business-systems-analyst.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/compensation-analyst.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/crm-administrator.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/customer-success-operations.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/data-scientist.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/deal-desk.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/enablement-manager.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/gtm-engineer.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/gtm-strategy-planning.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/marketing-operations.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/revops-analyst.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/revops-leader.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "roles/sales-operations.md": {
+   "status": "not_testable",
+   "reason": "A job description. Skills name owners in their own words and never output a role page; the work is tested on the pages the role owns."
+  },
+  "segments/api-product.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/complex-deal.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/data-product.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/early-stage.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/enterprise.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/field-sales.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/horizontal-saas.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/hybrid-motion.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/hybrid-pricing.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/inside-sales.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/low-data-sensitivity.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/marketplace.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/mid-market.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/partner-channel.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/physical-product.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/plg.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/professional-services.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/seat-subscription.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/sensitive-data.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/services-heavy.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/simple-deal.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/smb.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/software-platform.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/transactional.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/usage-based.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "segments/vertical-saas.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "segment_in_profile"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A kind of company; the audit reads it from the profile answers and fits its questions to it."
+  },
+  "stages/contract-to-cash.md": {
+   "status": "not_testable",
+   "reason": "A contents page for one stage of the funnel with no definition of its own; its areas, metrics and failure modes each have a row."
+  },
+  "stages/delivery-customer-success.md": {
+   "status": "not_testable",
+   "reason": "A contents page for one stage of the funnel with no definition of its own; its areas, metrics and failure modes each have a row."
+  },
+  "stages/marketing-demand.md": {
+   "status": "not_testable",
+   "reason": "A contents page for one stage of the funnel with no definition of its own; its areas, metrics and failure modes each have a row."
+  },
+  "stages/renewal-expansion.md": {
+   "status": "not_testable",
+   "reason": "A contents page for one stage of the funnel with no definition of its own; its areas, metrics and failure modes each have a row."
+  },
+  "stages/revops-operating-system.md": {
+   "status": "not_testable",
+   "reason": "A contents page for one stage of the funnel with no definition of its own; its areas, metrics and failure modes each have a row."
+  },
+  "stages/sales-deal-execution.md": {
+   "status": "not_testable",
+   "reason": "A contents page for one stage of the funnel with no definition of its own; its areas, metrics and failure modes each have a row."
+  },
+  "templates/automation-change-control-checklist.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/board-and-all-hands-deck-outline.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/closed-won-handoff-package.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "onboarding-support",
+     "types": [
+      "handoff_field_named",
+      "handoff_incomplete",
+      "no_handoff_record"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "templates/customer-health-score-spec.md": {
+   "status": "tested",
+   "grades": "value",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "hm_account_band",
+      "hm_account_score",
+      "hm_action_row",
+      "hm_at_risk_listed",
+      "hm_at_risk_quiet",
+      "hm_bad_profile_refused",
+      "hm_coin_toss_band",
+      "hm_constant_signal_no_lift",
+      "hm_few_renewals_note",
+      "hm_fit_not_flagged",
+      "hm_good_profile_taken",
+      "hm_in_sample_said",
+      "hm_misfit_left_out",
+      "hm_missing_named",
+      "hm_missing_not_invented",
+      "hm_mode",
+      "hm_new_account_not_scored",
+      "hm_outcomes_by_kind",
+      "hm_outcomes_counted",
+      "hm_outcomes_left_out",
+      "hm_pack_weight",
+      "hm_pricing_detected",
+      "hm_profile_not_guessed",
+      "hm_profile_used",
+      "hm_recommended_weight",
+      "hm_recommended_zero",
+      "hm_score_verdict",
+      "hm_sentiment_circular",
+      "hm_signal_auc",
+      "hm_signal_lift",
+      "hm_signal_predicts",
+      "hm_signal_predicts_not_flagged",
+      "hm_signal_predicts_nothing",
+      "hm_signal_small_sample",
+      "hm_signal_small_sample_not_flagged",
+      "hm_signal_wrong_way",
+      "hm_simpler_rule",
+      "hm_small_history_withheld",
+      "hm_start_weight",
+      "hm_thin_coverage_no_band"
+     ]
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "templates/dashboard-spec.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/deal-desk-intake-form.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/discount-approval-matrix.md": {
+   "status": "tested",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "cpq",
+     "types": [
+      "approval_not_needed",
+      "discount_approval",
+      "discount_at_limit",
+      "effective_discount"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "deal-desk",
+     "types": [
+      "x_deal_required_approver"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ]
+  },
+  "templates/forecast-call-agenda.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/gtm-data-dictionary.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/lead-account-routing-spec.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/month-end-lookback-and-qbr-agenda.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/opportunity-stage-definitions.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/pipeline-hygiene-checklist.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/renewal-playbook-and-churn-codes.md": {
+   "status": "tested",
+   "grades": "part",
+   "tests": [
+    {
+     "skill": "renewals",
+     "types": [
+      "x_renewal_deadline",
+      "x_renewal_still_open"
+     ],
+     "cited": true
+    },
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "gap": "the notice deadline and renewal dates are graded; the churn codes are a form to fill in"
+  },
+  "templates/revenue-metrics-sql.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/revops-intake-and-prioritisation.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/sales-comp-plan-one-pager.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/validation-rule-catalogue.md": {
+   "status": "audit_interview",
+   "grades": "citation",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "finding_template"
+     ],
+     "cited": true
+    }
+   ],
+   "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  }
+ }
+}

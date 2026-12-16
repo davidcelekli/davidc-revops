@@ -52,6 +52,11 @@ class AdapterTest(unittest.TestCase):
             c("t-timeout", "doc-extract", "slow", "robust", {"kind": "exit_code", "code": "nonzero"}, {"hit": True}),
             c("t-crash-decoy", "deal-desk", "main", "decoy",
               {"kind": "csv_row", "match": {"deal_id": "D1"}}, {"hit": False}),
+            *(c(f"t-{kind}-{name}", "doc-extract", "main", "robust",
+                {"kind": kind, "of": [{"kind": "json_find", "pointer": "/fields", "match": {"name": "cap", "status": st}}
+                                      for st in states]}, {"hit": True}, output_file="s.json")
+              for kind in ("any_of", "all_of") for name, states in
+              (("both", ("found", "not found")), ("one", ("found", "weak")), ("none", ("weak", "gone")))),
             c("t-requires-miss", "renewals", "main", "decoy",
               {"kind": "json_value", "pointer": "/nope"}, {"hit": False}, output_file="s.json",
               requires={"kind": "json_contains", "pointer": "/traps/missed_window", "value": "K9"}),
@@ -90,6 +95,11 @@ class AdapterTest(unittest.TestCase):
     def test_match_ci_and_unique(self):
         self.assertTrue(self.g("t-ci")["hit"])
         self.assertFalse(self.g("t-unique")["hit"], "two rows match: unique must miss")
+
+    def test_any_of_and_all_of(self):
+        got = {k: self.g(f"t-{k}")["hit"] for k in ("any_of-both", "any_of-one", "any_of-none", "all_of-both", "all_of-one")}
+        self.assertEqual(got, {"any_of-both": True, "any_of-one": True, "any_of-none": False, "all_of-both": True,
+                               "all_of-one": False})
 
     def test_json_contains_string_and_number(self):
         self.assertTrue(self.g("t-contains")["hit"])

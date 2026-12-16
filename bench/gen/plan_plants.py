@@ -17,7 +17,7 @@ LAYOUT = ["two_column", "cross_page_table"]
 # (conversion by type "not assessed") covered: 3 per motion, 3 legacy, 4 scale_up, 2 of the 4 ai_native
 NO_TYPE_COMPANIES = ("oddfathom", "wrenhalt", "brushkettle", "vexarbor", "marrowstack", "stroudline", "caskwell",
                      "harrowgate", "glasswen", "halverine", "thornquay", "rimehollow", "orrinvale", "sallowmere", "tellwater", "brackenvoe",
-                     "lindqvarr", "ostravane")
+                     "lindqvarr", "ostravane")   # cohort 3 marks its own with "no_type" in roster.json
 
 
 def E(skill, ft, cls, count=1, **params):
@@ -66,7 +66,7 @@ def plan_for(i, co):
           E(dj, "loop", "recall"), E(dj, "skipped_stage", "recall"),
           E(dj, "clean_path_decoy", "decoy", **{"for": "loop"}), E(dj, "clean_path_decoy", "decoy", **{"for": "skipped_stage"}),
           # one slot either way: plan indices seed the planters' rngs, so later entries keep their draws
-          E(dj, "no_type_column", "hard") if co["slug"] in NO_TYPE_COMPANIES else E(dj, "conversion_by_type", "recall")]
+          E(dj, "no_type_column", "hard") if co["slug"] in NO_TYPE_COMPANIES or co.get("no_type") else E(dj, "conversion_by_type", "recall")]
     cq = "cpq"
     p += [E(cq, "quote_ready", "recall"), E(cq, "needs_approval", "recall"), E(cq, "at_limit_decoy", "decoy", 2),
           E(cq, "missing_values", "recall"), E(cq, "problems", "recall"), E(cq, "verify_intact", "decoy"), E(cq, "unit_min_decoy", "decoy"),
@@ -91,6 +91,8 @@ def plan_for(i, co):
 
 
 def main():
+    import argparse
+    argparse.ArgumentParser(description="Write bench/plants for every roster company").parse_args()
     with open(os.path.join(BENCH, "roster.json"), encoding="utf-8") as f:
         roster = json.load(f)
     d = os.path.join(BENCH, "plants")

@@ -3,7 +3,7 @@
 Every roster event becomes a world event with expected_traces whose record_ids name the records that carry
 the trace, so bench/audit_world.py can detect it.
 """
-from common import add_months, day, iso, r2, round_amount
+from common import add_months, day, iso, round_amount
 
 STAGE_RENAME = {"Discovery": "Explore", "Qualified": "Validate", "Solution": "Design", "Proposal": "Propose",
                 "Negotiation": "Commit", "Trial": "Pilot"}
@@ -397,7 +397,7 @@ def tariff_amendments(c, rng, d, e):
             if eff is None:
                 continue
             am = {"id": c.nid("AM", 6), "contract_id": k["id"], "opportunity_id": k["opportunity_id"],
-                  "effective_date": iso(eff), "annual_change": r2(k["annual_value"] * rng.uniform(-0.05, 0.08)),
+                  "effective_date": iso(eff), "annual_change": c.cents(k["annual_value"] * rng.uniform(-0.05, 0.08), k["currency"]),
                   "field_changes": {"reason": "tariff restructure"}, "document_id": None}
             w["amendments"].append(am)
             c.amends.setdefault(k["id"], []).append(am)

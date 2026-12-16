@@ -230,6 +230,9 @@ def locate(loc, run_folder, output_file, record, skill):
                     logs += read_text(p) + "\n"
             hit = re.search(loc["stdout_regex"], logs) is not None
         return hit, code
+    if kind in ("any_of", "all_of"):  # combined conditions on one file, e.g. "the right value, or not found, or weak"
+        hits = [locate(sub, run_folder, output_file, record, skill)[0] for sub in loc["of"]]
+        return bool(hits) and (any(hits) if kind == "any_of" else all(hits)), _MISSING
     path = os.path.join(run_folder, output_file)
     if kind == "file_exists":
         ok = os.path.isfile(path) and os.path.getsize(path) > 0

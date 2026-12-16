@@ -395,7 +395,7 @@ def recompute_terms(c, o, disc):
     t = o["deal_terms"]
     for li in t["line_items"]:
         li["discount_pct"] = float(disc)
-        li["net_price"] = r2(li["list_price"] * (1 - disc / 100.0))
+        li["net_price"] = c.cents(li["list_price"] * (1 - disc / 100.0), o["currency"])
     o["amount"] = r2(sum(li["quantity"] * li["net_price"] for li in t["line_items"]))  # deal currency
     if o["contract_id"]:
         k = next((x for x in c.w["contracts"] if x["id"] == o["contract_id"] and x["opportunity_id"] == o["id"]), None)
@@ -1209,7 +1209,7 @@ def dd_uplift_missing(c, rng, entry):
     if not invs:
         raise Skip("no year-2 invoice")
     for i in invs:
-        i["amount"] = r2(i["amount"] / 1.05)
+        i["amount"] = c.cents(i["amount"] / 1.05, i["currency"])
     th, src = T["dd_recon_tol"]
     add_plant(c, entry, [o["id"]] + [i["id"] for i in invs], f"{o['id']} year 2 billed at year-1 price; the 5% uplift "
                                                              "was not applied", True,
@@ -1326,9 +1326,11 @@ def dd_dup_invoice_in_progress(c, rng, entry):
 
 def dd_onetime_fee_decoy(c, rng, entry):
     for k, o, invs in _invoiced_contracts(c, rng):
-        fee_p = next(p for p in c.w["products"] if p["sku"] == "ONBOARD")
+        fee_p = next((p for p in c.w["products"] if p["sku"] == c.fee_sku), None)
+        if fee_p is None:
+            raise Skip("the price book has no one-time fee")
         fee = c.from_home(fee_p["list_price"], o["currency"])
-        o["deal_terms"]["line_items"].append({"sku": "ONBOARD", "quantity": 1.0, "list_price": fee,
+        o["deal_terms"]["line_items"].append({"sku": c.fee_sku, "quantity": 1.0, "list_price": fee,
                                               "net_price": fee, "discount_pct": 0.0,
                                               "charge_type": "one_time"})
         c.w["invoices"].append({"id": c.nid("INV", 7), "contract_id": k["id"], "opportunity_id": o["id"],
@@ -1376,7 +1378,7 @@ def dd_midterm_amendment_decoy(c, rng, entry):
         if eff >= c.asof - 30:
             continue
         am = {"id": c.nid("AM", 6), "contract_id": k["id"], "opportunity_id": o["id"], "effective_date": iso(eff),
-              "annual_change": r2(k["annual_value"] * 0.1), "field_changes": {"reason": "added seats mid-term"},
+              "annual_change": c.cents(k["annual_value"] * 0.1, k["currency"]), "field_changes": {"reason": "added seats mid-term"},
               "document_id": None}
         c.w["amendments"].append(am)
         c.amends.setdefault(k["id"], []).append(am)
@@ -1414,6 +1416,8 @@ def tr_overloaded(c, rng, entry):
     rep = next((r for r in g if free(c, r["id"])), None)
     if rep is None:
         raise Skip("all reps used")
+    if c.cohort3:     # the method's peer mean counts ramping reps too (see tr_in_band_decoy)
+        g = sorted([r for r in reps if r["segment"] == seg and day(r["hire_date"]) <= c.asof], key=lambda r: r["id"])
     others = sum(book[r["id"]] for r in g if r["id"] != rep["id"]) / (len(g) - 1)
     target = others * 1.9
     mine = [a for a in c.w["accounts"] if a["owner_id"] == rep["id"] and a["duplicate_of"] is None]
@@ -1669,7 +1673,7 @@ def rn_over_cap(c, rng, entry):
         cap = k["uplift_cap_pct"] or 5.0
         k["uplift_cap_pct"] = float(cap)
         uplift = cap * 1.6
-        k["renewal_quote"] = r2(k["annual_value"] * (1 + uplift / 100.0))
+        k["renewal_quote"] = c.cents(k["annual_value"] * (1 + uplift / 100.0), k["currency"])
         use(c, k["id"])
         add_plant(c, entry, [k["id"]], f"{k['id']} renewal quote +{uplift:.1f}% against a {cap:g}% cap: Over cap", True,
                   margin("uplift_pct_vs_cap", uplift, cap, "above", T["rn_cap_tol"][1]),
@@ -1682,7 +1686,7 @@ def rn_uplift_at_cap_decoy(c, rng, entry):
     for k in _contract_ending(c, rng, 20, 160):
         cap = k["uplift_cap_pct"] or 5.0
         k["uplift_cap_pct"] = float(cap)
-        k["renewal_quote"] = r2(k["annual_value"] * (1 + cap / 100.0))
+        k["renewal_quote"] = c.cents(k["annual_value"] * (1 + cap / 100.0), k["currency"])
         use(c, k["id"])
         add_plant(c, entry, [k["id"]], f"{k['id']} renewal quote exactly +{cap:g}%: Within cap", False,
                   margin("uplift_pct_vs_cap", cap, cap, "at", T["rn_cap_tol"][1]),
@@ -1998,17 +2002,21 @@ def _quote_lines(c, rng, disc_core=None):
     lines = [{"sku": core["sku"], "quantity": "1", "discount_percent": None if disc_core is None else f"{disc_core:g}",
               "unit_price": None},
              {"sku": unit["sku"], "quantity": str(qty), "discount_percent": None, "unit_price": None}]
+    if unit is core:     # a company with one product quotes one line
+        lines = [{**lines[0], "quantity": str(qty)}]
     return lines
 
 
 def tcv_minor(c, lines):
     from decimal import Decimal, ROUND_HALF_UP
+    from world import ZERO_DECIMAL
+    per_unit = 1 if c.cohort3 and c.home in ZERO_DECIMAL else 100
     prods = {p["sku"]: p for p in c.w["products"]}
     tot = 0
     for li in lines:
         lp = Decimal(repr(prods[li["sku"]]["list_price"]))
         q = Decimal(li["quantity"])
-        lst = (lp * q * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+        lst = (lp * q * per_unit).quantize(Decimal(1), rounding=ROUND_HALF_UP)
         d = Decimal(li["discount_percent"] or "0")
         disc = (lst * d / 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)
         tot += int(lst - disc)
@@ -2063,7 +2071,7 @@ def cpq_unit_min_decoy(c, rng, entry):
     mn = int(float(rule["config"].get("min_quantity", 5)))
     o = _quote_opp(c, rng)
     lines = _quote_lines(c, rng, disc_core=5)
-    lines[1]["quantity"] = str(mn)
+    lines[-1]["quantity"] = str(mn)
     q = _make_quote(c, rng, o, lines)
     add_plant(c, entry, [q["id"]], f"{q['id']} buys exactly the minimum {mn} units: no quantity problem, ready",
               False, margin("quantity_vs_minimum", mn, mn, "at", "this world's price_rules 'Unit minimum' "
@@ -2126,7 +2134,7 @@ def cpq_catalogue(c, rng, entry):
         w["price_rules"].append({"name": "Legacy pack", "kind": "package", "skus": [], "families": [], "priority": 0,
                                  "active": True, "starts_on": None, "ends_on": None,
                                  "config": {"items": [{"sku": c.core_sku, "quantity": "1"},
-                                                      {"sku": "LEGACY-ADD", "quantity": "1"}],
+                                                      {"sku": c.legacy_sku, "quantity": "1"}],
                                             "discount_percent": "5"}})
         subj = "Legacy pack"
     else:
