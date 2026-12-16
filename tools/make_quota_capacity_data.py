@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-quota-capacity skill. Every person, company and number is invented.
+"""Generate simulated sample data for the revops-quota-capacity skill. Every person, company and number is invented.
 
 Writes ONLY skills/revops-quota-capacity/sample-data/:
   roster.csv        reps: role, segment, start and end dates, leave type, quota, prior quota, OTE, currency

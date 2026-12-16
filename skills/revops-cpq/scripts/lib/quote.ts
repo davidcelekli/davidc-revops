@@ -1,9 +1,11 @@
-import type { PriceLine, Product, Quote, QuoteLine, Rule, Section, ServiceRow, Signatory } from "./types.ts";
+import type { BillingTerms, PriceLine, Product, Quote, QuoteLine, Rule, Section, ServiceRow, Signatory } from "./types.ts";
 import type { Priced } from "./engine.ts";
 import { expandPackage, monthsOf } from "./engine.ts";
 import { parseDecimal, TOTAL_DIGITS } from "./money.ts";
+import { frequencyText, invoiceSchedule, paymentTermsText, readBilling } from "./billing.ts";
+import { addMonths, endOf } from "./dates.ts";
 import { array, DATE, decimal, fail, InputError, integer, object, oneOf, optionalText, text, valueKeyProblem } from "./check.ts";
-import { readLine, SIGNATORY, SPECIAL_TERM } from "./inputs.ts";
+import { PRORATIONS, readLine, SIGNATORY, SPECIAL_TERM } from "./inputs.ts";
 import { neutralise } from "./sections.ts";
 import type { SectionChange } from "./section_changes.ts";
 import { applySectionChange, isSectionAction, readSectionChange } from "./section_changes.ts";
@@ -14,7 +16,7 @@ import { applySectionChange, isSectionAction, readSectionChange } from "./sectio
  */
 
 export const CHANGE_ACTIONS = [
-  "add_lines", "add_package", "update_line", "remove_line", "set_discount", "set_line_total", "set_years", "set_term", "set_values",
+  "add_lines", "add_package", "update_line", "remove_line", "set_discount", "set_line_total", "set_years", "set_term", "set_billing", "set_values",
   "add_special_term", "remove_special_term", "set_signatories", "insert_section", "replace_section", "update_section",
   "remove_section", "move_section",
 ] as const;
@@ -28,7 +30,8 @@ export type Change =
   | { action: "set_discount"; year?: string; sku?: string; discount_percent: string | null }
   | { action: "set_line_total"; year?: string; sku: string; total: string | null }
   | { action: "set_years"; count: number; copy_lines: boolean }
-  | { action: "set_term"; term_months?: number; start_on?: string; currency?: string }
+  | { action: "set_term"; term_months?: number; start_on?: string; currency?: string; proration?: Quote["proration"] | null }
+  | { action: "set_billing"; billing: BillingTerms | null }
   | { action: "set_values"; values: Record<string, string | null> }
   | { action: "add_special_term"; heading?: string; text: string }
   | { action: "remove_special_term"; index: number }
@@ -76,12 +79,18 @@ export function readChange(value: unknown, path: string): Change {
       return { action, count: integer(raw["count"], `${path}.count`, 1, 10), copy_lines: raw["copy_lines"] !== false };
     }
     case "set_term": {
-      const raw = object(value, path, ["action", "term_months", "start_on", "currency"]);
+      const raw = object(value, path, ["action", "term_months", "start_on", "currency", "proration"]);
       const out: Change = { action };
       if (raw["term_months"] !== undefined) out.term_months = integer(raw["term_months"], `${path}.term_months`, 1, 120);
       if (raw["start_on"] !== undefined) out.start_on = text(raw["start_on"], `${path}.start_on`, { pattern: DATE, hint: "must be a date as YYYY-MM-DD" });
       if (raw["currency"] !== undefined) out.currency = text(raw["currency"], `${path}.currency`, { pattern: /^[A-Z]{3}$/ });
+      if (raw["proration"] !== undefined) out.proration = raw["proration"] === null ? null : oneOf(raw["proration"], `${path}.proration`, PRORATIONS);
       return out;
+    }
+    case "set_billing": {
+      const raw = object(value, path, ["action", "billing"]);
+      if (!("billing" in raw)) fail(path, "needs billing (null removes the billing terms)");
+      return { action, billing: raw["billing"] === null ? null : readBilling(raw["billing"], `${path}.billing`) };
     }
     case "set_values": {
       const raw = object(value, path, ["action", "values"]);
@@ -204,6 +213,14 @@ export function applyChanges(start: Quote, changes: readonly Change[], rules: re
         if (change.term_months !== undefined) quote.term_months = change.term_months;
         if (change.start_on !== undefined) quote.start_on = change.start_on;
         if (change.currency !== undefined) quote.currency = change.currency;
+        if (change.proration === null) delete quote.proration;
+        else if (change.proration !== undefined) quote.proration = change.proration;
+        break;
+      case "set_billing":
+        if (change.billing === null) delete quote.billing;
+        else quote.billing = { ...change.billing };
+        // The quote's own words for the old terms would now contradict the fields.
+        if (change.billing !== null) for (const key of ["payment_terms", "billing_frequency"]) delete quote.values[key];
         break;
       case "set_values":
         for (const [key, value] of Object.entries(change.values)) {
@@ -242,11 +259,7 @@ export function applyChanges(start: Quote, changes: readonly Change[], rules: re
   return quote;
 }
 
-/** The last day of a term that starts on `start`: start + months, less a day. */
-export function endOf(start: string, months: number): string {
-  const [y, m, d] = start.split("-").map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1 + months, d) - 86_400_000).toISOString().slice(0, 10);
-}
+export { endOf } from "./dates.ts";
 
 /**
  * The variables a quote fills. The engine's own (currency, term, dates) and the roster's (each signatory's name, email
@@ -265,13 +278,9 @@ export function quoteValues(quote: Quote): Record<string, string> {
     people[`${one.role}.email`] = one.email;
     if (one.title !== undefined) people[`${one.role}.title`] = one.title;
   }
-  return { ...quote.values, ...customer, ...people, ...derived };
-}
-
-/** The day `months` months after `start` (the same day of the month), as YYYY-MM-DD. */
-function addMonths(start: string, months: number): string {
-  const [y, m, d] = start.split("-").map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1 + months, d)).toISOString().slice(0, 10);
+  // The billing fields in words, unless the quote has its own words for them (checked against the fields in billing.ts).
+  const billing: Record<string, string> = quote.billing === undefined ? {} : { payment_terms: paymentTermsText(quote.billing), billing_frequency: frequencyText(quote.billing) };
+  return { ...billing, ...quote.values, ...customer, ...people, ...derived };
 }
 
 /**
@@ -312,6 +321,15 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
     const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");
     const tables: Section[] = quote.years.map((year, index) => ({ kind: "pricing", key: year.key, ...(index === 0 ? { title: "Services and pricing" } : {}), period: neutralise(yearPeriod(quote, year, index)), currency: quote.currency, columns: ["sku", "description", "quantity", "unit_price", "discount", "total"], items: [], show_list_total: true, show_discount_total: true }));
     out.splice(at < 0 ? out.length : at, 0, ...tables);
+  }
+  // The invoices the billing terms lead to, under the prices.
+  const invoices = invoiceSchedule(quote, priced);
+  if (invoices !== null && invoices.length > 0) {
+    const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");
+    const usage = quote.years.some((year) => year.lines.some((line) => line.overage_unit_price !== undefined));
+    out.splice(at < 0 ? out.length : at, 0,
+      { kind: "table", title: "Invoice schedule", columns: ["Invoice", "Invoice date", "Due date", "Covers", "Amount"], rows: invoices.map((one) => [String(one.number), one.invoice_on, one.due_on, one.covers_from === one.covers_to ? one.covers_from : `${one.covers_from} to ${one.covers_to}`, one.amount].map(neutralise)) },
+      { kind: "text", body: `Amounts exclude taxes.${usage ? " Use above the committed quantity is invoiced separately, as used." : ""}` });
   }
   if (quote.special_terms.length > 0) {
     const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");

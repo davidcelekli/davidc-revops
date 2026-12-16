@@ -1,8 +1,8 @@
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import type { Quote, Role, Section, ServiceRow, Template } from "./types.ts";
 import type { Approval, Priced } from "./engine.ts";
-import { approvalCovers, priceQuote, rulesInForce, shapeBlockers } from "./engine.ts";
+import { approvalCovers, MARGIN_PREFIX, priceQuote, rulesInForce, shapeBlockers } from "./engine.ts";
 import type { Refused } from "./approvals.ts";
 import { bindingProblem, checkApprovals } from "./approvals.ts";
 import type { LintConfig, LintScope } from "./lint.ts";
@@ -12,7 +12,10 @@ import { approvalTurnaround, earlyDiscountWarnings, NO_POLICY, opportunityProble
 import { array, date, InputError, object, text } from "./check.ts";
 import { checkCatalogue, hygieneReport } from "./hygiene.ts";
 import type { Catalogue, RuleSet } from "./inputs.ts";
-import { readCatalogue, readJsonFile, readQuote, readRules } from "./inputs.ts";
+import { productsIn, readCatalogue, readJsonFile, readQuote, readRules } from "./inputs.ts";
+import type { Instalment } from "./billing.ts";
+import { invoiceSchedule } from "./billing.ts";
+import { toCsv } from "./csv.ts";
 import { applyChanges, quoteSections, quoteValues, readChanges, servicesOf } from "./quote.ts";
 import { compileSections, fillVariables, readTemplate, sectionProblems } from "./sections.ts";
 import { renderHtml } from "./html.ts";
@@ -171,6 +174,10 @@ export interface PricedFile {
   opportunity_stage?: string;
   /** Business hours from request to decision for each approval with a time on it (policy.ts); absent when none has. */
   approval_turnaround?: Turnaround[];
+  /** The holidays the turnaround left out, when the policy lists any. */
+  holidays_counted?: number;
+  /** The invoices the quote's billing terms lead to; absent without billing terms or a start date. */
+  invoice_schedule?: Instalment[];
 }
 
 const statusOf = (pending: readonly unknown[], missing: readonly unknown[], problems: readonly unknown[]): PricedFile["status"] =>
@@ -207,7 +214,7 @@ function documentCheck(quote: Quote, sections: readonly Section[], priced: Price
  * that are stale refused (kept on the quote, so the record says what was tried), and what still waits.
  */
 export function priceWith(start: Quote, catalogue: Catalogue, ruleSet: RuleSet): { quote: Quote; priced: Priced; pending: Approval[]; refused: Refused[]; quote_hash: string } {
-  const priced = priceQuote(start, catalogue.products, ruleSet.rules);
+  const priced = priceQuote(start, productsIn(catalogue, start.currency), ruleSet.rules, new Set(catalogue.price_books.keys()));
   if (catalogue.duplicates.length > 0) priced.warnings.unshift(`the catalogue lists ${[...new Set(catalogue.duplicates)].join(", ")} more than once; the first row of each is used`);
   for (const problem of ruleSet.problems) priced.skipped_rules.push({ name: problem.name, kind: problem.kind, reason: `its settings do not read (${problem.reason})` });
   // Approvals given stay only for exactly the discounts they approved.
@@ -234,8 +241,8 @@ export function price(options: { catalogue: string; rules: string; quote: string
   const engine = priceWith(quote, catalogue, ruleSet);
   quote = engine.quote;
   const { priced, pending } = engine;
-  priced.warnings.push(...earlyDiscountWarnings(quote, priced, catalogue.products, policy));
-  const services = servicesOf(priced, catalogue.products);
+  priced.warnings.push(...earlyDiscountWarnings(quote, priced, productsIn(catalogue, quote.currency), policy));
+  const services = servicesOf(priced, productsIn(catalogue, quote.currency));
   const checked = documentCheck(quote, quote.sections ?? template.sections, priced, services);
   // Lint once the body is whole: an unfilled variable is already listed as missing.
   const linted = checked.missing.length === 0 && checked.problems.length === 0 ? lintBody(checked.body, quote, template.slug, lintConfig) : null;
@@ -249,23 +256,29 @@ export function price(options: { catalogue: string; rules: string; quote: string
     ...(quote.opportunity_id === undefined ? {} : { opportunity_id: quote.opportunity_id }),
     ...(quote.opportunity_stage === undefined ? {} : { opportunity_stage: quote.opportunity_stage }),
     ...(turnaround.length === 0 ? {} : { approval_turnaround: turnaround }),
+    ...(turnaround.length === 0 || policy.holidays.length === 0 ? {} : { holidays_counted: policy.holidays.length }),
   };
+  const invoices = priced.blockers.length > 0 ? null : invoiceSchedule(quote, priced);
+  const billed = invoices === null ? {} : { invoice_schedule: invoices };
   const file: PricedFile = {
     format: PRICED_FORMAT, status: statusOf(pending, checked.missing, checked.problems), quote,
     template: { slug: template.slug, name: template.name, roles: template.roles, ...templateSource(quote.template) }, priced, services, approvals_pending: pending,
     missing_values: checked.missing, problems: checked.problems, rules_not_read: ruleSet.problems.map((one) => ({ row: one.row, name: one.name, reason: one.reason })), changes_applied: changes.length,
-    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess,
+    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess, ...billed,
   };
   const dir = outDir(options.out);
   write(dir, "priced_quote.json", `${JSON.stringify(file, null, 2)}\n`);
   write(dir, "quote.json", `${JSON.stringify(quote, null, 2)}\n`);
   write(dir, "quote_report.md", quoteReport(file));
+  // A schedule from an earlier run is never left beside a quote that no longer has one.
+  rmSync(join(dir, "invoice_schedule.csv"), { force: true });
+  if (invoices !== null) write(dir, "invoice_schedule.csv", toCsv([["invoice", "invoice_on", "due_on", "covers_from", "covers_to", "currency", "amount_minor", "amount"], ...invoices.map((one) => [String(one.number), one.invoice_on, one.due_on, one.covers_from, one.covers_to, quote.currency, one.amount_minor, one.amount])]));
   return {
-    ok: true, status: file.status, out: options.out, files: ["priced_quote.json", "quote_report.md", "quote.json"],
+    ok: true, status: file.status, out: options.out, files: ["priced_quote.json", "quote_report.md", "quote.json", ...(invoices === null ? [] : ["invoice_schedule.csv"])],
     currency: quote.currency, years: priced.years.map((year) => ({ label: year.label, net: year.net })),
     tcv: priced.totals.tcv, acv: priced.totals.acv, effective_discount_percent: priced.totals.effective_discount_percent,
     warnings: priced.warnings.length, problems: checked.problems, rules_skipped: priced.skipped_rules.length, approvals_pending: pending, missing_values: checked.missing, changes_applied: changes.length,
-    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess,
+    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess, ...(invoices === null ? {} : { invoices: invoices.length }), ...(priced.margin === undefined ? {} : { margin_percent: priced.margin.margin_percent }),
   };
 }
 
@@ -329,8 +342,9 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
   if (existsSync(existing) && readAudit(readFileSync(existing, "utf8")).events.some((event) => event.type !== "created")) {
     throw new InputError(`${options.out} holds a document that has signature events; make the new document in another folder`);
   }
-  // The approvals that hold go into the audit; a refused one beside them does not.
-  const held = quote.approved.filter((one) => bindingProblem(one, approvals.quote_hash, quote.start_on) === null
+  // The approvals that hold go into the audit; a refused one beside them does not, and neither does one about margin:
+  // the audit and its certificate go to the customer.
+  const held = quote.approved.filter((one) => !one.sku.startsWith(MARGIN_PREFIX) && bindingProblem(one, approvals.quote_hash, quote.start_on) === null
     && !approvals.refused.some((no) => no.year === one.year && no.sku === one.sku && no.discount_percent === one.discount_percent && no.by === one.by));
   const customerName = quote.customer["name"] === undefined ? "" : `: ${quote.customer["name"]}`;
   const title = !own || quote.name === undefined ? `${template.name}${customerName}` : quote.name;

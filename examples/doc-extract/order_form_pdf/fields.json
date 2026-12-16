@@ -38,7 +38,15 @@
      "service start date",
      "start date",
      "commencement date",
-     "effective date"
+     "effective date",
+     "term start"
+    ],
+    "sentence": "start",
+    "exclude_context": [
+     "will be agreed",
+     "to be agreed",
+     "to be confirmed",
+     "will be confirmed"
     ]
    },
    {
@@ -49,7 +57,15 @@
      "service end date",
      "end date",
      "expiration date",
-     "expiry date"
+     "expiry date",
+     "term end"
+    ],
+    "sentence": "end",
+    "exclude_context": [
+     "will be agreed",
+     "to be agreed",
+     "to be confirmed",
+     "will be confirmed"
     ]
    },
    {
@@ -69,8 +85,14 @@
      "initial term",
      "term length",
      "contract term",
-     "term"
-    ]
+     "term",
+     "minimum period",
+     "minimum term",
+     "contract length",
+     "contract duration",
+     "initial period"
+    ],
+    "sentence": "term"
    },
    {
     "name": "list_price",
@@ -115,8 +137,31 @@
      "annual subscription fee",
      "annual recurring fee",
      "annual fee",
-     "arr"
-    ]
+     "arr",
+     "annual subscription",
+     "yearly subscription fee",
+     "yearly subscription",
+     "yearly fee",
+     "annual platform fee",
+     "annual licence fee",
+     "annual license fee",
+     "annual charges",
+     "annual fees"
+    ],
+    "sentence": "annual_fee"
+   },
+   {
+    "name": "monthly_fee",
+    "type": "money",
+    "description": "Recurring monthly amount as stated",
+    "labels": [
+     "monthly recurring revenue",
+     "monthly subscription fee",
+     "monthly recurring fee",
+     "monthly fee",
+     "mrr"
+    ],
+    "sentence": "monthly_fee"
    },
    {
     "name": "total_contract_value",
@@ -140,6 +185,28 @@
     "match_without_label": true
    },
    {
+    "name": "billing_frequency",
+    "type": "billing",
+    "description": "How often the subscription is invoiced, and whether in advance or in arrears",
+    "labels": [
+     "billing frequency",
+     "billing terms",
+     "billing schedule",
+     "billing cycle",
+     "billing period",
+     "billing",
+     "invoice frequency",
+     "invoicing",
+     "invoice schedule",
+     "payment schedule",
+     "payment frequency",
+     "payment terms",
+     "payment method",
+     "payment"
+    ],
+    "sentence": "billing"
+   },
+   {
     "name": "auto_renewal",
     "type": "boolean",
     "true_phrases": [
@@ -152,7 +219,8 @@
      "renew automatically",
      "renews automatically",
      "shall renew for successive",
-     "will renew for successive"
+     "will renew for successive",
+     "evergreen"
     ],
     "false_phrases": [
      "will not automatically renew",
@@ -162,7 +230,8 @@
      "no automatic renewal",
      "not auto-renew",
      "not automatically renew"
-    ]
+    ],
+    "sentence": "renewal"
    },
    {
     "name": "notice_period",
@@ -174,7 +243,8 @@
      "notice of nonrenewal",
      "notice period",
      "non-renewal"
-    ]
+    ],
+    "renewal_sentence": true
    },
    {
     "name": "price_uplift_cap",
@@ -188,7 +258,17 @@
      "price cap",
      "fees may increase",
      "prices may increase",
-     "pricing may increase"
+     "pricing may increase",
+     "may increase the fees",
+     "may increase fees",
+     "may increase the price",
+     "may increase the prices",
+     "may increase prices",
+     "may increase pricing",
+     "may increase its fees",
+     "may increase its prices",
+     "fees may be increased",
+     "prices may be increased"
     ],
     "exclude_context": [
      "late",
@@ -319,7 +399,11 @@
      "carry over",
      "carries over",
      "carried forward",
-     "carry forward"
+     "carry forward",
+     "carries forward",
+     "carries into the next",
+     "carry into the next",
+     "carried into the next"
     ],
     "false_phrases": [
      "do not roll over",
@@ -334,7 +418,8 @@
      "expires at the end",
      "are forfeited",
      "is forfeited"
-    ]
+    ],
+    "flag_partial": true
    },
    {
     "name": "free_months",
@@ -344,8 +429,10 @@
      "months free",
      "free of charge",
      "at no charge",
-     "no-charge period"
-    ]
+     "no-charge period",
+     "free period"
+    ],
+    "sentence": "free_period"
    },
    {
     "name": "non_standard_clauses",
@@ -523,6 +610,12 @@
    "label": "annual subscription fee"
   },
   {
+   "name": "monthly_fee",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
    "name": "total_contract_value",
    "type": "money",
    "status": "found",
@@ -553,6 +646,20 @@
    "confidence": "exact-label",
    "rule": "payment_terms.label_value",
    "label": "payment terms"
+  },
+  {
+   "name": "billing_frequency",
+   "type": "billing",
+   "status": "found",
+   "candidates": 1,
+   "value": "annually in advance",
+   "display": "annually in advance",
+   "page": 2,
+   "start": 465,
+   "end": 493,
+   "text": "invoiced annually in advance",
+   "confidence": "pattern",
+   "rule": "billing_frequency.sentence_billing"
   },
   {
    "name": "auto_renewal",
@@ -638,6 +745,179 @@
    "candidates": 0
   }
  ],
+ "look_here": [
+  {
+   "page": 1,
+   "start": 470,
+   "end": 553,
+   "text": "Total Contract Value: $168,000.00 for the 36-month term, before any renewal uplift.",
+   "section": "1. Fees",
+   "fields": [
+    "monthly_fee"
+   ]
+  }
+ ],
+ "terms": {
+  "known": [
+   {
+    "term": "included_scope",
+    "affects": [
+     "delivery",
+     "operations"
+    ],
+    "page": 1,
+    "start": 291,
+    "end": 343,
+    "text": "Premium Support (annual) | 1 | $8,000.00 | $8,000.00",
+    "section": "1. Fees",
+    "figures": [
+     "USD 8,000.00"
+    ],
+    "ask": "Who delivers it, and is the cost covered in the price?"
+   },
+   {
+    "term": "discount_or_promotion",
+    "affects": [
+     "arr",
+     "renewal"
+    ],
+    "page": 1,
+    "start": 377,
+    "end": 433,
+    "text": "Discount: 17.6% off list price on the annual fees above.",
+    "section": "1. Fees",
+    "figures": [
+     "17.6%"
+    ],
+    "ask": "Does it end, and does the price step up at renewal?"
+   },
+   {
+    "term": "price_increase",
+    "affects": [
+     "arr",
+     "renewal"
+    ],
+    "page": 1,
+    "start": 470,
+    "end": 553,
+    "text": "Total Contract Value: $168,000.00 for the 36-month term, before any renewal uplift.",
+    "section": "1. Fees",
+    "figures": [
+     "USD 168,000.00",
+     "36 months"
+    ],
+    "ask": "Is it a ceiling or a required rise, on what base, and from when?"
+   },
+   {
+    "term": "renewal_mechanics",
+    "affects": [
+     "renewal",
+     "arr"
+    ],
+    "page": 1,
+    "start": 470,
+    "end": 553,
+    "text": "Total Contract Value: $168,000.00 for the 36-month term, before any renewal uplift.",
+    "section": "1. Fees",
+    "figures": [
+     "USD 168,000.00",
+     "36 months"
+    ],
+    "ask": "Automatic or by agreement, for how long, with what notice and price?"
+   },
+   {
+    "term": "renewal_mechanics",
+    "affects": [
+     "renewal",
+     "arr"
+    ],
+    "page": 2,
+    "start": 108,
+    "end": 315,
+    "text": "2.2 This Order Form will automatically renew for successive twelve (12) month periods unless either party\ngives written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+    "section": "2. Term and Renewal",
+    "figures": [
+     "12 months",
+     "60 days"
+    ],
+    "ask": "Automatic or by agreement, for how long, with what notice and price?"
+   },
+   {
+    "term": "price_increase",
+    "affects": [
+     "arr",
+     "renewal"
+    ],
+    "page": 2,
+    "start": 317,
+    "end": 393,
+    "text": "2.3 Renewal pricing may increase by no more than five percent (5%) per year.",
+    "section": "2. Term and Renewal",
+    "figures": [
+     "5%"
+    ],
+    "ask": "Is it a ceiling or a required rise, on what base, and from when?"
+   },
+   {
+    "term": "renewal_mechanics",
+    "affects": [
+     "renewal",
+     "arr"
+    ],
+    "page": 2,
+    "start": 317,
+    "end": 393,
+    "text": "2.3 Renewal pricing may increase by no more than five percent (5%) per year.",
+    "section": "2. Term and Renewal",
+    "figures": [
+     "5%"
+    ],
+    "ask": "Automatic or by agreement, for how long, with what notice and price?"
+   },
+   {
+    "term": "billing_schedule",
+    "affects": [
+     "billing"
+    ],
+    "page": 2,
+    "start": 456,
+    "end": 494,
+    "text": "Fees are invoiced annually in advance.",
+    "section": "3. Payment",
+    "ask": "Does the CRM and billing system show the same schedule?"
+   }
+  ],
+  "unclassified": [
+   {
+    "page": 2,
+    "start": 21,
+    "end": 106,
+    "text": "2.1 The Subscription Term is thirty-six (36) months from the Subscription Start Date.",
+    "section": "2. Term and Renewal",
+    "figures": [
+     "36 months"
+    ],
+    "may_affect": [
+     "arr"
+    ],
+    "why": "commercial_obligation"
+   },
+   {
+    "page": 2,
+    "start": 496,
+    "end": 521,
+    "text": "3.2 Prices exclude taxes.",
+    "section": "3. Payment",
+    "may_affect": [
+     "arr",
+     "billing"
+    ],
+    "why": "commercial_statement"
+   }
+  ],
+  "other": [],
+  "sentences": 20
+ },
  "derived": [
   {
    "name": "notice_deadline",
@@ -654,8 +934,8 @@
  "ignored_on_instruction_like_lines": 0,
  "deleted_values": [],
  "summary": {
-  "found": 14,
-  "not_found": 7,
+  "found": 15,
+  "not_found": 8,
   "not_assessed": 0,
   "weak": 0,
   "with_conflicts": 0

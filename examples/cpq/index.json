@@ -91,6 +91,24 @@
       "verified": true
     }
   },
+  "ramp": {
+    "quote": {
+      "folder": "ramp/quote",
+      "status": "ready",
+      "tcv": "£94,881.88",
+      "acv": "£59,921.25"
+    },
+    "document": {
+      "folder": "ramp/document",
+      "pages": 4,
+      "document_sha256": "8e93ee97ab200e3d890278d6ce03f14c855abeeb2afbbe28fdad7770cf0e110d"
+    },
+    "signed": {
+      "folder": "ramp/signed",
+      "status": "complete",
+      "verified": true
+    }
+  },
   "template_edit": {
     "folder": "template_edit",
     "applied": 7,

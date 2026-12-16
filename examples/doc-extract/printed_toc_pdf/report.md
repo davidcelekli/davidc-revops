@@ -17,6 +17,14 @@ Status: **ok**.
 | net_price | USD 30,000.00 | 3 | Total \| 250 \| $30,000.00 | exact-label | `net_price.table_total` |
 | payment_terms | Net 30 | 4 | Payment terms: Net 30 | exact-label | `payment_terms.label_value` |
 
+## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
+
+Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.
+
+| Term | Can affect | Page | Figures | Quoted text | Settle |
+|---|---|---|---|---|---|
+| included_scope | delivery, operations | 4 |  | Seats: 250 named users | Who delivers it, and is the cost covered in the price? |
+
 ## Not found or not assessed
 
 - customer_name: not found
@@ -27,7 +35,9 @@ Status: **ok**.
 - list_price: not found
 - discount: not found
 - arr: not found
+- monthly_fee: not found
 - total_contract_value: not found
+- billing_frequency: not found
 - auto_renewal: not found
 - notice_period: not found
 - price_uplift_cap: not found
@@ -37,6 +47,12 @@ Status: **ok**.
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| start_date | 4 | 2. Term and Renewal | The Subscription Term is twenty-four (24) months from the Effective Date. |
 
 ## Document map
 

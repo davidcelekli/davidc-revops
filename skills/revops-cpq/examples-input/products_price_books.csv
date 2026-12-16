@@ -1,0 +1,9 @@
+sku,name,family,description,list_price,unit,billing,active,currency,cost
+PLAT-CORE,Core platform,platform,Workspace with standard reporting,24000,year,recurring,true,USD,4800
+PLAT-CORE,Core platform,platform,Workspace with standard reporting,20000,year,recurring,true,GBP,4000
+SEAT,User seat,seats,One named user for a year,360,user,recurring,true,USD,72
+SEAT,User seat,seats,One named user for a year,300,user,recurring,true,GBP,60
+SSO,Single sign-on add-on,addons,SAML single sign-on and SCIM,4800,year,recurring,true,USD,900
+SSO,Single sign-on add-on,addons,SAML single sign-on and SCIM,4000,year,recurring,true,GBP,750
+ONBOARD,Onboarding,services,Guided setup over six weeks,6000,project,one_time,true,USD,4200
+ONBOARD,Onboarding,services,Guided setup over six weeks,5000,project,one_time,true,GBP,3500

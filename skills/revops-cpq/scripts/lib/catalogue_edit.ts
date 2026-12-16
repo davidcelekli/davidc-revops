@@ -19,8 +19,8 @@ export const CATALOGUE_ACTIONS = ["add_product", "update_product", "remove_produ
 
 export type CatalogueChange =
   | { action: "add_product"; product: Record<string, unknown> }
-  | { action: "update_product"; sku: string; set: Record<string, unknown> }
-  | { action: "remove_product"; sku: string }
+  | { action: "update_product"; sku: string; currency?: string; set: Record<string, unknown> }
+  | { action: "remove_product"; sku: string; currency?: string }
   | { action: "add_rule"; rule: Record<string, unknown> }
   | { action: "update_rule"; name: string; set: Record<string, unknown> }
   | { action: "remove_rule"; name: string }
@@ -49,19 +49,23 @@ function withLists(raw: Record<string, unknown>, path: string): Record<string, u
 export function readCatalogueChange(value: unknown, path: string): CatalogueChange {
   const action = oneOf(object(value, path)["action"], `${path}.action`, CATALOGUE_ACTIONS);
   const key = (raw: Record<string, unknown>, name: string, max = 200) => text(raw[name], `${path}.${name}`, { min: 1, max }).trim();
+  // Which row is meant, for a SKU with a price per currency.
+  const currency = (raw: Record<string, unknown>) => (raw["currency"] === undefined ? {} : { currency: text(raw["currency"], `${path}.currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code" }) });
   switch (action) {
     case "add_product": {
       const raw = object(value, path, ["action", "product"]);
       return { action, product: object(raw["product"], `${path}.product`, PRODUCT_COLUMNS) };
     }
     case "update_product": {
-      const raw = object(value, path, ["action", "sku", "set"]);
+      const raw = object(value, path, ["action", "sku", "currency", "set"]);
       const set = object(raw["set"], `${path}.set`, PRODUCT_COLUMNS);
       if ("sku" in set) fail(`${path}.set.sku`, "a SKU is not renamed: add the new product with add_product, move the rules to it, then remove the old one");
-      return { action, sku: key(raw, "sku", 60), set };
+      return { action, sku: key(raw, "sku", 60), ...currency(raw), set };
     }
-    case "remove_product":
-      return { action, sku: key(object(value, path, ["action", "sku"]), "sku", 60) };
+    case "remove_product": {
+      const raw = object(value, path, ["action", "sku", "currency"]);
+      return { action, sku: key(raw, "sku", 60), ...currency(raw) };
+    }
     case "add_rule": {
       const raw = object(value, path, ["action", "rule"]);
       return { action, rule: withLists(object(raw["rule"], `${path}.rule`, RULE_COLUMNS), `${path}.rule`) };
@@ -91,8 +95,10 @@ export const readCatalogueChanges = (value: unknown, path = "changes"): Catalogu
 // ------------------------------------------------------------------- cells
 
 const productCells = (product: Product): string[] => [
-  product.sku, product.name, product.family ?? "", product.description, product.list_price ?? "", product.unit, product.billing ?? "recurring", String(product.active), product.currency ?? "",
+  product.sku, product.name, product.family ?? "", product.description, product.list_price ?? "", product.unit, product.billing ?? "recurring", String(product.active), product.currency ?? "", product.cost ?? "",
 ];
+/** The columns a catalogue is written with: `cost` only when some product has one, so a file without costs stays as it was. */
+const columnsFor = (products: readonly Product[]) => (products.some((one) => one.cost !== undefined) ? [...PRODUCT_COLUMNS] : PRODUCT_COLUMNS.filter((one) => one !== "cost"));
 const ruleCells = (rule: Rule): string[] => [
   rule.name, rule.kind, rule.skus.join(","), rule.families.join(","), String(rule.priority), String(rule.active), rule.starts_on ?? "", rule.ends_on ?? "", JSON.stringify(rule.config),
 ];
@@ -124,10 +130,10 @@ function cellProblems(file: string, columns: readonly string[], rows: readonly (
 }
 
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-const sortedProducts = (products: readonly Product[]) => [...products].sort((a, b) => byText(a.sku, b.sku));
+const sortedProducts = (products: readonly Product[]) => [...products].sort((a, b) => byText(a.sku, b.sku) || byText(a.currency ?? "", b.currency ?? ""));
 const sortedRules = (rules: readonly Rule[]) => [...rules].sort((a, b) => b.priority - a.priority || byText(a.name, b.name));
 
-export const productsCsv = (products: readonly Product[]): string => toCsv([[...PRODUCT_COLUMNS], ...sortedProducts(products).map(productCells)]);
+export const productsCsv = (products: readonly Product[]): string => toCsv([columnsFor(products), ...sortedProducts(products).map((one) => productCells(one).slice(0, columnsFor(products).length))]);
 export const rulesCsv = (rules: readonly Rule[]): string => toCsv([[...RULE_COLUMNS], ...sortedRules(rules).map(ruleCells)]);
 
 // ------------------------------------------------------------------- applying
@@ -146,9 +152,10 @@ export function applyCatalogueChanges(start: CatalogueState, changes: readonly C
         throw thrown;
       }
     };
-    const productAt = (sku: string) => {
-      const at = state.products.findIndex((one) => one.sku === sku);
-      return at < 0 ? no(`there is no product ${sku}`) : at;
+    const productAt = (sku: string, currency?: string) => {
+      const found = state.products.flatMap((one, at) => (one.sku === sku && (currency === undefined || one.currency === currency) ? [at] : []));
+      if (found.length > 1) no(`${sku} has a price in ${found.map((at) => state.products[at]!.currency).join(", ")}; say which with "currency"`);
+      return found.length === 0 ? no(`there is no product ${sku}${currency === undefined ? "" : ` in ${currency}`}`) : found[0]!;
     };
     const ruleAt = (name: string) => {
       const found = state.rules.flatMap((one, at) => (one.name === name ? [at] : []));
@@ -172,18 +179,20 @@ export function applyCatalogueChanges(start: CatalogueState, changes: readonly C
     switch (change.action) {
       case "add_product": {
         const product = checked(() => readProductRow(change.product, "product"));
-        if (state.products.some((one) => one.sku === product.sku)) no(`the catalogue already has ${product.sku}; change it with update_product`);
+        // A second row for a SKU is a price in another currency: both rows must say which.
+        if (state.products.some((one) => one.sku === product.sku && (one.currency === null || product.currency === null || one.currency === product.currency))) no(`the catalogue already has ${product.sku}; change it with update_product`);
         putProduct(-1, product);
         break;
       }
       case "update_product": {
-        const at = productAt(change.sku);
+        const at = productAt(change.sku, change.currency);
         putProduct(at, checked(() => readProductRow(merged(rawOf(PRODUCT_COLUMNS, productCells(state.products[at]!)), change.set), `product ${change.sku}`)));
         break;
       }
       case "remove_product": {
-        const at = productAt(change.sku);
-        const naming = [...new Set(state.rules.filter((rule) => skusNamed(rule).includes(change.sku)).map((rule) => rule.name))].sort(byText);
+        const at = productAt(change.sku, change.currency);
+        const last = state.products.filter((one) => one.sku === change.sku).length === 1;
+        const naming = !last ? [] : [...new Set(state.rules.filter((rule) => skusNamed(rule).includes(change.sku)).map((rule) => rule.name))].sort(byText);
         if (naming.length > 0) no(`${change.sku} is named by the rule${naming.length > 1 ? "s" : ""} ${naming.join(", ")}; change or remove them first, or keep the product and set {"active": false} with update_product`);
         state.products.splice(at, 1);
         break;
@@ -209,7 +218,8 @@ export function applyCatalogueChanges(start: CatalogueState, changes: readonly C
           : rawOf(RULE_COLUMNS, ruleCells(current));
         // A limit's approver bands stay when only its percentage changes (and must still sit above it).
         const approvers = current?.config["approvers"];
-        const raw = { ...base, ...(change.skus === undefined ? {} : { skus: change.skus }), ...(change.families === undefined ? {} : { families: change.families }), config: { max_percent: change.max_percent, ...(approvers === undefined ? {} : { approvers }) } };
+        const when = current?.config["applies_when"];
+        const raw = { ...base, ...(change.skus === undefined ? {} : { skus: change.skus }), ...(change.families === undefined ? {} : { families: change.families }), config: { max_percent: change.max_percent, ...(approvers === undefined ? {} : { approvers }), ...(when === undefined ? {} : { applies_when: when }) } };
         putRule(found, checked(() => readRuleRow(raw, `rule ${change.name}`)));
         break;
       }

@@ -38,6 +38,8 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     "",
   );
   if (doc.source.format === "firecrawl_json") out.push("Text from OCR (a saved Firecrawl response): every value is flagged `ocr_source` and at most pattern confidence. Check each value against the scan before using it.", "");
+  if (doc.source.format === "ocr_json" || doc.source.format === "tesseract_tsv") out.push("Text from OCR run on this machine: every value is flagged `ocr_source` and at most pattern confidence. Check each value against the scan before using it.", "");
+  if (doc.source.format === "docling_json" || doc.source.format === "mineru_json") out.push(`Text as ${doc.source.format === "docling_json" ? "Docling" : "MinerU"} read it: every value is flagged \`converted_source\` and at most pattern confidence. Check each value against the original before using it.`, "");
   if (doc.pages_approximate === true) out.push("Page numbers are approximate: they come from the page breaks saved in the file, not from a fixed layout.", "");
   if (doc.status === "not_assessed") {
     out.push("Nothing was extracted. Every field below is \"not assessed\", not \"not found\".", "");
@@ -56,8 +58,19 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
         for (const m of f.matches) out.push(`| ${f.name} | ${cell(String(m.value), 60)} | ${m.page} | ${cell(m.text)} | ${m.confidence} | \`${m.rule}\` |`);
         continue;
       }
-      const why = f.flags === undefined ? "" : ` (${f.flags.map((x) => cell(x, 80)).join("; ")})`;
+      const why = f.flags === undefined ? "" : ` (${f.flags.map((x) => cell(x, 200)).join("; ")})`;
       out.push(`| ${f.name} | ${cell(valueText(f), 60)} | ${f.page ?? ""} | ${cell(f.text ?? "")} | ${f.confidence ?? ""}${why} | \`${f.rule ?? ""}\` |`);
+    }
+    out.push("");
+  }
+
+  const amended = found.filter((f) => f.amended !== undefined);
+  if (amended.length > 0) {
+    out.push("## Changed by an amendment", "", "The table above gives the original terms. Use the amended ones once you have confirmed the amendment is signed.", "");
+    out.push("| Field | Original | Amended | Effective | Amendment | Quoted text |", "|---|---|---|---|---|---|");
+    for (const f of amended) {
+      const a = f.amended;
+      if (a !== undefined) out.push(`| ${f.name} | ${cell(valueText(f), 60)} (page ${f.page}) | **${cell(a.display, 60)}** (page ${a.page}) | ${a.effective ?? "not stated"} | ${cell(a.amendment, 80)} | ${cell(a.text)} |`);
     }
     out.push("");
   }
@@ -72,11 +85,43 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     out.push("");
   }
 
+  for (const s of fields.price_schedules ?? []) {
+    const tiers = s.kind === "usage_tiers";
+    out.push(`## ${tiers ? "Usage tiers" : "Price schedule"} (page ${s.page})`, "", "Each row as the table states it; nothing here is worked out.", "");
+    out.push(`| ${tiers ? "Band" : "Period"} | Item | Quantity | Unit price | Amount | Page |`, "|---|---|---|---|---|---|");
+    const money = (amount: string | undefined, currency: string | undefined): string => (amount === undefined ? "" : `${currency ?? ""} ${amount}`.trim());
+    for (const r of s.rows) out.push(`| ${cell(r.label, 60)} | ${cell(r.item ?? "", 60)} | ${r.quantity ?? ""} | ${money(r.unit_price, r.currency)}${r.unit_price_unit === undefined ? "" : ` (${cell(r.unit_price_unit, 40)})`} | ${money(r.amount, r.currency)} | ${r.page} |`);
+    out.push("");
+    if (s.check?.matches === true) out.push(`The rows add up to ${s.check.currency} ${s.check.sum}, as ${s.check.stated_in} says.`, "");
+    for (const flag of s.flags ?? []) out.push(`- ${cell(flag, 300)}`);
+    if ((s.flags ?? []).length > 0) out.push("");
+  }
+
+  const { known, unclassified } = fields.terms;
+  if (known.length > 0) {
+    out.push("## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations", "", "Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.", "");
+    out.push("| Term | Can affect | Page | Figures | Quoted text | Settle |", "|---|---|---|---|---|---|");
+    for (const t of known) out.push(`| ${t.term} | ${t.affects.join(", ")} | ${t.page} | ${cell((t.figures ?? []).join("; "), 120)} | ${cell(t.text, 320)} | ${cell(t.ask, 240)} |`);
+    out.push("");
+  }
+  if (unclassified.length > 0) {
+    out.push("## Terms no rule knows (read each one)", "", "Commercial obligations, and everything under a special terms heading, that match no rule above. An effect guessed from the words is only a start.", "");
+    out.push("| Page | Section | May affect | Quoted text |", "|---|---|---|---|");
+    for (const t of unclassified) out.push(`| ${t.page} | ${cell(t.section ?? "", 60)} | ${t.may_affect.join(", ")} | ${cell(t.text, 400)} |`);
+    out.push("");
+  }
+  if (fields.terms.other.length > 0) out.push(`${fields.terms.other.length} other obligation${fields.terms.other.length === 1 ? "" : "s"} with no commercial wording: see \`terms.other\` in \`fields.json\`.`, "");
+
   const missing = fields.fields.filter((f) => f.status !== "found");
   out.push("## Not found or not assessed", "");
   if (missing.length === 0) out.push("Every field was found.", "");
   else {
     for (const f of missing) out.push(`- ${f.name}: ${f.status}${f.note !== undefined ? ` (${cell(f.note, 200)})` : ""}`);
+    out.push("");
+  }
+  if (fields.look_here.length > 0) {
+    out.push("## Where a missing or unclear value may be (read these before saying \"not found\")", "", "| May hold | Page | Section | Quoted text |", "|---|---|---|---|");
+    for (const l of fields.look_here) out.push(`| ${l.fields.join(", ")} | ${l.page} | ${cell(l.section ?? "", 60)} | ${cell(l.text, 300)} |`);
     out.push("");
   }
 

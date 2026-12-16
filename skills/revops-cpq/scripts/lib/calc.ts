@@ -1,6 +1,6 @@
 import type { Product, Quote, QuoteLine, Rule } from "./types.ts";
 import { date, decimal, InputError, integer } from "./check.ts";
-import { readCatalogue, readRules } from "./inputs.ts";
+import { productsIn, readCatalogue, readRules } from "./inputs.ts";
 import { priceQuote } from "./engine.ts";
 import { decimalText, formatMoney, minorDigits, parseDecimal, TOTAL_DIGITS } from "./money.ts";
 
@@ -31,7 +31,8 @@ export function calculate(options: CalcOptions): Record<string, unknown> {
   const startOn = options.startOn === undefined ? null : date(options.startOn, "--start-on");
   if (year > years) throw new InputError(`--year ${year} is past a ${termMonths}-month term (${years} year${years === 1 ? "" : "s"})`);
 
-  const catalogue = new Map<string, Product>(options.catalogue === undefined ? [] : readCatalogue(options.catalogue).products);
+  const read = options.catalogue === undefined ? null : readCatalogue(options.catalogue);
+  const catalogue = read === null ? new Map<string, Product>() : productsIn(read, currency);
   const rules: Rule[] = options.rules === undefined ? [] : readRules(options.rules).rules;
   const base: QuoteLine = options.sku === undefined
     ? { sku: "CALC", description: "Calculation", quantity, unit_price: decimal(options.unitPrice, "--unit-price", { min: 0n }) }
@@ -41,7 +42,7 @@ export function calculate(options: CalcOptions): Record<string, unknown> {
       template: "order_form", currency, term_months: termMonths, start_on: startOn, values: {}, customer: {}, special_terms: [], sections: null, approved: [], signatories: [],
       years: Array.from({ length: years }, (_, index) => ({ key: `year_${index + 1}`, label: `Year ${index + 1}`, lines: index === year - 1 ? [line] : [] })),
     };
-    const priced = priceQuote(quote, catalogue, rules);
+    const priced = priceQuote(quote, catalogue, rules, new Set(read?.price_books.keys() ?? []));
     if (priced.blockers.length > 0) throw new InputError(priced.blockers.join("; "), { warnings: priced.warnings });
     return { priced, lines: priced.years[year - 1]!.lines };
   };

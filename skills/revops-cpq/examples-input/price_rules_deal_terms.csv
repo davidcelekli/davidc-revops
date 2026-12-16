@@ -1,0 +1,11 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Add-ons need the platform,requires,,addons,0,true,,,"{""any_of"": [""PLAT-CORE""], ""reason"": ""add-ons run inside the platform""}"
+Seats in tens,quantity_rule,SEAT,,0,true,,,"{""min"": ""10"", ""multiple_of"": ""10""}"
+Seat volume GBP,volume_tier,SEAT,,0,true,,,"{""currency"": ""GBP"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""300""}, {""from"": ""150"", ""unit_price"": ""270""}]}"
+Seat volume USD,volume_tier,SEAT,,0,true,,,"{""currency"": ""USD"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""360""}, {""from"": ""150"", ""unit_price"": ""324""}]}"
+Spend ladder GBP,spend_discount,,,0,true,,,"{""currency"": ""GBP"", ""tiers"": [{""from"": ""40000"", ""discount_percent"": ""3""}, {""from"": ""60000"", ""discount_percent"": ""5""}]}"
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20"", ""approvers"": [{""up_to"": ""30"", ""approver"": ""VP Sales""}, {""up_to"": ""100"", ""approver"": ""CFO""}]}"
+No discount on monthly billing,discount_limit,,,0,true,,,"{""max_percent"": ""0"", ""applies_when"": {""billing_frequency"": [""monthly""]}}"
+Margin floor,margin_floor,,,0,true,,,"{""min_percent"": ""60"", ""approver"": ""CFO""}"
+Standard payment terms,payment_terms,,,0,true,,,"{""max_net_days"": 30, ""frequencies"": [""annual"", ""quarterly""], ""timing"": [""advance""], ""approver"": ""CFO""}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""5""}"

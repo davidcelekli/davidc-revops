@@ -1,0 +1,749 @@
+{
+  "format": "revops-cpq/priced-quote@1",
+  "status": "ready",
+  "quote": {
+    "template": "order_form",
+    "currency": "GBP",
+    "term_months": 18,
+    "start_on": "2027-01-01",
+    "years": [
+      {
+        "key": "year_1",
+        "label": "Year 1",
+        "lines": [
+          {
+            "sku": "PLAT-CORE",
+            "quantity": "1"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "100"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "50",
+            "starts_on": "2027-07-01"
+          },
+          {
+            "sku": "SSO",
+            "quantity": "1"
+          },
+          {
+            "sku": "ONBOARD",
+            "quantity": "1"
+          }
+        ]
+      },
+      {
+        "key": "year_2",
+        "label": "Year 2 (6 months)",
+        "lines": [
+          {
+            "sku": "PLAT-CORE",
+            "quantity": "1"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "150"
+          },
+          {
+            "sku": "SSO",
+            "quantity": "1"
+          }
+        ]
+      }
+    ],
+    "customer": {
+      "name": "Harbor Lane Analytics",
+      "billing_address": "12 Example Quay, Springfield",
+      "company_number": "HLA-00412",
+      "registered_address": "12 Example Quay, Springfield",
+      "tax_id": "EX-TAX-104412",
+      "phone": "555-0142",
+      "billing_contact": "Morgan Lee",
+      "billing_email": "accounts.harborlane@example.com",
+      "po_number": "PO-HLA-2027-07"
+    },
+    "values": {
+      "seller_name": "Example Software Ltd",
+      "seller_address": "1 Sample Street, Exampleton",
+      "order_number": "Q-2027-0107",
+      "offer_expires": "2026-12-31",
+      "agreement_date": "2026-11-02",
+      "use_case": "Operational reporting for the analytics team",
+      "permitted_users": "Up to 150 named users",
+      "entities_covered": "Harbor Lane Analytics only",
+      "data_region": "United Kingdom",
+      "payment_method": "Bank transfer",
+      "seller_legal_name": "Example Software Ltd",
+      "remittance_details": "Bank details are printed on each invoice"
+    },
+    "special_terms": [],
+    "sections": [
+      {
+        "kind": "header",
+        "name": "{{seller_name}}",
+        "lines": [
+          "{{seller_address}}"
+        ],
+        "reference": "Order form {{order_number}}"
+      },
+      {
+        "kind": "title",
+        "text": "Order Form"
+      },
+      {
+        "kind": "text",
+        "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+      },
+      {
+        "kind": "details",
+        "title": "Customer and order",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Customer (legal name)",
+            "value": "{{customer.name}}"
+          },
+          {
+            "label": "Company number",
+            "value": "{{customer.company_number}}"
+          },
+          {
+            "label": "Registered address",
+            "value": "{{customer.registered_address}}"
+          },
+          {
+            "label": "Tax ID / VAT number",
+            "value": "{{customer.tax_id}}"
+          },
+          {
+            "label": "Primary contact",
+            "value": "{{client.name}}"
+          },
+          {
+            "label": "Contact email",
+            "value": "{{client.email}}"
+          },
+          {
+            "label": "Contact title",
+            "value": "{{client.title}}"
+          },
+          {
+            "label": "Contact phone",
+            "value": "{{customer.phone}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Billing contact",
+            "value": "{{customer.billing_contact}}"
+          },
+          {
+            "label": "Billing email",
+            "value": "{{customer.billing_email}}"
+          },
+          {
+            "label": "Billing address",
+            "value": "{{customer.billing_address}}"
+          },
+          {
+            "label": "Purchase order number",
+            "value": "{{customer.po_number}}"
+          },
+          {
+            "label": "Order form number",
+            "value": "{{order_number}}"
+          },
+          {
+            "label": "Offer valid until",
+            "value": "{{offer_expires}}"
+          },
+          {
+            "label": "Currency",
+            "value": "{{currency}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Use case and scope",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Use case",
+            "value": "{{use_case}}"
+          },
+          {
+            "label": "Permitted users",
+            "value": "{{permitted_users}}"
+          },
+          {
+            "label": "Entities covered",
+            "value": "{{entities_covered}}"
+          },
+          {
+            "label": "Data location",
+            "value": "{{data_region}}"
+          }
+        ]
+      },
+      {
+        "kind": "services",
+        "title": "Services",
+        "intro": "Each service below is provided as described in the provider's service documentation in effect on the start date.",
+        "columns": [
+          "name",
+          "description"
+        ]
+      },
+      {
+        "kind": "details",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Start date",
+            "value": "{{start_on}}"
+          },
+          {
+            "label": "End date",
+            "value": "{{end_on}}"
+          },
+          {
+            "label": "Subscription term",
+            "value": "{{term}}"
+          },
+          {
+            "label": "Payment terms",
+            "value": "{{payment_terms}}"
+          }
+        ]
+      },
+      {
+        "kind": "pricing",
+        "key": "year_1",
+        "title": "Pricing",
+        "period": "Year 1",
+        "currency": "USD",
+        "columns": [
+          "sku",
+          "description",
+          "quantity",
+          "unit_price",
+          "discount",
+          "total"
+        ],
+        "items": [],
+        "show_list_total": true,
+        "show_discount_total": true
+      },
+      {
+        "kind": "details",
+        "title": "Payment",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Billing frequency",
+            "value": "{{billing_frequency}}"
+          },
+          {
+            "label": "Payment method",
+            "value": "{{payment_method}}"
+          },
+          {
+            "label": "Invoices sent to",
+            "value": "{{customer.billing_email}}"
+          },
+          {
+            "label": "Pay to",
+            "value": "{{seller_legal_name}}"
+          },
+          {
+            "label": "Remittance details",
+            "value": "{{remittance_details}}"
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Commercial terms",
+        "numbered": true,
+        "clauses": [
+          {
+            "heading": "Invoicing and payment",
+            "text": "The provider invoices at the billing frequency above, by email to the billing contact. Invoices are due under the payment terms above, in the currency above, by the payment method above. A purchase order number, where given, is quoted on each invoice; a missing purchase order does not delay payment."
+          },
+          {
+            "heading": "Taxes",
+            "text": "Fees exclude sales, use, value added and similar taxes. The customer pays those taxes, except taxes on the provider's income. Where the customer must withhold tax, it pays the amount needed so the provider receives the full fee, unless it gives a valid exemption certificate."
+          },
+          {
+            "heading": "Late payment",
+            "text": "If an undisputed invoice is more than thirty days overdue, the provider may, after written notice, charge interest at the lower of one percent a month or the highest rate the law allows, and may suspend the services until it is paid. The customer raises any dispute in good faith before the due date and pays the undisputed part."
+          },
+          {
+            "heading": "Payment details",
+            "text": "The provider's bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone."
+          },
+          {
+            "heading": "Renewal",
+            "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any."
+          },
+          {
+            "heading": "Additional purchases",
+            "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Terms of service",
+        "numbered": true,
+        "clauses": [
+          {
+            "heading": "Use of the services",
+            "text": "The customer may use the services during the term, for its internal business purposes and the use case above, by the permitted users and entities above."
+          },
+          {
+            "heading": "Acceptable use",
+            "text": "The customer will not resell or sublicense the services, reverse engineer them, use them to build a competing service, or use them to break the law or the rights of others. The provider may suspend use that does, after notice where it can give it."
+          },
+          {
+            "heading": "Support and service levels",
+            "text": "Support and service levels are those in the provider's support policy in effect on the start date, unless the special terms say otherwise."
+          },
+          {
+            "heading": "Customer data",
+            "text": "The customer owns the data it puts into the services and is responsible for having the rights to it. The provider uses it only to provide the services, keeps it in the data location above where the services allow, and processes personal data under the data processing addendum the parties sign."
+          },
+          {
+            "heading": "Confidentiality",
+            "text": "Each party keeps the other's confidential information, including this order form's pricing, secret and uses it only to perform this order form."
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Agreement",
+        "numbered": false,
+        "clauses": [
+          {
+            "text": "This order form is governed by the agreement between the customer and the provider dated {{agreement_date}} (the \"Agreement\"). Terms not defined here have the meaning given in the Agreement. If this order form and the Agreement conflict, this order form governs for the services listed above."
+          },
+          {
+            "text": "This order form replaces any earlier proposal, quote or purchase order for the same services. Pre-printed terms on a purchase order have no effect."
+          }
+        ]
+      },
+      {
+        "kind": "signatures",
+        "title": "Signatures",
+        "intro": "By signing, each party agrees to this order form as of the start date above.",
+        "parties": [
+          {
+            "role": "client",
+            "label": "{{customer.name}}",
+            "lines": [
+              "name",
+              "title",
+              "email",
+              "signature",
+              "date"
+            ]
+          },
+          {
+            "role": "provider",
+            "label": "{{seller_name}}",
+            "lines": [
+              "name",
+              "title",
+              "email",
+              "signature",
+              "date"
+            ]
+          }
+        ]
+      }
+    ],
+    "approved": [
+      {
+        "year": "Year 1",
+        "sku": "margin:ONBOARD",
+        "discount_percent": "30",
+        "by": "Marta Finch",
+        "role": "CFO",
+        "at": "2026-12-08",
+        "expires_on": "2027-01-31",
+        "quote_hash": "3f6e67bb3681de76d170076412cb678c28d85a64a8a07a97604ed8e621b23593"
+      },
+      {
+        "year": "all",
+        "sku": "payment_terms:quarterly-advance-net45",
+        "discount_percent": "0",
+        "by": "Marta Finch",
+        "role": "CFO",
+        "at": "2026-12-08",
+        "expires_on": "2027-01-31",
+        "quote_hash": "3f6e67bb3681de76d170076412cb678c28d85a64a8a07a97604ed8e621b23593"
+      }
+    ],
+    "signatories": [
+      {
+        "role": "client",
+        "name": "Dana Rivers",
+        "email": "dana.rivers@example.com",
+        "title": "Head of Operations"
+      },
+      {
+        "role": "provider",
+        "name": "Sam Okafor",
+        "email": "sam.okafor@example.org",
+        "title": "VP Sales"
+      }
+    ],
+    "name": "Order form: Harbor Lane Analytics, 18-month ramp",
+    "billing": {
+      "frequency": "quarterly",
+      "timing": "advance",
+      "net_days": 45
+    },
+    "proration": "monthly"
+  },
+  "template": {
+    "slug": "order_form",
+    "name": "Order form",
+    "roles": [
+      {
+        "slug": "client",
+        "name": "Customer",
+        "kind": "signer",
+        "step": 1
+      },
+      {
+        "slug": "provider",
+        "name": "Provider",
+        "kind": "signer",
+        "step": 2
+      }
+    ],
+    "starter": "order_form",
+    "file": null,
+    "sha256": "59570eaf34ec7706f221fa9424475082e84b04fd72692dcca36ff47934c26739"
+  },
+  "priced": {
+    "years": [
+      {
+        "key": "year_1",
+        "label": "Year 1",
+        "months": 12,
+        "lines": [
+          {
+            "line": {
+              "sku": "PLAT-CORE",
+              "description": "Core platform",
+              "quantity": "1",
+              "unit_price": "20000",
+              "discount_percent": "5"
+            },
+            "list_minor": "2000000",
+            "gross": "£20,000.00",
+            "discount_minor": "100000",
+            "discount": "£1,000.00",
+            "total_minor": "1900000",
+            "total": "£19,000.00"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat",
+              "quantity": "100",
+              "unit_price": "300",
+              "discount_percent": "5"
+            },
+            "list_minor": "3000000",
+            "gross": "£30,000.00",
+            "discount_minor": "150000",
+            "discount": "£1,500.00",
+            "total_minor": "2850000",
+            "total": "£28,500.00"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat (from 2027-07-01)",
+              "quantity": "50",
+              "unit_price": "135",
+              "discount_percent": "5"
+            },
+            "list_minor": "675000",
+            "gross": "£6,750.00",
+            "discount_minor": "33750",
+            "discount": "£337.50",
+            "total_minor": "641250",
+            "total": "£6,412.50",
+            "starts_on": "2027-07-01"
+          },
+          {
+            "line": {
+              "sku": "SSO",
+              "description": "Single sign-on add-on",
+              "quantity": "1",
+              "unit_price": "4000",
+              "discount_percent": "5"
+            },
+            "list_minor": "400000",
+            "gross": "£4,000.00",
+            "discount_minor": "20000",
+            "discount": "£200.00",
+            "total_minor": "380000",
+            "total": "£3,800.00"
+          },
+          {
+            "line": {
+              "sku": "ONBOARD",
+              "description": "Onboarding",
+              "quantity": "1",
+              "unit_price": "5000",
+              "one_time": true
+            },
+            "list_minor": "500000",
+            "gross": "£5,000.00",
+            "discount_minor": "0",
+            "discount": "£0.00",
+            "total_minor": "500000",
+            "total": "£5,000.00"
+          }
+        ],
+        "notes": [
+          "PLAT-CORE: spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)",
+          "SEAT: volume tier from 1 (Seat volume GBP); spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)",
+          "SEAT: volume tier from 150 (Seat volume GBP), reached with 150 in all; priced for 6 of 12 months, from 2027-07-01; spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)",
+          "SSO: spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)"
+        ],
+        "net": "£62,712.50",
+        "net_minor": "6271250"
+      },
+      {
+        "key": "year_2",
+        "label": "Year 2 (6 months)",
+        "months": 6,
+        "lines": [
+          {
+            "line": {
+              "sku": "PLAT-CORE",
+              "description": "Core platform",
+              "quantity": "1",
+              "unit_price": "10500",
+              "discount_percent": "5"
+            },
+            "list_minor": "1050000",
+            "gross": "£10,500.00",
+            "discount_minor": "52500",
+            "discount": "£525.00",
+            "total_minor": "997500",
+            "total": "£9,975.00"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat",
+              "quantity": "150",
+              "unit_price": "141.75",
+              "discount_percent": "5"
+            },
+            "list_minor": "2126250",
+            "gross": "£21,262.50",
+            "discount_minor": "106312",
+            "discount": "£1,063.12",
+            "total_minor": "2019938",
+            "total": "£20,199.38"
+          },
+          {
+            "line": {
+              "sku": "SSO",
+              "description": "Single sign-on add-on",
+              "quantity": "1",
+              "unit_price": "2100",
+              "discount_percent": "5"
+            },
+            "list_minor": "210000",
+            "gross": "£2,100.00",
+            "discount_minor": "10500",
+            "discount": "£105.00",
+            "total_minor": "199500",
+            "total": "£1,995.00"
+          }
+        ],
+        "notes": [
+          "PLAT-CORE: 5% a year uplift (Yearly uplift); priced for 6 of 12 months; spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)",
+          "SEAT: volume tier from 150 (Seat volume GBP); 5% a year uplift (Yearly uplift); priced for 6 of 12 months; spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)",
+          "SSO: 5% a year uplift (Yearly uplift); priced for 6 of 12 months; spend of 69,000 GBP a year at list, tier from 60,000 (Spend ladder GBP)"
+        ],
+        "net": "£32,169.38",
+        "net_minor": "3216938"
+      }
+    ],
+    "warnings": [],
+    "blockers": [],
+    "approvals": [
+      {
+        "year": "Year 1",
+        "sku": "margin:ONBOARD",
+        "discount_percent": "30",
+        "shown_percent": "30.00",
+        "max_percent": "60",
+        "rule": "Margin floor",
+        "basis": "margin",
+        "approver": "CFO",
+        "note": "the margin is 30.00%"
+      },
+      {
+        "year": "all",
+        "sku": "payment_terms:quarterly-advance-net45",
+        "discount_percent": "0",
+        "shown_percent": "0.00",
+        "max_percent": "0",
+        "rule": "Standard payment terms",
+        "basis": "payment_terms",
+        "approver": "CFO",
+        "note": "Net 45 is past the standard Net 30"
+      }
+    ],
+    "skipped_rules": [
+      {
+        "name": "Seat volume USD",
+        "kind": "volume_tier",
+        "reason": "is for USD, and the quote is in GBP"
+      },
+      {
+        "name": "No discount on monthly billing",
+        "kind": "discount_limit",
+        "reason": "its applies_when does not match this quote"
+      }
+    ],
+    "totals": {
+      "list": "£94,612.50",
+      "list_minor": "9461250",
+      "discount": "£4,730.62",
+      "discount_minor": "473062",
+      "one_time": "£5,000.00",
+      "one_time_minor": "500000",
+      "net": "£94,881.88",
+      "net_minor": "9488188",
+      "tcv": "£94,881.88",
+      "tcv_minor": "9488188",
+      "acv": "£59,921.25",
+      "acv_minor": "5992125",
+      "catalogue_list": "£96,000.00",
+      "catalogue_list_minor": "9600000",
+      "effective_discount_percent": "6.37"
+    },
+    "margin": {
+      "net": "£94,881.88",
+      "net_minor": "9488188",
+      "cost": "£22,625.00",
+      "cost_minor": "2262500",
+      "margin_percent": "76.15",
+      "lines_without_cost": []
+    }
+  },
+  "services": [
+    {
+      "sku": "PLAT-CORE",
+      "name": "Core platform",
+      "description": "Workspace with standard reporting",
+      "unit": "year",
+      "billing": "recurring"
+    },
+    {
+      "sku": "SEAT",
+      "name": "User seat",
+      "description": "One named user for a year",
+      "unit": "user",
+      "billing": "recurring"
+    },
+    {
+      "sku": "SSO",
+      "name": "Single sign-on add-on",
+      "description": "SAML single sign-on and SCIM",
+      "unit": "year",
+      "billing": "recurring"
+    },
+    {
+      "sku": "ONBOARD",
+      "name": "Onboarding",
+      "description": "Guided setup over six weeks",
+      "unit": "project",
+      "billing": "one_time"
+    }
+  ],
+  "approvals_pending": [],
+  "missing_values": [],
+  "problems": [],
+  "rules_not_read": [],
+  "changes_applied": 0,
+  "quote_hash": "3f6e67bb3681de76d170076412cb678c28d85a64a8a07a97604ed8e621b23593",
+  "approvals_refused": [],
+  "lint_warnings": [],
+  "lint_scope": "all",
+  "invoice_schedule": [
+    {
+      "number": 1,
+      "invoice_on": "2027-01-01",
+      "due_on": "2027-02-15",
+      "covers_from": "2027-01-01",
+      "covers_to": "2027-03-31",
+      "amount": "£17,825.00",
+      "amount_minor": "1782500"
+    },
+    {
+      "number": 2,
+      "invoice_on": "2027-04-01",
+      "due_on": "2027-05-16",
+      "covers_from": "2027-04-01",
+      "covers_to": "2027-06-30",
+      "amount": "£12,825.00",
+      "amount_minor": "1282500"
+    },
+    {
+      "number": 3,
+      "invoice_on": "2027-07-01",
+      "due_on": "2027-08-15",
+      "covers_from": "2027-07-01",
+      "covers_to": "2027-09-30",
+      "amount": "£16,031.25",
+      "amount_minor": "1603125"
+    },
+    {
+      "number": 4,
+      "invoice_on": "2027-10-01",
+      "due_on": "2027-11-15",
+      "covers_from": "2027-10-01",
+      "covers_to": "2027-12-31",
+      "amount": "£16,031.25",
+      "amount_minor": "1603125"
+    },
+    {
+      "number": 5,
+      "invoice_on": "2028-01-01",
+      "due_on": "2028-02-15",
+      "covers_from": "2028-01-01",
+      "covers_to": "2028-03-31",
+      "amount": "£16,084.69",
+      "amount_minor": "1608469"
+    },
+    {
+      "number": 6,
+      "invoice_on": "2028-04-01",
+      "due_on": "2028-05-16",
+      "covers_from": "2028-04-01",
+      "covers_to": "2028-06-30",
+      "amount": "£16,084.69",
+      "amount_minor": "1608469"
+    }
+  ]
+}

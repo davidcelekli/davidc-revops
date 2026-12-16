@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-renewals skill. Every company, person and number is invented.
+"""Generate simulated sample data for the revops-renewals skill. Every company, person and number is invented.
 
 Writes ONLY sample-data/renewals/:
   contracts.csv          one row per contract: dates, term, auto-renew, notice, annual value, uplift cap, renewal quote
@@ -7,7 +7,7 @@ Writes ONLY sample-data/renewals/:
   health_signals.csv     monthly snapshots per account: logins, seats, open tickets, NPS, days late
   contacts.csv           champions, sponsors and other contacts with last activity and whether they left
   usage.csv              monthly metered usage (in dollars of commitment) for the usage-priced accounts
-  doc_extract/<doc>/fields.json   made-up documents in the shape revops-contract-extract writes
+  doc_extract/<doc>/fields.json   simulated documents in the shape revops-contract-extract writes
   health_matrix/         a second, separate book for the health matrix (its own random seed): a usage-priced API
                          company with profile.json, contracts, movements, wide and long signals, usage, opportunities
 
@@ -203,7 +203,7 @@ def fields_doc(doc, customer, fields, derived=()):
                         "display": str(g["value"]), **g})
         else:
             out.append({"name": n, "type": "text", "status": "not found", "candidates": 0})
-    return {"schema_version": 1, "document": {"name": doc, "sha256": "made-up sample"},
+    return {"schema_version": 1, "document": {"name": doc, "sha256": "simulated sample"},
             "schema_source": "templates/fields.json", "fields": out, "derived": list(derived), "derived_skipped": [],
             "date_order": "ambiguous", "ignored_on_instruction_like_lines": 0, "deleted_values": [],
             "summary": {"found": len(given), "not_found": len(names) - len(given), "not_assessed": 0, "weak": 0,

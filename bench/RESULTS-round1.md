@@ -114,7 +114,7 @@ A review of the first benchmark found the checks too shallow. Deal-journeys' sta
 
 ## The synthetic data
 
-Each of the 26 fictional companies has:
+Each of the 26 simulated companies has:
 - a backstory, departments and an org chart;
 - reps who are hired, ramp up and leave;
 - a customer profile;

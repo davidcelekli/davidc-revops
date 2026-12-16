@@ -18,7 +18,7 @@ import { catalogueEdit } from "./lib/catalogue_edit.ts";
 const INPUT = join(SKILL_DIR, "examples-input");
 const input = (name: string) => join(INPUT, name);
 
-interface Example { name: string; quote: string; changes?: string; signers: { role: string; name: string; email: string; now: string }[] }
+interface Example { name: string; quote: string; catalogue?: string; rules?: string; changes?: string; signers: { role: string; name: string; email: string; now: string }[] }
 const PROVIDER = { role: "provider", name: "Sam Okafor", email: "sam.okafor@example.org" };
 export const EXAMPLES: Example[] = [
   { name: "annual", quote: "quote_annual.json", signers: [{ role: "client", name: "Dana Rivers", email: "dana.rivers@example.com", now: "2026-12-02T09:00:00Z" }, { ...PROVIDER, now: "2026-12-03T15:30:00Z" }] },
@@ -26,6 +26,7 @@ export const EXAMPLES: Example[] = [
   { name: "over_limit", quote: "quote_over_limit.json", signers: [] },
   { name: "upgrade", quote: "quote_upgrade.json", signers: [{ role: "client", name: "Dana Rivers", email: "dana.rivers@example.com", now: "2027-04-20T14:00:00Z" }, { ...PROVIDER, now: "2027-04-21T10:15:00Z" }] },
   { name: "target_total", quote: "quote_target_total.json", signers: [{ role: "client", name: "Dana Rivers", email: "dana.rivers@example.com", now: "2026-12-04T09:30:00Z" }, { ...PROVIDER, now: "2026-12-04T16:00:00Z" }] },
+  { name: "ramp", quote: "quote_ramp.json", catalogue: "products_price_books.csv", rules: "price_rules_deal_terms.csv", signers: [{ role: "client", name: "Dana Rivers", email: "dana.rivers@example.com", now: "2026-12-10T10:00:00Z" }, { ...PROVIDER, now: "2026-12-10T15:00:00Z" }] },
 ];
 
 /** A command's result without the absolute output path it echoes. */
@@ -41,7 +42,7 @@ export function makeExamples(out: string): Record<string, unknown> {
   index["catalogue"] = { folder: "catalogue", findings: check["findings"], files: check["files"] };
   for (const example of EXAMPLES) {
     const base = join(out, example.name);
-    const priced = price({ catalogue: input("products.csv"), rules: input("price_rules.csv"), quote: input(example.quote), ...(example.changes === undefined ? {} : { changes: input(example.changes) }), out: join(base, "quote") });
+    const priced = price({ catalogue: input(example.catalogue ?? "products.csv"), rules: input(example.rules ?? "price_rules.csv"), quote: input(example.quote), ...(example.changes === undefined ? {} : { changes: input(example.changes) }), out: join(base, "quote") });
     const entry: Record<string, unknown> = { quote: { folder: `${example.name}/quote`, status: priced["status"], tcv: priced["tcv"], acv: priced["acv"] } };
     try {
       const doc = makeDocument({ quote: join(base, "quote", "priced_quote.json"), out: join(base, "document") });

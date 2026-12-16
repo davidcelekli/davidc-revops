@@ -4,7 +4,7 @@ import type { Product, Quote, Rule } from "./lib/types.ts";
 import { expandPackage, graduatedBands, pendingApprovals, priceQuote } from "./lib/engine.ts";
 import { decimalText, ONE, parseDecimal, priceLines } from "./lib/money.ts";
 
-/** The price engine alone: every rule kind, with made-up products. Expected amounts are worked by hand. */
+/** The price engine alone: every rule kind, with simulated products. Expected amounts are worked by hand. */
 
 const product = (sku: string, name: string, list_price: string | null, family: string | null = "platform", billing = "recurring"): Product =>
   ({ sku, name, family, description: "", list_price, unit: "unit", billing, active: true, currency: null });

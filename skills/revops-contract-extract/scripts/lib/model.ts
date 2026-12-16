@@ -131,7 +131,7 @@ export interface Suspicious {
 export interface DocumentJson {
   schema_version: number;
   tool: string;
-  source: { name: string; format: "pdf" | "text" | "markdown" | "html" | "docx" | "firecrawl_json"; bytes: number; sha256: string };
+  source: { name: string; format: "pdf" | "text" | "markdown" | "html" | "docx" | "firecrawl_json" | "ocr_json" | "tesseract_tsv" | "docling_json" | "mineru_json"; bytes: number; sha256: string };
   status: "ok" | "partial" | "not_assessed";
   not_assessed_reason?: string;
   title: string;

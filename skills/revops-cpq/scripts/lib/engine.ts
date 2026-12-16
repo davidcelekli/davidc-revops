@@ -1,13 +1,18 @@
 import { createHash } from "node:crypto";
 import type { PriceLine, Product, Quote, QuoteLine, Rule, RuleKind, SpecialTerm } from "./types.ts";
+import { billingId, billingProblems, outsidePolicy } from "./billing.ts";
+import { checkConfiguration, conditionHolds, quantitiesOf, spendTier } from "./configuration.ts";
+import { addMonths, daysInclusive, monthlyAnniversary, yearDates } from "./dates.ts";
 import { decimalText, divideRounded, formatMoney, formatQuantity, HUNDRED, lineAmount, minorDigits, ONE, parseDecimal, percentOf, priceLines, roundTo, TOTAL_DIGITS, times, WHOLE_DIGITS } from "./money.ts";
 
 /**
  * The price engine: a quote's lines, the catalogue and the pricing rules in; each year's priced lines out, with why
  * each price is what it is, what the catalogue or rules warn about, which discounts need approval, and what blocks the
  * quote. Pure: the same inputs always price the same. Order per line (references/method.md): product, base price
- * (agreed, list, volume tier or graduated bands), yearly uplift, automatic discounts (tier, term, bundle, package; an
- * agreed discount replaces them; capped at 100%), the discount limit (net against catalogue list), then an upgrade credit.
+ * (agreed, list, volume tier or graduated bands), yearly uplift, the part of the year it covers (proration), automatic
+ * discounts (tier, term, bundle, package, spend; an agreed discount replaces them; capped at 100%), the discount limit
+ * (net against catalogue list), the margin floor, then an upgrade credit. Before the lines of a year, the
+ * configuration rules (configuration.ts); after them all, the special terms and the payment terms.
  */
 
 const dec = (text: string | undefined | null): bigint | null => (text === undefined || text === null ? null : parseDecimal(text));
@@ -18,7 +23,7 @@ const min = (a: bigint, b: bigint) => (a < b ? a : b);
 const max = (a: bigint, b: bigint) => (a > b ? a : b);
 
 /** `list_minor`/`gross`: quantity × unit price; `discount_minor`/`discount`: what the discount takes off; `total`: the net. */
-export interface LineOut { line: PriceLine; list_minor: string; gross: string; discount_minor: string; discount: string; total_minor: string; total: string }
+export interface LineOut { line: PriceLine; list_minor: string; gross: string; discount_minor: string; discount: string; total_minor: string; total: string; /** Its first day, when it starts inside the year. */ starts_on?: string }
 export interface PricedYear { key: string; label: string; period: string | undefined; months: number; lines: LineOut[]; notes: string[]; net: string; net_minor: string }
 /**
  * `basis`: "discount" when the percentage on the line is what is over the limit, "net_vs_list" when the line's net is
@@ -28,10 +33,10 @@ export interface PricedYear { key: string; label: string; period: string | undef
  */
 export interface Approval {
   year: string; sku: string; discount_percent: string; shown_percent: string; max_percent: string; rule: string;
-  basis: "discount" | "net_vs_list" | "special_term" | "custom_line";
+  basis: "discount" | "net_vs_list" | "special_term" | "custom_line" | "margin" | "payment_terms";
   /** Who must approve: the limit's approver band for a discount (ranked, see approvals.ts), or the desk for a term or custom line. */
   approver?: string;
-  /** For a special term: its heading or the start of its text, for people to read. */
+  /** For a special term: its heading or the start of its text; for margin or payment terms, what is off. For people to read. */
   note?: string;
 }
 
@@ -45,6 +50,14 @@ function approverFor(rule: Rule, measured: bigint): string | undefined {
   const bands = rule.config["approvers"] as { up_to: string; approver: string }[] | undefined;
   return bands?.find((band) => measured <= (parseDecimal(band.up_to) ?? HUNDRED))?.approver;
 }
+export const PAYMENT_TERMS_APPROVER = "finance";
+/**
+ * An approval's SKU for a line under its margin floor. It names the shortfall in points (`discount_percent`), so a
+ * changed price or cost waits again. Internal: these never go into the signing audit or the certificate.
+ */
+export const MARGIN_PREFIX = "margin:";
+/** Over the lines with a known cost: what they bring in and what they cost. Internal, never on a document. */
+export interface Margin { net: string; net_minor: string; cost: string; cost_minor: string; margin_percent: string | null; lines_without_cost: string[] }
 export interface SkippedRule { name: string; kind: string; reason: string }
 export interface Totals {
   list: string; list_minor: string; discount: string; discount_minor: string; one_time: string; one_time_minor: string;
@@ -52,7 +65,7 @@ export interface Totals {
   catalogue_list: string; catalogue_list_minor: string; effective_discount_percent: string | null;
 }
 /** `blockers`: what makes the quote wrong to send (status "problems"); `warnings` are for a person to read. */
-export interface Priced { years: PricedYear[]; warnings: string[]; blockers: string[]; approvals: Approval[]; skipped_rules: SkippedRule[]; totals: Totals }
+export interface Priced { years: PricedYear[]; warnings: string[]; blockers: string[]; approvals: Approval[]; skipped_rules: SkippedRule[]; totals: Totals; margin?: Margin }
 
 /** Rules in force on the quote's start date; the rest with why they are skipped. */
 export function rulesInForce(rules: readonly Rule[], startOn: string | null): { rules: Rule[]; skipped: SkippedRule[] } {
@@ -157,13 +170,49 @@ export function graduatedBands(tiers: readonly Tier[], quantity: bigint, fallbac
   return { bands, below: lowest > ONE && quantity > 0n ? min(quantity, lowest - ONE) : null };
 }
 
-/** Price a quote. Lines that cannot be priced are left out and said, as blockers. */
-export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>, allRules: readonly Rule[]): Priced {
-  const { rules: inForce, skipped } = rulesInForce(allRules, quote.start_on);
+/** The part of a full year a line covers, as a fraction, and how to say it. */
+interface Share { num: bigint; den: bigint; say: string }
+
+/** The share of a year a line from `from` covers, or why it cannot be worked out. */
+function shareOf(quote: Quote, index: number, months: number, startsOn: string | undefined): Share | { problem: string } {
+  if (startsOn === undefined && quote.proration === "monthly") return { num: BigInt(months), den: 12n, say: `${months} of 12 months` };
+  const span = yearDates(quote.start_on, index, months);
+  if (span === null) return { problem: "the quote needs a start_on to price part of a year" };
+  const from = startsOn ?? span.from;
+  if (from < span.from || from > span.to) return { problem: `starts on ${from}, outside its contract year (${span.from} to ${span.to})` };
+  if (quote.proration === "monthly") {
+    const at = Array.from({ length: months }, (_, month) => month).find((month) => monthlyAnniversary(span.from, month) === from);
+    if (at === undefined) return { problem: `starts on ${from}, which is not the first day of a month of the contract; start it on one, or set proration to daily` };
+    return { num: BigInt(months - at), den: 12n, say: `${months - at} of 12 months` };
+  }
+  const days = daysInclusive(from, span.to);
+  const whole = daysInclusive(span.from, addMonths(span.from, 12)) - 1;
+  return { num: BigInt(days), den: BigInt(whole), say: `${days} of ${whole} days` };
+}
+
+/**
+ * Price a quote. Lines that cannot be priced are left out and said, as blockers. `priceBooks`: the SKUs with a price
+ * per currency; one with no price in the quote's currency is a blocker, where a single price is only warned about.
+ */
+export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>, allRules: readonly Rule[], priceBooks: ReadonlySet<string> = new Set()): Priced {
+  const { rules: started, skipped } = rulesInForce(allRules, quote.start_on);
+  const inForce = started.filter((rule) => {
+    const skip = (reason: string) => {
+      skipped.push({ name: rule.name, kind: rule.kind, reason });
+      return false;
+    };
+    const ruleCurrency = rule.config["currency"] as string | undefined;
+    if (ruleCurrency !== undefined && ruleCurrency !== quote.currency) return skip(`is for ${ruleCurrency}, and the quote is in ${quote.currency}`);
+    const holds = conditionHolds(rule, quote);
+    if (holds === false) return skip("its applies_when does not match this quote");
+    // A limit that cannot be ruled out applies; a discount that cannot be confirmed is not given.
+    if (holds === null && rule.kind !== "discount_limit") return skip("its applies_when needs something the quote does not say (billing terms or a customer value), so it is not given");
+    return true;
+  });
   const rules = [...inForce].sort(byPriority);
   const of = (kind: RuleKind) => rules.filter((rule) => rule.kind === kind);
   const warnings: string[] = [];
-  const blockers: string[] = [...shapeBlockers(quote)];
+  const blockers: string[] = [...shapeBlockers(quote), ...billingProblems(quote)];
   const approvals: Approval[] = [];
   const currency = quote.currency;
   // An uplifted unit price is rounded to two decimals more than the currency's minor unit, or than the price it
@@ -175,13 +224,16 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
   let catalogueList = 0n;
   let recurringNet = 0n;
   const currencyWarned = new Set<string>();
+  // Lines measured against what they cost, when a margin floor is in force or the catalogue gives a cost.
+  const measured = { net: 0n, cost: 0n, without: new Set<string>() };
 
   const years = quote.years.map((year, index): PricedYear => {
     const months = monthsOf(quote.term_months, index);
     const notes: string[] = [];
     const out: PriceLine[] = [];
     const reference: bigint[] = [];
-    const push = (line: PriceLine, listReference: bigint) => {
+    const starts: (string | undefined)[] = [];
+    const push = (line: PriceLine, listReference: bigint, startsOn?: string) => {
       // Every line the engine makes must read back as a price: one past the limit (a huge credit) is refused, never zero.
       if (parseDecimal(line.unit_price) === null) {
         blockers.push(`${year.label}: ${line.sku ?? line.description}: a unit price of ${line.unit_price} is past the ${WHOLE_DIGITS} digits a price may have; split the line or give it an agreed unit_price`);
@@ -189,11 +241,22 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       }
       out.push(line);
       reference.push(listReference);
+      starts.push(startsOn);
     };
     // A bundle unlocks only when every one of its products is bought on the year (quantity above zero).
     const onYear = new Set(year.lines.filter((line) => (dec(line.quantity) ?? 0n) > 0n).map((line) => line.sku));
     const bundles = of("bundle").filter((rule) => (rule.config["skus"] as string[]).every((sku) => onYear.has(sku)));
     for (const bundle of bundles) notes.push(`${bundle.name}: all of ${(bundle.config["skus"] as string[]).join(", ")} are on ${year.label}`);
+    const free = bundles.flatMap((rule) => ((rule.config["includes"] as { sku: string }[] | undefined) ?? []).map((one) => one.sku));
+    const configured = checkConfiguration(year, quote.owned_skus ?? [], free, rules, catalogue);
+    blockers.push(...configured.blockers);
+    warnings.push(...configured.warnings);
+    const spend = new Map(of("spend_discount").map((rule) => {
+      // Its thresholds are in some currency: with a price per currency, the rule has to say which, or it is not given.
+      const book = rule.config["currency"] === undefined ? year.lines.find((line) => priceBooks.has(line.sku) && appliesTo(rule, catalogue.get(line.sku), line.sku)) : undefined;
+      if (book !== undefined) warnings.push(`${year.label}: ${rule.name} gives spend tiers without a currency, and ${book.sku} has a price per currency, so it is not given; add "currency" to the rule`);
+      return [rule, book === undefined ? spendTier(rule, year, catalogue, appliesTo) : null] as const;
+    }));
 
     const priceOne = (line: QuoteLine) => {
       const product = catalogue.get(line.sku);
@@ -205,7 +268,9 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       if (product !== undefined && !product.active) warnings.push(`${year.label}: ${line.sku} is not an active product`);
       if (product?.currency != null && product.currency !== currency && !currencyWarned.has(line.sku)) {
         currencyWarned.add(line.sku);
-        warnings.push(`${line.sku} has a ${product.currency} list price and the quote is in ${currency}; the number is used as is, not converted`);
+        if (priceBooks.has(line.sku)) {
+          blockers.push(`${line.sku} has no list price in ${currency}; add a row for it to the catalogue, or quote in a currency it has`);
+        } else warnings.push(`${line.sku} has a ${product.currency} list price and the quote is in ${currency}; the number is used as is, not converted`);
       }
       if (line.total !== undefined && line.discount_percent !== undefined) {
         blockers.push(`${year.label}: ${line.sku} has both total and discount_percent; give one`);
@@ -234,27 +299,50 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       }
       const oneTime = line.one_time === true || product?.billing === "one_time";
       const recurring = !oneTime && product?.billing !== "usage";
-      if (recurring && months < 12 && manualPrice === null && product !== undefined) {
+      // The part of a year this line covers, when the quote says how to price one. An agreed price is for that part already.
+      let share: Share | null = null;
+      if (line.starts_on !== undefined || (recurring && months < 12 && quote.proration !== undefined)) {
+        if (recurring && quote.proration === undefined) {
+          blockers.push(`${year.label}: ${line.sku} starts on ${line.starts_on}, and the quote does not say how to price part of a year; set proration to monthly or daily`);
+          return;
+        }
+        // A one-time or usage line takes its start date for billing only; its price is not for a period.
+        const found = shareOf(recurring ? quote : { ...quote, proration: "daily" }, index, months, line.starts_on);
+        if ("problem" in found) {
+          blockers.push(`${year.label}: ${line.sku} ${found.problem}`);
+          return;
+        }
+        if (recurring && found.num !== found.den) share = found;
+      } else if (recurring && months < 12 && manualPrice === null && product !== undefined) {
         blockers.push(`${year.label} covers ${months} months, but ${line.sku} would be billed a full year at list price; give the line an agreed unit_price for the part year`);
       }
       let autoDiscount = 0n;
       const reasons: string[] = [];
+      // A line added during the year reaches the volume tier of everything bought of that SKU by then.
+      const reached = line.starts_on === undefined ? quantity
+        : quantitiesOf(year.lines.filter((one) => one.sku === line.sku && (one.starts_on === undefined || one.starts_on <= line.starts_on!))).get(line.sku) ?? quantity;
       // Graduated tiers become one line per band; a volume tier sets the price (or discount) for the whole quantity.
       let bands: Band[] = [{ quantity, price, label: description }];
       const tier = manualPrice === null ? of("volume_tier").find((rule) => appliesTo(rule, product, line.sku)) : undefined;
       if (tier !== undefined) {
         const tiers = (tier.config["tiers"] as Omit<Tier, "at">[]).map((one) => ({ ...one, at: dec(one.from) ?? 0n }));
+        // A tier price is in some currency: with a price per currency, the rule has to say which.
+        if (priceBooks.has(line.sku) && tier.config["currency"] === undefined && tiers.some((one) => one.unit_price !== undefined)) {
+          blockers.push(`${year.label}: ${line.sku} has a price per currency, and ${tier.name} gives tier prices without a currency; add "currency" to the rule, one rule per currency`);
+          return;
+        }
         if (tier.config["mode"] === "graduated") {
+          if (reached !== quantity) warnings.push(`${year.label}: ${line.sku} from ${line.starts_on} starts again at the first graduated band of ${tier.name}; give it an agreed unit_price if it should carry on from the units already bought`);
           const graduated = graduatedBands(tiers, quantity, price, description);
           bands = graduated.bands;
           if (graduated.below !== null) warnings.push(`${year.label}: ${line.sku} has ${formatQuantity(decimalText(graduated.below))} units below the first band of ${tier.name}; they are priced at the first band's price`);
           reasons.push(`graduated tiers (${tier.name})`);
         } else {
-          const hit = [...tiers].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)).reverse().find((one) => quantity >= one.at);
+          const hit = [...tiers].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)).reverse().find((one) => reached >= one.at);
           if (hit !== undefined) {
             if (hit.unit_price !== undefined) bands = [{ quantity, price: dec(hit.unit_price) ?? price, label: description }];
             if (hit.discount_percent !== undefined) autoDiscount += dec(hit.discount_percent) ?? 0n;
-            reasons.push(`volume tier from ${decimalText(hit.at)} (${tier.name})`);
+            reasons.push(`volume tier from ${decimalText(hit.at)} (${tier.name})${reached === quantity ? "" : `, reached with ${formatQuantity(decimalText(reached))} in all`}`);
           }
         }
       }
@@ -277,6 +365,13 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
           }
         }
       }
+      // A year's price cut to the part it covers, rounded like an uplifted price, so the document's arithmetic holds.
+      const part = (value: bigint) => (share === null ? value : roundTo(divideRounded(value * share.num, share.den), priceDigits(value)));
+      if (share !== null && manualPrice === null) {
+        bands = bands.map((band) => ({ ...band, price: part(band.price) }));
+        reasons.push(`priced for ${share.say}${line.starts_on === undefined ? "" : `, from ${line.starts_on}`}`);
+      }
+      if (line.starts_on !== undefined) bands = bands.map((band) => ({ ...band, label: `${band.label} (from ${line.starts_on})` }));
       // The term discount for the longest term the quote reaches; priority, then name, breaks a tie.
       const term = of("term_discount").filter((rule) => appliesTo(rule, product, line.sku) && quote.term_months >= (rule.config["min_months"] as number))
         .sort((a, b) => (b.config["min_months"] as number) - (a.config["min_months"] as number) || byPriority(a, b))[0];
@@ -295,6 +390,12 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
           autoDiscount += pct;
           reasons.push(`package (${pack.name})`);
         }
+      }
+      const spent = !oneTime && product !== undefined ? of("spend_discount").find((rule) => appliesTo(rule, product, line.sku)) : undefined;
+      const spendHit = spent === undefined ? null : spend.get(spent) ?? null;
+      if (spendHit !== null && spendHit.percent > 0n) {
+        autoDiscount += spendHit.percent;
+        reasons.push(`spend of ${formatQuantity(decimalText(spendHit.spend))} ${currency} a year at list, tier from ${formatQuantity(spendHit.from)} (${spendHit.name})`);
       }
       const manualDiscount = dec(line.discount_percent);
       let discount = manualDiscount ?? autoDiscount;
@@ -339,7 +440,8 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
           const digits = priceDigits(listPrice!);
           for (let step = 0; step < index; step += 1) listForYear = roundTo(times(listForYear, ONE + upliftPct / 100n), digits);
         }
-        const listTotal = listForYear === null ? 0n : listForYear * quantity * HUNDRED * BigInt(recurring ? months : 12);
+        // Prorated, both sides are the same rounded part-year price, so a line at list stays at 0% off.
+        const listTotal = listForYear === null ? 0n : share !== null ? part(listForYear) * quantity * HUNDRED * 12n : listForYear * quantity * HUNDRED * BigInt(recurring ? months : 12);
         if (listTotal > 0n) {
           const netTotal = bands.reduce((sum, band) => sum + band.price * band.quantity * (HUNDRED - discount), 0n) * 12n;
           const off = listTotal - netTotal;
@@ -357,11 +459,31 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       let lineNet = 0n;
       bands.forEach((band, at) => {
         // The whole line's catalogue value sits on its first band, so graduated bands are not counted twice.
-        const listReference = at === 0 && listPrice !== null ? divideRounded(lineAmount(quantity, listPrice, currency) * BigInt(recurring ? months : 12), 12n) : at === 0 ? lineAmount(quantity, price, currency) : 0n;
+        const listReference = at === 0 && listPrice !== null ? (share !== null ? lineAmount(quantity, part(listPrice), currency) : divideRounded(lineAmount(quantity, listPrice, currency) * BigInt(recurring ? months : 12), 12n)) : at === 0 ? lineAmount(quantity, price, currency) : 0n;
         const priced: PriceLine = { sku: line.sku, description: band.label, quantity: decimalText(band.quantity), unit_price: decimalText(band.price), ...(discount === 0n ? {} : { discount_percent: decimalText(discount) }), ...(oneTime ? { one_time: true } : {}) };
         lineNet += priceLines([priced], currency).totals.net;
-        push(priced, listReference);
+        push(priced, listReference, line.starts_on);
       });
+      // The margin floor: the line's net against its cost, for the same part of the year. The strictest floor decides.
+      const floor = of("margin_floor").filter((rule) => appliesTo(rule, product, line.sku))
+        .map((rule) => ({ rule, min: dec(rule.config["min_percent"] as string) ?? 0n })).sort((a, b) => (a.min > b.min ? -1 : a.min < b.min ? 1 : 0))[0];
+      const unitCost = product?.currency != null && product.currency !== currency ? null : dec(product?.cost);
+      if (unitCost === null) {
+        if (floor !== undefined) warnings.push(`${year.label}: ${line.sku} has no cost in ${currency}, so the margin floor (${floor.rule.name}) was not checked on it`);
+        measured.without.add(line.sku);
+      } else {
+        const cost = share !== null ? lineAmount(quantity, part(unitCost), currency) : divideRounded(lineAmount(quantity, unitCost, currency) * BigInt(recurring ? months : 12), 12n);
+        measured.net += lineNet;
+        measured.cost += cost;
+        // Below the floor when (net - cost) ÷ net < min, kept in whole numbers so nothing is rounded before the test.
+        if (floor !== undefined && (lineNet - cost) * HUNDRED < floor.min * lineNet) {
+          const margin = lineNet > 0n ? divideRounded((lineNet - cost) * HUNDRED, lineNet) : null;
+          const short = margin === null ? HUNDRED : max(1n, min(HUNDRED, floor.min - margin));
+          const approver = floor.rule.config["approver"] as string | undefined;
+          approvals.push({ year: year.label, sku: `${MARGIN_PREFIX}${line.sku}`, discount_percent: decimalText(short), shown_percent: percentOf(short, HUNDRED)!, max_percent: decimalText(floor.min), rule: floor.rule.name, basis: "margin",
+            ...(approver === undefined ? {} : { approver }), note: margin === null ? "the line brings in nothing and has a cost" : `the margin is ${percentOf(margin, HUNDRED)}%` });
+        }
+      }
       if (reasons.length > 0) notes.push(`${line.sku}: ${reasons.join("; ")}`);
 
       if (line.upgrade_from !== undefined) {
@@ -412,7 +534,7 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
     grand = { list: grand.list + totals.list, discount: grand.discount + totals.discount, one_time: grand.one_time + totals.one_time, net: grand.net + totals.net };
     return {
       key: year.key, label: year.label, period: year.period, months,
-      lines: priced.map((one) => ({ line: one.line, list_minor: one.list.toString(), gross: formatMoney(one.list, currency), discount_minor: one.discount.toString(), discount: formatMoney(one.discount, currency), total_minor: one.total.toString(), total: formatMoney(one.total, currency) })),
+      lines: priced.map((one, at) => ({ line: one.line, list_minor: one.list.toString(), gross: formatMoney(one.list, currency), discount_minor: one.discount.toString(), discount: formatMoney(one.discount, currency), total_minor: one.total.toString(), total: formatMoney(one.total, currency), ...(starts[at] === undefined ? {} : { starts_on: starts[at] }) })),
       notes, net: formatMoney(totals.net, currency), net_minor: totals.net.toString(),
     };
   });
@@ -422,6 +544,15 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
     const shown = term.heading ?? (term.text.length > 60 ? `${term.text.slice(0, 57)}...` : term.text);
     approvals.push({ year: "all", sku: `special_term:${specialTermId(term)}`, discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: "special terms need approval", basis: "special_term", approver: SPECIAL_TERM_APPROVER, note: shown });
   }
+  // Payment terms outside the policy wait for approval of exactly those terms; with a policy, the quote must state them.
+  const terms = of("payment_terms")[0];
+  if (terms !== undefined && quote.billing === undefined) blockers.push(`${terms.name} sets the standard payment terms, and the quote has no billing terms to check; give billing (frequency, timing, net_days)`);
+  else if (terms !== undefined && quote.billing !== undefined) {
+    const off = outsidePolicy(terms, quote.billing);
+    const approver = (terms.config["approver"] as string | undefined) ?? PAYMENT_TERMS_APPROVER;
+    if (off.length > 0) approvals.push({ year: "all", sku: billingId(quote.billing), discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: terms.name, basis: "payment_terms", approver, note: off.join("; ") });
+  }
+  if (quote.billing !== undefined && quote.start_on === null) warnings.push("the quote has billing terms and no start_on, so there is no invoice schedule");
   // ACV: the recurring net per year of the term (× 12 ÷ term months); TCV: everything, one-time items and credits included.
   const acv = divideRounded(recurringNet * 12n, BigInt(Math.max(1, quote.term_months)));
   const money = (minor: bigint) => formatMoney(minor, currency);
@@ -433,7 +564,11 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
     // The recurring lines' net against the same lines at catalogue list price for the months each year covers.
     effective_discount_percent: percentOf(catalogueList - recurringNet, catalogueList),
   };
-  return { years, warnings, blockers, approvals, skipped_rules: skipped, totals };
+  const margin: Margin | undefined = measured.cost === 0n && of("margin_floor").length === 0 ? undefined : {
+    net: money(measured.net), net_minor: measured.net.toString(), cost: money(measured.cost), cost_minor: measured.cost.toString(),
+    margin_percent: percentOf(measured.net - measured.cost, measured.net), lines_without_cost: [...measured.without].sort(),
+  };
+  return { years, warnings, blockers, approvals, skipped_rules: skipped, totals, ...(margin === undefined ? {} : { margin }) };
 }
 
 /** A package's products as quote lines, tagged with the package; `quantity` in millionths. */

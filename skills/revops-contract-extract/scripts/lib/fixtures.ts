@@ -1,5 +1,5 @@
 /**
- * Sample documents with ground truth, built deterministically. Every company, person and number is made up.
+ * Sample documents with ground truth, built deterministically. Every company, person and number is simulated.
  * Used by the tests and by make_examples.ts (which writes them to examples-input/).
  */
 import type { PageSpec, TextRun } from "./pdf_writer.ts";

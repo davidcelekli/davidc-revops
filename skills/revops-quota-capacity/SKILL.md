@@ -202,7 +202,7 @@ Summarise in chat in this order:
 ## Examples
 
 `examples/` is a full run on the invented sample data in `sample-data/` (built by
-`tools/make_quota_capacity_data.py`; every person and company is made up). It shows:
+`tools/make_quota_capacity_data.py`; every person and company is simulated). It shows:
 - capacity at about 94% of a $15M target, with an AE hiring line
 - quotas 35% above what the reps holding them can deliver, though only 23% over the target (inside the band)
 - 11% of ramped reps at quota (median 74%)

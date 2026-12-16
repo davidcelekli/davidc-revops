@@ -468,6 +468,8 @@ def check_note(v, field):
         out.append(f"{field}: weak reading ({v['source']})")
     for f in v.get("flags") or []:
         out.append(f"{field}: {f} ({v['source']})")
+    if v.get("amended_to"):
+        out.append(v["amended_to"])
     if v["status"] == "found" and v.get("note") and v.get("check_note"):
         out.append(f"{field}: {v['note']}")
     return out
@@ -705,6 +707,16 @@ def load_doc_extract(path):
                                                  "source": f"{doc}, from {' + '.join(d.get('from') or [])}",
                                                  "confidence": "", "flags": [],
                                                  "note": f"{d.get('method', 'derived')} ({doc})"}
+                    changed = next((x for x in data["derived"] if isinstance(x, dict) and
+                                    x.get("name") == "end_date_as_amended" and to_date(x.get("value"))), None)
+                    if changed is not None:
+                        # Both dates are shown: an amendment nobody has confirmed as signed does not move the renewal.
+                        out["fields"]["end_date"]["note"] += f"; {changed['value']} if the amendment is signed"
+                        out["fields"]["end_date"]["amended_to"] = (f"end_date {d['value']} under the original terms, "
+                                                                   f"{changed['value']} under the amendment; "
+                                                                   "confirm it is signed")
+                        out["notes"].append(f"{doc}: the end date is {d['value']} under the original terms and "
+                                            f"{changed['value']} under the amendment; confirm it is signed")
         for dv in data.get("deleted_values") or []:
             if isinstance(dv, dict) and dv.get("field") in DOC_FIELDS:
                 out["notes"].append(f"{doc} p.{dv.get('page', '?')}: a tracked deletion struck {dv.get('display')} "

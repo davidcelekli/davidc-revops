@@ -158,7 +158,7 @@ product-led gaps, then what was not assessed and why.
 
 ## Examples
 
-A full run on invented data (every company and number made up; `.example` domains only):
+A full run on simulated data (every company and number simulated; `.example` domains only):
 
 - `examples/data/`: the inputs and `config.json`, written by `tools/make_marketing_performance_data.py`. Its
   docstring lists every planted problem and every look-alike that must not be flagged.

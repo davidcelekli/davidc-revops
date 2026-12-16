@@ -4,12 +4,14 @@
  * does the value parsed from the quote by the field's type equal the claim (amount and currency, percent,
  * months, days, "Net N", date)? A yes claim fails when its sentence negates it. Every claim gets pass or fail. Pure.
  */
+import { billingIn, sentenceValues } from "./sentences.ts";
+import type { ValueMatch } from "./values.ts";
 import type { FieldSpec, Schema } from "./fields.ts";
-import { answerAfter, negatedBefore, sentenceStart } from "./fields.ts";
+import { answerAfter, negatedBefore, sentenceEnd, sentenceStart } from "./fields.ts";
 import { findAllLoose, findLoose, normalizeSpace } from "./loose.ts";
 import type { DocumentJson } from "./model.ts";
 import type { DateOrder, ValueType } from "./values.ts";
-import { finderFor, findDates, findMoney, findPaymentTerms, findPaymentTermsText, numbersIn } from "./values.ts";
+import { finderFor, findDates, findMoney, findPaymentTerms, findPaymentTermsText, numbersIn, replacedValues } from "./values.ts";
 
 export interface Claim {
   id: string;
@@ -95,6 +97,31 @@ function inferType(value: Claim["value"], spec: FieldSpec | undefined, type: Val
   return undefined;
 }
 
+const GONE = /\b(?:is|are)\s+(?:hereby\s+)?(?:deleted|removed|struck)\b/i;
+const IN_ITS_PLACE = /\b(?:replac|substitut|insert)/i;
+
+/** "Section 8 (Automatic Renewal) is deleted": the phrase and the deletion in one sentence, with nothing put in its place. */
+function struckClause(text: string, spec: FieldSpec, context?: { page: string; at: number }): boolean {
+  const [page, from, to] = context === undefined ? [text, 0, text.length] : [context.page, context.at, context.at + text.length];
+  for (const phrase of spec.true_phrases ?? []) {
+    for (const hit of findAllLoose(page.slice(from, to), phrase)) {
+      const at = from + hit.start;
+      // The whole sentence on the page, so a quote cut before "and replaced with" does not read as a deletion.
+      const sentence = page.slice(sentenceStart(page, at), sentenceEnd(page, at));
+      const gone = GONE.exec(page.slice(from + hit.end, Math.min(to, sentenceEnd(page, at))));
+      if (gone !== null && !IN_ITS_PLACE.test(sentence)) return true;
+    }
+  }
+  return false;
+}
+
+/** What the field's sentence rule reads on the page, when all of it lies inside the quote. */
+function sentenceInQuote(text: string, spec: FieldSpec | undefined, context?: { page: string; at: number; dateOrder?: DateOrder }): ValueMatch[] {
+  if (spec?.sentence === undefined) return [];
+  if (context === undefined) return sentenceValues(text, spec.sentence);
+  return sentenceValues(context.page, spec.sentence, context.dateOrder).filter((m) => m.start >= context.at && m.end <= context.at + text.length);
+}
+
 function sameDecimal(a: string, b: string): boolean {
   return Number(a) === Number(b) && Number.isFinite(Number(a));
 }
@@ -115,6 +142,10 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
     const croppedNegation = context !== undefined && negatedInClause(context.page, context.at);
     const negative = has(spec.false_phrases) || negatedTrue || answeredNo;
     const truthy = value === true || value === "true" || value === "yes";
+    // A renewal with no set phrase ("shall be extended for additional terms unless"), read by the same rule on its whole sentence.
+    const read = sentenceInQuote(text, spec, context);
+    if (read.length > 0 && read.every((m) => (m.value === "yes") === truthy)) return { ok: true, why: "" };
+    if (!truthy && struckClause(text, spec, context)) return { ok: true, why: "" };
     if (truthy) {
       if (negative || croppedNegation) return { ok: false, why: "the quote, or the sentence it comes from, states the negative" };
       return has(spec.true_phrases) ? { ok: true, why: "" } : { ok: false, why: "no phrase for 'yes' in the quote" };
@@ -142,7 +173,23 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
   }
   const typed = kind === "percent" || kind === "duration" || kind === "days" || kind === "count" || kind === "payment_terms" ? finderFor(kind, options) : null;
   if (typed !== null) {
-    const found = typed(text);
+    // Wording just outside a short quote can be what makes the days a payment term or a notice: read the page, and keep
+    // only what lies inside the quote.
+    const inside = context === undefined ? [] : typed(context.page).filter((m) => m.start >= context.at && m.end <= context.at + text.length).map((m) => ({ ...m, start: m.start - context.at, end: m.end - context.at }));
+    // "Payment | 30 days from invoice date": the value's own cell.
+    const cell = text.lastIndexOf(" | ") + 3;
+    const own = cell < 3 ? [] : typed(text.slice(cell)).map((m) => ({ ...m, start: m.start + cell, end: m.end + cell }));
+    const all = [...typed(text), ...inside, ...own, ...(kind === "duration" ? sentenceInQuote(text, spec, context).map((m) => ({ ...m, start: m.start - (context?.at ?? 0), end: m.end - (context?.at ?? 0) })) : [])];
+    // "changed from 30 days to 90 days": 30 days is what the document no longer says. Checked on the page, so a quote
+    // cropped after the old value does not hide the change.
+    const onPage = context === undefined ? { text, at: 0 } : { text: context.page, at: context.at };
+    const old = replacedValues(onPage.text, typed(onPage.text)).map((r) => r.old);
+    const found = all.filter((m) => !old.some((o) => o.start < onPage.at + m.end && onPage.at + m.start < o.end));
+    const gone = all.filter((m) => !found.includes(m));
+    const want0 = kind === "payment_terms" ? normalizeSpace(asString).toLowerCase() : typeof value === "number" ? value : Number(asString.replace(/[^\d.+-]/g, ""));
+    if (gone.some((m) => (typeof m.value === "string" ? m.value.toLowerCase() : m.value) === want0) && !found.some((m) => (typeof m.value === "string" ? m.value.toLowerCase() : m.value) === want0)) {
+      return { ok: false, why: `${gone[0]?.display} is the value this sentence says was replaced` };
+    }
     if (kind === "payment_terms") {
       const want = normalizeSpace(asString).toLowerCase();
       if (found.some((m) => String(m.value).toLowerCase() === want)) return { ok: true, why: "" };
@@ -160,6 +207,12 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
     if (match === undefined) return { ok: false, why: `no ${kind} value equal to ${unit === undefined ? n : asString} in the quote` };
     if (match.ambiguous !== undefined) return { ok: false, why: `the value is ambiguous: ${match.ambiguous}` };
     return { ok: true, why: "" };
+  }
+  if (kind === "billing") {
+    const want = normalizeSpace(asString).toLowerCase();
+    const read = [...sentenceInQuote(text, spec, context), ...[billingIn(text.replace(/^[^:|\n]{1,40}[:|]/, ""))].filter((m) => m !== null)];
+    if (read.some((m) => m.value === want)) return { ok: true, why: "" };
+    return { ok: false, why: `no billing frequency equal to "${asString}" in the quote (read there: ${read.map((m) => m.display).join(", ") || "none"})` };
   }
   if (typeof value === "number" || NUMERIC.test(asString)) {
     const n = typeof value === "number" ? value : Number(asString.replace(/[^\d.+-]/g, ""));
@@ -200,7 +253,12 @@ export function verifyClaims(doc: DocumentJson, claims: Claim[], schema: Schema 
     result.checks.quote_found = true;
     result.span = hit;
     const spec = phrasesFor(claim.field, schema);
-    if (!quoteLongEnough(claim.quote, spec)) {
+    // A short quote that is a whole line or sentence, found once on the page, has only one place to be.
+    const bare = (t: string): string => normalizeSpace(t).replace(/[.;]$/, "");
+    const line = page.lines.find((l) => l.start <= hit.start && hit.end <= l.end);
+    const wholes = [line?.text ?? "", page.text.slice(sentenceStart(page.text, hit.start), sentenceEnd(page.text, hit.start))];
+    const whole = bare(claim.quote).split(" ").length >= 2 && wholes.some((t) => bare(t) === bare(page.text.slice(hit.start, hit.end))) && findAllLoose(page.text, claim.quote).length === 1;
+    if (!whole && !quoteLongEnough(claim.quote, spec)) {
       result.reason = `quote too short to locate the value: quote at least ${MIN_QUOTE_CHARS} characters or ${MIN_QUOTE_WORDS} words, or include the field's label`;
       return result;
     }

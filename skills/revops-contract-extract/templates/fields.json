@@ -1,26 +1,148 @@
 {
-  "$comment": "Default RevOps fields. Labels are tried in order (more specific first). Types: money, percent, duration (months), days (a notice period: days, business days or months, with its unit), date, payment_terms, text, count, boolean (true_phrases/false_phrases), clause (phrases). Optional keys: total (a money field that means a total, so a per-unit amount is never reported as it), exclude_context (words that disqualify a match in the same sentence), exclude_unless ({words, unless}: words that disqualify a match unless the sentence also has one of unless), weak_without ({words, flag}: a match whose sentence has none of words is weak, with flag), match_without_label. Add your own with extract.ts --schema my_fields.json; a field with the same name replaces the default.",
+  "$comment": "Default RevOps fields. Labels are tried in order (more specific first). Types: money, percent, duration (months), days (a notice period: days, business days or months, with its unit), date, payment_terms, billing (how often fees are invoiced), text, count, boolean (true_phrases/false_phrases), clause (phrases). Optional keys: total (a money field that means a total, so a per-unit amount is never reported as it), exclude_context (words that disqualify a match in the same sentence), exclude_unless ({words, unless}: words that disqualify a match unless the sentence also has one of unless), weak_without ({words, flag}: a match whose sentence has none of words is weak, with flag), match_without_label, sentence (read the value from prose: start, end, term, annual_fee, monthly_fee, billing, free_period or renewal), renewal_sentence, flag_partial. Add your own with extract.ts --schema my_fields.json; a field with the same name replaces the default.",
   "fields": [
-    {"name": "customer_name", "type": "text", "description": "Customer legal name as written after its label", "labels": ["customer name", "customer legal name", "customer", "client", "bill to"]},
-    {"name": "order_date", "type": "date", "description": "Date the order form is dated or signed (compare with the CRM close date)", "labels": ["order date", "signature date", "date signed", "agreement date"]},
-    {"name": "start_date", "type": "date", "labels": ["subscription start date", "service start date", "start date", "commencement date", "effective date"]},
-    {"name": "end_date", "type": "date", "labels": ["subscription end date", "service end date", "end date", "expiration date", "expiry date"]},
+    {
+      "name": "customer_name",
+      "type": "text",
+      "description": "Customer legal name as written after its label",
+      "labels": ["customer name", "customer legal name", "customer", "client", "bill to"]
+    },
+    {
+      "name": "order_date",
+      "type": "date",
+      "description": "Date the order form is dated or signed (compare with the CRM close date)",
+      "labels": ["order date", "signature date", "date signed", "agreement date"]
+    },
+    {
+      "name": "start_date",
+      "type": "date",
+      "labels": ["subscription start date", "service start date", "start date", "commencement date", "effective date", "term start"],
+      "exclude_context": ["will be agreed", "to be agreed", "to be confirmed", "will be confirmed"], "sentence": "start"
+    },
+    {
+      "name": "end_date",
+      "type": "date",
+      "labels": ["subscription end date", "service end date", "end date", "expiration date", "expiry date", "term end"],
+      "exclude_context": ["will be agreed", "to be agreed", "to be confirmed", "will be confirmed"], "sentence": "end"
+    },
     {"name": "renewal_date", "type": "date", "labels": ["renewal date", "next renewal"]},
-    {"name": "term_length", "type": "duration", "description": "Initial term in months", "labels": ["subscription term", "initial term", "term length", "contract term", "term"]},
-    {"name": "list_price", "type": "money", "description": "Total at list price", "labels": ["list price", "list total", "total list", "list"], "total": true},
-    {"name": "net_price", "type": "money", "description": "Total after discount", "labels": ["net price", "net total", "total net", "net amount", "net fees"], "total": true},
+    {
+      "name": "term_length",
+      "type": "duration",
+      "description": "Initial term in months",
+      "labels": ["subscription term", "initial term", "term length", "contract term", "term", "minimum period", "minimum term", "contract length", "contract duration", "initial period"],
+      "sentence": "term"
+    },
+    {
+      "name": "list_price",
+      "type": "money",
+      "description": "Total at list price",
+      "labels": ["list price", "list total", "total list", "list"],
+      "total": true
+    },
+    {
+      "name": "net_price",
+      "type": "money",
+      "description": "Total after discount",
+      "labels": ["net price", "net total", "total net", "net amount", "net fees"],
+      "total": true
+    },
     {"name": "discount", "type": "percent", "labels": ["discount", "discounted by", "reduction"]},
-    {"name": "arr", "type": "money", "description": "Annual recurring amount as stated", "labels": ["annual recurring revenue", "annual subscription fee", "annual recurring fee", "annual fee", "arr"]},
-    {"name": "total_contract_value", "type": "money", "labels": ["total contract value", "tcv", "contract value", "total fees"], "total": true},
-    {"name": "payment_terms", "type": "payment_terms", "labels": ["payment terms", "payment term", "payment"], "match_without_label": true},
-    {"name": "auto_renewal", "type": "boolean", "true_phrases": ["automatically renew", "automatically renews", "auto-renew", "auto-renews", "auto-renewal", "automatic renewal", "renew automatically", "renews automatically", "shall renew for successive", "will renew for successive"], "false_phrases": ["will not automatically renew", "shall not automatically renew", "does not automatically renew", "will not renew automatically", "no automatic renewal", "not auto-renew", "not automatically renew"]},
-    {"name": "notice_period", "type": "days", "description": "Notice needed to stop renewal", "labels": ["notice of non-renewal", "non-renewal notice", "notice of nonrenewal", "notice period", "non-renewal"]},
-    {"name": "price_uplift_cap", "type": "percent", "description": "Most the price may rise at renewal or per year (a ceiling, not a required increase)", "labels": ["uplift", "price increase", "fee increase", "renewal pricing", "price cap", "fees may increase", "prices may increase", "pricing may increase"], "exclude_context": ["late", "overdue", "past due", "interest", "unpaid", "late payment"], "exclude_unless": {"words": ["will increase", "shall increase", "will be increased", "shall be increased", "automatically increase", "automatic increase", "escalator", "escalation"], "unless": ["no more than", "not exceed", "not to exceed", "up to", "at most", "capped", "maximum", "may increase"]}, "weak_without": {"words": ["cap", "capped", "ceiling", "limited to", "more than", "no more than", "not exceed", "not to exceed", "up to", "at most", "maximum", "may increase", "may rise", "may be increased"], "flag": "no_ceiling_wording: nothing says this is a maximum; it may be a required increase (an escalator): read the clause"}},
-    {"name": "price_escalator", "type": "percent", "description": "Increase the contract requires at renewal or per year (an obligation, not a ceiling)", "labels": ["annual escalator", "price escalator", "escalator", "price escalation", "fees will increase", "prices will increase", "pricing will increase", "fees shall increase", "prices shall increase", "will automatically increase", "shall automatically increase", "automatic increase", "automatic price increase", "will be increased", "shall be increased"], "exclude_context": ["late", "overdue", "past due", "interest", "unpaid", "late payment", "no more than", "not exceed", "not to exceed", "up to", "at most", "capped", "maximum"]},
-    {"name": "usage_commitment", "type": "money", "description": "Usage or credit commitment for the term or year (usage-based and hybrid pricing)", "labels": ["minimum annual commitment", "annual commitment", "minimum commitment", "committed spend", "commitment amount", "capacity commitment", "prepaid credits", "credit commitment", "committed amount", "commitment"], "total": true},
-    {"name": "overage_rate", "type": "money", "description": "Price for usage above the commitment, usually per unit", "labels": ["overage rate", "overage fee", "overage fees", "overage price", "overage", "excess usage"]},
-    {"name": "unused_commitment_rollover", "type": "boolean", "description": "Whether unused commitment or credits carry into the next term", "true_phrases": ["roll over", "rolls over", "rollover", "carry over", "carries over", "carried forward", "carry forward"], "false_phrases": ["do not roll over", "does not roll over", "will not roll over", "shall not roll over", "no rollover", "not carried forward", "do not carry over", "does not carry over", "expire at the end", "expires at the end", "are forfeited", "is forfeited"]},
-    {"name": "free_months", "type": "duration", "labels": ["free months", "months free", "free of charge", "at no charge", "no-charge period"]},
-    {"name": "non_standard_clauses", "type": "clause", "description": "Terms a deal desk reviews", "phrases": ["most favored", "most favoured", "terminate for convenience", "termination for convenience", "unlimited liability", "uncapped liability", "opt-out", "opt out", "exclusivity", "price protection", "price lock", "ramp", "free months", "service credits", "source code escrow", "special terms", "additional terms", "side letter", "notwithstanding anything"]}
+    {
+      "name": "arr",
+      "type": "money",
+      "description": "Annual recurring amount as stated",
+      "labels": ["annual recurring revenue", "annual subscription fee", "annual recurring fee", "annual fee", "arr", "annual subscription", "yearly subscription fee", "yearly subscription", "yearly fee", "annual platform fee", "annual licence fee", "annual license fee", "annual charges", "annual fees"],
+      "sentence": "annual_fee"
+    },
+    {
+      "name": "monthly_fee",
+      "type": "money",
+      "description": "Recurring monthly amount as stated",
+      "labels": ["monthly recurring revenue", "monthly subscription fee", "monthly recurring fee", "monthly fee", "mrr"],
+      "sentence": "monthly_fee"
+    },
+    {
+      "name": "total_contract_value",
+      "type": "money",
+      "labels": ["total contract value", "tcv", "contract value", "total fees"],
+      "total": true
+    },
+    {
+      "name": "payment_terms",
+      "type": "payment_terms",
+      "labels": ["payment terms", "payment term", "payment"],
+      "match_without_label": true
+    },
+    {
+      "name": "billing_frequency",
+      "type": "billing",
+      "description": "How often the subscription is invoiced, and whether in advance or in arrears",
+      "labels": ["billing frequency", "billing terms", "billing schedule", "billing cycle", "billing period", "billing", "invoice frequency", "invoicing", "invoice schedule", "payment schedule", "payment frequency", "payment terms", "payment method", "payment"],
+      "sentence": "billing"
+    },
+    {
+      "name": "auto_renewal",
+      "type": "boolean",
+      "true_phrases": ["automatically renew", "automatically renews", "auto-renew", "auto-renews", "auto-renewal", "automatic renewal", "renew automatically", "renews automatically", "shall renew for successive", "will renew for successive", "evergreen"],
+      "false_phrases": ["will not automatically renew", "shall not automatically renew", "does not automatically renew", "will not renew automatically", "no automatic renewal", "not auto-renew", "not automatically renew"],
+      "sentence": "renewal"
+    },
+    {
+      "name": "notice_period",
+      "type": "days",
+      "description": "Notice needed to stop renewal",
+      "labels": ["notice of non-renewal", "non-renewal notice", "notice of nonrenewal", "notice period", "non-renewal"],
+      "renewal_sentence": true
+    },
+    {
+      "name": "price_uplift_cap",
+      "type": "percent",
+      "description": "Most the price may rise at renewal or per year (a ceiling, not a required increase)",
+      "labels": ["uplift", "price increase", "fee increase", "renewal pricing", "price cap", "fees may increase", "prices may increase", "pricing may increase", "may increase the fees", "may increase fees", "may increase the price", "may increase the prices", "may increase prices", "may increase pricing", "may increase its fees", "may increase its prices", "fees may be increased", "prices may be increased"],
+      "exclude_context": ["late", "overdue", "past due", "interest", "unpaid", "late payment"],
+      "exclude_unless": {"words": ["will increase", "shall increase", "will be increased", "shall be increased", "automatically increase", "automatic increase", "escalator", "escalation"], "unless": ["no more than", "not exceed", "not to exceed", "up to", "at most", "capped", "maximum", "may increase"]},
+      "weak_without": {"words": ["cap", "capped", "ceiling", "limited to", "more than", "no more than", "not exceed", "not to exceed", "up to", "at most", "maximum", "may increase", "may rise", "may be increased"], "flag": "no_ceiling_wording: nothing says this is a maximum; it may be a required increase (an escalator): read the clause"}
+    },
+    {
+      "name": "price_escalator",
+      "type": "percent",
+      "description": "Increase the contract requires at renewal or per year (an obligation, not a ceiling)",
+      "labels": ["annual escalator", "price escalator", "escalator", "price escalation", "fees will increase", "prices will increase", "pricing will increase", "fees shall increase", "prices shall increase", "will automatically increase", "shall automatically increase", "automatic increase", "automatic price increase", "will be increased", "shall be increased"],
+      "exclude_context": ["late", "overdue", "past due", "interest", "unpaid", "late payment", "no more than", "not exceed", "not to exceed", "up to", "at most", "capped", "maximum"]
+    },
+    {
+      "name": "usage_commitment",
+      "type": "money",
+      "description": "Usage or credit commitment for the term or year (usage-based and hybrid pricing)",
+      "labels": ["minimum annual commitment", "annual commitment", "minimum commitment", "committed spend", "commitment amount", "capacity commitment", "prepaid credits", "credit commitment", "committed amount", "commitment"],
+      "total": true
+    },
+    {
+      "name": "overage_rate",
+      "type": "money",
+      "description": "Price for usage above the commitment, usually per unit",
+      "labels": ["overage rate", "overage fee", "overage fees", "overage price", "overage", "excess usage"]
+    },
+    {
+      "name": "unused_commitment_rollover",
+      "type": "boolean",
+      "description": "Whether unused commitment or credits carry into the next term",
+      "true_phrases": ["roll over", "rolls over", "rollover", "carry over", "carries over", "carried forward", "carry forward", "carries forward", "carries into the next", "carry into the next", "carried into the next"],
+      "false_phrases": ["do not roll over", "does not roll over", "will not roll over", "shall not roll over", "no rollover", "not carried forward", "do not carry over", "does not carry over", "expire at the end", "expires at the end", "are forfeited", "is forfeited"],
+      "flag_partial": true
+    },
+    {
+      "name": "free_months",
+      "type": "duration",
+      "labels": ["free months", "months free", "free of charge", "at no charge", "no-charge period", "free period"],
+      "sentence": "free_period"
+    },
+    {
+      "name": "non_standard_clauses",
+      "type": "clause",
+      "description": "Terms a deal desk reviews",
+      "phrases": ["most favored", "most favoured", "terminate for convenience", "termination for convenience", "unlimited liability", "uncapped liability", "opt-out", "opt out", "exclusivity", "price protection", "price lock", "ramp", "free months", "service credits", "source code escrow", "special terms", "additional terms", "side letter", "notwithstanding anything"]
+    }
   ]
 }

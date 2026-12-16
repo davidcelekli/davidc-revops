@@ -9,14 +9,27 @@ Status: **ok**.
 
 ## Fields found
 
-4 found: 0 weak, 0 with conflicting values.
+5 found: 0 weak, 0 with conflicting values.
 
 | Field | Value | Page | Quoted text | Confidence | Rule |
 |---|---|---|---|---|---|
 | term_length | 12 months | 1 | term is twelve (12) months | exact-label | `term_length.label_value` |
 | arr | USD 42,000.00 | 1 | annual fee for the renewal term is USD 42,000.00 | pattern | `arr.label_sentence` |
 | payment_terms | Net 30 | 1 | Payment terms: Net 30 | exact-label | `payment_terms.label_value` |
+| billing_frequency | annually | 1 | 42,000.00 payable each year in | pattern (timing_not_read: no 'in advance' or 'in arrears' was read; check whether the text says it another way) | `billing_frequency.sentence_billing` |
 | price_uplift_cap | 3% | 1 | Prices may increase by up to 3% | pattern | `price_uplift_cap.label_sentence` |
+
+## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
+
+Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.
+
+| Term | Can affect | Page | Figures | Quoted text | Settle |
+|---|---|---|---|---|---|
+| billing_schedule | billing | 1 | USD 42,000.00 | The annual fee for the renewal term is USD 42,000.00 payable each year in advance. | Does the CRM and billing system show the same schedule? |
+| renewal_mechanics | renewal, arr | 1 | USD 42,000.00 | The annual fee for the renewal term is USD 42,000.00 payable each year in advance. | Automatic or by agreement, for how long, with what notice and price? |
+| renewal_mechanics | renewal, arr | 1 | 12 months | The renewal term is twelve (12) months starting on the first of July 2026. | Automatic or by agreement, for how long, with what notice and price? |
+| price_increase | arr, renewal | 1 | 3% | Prices may increase by up to 3% at the next renewal of this subscription. | Is it a ceiling or a required rise, on what base, and from when? |
+| renewal_mechanics | renewal, arr | 1 | 3% | Prices may increase by up to 3% at the next renewal of this subscription. | Automatic or by agreement, for how long, with what notice and price? |
 
 ## Not found or not assessed
 
@@ -28,6 +41,7 @@ Status: **ok**.
 - list_price: not found
 - net_price: not found
 - discount: not found
+- monthly_fee: not found
 - total_contract_value: not found
 - auto_renewal: not found
 - notice_period: not found
@@ -37,6 +51,14 @@ Status: **ok**.
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| billing_frequency, auto_renewal | 1 | Fees | The annual fee for the renewal term is USD 42,000.00 payable each year in advance. |
+| start_date, auto_renewal | 1 | Term | The renewal term is twelve (12) months starting on the first of July 2026. |
+| auto_renewal | 1 | Term | Prices may increase by up to 3% at the next renewal of this subscription. |
 
 ## Document map
 

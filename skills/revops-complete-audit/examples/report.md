@@ -1,4 +1,4 @@
-# RevOps audit: Northwind Analytics (made-up sample company)
+# RevOps audit: Northwind Analytics (simulated sample company)
 
 As of 2026-12-11. Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
 

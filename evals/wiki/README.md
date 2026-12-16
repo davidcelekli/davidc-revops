@@ -7,7 +7,7 @@ in this repo), not whether the skill follows its own documented method. The pack
 existing checks (`evals/`, `bench/`) grade that the skills do what their methods say. Their plant
 thresholds come from the skills' own code. These cases grade whether the methods are right.
 
-Each case is a tiny input set in the skill's documented template format: invented companies on
+Each case is a tiny input set in the skill's documented template format: simulated companies on
 `.example` domains, with 5 to 40 rows. Each case has an answer key written before any skill ran on it.
 
 ## Results history

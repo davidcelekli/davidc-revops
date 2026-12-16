@@ -307,7 +307,7 @@ Read the report critically before sending it:
 
 ## Worked example
 
-`examples/` holds a full run on a made-up company: `profile.json` (mid-market, inside sales plus
+`examples/` holds a full run on a simulated company: `profile.json` (mid-market, inside sales plus
 PLG (so also hybrid motion), hybrid pricing, software platform, simple deals, sensitive data, horizontal SaaS),
 `answers.json` (15 answers, 7 maturity levels), the plan and the report.
 

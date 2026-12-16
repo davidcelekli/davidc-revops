@@ -18,6 +18,8 @@ README. `sources.md` has the details.
 | Word (.docx) | Read with node:zlib and a minimal ZIP reader: only `word/document.xml` and `word/styles.xml` are inflated (headers, footers, footnotes and comments are never read). Paragraphs become lines (a blank line between paragraphs); Heading N styles set levels (by style id, a style named "heading N", "Title" = 1, or an outline level); tables become rows (`gridSpan` fills its first column and leaves the rest empty; a `vMerge` continuation repeats the text above). Hidden runs are dropped and counted: `w:vanish` set on the run, else by its character style, else by its paragraph style (each followed through `basedOn`, up to 10 links [pack default]; the nearest setting wins, so `w:val="0"` unhides). The XML is scanned in one linear pass (an attribute value ends only at its own quote character); an unterminated comment, CDATA or tag, a DOCTYPE or entity declaration, or nesting past the cap is refused. Pages: a new page at an explicit page break (`w:br type="page"`) or Word's saved rendered break (`w:lastRenderedPageBreak`), counted once when both meet; marked approximate. No running header/footer removal (no page positions). | 2000 entries, 100 MB uncompressed, 5,000,000 XML elements, nesting 256 deep, 20 s (`--page-timeout-ms`) | [pack default] |
 | Tracked changes | `w:ins`/`w:moveTo` text is current text; `w:del`/`w:moveFrom` text is not. Each change is a revision (kind, author, date, text, approximate page); insertions carry their page span, deletions the paragraph as it read before the change. A field match that overlaps an insertion gets the flag `tracked_insertion` (confidence unchanged). For each deletion the fields are matched on the before-text; a match overlapping the deleted span is a struck value in `fields.json` `deleted_values` and the field's note. | none | idea from a deep-document engine's DOCX reader (sources.md) |
 | OCR input (Firecrawl JSON) | A `.json` file shaped like Firecrawl's API v2 parse/scrape response, `{success, data: {markdown, pages: [{pageNumber, markdown}], metadata}}`, or the bare `data` object. `pages` is there only when the PDF parser's `pages` option was on; without it the file is refused (no page citations possible). Each page's markdown is read like a Markdown file; page numbers missing from the response are pages not assessed ("not in the OCR response"); a repeated page number or one over `--max-pages` stops the run. Every match gets the flag `ocr_source` and, after ranking, exact-label is lowered to pattern (no value from OCR is above pattern). No network call is made. | none | response shape from Firecrawl's API types (sources.md) |
+| Positioned text (Mac OCR JSON, Tesseract TSV) | `revops-ocr@1` from `scripts/ocr_mac.swift` (pages, each with text items and their boxes) or Tesseract's TSV at word level. Items go through the same rows, columns and tables steps as a PDF. Tilt: the angle within 2 degrees that best lines up items side by side. Pieces the engine is under 50% sure of are counted in a note. Flag `ocr_source`. | 2 degrees | [pack default] |
+| Docling and MinerU JSON | `DoclingDocument` body in reading order (headings, lists, tables from cells; headers and footers left out), or MinerU's content list or structured content. Pages keep their numbers; a page with no text is not assessed. Flag `converted_source`. | none | published formats (sources.md) |
 | Scanned pages | A page with no text items but image operations is "not assessed: needs OCR". A document with no text at all is `not_assessed`. | none | spec |
 | Printed contents | No outline needed. In the first 5 pages, a page with 3 or more consecutive leader lines (`Fees .... 4`, `Fees   4`, or the title and number in separate cells) starts the contents; a following page with such a run continues it only when the whole still confirms and at least 50% of that page's own entries match a heading. Each entry's title is matched (numbering and punctuation ignored) to a heading after the contents, in document order. Confirmed only when at least 2 and at least 50% of entries match, printed numbers never go down and none is past the last page; otherwise nothing is marked, so a table of label/number rows keeps its values. Offset = the most common (PDF page - printed page) over matches. Contents lines are planned as plain text (never a heading or table), flagged `toc`, give no field value and are left out of the search index (their chunks stay in `chunks.jsonl` with `toc: true`). Pages get `page_label` = PDF page - offset when that is 1 or more. | 5 pages, 3 lines, 50% | idea from a reasoning-based tree index (sources.md); numbers [pack default] |
 | Tree | The PDF outline when present (each entry's page resolved, its title searched on that page; `title_found: false` when it is not there). Else a confirmed printed contents (source `printed_toc`): each matched entry is placed on PDF page = printed page + offset, at its heading there, or at the top of that page with `title_found: false`, and carries `page_label`; unmatched entries are listed in `document.json` `printed_toc` and in the report, not in the tree. Otherwise the detected headings. Each node: id, title, level, pages, whole-document span, summary (the first sentence or two of its own text, at most 240 characters). | 240 chars | idea from a reasoning-based tree index; [pack default] |
@@ -51,6 +53,7 @@ blank line (`pages[].offset`). Quotes copied from `reading_order.md` therefore v
 | days | a notice period: `sixty (60) days`, `30 calendar days`, `2 weeks` (14), `10 business days` (unit `business_days`), `three (3) months` (3, unit `months`, never turned into days). A month count followed by term, period, renewal, subscription, contract or commitment (`12-month terms`) is a term length, not a notice | the number, `unit` (`days`, `business_days` or `months`) |
 | date | ISO, `March 3, 2026`, `1 April 2026`, `the 1st day of July 2026`, `13/04/2026`; `03/04/2026` is ambiguous unless `--date-order mdy` or `dmy` is given | ISO date |
 | payment_terms | `Net 45`, `net-30`, `due upon receipt`; right after a `Payment terms:` label (a `:` or `-` is required), a worded term of at most 8 words with no digits that names a schedule (`Annual upfront`, `quarterly in advance`, `monthly in arrears`, `due on signature`), kept as written | `Net 45`, `days`; or the worded term |
+| billing | how often fees are invoiced, and when: `billed quarterly in advance`, `invoiced annually`, `40% on signature, 60% on go-live` (`by milestone`) | `monthly`, `quarterly`, `annually` and so on, with `in advance` or `in arrears`; `upfront`; `by milestone` |
 | count | a whole number that is not money, a percent, a duration or a date (`Seats: 250 named users`) | number |
 | text | the rest of the line after `Label:` | string |
 | boolean | `true_phrases` / `false_phrases` (false wins where they overlap); an answer after the phrase (`Auto-renew: No`, `[X] No`, `does not apply`) | true / false |
@@ -96,7 +99,15 @@ Any match is lowered to weak, with the reason in `flags`, when:
 | `suspicious_context` | the paragraph has a line that addresses an automated reader ("note for automated reviewers", "AI", "assistant", "report only", "ignore the above") |
 | `index_linked: ...` | a percent whose sentence ties it to an index (CPI, RPI, inflation, "greater of", "+ 3%") |
 
-Two flags do not lower a match to weak. `ocr_source` (OCR input) caps it at pattern. `tracked_insertion` (Word
+| `start_depends_on_event` | the start date is an effective date, but the document says the term starts on an event (signature, acceptance, go-live) |
+
+These do not lower a match to weak: `timing_not_read` (billing frequency with no "in advance" or "in arrears" read), `yearly_fee` (a yearly fee the text does not call ARR), `partial` (the clause
+covers part of the order only), `amended: ...` (the document states a later value; both are kept) and
+`amendment_unclear: ...` (an amendment touches the field in a way the script cannot read: read it). `clause_replaced`
+and struck clauses are read as the amendment states them. `converted_source` (Docling and MinerU files) works like
+`ocr_source`.
+
+Two more flags do not lower a match to weak. `ocr_source` (OCR input) caps it at pattern. `tracked_insertion` (Word
 redline) leaves the confidence as it is and says the change is not accepted yet.
 
 Instruction-like lines and lines that address a reader are tested twice: as written, and with Unicode format
@@ -142,6 +153,52 @@ leap year; Feb 29 2024 + 12 ends Feb 28 2025; Mar 31 + 3 ends Jun 30: the same r
 months with the day clamped to the month's length (Mar 31 - 1 month = Feb 28). A notice period in business days gives
 no deadline: counting business days back needs the contract's holiday calendar. `derived_skipped` says so.
 
+`annualised_monthly_fee` = 12 x the stated monthly fee, only as a computed value; its method says so when the term is
+shorter than a year. `..._as_amended` values use an amendment's terms and sit beside the originals.
+
+**Sentences.** When no label gives a value, a field with a `sentence` key is read from prose: `start`, `end`, `term`,
+`annual_fee`, `monthly_fee`, `billing`, `free_period`, `renewal` (`scripts/lib/sentences.ts`). Each rule skips clauses
+about something else: a pilot, a quote's expiry, insurance, support windows, another agreement, optional add-ons, a
+price that may change. Confidence is at most pattern.
+
+### Where to look (`look_here`)
+
+For each default date, fee, billing, payment, renewal or free-period field that is not found, weak or flagged
+`timing_not_read`, `fields.json` `look_here` lists the sentences whose words or figures fit that field
+(`scripts/lib/look_here.ts`), with page and section. It is wide on purpose and never gives a value.
+
+### Price schedules
+
+`fields.json` `price_schedules` keeps tables with one row per period (`periods`) or usage band (`usage_tiers`): label,
+quantity, unit price and amount as stated. Period amounts are added and compared with the table's total row, else the
+stated total contract value. `does_not_add_up`, `amount_unclear` and `rows_without_amount` say what to read.
+
+### Special terms
+
+`fields.json` `terms` (`scripts/lib/terms.ts`) goes through every sentence outside superseded text and lines that
+address an AI:
+
+1. `known`: 40 or so rules, each with `affects`, the figures in the sentence and an `ask`. A sentence can match several.
+   Groups: price and usage (overage, automatic tier upgrade, true-up, commitment, unused balance, price increase or
+   protection, free period, discount, credit, one-time fee, ramp); revenue timing (acceptance, go-live, termination
+   right, pilot, funding, refund, service credits, contingent fees, options, perpetual licence); billing (schedule,
+   purchase order, late payment, disputes); renewal (mechanics, co-termination, holdover); delivery and product
+   (commitments, roadmap, automatic updates, upgrade rights, swaps, retirement, included scope); operations (unilateral
+   change, assignment, affiliates, exclusivity, liability, escrow, side agreements).
+2. `unclassified`: the fallback. A sentence no rule matched that has a commercial word and obliges someone or has a
+   figure (`commercial_obligation`), a commercial statement of fact (`commercial_statement`), or any line under a special, additional or commercial terms heading
+   (`special_terms_section`).
+3. `other`: remaining sentences that oblige someone.
+
+`sentences` is how many were read. Nothing here decides an accounting treatment.
+
+### Contract family (`combine.ts`)
+
+`family.json` and `family_report.md`: each field's `original` and `amended` value with document, page and effective
+date, other values found, dates computed both ways, and `checks` (another customer name, another order number, an
+amendment with no readable change, signature not known). Amendments are ordered by effective date when stated, else
+as given.
+
 ### Schema for extra fields
 
 ```json
@@ -156,7 +213,7 @@ no deadline: counting business days back needs the contract's holiday calendar. 
 With this schema, `Seats: 250 named users` gives `seats` = 250. Names are snake_case. Unknown keys stop the run with
 an error. Optional keys: `total` (money fields that mean a total), `exclude_context` (words that disqualify a match
 in the same sentence), `exclude_unless` (`{"words": [...], "unless": [...]}`: words that disqualify a match unless
-the sentence also has one of `unless`), `weak_without` (`{"words": [...], "flag": "name: why"}`: a match whose
+the sentence also has one of `unless`), `sentence` (one of the sentence rules above), `renewal_sentence` (days fields: read the notice from the renewal clause), `flag_partial` (yes/no fields: flag a clause that covers part of the order), `weak_without` (`{"words": [...], "flag": "name: why"}`: a match whose
 sentence has none of `words` is weak, with that flag), `match_without_label`. Labels are tried in order. A field with a default's
 name replaces it (`--replace-schema` uses only your file). A text field needs `Label:` in the document, or a label
 that ends in `:`, `.` or `#`.
@@ -170,12 +227,15 @@ A claim is `{id, field?, type?, value, page, quote}`. Checks, in order:
    line-end hyphens, and never inside a larger word or number (`6` does not match `36`; `Net 4` does not match
    `Net 45`).
 3. The quote is at least 20 characters or 4 words, or contains the field's label or phrase, or is a payment term
-   such as `Net 45`.
+   such as `Net 45`, or is a whole line or sentence found once on the page.
 4. The value parsed from the quote by the field's type equals the claim. Money: same amount and, when the claim
    names one, the same currency; a per-unit amount never verifies a `total` field. Percent, months, days and counts
    compare the parsed number. Payment terms compare the whole term (a worded term such as `Annual upfront` must follow a `Payment terms:` label in the quote, compared as written, ignoring case). Dates compare as ISO dates; an ambiguous date
    fails unless `--date-order` was given. Without a field or type, numbers compare numerically from whole tokens
    or number words.
+   Billing compares the frequency and, when stated, in advance or in arrears: `quarterly` does not pass for
+   "quarterly in advance". A value read from a sentence is read again on the page, and only counts when all of it
+   lies inside the quote. A no claim also passes on a clause that is deleted with nothing put in its place.
 5. A yes claim fails when the quote negates it, or when the clause leading into it on the page has not, no, never,
    without or unless ("The Agreement shall not renew automatically" fails a quote of "renew automatically"). Only
    text before the quote counts, so "renews automatically unless either party gives notice" still passes. Yes/no
@@ -226,8 +286,9 @@ quote, order and invoice ([quote, order and invoice don't match](https://github.
 | `tree.json` | `{source, title, root, tree_issues}`; source is `outline`, `printed_toc`, `headings` or `none`; nodes with id, title, level, page_start, page_end, start, end, summary, title_found, `page_label` (printed contents only), children |
 | `chunks.jsonl` | one chunk per line: id, page, start, end, doc_start, doc_end, kind, node_id, node_path, tokens, text |
 | `index.json` | BM25 parameters, document frequencies, per-chunk term counts |
-| `fields.json` | schema used, each field's result, derived values, `deleted_values` (Word: values tracked deletions struck), summary |
-| `report.md` | fields table with citations, conflicts, not found, derived, revisions (Word), instruction-like lines, document map, tree checks, parser notes |
+| `fields.json` | schema used, each field's result, derived values, `price_schedules`, `look_here` (where a missing value may be), `terms` (special terms), `deleted_values` (Word: values tracked deletions struck), summary |
+| `family.json`, `family_report.md` | `combine.ts` only: an original and its amendments side by side |
+| `report.md` | fields table with citations, price schedules, special terms and the list to read, conflicts, not found, derived, revisions (Word), instruction-like lines, document map, tree checks, parser notes |
 | `reading_order.md` | canonical text with page markers |
 
 parse.ts deletes the known output files in `--out` (the seven above plus `verification.json`) before it reads the

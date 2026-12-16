@@ -20,6 +20,44 @@ Status: **ok**.
 | net_price | USD 56,000.00 | 2 | Total \| $68,000.00 \| $56,000.00 | exact-label | `net_price.table_total` |
 | payment_terms | Net 45 | 2 | Payment terms: Net 45 | exact-label | `payment_terms.label_value` |
 
+## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
+
+Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.
+
+| Term | Can affect | Page | Figures | Quoted text | Settle |
+|---|---|---|---|---|---|
+| included_scope | delivery, operations | 1 | USD 8,000.00 | Premium Support (annual) \| 1 \| $8,000.00 \| $8,000.00 | Who delivers it, and is the cost covered in the price? |
+
+## Terms no rule knows (read each one)
+
+Commercial obligations, and everything under a special terms heading, that match no rule above. An effect guessed from the words is only a start.
+
+| Page | Section | May affect | Quoted text |
+|---|---|---|---|
+| 1 | Order Form | delivery | Schedule note 1: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 2: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 3: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 4: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 5: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 6: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 7: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 8: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 9: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 10: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 11: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 12: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 13: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 14: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 15: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 16: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 17: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 18: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 19: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 20: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 21: the services listed below are described in the product catalogue. |
+| 1 | Order Form | delivery | Schedule note 22: the services listed below are described in the product catalogue. |
+| 3 | 3. Term | arr | The Subscription Term is twelve (12) months from the Subscription Start Date. |
+
 ## Not found or not assessed
 
 - order_date: not found
@@ -27,7 +65,9 @@ Status: **ok**.
 - renewal_date: not found
 - discount: not found
 - arr: not found
+- monthly_fee: not found
 - total_contract_value: not found
+- billing_frequency: not found
 - auto_renewal: not found
 - notice_period: not found
 - price_uplift_cap: not found
@@ -37,6 +77,14 @@ Status: **ok**.
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| end_date | 1 | Order Form | Subscription Start Date: July 1, 2026 |
+| arr | 1 | 1. Fees | Analytics Platform (annual) \| 50 \| $60,000.00 \| $48,000.00 |
+| arr | 1 | 1. Fees | Premium Support (annual) \| 1 \| $8,000.00 \| $8,000.00 |
 
 ## Derived (computed from found fields, not stated in the document)
 

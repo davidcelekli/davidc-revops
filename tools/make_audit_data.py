@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up CRM exports for the revops-crm-data-audit skill. Every person, company, email and
+"""Generate simulated CRM exports for the revops-crm-data-audit skill. Every person, company, email and
 number is invented; domains end in .example.
 
 Writes only sample-data/crm_*.csv: opportunities, accounts, contacts, fields, users, stages,

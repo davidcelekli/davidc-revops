@@ -9,7 +9,7 @@ Status: **ok**.
 
 ## Fields found
 
-14 found: 0 weak, 0 with conflicting values.
+15 found: 0 weak, 0 with conflicting values.
 
 | Field | Value | Page | Quoted text | Confidence | Rule |
 |---|---|---|---|---|---|
@@ -24,19 +24,51 @@ Status: **ok**.
 | arr | USD 56,000.00 | 1 | Annual Subscription Fee: $56,000.00 | exact-label | `arr.label_value` |
 | total_contract_value | USD 168,000.00 | 1 | Total Contract Value: $168,000.00 | exact-label | `total_contract_value.label_value` |
 | payment_terms | Net 45 | 2 | Payment terms: Net 45 | exact-label | `payment_terms.label_value` |
+| billing_frequency | annually in advance | 2 | invoiced annually in advance | pattern | `billing_frequency.sentence_billing` |
 | auto_renewal | yes | 2 | automatically renew | pattern | `auto_renewal.true_phrase` |
 | notice_period | 60 days | 2 | notice of non-renewal at least sixty (60) days | pattern | `notice_period.label_sentence` |
 | price_uplift_cap | 5% | 2 | Renewal pricing may increase by no more than five percent (5%) | pattern | `price_uplift_cap.label_sentence` |
 
+## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
+
+Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.
+
+| Term | Can affect | Page | Figures | Quoted text | Settle |
+|---|---|---|---|---|---|
+| included_scope | delivery, operations | 1 | USD 8,000.00 | Premium Support (annual) \| 1 \| $8,000.00 \| $8,000.00 | Who delivers it, and is the cost covered in the price? |
+| discount_or_promotion | arr, renewal | 1 | 17.6% | Discount: 17.6% off list price on the annual fees above. | Does it end, and does the price step up at renewal? |
+| price_increase | arr, renewal | 1 | USD 168,000.00; 36 months | Total Contract Value: $168,000.00 for the 36-month term, before any renewal uplift. | Is it a ceiling or a required rise, on what base, and from when? |
+| renewal_mechanics | renewal, arr | 1 | USD 168,000.00; 36 months | Total Contract Value: $168,000.00 for the 36-month term, before any renewal uplift. | Automatic or by agreement, for how long, with what notice and price? |
+| renewal_mechanics | renewal, arr | 2 | 12 months; 60 days | 2.2 This Order Form will automatically renew for successive twelve (12) month periods unless either party gives written notice of non-renewal at least sixty (60) days before the end of the then-current term. | Automatic or by agreement, for how long, with what notice and price? |
+| price_increase | arr, renewal | 2 | 5% | 2.3 Renewal pricing may increase by no more than five percent (5%) per year. | Is it a ceiling or a required rise, on what base, and from when? |
+| renewal_mechanics | renewal, arr | 2 | 5% | 2.3 Renewal pricing may increase by no more than five percent (5%) per year. | Automatic or by agreement, for how long, with what notice and price? |
+| billing_schedule | billing | 2 |  | Fees are invoiced annually in advance. | Does the CRM and billing system show the same schedule? |
+
+## Terms no rule knows (read each one)
+
+Commercial obligations, and everything under a special terms heading, that match no rule above. An effect guessed from the words is only a start.
+
+| Page | Section | May affect | Quoted text |
+|---|---|---|---|
+| 2 | 2. Term and Renewal | arr | 2.1 The Subscription Term is thirty-six (36) months from the Subscription Start Date. |
+| 2 | 3. Payment | arr, billing | 3.2 Prices exclude taxes. |
+
 ## Not found or not assessed
 
 - renewal_date: not found
+- monthly_fee: not found
 - price_escalator: not found
 - usage_commitment: not found
 - overage_rate: not found
 - unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
+
+## Where a missing or unclear value may be (read these before saying "not found")
+
+| May hold | Page | Section | Quoted text |
+|---|---|---|---|
+| monthly_fee | 1 | 1. Fees | Total Contract Value: $168,000.00 for the 36-month term, before any renewal uplift. |
 
 ## Derived (computed from found fields, not stated in the document)
 

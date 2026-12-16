@@ -22,6 +22,7 @@ export function skusNamed(rule: Rule): string[] {
   const config = rule.config;
   const items = (key: string) => ((config[key] as { sku: string }[] | undefined) ?? []).map((one) => one.sku);
   return [...rule.skus, ...((config["skus"] as string[] | undefined) ?? []), ...items("includes"), ...items("items"),
+    ...((config["all_of"] as string[] | undefined) ?? []), ...((config["any_of"] as string[] | undefined) ?? []), ...(typeof config["match_sku"] === "string" ? [config["match_sku"]] : []),
     ...(typeof config["from_sku"] === "string" ? [config["from_sku"]] : []), ...(typeof config["to_sku"] === "string" ? [config["to_sku"]] : [])];
 }
 
@@ -37,6 +38,11 @@ export function checkCatalogue(catalogue: Catalogue, ruleSet: RuleSet, asOf: str
   }
   for (const product of products.values()) {
     if (product.active && product.list_price === null) add("no_list_price", "medium", product.sku, "active, with no list price: every quote line needs an agreed unit price");
+  }
+  for (const { row, product } of catalogue.rows) {
+    const cost = dec(product.cost);
+    const list = dec(product.list_price);
+    if (product.active && cost !== null && list !== null && cost > list) add("cost_above_list", "high", product.sku, `row ${row}: costs ${product.cost} against a list price of ${product.list_price}, so it loses money at full price`);
   }
   for (const problem of ruleSet.problems) add("rule_does_not_read", "high", problem.name, `row ${problem.row}: ${problem.reason}; the rule is never applied`);
 
@@ -73,10 +79,39 @@ export function checkCatalogue(catalogue: Catalogue, ruleSet: RuleSet, asOf: str
     }
   }
 
+  // Rules that cannot both be kept: a product that needs another it may not be sold with.
+  for (const rule of live.filter((one) => one.kind === "requires")) {
+    const all = (rule.config["all_of"] as string[] | undefined) ?? [];
+    const any = (rule.config["any_of"] as string[] | undefined) ?? [];
+    for (const product of products.values()) {
+      if (!product.active || !appliesTo(rule, product)) continue;
+      const barred = new Set<string>();
+      for (const no of live.filter((one) => one.kind === "excludes" && one.config["level"] !== "warn")) {
+        const listed = no.config["skus"] as string[];
+        if (appliesTo(no, product)) listed.forEach((sku) => barred.add(sku));
+        if (listed.includes(product.sku)) [...products.values()].filter((other) => appliesTo(no, other)).forEach((other) => barred.add(other.sku));
+      }
+      barred.delete(product.sku);
+      const clash = all.filter((sku) => barred.has(sku));
+      if (clash.length > 0 || (any.length > 0 && any.every((sku) => barred.has(sku)))) add("rules_contradict", "high", product.sku, `${rule.name} says it needs ${(clash.length > 0 ? clash : any).join(", ")}, and an excludes rule says they cannot be sold together: it can never be quoted`);
+    }
+  }
+  const floors = live.filter((rule) => rule.kind === "margin_floor");
+  for (const product of products.values()) {
+    const floor = floors.find((rule) => appliesTo(rule, product));
+    if (product.active && floor !== undefined && catalogue.rows.some((one) => one.product.sku === product.sku && one.product.cost === undefined)) add("no_cost", "medium", product.sku, `the margin floor ${floor.name} covers it, and it has no cost${catalogue.price_books.has(product.sku) ? " in every currency" : ""}: the floor is not checked on it`);
+  }
+  for (const rule of live.filter((one) => one.kind === "volume_tier" && one.config["currency"] === undefined && (one.config["tiers"] as { unit_price?: string }[]).some((tier) => tier.unit_price !== undefined))) {
+    const several = [...catalogue.price_books.keys()].filter((sku) => appliesTo(rule, products.get(sku)!));
+    if (several.length > 0) add("tier_without_currency", "high", rule.name, `gives tier prices with no currency, and ${several.join(", ")} ${several.length === 1 ? "has" : "have"} a price per currency: every quote on ${several.length === 1 ? "it" : "them"} is blocked`);
+  }
+
   // Volume tier rules that cover the same product: only the highest priority one ever applies.
   for (const product of products.values()) {
     if (!product.active) continue;
-    const tiers = live.filter((rule) => rule.kind === "volume_tier" && appliesTo(rule, product)).sort(byPriority);
+    const found = live.filter((rule) => rule.kind === "volume_tier" && appliesTo(rule, product)).sort(byPriority);
+    // Rules for different currencies never meet on one quote.
+    const tiers = found.filter((rule) => found.some((other) => other !== rule && (other.config["currency"] === undefined || rule.config["currency"] === undefined || other.config["currency"] === rule.config["currency"])));
     if (tiers.length > 1) add("overlapping_tiers", "medium", product.sku, `${tiers.map((rule) => rule.name).join(" and ")} both cover it; only ${tiers[0]!.name} applies`);
   }
 
@@ -135,6 +170,9 @@ function candidates(counts: Record<string, number>, findings: readonly Finding[]
   if (has("tier_over_limit")) out.push({ when: "this week", what: "Make the volume tier prices and the discount limits agree", why: `${count("tier_over_limit", "product", "products")} (${subjects("tier_over_limit")}) have tier prices further below list than their limit, so every quote at that volume waits for approval though nobody agreed a discount`, measure: "quotes waiting for approval only because of a tier price", owner: "RevOps and finance", effort: "S", decision: true });
   if (has("rule_names_unknown_sku") || has("rule_names_unknown_family")) out.push({ when: "this week", what: "Point each rule at products that exist", why: `rules name SKUs or families that are not in the catalogue (${[subjects("rule_names_unknown_sku"), subjects("rule_names_unknown_family")].filter(Boolean).join(", ")}); those parts of the rule never apply`, measure: "rules naming unknown SKUs or families", owner: "RevOps", effort: "S" });
   if (has("overlapping_tiers") || has("tier_gap") || has("tier_starts_at_zero") || has("tier_price_rises")) out.push({ when: "this quarter", what: "Give each product one volume tier table whose bands start at 1, with prices that fall with volume", why: `tier problems on ${[subjects("overlapping_tiers"), subjects("tier_gap"), subjects("tier_starts_at_zero"), subjects("tier_price_rises")].filter(Boolean).join(", ")}: an overlapping table is ignored, a first band above 1 prices the units below it at its own price with a warning on every quote, a first band at 0 is read as 1, a rising price punishes buying more`, measure: "tier findings in this check", owner: "RevOps", effort: "S" });
+  if (has("rules_contradict") || has("tier_without_currency")) out.push({ when: "this week", what: "Fix the rules that block every quote on a product", why: `${(counts["rules_contradict"] ?? 0) + (counts["tier_without_currency"] ?? 0)} findings (${[subjects("rules_contradict"), subjects("tier_without_currency")].filter(Boolean).join(", ")}) of rules that contradict each other or give tier prices without a currency`, measure: "rules_contradict and tier_without_currency findings at 0", owner: "RevOps", effort: "S" });
+  if (has("cost_above_list")) out.push({ when: "this week", what: "Check the cost and the list price of products that lose money at full price", why: `${count("cost_above_list", "row costs", "rows cost")} more than its list price (${subjects("cost_above_list")})`, measure: "cost_above_list findings at 0", owner: "Finance with RevOps", effort: "S", decision: true });
+  if (has("no_cost")) out.push({ when: "this quarter", what: "Give every product under a margin floor its cost", why: `${count("no_cost", "product has", "products have")} no cost (${subjects("no_cost")}), so the floor is not checked on them`, measure: "no_cost findings at 0", owner: "Finance", effort: "M" });
   if (has("no_list_price")) out.push({ when: "this quarter", what: "Set a list price on every active product, or mark it inactive", why: `${count("no_list_price", "active product", "active products")} (${subjects("no_list_price")}) ${counts["no_list_price"] === 1 ? "has" : "have"} no list price, so every quote line for them is a hand-typed price no limit compares with list`, measure: "active products with no list price", owner: "RevOps and product", effort: "S" });
   if (has("inactive_in_bundle")) out.push({ when: "this quarter", what: "Take inactive products out of bundles and packages, or bring them back", why: `bundles or packages hold inactive products (${subjects("inactive_in_bundle")}), so quotes built from them carry warnings or retired items`, measure: "bundles and packages holding inactive products", owner: "RevOps", effort: "S" });
   if (has("expired_rule") || has("stack_over_limit")) out.push({ when: "this quarter", what: "Retire expired rules, and align automatic discounts with the approval limit", why: [has("expired_rule") ? `${count("expired_rule", "rule has", "rules have")} ended (${subjects("expired_rule")})` : "", has("stack_over_limit") ? `automatic discounts alone exceed the limit on ${count("stack_over_limit", "product", "products")} (${subjects("stack_over_limit")}), so routine quotes queue for approval` : ""].filter(Boolean).join("; "), measure: "expired rules still listed; quotes waiting for approval on automatic discounts only", owner: "RevOps", effort: "S", decision: has("stack_over_limit") });

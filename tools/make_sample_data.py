@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the pack's made-up sample dataset. Every company, rep and number is invented.
+"""Generate the pack's simulated sample dataset. Every company, rep and number is invented.
 
-The data describes a fictional B2B SaaS seller ("Ledgerline", a finance-ops product priced per
+The data describes a simulated B2B SaaS seller ("Ledgerline", a finance-ops product priced per
 seat) with planted patterns so each skill has something real to find:
   - best customers: fintech and healthtech, 200-999 employees, modern data stack, AI-native or
     digital-native;
@@ -456,7 +456,7 @@ def deal_process_data(deal_rows, out, rng):
 
 SAMPLE_README = """# Sample data
 
-Every company, rep, contact and amount here is made up. Company domains end in `.example`; a few
+Every company, rep, contact and amount here is simulated. Company domains end in `.example`; a few
 prospects and contacts use public free-mail domains (gmail.com and similar) on purpose, so the
 free-mail checks have something to find. Each generator is deterministic: same seed, same files.
 
