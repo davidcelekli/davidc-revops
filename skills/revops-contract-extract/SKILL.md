@@ -17,6 +17,7 @@ from, so the other skills can use them:
 - special terms: overages, true-ups, automatic upgrades and updates, acceptance, credits, free periods, exit rights,
   delivery promises and more, each with what it affects and a question to settle, plus a list of commercial sentences
   no rule recognised;
+- earlier paper: whether this order replaces an earlier one, replaces part of it, runs beside it or amends it;
 - amendments, in the same file or in separate ones: the old and new value side by side;
 - data audit: does the CRM's amount and close date match the signed paper?
 
@@ -93,7 +94,20 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    date, fee, billing, payment or renewal term is "not found". The extractor reads common wording; plain-English or
    unusual wording is yours to read. When you read a value it did not, claim it with its quote like any other. If
    `verify.ts` can't confirm unusual wording, report the value as "read, not machine-checked" with the quote.
-6. **Review the special terms.** `fields.json` `terms` and the report's tables have three lists:
+6. **Settle how it stands to earlier paper.** Read "Earlier orders and agreements" in the report, then read the
+   document for any other mention of an earlier order, plan or contract: the rules miss unusual wording and can
+   misread a negation ("neither agreement is cancelled"). Say which one it is, with the quote:
+
+   | Kind | Means | ARR |
+   |---|---|---|
+   | `replaces` | the earlier order ends and this takes its place (supersedes, in lieu of, "your old plan stops") | swap: old out, new in |
+   | `replaces_part` | named lines, sites or seats move; the rest goes on | swap only those lines |
+   | `runs_alongside` | both stay in force (concurrent, in addition to, "does not replace") | add |
+   | `amends` | terms of the earlier one change, the rest stands | change the same order |
+   | precedence, entire agreement | which paper wins, or a standard clause on prior talks | none: neither ends a paid order |
+
+   If the paper does not settle it, say so and ask. Guessing counts ARR twice or drops it.
+7. **Review the special terms.** `fields.json` `terms` and the report's tables have three lists:
    - `known`: a rule recognised it. `affects` says what it touches (ARR, revenue, billing, renewal, delivery,
      upgrades, operations) and `ask` is the question to settle.
    - `unclassified`: a commercial sentence no rule recognised, or anything under a "Special Terms" heading. **Read
@@ -103,13 +117,13 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    The rules only surface terms. They never say how revenue must be recognised: give finance the sentence, the page
    and the question. A sentence in none of the lists is still in `reading_order.md`, so for a large deal read the
    fees, term and special terms sections in full.
-7. **Write claims** for every value you will report: value, page, and the quote copied exactly from
+8. **Write claims** for every value you will report: value, page, and the quote copied exactly from
    `reading_order.md`:
    ```json
    {"claims": [{"id": "notice", "field": "notice_period", "value": 60, "page": 2,
                 "quote": "notice of non-renewal at least sixty (60) days"}]}
    ```
-8. **Verify.**
+9. **Verify.**
    ```bash
    node scripts/verify.ts --doc extract/ --claims claims.json
    ```
@@ -119,7 +133,7 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    the whole "Net 45" (or a worded term like "Annual upfront" after its label). A yes claim fails if its sentence negates it. Write a notice claim with its unit
    ("3 months", "60 days"): a bare 3 passes for any unit. A fail says why and, for a quote on another
    page, where it is. Fix the claim or drop the value.
-9. **Report only verified values** (format below). Optional: add fields with
+10. **Report only verified values** (format below). Optional: add fields with
    `node scripts/extract.ts --doc extract/ --schema my_fields.json`. This reruns extraction and rewrites
    `fields.json` and `report.md`.
 
@@ -249,12 +263,18 @@ For contracts with amendments, ramps or future start dates, compare versions at 
 - `parse.ts` does no OCR: image-only pages are "not assessed: needs OCR" until you give it an OCR file (see "Scanned
   PDFs"). Support for Docling, MinerU and Tesseract files follows their published formats and is tested on files made for
   the tests, not on a range of real output.
-- Sentence and special-term rules are English and miss unusual wording. Measured once, untouched, on clause sets a
-  separate model wrote without seeing the rules: with ordinary business wording (50 cases) 125 of 151 stated values
-  were read and 1 was wrong; with deliberately unusual wording (40 cases) 54 of 125 were read and 10 were wrong,
-  mostly billing that missed "in advance" or "in arrears" (now flagged `timing_not_read`). Special terms held up
-  better: 139 of 140 and 117 of 122 were listed. `look_here` was added after that and gives a sentence to read for 66
-  of the 70 values still missing or incomplete in the second set. So never treat "not found" as "not there".
+- Sentence, relationship and special-term rules are English and miss unusual wording. They are leads; the reading is
+  yours. First scores on test papers a separate model wrote without seeing the rules:
+
+  | Test | Scripts alone | An agent following this workflow |
+  |---|---|---|
+  | 24 whole contracts, half in unusual wording: stated values read | 75 of 153, 5 wrong | 152 of 153, 1 wrong |
+  | the same: values the paper does not state, left empty | 32 of 37 | 37 of 37 |
+  | the same: special terms listed | 121 of 125 | 125 of 125 |
+  | 60 excerpts: how the paper stands to an earlier one | 32 of 57, 7 wrong | 53 of 57, 1 wrong |
+
+  The contracts were short (about 350 words) and simulated, so expect less on long or scanned paper. The agent was
+  not compared with one working without the skill. Never treat "not found" in the scripts' output as "not there".
 - Encrypted PDFs are "not assessed: encrypted". The skill does not try passwords.
 - Word: 2000 entries per package, 100 MB uncompressed (`--max-unzipped-bytes`); unsafe or repeated entry names,
   encrypted and ZIP64 packages refused. Comments, footnotes, text boxes' layout and Word fields are not read as such.

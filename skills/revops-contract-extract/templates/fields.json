@@ -130,12 +130,14 @@
       "description": "Whether unused commitment or credits carry into the next term",
       "true_phrases": ["roll over", "rolls over", "rollover", "carry over", "carries over", "carried forward", "carry forward", "carries forward", "carries into the next", "carry into the next", "carried into the next"],
       "false_phrases": ["do not roll over", "does not roll over", "will not roll over", "shall not roll over", "no rollover", "not carried forward", "do not carry over", "does not carry over", "expire at the end", "expires at the end", "are forfeited", "is forfeited"],
+      "exclude_context": ["carries on for another", "due to roll over", "agreement rolls over", "contract rolls over", "subscription rolls over", "term rolls over"],
       "flag_partial": true
     },
     {
       "name": "free_months",
       "type": "duration",
       "labels": ["free months", "months free", "free of charge", "at no charge", "no-charge period", "free period"],
+      "exclude_context": ["for up to"],
       "sentence": "free_period"
     },
     {

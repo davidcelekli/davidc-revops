@@ -1,4 +1,5 @@
 /** report.md and reading_order.md. Document text is escaped for Markdown tables and marked as data. Pure. */
+import { RELATIONS } from "./relations.ts";
 import type { FieldsJson, FieldResult } from "./fields.ts";
 import type { Chunk, DocumentJson, TreeJson, TreeNode } from "./model.ts";
 
@@ -97,7 +98,16 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     if ((s.flags ?? []).length > 0) out.push("");
   }
 
-  const { known, unclassified } = fields.terms;
+  const { unclassified } = fields.terms;
+  const isRelation = (term: string): boolean => (RELATIONS as readonly string[]).includes(term);
+  const relations = fields.terms.known.filter((t) => isRelation(t.term));
+  const known = fields.terms.known.filter((t) => !isRelation(t.term));
+  if (relations.length > 0) {
+    out.push("## Earlier orders and agreements", "", "Whether this paper replaces an earlier one or runs beside it decides if its ARR is swapped in or added on. Read each sentence.", "");
+    out.push("| Says | Page | Quoted text | Settle |", "|---|---|---|---|");
+    for (const t of relations) out.push(`| ${t.term} | ${t.page} | ${cell(t.text, 400)} | ${cell(t.ask, 240)} |`);
+    out.push("");
+  }
   if (known.length > 0) {
     out.push("## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations", "", "Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.", "");
     out.push("| Term | Can affect | Page | Figures | Quoted text | Settle |", "|---|---|---|---|---|---|");

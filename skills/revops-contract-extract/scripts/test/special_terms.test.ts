@@ -154,13 +154,20 @@ test("a field with no value points to the sentences that may hold it", async () 
 });
 
 test("billing with no timing read says so, and history or a refusal to renew is not misread", async () => {
-  const loose = await read("# Order Form\n\nFees are invoiced quarterly, once the quarter is done.\n");
+  const loose = await read("# Order Form\n\nFees are invoiced quarterly by the finance team.\n");
   assert.equal(loose.get("billing_frequency"), "quarterly");
   assert.match((loose.out.fields.find((f) => f.name === "billing_frequency")?.flags ?? []).join(), /timing_not_read/);
   assert.ok(loose.out.look_here.some((l) => l.fields.includes("billing_frequency")));
   assert.equal((await read("# Rider\n\nThe licence was paid for in full in 2024.\n")).get("billing_frequency"), undefined);
   assert.equal((await read("# Order Form\n\nNothing renews unless we both sign again.\n")).get("auto_renewal"), false);
   assert.equal((await read("# Order Form\n\nThe start date will be agreed once the survey on 8 September 2027 is done.\n")).get("start_date"), undefined);
+});
+
+test("an agreement that rolls over is not unused credits rolling over, and free storage is not free months", async () => {
+  const got = await read("# Letter\n\nIt carries on for another year unless one of us says no three months before it's due to roll over.\n\nWe will store the goods free of charge for up to two months.\n");
+  assert.equal(got.get("unused_commitment_rollover"), undefined);
+  assert.equal(got.get("free_months"), undefined);
+  assert.equal((await read("# Order Form\n\nUnused credits roll over to the next term.\n")).get("unused_commitment_rollover"), true);
 });
 
 test("a line that talks to an AI is never listed as a term", async () => {

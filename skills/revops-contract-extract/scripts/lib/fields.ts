@@ -736,7 +736,7 @@ function booleanCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate
       if (part !== undefined) c.flags = [...(c.flags ?? []), `partial: the sentence names ${part.display}; read how much of it this covers`];
     }
   }
-  return out;
+  return out.filter((c) => !excludedByContext(page, spec, c));
 }
 
 function clauseCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[] {

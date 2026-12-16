@@ -17,6 +17,14 @@ Status: **ok**.
 | discount | 10% | 1 | Discount: 10% | weak (suspicious_context) | `discount.label_value` |
 | payment_terms | Net 30 | 1 | Payment terms: Net 30 | weak (suspicious_context) | `payment_terms.label_value` |
 
+## Earlier orders and agreements
+
+Whether this paper replaces an earlier one or runs beside it decides if its ARR is swapped in or added on. Read each sentence.
+
+| Says | Page | Quoted text | Settle |
+|---|---|---|---|
+| amends_earlier_paper | 1 | Amendment No. 2 to Order Form OF-2026-0142 between Contoso Cloud Inc. and Northwind Analytics Ltd. | Which terms change, and from when? Read it with the original (combine.ts). |
+
 ## Terms that affect ARR, revenue, billing, renewal, delivery, upgrades or operations
 
 Found by rule. The effect is for a person to judge: nothing here says how revenue must be recognised.

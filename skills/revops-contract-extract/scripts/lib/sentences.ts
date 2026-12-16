@@ -107,7 +107,30 @@ const CADENCE: [string, RegExp][] = [
 const INVOICED = /\b(?:invoic(?:e|es|ed|ing)|bill(?:ed|s|ing)?|payable|paid|prepaid|charged|collect(?:ed)?|taken)\b/i;
 const NOT_BILLING = /\b(?:interest|late|overdue|overages?|excess|usage above|report\w*|implementation|one[- ]time|expenses|support ticket|audit\w*|review\w*|maintenance)\b/i;
 /** Words that price the thing rather than say when it is billed: "per month", "Annual fee". Blanked, so positions hold. */
-const PRICE_WORDS = /(?:\b(?:per|a)\s+|(?<=\d\s)each\s+|\/\s*)(?:annum|year|yr|quarter|month|mo)\b|\b(?:annual|yearly|quarterly|monthly)(?=\s+(?:[a-z]+\s+)?(?:fees?|subscription|charges?|price|amount|commitment|total|rate)\b)/gi;
+const PRICE_WORDS = /(?<!\b(?:(?:invoice|bill|instal?ment|payment)s?|once|twice)\s)(?:\b(?:per|a)\s+|(?<=\d\s)each\s+|\/\s*)(?:annum|year|yr|quarter|month|mo)\b|\b(?:annual|yearly|quarterly|monthly)(?=\s+(?:[a-z]+\s+)?(?:fees?|subscription|charges?|price|amount|commitment|total|rate)\b)/gi;
+
+const SPAN = String.raw`(?:calendar\s+|billing\s+|contract\s+|service\s+|subscription\s+|fee\s+)?(?:months?|quarters?|half-?years?|halves|half|years?|periods?|terms?|cycles?|(?:six|three|twelve|6|3|12)\s+months)`;
+const EACH = String.raw`(?:the|each|every|that|a|this|any|its|their|those|these)`;
+/** "for the month ahead", "for the quarter just gone": what the invoice covers, the surest sign. */
+const COVERS_NEXT = new RegExp(String.raw`\b(?:for|covering)\s+(?:the\s+|each\s+)?(?:${SPAN}\s+(?:ahead|to\s+come|to\s+follow|then\s+(?:beginning|starting)|(?:that\s+is\s+)?(?:about\s+to|just)\s+(?:begin\w*|start\w*)|it\s+opens)|(?:coming|next|following|upcoming|forthcoming)\s+${SPAN})\b`, "i");
+const COVERS_PAST = new RegExp(String.raw`\b(?:for|covering)\s+(?:the\s+|each\s+)?(?:${SPAN}\s+(?:just\s+(?:gone|ended|finished|closed|past|completed)|(?:that\s+)?(?:has\s+)?(?:just\s+)?(?:gone|ended|passed|finished|closed)|before|past|behind)|(?:previous|preceding|prior|past|last)\s+${SPAN})\b`, "i");
+const AHEAD = new RegExp(String.raw`\bin\s+advance\b|\b(?:ahead|in\s+front)\s+of\s+${EACH}\s+(?:\w+\s+)?${SPAN}|\b(?:before|prior\s+to)\s+(?:the\s+(?:start|beginning)\s+of\s+)?${EACH}\s+(?:new\s+|relevant\s+)?${SPAN}(?!\s+(?:ends?|closes?|is\s+(?:over|out)|finishes))|\b(?:at|on|from)\s+(?:the\s+)?(?:very\s+)?(?:start|beginning|outset|opening|commencement)\s+of\s+${EACH}\s+(?:\w+\s+)?${SPAN}|\b(?:on\s+)?(?:the\s+)?(?:first|1st)\s+(?:business\s+|working\s+|calendar\s+)?day\s+of\s+(?:${EACH}\s+)?(?:new\s+|relevant\s+)?${SPAN}|\bas\s+${EACH}\s+(?:new\s+)?${SPAN}\s+(?:begins|starts|opens)\b|\bbeforehand\b|\bwhen\s+${EACH}\s+(?:\w+\s+)?${SPAN}\s+(?:begins|starts|opens)\b`, "i");
+const BEHIND = new RegExp(String.raw`\bin\s+arrears?\b|\b(?:once|when|as\s+soon\s+as)\s+${EACH}\s+(?:\w+\s+)?${SPAN}\s+(?:(?:it['\u2019]s\s+for|it\s+covers|concerned|in\s+question)\s+)?(?:(?:is|are|has|have)\s+)?(?:been\s+)?(?:done|over|finished|finishes|complete[ds]?|closed|closes|ended|ends|up|out|behind|passed|elapsed|run|gone)\b|\bafter\s+${EACH}\s+(?:\w+\s+)?${SPAN}(?:\s+(?:(?:it['\u2019]s\s+for|it\s+covers|concerned|in\s+question)\s+)?(?:(?:is|are|has|have)\s+)?(?:been\s+)?(?:done|over|finished|finishes|complete[ds]?|closed|closes|ended|ends|up|out|behind|passed|elapsed|run|gone))?\b|\b(?:at|after|following|on|upon)\s+(?:the\s+)?(?:very\s+)?(?:end|close|conclusion|completion|expiry|last\s+(?:business\s+|working\s+|calendar\s+)?day)\s+of\s+${EACH}\s+(?:\w+\s+)?${SPAN}|\b(?:at|after)\s+(?:month|quarter|year)-end\b|\bafter\s+the\s+(?:event|fact)\b|\b(?:retrospectively|afterwards)\b`, "i");
+/** A payment period counted from a month's end ("30 days after the end of the month") says nothing about timing. */
+const COUNTED = /\b(?:days?|weeks?|\d+\)?\s+months?)\s+$/i;
+
+interface Timing { when: "advance" | "arrears"; start: number; end: number }
+/** In advance or in arrears, however it is put. Null when nothing says, or when the words pull both ways. */
+export function timingIn(text: string): Timing | null {
+  const at = (re: RegExp, when: Timing["when"]): Timing | null => {
+    const m = re.exec(text);
+    return m === null || COUNTED.test(text.slice(0, m.index)) ? null : { when, start: m.index, end: m.index + m[0].trimEnd().length };
+  };
+  const covers = [at(COVERS_NEXT, "advance"), at(COVERS_PAST, "arrears")].filter((t) => t !== null);
+  if (covers.length > 0) return covers.length === 1 ? (covers[0] as Timing) : null;
+  const says = [at(AHEAD, "advance"), at(BEHIND, "arrears")].filter((t) => t !== null);
+  return says.length === 1 ? (says[0] as Timing) : null;
+}
 
 /** The cadence and timing in a phrase: "Annually in advance" -> "annually in advance". */
 export function billingIn(raw: string): ValueMatch | null {
@@ -116,28 +139,32 @@ export function billingIn(raw: string): ValueMatch | null {
     const m = re.exec(text);
     return m === null ? [] : [{ name, start: m.index, end: m.index + m[0].length }];
   }).filter((h, _i, all) => !all.some((o) => o !== h && o.start <= h.start && h.end <= o.end && o.end - o.start > h.end - h.start));
-  const timing = /\bin (advance|arrears)\b|\bfor the (?:year|quarter|month) (ahead)\b/i.exec(text);
+  const timing = timingIn(raw);
   const cadence = hits.filter((h) => h.name !== "upfront");
-  const best = cadence[0] ?? hits[0];
+  // "Invoiced at the start of the quarter" says how often as well as when.
+  const named = timing === null || cadence.length > 0 ? null : /\b(?:the|each|every|that)\s+(?:calendar\s+)?(month|quarter)\b/i.exec(text.slice(timing.start, timing.end));
+  const best = cadence[0] ?? (named === null || timing === null ? hits[0] : { name: /month/i.test(named[1] ?? "") ? "monthly" : "quarterly", start: timing.start, end: timing.end });
   if (best === undefined || new Set(cadence.map((h) => h.name)).size > 1) return null;
   const upfront = hits.find((h) => h.name === "upfront");
-  const when = timing !== null ? ` in ${(timing[1] ?? "advance").toLowerCase()}` : upfront !== undefined && best.name !== "upfront" ? " in advance" : "";
+  const when = timing !== null ? ` in ${timing.when}` : upfront !== undefined && best.name !== "upfront" ? " in advance" : "";
   const value = `${best.name}${when}`;
-  const ends = [best.end, ...(timing === null ? [] : [timing.index + timing[0].length])];
-  const starts = [best.start, ...(timing === null ? [] : [timing.index])];
+  const ends = [best.end, ...(timing === null ? [] : [timing.end])];
+  const starts = [best.start, ...(timing === null ? [] : [timing.start])];
   return { start: Math.min(...starts), end: Math.max(...ends), value, display: value };
 }
 
 function billing(c: Clause): ValueMatch[] {
   const verb = INVOICED.exec(c.text);
   // "was paid for in full in 2024" is history, not how this order bills.
-  if (verb === null || /\b(?:was|were|has been|have been)\s+(?:already\s+)?(?:paid|invoiced|billed)\b/i.test(c.text)) return [];
+  if (verb === null || /\bcancel\w*\b[^.;]{0,120}\balready paid\b/i.test(c.text) || /\b(?:was|were|has been|have been)\s+(?:already\s+)?(?:paid|invoiced|billed)\b/i.test(c.text)) return [];
   const found = billingIn(c.text);
   if (found === null || (found.value !== "by milestone" && NOT_BILLING.test(c.text))) return [];
   return [{ ...found, start: c.from + Math.min(verb.index, found.start), end: c.from + Math.max(verb.index + verb[0].length, found.end) }];
 }
 
 function fee(c: Clause, per: "year" | "month"): ValueMatch[] {
+  // "Last year's price was $13,800 a year", "under which Customer paid $24,000 a year": what an earlier deal cost.
+  if (/\b(?:(?:was|were|used to be)\s+(?:only\s+)?[$€£]|paid\s+(?:[A-Z]{3}\s*)?[$€£]|(?:prior|previous|old|last year['\u2019]s|expiring)\s+(?:\w+\s+){0,2}(?:agreement|order|contract|price|plan|fee|deal|rate))/i.test(c.text)) return [];
   return findMoney(c.text).flatMap((m) => {
     const after = c.text.slice(m.end);
     const lead = c.text.slice(0, m.start);
@@ -157,6 +184,8 @@ function free(c: Clause): ValueMatch[] {
   return findDuration(c.text).flatMap((m) => {
     const lead = c.text.slice(0, m.start);
     const after = c.text.slice(m.end);
+    // "Fixes are free for three months after launch", "storage free for up to two months": a service, not the fee.
+    if (/\bup to\s*$/i.test(lead) || /^\s+(?:after|following|from)\s+(?:the\s+)?(?:launch|go-?live|delivery|handover|installation|completion|deployment)\b/i.test(after)) return [];
     const first = /\b(?:first|initial|opening|last|final)\s*$/i.test(lead) || /^[^.;]{0,60}\b(?:is|are)\s+(?:\w+\s+)?(?:free|at no charge|no charge|waived)\b/i.test(after);
     const direct = /^\s*(?:(?:are|is|of)\s+)?(?:free|at no charge|no charge)\b/i.test(after) || /\bfree(?: of charge)?\s+for\s+(?:the\s+)?$/i.test(lead) || /\b(?:waived?|waives?)\b[^.;]{0,40}\bfor\s+(?:the\s+)?$/i.test(lead);
     return first || direct ? [{ ...shift(c, m.start, m) }] : [];
@@ -180,6 +209,9 @@ function renewal(c: Clause): ValueMatch[] {
   const agreed = AGREED.exec(c.text);
   const needed = NEEDED.exec(c.text);
   if (agreed !== null && needed !== null) return [{ ...span(needed, false), end: c.from + Math.max(needed.index + needed[0].length, agreed.index + agreed[0].length), start: c.from + Math.min(needed.index, agreed.index) }];
+  // "It will not extend or renew except by written agreement signed by both parties."
+  const refused = /\b(?:will|shall|does|do|is|are)\s*(?:not|n['\u2019]t)\s+(?:\w+\s+){0,3}?(?:renew\w*|extend\w*|continue|roll (?:over|on))\b[^.;]{0,60}\b(?:except|unless|without|other than|save)\b/i.exec(c.text);
+  if (refused !== null && agreed !== null) return [span(refused, false)];
   const lapses = LAPSES.exec(c.text) ?? (yes === null ? OPTION.exec(c.text) : null);
   if (lapses !== null) return [span(lapses, false)];
   if (yes === null || agreed !== null || /\b(?:not|never)\b/i.test(yes[0])) return [];
