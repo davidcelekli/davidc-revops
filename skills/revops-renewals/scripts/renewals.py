@@ -2774,10 +2774,10 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None, 
         for (d, _t), kv in by.items():
             vals = [v for _, v in kv]
             for k, v in kv:
-                snaps[k][d]["support_by_tier"] = round(100 - pct_rank(v, pool.get((d, wide[2][k])) if pool else vals), 1)
+                snaps[k][d]["support_by_tier"] = round(100 - pct_rank(v, pool.get((d, wide[2][k])) if pool else vals), 6)
     for k, series in burn.items():
         for d, ratio in series:
-            snaps[k][d]["commitment_burn"] = round(min(1.0, max(0.0, ratio)) * 100, 1)
+            snaps[k][d]["commitment_burn"] = round(min(1.0, max(0.0, ratio)) * 100, 6)
     user = (profile or {}).get("signals", {})
     integ = {norm_key(x) for x in dims["key_integrations"]["value"]}
     miles = {norm_key(x) for x in dims["success_milestones"]["value"]}
@@ -2799,7 +2799,7 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None, 
         raw[sid][k][r["_date"]] = r.get("value", "")
     for sid, members in (("integrations_live", integ), ("milestone_progress", miles)):
         for (k, d), done in groups[sid].items():
-            snaps[k][d][sid] = round(100.0 * sum(done.get(m, False) for m in members) / len(members), 1)
+            snaps[k][d][sid] = round(100.0 * sum(done.get(m, False) for m in members) / len(members), 6)
         if groups[sid]:
             specs[sid] = {"scale": "share", "direction": "higher", "from": sorted(members)}
     for sid, per in raw.items():
@@ -2824,7 +2824,7 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None, 
                 vals = pool[d] if pool else [n for _, n in kv]
                 for k, n in kv:
                     pr = pct_rank(n, vals)
-                    snaps[k][d][sid] = round(100 - pr if flip else pr, 1)
+                    snaps[k][d][sid] = round(100 - pr if flip else pr, 6)
         else:
             for k, dv in per.items():
                 dated = sorted((d for d in dv if d is not None))
@@ -2847,7 +2847,7 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None, 
                     if sc is not None:
                         if flip and scale in ("score", "share"):
                             sc = 100 - sc
-                        snaps[k][d][sid] = round(sc, 1)
+                        snaps[k][d][sid] = round(sc, 6)
     return snaps, specs, names
 
 

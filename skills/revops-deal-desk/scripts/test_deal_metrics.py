@@ -305,7 +305,7 @@ class YearlyOrderPrice(unittest.TestCase):
         self.assertTrue(why.startswith("not comparable"))
 
     def test_near_misses_stay_mismatches(self):
-        self.assertEqual(self.got("", total="28900")[0], 1)                         # a real total that differs
+        self.assertEqual(self.got("", total="30900")[0], 1)                         # more than the quote: no fee left out
         self.assertEqual(self.got("per_unit: per year, not a total", term="12")[0], 1)   # one year against one year
 
 

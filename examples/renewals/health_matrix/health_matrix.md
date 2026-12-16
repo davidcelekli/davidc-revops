@@ -101,8 +101,8 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Wainfleet | 39 | Red | 1 | 2026-08-31 | api_keys_active 50; commitment_burn 25 |
 | Marchetti | 41.6 | Red | 1 | 2026-11-30 | api_keys_active 57.1; commitment_burn 21.8 |
 | Pellow | 44.6 | Red | 1 | 2026-11-30 | api_keys_active 62.5; commitment_burn 21.8 |
-| Brantham | 48.4 | Red | 1 | 2026-06-30 | api_keys_active 66.7; commitment_burn 25 |
-| Vosper | 48.4 | Red | 1 | 2026-07-31 | api_keys_active 66.7; commitment_burn 25 |
+| Brantham | 48.3 | Red | 1 | 2026-06-30 | api_keys_active 66.7; commitment_burn 25 |
+| Vosper | 48.3 | Red | 1 | 2026-07-31 | api_keys_active 66.7; commitment_burn 25 |
 | Abbotsley | 67 | Yellow | 1 | 2026-05-31 | api_keys_active 100; commitment_burn 25 |
 | Dalby | 67 | Yellow | 1 | 2026-08-31 | api_keys_active 100; commitment_burn 25 |
 | Saltmarsh | 67 | Yellow | 1 | 2026-04-30 | api_keys_active 100; commitment_burn 25 |

@@ -591,6 +591,13 @@ def quote_integrity(m, rows, qcols, order_path, policy, deals, won, forced):
                 na[did] = (f"not comparable: the order gives a yearly price ({o['order_total']:,.2f}) and no total, the quote "
                            f"a total ({q['quote_total']:,.2f})" + (f" for {term:g} months" if term else "; the deal has no term"))
                 continue
+            if o.get("source_field") == "net_price" and diff < 0 and (term is None or term > 12):
+                # no total contract value on the paper: its net price can be one year, or a ramp table's total without the
+                # one-time fees that the quote counts. Above the quote it can't be either, so that stays a mismatch
+                na[did] = (f"not comparable: the order states a net price ({o['order_total']:,.2f}) and no total contract value, "
+                           f"the quote {q['quote_total']:,.2f}. The {abs(diff):,.2f} between them may be later years or one-time fees: "
+                           "read the order" + (f" ({o['document']} p.{o.get('page') or '?'})" if o.get("document") else ""))
+                continue
             pct = abs(oc - qc) / abs(qc) * 100 if qc else 100.0
             x = {"deal_id": did, "quote_id": q.get("quote_id"), "quote_total": round(q["quote_total"], 2),
                  "order_total": round(o["order_total"], 2), "difference": round(diff, 2),
