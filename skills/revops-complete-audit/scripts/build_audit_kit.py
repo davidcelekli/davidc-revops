@@ -110,6 +110,42 @@ def render(text, page, pages):
     return out, ev, unsourced
 
 
+# Words on a wiki page that only make sense to someone reading that page or maintaining the wiki, and what a report says instead.
+PAGE_WORDS = [(re.compile(a), b) for a, b in (
+    (r" \((?:inference|the wiki's (?:own )?inference)\)", ""), (r"\(inference; no source states ([^)]*)\)", r"(no source states \1)"),
+    (r" \([A-Z]{3}-[A-Z]\d{2}\)", ""), (r",? using the pack's [\w-]+ skill", ""),
+    (r"\bis this page's recommendation\b", "is the wiki's own suggestion"), (r"\bThe public company above\b", "One public company"),
+    (r"\bAt one company the maintainer worked at\b", "At one operator's company"), (r"\bthe maintainer('s)?\b", r"one operator\1"),
+    (r"\bThe maintainer('s)?\b", r"One operator\1"), (r"\$(?=\d)", "USD "))]
+AMOUNTS_NOTE = " These amounts are those companies' own, not a target: set yours in your own currency."
+SURVEY_FIGURE = re.compile(r"\bvendor(?:'s|s')? (?:customer )?data\b|\bsurvey\b", re.I)
+
+
+def for_reader(text, scopes=()):
+    """Rendered page text as a report can print it: no page-only words, other companies' money marked as theirs, and a survey's or
+    vendor's figure followed by who was asked, when and how many. `scopes`: the description of each such source, by footnote id."""
+    for rx, to in PAGE_WORDS:
+        text = rx.sub(to, text)
+    if re.search(r"USD \d", text):
+        text += AMOUNTS_NOTE
+    for fid, about in scopes:
+        cite = "[%s: " % fid
+        for s in re.findall(r"(?:[^.;]|\.(?=\w))*[.;]?" + re.escape(cite), text):
+            if re.search(r"\d", s[:-len(cite)]) and SURVEY_FIGURE.search(s):
+                text = text.replace(cite, "(The figure comes from: %s.) %s" % (about.rstrip("."), cite), 1)
+                break
+    return re.sub(r"(?<=[.;])\(The figure", " (The figure", text)
+
+
+def vendor_scopes(text, page, pages):
+    """(footnote id, description of the source page) for each vendor or survey source the text cites."""
+    out = []
+    for fid, info in evidence_map(pages, page).items():
+        if info["label"] in ("vendor", "survey") and info["source"] and "[^%s]" % fid in text:
+            out.append((fid, str(pages[info["source"]]["header"].get("description") or "a source whose page gives no details")))
+    return out
+
+
 def items(sec):
     """Split a section into top-level items: bullets (with continuation lines) or paragraphs."""
     blocks, cur = [], []
@@ -123,7 +159,7 @@ def items(sec):
                 blocks.append(cur)
             cur = []
         elif cur:
-            cur.append(line.strip())
+            cur.append(re.sub(r"^[-*]\s+", "", line.strip()))
         else:
             cur = [line.strip()]
     if cur:
@@ -190,10 +226,11 @@ def parse_rubric(page, pages):
 
 
 def parse_fix(page, pages):
-    """(first three fix steps, owner) from the 'Fix' section.
+    """(first three fix steps, owner, common snag) from the 'Fix' section.
 
     Bulleted sections give one step per bullet; prose sections give one step per sentence. The
-    'Owner:' sentence and 'Common snag' lines are kept out of the steps."""
+    'Owner:' sentence and 'Common snag' lines are kept out of the steps, and a snag out of the owner. A sentence that only leads in to
+    the next bullets ("The parts with evidence:") is dropped, because a step is read on its own."""
     sec = section(page["body"], "Fix") or ""
     bulleted = bool(re.search(r"^[-*]\s+", sec, re.M))
     owner_raw, steps = None, []
@@ -206,21 +243,29 @@ def parse_fix(page, pages):
             if re.search(r"\bOwners?:", s) and not owner_raw:
                 owner_raw = s[s.find("Owner"):]
         parts = [s for s in parts if not re.search(r"\bOwners?:", s) and not SNAG_RE.match(s)]
+        if len(parts) > 1 and parts[-1].rstrip().endswith(":"):
+            parts.pop()
         if not parts:
             continue
         steps.extend([" ".join(parts)] if bulleted else parts)
     summary = []
     for s in steps[:3]:
         text, ev, uns = render(s, page, pages)
-        summary.append({"text": text, "evidence": ev, "unsourced": uns})
-    owner = None
+        summary.append({"text": for_reader(text, vendor_scopes(s, page, pages)), "evidence": ev, "unsourced": uns})
+    owner, snag = None, None
     if owner_raw:
+        at = owner_raw.find("Common snag:")
+        if at > 0:
+            text, ev, uns = render(owner_raw[at:], page, pages)
+            snag = {"text": for_reader(text, vendor_scopes(owner_raw[at:], page, pages)), "evidence": ev, "unsourced": uns}
+            owner_raw = owner_raw[:at].rstrip()
         text, ev, uns = render(owner_raw, page, pages)
+        text = for_reader(text, vendor_scopes(owner_raw, page, pages))
         found = links(owner_raw, page["path"])
         owner = {"text": text,
                  "roles": sorted({p for _, p in found if p.startswith("/roles/")}),
                  "pages": sorted({p for _, p in found if not p.startswith("/roles/")})}
-    return summary, owner
+    return summary, owner, snag
 
 
 # ---------------------------------------------------------------- build
@@ -321,7 +366,7 @@ def build_kit(root):
         if ntype.get(p) != wg.FM:
             continue
         h = pages[p]["header"]
-        fix, owner = parse_fix(pages[p], pages)
+        fix, owner, snag = parse_fix(pages[p], pages)
         occurs = outs(p, "occurs_in")
         area_roles = sorted({r for a in occurs for r in outs(a, "owned_by")})
         fm = {
@@ -337,6 +382,7 @@ def build_kit(root):
             "applies_to": outs(p, "applies_to"),
             "fix_summary": fix,
             "owner": owner,
+            "snag": snag,
             "owner_roles_from_areas": ref(area_roles),
             "templates": ref(ins(p, "implements")),
             "cases": ref(ins(p, "illustrates")),
@@ -428,6 +474,8 @@ def render_bank(kit):
             out.append("- Fix: %s%s\n" % (s["text"], ev_suffix(s)))
         owner = f["owner"]["text"] if f["owner"] else "not stated on the page"
         out.append("- %s\n" % (owner if owner.lower().startswith("owner") else "Owner: " + owner))
+        if f["snag"]:
+            out.append("- %s\n" % f["snag"]["text"])
         if f["owner_roles_from_areas"]:
             out.append("- Area owners: %s\n" % ", ".join(r["title"] for r in f["owner_roles_from_areas"]))
         if f["templates"]:

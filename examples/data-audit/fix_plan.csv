@@ -18,7 +18,7 @@ rank,check,fix,records,open_amount,stage_weight,effort,priority,owner,success_me
 17,bounced_email,"Find current addresses for hard-bounced contacts, or archive them",1,0.0,0.0,S,0.0,marketing ops,hard-bounced contact emails: 1 → 0
 18,invalid_email,"Correct or remove malformed contact emails, then validate the email field on entry",1,0.0,0.0,S,0.0,RevOps,malformed contact emails: 1 → 0
 19,junk_record,Delete test and junk contacts after checking they have no deals or activity,1,0.0,0.0,S,0.0,RevOps,test or junk contact records: 1 → 0
-20,unused_field,"Retire unused fields: hide from layouts, mark deprecated, stop writes, wait, then delete",3,0.0,0.0,M,0.0,CRM admin,unused and underused fields: 3 → 0
+20,unused_field,"Retire account.legacy_segment, opportunity.competitor_notes, opportunity.partner_region: hide from layouts, mark deprecated, stop writes, wait, then delete",3,0.0,0.0,M,0.0,CRM admin,unused and underused fields: 3 → 0
 21,email_domain_mismatch,Check contacts whose email domain differs from their account's: moved jobs or wrong account,1,0.0,0.0,S,0.0,RevOps,contact email domain differs from the account's: 1 → 0
 22,inactive_contact,"Review the archive list of contacts with no activity in a year, then archive (see archive_proposals.csv)",1,0.0,0.0,S,0.0,RevOps,contacts with no activity in a year or more: 1 → 0
 23,role_mailbox,"Replace role mailboxes with named people, or mark them as non-person records",1,0.0,0.0,S,0.0,RevOps,role mailboxes stored as contacts: 1 → 0

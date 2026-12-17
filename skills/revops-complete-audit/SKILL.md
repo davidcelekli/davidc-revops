@@ -235,7 +235,7 @@ says out of date, run `python3 scripts/build_audit_kit.py` to regenerate the kit
 - **Evidence labels.** The kit turns each page footnote into `[id: label]`, where the label is the
   source page's evidence label: `standard`, `filing`, `research`, `survey`, `company`,
   `practitioner`, `vendor`, `operator` or `pack-default`. Keep the label on every claim you repeat.
-  Say "one vendor's data" or "the maintainer's experience" when a claim rests only on `vendor` or
+  Say "one vendor's data" or "one operator's experience" when a claim rests only on `vendor` or
   `operator`. A statement marked `[unsourced]` is a hypothesis: never present it as fact, and say so
   if you use it.
 - **One home per fact.** Quote a benchmark only from its metric page's "Benchmarks", with segment
@@ -249,11 +249,13 @@ Hand back the `audit/` folder and a short summary in chat:
    Follow-up and notes; skipped questions with the reason.
 2. **Report** (`report.md`, `report.json`):
    - "Before anyone acts: what is still to be settled" (`to_settle` in the JSON): one person and first
-     deliverable per action; the money and deadlines the severity x effort order leaves out; today's
-     value and a target per proof metric; how many answers each finding rests on. Settle these with the user; the report never fills them in;
+     deliverable per action; where a maturity level or another answer disagrees with what comes first, and
+     the count that settles it; the cost the severity x effort order leaves out; a first proof per fix and its
+     outcome metric; how many answers each finding rests on. Settle these with the user; the report never fills them in;
    - maturity by stage (areas scored, mean, lowest, findings, what wasn't scored) and by area (the
-     rubric text at the current level and what the next level needs), then each area scored 2 or
-     higher that has a high finding, with the answer beside the level and the fact that settles it;
+     rubric text at the current level and what the next level needs), then "Levels and answers to check":
+     each level whose own words clash with a finding or a clean answer on the same practice, and answers
+     that disagree with each other, with the count that settles it (rules in `scripts/audit_rules.py`);
    - failure modes found, ranked by severity × inverse effort (pack default weights: high 3,
      medium 2, low 1 × S 3, M 2, L 1), ties broken by how many failures each causes downstream,
      then how often it was heard;
@@ -265,8 +267,10 @@ Hand back the `audit/` folder and a short summary in chat:
      person beside each, by day 7), then baseline the signal and proof metrics; effort S in days
      1–30 (at most 3), M in 31–60, L in 61–90, with a fix moved later when the audit also found its
      root cause and that comes first. When a medium or low finding starts before a high one, the plan
-     says why. Each fix has one role to answer for it (the first the wiki names), a due date, the group
-     its metric is measured on and a check date 30 days later; re-score and read the proof metrics at day 90;
+     says why. Each fix has one role to answer for it (the first the wiki names that is one person), a due date,
+     a first proof (a share that can be counted today, and on which records) and a check date 30 days later.
+     An outcome metric that needs a definition or step another fix sets gets no day-7 baseline: the plan says
+     what it needs, which fix sets it and when it starts; re-score and read the proof metrics at day 90;
    - questions planned but not answered (not assessed, not healthy) and warnings.
 3. **Your summary**: at most 3 "first 30 days" actions, each with what, why (the answer or evidence
    that showed it), owner, effort, the metric that proves it, and the page. Policy changes (comp,
@@ -277,7 +281,7 @@ Read the report critically before sending it:
 - A finding resting on one answer and no evidence is a lead, not a conclusion. Say so, or get the
   evidence (the sibling skill named in the routing table).
 - Check each fix fits the profile; the report notes when the wiki scopes a failure to other
-  segments.
+  segments. For firms that sell services or goods some steps are put in words that fit, marked as adapted.
 - Start the action plan with any issue whose delay risks a missed obligation, material cash loss,
   or an irreversible customer impact. Record why it moves ahead of the report's effort-based order.
 - Give each action one accountable role, its first decision or deliverable, and a proof metric with
@@ -335,7 +339,8 @@ What came out (`examples/report.md`):
 - 13 failure modes found, 8 high and 5 medium. First: **Stale pipeline left open** (high, S),
   heard in `SAL-Q04` ("about a third of open deals have a past close date"). Fix: block past close
   dates on new or changed records, count pushes, close stalled deals as lost. Watch close-date push
-  rate and commit slip rate; the proof is close-date push rate. Templates: the pipeline hygiene
+  rate and commit slip rate; the first proof is the share of open deals with a close date in the past,
+  the outcome is close-date push rate. Templates: the pipeline hygiene
   checklist and the validation rule catalogue. Page: `references/wiki/failure-modes/stale-pipeline.md`.
 - Sales and deal execution has the most findings (7), at mean maturity 1.5 over the two areas
   scored. Stage 6 (operating system) has no area rubric, so it shows findings only: RevOps run as a
@@ -360,6 +365,8 @@ What came out (`examples/report.md`):
   failure modes only an interview can settle.
 - `scripts/run_audit.py`: `--plan` and the report; `--evidence`, `--run-skills`, `--skills-root`
   (or `$REVOPS_SKILLS_ROOT`) and `--data` for the sibling skills.
+- `scripts/audit_rules.py`: per failure mode, the first proof, the questions about the same practice, the
+  rubric sentences it can clash with, and the fix in words for services and goods firms [pack default].
 - `scripts/skill_evidence.py`: plans, runs and reads the sibling skills.
 - `scripts/wiki_graph.py`: wiki lint and build.
 - Tests: `python3 -m pytest -q scripts` or `python3 -m unittest discover -s scripts`. Set

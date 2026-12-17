@@ -1987,9 +1987,12 @@ def retention_currency(moves, contracts):
     if stated:
         ccy = next(iter(stated))
         if ccy in SHARED_SIGNS:
-            named = sorted(every & SHARED_SIGNS[ccy])
+            named, all_of = sorted(every & SHARED_SIGNS[ccy]), sorted(every)
+            listed = lambda xs, w: w.join([", ".join(xs[:-1])] * (len(xs) > 1) + xs[-1:])  # noqa: E731
             return ccy, None, [f"the movements are written in {ccy} and which currency {ccy} means is not stated" +
-                               (f" (the contracts use {' and '.join(named)})" if named else "") +
+                               (f" (the contracts use {listed(all_of, ' and ')}" +
+                                (f", and {ccy} could be {listed(named, ' or ')}" if named != all_of else "") + ")"
+                                if named else "") +
                                f": amounts are shown with {ccy} and added as one currency"]
         other = sorted(k for k in accts if book.get(k) and book[k] != {ccy})
         notes = []
@@ -4935,10 +4938,18 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
                   f"{cfg['champion_inactive_days']} days, or a low health score") +
               ". They are under Watch list below and in at_risk.csv (tier watch)."]
     open_keys = {norm_key(r["account"]) for r in rows if is_open(r) or r["status"].startswith("past renewal")}
-    left_out = sorted(a for a in hl if norm_key(a) not in open_keys)
-    if left_out:
-        L += ["", f"{len(left_out)} scored account(s) have no open contract, so they are left out of this list: "
-              f"{', '.join(left_out[:8])}{', ...' if len(left_out) > 8 else ''}."]
+    closed_accts = sorted(a for a in hl if norm_key(a) not in open_keys)
+    left_out = [a for a in closed_accts if hl[a]["band"] in ("Green", "Yellow", "Red")]
+    unscored = len(closed_accts) - len(left_out)
+    if closed_accts:
+        have = lambda n: "has" if n == 1 else "have"  # noqa: E731
+        L += ["", (f"{plural(len(left_out), 'scored account')} {have(len(left_out))} no open contract, so "
+                   f"{'it is' if len(left_out) == 1 else 'they are'} left out of this list: "
+                   f"{', '.join(left_out[:8])}{', ...' if len(left_out) > 8 else ''}." if left_out else "") +
+              (" " if left_out and unscored else "") +
+              (f"{unscored} {'more ' if left_out else ''}account{'' if unscored == 1 else 's'} with no open contract "
+               f"{have(unscored)} no score{' either' if left_out else ''}: no signals, too few of them, or too new."
+               if unscored else "")]
     fresh = sorted(a for a, h in hl.items() if h["band"] == NEW_BAND)
     if fresh:
         L += ["", f"Not scored: {plural(len(fresh), 'account')} paying for fewer than {cfg['backtest_min_tenure_months']} "
@@ -4959,7 +4970,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
              ", ".join(f"{b} {cnt.get(b, 0)}" for b in order) + "." +
              (f" No renewal date, so in no bucket: {sum(not r['bucket'] for r in cal)}."
               if any(not r["bucket"] for r in cal) else "") +
-             (f" Renewed and ended contracts ({len(past)}) are under Past renewals below." if past else ""))
+             (f" Renewed and ended contracts ({len(past)}) are under Renewed and ended contracts below." if past else ""))
     L.append("Notice deadline = renewal date - notice days, for calendar-day notice (\"computed\"). Business-day "
              "notice gets no date: count it with the contract's own calendar. \"not found\" means a source was "
              "read and holds no value; \"not assessed\" means no deadline could be worked out, and its reason follows it, "
@@ -5099,9 +5110,13 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     if ret["notes"]:
         L += [""] + [f"- {n}" for n in ret["notes"]]
     L.append("")
-    # 9. past renewals
+    # 9. renewed and ended contracts
     if past:
-        L += ["## Past renewals", "", "Renewed or ended contracts, for the record; nothing here needs a notice.", ""]
+        ahead = sum(1 for r in past if r["renewal_date"] and str(r["renewal_date"]) > as_of.isoformat())
+        L += ["## Renewed and ended contracts", "", "For the record; nothing here needs a notice." +
+              ((f" All {ahead} have" if ahead == len(past) > 1 else f" {ahead} of these {len(past)} {'has' if ahead == 1 else 'have'}")
+               + f" {'a renewal date' if ahead == 1 else 'renewal dates'} still ahead: "
+               "already renewed, or cancelled before it." if ahead else ""), ""]
         L += table(["Renewal", "Account", "Contract", "Status", "Auto-renew", "Annual value"],
                    [[r["renewal_date"], r["account"], r["contract_id"], r["status"], r["auto_renew"],
                      money(r["annual_value"], r["currency"])] for r in past])

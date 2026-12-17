@@ -1302,7 +1302,7 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
         "multi": len(multi), "multi_share": r4(len(multi) / len(with_reason)) if with_reason else None,
         "no_decision_reason": len(nd_reason),
         "top_two_share": r4(top2 / len(with_reason)) if with_reason else None,
-        "top_two": [k for k, _ in sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:2]]})
+        "top_two": [k for k, _ in sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:2]], "top_two_losses": top2})
     share = q["blank_or_catch_all_share"]
     if share >= cfg["catch_all_flag"]:
         findings.append(finding(
@@ -1385,11 +1385,16 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
             f"{nofm(len(bad), len(checkable))} losses give a reason that can't apply at the stage they were lost at "
             f"(e.g. price lost in {bad[0]['stage_lost']}, before any proposal).", "reason fits the stage lost at",
             "losses whose reason's earliest stage comes after the stage lost at / losses whose reason has a stage rule",
-            r4(len(bad) / len(checkable)), f"{pct(cfg['stage_mismatch_flag'])} [pack default]; stage rules "
-            f"{json.dumps(cfg['stage_fit'])} [pack default]",
+            r4(len(bad) / len(checkable)), f"{pct(cfg['stage_mismatch_flag'])} [pack default]; earliest stage "
+            f"for each reason: {stage_rules(cfg)} [pack default]",
             "pack default reasoning on wiki failure-modes/unreliable-loss-reasons.md (reps pick \"price\" to close "
             "the record)", {"deals": [f"{d['id']} ({d['primary']} at {d['stage_lost']})" for d in bad][:15]}))
     return q
+
+
+def stage_rules(cfg):
+    """The stage rules in words: 'Price from Proposal, Terms and procurement from Negotiation'."""
+    return ", ".join(f"{reason} from {stage}" for reason, stage in cfg["stage_fit"].items()) or "none"
 
 
 def reason_table(lost, cfg):
@@ -1502,7 +1507,7 @@ def competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, val
             by[key].append(d)
     # deals carrying the competitor from the start of the recent quarters to the as-of date (open ones too)
     recent_start = quarters[-k_recent][1]
-    seen_recent = Counter()
+    seen_recent, open_recent = Counter(), Counter()
     for d in deals:
         when = d["close"] if d["status"] in ("won", "lost") else (d["created"] or d["close"])
         if d["status"] == "excluded" or not when or not recent_start <= when <= as_of:
@@ -1511,6 +1516,7 @@ def competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, val
         for c in cs:
             display.setdefault(comp_key(c), c)
             seen_recent[comp_key(c)] += 1
+            open_recent[comp_key(c)] += d["status"] not in ("won", "lost")
     rows = []
     # with the competitor filled mainly on losses every competitive rate reads low, so a competitor is compared
     # with all competitive deals instead of the overall rate
@@ -1541,7 +1547,8 @@ def competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, val
                      "shown": "yes" if shown else f"too few (under {cfg['competitor_min_n']})",
                      "small_sample": w["used_small_sample"], "below_overall": below,
                      "earlier_rate": r4(re_), "earlier_n": ne, "recent_rate": r4(rr), "recent_n": nr,
-                     "trend_p": r4(pt), "trend": trend, "deals_recent": seen_recent.get(key, 0)})
+                     "trend_p": r4(pt), "trend": trend, "deals_recent": seen_recent.get(key, 0),
+                     "deals_recent_open": open_recent.get(key, 0)})
         if below:
             findings.append(finding(
                 "WL-CMP-3", "competitors", "medium",
@@ -1686,8 +1693,10 @@ def battlecards(rows, comp, cfg, as_of, findings, notes):
                 out["missing"].append(row["competitor"])
                 findings.append(finding(
                     "WL-BC-2", "battlecards", "medium",
-                    f"{row['competitor']} is on {row['deals_recent']} deals since {comp['recent_quarters'][0]} and "
-                    "has no battlecard.", "battlecard coverage", "competitors on deals in the last two quarters with "
+                    f"{row['competitor']} is on {row['deals_recent']} deals since {comp['recent_quarters'][0]} "
+                    f"({row['deals_recent'] - row['deals_recent_open']} closed, {row['deals_recent_open']} open) and "
+                    "has no battlecard." + (f" The Competitors table's recent n ({row['recent_n']}) counts only deals "
+                                            "closed in the window." if row["deals_recent"] > row["recent_n"] else ""), "battlecard coverage", "competitors on deals in the last two quarters with "
                     "no battlecard", row["deals_recent"], f"{cfg['battlecard_min_deals']}+ deals [pack default]",
                     "wiki failure-modes/stale-playbooks-and-battlecards.md (how to check: compare the battlecard list "
                     "with competitors on deals in the last two quarters)", {"deals_recent": row["deals_recent"]}))
@@ -2113,7 +2122,9 @@ def report(R, cfg):
               f"{pct(q['blank_or_catch_all_share'])} ({q['blank']} blank, {q['catch_all']} catch-all).",
               f"- Of recorded reasons: cause {pct(q['cause_share'])}, outcome {pct(q['outcome_share'])} "
               f"(one vendor found 44% outcomes), more than one reason {pct(q['multi_share'])}.",
-              f"- Two largest reasons: {', '.join(q['top_two'])} ({pct(q['top_two_share'])}).",
+              f"- Two largest reasons: {', '.join(q['top_two'])}: {q['top_two_losses']} of the {q['recorded']} losses "
+              f"with a reason ({pct(q['top_two_share'])})." +
+              (f" The shares in the table below are of all {q['lost']} losses." if q["recorded"] != q["lost"] else ""),
               f"- No-decision reasons: {q['no_decision_reason']}."]
         if "large_losses" in q:
             L.append(f"- Losses above {q['detail_line_text']} without written detail: "
@@ -2122,7 +2133,7 @@ def report(R, cfg):
             L.append(f"- Written detail on large losses: {q['detail_note']}.")
         if q.get("stage_checkable"):
             L.append(f"- Reasons that don't fit the stage lost at: {nofm(q['stage_mismatch'], q['stage_checkable'])} "
-                     f"of losses with a stage rule ({json.dumps(cfg['stage_fit'])}). Rows in lost_deals.csv.")
+                     f"losses with a stage rule (earliest stage for each: {stage_rules(cfg)}). Rows in lost_deals.csv.")
         L += ["", "| Reason | Kind | Losses | Share | Values |", "|---|---|---|---|---|"]
         for r in R["reason_rows"]:
             L.append(f"| {r['category']} | {r['kind']} | {r['losses']} | {pct(r['share'])} | "
@@ -2373,7 +2384,7 @@ def prep(a, cfg):
                 confirm.append(f"competitor spelled {len(vs)} ways ({', '.join(sorted(vs))}): read as one")
     if not cfg["stage_order"]:
         confirm.append("no stage_order in the config: give the open stages in funnel order so the stage-fit check "
-                       f"can run (stage_fit {json.dumps(cfg['stage_fit'])} needs those stage names)")
+                       f"can run (stage_fit needs those stage names: {stage_rules(cfg)})")
     raw = []
     for k in ("opportunities", "interviews"):
         if files.get(k):

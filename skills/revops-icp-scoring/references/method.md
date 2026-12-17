@@ -242,6 +242,10 @@ The backtest passes only when [pack default]:
   (fixed seeds), so noise can't pass;
 - fit failures are at least 5 points lower in the top tier than the bottom tier.
 
+Both parts are needed. A part that can't be tested is not a pass: no churned customers, a Tier 1 or Tier 3
+under 20 records, or no lost or churned account recorded as `not_fit` (0% in every tier has nothing to fall
+from, however many records there are).
+
 **Out-of-time check (stale model).** Random folds can't tell whether the model is going stale, so
 the run also refits it without the last `out_of_time.days` (default 90) days of wins, dated by
 `won_date` (or `start_date`, `close_date`), scores those recent records, and compares the share of
@@ -261,8 +265,10 @@ faster and bigger.
 "small sample". Wilson rather than the plain normal interval because it stays inside 0-100% and
 behaves at small n and at rates near 0 or 1.
 
-**Verdict: passed, inconclusive or NOT passed.** `passed` is unchanged. The report says
-"inconclusive" instead of "NOT passed" only when all of these hold: retention is the only failing
+**Verdict: passed, inconclusive or NOT passed.** `passed` is true only when both parts pass. With too few
+customers in a tier to test retention it is NOT passed, and the report says why. The report says
+"inconclusive" instead of "NOT passed" in two cases. First, retention passes and the fit-failure part
+can't be tested. Second, when all of these hold: retention is the only failing
 check, Tier 1 retention is above Tier 3, the gap beats the shuffled outcomes, the 95% intervals
 of Tier 1 and Tier 3 retention overlap, and they still allow a gap of the full margin (Tier 1's upper
 bound minus Tier 3's lower bound is at least `retention_margin`). Then the shortfall against the margin is smaller than the

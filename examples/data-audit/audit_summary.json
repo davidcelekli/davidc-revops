@@ -976,7 +976,7 @@
     },
     {
       "check": "unused_field",
-      "fix": "Retire unused fields: hide from layouts, mark deprecated, stop writes, wait, then delete",
+      "fix": "Retire account.legacy_segment, opportunity.competitor_notes, opportunity.partner_region: hide from layouts, mark deprecated, stop writes, wait, then delete",
       "records": 3,
       "open_amount": 0.0,
       "stage_weight": 0.0,
@@ -1147,7 +1147,7 @@
     {
       "check": "unused_field",
       "when": "this quarter",
-      "what": "Retire or repurpose 3 unused and underused fields",
+      "what": "Retire or repurpose 3 unused and underused fields: account.legacy_segment, opportunity.competitor_notes, opportunity.partner_region",
       "why": "fields nobody fills clutter layouts and confuse reports",
       "measure": "fields under 5% filled (excluding new fields)",
       "owner": "CRM admin",

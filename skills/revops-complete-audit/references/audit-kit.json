@@ -107,6 +107,7 @@
     }
    ],
    "slug": "account-hierarchy-missing",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md",
     "/stages/revops-operating-system.md"
@@ -221,6 +222,7 @@
     }
    ],
    "slug": "agent-workflows-without-an-owner",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -291,7 +293,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: the SDR leader, with RevOps or a GTM engineer. Common snag: CRM data isn't ready; 45% said theirs wasn't ready for AI in one vendor survey.[validity: vendor]"
+    "text": "Owner: the SDR leader, with RevOps or a GTM engineer."
    },
    "owner_roles_from_areas": [
     {
@@ -316,6 +318,17 @@
     }
    ],
    "slug": "ai-sdr-without-baseline",
+   "snag": {
+    "evidence": [
+     {
+      "id": "validity",
+      "label": "vendor",
+      "source": "/sources/validity-crm-data-2025.md"
+     }
+    ],
+    "text": "Common snag: CRM data isn't ready; 45% said theirs wasn't ready for AI in one vendor survey. (The figure comes from: Validity press release, survey of 602 CRM users/admins in US, UK, Australia, 2025-07-10.) [validity: vendor]",
+    "unsourced": false
+   },
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -390,7 +403,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]"
+    "text": "Owner: RevOps for the sync and rules; finance or order management for the check."
    },
    "owner_roles_from_areas": [
     {
@@ -439,6 +452,17 @@
     }
    ],
    "slug": "booked-deal-differs-from-contract",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+    "unsourced": true
+   },
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/revops-operating-system.md"
@@ -554,6 +578,7 @@
     }
    ],
    "slug": "churn-not-classified",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md",
     "/stages/renewal-expansion.md"
@@ -698,6 +723,7 @@
     }
    ],
    "slug": "comp-pays-wrong-behaviour",
+   "snag": null,
    "stages": [
     "/stages/renewal-expansion.md",
     "/stages/revops-operating-system.md",
@@ -821,6 +847,7 @@
     }
    ],
    "slug": "conflicting-metric-definitions",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -889,7 +916,7 @@
        "source": "/sources/firstround-berner-cs-2024.md"
       }
      ],
-     "text": "Size the team to the cadence. One vendor's customer data shows about 22 high-touch, 49 mid-touch and 144 low-touch accounts per CSM;[gsratio: vendor] one practitioner says capacity has only segment rules of thumb, set by contract value and support need.[berner: practitioner]",
+     "text": "Size the team to the cadence. One vendor's customer data shows about 22 high-touch, 49 mid-touch and 144 low-touch accounts per CSM; (The figure comes from: A customer success vendor's analysis of accounts and revenue per CSM from its customers' data (July 2022).) [gsratio: vendor] one practitioner says capacity has only segment rules of thumb, set by contract value and support need.[berner: practitioner]",
      "unsourced": false
     },
     {
@@ -962,6 +989,7 @@
     }
    ],
    "slug": "contact-only-at-renewal",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md"
    ],
@@ -1105,6 +1133,7 @@
     }
    ],
    "slug": "context-lost-at-cs-handoff",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/delivery-customer-success.md",
@@ -1234,6 +1263,7 @@
     }
    ],
    "slug": "custom-deal-without-feasibility-check",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md",
     "/stages/sales-deal-execution.md"
@@ -1351,6 +1381,7 @@
     }
    ],
    "slug": "decks-built-by-hand",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -1455,6 +1486,7 @@
     }
    ],
    "slug": "early-discounting",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -1556,6 +1588,7 @@
     }
    ],
    "slug": "fixed-coverage-rule",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -1680,6 +1713,7 @@
     }
    ],
    "slug": "forecast-bias",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -1809,6 +1843,7 @@
     }
    ],
    "slug": "forecast-call-on-stale-data",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md",
     "/stages/sales-deal-execution.md"
@@ -1946,6 +1981,7 @@
     }
    ],
    "slug": "forecast-without-category-rules",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -2058,6 +2094,7 @@
     }
    ],
    "slug": "health-score-not-validated",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md"
    ],
@@ -2154,6 +2191,7 @@
     }
    ],
    "slug": "icp-not-in-data",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -2205,7 +2243,7 @@
        "source": null
       }
      ],
-     "text": "Set the period beyond the sales cycle; the maintainer used 60 days.[operator: operator]",
+     "text": "Set the period beyond the sales cycle; one operator used 60 days.[operator: operator]",
      "unsourced": false
     }
    ],
@@ -2253,6 +2291,7 @@
     }
    ],
    "slug": "idle-owned-accounts",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -2398,6 +2437,7 @@
     }
    ],
    "slug": "manual-provisioning-after-close",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/revops-operating-system.md"
@@ -2498,6 +2538,7 @@
     }
    ],
    "slug": "marketing-measured-on-lead-volume",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -2586,6 +2627,7 @@
     }
    ],
    "slug": "no-recycle-path",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -2703,6 +2745,7 @@
     }
    ],
    "slug": "onboarding-without-success-criteria",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md"
    ],
@@ -2769,7 +2812,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: RevOps. Common snag: a second tool keeps routing in parallel after the move.[unsourced]"
+    "text": "Owner: RevOps."
    },
    "owner_roles_from_areas": [
     {
@@ -2800,6 +2843,17 @@
     }
    ],
    "slug": "opaque-routing-rules",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: a second tool keeps routing in parallel after the move.[unsourced]",
+    "unsourced": true
+   },
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -2853,7 +2907,7 @@
        "source": null
       }
      ],
-     "text": "Trigger billing set-up from closed won (CWH-H03), so the first invoice goes out on its date.[operator: operator][unsourced]",
+     "text": "Trigger billing set-up from closed won, so the first invoice goes out on its date.[operator: operator][unsourced]",
      "unsourced": false
     },
     {
@@ -2864,7 +2918,7 @@
        "source": "/sources/upflow-b2b-payments-2024.md"
       }
      ],
-     "text": "Move small accounts to card or direct debit: in one vendor's data, payers with card over 40% of the mix had a median delay of about one day, against about 15 days under 20%.[upflow: vendor]",
+     "text": "Move small accounts to card or direct debit: in one vendor's data, payers with card over 40% of the mix had a median delay of about one day, against about 15 days under 20%. (The figure comes from: Upflow, 2024-07-12, 500+ organisations.) [upflow: vendor]",
      "unsourced": false
     }
    ],
@@ -2909,6 +2963,7 @@
     }
    ],
    "slug": "overdue-invoices-not-chased",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md"
    ],
@@ -2994,6 +3049,7 @@
     }
    ],
    "slug": "owned-account-leads-misrouted",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -3026,7 +3082,7 @@
        "source": null
       }
      ],
-     "text": "Split the field in two: sourced-by (marketing, business development, account executive, partner, product, customer) and channel, both fixed lists, with sourced-by locked at creation (inference; no source states the two-field rule).[unsourced]",
+     "text": "Split the field in two: sourced-by (marketing, business development, account executive, partner, product, customer) and channel, both fixed lists, with sourced-by locked at creation (no source states the two-field rule).[unsourced]",
      "unsourced": true
     },
     {
@@ -3108,6 +3164,7 @@
     }
    ],
    "slug": "pipeline-credit-disputed",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -3219,6 +3276,7 @@
     }
    ],
    "slug": "pricing-change-surprises-customers",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/sales-deal-execution.md"
@@ -3331,6 +3389,7 @@
     }
    ],
    "slug": "product-launched-before-quoting-ready",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -3451,6 +3510,7 @@
     }
    ],
    "slug": "quota-without-capacity",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md",
     "/stages/sales-deal-execution.md"
@@ -3560,6 +3620,7 @@
     }
    ],
    "slug": "quote-order-mismatch",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md",
     "/stages/sales-deal-execution.md"
@@ -3671,6 +3732,7 @@
     }
    ],
    "slug": "quotes-outside-the-crm",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -3713,7 +3775,7 @@
        "source": null
       }
      ],
-     "text": "Set size floors for changing terms. Published examples: one product-led company considers redlines only above $20,000 a year and the customer's own paper usually only above about $200,000.[phrules: company] A public company makes no changes to standard terms below $25,000 and considers customer paper only above $100,000;[gitstages: company] its legal guidance expects minimal changes for a $30,000 opportunity and decides by size, strategic importance and future market.[gitneg: company] At one company the maintainer worked at, mid-market deals could not redline at all; only enterprise deals above a higher floor could.[operator: operator]",
+     "text": "Set size floors for changing terms. Published examples: one product-led company considers redlines only above USD 20,000 a year and the customer's own paper usually only above about USD 200,000.[phrules: company] A public company makes no changes to standard terms below USD 25,000 and considers customer paper only above USD 100,000;[gitstages: company] its legal guidance expects minimal changes for a USD 30,000 opportunity and decides by size, strategic importance and future market.[gitneg: company] At one operator's company, mid-market deals could not redline at all; only enterprise deals above a higher floor could.[operator: operator] These amounts are those companies' own, not a target: set yours in your own currency.",
      "unsourced": false
     },
     {
@@ -3801,6 +3863,7 @@
     }
    ],
    "slug": "redlines-on-every-deal",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -3924,6 +3987,7 @@
     }
    ],
    "slug": "renewal-not-created-at-close",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/renewal-expansion.md"
@@ -4065,6 +4129,7 @@
     }
    ],
    "slug": "renewals-worked-late",
+   "snag": null,
    "stages": [
     "/stages/renewal-expansion.md",
     "/stages/sales-deal-execution.md"
@@ -4166,7 +4231,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: the meeting's chair for actions; RevOps for tracking, and for turning repeat exceptions into validation rules (inference).[unsourced]"
+    "text": "Owner: the meeting's chair for actions; RevOps for tracking, and for turning repeat exceptions into validation rules.[unsourced]"
    },
    "owner_roles_from_areas": [
     {
@@ -4194,6 +4259,7 @@
     }
    ],
    "slug": "reviews-without-actions",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -4297,6 +4363,7 @@
     }
    ],
    "slug": "revops-as-ticket-queue",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -4404,6 +4471,7 @@
     }
    ],
    "slug": "rpo-read-as-forecast",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md"
    ],
@@ -4470,7 +4538,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: the SDR and sales leaders, with RevOps building the fields and reports. Common snag: AEs accept everything to avoid friction, so watch early closed-lost reasons.[unsourced]"
+    "text": "Owner: the SDR and sales leaders, with RevOps building the fields and reports."
    },
    "owner_roles_from_areas": [
     {
@@ -4498,6 +4566,17 @@
     }
    ],
    "slug": "sdr-handoff-without-criteria",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: AEs accept everything to avoid friction, so watch early closed-lost reasons.[unsourced]",
+    "unsourced": true
+   },
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -4630,6 +4709,7 @@
     }
    ],
    "slug": "security-review-found-late",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -4666,7 +4746,7 @@
        "source": "/sources/procore-10k-fy25.md"
       }
      ],
-     "text": "Test candidate measures against won deals: revenue, a domain measure (in the maintainer's vertical software example, clients managed), or spend for usage-priced products.[operator: operator] Public vertical companies do this: Toast organises acquisition by customer size, type and geography, and Procore prices on construction volume.[toast: filing][procore: filing]",
+     "text": "Test candidate measures against won deals: revenue, a domain measure (in one operator's vertical software example, clients managed), or spend for usage-priced products.[operator: operator] Public vertical companies do this: Toast organises acquisition by customer size, type and geography, and Procore prices on construction volume.[toast: filing][procore: filing]",
      "unsourced": false
     },
     {
@@ -4733,6 +4813,7 @@
     }
    ],
    "slug": "segments-dont-predict-deals",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -4857,6 +4938,7 @@
     }
    ],
    "slug": "self-serve-and-sales-split",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -4961,6 +5043,7 @@
     }
    ],
    "slug": "seller-activity-stages",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -5007,7 +5090,7 @@
        "source": "/sources/evolv-10k-fy2025.md"
       }
      ],
-     "text": "Get terms to finance before signing. The public company above fixed its weakness with a new deal desk policy, sales certifications and contract attestations, so that all financially significant terms reach accounting and finance before signature.[evolv: filing]",
+     "text": "Get terms to finance before signing. One public company fixed its weakness with a new deal desk policy, sales certifications and contract attestations, so that all financially significant terms reach accounting and finance before signature.[evolv: filing]",
      "unsourced": false
     },
     {
@@ -5091,6 +5174,7 @@
     }
    ],
    "slug": "side-terms-outside-deal-desk",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/sales-deal-execution.md"
@@ -5200,6 +5284,7 @@
     }
    ],
    "slug": "single-threaded-deals",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -5255,7 +5340,7 @@
        "source": null
       }
      ],
-     "text": "A dashboard by handoff and team, and alerts to the receiving manager at or before breach. This is how the maintainer's teams tracked breaches.[operator: operator]",
+     "text": "A dashboard by handoff and team, and alerts to the receiving manager at or before breach. This is how one operator's teams tracked breaches.[operator: operator]",
      "unsourced": false
     }
    ],
@@ -5343,6 +5428,7 @@
     }
    ],
    "slug": "sla-breaches-not-tracked",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md",
     "/stages/marketing-demand.md",
@@ -5450,6 +5536,7 @@
     }
    ],
    "slug": "slow-untiered-lead-response",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -5539,6 +5626,7 @@
     }
    ],
    "slug": "stage-and-status-mixed",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -5675,6 +5763,7 @@
     }
    ],
    "slug": "stale-pipeline",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -5743,7 +5832,7 @@
        "source": null
       }
      ],
-     "text": "Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an \"affected content\" line to that record is this page's recommendation.[unsourced]",
+     "text": "Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an \"affected content\" line to that record is the wiki's own suggestion.[unsourced]",
      "unsourced": false
     }
    ],
@@ -5794,6 +5883,7 @@
     }
    ],
    "slug": "stale-playbooks-and-battlecards",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -5876,6 +5966,7 @@
     }
    ],
    "slug": "stale-scoring-model",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -5944,7 +6035,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: RevOps. Common snag: the fallback owner is a person who has since changed role (inference).[unsourced]"
+    "text": "Owner: RevOps."
    },
    "owner_roles_from_areas": [
     {
@@ -5973,6 +6064,17 @@
     }
    ],
    "slug": "unassigned-leads",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: the fallback owner is a person who has since changed role.[unsourced]",
+    "unsourced": true
+   },
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -6044,7 +6146,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: RevOps with sales leadership, using the pack's territory skill."
+    "text": "Owner: RevOps with sales leadership."
    },
    "owner_roles_from_areas": [
     {
@@ -6073,6 +6175,7 @@
     }
    ],
    "slug": "unbalanced-territories",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -6185,6 +6288,7 @@
     }
    ],
    "slug": "unbilled-usage",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md"
    ],
@@ -6323,6 +6427,7 @@
     }
    ],
    "slug": "unclear-discount-authority",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -6381,7 +6486,7 @@
        "source": "/sources/tsia-renewal-ownership-2020.md"
       }
      ],
-     "text": "Write the lanes down. Common models: - CS owns renewal, upsell and expansion; sales owns only net-new logos. The operator ran this, with CSM check-ins uncovering new needs.[operator: operator] - A customer success team owns renewals, upsell and cross-sell next to separate sales teams for new customers, as one public company described.[datadog: filing] - CS owns renewal and adoption; account managers or sales own expansion.[cz25: vendor][gsindex: vendor] - Renewal specialists own renewals; expansion goes to sales or account management.[tsia: research]",
+     "text": "Write the lanes down. Common models: CS owns renewal, upsell and expansion; sales owns only net-new logos. The operator ran this, with CSM check-ins uncovering new needs.[operator: operator] A customer success team owns renewals, upsell and cross-sell next to separate sales teams for new customers, as one public company described.[datadog: filing] CS owns renewal and adoption; account managers or sales own expansion.[cz25: vendor][gsindex: vendor] Renewal specialists own renewals; expansion goes to sales or account management.[tsia: research]",
      "unsourced": false
     },
     {
@@ -6486,6 +6591,7 @@
     }
    ],
    "slug": "unclear-expansion-ownership",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md",
     "/stages/renewal-expansion.md"
@@ -6592,6 +6698,7 @@
     }
    ],
    "slug": "undefined-lifecycle-stages",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -6699,6 +6806,7 @@
     }
    ],
    "slug": "undefined-win-rate",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -6820,6 +6928,7 @@
     }
    ],
    "slug": "undocumented-crm-fields",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -6953,6 +7062,7 @@
     }
    ],
    "slug": "unenforced-stage-requirements",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -6989,7 +7099,7 @@
        "source": "/sources/bridge-group-sdr-2025.md"
       }
      ],
-     "text": "Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)).[bridge: survey]",
+     "text": "Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey]",
      "unsourced": false
     },
     {
@@ -7014,7 +7124,7 @@
    "owner": {
     "pages": [],
     "roles": [],
-    "text": "Owner: RevOps, with sales managers. Common snag: nobody updates availability, so the pauses don't happen (inference).[unsourced]"
+    "text": "Owner: RevOps, with sales managers."
    },
    "owner_roles_from_areas": [
     {
@@ -7042,6 +7152,17 @@
     }
    ],
    "slug": "uneven-lead-distribution",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: nobody updates availability, so the pauses don't happen.[unsourced]",
+    "unsourced": true
+   },
    "stages": [
     "/stages/marketing-demand.md"
    ],
@@ -7173,6 +7294,7 @@
     }
    ],
    "slug": "unplanned-ramp-and-attrition",
+   "snag": null,
    "stages": [
     "/stages/marketing-demand.md",
     "/stages/revops-operating-system.md",
@@ -7287,6 +7409,7 @@
     }
    ],
    "slug": "unreliable-loss-reasons",
+   "snag": null,
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
@@ -7308,7 +7431,7 @@
    "fix_summary": [
     {
      "evidence": [],
-     "text": "Use the automation change-control checklist (references/wiki/templates/automation-change-control-checklist.md) (request, design, sandbox, canary and full test, release, rollback). The parts with evidence:",
+     "text": "Use the automation change-control checklist (references/wiki/templates/automation-change-control-checklist.md) (request, design, sandbox, canary and full test, release, rollback).",
      "unsourced": false
     },
     {
@@ -7391,6 +7514,7 @@
     }
    ],
    "slug": "untested-automation-changes",
+   "snag": null,
    "stages": [
     "/stages/revops-operating-system.md"
    ],
@@ -7518,6 +7642,7 @@
     }
    ],
    "slug": "untiered-support-load",
+   "snag": null,
    "stages": [
     "/stages/delivery-customer-success.md"
    ],
@@ -7648,6 +7773,7 @@
     }
    ],
    "slug": "usage-forecast-as-bookings",
+   "snag": null,
    "stages": [
     "/stages/contract-to-cash.md",
     "/stages/sales-deal-execution.md"

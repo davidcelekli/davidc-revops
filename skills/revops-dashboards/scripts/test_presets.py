@@ -141,6 +141,47 @@ class Pipeline(Base):
         self.assertIn("target is already met", spec["takeaways"][0])
         self.assertTrue(all(r["target_coverage"] == "" for r in self.csv_rows(spec, self.widget(spec, "coverage"))))
 
+    def test_movement_does_not_ask_a_met_quarter_for_cover(self):
+        def edit(met):
+            def f(s):
+                s["coverage"]["current"].update(target_met=met)
+                s["waterfall"].update(lost=900.0, new=100.0)
+            return f
+        w = self.widget(self.edited(edit(True)), "pipeline-movement")
+        self.assertNotIn("has to cover", w["so_what"])
+        self.assertIn("target is already met", w["so_what"])
+        self.assertIn("comes on top", w["so_what"])
+
+    def test_movement_asks_an_open_quarter_for_cover(self):
+        def edit(s):
+            s["coverage"]["current"].update(target_met=False)
+            s["coverage"]["next"].update(target_met=True)        # another quarter's target changes nothing
+            s["waterfall"].update(lost=900.0, new=100.0)
+        self.assertIn("what is left has to cover the quarter", self.widget(self.edited(edit), "pipeline-movement")["so_what"])
+
+    def test_a_rep_call_under_what_has_closed_is_flagged(self):
+        nm = lambda k, d: d  # noqa: E731
+        c = type("C", (), {"money": staticmethod(lambda v: f"{v:,.0f}")})()
+        out = presets._range_so_what(c, nm, ["Q2", 210, 230, 260], "inside", 150, 200)
+        self.assertIn("less than the 200 already closed", out)
+        for call, won in ((205, 200), (200, 200), (150, None)):
+            self.assertNotIn("already closed", presets._range_so_what(c, nm, ["Q2", 210, 230, 260], "inside", call, won))
+
+    def test_the_page_passes_the_closed_amount_to_the_rep_call_check(self):
+        import csv
+        import shutil
+        folder = os.path.join(self.dir, "pf-call")
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["pipeline"]), folder)
+        path = os.path.join(folder, "forecast.csv")
+        with open(path, encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        next(r for r in rows if r["method"] == "rep call")["amount"] = "1000000.0"       # 1,219,100 has closed
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, rows[0])
+            w.writeheader()
+            w.writerows(rows)
+        self.assertIn("already closed", self.widget(self.preset("pipeline", folder)[0], "forecast-range")["so_what"])
+
     def test_movement_names_the_quarter_it_covers(self):
         spec, _, _ = self.preset("pipeline")
         w = self.widget(spec, "pipeline-movement")
@@ -422,6 +463,29 @@ class Icp(Base):
         with open(os.path.join(EXAMPLES, FOLDERS["icp"], "icp_model.json"), encoding="utf-8") as fh:
             top = max(json.load(fh)["enrichment"], key=lambda e: e["priority"])
         self.assertTrue(enr["so_what"].startswith(presets.label(top["attribute"])), enr["so_what"])
+
+    def icp_with_enrichment(self, name, rows):
+        folder = os.path.join(self.dir, name)
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["icp"]), folder)
+        path = os.path.join(folder, "icp_model.json")
+        with open(path, encoding="utf-8") as fh:
+            model = json.load(fh)
+        model["enrichment"] = [{"attribute": a, "prospect_coverage": cov, "priority": p, "where_to_get_it": "a data provider"} for a, cov, p in rows]
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(model, fh)
+        return self.preset("icp", folder)[0]
+
+    def test_full_coverage_is_not_called_a_gap(self):
+        spec = self.icp_with_enrichment("icp-full", [("employees", 1.0, 0.0), ("industry", 1.0, 0.0)])
+        w = self.widget(spec, "enrichment-gap")
+        self.assertIn("no enrichment needed", w["title"])
+        self.assertNotIn("first", w["title"] + w["subtitle"] + w["so_what"])
+        self.assertNotIn("100%", " ".join(spec["takeaways"]))
+
+    def test_a_real_gap_is_still_named(self):
+        spec = self.icp_with_enrichment("icp-gap", [("employees", 0.4, 0.2), ("industry", 1.0, 0.0)])
+        w = self.widget(spec, "enrichment-gap")
+        self.assertIn("known for only 40% of prospects: fill it first", w["title"])
 
     def test_empty_engagement_is_not_assessed(self):
         spec, _, _ = self.preset("icp")

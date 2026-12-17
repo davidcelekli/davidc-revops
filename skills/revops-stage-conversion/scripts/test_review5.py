@@ -37,6 +37,22 @@ class FewReplies(unittest.TestCase):
         self.assertEqual((s["single_threading"]["single_threaded"], s["engagement"]["not_assessed_deals"]["single-threaded"]), (0, []))
 
 
+class NotAFinding(unittest.TestCase):
+    def test_the_sentence_reads_for_each_way_of_counting(self):
+        say = lambda bases, early="no clear difference": m.exposure_text(  # noqa: E731
+            {"label": "communications", "bases": bases, "early_window": early}, 30)
+        self.assertTrue(say(["per week"]).startswith("Not a finding: win rates by communications differ when counted per "
+                                                     "week the deal was open, but not in its first 30 days."))
+        self.assertIn("differ when counted over the deal's full life, but not", say(["full life"]))
+        self.assertIn("counted over the deal's full life and per week the deal was open, but not", say(["full life", "per week"]))
+        self.assertIn("on an equal window the gap disappears", say(["per week"]))
+
+    def test_too_few_early_deals_is_not_called_a_gap_that_disappears(self):
+        text = m.exposure_text({"label": "touchpoints", "bases": ["per week"], "early_window": "small sample"}, 30)
+        self.assertNotIn("disappears", text)
+        self.assertIn("too few deals to compare on their first 30 days", text)
+
+
 class EarlyDecisionMaker(unittest.TestCase):
     """The rate is over every deal that reached stage 2; leaving out the ones a reply could change would bias it."""
     def test_no_rate_when_a_reply_could_change_many_deals(self):

@@ -137,7 +137,7 @@ Urgent items come first. After the title, the inputs and a one-line run summary:
    pointer to the watch list.
 4. `## Renewal calendar`: open renewals only (open, or "past renewal: confirm status").
 5. Auto-renew traps, Uplift, `## Usage commitments` (when there is usage or a commitment), `## Watch list`,
-   Retention, `## Past renewals` (renewed and ended contracts), Data notes.
+   Retention, `## Renewed and ended contracts`, Data notes.
 
 Headings are never renamed by `names`.
 
@@ -162,7 +162,7 @@ Headings are never renamed by `names`.
   and is worth at least `successor_min_share` (0.5) [pack default] of this one's annual value. A
   nearby contract that fails any of these (a cancelled or small add-on) is named in the Check column
   and the old contract stays open or "past renewal: confirm status". Renewed and ended contracts sit
-  at the bottom of renewal_calendar.csv, with no bucket, and under Past renewals in the report.
+  at the bottom of renewal_calendar.csv, with no bucket, and under Renewed and ended contracts in the report.
 - **Check column:** an open contract whose deadline has passed says "notice deadline passed N days
   ago" (plus "(latest possible date)" when the basis isn't stated); business-day notice whose rough
   reading has passed says "business-day notice deadline roughly <date> has probably passed"; a

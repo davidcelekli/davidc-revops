@@ -10,7 +10,7 @@ Read-only. Every figure below names its rule; attribution models describe influe
   - Definition: An opportunity's sourced-by value (who created the demand) is set at creation and not changed later; a change after creation moves pipeline credit between teams.
   - Evidence: opportunity id: O-2001; status: won; change: SDR -> Marketing on 2026-04-11 15:20:00 by mops.admin (source_history.csv row 2)
   - Evidence: opportunity id: O-2002; status: open; change: AE -> Partner on 2026-09-15 14:02:00 by partner.ops (source_history.csv row 3)
-- **[high] CAC payback (new-customer ARR) by segment: CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12** 17.0 months (28 new customers, $291,400 new ARR, $322,001 S&M) (threshold: under 12 months; source: Bessemer 'Scaling to $100 million' (2021) [practitioner])
+- **[high] CAC payback (new-customer ARR) by segment: CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12** smb: 17.0 months (28 new customers, $291,400 new ARR, $322,001 S&M) (threshold: under 12 months; source: Bessemer 'Scaling to $100 million' (2021) [practitioner])
   - Definition: Trailing four complete quarters; S&M carries the segment in the spend file; gross-profit basis.
   - Evidence: spend window: 2025-07 to 2026-06; period: 2025-10-01 to 2026-09-30
 - **[medium] Pipeline credit recorded once: sourced-by blank at creation, set later** 1 opportunities (threshold: 0; source: wiki reasoning (sourced-by set at creation) [unsourced in the wiki])

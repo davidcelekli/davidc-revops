@@ -348,6 +348,19 @@ class Quality(Run):
                          ("Proposal", "stage_at_loss column"))
         self.assertEqual(rows["D0002"]["stage_source"], "stage field")
 
+    def test_stage_rules_are_written_in_words(self):
+        self.run_wl([deal(i, stage="Closed Lost", stage_at_loss="Discovery") for i in range(1, 4)],
+                    cols=COLS + ["stage_at_loss"], config=self.HIST_ORDER)
+        self.assertNotIn('{"', self.report)
+        self.assertIn("Price from Proposal", self.report)
+
+    def test_two_largest_reasons_state_their_base(self):
+        # 3 + 2 of the 6 losses with a reason; the table's shares are of all 8 losses
+        opps = many(1, 3) + many(10, 2, reason="No budget") + [deal(20, reason="Legal terms")] + many(30, 2, reason="")
+        self.run_wl(opps)
+        self.assertIn("Two largest reasons: Price, Budget: 5 of the 6 losses with a reason (83%). The shares in the "
+                      "table below are of all 8 losses.", self.report)
+
     def test_stage_fit_not_assessed_without_order(self):
         self.run_wl([deal(1)])
         self.assertTrue(any("no stage order" in n for n in self.s["not_assessed"]))
@@ -468,6 +481,14 @@ class Battlecards(Run):
         self.assertEqual(sorted(self.s["battlecards"]["unowned_or_old"]), ["Acme", "Steady"])
         for fid in ("WL-BC-1", "WL-BC-2", "WL-BC-3"):
             self.assertIn(fid, self.ids)
+
+    def test_a_missing_card_says_which_deals_it_counts(self):
+        opps = many(1, 4, competitor="NoCard", q="2026-Q3") + many(10, 2, outcome="open", competitor="NoCard", q="2026-12-20",
+                                                                    created_date="2026-08-01")
+        self.run_wl(opps, cards=[{"competitor": "Acme", "last_updated": "2026-11-01", "owner": "A", "next_review": ""}])
+        text = next(f["finding"] for f in self.s["findings"] if f["id"] == "WL-BC-2")
+        self.assertRegex(text, r"NoCard is on 6 deals since \S+ \(4 closed, 2 open\) and has no battlecard\. ")
+        self.assertIn("The Competitors table's recent n (4) counts only deals closed in the window.", text)
 
     def test_without_cards_not_assessed(self):
         self.run_wl([deal(1), deal(2, "won")])

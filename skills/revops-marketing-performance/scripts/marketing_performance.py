@@ -2052,11 +2052,12 @@ def build_findings(R, cfg):
         for s in R["cac"]["segments"]:
             if s.get("verdict") == "over target":
                 F.append(finding(
-                    f"payback-over-target:{s['segment']}", "high", "CAC payback (new-customer ARR) by segment",
+                    f"payback-over-target:{s['segment']}", "high",
+                    "CAC payback (new-customer ARR) by segment",
                     "CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross "
                     "margin) x 12",
                     "Trailing four complete quarters; S&M carries the segment in the spend file; gross-profit basis.",
-                    f"{s['payback_months']} months ({s['new_customers']} new customers, "
+                    f"{s['segment']}: {s['payback_months']} months ({s['new_customers']} new customers, "
                     f"{money(s['new_customer_arr'], base)} new ARR, {money(s['sm_spend_lagged'], base)} S&M)",
                     f"under {s['target_months']} months", "Bessemer 'Scaling to $100 million' (2021) [practitioner]",
                     [{"spend_window": s["spend_window"], "period": s["period"]}],

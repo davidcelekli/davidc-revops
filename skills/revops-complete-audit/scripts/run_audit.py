@@ -37,6 +37,7 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import audit_rules as rules  # noqa: E402
 import skill_evidence as se  # noqa: E402
 
 SKILL_ROOT = os.path.normpath(os.path.join(HERE, ".."))
@@ -64,7 +65,6 @@ AXIS_ALIASES = {
 }
 PROFILE_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit"}
 SIZING_DUE, CHECK_AFTER = 7, 30      # pack defaults: the sizing step is due on day 7; a fix is checked 30 days after it is due
-CONFLICT_LEVEL = 2                   # pack default: from this level up, a high finding in the same area is shown beside the score
 ANSWERS_KEYS = {"company", "answers", "maturity", "notes"}
 ANSWER_KEYS = {"answer", "heard", "skip_condition_met", "evidence"}
 QID_RE = re.compile(r"^[A-Z]{3}-Q\d{2}$")
@@ -329,14 +329,19 @@ ROLES = [(re.compile(r"^(?:the )?(?:%s)\b" % words, re.I), role) for words, role
     (r"head of customer success|customer success leadership|CS leader", "head of customer success"),
     (r"CS operations", "CS operations lead"), (r"sales compensation", "sales compensation lead"), (r"engineering", "head of engineering"),
     (r"sales leadership|sales leaders?|sales managers", "head of sales"), (r"marketing operations", "marketing operations lead"),
-    (r"product owner", "product owner"), (r"product", "head of product"), (r"finance", "finance leader"), (r"legal", "head of legal"),
-    (r"billing operations", "billing operations lead"), (r"deal desk", "deal desk lead"), (r"meeting's chair", "meeting's chair"),
+    (r"product owner", "head of product"), (r"product", "head of product"), (r"finance", "finance leader"), (r"legal", "head of legal"),
+    (r"billing operations", "billing operations lead"), (r"deal desk", "deal desk lead"),
     (r"CRO", "CRO"))]
+
+
+# A role that is a different person for each meeting, deal or account can't answer for the fix as a whole.
+MANY_PEOPLE = re.compile(r"^\s*(?:the |an? )?(?:(?:each|every)\b|[\w-]+(?:'s| of (?:each|every)) )", re.I)
 
 
 def accountable_role(owner, area_roles=()):
     """The one role that answers for a fix, or None when neither the page nor its areas name one."""
     text = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", owner or "").strip()
+    text = ";".join(part for part in text.split(";") if not MANY_PEOPLE.match(part)).strip()
     for rx, role in ROLES:
         if rx.search(text):
             return role
@@ -400,8 +405,7 @@ METRIC_GROUP = {
     "unbilled-usage-rate": "billable usage in the period, at contract rates",
     "won-without-provisioning": "won deals whose set-up time limit has passed",
 }
-# A fix judged on a metric that another finding says has no agreed definition needs that definition first.
-DEFINED_BY = {"opportunity-win-rate": "undefined-win-rate"}
+OUTCOME_NOTE = {"stale-pipeline": "It can rise at first, while old dates are being corrected."}
 
 
 def slug(path):
@@ -428,7 +432,7 @@ def quarter_end(as_of, month):
     return q + 1, datetime.date(y, m + 1, 1) - datetime.timedelta(days=1)
 
 
-def calendar_lines(profile, as_of):
+def calendar_lines(profile, as_of, slugs=frozenset()):
     """How the plan ties to the company's own calendar and revenue unit, or that the profile gives neither."""
     month, unit, out = profile.get("fiscal_year_start_month"), profile.get("revenue_unit"), []
     if month and as_of:
@@ -442,15 +446,105 @@ def calendar_lines(profile, as_of):
     if missing:
         out.append("The company profile doesn't say %s, so %s." % (" or ".join(missing), ", and ".join(
             [w for w, there in (("the windows below count days, not fiscal quarters", month),
-                                ("the first step has to settle which unit the figures use (for example ARR, contract value or usage revenue)", unit))
+                                ("the first step has to settle which unit the figures use (for example %s)" % rules.unit_examples(slugs), unit))
              if not there])))
     if unit:
         out.append("Figures are to be given in %s, the unit in the company profile." % unit.strip())
+    out += [line for seg, line in rules.COUNT_APART if seg in slugs]
+    return out
+
+
+FIGURE = re.compile(r"(?<![\w-])(?!(?:19|20)\d\d\b)\d|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|"
+                    r"ninety|hundreds?|thousands?|dozen|half|a (?:third|quarter|fifth|tenth))\b", re.I)
+NOT_AN_ANSWER = re.compile(r"\b(?:don't|do not|doesn't|not) (?:know|sure)\b|\bno idea\b|\bn/a\b", re.I)
+
+
+def said(answer):
+    """True for what a person said, not a line this audit wrote from a data check ("From the data: ... found 1")."""
+    return not (answer or "").startswith("From the data:")
+
+
+def clean(answers, q):
+    """True when a person answered the question and the answer showed no failure. A data check that found nothing is no such answer: it
+    looks at one thing, and the question asks about more."""
+    a = answers.get(q)
+    return bool(a and not a["heard"] and said(a["answer"]) and not NOT_AN_ANSWER.search(a["answer"]))
+
+
+def as_found(description, heard_answers):
+    """The wiki's general description, without its claim that nobody measures something when an answer gives the figure."""
+    if any(said(a) and FIGURE.search(a) for a in heard_answers):
+        return re.sub(r",? and nobody measures [^.,;]*", "", description)
+    return description
+
+
+def fit_steps(steps, failure, slugs):
+    """The fix steps in words that fit the company's business: each adapted step says so and drops the page's own sources."""
+    new, out = rules.fitted(failure, slugs), []
+    for i, st in enumerate(steps):
+        if new and i < len(new) and new[i]:
+            kind = rules.firm_kind(slugs)
+            st = {"text": new[i], "unsourced": False, "evidence": [],
+                  "adapted": "in words for %s" % rules.FIRM[kind] if kind != "other" else "in general words"}
+        out.append(st)
+    return out
+
+
+def settle_fact(failure):
+    """What to count to see which of two statements is right."""
+    share, group = rules.FIRST_PROOF.get(failure, (None, None))
+    return "count the %s, among %s" % (share, group) if share else "look at the last ten records the finding is about"
+
+
+def level_conflicts(kit, maturity, answers, findings, scoped_stages):
+    """Maturity levels whose own words clash with an answer or a finding on the same practice."""
+    by_slug, out = {slug(fd["path"]): fd for fd in findings}, []
+    for t in kit.data["topics"]:
+        m = maturity.get(t["path"]) if t["kind"] == "area" and t["stage"] in scoped_stages else None
+        if not m:
+            continue
+        rub, rows = {r["level"]: r for r in t["rubric"]}, {}
+        for code, level, words, kind, failures, wording, asked in rules.LEVEL_CLAIMS:
+            if code != t["code"] or not {
+                    rules.HAS: level <= m["level"], rules.LACKS: level >= m["level"], rules.NOTHING: level == m["level"]}[kind]:
+                continue
+            for f in failures:
+                fd, row = by_slug.get(f), None
+                if kind == rules.LACKS:
+                    ok = [q for q in rules.PRACTICE.get(f, ()) if not fd and clean(answers, q)
+                          and (not wording or wording.search(answers[q]["answer"]))]
+                    if ok:
+                        row = {"question": ok[0], "asked": kit.q[ok[0]]["text"], "answer": answers[ok[0]]["answer"]}
+                elif fd:
+                    heard = [h for h in fd["heard_in"] if (not asked or h["id"] in asked) and (not wording or wording.search(h["answer"]))]
+                    if heard:
+                        row = {"rank": fd["rank"], "finding": fd["title"], "question": heard[0]["id"], "answer": heard[0]["answer"]}
+                used = [x["question"] for key, xs in rows.items() for x in xs if kind == rules.LACKS or key == (level, words)]
+                if row and row["question"] not in used:
+                    rows.setdefault((level, words), []).append(dict(row, settle=settle_fact(f)))
+        for (level, words), against in rows.items():
+            out.append({"area": t["title"], "level": m["level"], "level_name": rub[m["level"]]["name"] if m["level"] in rub else None,
+                        "says": words, "says_level": level, "against": against})
+    return out
+
+
+def answer_conflicts(kit, answers, findings):
+    """A failure heard in one answer while another answer about the same practice was clean."""
+    out = []
+    for fd in findings:
+        f = slug(fd["path"])
+        heard = {h["id"] for h in fd["heard_in"]}
+        for q in rules.PRACTICE.get(f, ()):
+            if q not in heard and clean(answers, q):
+                out.append({"rank": fd["rank"], "finding": fd["title"], "answer": fd["heard_in"][0]["answer"],
+                            "other_question": q, "other_asked": kit.q[q]["text"], "other_answer": answers[q]["answer"], "settle": settle_fact(f)})
+                break
     return out
 
 
 def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=None):
     plan = plan_questions(kit, segs, axes, profile, answers, scope)
+    slugs = {slug(x) for x in segs}
     status = {p["id"]: p for p in plan}
     warnings = []
     scoped_stages = {s["path"] for s in kit.data["stages"] if not scope or s["order"] in scope}
@@ -483,6 +577,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         if f["applies_to"] and not set(f["applies_to"]) & segs:
             notes.append("the wiki scopes this failure to %s; confirm it applies here"
                          % ", ".join(kit.title(s) for s in f["applies_to"]))
+        fix = fit_steps(evidence_lines(f["fix_summary"]), slug(p), slugs)
         templates = [{"path": wiki_ref(t["path"]), "title": t["title"], "scope": "fix"} for t in f["templates"]]
         cases = [{"path": wiki_ref(c["path"]), "title": c["title"], "scope": "failure mode"} for c in f["cases"]]
         area_paths = [a["path"] for a in f["occurs_in"]]
@@ -492,21 +587,28 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         if not cases:
             cases = [{"path": wiki_ref(c), "title": kit.title(c), "scope": "area"}
                      for a in area_paths for c in kit.topic.get(a, {}).get("cases", [])]
+        if rules.firm_kind(slugs) != "other":                           # a case about prepaid usage credits says nothing to them
+            cases = [c for c in cases if not re.search(r"\bcredits\b", c["title"])]
         dedupe = lambda xs: [x for i, x in enumerate(xs) if x["path"] not in [y["path"] for y in xs[:i]]]
+        owner = re.sub(r"^\s*Owners?(?: and snags?)?:\s*", "", f["owner"]["text"]) if f["owner"] else None
+        if owner and rules.firm_kind(slugs) != "other":
+            owner = re.sub(r"\busage\b", "delivery", owner).replace("engineering the meter", "the delivery team the record of work done")
         owner_roles = [{"path": wiki_ref(r), "title": kit.title(r), "from": "fix section"}
                        for r in (f["owner"]["roles"] if f["owner"] else [])]
         owner_roles += [{"path": wiki_ref(r["path"]), "title": r["title"], "from": "area owner"}
                         for r in f["owner_roles_from_areas"]]
         findings.append({
-            "rank": rank, "path": wiki_ref(p), "title": f["title"], "description": f["description"],
+            "rank": rank, "path": wiki_ref(p), "title": f["title"],
+            "description": as_found(f["description"], [answers[q]["answer"] for q in heard[p]]),
             "severity": f["severity"], "effort": f["effort"], "score": sev_w * eff_w,
             "stages": [{"path": wiki_ref(s), "title": kit.title(s)} for s in f["stages"]],
             "areas": [{"path": wiki_ref(a["path"]), "title": a["title"]} for a in f["occurs_in"]],
             "heard_in": [{"id": q, "page": wiki_ref(kit.q[q]["page"]), "question": kit.q[q]["text"],
                           "answer": answers[q]["answer"], "evidence": answers[q]["evidence"]}
                          for q in heard[p]],
-            "fix": evidence_lines(f["fix_summary"]),
-            "owner": re.sub(r"^\s*Owners?(?: and snags?)?:\s*", "", f["owner"]["text"]) if f["owner"] else None,
+            "fix": fix,
+            "snag": f["snag"]["text"] if f.get("snag") else None,
+            "owner": owner,
             "owner_roles": dedupe(owner_roles),
             "watch_metrics": [{"path": wiki_ref(m["path"]), "title": m["title"]} for m in f["signalled_by"]],
             "proof_metrics": [{"path": wiki_ref(m["path"]), "title": m["title"]} for m in f["fix_verified_by"]],
@@ -523,6 +625,20 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
     prereqs = {fd["path"]: [u["path"] for u in fd["caused_by_found"]
                             if u["path"] in by_path and u["path"] != fd["path"]]
                for fd in findings}
+    # A fix judged on a metric that another finding says can't be read yet comes after the fix that makes it readable, unless the
+    # wiki's own causes run the other way.
+    by_slug = {slug(fd["path"]): fd for fd in findings}
+    ahead = {p: list(us) for p, us in prereqs.items()}
+
+    def _leads_to(a, b, seen=()):
+        return a == b or any(_leads_to(a, u, seen + (b,)) for u in ahead[b] if u not in seen)
+
+    for fd in findings:
+        for m in fd["proof_metrics"]:
+            for f in rules.NEEDS_FIRST.get(slug(m["path"]), ((),))[0]:
+                u = by_slug[f]["path"] if f in by_slug else None
+                if u and u not in ahead[fd["path"]] and not _leads_to(fd["path"], u):
+                    ahead[fd["path"]].append(u)
     base_day = {fd["path"]: BUCKET_BY_EFFORT.get(fd["effort"], 90) for fd in findings}
     day_of = dict(base_day)
 
@@ -543,7 +659,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         in_deg = {p: 0 for p in item_by}
         children = {p: [] for p in item_by}
         for p in item_by:
-            for u in prereqs[p]:
+            for u in ahead[p]:
                 if u in item_by:
                     in_deg[p] += 1
                     children[u].append(p)
@@ -576,7 +692,17 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
     phases = []
     unit = (profile.get("revenue_unit") or "").strip()
     high_first = sorted(findings, key=lambda fd: (-SEV_W.get(fd["severity"], 1), fd["rank"]))
-    found_by_slug = {slug(fd["path"]): fd["rank"] for fd in findings}
+
+    def not_yet(metric):
+        """What a metric needs before it can be read, and the finding whose fix sets that: the latest one due, when there are several."""
+        failures, what, step = rules.NEEDS_FIRST.get(slug(metric["path"]), ((), None, 0))
+        us = sorted((by_slug[f] for f in failures if f in by_slug), key=lambda x: (day_of[x["path"]], x["rank"]))
+        if not us:
+            return None
+        return {"metric": metric["title"], "needs": what, "rank": us[-1]["rank"], "step": step + 1, "due": day_text(day_of[us[-1]["path"]], as_of)}
+
+    metrics_now = [m for m in watch + [m for m in proof if m not in watch] if not not_yet(m)]
+    metrics_later = [x for x in map(not_yet, watch + [m for m in proof if m not in watch]) if x]
     for day, label in ((30, "Days 1-30"), (60, "Days 31-60"), (90, "Days 61-90")):
         steps = []
         if day == 30 and findings:
@@ -588,23 +714,28 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
                               ", the high ones first," if 0 < n_high < len(findings) else "", " in %s" % unit if unit else ""),
                 "accountable": "RevOps leader", "due": day_text(SIZING_DUE, as_of), "sizes": [fd["rank"] for fd in high_first]})
         if day == 30 and (watch or proof):
-            steps.append({"action": "Take a baseline of the signal metrics and of the metrics that prove each fix, before "
-                                    "changing anything",
-                          "metrics": watch + [m for m in proof if m not in watch],
+            steps.append({"action": "Take a baseline before changing anything: the first proof of each fix (the share named in its step below) "
+                                    "and these metrics",
+                          "metrics": metrics_now, "starts_later": metrics_later,
                           "accountable": "RevOps leader", "due": day_text(SIZING_DUE, as_of)})
         for fd in buckets[day]:
             first = fd["fix"][0]["text"] if fd["fix"] else "See the Fix section of the page"
             step = {"finding": fd["title"], "rank": fd["rank"], "action": first,
                     "owner": fd["owner"] or ", ".join(r["title"] for r in fd["owner_roles"]) or
-                    "not stated in the wiki", "page": fd["path"],
-                    "done_when": [m["title"] for m in fd["proof_metrics"]] or ["not in wiki"],
+                    "none named", "page": fd["path"],
+                    "done_when": [m["title"] for m in fd["proof_metrics"]] or ["none named"],
                     "accountable": accountable_role(fd["owner"], [x["title"] for x in fd["owner_roles"]]),
                     "due": day_text(day, as_of), "check_on": day_text(day + CHECK_AFTER, as_of),
                     "measured_on": [{"metric": m["title"], "group": METRIC_GROUP.get(slug(m["path"]))} for m in fd["proof_metrics"]]}
-            undefined = sorted({found_by_slug[DEFINED_BY[slug(m["path"])]] for m in fd["proof_metrics"]
-                                if DEFINED_BY.get(slug(m["path"])) in found_by_slug} - {fd["rank"]})
-            if undefined:
-                step["needs_definition_from"] = undefined
+            f = slug(fd["path"])
+            if f in rules.FIRST_PROOF:
+                step["first_proof"] = dict(zip(("share", "group"), rules.FIRST_PROOF[f]), should="fall" if f in rules.FALLS else "rise")
+            later = [x for x in map(not_yet, fd["proof_metrics"]) if x]
+            if later:
+                step["not_yet_measurable"] = later
+            if f in OUTCOME_NOTE:
+                step["outcome_note"] = OUTCOME_NOTE[f]
+            step["other_steps"] = len(fd["fix"]) - 1 if fd["fix"] else 0
             ps = prereqs[fd["path"]]
             if ps:
                 step["prerequisites"] = [
@@ -616,8 +747,8 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
                     step["effort_window"] = WINDOW_LABEL[base_day[fd["path"]]]
             steps.append(step)
         if day == 90:
-            steps.append({"action": "Re-score maturity with the same rubric and read the proof metrics "
-                                    "against the baseline from the first week", "metrics": proof})
+            steps.append({"action": "Re-score maturity with the same rubric, and read each first proof and these metrics against the baseline from "
+                                    "the first week, or against their first value where they could only start later", "metrics": proof})
         phase = {"window": label, "steps": steps}
         lower = [fd for fd in buckets[day] if fd["severity"] != "high"]
         later = [fd for d in (60, 90) if d > day for fd in buckets[d] if fd["severity"] == "high"]
@@ -627,7 +758,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         phases.append(phase)
 
     # maturity by area and stage
-    areas, conflicts = [], []
+    areas = []
     for t in kit.data["topics"]:
         if t["kind"] != "area" or (scope and t["stage"] not in scoped_stages):
             continue
@@ -644,14 +775,6 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
             "findings": [fd["title"] for fd in findings
                          if wiki_ref(t["path"]) in [a["path"] for a in fd["areas"]]],
         })
-        here = wiki_ref(t["path"])                                      # it belongs to the area, or was heard in its interview
-        against = [fd for fd in findings if fd["severity"] == "high" and here in
-                   [a["path"] for a in fd["areas"]] + [h["page"] for h in fd["heard_in"]]]
-        if lvl is not None and lvl >= CONFLICT_LEVEL and against:
-            conflicts.append({"area": t["title"], "level": lvl, "level_name": areas[-1]["level_name"],
-                              "observed": areas[-1]["observed"], "findings": [
-                                  {"rank": fd["rank"], "finding": fd["title"],
-                                   "heard": fd["heard_in"][0]["answer"] if fd["heard_in"] else ""} for fd in against]})
     stages = []
     for s in kit.data["stages"]:
         if s["path"] not in scoped_stages:
@@ -685,13 +808,17 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         "coverage": {"planned": len(asked), "skipped": len(plan) - len(asked),
                      "answered": len(answers), "planned_unanswered": unanswered},
         "severity_counts": sev_count,
-        "stages": stages, "areas": areas, "level_conflicts": conflicts, "findings": findings,
-        "calendar": calendar_lines(profile, as_of), "plan_30_60_90": phases,
+        "stages": stages, "areas": areas, "level_conflicts": level_conflicts(kit, maturity, answers, findings, scoped_stages),
+        "answer_conflicts": answer_conflicts(kit, answers, findings), "findings": findings,
+        "calendar": calendar_lines(profile, as_of, slugs), "plan_30_60_90": phases,
         "warnings": warnings,
         "ranking_rule": "pack default: score = severity weight (high 3, medium 2, low 1) x effort weight "
                         "(S 3, M 2, L 1); ties broken by downstream failures caused, then times heard, "
                         "then page path",
     }
+    group_of = {p["id"]: kit.title(p["page"]) for p in plan}
+    report["coverage"]["unanswered_by_topic"] = [{"topic": t, "questions": sum(1 for q in unanswered if group_of[q] == t)}
+                                                 for t in dict.fromkeys(group_of[q] for q in unanswered)]
     report["missing_pages"] = missing_pages(report)
     return report
 
@@ -742,6 +869,7 @@ def shared_owner(owner):
 def to_settle(report):
     """What has to be settled before anyone acts on the findings: read off the report itself, never invented."""
     window = {st["rank"]: ph["window"] for ph in report["plan_30_60_90"] for st in ph["steps"] if "finding" in st}
+    steps = {st["rank"]: st for ph in report["plan_30_60_90"] for st in ph["steps"] if "finding" in st}
     first = report["plan_30_60_90"][0]["window"]
     rows = []
     for fd in report["findings"]:
@@ -749,9 +877,12 @@ def to_settle(report):
                      "owner": fd["owner"] or ", ".join(x["title"] for x in fd["owner_roles"]) or None,
                      "accountable": accountable_role(fd["owner"], [x["title"] for x in fd["owner_roles"]]),
                      "shared_owner": shared_owner(fd["owner"]) if fd["owner"] else len(fd["owner_roles"]) > 1,
-                     "answers": sum(1 for h in fd["heard_in"] if not (h["answer"] or "").startswith("From the data:")),
+                     "answers": sum(1 for h in fd["heard_in"] if said(h["answer"])),
                      "severity": fd["severity"], "data_rows": len(fd.get("skill_evidence") or []),
                      "proof_metrics": [m["title"] for m in fd["proof_metrics"]],
+                     "first_proof": steps.get(fd["rank"], {}).get("first_proof"),
+                     "not_yet_measurable": steps.get(fd["rank"], {}).get("not_yet_measurable", []),
+                     "figure_heard": any(said(h["answer"]) and FIGURE.search(h["answer"] or "") for h in fd["heard_in"]),
                      "other_kind_of_company": any("the wiki scopes this failure to" in n for n in fd["notes"])})
     sev = {fd["rank"]: fd["severity"] for fd in report["findings"]}
     late_high = [x["rank"] for x in rows if sev[x["rank"]] == "high" and x["window"] != first]
@@ -767,6 +898,35 @@ def ranks(xs):
     return ", ".join("#%d" % x for x in xs)
 
 
+def joined(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def conflict_lines(r):
+    """(ranks it touches, text) for every clash between a level, an answer and a finding, with the count that settles it."""
+    out = []
+    for x in r["level_conflicts"]:
+        base = "" if x["says_level"] == x["level"] else " (from level %d, which level %d builds on)" % (
+            x["says_level"], x["level"]) if x["says_level"] < x["level"] else " (the words of level %d, one it hasn't reached)" % x["says_level"]
+        for a in x["against"]:
+            who = "#%d %s, where the answer was" % (a["rank"], a["finding"]) if "rank" in a else "asked \"%s\", the answer was" % a["asked"].strip()
+            out.append(([a["rank"]] if "rank" in a else [], "**%s is scored level %d %s**, which says \"%s\"%s. Against it: %s \"%s\" "
+                        "To settle it, %s." % (x["area"], x["level"], x["level_name"] or "", x["says"], base, who,
+                                              ended(short_answer(a["answer"])), a["settle"])))
+    return out
+
+
+def ended(text):
+    text = text.strip()
+    return text if text[-1:] in ".!?" else text + "."
+
+
+def answer_conflict_lines(r):
+    return [([x["rank"]], "**#%d %s** rests on \"%s\" But asked \"%s\", the answer was \"%s\" To settle it, %s." % (
+        x["rank"], x["finding"], ended(short_answer(x["answer"])), x["other_asked"], ended(short_answer(x["other_answer"])), x["settle"]))
+        for x in r["answer_conflicts"]]
+
+
 def render_to_settle_md(r):
     s, c = r.get("to_settle") or to_settle(r), r["coverage"]
     rows = s["actions"]
@@ -779,23 +939,40 @@ def render_to_settle_md(r):
            "This report says what is wrong and in what order to look at it. It can't settle the following: the first step of the "
            "plan below does.\n\n"]
     out.append("- **Who answers for each action.** The owners are roles from the wiki, not people in this company"
-               + ("; %d of %d name more than one role, so the plan picks one to answer for the fix: the first the wiki names" % (
+               + ("; %d of %d name more than one role, so the plan picks one to answer for the fix: the first the wiki names that is one person" % (
                    len(shared), n) if shared else "")
                + ". For every action name one person in that role and the first deliverable; the plan gives the date it is due.\n")
-    line = ("- **What it is worth.** The order comes from severity and effort: no answer so far gives the money, the "
-            "customers or the deadline behind a finding")
+    clash = answer_conflict_lines(r) + conflict_lines(r)
+    top = sorted({x["rank"] for x in rows if x["rank"] <= 3 or x["window"] == r["plan_30_60_90"][0]["window"]})
+    about = list(dict.fromkeys(["#%d" % x["rank"] for x in r["answer_conflicts"]] + ["the level of %s%s" % (
+        x["area"], "".join(" against #%d" % a["rank"] for a in x["against"] if "rank" in a)) for x in r["level_conflicts"]]))
+    near = [text for on, text in clash if set(on) & set(top)]
+    if near:
+        out.append("- **Where the evidence disagrees on what comes first (%s).** Settle this before starting the fix.\n" % ranks(top))
+        out += ["  - %s\n" % text for text in near]
+    else:
+        out.append("- **Where the evidence disagrees.** This report's checks of answers against each other and against the levels found nothing that "
+                   "speaks against what comes first (%s)." % ranks(top)
+                   + (" They did find a clash on %s: see \"Levels and answers to check\" below." % joined(about) if clash else "") + "\n")
+    line = "- **What it is worth.** The order comes from severity and effort, not from what a finding costs"
     if s["waiting_high"]:
         level = " or ".join(sorted({x["severity"] or "unrated" for x in rows if x["rank"] in s["earlier_lower"]}, reverse=True))
         line += ", so %s (%s severity) %s in the first 30 days while %s (high) %s" % (
             ranks(s["earlier_lower"]), level, "starts" if len(s["earlier_lower"]) == 1 else "start", ranks(s["waiting_high"]),
             "waits" if len(s["waiting_high"]) == 1 else "wait")
-    out.append(line + ". Change the order once the plan's first step has put a figure and a deadline beside each.\n")
+    figures = [x["rank"] for x in rows if x["figure_heard"]]
+    out.append(line + "." + (" The answers under %s already hold a number to start from." % ranks(figures) if figures else "")
+               + " Change the order once the plan's first step has put a figure and a deadline beside each.\n")
     none = [x["rank"] for x in rows if not x["proof_metrics"]]
     k = len(s["proof_metrics"])
+    later = list(dict.fromkeys(m["metric"] for x in rows for m in x["not_yet_measurable"]))
     out.append("- **How you will know it worked.** "
-               + ("%d metric%s the fix%s. The plan says who or what each is measured on and when to check it. Each "
-                  "still needs today's value and a target, written down before anything changes." % (k, "s prove" if k != 1 else " proves", "es" if n != 1 else "") if k else "")
-               + (" No metric is named for %s: choose one." % ranks(none) if none else "") + "\n")
+               + ("Each fix has a first proof: a share that can be counted today and should move once the fix is in place. " if any(
+                   x["first_proof"] for x in rows) else "")
+               + ("%d metric%s the fix%s over time. Write down a target for each, and today's value where it can be read, before anything changes." % (
+                   k, "s prove" if k != 1 else " proves", "es" if n != 1 else "") if k else "")
+               + (" %s can't be read yet: the plan says what each needs first and when it starts." % joined(later) if later else "")
+               + (" No outcome metric is named for %s: use the first proof, or choose one." % ranks(none) if none else "") + "\n")
     one = s["single_answer"]
     out.append("- **How much it rests on.** %d of %d planned questions were answered, and %s on a single answer%s. Ask a second "
                "person, or check the records, before spending money on one of those.\n" % (
@@ -805,14 +982,17 @@ def render_to_settle_md(r):
     if other:
         out.append("- **Whether it applies here.** The wiki describes %s for another kind of company. Confirm the fix fits this one.\n"
                    % ranks(other))
-    out.append("\n| # | Finding | Starts | Who answers for it | To prove it, baseline | Rests on |\n|---|---|---|---|---|---|\n")
+    out.append("\n| # | Finding | Starts | Who answers for it | First proof (count it by day %d) | Then the outcome | Rests on |\n|---|---|---|---|---|---|---|\n" % SIZING_DUE)
     for x in rows:
         rests = ", ".join(["%d answer%s" % (x["answers"], "" if x["answers"] == 1 else "s")] * bool(x["answers"] or not x["data_rows"])
                           + ["%d row%s in your data" % (x["data_rows"], "" if x["data_rows"] == 1 else "s")] * bool(x["data_rows"]))
         owner = x["accountable"] or "nobody named"
-        out.append("| %d | %s | %s | %s | %s | %s |\n" % (
+        wait = {m["metric"]: m for m in x["not_yet_measurable"]}
+        out.append("| %d | %s | %s | %s | %s | %s | %s |\n" % (
             x["rank"], md_cell(x["finding"]), x["window"], md_cell(owner),
-            md_cell(", ".join(x["proof_metrics"])) or "none named", rests))
+            md_cell("The %(share)s, among %(group)s" % x["first_proof"]) if x["first_proof"] else "none named",
+            md_cell(", ".join(m + (" (from %s, after #%d)" % (wait[m]["due"], wait[m]["rank"]) if m in wait else "")
+                              for m in x["proof_metrics"])) or "none named", rests))
     return "".join(out)
 
 
@@ -860,6 +1040,8 @@ def ev_text(step):
     t = step["text"]
     if step["unsourced"]:
         t += " *(unsourced in the wiki: treat as a hypothesis)*"
+    if step.get("adapted"):
+        t += " *(adapted from the wiki's step, %s)*" % step["adapted"]
     return t
 
 
@@ -872,15 +1054,25 @@ def role_text(st):
 
 
 def proof_text(st):
-    """What shows the fix worked: each metric, who or what it is measured on, against the baseline, on a date."""
-    if not st["measured_on"]:
-        return "No metric is named: choose one, and take its value before the change."
-    out = "Proof: %s, against the baseline, on %s." % ("; ".join(
-        m["metric"] + (" measured on %s" % m["group"] if m["group"] else " (the group is on the metric's page)") for m in st["measured_on"]),
-        st["check_on"])
-    if st.get("needs_definition_from"):
-        out += " Agree how the win rate is counted first (%s)." % ranks(st["needs_definition_from"])
-    return out
+    """What shows the fix worked: a share that can be counted now, then each outcome metric, or when that can first be read."""
+    share, wait = st.get("first_proof"), {m["metric"]: m for m in st.get("not_yet_measurable", [])}
+    now = [m["metric"] + (" measured on %s" % m["group"] if m["group"] else " (the group is on the metric's page)")
+           for m in st["measured_on"] if m["metric"] not in wait]
+    out = []
+    if share:
+        out.append("Proof: the %s, measured on %s, against the baseline, on %s. It should %s." % (
+            share["share"], share["group"], st["check_on"], share["should"]))
+        if now:
+            out.append("Outcome, read the same day: %s." % "; ".join(now))
+    elif now:
+        out.append("Proof: %s, against the baseline, on %s." % ("; ".join(now), st["check_on"]))
+    if now and st.get("outcome_note"):
+        out.append(st["outcome_note"])
+    for m in wait.values():
+        out.append("%s can't be read yet: it needs %s (%s). Take its first value on %s, when that is due, and follow it from there." % (
+            m["metric"], m["needs"], "this fix" + (", step %d" % m["step"] if m["step"] > 1 else "") if m["rank"] == st["rank"]
+            else "#%d" % m["rank"] + (", step %d" % m["step"] if m["step"] > 1 else ""), m["due"]))
+    return " ".join(out) or "No metric is named: choose one, and take its value before the change."
 
 
 def md_cell(s):
@@ -920,6 +1112,9 @@ def render_plan_md(kit, profile, segs, plan):
     return "".join(out)
 
 
+NAMED_FILE = re.compile(r"\b(?:export|report|dashboard|spreadsheet|file|csv|log)s?\b", re.I)
+
+
 def render_report_md(r):
     out = ["# RevOps audit: %s\n\n" % r["company"]]
     if r["as_of"]:
@@ -927,9 +1122,9 @@ def render_report_md(r):
     out.append("Profile: %s.\n\n" % (", ".join(r["profile"]) or "none given"))
     out.append("Every finding cites the wiki page it comes from. Brackets after a statement give the "
                "wiki's footnote id and evidence label (`standard`, `filing`, `research`, `survey`, "
-               "`company`, `practitioner`, `vendor`, `operator`, `pack-default`). Statements marked "
+               "`company`, `practitioner`, `vendor`, `operator`, `pack-default` for this audit's own rules). Statements marked "
                "unsourced are hypotheses, not established fact. Maturity levels are the auditor's "
-               "judgement against the wiki's rubric.\n\n")
+               "judgement against the wiki's rubric. A code such as SAL-Q01 is the number of an interview question.\n\n")
     c = r["coverage"]
     sev = r["severity_counts"]
     out.append("## Summary\n\n")
@@ -963,37 +1158,38 @@ def render_report_md(r):
         out.append("| %s | %d %s | %s | %s | `%s` |\n" % (
             a["title"], a["level"], a["level_name"], md_cell(a["observed"]),
             md_cell(a["next"]) or "top level", a["path"]))
-    if r["level_conflicts"]:
-        out.append("\n### Levels to check against a high finding\n\nThese areas are scored %d or higher although a high finding sits in the same "
-                   "area. Both can hold, for example for different teams, but where the answer contradicts what the level says, one of them is "
-                   "wrong. The fact that settles it: in the last 10 records the finding concerns [pack default], how many show it? If most do, "
-                   "lower the level; if few do, the finding is an exception.\n\n" % CONFLICT_LEVEL)
-        for x in r["level_conflicts"]:
-            out.append("- **%s**, level %d %s: \"%s\" Against it: %s.\n" % (
-                x["area"], x["level"], x["level_name"] or "", re.sub(r"\[[^\]]*\]", "", x["observed"] or "").strip(), "; ".join(
-                    "#%d %s%s" % (f["rank"], f["finding"], " (heard: \"%s\")" % short_answer(f["heard"]) if f["heard"] else "")
-                    for f in x["findings"])))
-    out.append("\n## Findings, ranked\n\n%s%s.\n" % (r["ranking_rule"][0].upper(), r["ranking_rule"][1:]))
+    clash = answer_conflict_lines(r) + conflict_lines(r)
+    if clash:
+        out.append("\n### Levels and answers to check\n\nEach line sets two statements about the same practice side by side. Both can hold, for "
+                   "example for different teams or products, but as they stand one of them is probably wrong. Where the count shows the level "
+                   "is too high or too low, change the level.\n\n")
+        out += ["- %s\n" % text for _, text in clash]
+    out.append("\n## Findings, ranked\n\n%s.\n" % r["ranking_rule"].replace("pack default: ", "This audit's own rule: "))
     for fd in r["findings"]:
         out.append("\n### %d. %s\n\n" % (fd["rank"], fd["title"]))
         out.append("Severity %s, effort %s, score %d. Page: `%s`. Area: %s.\n\n" % (
             fd["severity"], fd["effort"], fd["score"], fd["path"],
             ", ".join("%s (`%s`)" % (a["title"], a["path"]) for a in fd["areas"]) or "none"))
-        out.append("%s\n\n" % fd["description"])
+        out.append("In general (the wiki's description; not every part need hold here): %s\n\n" % fd["description"])
         for h in fd["heard_in"]:
             ans = short_answer(h["answer"])
-            out.append("- Heard in **%s** (`%s`): \"%s\"%s\n" % (
-                h["id"], h["page"], ans, (" Evidence: %s." % h["evidence"]) if h["evidence"] else ""))
+            note = " (as named in the interview; not supplied or checked for this report)" if not r.get("skill_evidence") and NAMED_FILE.search(
+                h["evidence"] or "") else ""
+            out.append("- Asked \"%s\" (%s, `%s`), the answer was: \"%s\"%s\n" % (
+                h["question"], h["id"], h["page"], ans, (" Evidence: %s%s." % (h["evidence"].rstrip("."), note)) if h["evidence"] else ""))
         for st in fd["fix"]:
             out.append("- Fix: %s\n" % ev_text(st))
-        out.append("- Owner: %s\n" % (fd["owner"] or "not stated on the failure-mode page"))
+        out.append("- Owner: %s\n" % (fd["owner"] or "the wiki names none for this fix, so the role that owns the area answers: the %s" % (
+            accountable_role(None, [x["title"] for x in fd["owner_roles"]]) or "one you choose")))
+        if fd.get("snag"):
+            out.append("- %s\n" % fd["snag"])
         if fd["owner_roles"]:
             out.append("- Owner roles: %s\n" % ", ".join(
                 "%s (`%s`, %s)" % (x["title"], x["path"], x["from"]) for x in fd["owner_roles"]))
         out.append("- Metric to watch: %s\n" % (", ".join(
-            "%s (`%s`)" % (m["title"], m["path"]) for m in fd["watch_metrics"]) or "not in wiki"))
+            "%s (`%s`)" % (m["title"], m["path"]) for m in fd["watch_metrics"]) or "none named"))
         out.append("- Metric that proves the fix: %s\n" % (", ".join(
-            "%s (`%s`)" % (m["title"], m["path"]) for m in fd["proof_metrics"]) or "not in wiki"))
+            "%s (`%s`)" % (m["title"], m["path"]) for m in fd["proof_metrics"]) or "none named"))
         if fd["templates"]:
             out.append("- Templates: %s\n" % ", ".join(
                 "%s (`%s`%s)" % (t["title"], t["path"], "" if t["scope"] == "fix" else ", for the area")
@@ -1007,11 +1203,13 @@ def render_report_md(r):
                 "%s%s" % (x["title"], " (also found)" if x["found"] else "") for x in fd["leads_to"]))
         for n in fd["notes"]:
             out.append("- Note: %s\n" % n)
-    out.append("\n## 30/60/90-day plan\n\nPack default: effort sets the starting window (S in 30 days, M in 60, L in 90), "
+    out.append("\n## 30/60/90-day plan\n\nThis audit's own rule: effort sets the starting window (S in 30 days, M in 60, L in 90), "
                "adjusted along the wiki's causal links so a downstream symptom never runs ahead of an upstream root "
                "cause found in the same audit; the first 30 days hold at most %d fixes, the rest move to days 31-60. "
-               "One role answers for each fix: the first the wiki names, with a team read as the person who leads it. A fix is due at the "
-               "end of its window and checked %d days later.\n" % (MAX_30, CHECK_AFTER))
+               "A fix whose result can only be read after another fix comes after that one when both start in the same window. "
+               "One role answers for each fix: the first the wiki names that is one person, with a team read as the person who leads it. A fix is "
+               "due at the end of its window and checked %d days later. Each line gives the first step of the fix; its other steps are under the "
+               "finding and are due the same day.\n" % (MAX_30, CHECK_AFTER))
     if r["findings"] and r["calendar"]:
         out.append("\n%s\n" % " ".join(r["calendar"]))
     for ph in r["plan_30_60_90"]:
@@ -1036,11 +1234,14 @@ def render_report_md(r):
             elif "sizes" in st:
                 out.append("- %s. Answers for it: the %s. Due %s.\n" % (st["action"], st["accountable"], st["due"]))
             else:
-                out.append("- %s: %s.%s\n" % (st["action"], ", ".join(m["title"] for m in st["metrics"]) or "none", (
-                    " Answers for it: the %s. Due %s." % (st["accountable"], st["due"])) if st.get("due") else ""))
+                later = "; ".join("%s (needs %s, #%d, %s)" % (m["metric"], m["needs"], m["rank"], m["due"]) for m in st.get("starts_later", []))
+                out.append("- %s: %s.%s%s\n" % (st["action"], ", ".join(m["title"] for m in st["metrics"]) or "none", (
+                    " Answers for it: the %s. Due %s." % (st["accountable"], st["due"])) if st.get("due") else "",
+                    " Not yet: %s." % later if later else ""))
     if c["planned_unanswered"]:
-        out.append("\n## Planned but not answered\n\n%s\n\nThese areas are not assessed, which is not "
-                   "the same as healthy.\n" % ", ".join(c["planned_unanswered"]))
+        out.append("\n## Planned but not answered\n\n%d questions were not answered. What they cover is not assessed, which is not the same as "
+                   "healthy.\n\n| Topic | Questions open |\n|---|---|\n%s" % (len(c["planned_unanswered"]), "".join(
+                       "| %s | %d |\n" % (md_cell(x["topic"]), x["questions"]) for x in c["unanswered_by_topic"])))
     if r["warnings"] or r["missing_pages"]:
         out.append("\n## Warnings\n\n")
         for w in r["warnings"]:

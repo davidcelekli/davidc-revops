@@ -179,7 +179,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 129, repeat_pushes 3, role_mailbox 1, stale_deal 16, unused_field 3
+- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 129, repeat_pushes 3, role_mailbox 1, stale_deal 16, unused_field 1
 - pipeline deal risks: 13 deals, 8 of them planted
 - deal desk rule counts: non_standard_terms 3, under_approved 3
 - reconciliation exceptions: 4, 4 on planted deals

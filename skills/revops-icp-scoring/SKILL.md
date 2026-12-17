@@ -127,8 +127,10 @@ the user's call. Values in the data that contain a tier name ("Tier 1 Bank") are
    - Median sales cycle and won deal size per tier are descriptive. They show whether Tier 1 also
      closes faster and bigger; they don't decide the pass.
    - Every rate per tier has its n and a 95% interval; under 30 records is a small sample. "Backtest:
-     inconclusive" means retention points the right way and beats shuffled outcomes but misses the
-     margin by less than the intervals can resolve. It is not a pass: say so, and don't route on it.
+     inconclusive" means one of two things: retention points the right way and beats shuffled outcomes
+     but misses the margin by less than the intervals can resolve, or retention passes and fit failures
+     can't be tested (often because no loss or churn is recorded as not a fit). It is not a pass: say
+     which, and don't route on it.
    - Routing: read the "Routing" table. Rules run in order and the first match wins: open opportunity
      to its owner, existing customer to CSM or AE, owned account to its owner, low fit (Tier 3) to
      nurture or self-serve (never a person), then fit and unowned by engagement. Only unowned accounts

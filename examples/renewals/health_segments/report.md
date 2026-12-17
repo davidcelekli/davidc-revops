@@ -45,11 +45,11 @@ Needing action (18): of the listed accounts, those that are red or yellow, lost 
 | Bridge 04 | partner | 19.5 | Red | health 19.5 (red) | 2027-03-01 | T-90 | open until 2026-12-31 (30 days) | $4,200 |
 | Corner 17 | small business | 33.0 | Red | health 33.0 (red) | 2027-03-01 | T-90 | open until 2026-12-31 (30 days) | $3,000 |
 
-29 scored account(s) have no open contract, so they are left out of this list: Bridge 01, Bridge 02, Bridge 03, Corner 01, Corner 02, Corner 03, Corner 04, Corner 05, ....
+29 scored accounts have no open contract, so they are left out of this list: Bridge 01, Bridge 02, Bridge 03, Corner 01, Corner 02, Corner 03, Corner 04, Corner 05, ....
 
 ## Renewal calendar
 
-Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal recorded) [pack default T-30/T-60/T-90]: T-30 0, T-60 0, T-90 9, Later 56, Past renewal 0. Renewed and ended contracts (29) are under Past renewals below.
+Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal recorded) [pack default T-30/T-60/T-90]: T-30 0, T-60 0, T-90 9, Later 56, Past renewal 0. Renewed and ended contracts (29) are under Renewed and ended contracts below.
 Notice deadline = renewal date - notice days, for calendar-day notice ("computed"). Business-day notice gets no date: count it with the contract's own calendar. "not found" means a source was read and holds no value; "not assessed" means no deadline could be worked out, and its reason follows it, such as conflicting values (listed under Data notes), an unreadable notice period or no renewal date.
 
 | Renewal | Days | Bucket | Account | Contract | Owner | Auto-renew | Notice deadline | Annual value | Check |
@@ -174,9 +174,9 @@ Monthly figures and every cohort quarter are in retention.csv.
 - the movements state no currency: amounts are read in USD, the currency of their accounts' contracts
 - 2025-Q2 is only partly in the file (1 of 3 months), so it has no quarter row, and no cohort row ends in it
 
-## Past renewals
+## Renewed and ended contracts
 
-Renewed or ended contracts, for the record; nothing here needs a notice.
+For the record; nothing here needs a notice. All 29 have renewal dates still ahead: already renewed, or cancelled before it.
 
 | Renewal | Account | Contract | Status | Auto-renew | Annual value |
 |---|---|---|---|---|---|

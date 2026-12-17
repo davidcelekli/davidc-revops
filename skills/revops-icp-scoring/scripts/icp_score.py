@@ -875,21 +875,33 @@ def retention_overlap(tiers):
     return a[0] <= b[1] and b[0] <= a[1]
 
 
+NO_FIT_FAILURES = "no lost or churned account in the data is recorded as not a fit"
+
+
 def not_passed_why(bt):
+    if bt.get("verdict") == "inconclusive" and bt.get("retention_rises_with_tier"):
+        return ("the backtest is inconclusive: retention passes its part, but whether fit failures fall "
+                + ("can't be tested, because " + NO_FIT_FAILURES if bt.get("fit_failures_recorded") == 0 else
+                   "can't be tested on this little data"))
     if bt.get("verdict") == "inconclusive":
         return ("the backtest is inconclusive: retention rises from Tier 3 to Tier 1 and beats shuffled outcomes, "
                 "but by less than the required margin, and the sample is too small to tell whether it would meet it")
+    if "retention_rises_with_tier" in bt and bt["retention_rises_with_tier"] is None:
+        return "there is too little data to test whether retention rises with tier, so nothing yet shows that the tiers work"
     return ("the backtest did not show retention rising and fit failures falling from Tier 3 to Tier 1 by the "
             "required margin, or the model did no better than shuffled outcomes")
 
 
 def backtest_verdict(bt, margin=None):
-    """passed / inconclusive / NOT passed. Inconclusive only when retention is the one check that failed, it
+    """passed / inconclusive / NOT passed. Both parts are required: retention and fit failures. Inconclusive when
+    retention passes and the fit-failure part can't be tested, or when retention is the one check that failed, it
     points the right way and beats shuffled outcomes, but falls short of the margin by less than the data can
     resolve: the Tier 1 and Tier 3 intervals overlap and still allow a gap of the full margin (Tier 1's upper
     bound minus Tier 3's lower bound). `passed` itself is never changed."""
     if bt["passed"]:
         return "passed"
+    if bt["retention_rises_with_tier"] is True and bt["fit_failures_fall_with_tier"] is None:
+        return "inconclusive"
     margin = DEFAULTS["backtest"]["retention_margin"] if margin is None else margin
     t1, t3 = bt["tiers"][0], bt["tiers"][-1]
     a, b = wilson(t1["retained"], t1["customers"]), wilson(t3["retained"], t3["customers"])
@@ -986,9 +998,9 @@ def backtest(recs, cfg, folds=5, seed=11):
     has_churn = any(r["retained"] == 0 for r in recs)
     ret_gap = top_minus_bottom(rows, "retention", "customers", mn) if has_churn else None
     ff = top_minus_bottom(rows, "fit_failure_rate", "records", mn)
-    ff_drop = None if ff is None else round(-ff, 3)
+    ff_drop = None if ff is None else round(-ff, 3) + 0.0   # + 0.0: never -0
     has_lost = any(r["won"] == 0 for r in recs)
-    has_fit_fail = any(r["kind"].endswith(":not_fit") for r in recs)
+    n_fit_fail = sum(1 for r in recs if r["kind"].endswith(":not_fit"))
     shuffled = []
     labels = [(r["pos"], r["neg"], r["kind"], r["won"], r["retained"]) for r in recs]
     for s in range(bc["shuffles"]):
@@ -1002,7 +1014,7 @@ def backtest(recs, cfg, folds=5, seed=11):
     max_shuffled = max(valid) if valid else None
     beats = None if ret_gap is None else (ret_gap > (max_shuffled if max_shuffled is not None else 0.0))
     retention_ok = None if ret_gap is None else (ret_gap >= bc["retention_margin"] and beats)
-    ff_ok = None if ff_drop is None or not has_fit_fail else ff_drop >= bc["fit_failure_margin"]
+    ff_ok = None if ff_drop is None or not n_fit_fail else ff_drop >= bc["fit_failure_margin"]
     fit_win = top_minus_bottom(rows, "win_rate_fit_losses_only", "records", mn) if has_lost else None
     raw_win = top_minus_bottom(rows, "win_rate", "records", mn) if has_lost else None
     total_best = sum(1 for r in recs if r["kind"] == "best")
@@ -1017,11 +1029,12 @@ def backtest(recs, cfg, folds=5, seed=11):
             "shuffled_retention_gaps": shuffled, "max_shuffled_retention_gap": max_shuffled,
             "beats_shuffled": beats,
             "retention_rises_with_tier": retention_ok,
-            "fit_failures_fall_with_tier": ff_ok,
+            "fit_failures_fall_with_tier": ff_ok, "fit_failures_recorded": n_fit_fail,
             "fit_win_rate_rises_with_tier": None if fit_win is None else fit_win >= bc["retention_margin"],
             "raw_win_rate_rises_with_tier": None if raw_win is None else raw_win >= bc["retention_margin"],
             "fit_win_rate_gap": fit_win, "raw_win_rate_gap": raw_win,   # Tier 1 minus Tier 3; the flags test the margin
-            "passed": retention_ok is True and ff_ok is not False}
+            # both parts are required; one that can't be tested is not a pass, whichever it is
+            "passed": retention_ok is True and ff_ok is True}
     out["verdict"] = backtest_verdict(out, bc["retention_margin"])
     out["retention_intervals_overlap"] = retention_overlap(rows)
     return out
@@ -1777,7 +1790,9 @@ def run(a):
         else:
             recs_out.append({"when": "this week", "what": "Do not route on these tiers yet",
                              "why": not_passed_why(bt),
-                             "measure": "backtest after adding fields or history", "owner": "RevOps", "effort": "S"})
+                             "measure": "backtest after the loss and churn reasons say who was not a fit"
+                             if bt.get("retention_rises_with_tier") and bt.get("fit_failures_recorded") == 0 else
+                             "backtest after adding fields or history", "owner": "RevOps", "effort": "S"})
     if oot["verdict"] == "drifting":
         recs_out.append({"when": "this week", "what": "Recalibrate the model on recent wins before routing on it",
                          "why": f"only {oot['recent_wins_tier12']:.0%} of the {oot['recent_wins']} wins in the last "
@@ -1989,18 +2004,20 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L += ["", f"The last column counts only accounts whose reason says they were not a fit. {partial} more left or were lost over a "
               "partial fit: they count against a value in the scoring, at a lower weight, but not in this column."]
     flag = bc["capture_flag"]
-    gaps = ", ".join("-" if g is None else f"{g * 100:+.0f}" for g in bt["shuffled_retention_gaps"])
+    real = [g for g in bt["shuffled_retention_gaps"] if g is not None]
+    n_none = len(bt["shuffled_retention_gaps"]) - len(real)
+    gaps = (", ".join(f"{g * 100:+.0f}" for g in real) + " points" if real else "no gap to measure") + (
+        f" ({n_none} of {n_none + len(real)} shuffled copies left too few customers in a tier to compare)" if n_none else "")
     real_gap = "not enough data" if bt["retention_gap"] is None else f"{bt['retention_gap'] * 100:+.0f} points"
     L += ["", f"Tests [pack default]: Tier 1 and Tier 3 each need at least {bc['min_tier_records']} records; retention must be "
           f"at least {bc['retention_margin'] * 100:.0f} points higher in Tier 1 than in Tier 3, and beat the "
           f"same model fitted on {bc['shuffles']} shuffled copies of the outcomes; fit failures must fall by at least "
           f"{bc['fit_failure_margin'] * 100:.0f} points.", "",
-          (f"- Retention, Tier 1 minus Tier 3: {real_gap}; on shuffled outcomes: {gaps} points. Rises by the margin "
+          (f"- Retention, Tier 1 minus Tier 3: {real_gap}; on shuffled outcomes: {gaps}. Rises by the margin "
            f"and beats shuffled outcomes: {yn(bt['retention_rises_with_tier'])}." if any(r["retention"] is not None and r["retention"] < 1
                                                                            for r in bt["tiers"])
            else "- Retention: not assessed (no churned customers in the data), so the backtest can't pass."),
-          f"- Fit failures fall from Tier 3 to Tier 1 by the margin: {yn(bt['fit_failures_fall_with_tier'])}"
-          + ("" if bt["fit_failure_drop"] is None else f" ({bt['fit_failure_drop'] * 100:+.0f} points)") + "."]
+          fit_failure_line(bt, bc)]
     cap = bt["best_captured_tier12"]
     if cap is not None:
         L.append(f"- Best customers landing in Tier 1-2: {cap:.0%} (flag under {flag:.0%} [pack default], after MadKudu's "
@@ -2097,6 +2114,18 @@ def ci_text(c):
     return "-" if c is None else f"{c[0]:.0%}-{c[1]:.0%}"
 
 
+def fit_failure_line(bt, bc):
+    """The fit-failure part of the test. 0% everywhere because nobody was recorded as a poor fit is not a lack of
+    records: say that there is nothing to test."""
+    ok, drop = bt["fit_failures_fall_with_tier"], bt["fit_failure_drop"]
+    head = "- Fit failures fall from Tier 3 to Tier 1 by the margin: "
+    if ok is None and bt.get("fit_failures_recorded") == 0:
+        return head + f"can't be tested: {NO_FIT_FAILURES}, so the rate is 0% in every tier and has nothing to fall from."
+    if ok is None:
+        return head + f"not enough data (Tier 1 or Tier 3 has fewer than {bc['min_tier_records']} records)."
+    return head + yn(ok) + ("" if drop is None else f" ({drop * 100:+.0f} points)") + "."
+
+
 def interval_lines(bt, cfg):
     """Wilson intervals per tier, then the verdict: passed, inconclusive or NOT passed."""
     small = cfg["small_sample"]
@@ -2115,24 +2144,38 @@ def interval_lines(bt, cfg):
             f"(n={t3['customers']})")
     v = bt.get("verdict") or ("passed" if bt["passed"] else "NOT passed")
     L.append("")
-    if v == "inconclusive":
+    if v == "inconclusive" and bt.get("retention_rises_with_tier"):
+        none = bt.get("fit_failures_recorded") == 0
+        L.append(f"- **Backtest: inconclusive.** Retention passes its part: {bt['retention_gap'] * 100:.1f} points higher in "
+                 "Tier 1 than in Tier 3, and above the shuffled outcomes. The fit-failure part can't be tested"
+                 + (f": {NO_FIT_FAILURES}" if none else "") + ". Both parts are needed for a pass, so don't route on the "
+                 "tiers yet" + ("; record which losses and churned customers were not a fit, then re-run." if none else
+                                "; re-run with more history."))
+    elif v == "inconclusive":
         L.append(f"- **Backtest: inconclusive.** Retention is {bt['retention_gap'] * 100:.1f} points higher in Tier 1 "
                  f"than in Tier 3, under the {cfg['backtest']['retention_margin'] * 100:.0f}-point margin, but the 95% "
                  f"retention intervals overlap ({both}): this sample can't tell whether the tiers meet the margin. "
                  + other_checks(bt, cfg)
                  + " It is not a pass: don't route on the tiers yet, and re-run with more churn history.")
     else:
-        L.append(f"- **Backtest: {v}.**")
-        if v == "passed" and bt.get("retention_intervals_overlap"):
-            L.append(f"- The Tier 1 and Tier 3 retention intervals overlap ({both}): the pass rests on the point "
-                     "estimates and the shuffled-outcome check, so watch the next quarter's churn by tier.")
+        untested = ""
+        if v == "NOT passed" and bt.get("retention_rises_with_tier") is None:
+            untested = " Retention can't be tested: " + (
+                "no customer in the data has churned." if sum(r["customers"] - r["retained"] for r in bt["tiers"]) == 0 else
+                f"Tier 1 has {t1['customers']} customer{'' if t1['customers'] == 1 else 's'} and Tier 3 has {t3['customers']}, and each needs "
+                f"{cfg['backtest']['min_tier_records']}.")
+        L.append(f"- **Backtest: {v}.**{untested}")
+    if bt.get("retention_rises_with_tier") and v != "NOT passed" and bt.get("retention_intervals_overlap"):
+        L.append(f"- The Tier 1 and Tier 3 retention intervals overlap ({both}): the {'pass' if v == 'passed' else 'retention part'} "
+                 "rests on the point estimates and the shuffled-outcome check, so watch the next quarter's churn by tier.")
     return L
 
 
 def other_checks(bt, cfg):
     """The checks beside retention, each as it stands, for the inconclusive verdict."""
     ff = {True: "fit failures fall by the margin", False: "fit failures do not fall by the margin",
-          None: "fit failures: not enough data"}[bt.get("fit_failures_fall_with_tier")]
+          None: "fit failures: none recorded, so that part can't be tested" if bt.get("fit_failures_recorded") == 0 else
+          "fit failures: not enough data"}[bt.get("fit_failures_fall_with_tier")]
     parts = ["It beats the shuffled outcomes" if bt.get("beats_shuffled") else "It does not beat the shuffled outcomes",
              ff]
     cap, flag = bt.get("best_captured_tier12"), cfg["backtest"]["capture_flag"]

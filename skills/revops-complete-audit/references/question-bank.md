@@ -1092,7 +1092,8 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Give every route a named fallback owner and a watched queue with its own SLA, and set the CRM's default owner on purpose.[sfassign: vendor]
 - Fix: Set out-of-hours cover.
 - Fix: Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor]
-- Owner: RevOps. Common snag: the fallback owner is a person who has since changed role (inference).[unsourced]
+- Owner: RevOps.
+- Common snag: the fallback owner is a person who has since changed role.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
 
@@ -1132,7 +1133,8 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]
 - Fix: Re-approval on change: any change to an approved quote goes back through approval.[glorder: company]
 - Fix: An order check at close: order management or finance compares every won deal with the signed paper and records the result; GitLab targets 95% approved without rejection.[glkpi: company]
-- Owner: RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
+- Owner: RevOps for the sync and rules; finance or order management for the check.
+- Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
 - Area owners: Business systems analyst, CRM administrator, Deal desk, RevOps leader, Sales operations
 - Templates: `templates/closed-won-handoff-package.md`
 
@@ -1159,7 +1161,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Signal: Idle owned account rate, Product adoption depth
 - Proof: Gross revenue retention (GRR), Idle owned account rate
 - Fix: Set a cadence by tier. One large company holds calls weekly during onboarding and at least every two weeks after.[glcadence: company] The operator's teams ran near-weekly calls for high-touch accounts and every two to three weeks elsewhere.[operator: operator] Low tiers get a pooled, scaled programme instead of a named CSM.[tunguz: practitioner]
-- Fix: Size the team to the cadence. One vendor's customer data shows about 22 high-touch, 49 mid-touch and 144 low-touch accounts per CSM;[gsratio: vendor] one practitioner says capacity has only segment rules of thumb, set by contract value and support need.[berner: practitioner]
+- Fix: Size the team to the cadence. One vendor's customer data shows about 22 high-touch, 49 mid-touch and 144 low-touch accounts per CSM; (The figure comes from: A customer success vendor's analysis of accounts and revenue per CSM from its customers' data (July 2022).) [gsratio: vendor] one practitioner says capacity has only segment rules of thumb, set by contract value and support need.[berner: practitioner]
 - Fix: Add risk triggers. Falling usage or health starts an extra check-in.[operator: operator]
 - Owner: the CS leader sets cadence; RevOps reports compliance.[unsourced]
 - Area owners: Customer success operations, Data scientist
@@ -1326,7 +1328,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Signal: Non-standard deal share
 - Proof: Non-standard deal share
 - Fix: One path for any non-standard term. Every term outside the approved standard goes through the deal desk before the quote is sent, and a changed quote is approved again.[gitorder: company]
-- Fix: Get terms to finance before signing. The public company above fixed its weakness with a new deal desk policy, sales certifications and contract attestations, so that all financially significant terms reach accounting and finance before signature.[evolv: filing]
+- Fix: Get terms to finance before signing. One public company fixed its weakness with a new deal desk policy, sales certifications and contract attestations, so that all financially significant terms reach accounting and finance before signature.[evolv: filing]
 - Fix: Lock the order form. Replace free text with structured, approved clauses where possible; any remaining free text needs approval, like any non-standard element on the quote.[gitorder: company]
 - Owner: the deal desk runs the process; finance owns the attestation, as in one public company's fix.[evolv: filing]
 - Area owners: Business systems analyst, Deal desk, RevOps leader, Sales operations
@@ -1439,7 +1441,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Redraw on potential, workload and earning potential, weighing each account's potential against its cost to serve.[zs: practitioner]
 - Fix: Use a model, then have front-line managers adjust it with local knowledge; across about 1,500 projects this improved solutions and raised implementation rates.[zsinha: research]
 - Fix: Split dense areas (for example by postal code) among several reps.[operator: operator]
-- Owner: RevOps with sales leadership, using the pack's territory skill.
+- Owner: RevOps with sales leadership.
 - Area owners: RevOps leader, Sales operations
 
 ### Churn not classified
@@ -1507,7 +1509,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Proof: Idle owned account rate
 - Fix: Cap how many accounts one rep can hold; set the cap from rep capacity, not a round number.[sharecrm: vendor][operator: operator]
 - Fix: Return accounts to a pool after a period with no follow-up or win, with a warning first and a cooling-off period before the same rep can reclaim.[sharecrm: vendor]
-- Fix: Set the period beyond the sales cycle; the maintainer used 60 days.[operator: operator]
+- Fix: Set the period beyond the sales cycle; one operator used 60 days.[operator: operator]
 - Owner: RevOps.
 - Area owners: RevOps leader, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
@@ -1520,8 +1522,8 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Signal: Days sales outstanding (DSO)
 - Proof: Days sales outstanding (DSO)
 - Fix: Name an owner for collections, even part-time, and review the ageing report weekly.[stripe: vendor][unsourced]
-- Fix: Trigger billing set-up from closed won (CWH-H03), so the first invoice goes out on its date.[operator: operator][unsourced]
-- Fix: Move small accounts to card or direct debit: in one vendor's data, payers with card over 40% of the mix had a median delay of about one day, against about 15 days under 20%.[upflow: vendor]
+- Fix: Trigger billing set-up from closed won, so the first invoice goes out on its date.[operator: operator][unsourced]
+- Fix: Move small accounts to card or direct debit: in one vendor's data, payers with card over 40% of the mix had a median delay of about one day, against about 15 days under 20%. (The figure comes from: Upflow, 2024-07-12, 500+ organisations.) [upflow: vendor]
 - Owner: finance for collections; RevOps for the closed-won trigger.
 - Area owners: Business systems analyst, Sales operations
 - Cases: `cases/public-retool-payment-recovery.md`
@@ -1547,7 +1549,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: LLC-Q10, MKT-Q05, MKT-Q06, MKT-Q07, MKT-Q11
 - Signal: Sourced pipeline share
 - Proof: Metric definition coverage
-- Fix: Split the field in two: sourced-by (marketing, business development, account executive, partner, product, customer) and channel, both fixed lists, with sourced-by locked at creation (inference; no source states the two-field rule).[unsourced] *(unsourced: a hypothesis, not established)*
+- Fix: Split the field in two: sourced-by (marketing, business development, account executive, partner, product, customer) and channel, both fixed lists, with sourced-by locked at creation (no source states the two-field rule).[unsourced] *(unsourced: a hypothesis, not established)*
 - Fix: Require a lead source on import with a validation rule, and put changes to the automation that sets it through change management, as one public company does.[gitmops: company]
 - Fix: Report influence separately with a named attribution model.[hsattr: vendor]
 - Owner: RevOps, with marketing and sales leaders signing off the definitions.[fw2018: company]
@@ -1564,7 +1566,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Every meeting ends with written actions, each with one owner and a due date: a CRM task for deal fixes, a tracked ticket for process changes.[operator: operator] First Round's monthly review ends in an action plan; Point Nine's quarterly planning in written goals with owners.[frgtm: practitioner][p9rhythm: practitioner]
 - Fix: Open each meeting with the previous meeting's actions, as Point Nine's weekly review does against last week's commitments;[pn: practitioner] open each QBR with last quarter's commitments.[operator: operator]
 - Fix: Record each forecast call as a submission so it can be compared with results.[operator: operator][ktri: practitioner]
-- Owner: the meeting's chair for actions; RevOps for tracking, and for turning repeat exceptions into validation rules (inference).[unsourced]
+- Owner: the meeting's chair for actions; RevOps for tracking, and for turning repeat exceptions into validation rules.[unsourced]
 - Area owners: RevOps leader, Sales operations
 - Templates: `templates/month-end-lookback-and-qbr-agenda.md`, `templates/pipeline-hygiene-checklist.md`
 - Cases: `cases/public-lowes-incident-learning.md`
@@ -1593,7 +1595,8 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Write a definition of a qualified meeting with SDR and AE leaders, and put it in the CRM as required fields.[vis: vendor]
 - Fix: Add an acceptance step with a deadline; one public company gives AEs 8 working hours after the qualifying meeting, and judges accepted opportunities through pipeline progression.[gitsdr: company]
 - Fix: Credit SDRs on meetings the AE converts, not only meetings held; surveys show quota is counted either way.[bridge: survey]
-- Owner: the SDR and sales leaders, with RevOps building the fields and reports. Common snag: AEs accept everything to avoid friction, so watch early closed-lost reasons.[unsourced]
+- Owner: the SDR and sales leaders, with RevOps building the fields and reports.
+- Common snag: AEs accept everything to avoid friction, so watch early closed-lost reasons.[unsourced]
 - Area owners: RevOps leader, Sales operations
 
 ### Unclear ownership of expansion
@@ -1603,7 +1606,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: CSM-Q06, CSM-Q08, CSM-Q09, HND-Q04, HND-Q06, REN-Q03, REN-Q04, REN-Q08, REN-Q12, SAL-Q07
 - Signal: Lead reassignment rate
 - Proof: Net revenue retention (NRR), Opportunity win rate
-- Fix: Write the lanes down. Common models: - CS owns renewal, upsell and expansion; sales owns only net-new logos. The operator ran this, with CSM check-ins uncovering new needs.[operator: operator] - A customer success team owns renewals, upsell and cross-sell next to separate sales teams for new customers, as one public company described.[datadog: filing] - CS owns renewal and adoption; account managers or sales own expansion.[cz25: vendor][gsindex: vendor] - Renewal specialists own renewals; expansion goes to sales or account management.[tsia: research]
+- Fix: Write the lanes down. Common models: CS owns renewal, upsell and expansion; sales owns only net-new logos. The operator ran this, with CSM check-ins uncovering new needs.[operator: operator] A customer success team owns renewals, upsell and cross-sell next to separate sales teams for new customers, as one public company described.[datadog: filing] CS owns renewal and adoption; account managers or sales own expansion.[cz25: vendor][gsindex: vendor] Renewal specialists own renewals; expansion goes to sales or account management.[tsia: research]
 - Fix: Pay for the lane. Compensation follows the real owner. One practitioner pays CS on renewal %, expansion % and adoption rather than explicit renewal quotas, unless CS actually runs renewals.[berner: practitioner] Another measures CS on retention and revenue from managed customers, bonus on retention first and expansion second, with gross retention of 80–90% as the floor.[lemkin13: practitioner][lemkinvp: practitioner] Practice disagrees: one company's CSM bonus put about 80% on non-revenue items such as adoption and value delivered.[tunguzcomp: practitioner] Under usage pricing, pay at the stages where people change the outcome.[a16zcomp: practitioner]
 - Fix: Route by account. Leads at customer accounts go to the account owner; see Leads at owned accounts misrouted (references/wiki/failure-modes/owned-account-leads-misrouted.md).
 - Owner: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types.[unsourced]
@@ -1648,9 +1651,10 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Signal: Lead distribution balance
 - Proof: Time to first touch
 - Fix: Weight the rotation by capacity, and pause reps who are on leave or over a cap.
-- Fix: Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)).[bridge: survey]
+- Fix: Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey]
 - Fix: Balance by lead tier as well as by count.
-- Owner: RevOps, with sales managers. Common snag: nobody updates availability, so the pauses don't happen (inference).[unsourced]
+- Owner: RevOps, with sales managers.
+- Common snag: nobody updates availability, so the pauses don't happen.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
 
@@ -1692,7 +1696,8 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Measure the human baseline first.
 - Fix: Run the agent in shadow mode alongside people before it acts alone, as Vercel did for six weeks, and hold lead-to-opportunity conversion at the human level before moving people to other work.[vercel: practitioner][tunguz: practitioner]
 - Fix: Track the agent on the same SDR KPIs as the people it replaces.[grosser: practitioner]
-- Owner: the SDR leader, with RevOps or a GTM engineer. Common snag: CRM data isn't ready; 45% said theirs wasn't ready for AI in one vendor survey.[validity: vendor]
+- Owner: the SDR leader, with RevOps or a GTM engineer.
+- Common snag: CRM data isn't ready; 45% said theirs wasn't ready for AI in one vendor survey. (The figure comes from: Validity press release, survey of 602 CRM users/admins in US, UK, Australia, 2025-07-10.) [validity: vendor]
 - Area owners: RevOps leader, Sales operations
 - Cases: `cases/public-salesforce-ai-agents-first-year.md`
 
@@ -1776,7 +1781,8 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Keep the rules in one place, in a written decision order: match to account, existing owner, partner, segment team, territory, person, fallback. Check the order against how the tool really evaluates rules (first match wins in Salesforce).[sfassign: vendor]
 - Fix: Log which rule fired on every lead.
 - Fix: Treat every rule change as a tracked change, tested on a sample of past leads before it goes live; GitLab requires a change-management issue before any production automation changes.[glmops: company]
-- Owner: RevOps. Common snag: a second tool keeps routing in parallel after the move.[unsourced]
+- Owner: RevOps.
+- Common snag: a second tool keeps routing in parallel after the move.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
 
@@ -1800,7 +1806,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: PSC-Q06, PSC-Q07, PSC-Q08, PSC-Q09, PSC-Q10
 - Signal: Close-date push rate, Contract cycle time
 - Proof: Contract cycle time
-- Fix: Set size floors for changing terms. Published examples: one product-led company considers redlines only above $20,000 a year and the customer's own paper usually only above about $200,000.[phrules: company] A public company makes no changes to standard terms below $25,000 and considers customer paper only above $100,000;[gitstages: company] its legal guidance expects minimal changes for a $30,000 opportunity and decides by size, strategic importance and future market.[gitneg: company] At one company the maintainer worked at, mid-market deals could not redline at all; only enterprise deals above a higher floor could.[operator: operator]
+- Fix: Set size floors for changing terms. Published examples: one product-led company considers redlines only above USD 20,000 a year and the customer's own paper usually only above about USD 200,000.[phrules: company] A public company makes no changes to standard terms below USD 25,000 and considers customer paper only above USD 100,000;[gitstages: company] its legal guidance expects minimal changes for a USD 30,000 opportunity and decides by size, strategic importance and future market.[gitneg: company] At one operator's company, mid-market deals could not redline at all; only enterprise deals above a higher floor could.[operator: operator] These amounts are those companies' own, not a target: set yours in your own currency.
 - Fix: Give small deals paper that needs no negotiation: click-through terms, or an order form referring to published terms.[atlassian: filing][operator: operator]
 - Fix: Write a legal playbook for the most negotiated terms (limitation of liability, then price and indemnification):[wccterms: survey] standard position, fallbacks the deal desk may accept, and what needs legal or an executive.[unsourced]
 - Owner: legal, with the sales leader and RevOps for the floors and routing.[unsourced]
@@ -1827,7 +1833,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: ICP-Q02, ICP-Q08
 - Signal: Deal profile by segment
 - Proof: Deal profile by segment
-- Fix: Test candidate measures against won deals: revenue, a domain measure (in the maintainer's vertical software example, clients managed), or spend for usage-priced products.[operator: operator] Public vertical companies do this: Toast organises acquisition by customer size, type and geography, and Procore prices on construction volume.[toast: filing][procore: filing]
+- Fix: Test candidate measures against won deals: revenue, a domain measure (in one operator's vertical software example, clients managed), or spend for usage-priced products.[operator: operator] Public vertical companies do this: Toast organises acquisition by customer size, type and geography, and Procore prices on construction volume.[toast: filing][procore: filing]
 - Fix: Consider buyer type as well as size; Anthropic's revenue org split enterprise into digital natives, traditional enterprises and public sector.[anthropicorg: practitioner]
 - Fix: Redraw lines where deal profiles step clearly, and tie each segment to contract value and churn.[bvp: practitioner]
 - Owner: RevOps with finance.
@@ -1842,7 +1848,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Proof: SLA compliance rate
 - Fix: One request channel per handoff, with timestamps: deal desk requests as a case on the opportunity, not direct messages.[glhours: company]
 - Fix: Write each target with its clock: first response and resolution, business or calendar hours, time zone, and when the clock starts. One deal desk's targets assume a complete request.[gldd: company]
-- Fix: A dashboard by handoff and team, and alerts to the receiving manager at or before breach. This is how the maintainer's teams tracked breaches.[operator: operator]
+- Fix: A dashboard by handoff and team, and alerts to the receiving manager at or before breach. This is how one operator's teams tracked breaches.[operator: operator]
 - Owner: RevOps builds the timers, dashboards and alerts; each receiving team's manager owns their compliance.[operator: operator]
 - Area owners: CRM administrator, Customer success operations, Deal desk, Marketing operations, RevOps leader, Sales operations
 - Templates: `templates/deal-desk-intake-form.md`
@@ -1871,7 +1877,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Proof: Competitive win rate, Enablement content usage
 - Fix: Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced]
 - Fix: Keep one home per rule or definition and link to it, as GitLab requires for KPI definitions;[glkpi: company] delete duplicates and outdated copies.[sfagent: company]
-- Fix: Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an "affected content" line to that record is this page's recommendation.[unsourced]
+- Fix: Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an "affected content" line to that record is the wiki's own suggestion.[unsourced]
 - Owner: not stated on the page
 - Area owners: Enablement manager, RevOps leader
 
@@ -1923,7 +1929,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: DMO-Q11, ENB-Q03, RTD-Q06, SYS-Q04, SYS-Q05, SYS-Q06, SYS-Q11, SYS-Q12, SYS-Q13
 - Signal: Automation failure rate
 - Proof: Automation failure rate
-- Fix: Use the automation change-control checklist (references/wiki/templates/automation-change-control-checklist.md) (request, design, sandbox, canary and full test, release, rollback). The parts with evidence:
+- Fix: Use the automation change-control checklist (references/wiki/templates/automation-change-control-checklist.md) (request, design, sandbox, canary and full test, release, rollback).
 - Fix: One path for every change: a ticket stating who asked and why; build in a sandbox; test as each type of user; sign-off by the business owner; then release.[gitlabsys: company][sfflows: vendor]
 - Fix: Test in two steps: in the operator's practice, RevOps first ran a small canary test (a few records or a small group of users), then a full test, and documented every automation in a wiki or ticketing tool. This rests on operator experience only.[operator: operator]
 - Owner: RevOps or sales systems, with business owners signing off.[gitlabsys: company][operator: operator]

@@ -572,6 +572,8 @@ def pipeline(c):
                     and r["method"] != "point estimate" and tables.to_num(r.get("amount")) is not None]
             call = next((tables.to_num(r.get("amount")) for r in fc["rows"]
                          if r.get("period") == cur_p and r.get("method") == "rep call"), None)
+            closed = next((tables.to_num(r.get("amount")) for r in fc["rows"]
+                           if r.get("period") == cur_p and r.get("method") == "closed won to date"), None)
             facts.update(point=r0[2], low=r0[1], high=r0[3], where=where)
             c.add(type="range", id="forecast-range",
                   title=f"The model expects {c.money(r0[2])} for {r0[0]}, {where} the reps' {c.money(r0[1])} {nm('commit', 'commit')}"
@@ -583,7 +585,7 @@ def pipeline(c):
                   subtitle=f"Dot: model point estimate. Bar: reps' {nm('commit', 'commit')} to {nm('best case', 'best case')}. Tick: target ({c.unit})"
                            + (f". Rows marked {SIM_LABEL}: P10 to P90 of the seeded simulation runs, dot at P50, not in the point estimate"
                               if sims else ""),
-                  so_what=_range_so_what(c, nm, r0, where, call),
+                  so_what=_range_so_what(c, nm, r0, where, call, closed),
                   note=("Methods behind the point estimate: " + "; ".join(meth) + ".") if meth else None,
                   position={"sizeX": 5, "sizeY": 8} if facts.get("pace") else {"sizeX": 6, "sizeY": 7})
             take.append(f"The {r0[0]} point estimate of {c.money(r0[2])} sits {where} the reps' {nm('commit', 'commit')}-to-{nm('best case', 'best-case')} range "
@@ -728,6 +730,7 @@ def pipeline(c):
         facts["wf"] = wf
         wq = wf.get("period") or g(s, "current_quarter") or (periods[0]["period"] if periods else "this quarter")
         facts["wq"] = wq
+        wq_met = any(p.get("target_met") for p in periods if p.get("period") == wq)
         c.add(type="waterfall", id="pipeline-movement",
               title=f"Pipeline closing in {wq} fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
                     if (wf.get("end") or 0) < wf["start"] else
@@ -735,7 +738,8 @@ def pipeline(c):
               data=data, x="step", y="amount", totals=["Start", "End"], format=c.mfmt,
               subtitle=f"Open deals due to close in {wq}: what added and took away, {wf.get('from')} to {wf.get('to')} ({c.unit})",
               so_what=(f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(wf.get('new'))} added: "
-                       "what is left has to cover the quarter →"
+                       + (f"{wq}'s target is already met, so what is left comes on top →" if wq_met else
+                          "what is left has to cover the quarter →")
                        if (wf.get("lost") or 0) > (wf.get("new") or 0) else
                        f"New pipeline of {c.money(wf.get('new'))} outran the {c.money(wf.get('lost'))} lost →"),
               position={"sizeX": 6, "sizeY": 7})
@@ -778,9 +782,10 @@ def _quarters_span(rows):
     return f"each rep's last {ps[0]} to {ps[-1]} quarters"
 
 
-def _range_so_what(c, nm, r0, where, call):
+def _range_so_what(c, nm, r0, where, call, closed=None):
     """What to do about the model against the reps' range. A gap between the reps' call and the model is the
-    rep call less the point estimate, never the width of the commit-to-best-case range."""
+    rep call less the point estimate, never the width of the commit-to-best-case range. A call for the whole
+    quarter can't be less than what has already closed in it."""
     _, lo, pt, hi = r0[:4]
     commit, best = nm("commit", "commit"), nm("best case", "best case")
     if where == "below":
@@ -793,6 +798,9 @@ def _range_so_what(c, nm, r0, where, call):
         gap = call - pt
         out += (f" The reps' call of {c.money(call)} matches the model." if abs(gap) < 0.5 else
                 f" The reps' call of {c.money(call)} is {c.money(abs(gap))} {'above' if gap > 0 else 'below'} the model.")
+        if closed is not None and closed - call >= 0.5:
+            out += (f" It is also less than the {c.money(closed)} already closed, so it is out of date or leaves out some "
+                    "reps: ask for new calls before using it.")
     return out
 
 
@@ -1881,7 +1889,9 @@ def icp(c):
               columns=table_cols(sp, ("company", "fit_score", "tier", "value_band", "suggested_routing", "missing_data",
                                       "prospect_id"), labels={"prospect_id": "Prospect"}),
               limit=ACTION_ROWS, position={"sizeX": 12, "sizeY": 9},
-              so_what="Route each one as the routing column says; filter by tier for the next batch.")
+              so_what="Route each one as the routing column says; filter by tier for the next batch."
+                      if verdict in (None, "passed") else
+                      "Work these by hand as a test: the back-test hasn't passed, so don't route on the tiers yet.")
     else:
         c.missing("Prospect list: scored_prospects.csv is not in the folder.")
     enr = g(s, "enrichment") or []
@@ -1891,13 +1901,23 @@ def icp(c):
         # the skill ranks enrichment by its own priority (expected score movement), not by lowest coverage
         best = max(rows, key=lambda r: tables.to_num(r[2]) or 0)
         tied = [r[0] for r in rows if (tables.to_num(r[2]) or 0) == (tables.to_num(best[2]) or 0)]
-        facts.update(enr_top=" and ".join(tied), enr_cov=best[1])
-        c.add(type="hbar", id="enrichment-gap", title=f"{' and '.join(tied)} is known for only {fmt.format_value(best[1], '0%')} of prospects: fill it first",
-              subtitle="Share of prospects with each attribute filled; highlighted: the one to fill first",
+        # a priority of 0 everywhere means no scored attribute is missing on any prospect: nothing to fill
+        gap = (tables.to_num(best[2]) or 0) > 0
+        if gap:
+            facts.update(enr_top=" and ".join(tied), enr_cov=best[1])
+        else:
+            tied = []
+        full = all(r[1] >= 100 for r in rows)
+        nothing = "Every prospect has each scored attribute filled" if full else "No missing attribute would move the scores"
+        c.add(type="hbar", id="enrichment-gap",
+              title=f"{' and '.join(tied)} {'is' if len(tied) == 1 else 'are'} known for only {fmt.format_value(best[1], '0%')} of prospects: fill "
+                    f"{'it' if len(tied) == 1 else 'them'} first" if gap else f"{nothing}: no enrichment needed",
+              subtitle="Share of prospects with each attribute filled" + ("; highlighted: the one to fill first" if gap else ""),
               data=data, x="attribute",
               y="prospect_coverage_pct", format="0%", sort="asc", y_label="Prospects with it filled (%)", highlight=tied,
               so_what=f"{' and '.join(tied)} {'is' if len(tied) == 1 else 'are'} the top enrichment priority "
-                      f"(filled for {fmt.format_value(best[1], '0%')} of prospects); filling it moves the most scores.",
+                      f"(filled for {fmt.format_value(best[1], '0%')} of prospects); filling it moves the most scores." if gap else
+                      "Nothing to fill before scoring; check again when new prospects are added.",
               position={"sizeX": 12, "sizeY": 6})
     else:
         c.missing("Enrichment gap: the model reported no enrichment priorities.")
@@ -1926,8 +1946,14 @@ def icp(c):
               y_label="Customers retained (%)", subtitle="Back-test on your own customers: share still a customer, by the tier the model gives them",
               so_what=("The model ranks your real customers the right way round, so its tiers can be trusted for prospects."
                        if facts.get("verdict") == "passed" else
+                       "The back-test is inconclusive: Tier 1 keeps its customers better, but fit failures can't be tested "
+                       "(see the ICP report), so don't route on the tiers yet."
+                       if facts.get("verdict") == "inconclusive" and g(s, "backtest", "retention_rises_with_tier") else
                        "The back-test is inconclusive: retention points the right way but the gap is within what the "
                        "intervals can't resolve, so don't route on the tiers yet." if facts.get("verdict") == "inconclusive"
+                       else "The back-test did not pass: there are too few customers or churns to test retention by tier, so "
+                       "don't route on the tiers yet." if "retention_rises_with_tier" in (s.get("backtest") or {})
+                       and g(s, "backtest", "retention_rises_with_tier") is None
                        else "The back-test did not pass: the tiers don't yet rank your own customers the right way round."),
               position={"sizeX": 6, "sizeY": 8})
         c.add(type="table", id="backtest", title=f"Back-test on {sum(r[1] or 0 for r in rows)} customers and losses", data=data,

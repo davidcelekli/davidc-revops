@@ -239,6 +239,75 @@ class InconclusiveVerdict(unittest.TestCase):
         self.assertNotIn("flagged", text)
 
 
+class FitFailuresNobodyRecorded(unittest.TestCase):
+    """The fit-failure part is required. With no loss or churn recorded as not a fit it can't be tested, so the
+    backtest can't conclude "passed", and 0% in two large tiers is not called a lack of data."""
+
+    def bt(self, ff, recorded, retention=True):
+        def tier(name, kept, n):
+            return {"tier": name, "customers": n, "retained": kept, "retention": kept / n, "retention_ci": m.wilson(kept, n),
+                    "records": 60, "win_rate": 0.4, "win_rate_ci": None, "fit_failure_rate": 0.0, "fit_failure_ci": None}
+        rows = [tier("Tier 1", 45, 50), tier("Tier 2", 35, 50), tier("Tier 3", 25, 50)]
+        bt = {"tiers": rows, "passed": retention is True and ff is True, "retention_gap": 0.4, "beats_shuffled": True,
+              "retention_rises_with_tier": retention, "fit_failures_fall_with_tier": ff, "fit_failure_drop": 0.0,
+              "fit_failures_recorded": recorded, "best_captured_tier12": 0.7}
+        bt["verdict"] = m.backtest_verdict(bt)
+        return bt
+
+    def records(self, kind):
+        """80 good customers in one industry, 80 poor ones in another, half of them churned for `kind`."""
+        out = []
+        for i in range(160):
+            good = i < 80
+            kept = good or i % 2 == 0
+            out.append({"f": {"industry": "A" if good else "B"}, "pos": 1.0 if good else 0.0, "neg": 0.0 if good else 1.0,
+                        "kind": "best" if good else "active" if kept else f"churned:{kind}", "won": 1,
+                        "retained": 1 if kept else 0})
+        return out
+
+    def test_a_required_part_that_cannot_be_tested_is_no_pass(self):
+        bt = m.backtest(self.records("partial_fit"), m.DEFAULTS)
+        self.assertTrue(bt["retention_rises_with_tier"])
+        self.assertEqual(bt["fit_failures_recorded"], 0)
+        self.assertFalse(bt["passed"])
+        self.assertEqual(bt["verdict"], "inconclusive")
+        self.assertEqual(str(bt["fit_failure_drop"]), "0.0")        # never -0
+
+    def test_with_fit_failures_recorded_it_passes_as_before(self):
+        bt = m.backtest(self.records("not_fit"), m.DEFAULTS)
+        self.assertEqual((bt["passed"], bt["verdict"]), (True, "passed"))
+
+    def test_a_part_under_its_margin_is_no_pass(self):
+        self.assertEqual(self.bt(False, 12)["verdict"], "NOT passed")
+
+    def test_the_report_says_what_it_is(self):
+        bt = self.bt(None, 0)
+        line = m.fit_failure_line(bt, m.DEFAULTS["backtest"])
+        self.assertNotIn("not enough data", line)
+        self.assertNotIn("-0", line)
+        self.assertIn("recorded as not a fit", line)
+        text = "\n".join(m.interval_lines(bt, m.DEFAULTS))
+        self.assertIn("**Backtest: inconclusive.**", text)
+        self.assertIn("40.0 points higher", text)
+        self.assertNotIn("can't tell whether the tiers meet the margin", text)
+        self.assertIn("recorded as not a fit", m.not_passed_why(bt))
+        self.assertNotIn("less than the required margin", m.not_passed_why(bt))
+
+    def test_too_few_customers_for_retention_is_said_beside_the_verdict(self):
+        bt = dict(self.bt(None, 0, retention=None), retention_gap=None)
+        bt["tiers"][0]["customers"] = 12
+        self.assertEqual(bt["verdict"], "NOT passed")
+        text = "\n".join(m.interval_lines(bt, m.DEFAULTS))
+        self.assertIn("**Backtest: NOT passed.** Retention can't be tested: Tier 1 has 12 customers and Tier 3 has 50, and "
+                      "each needs 20.", text)
+        self.assertIn("too little data to test", m.not_passed_why(bt))
+        self.assertNotIn("no better than shuffled", m.not_passed_why(bt))
+
+    def test_small_tiers_are_still_called_not_enough_data(self):
+        bt = dict(self.bt(None, 4), fit_failure_drop=None)
+        self.assertIn("not enough data", m.fit_failure_line(bt, m.DEFAULTS["backtest"]))
+
+
 class Tier1Caveat(unittest.TestCase):
     def test_caveat_follows_its_cause(self):
         cfg = m.DEFAULTS
