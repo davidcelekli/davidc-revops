@@ -1067,14 +1067,14 @@ DEFINITIONS = [
     {"name": "cac payback", "window": None, "aliases": ["cac payback period", "cac payback months"],
      "qualifiers": ["net new arr", "net new"],
      "formula": "prior-period S&M / (net new ARR in the period x gross margin) x 12, in months (the net new ARR "
-                "version; wiki metrics/cac-payback-period.md also lists one on new-customer ARR, as "
-                "revops-marketing-performance reports it, which gives different months)"},
+                "version; the RevOps wiki also lists one on new-customer ARR, as the marketing "
+                "report has it, which gives different months)"},
     # a version picked by the label's revenue term in brackets, e.g. "CAC payback (new-customer ARR)"; never by the
     # bare name, so plain "CAC payback" keeps the net new ARR default above
     {"name": "cac payback (new-customer arr)", "variant_of": "cac payback", "window": None, "aliases": [],
      "qualifiers": ["new customer arr", "new customer", "new customers"],
      "formula": "S&M lagged one quarter / (new-customer ARR x gross margin) x 12, in months (the new-customer ARR "
-                "version, as revops-marketing-performance reports it; wiki metrics/cac-payback-period.md also lists "
+                "version, as the marketing report has it; the RevOps wiki also lists "
                 "the net new ARR one, which gives different months)"},
     {"name": "rule of 40", "window": None, "aliases": ["rule of 40 score", "rule-of-40"],
      "formula": "ARR growth % + free cash flow margin %, both over the same trailing 12 months"},
@@ -1313,7 +1313,7 @@ def check_claim(c, doc_norm, src, cfg, defs=None):
         out["settle"] = f"the value {out['stated']} is not in its quote: fix the claim"
         return out
     if not spec:
-        out["settle"] = ("no source: name the file and how to compute it, or the sibling skill's output field "
+        out["settle"] = ("no source: name the file and how to compute it, or the field of another report "
                          "that holds it")
         return out
     if r.problem:

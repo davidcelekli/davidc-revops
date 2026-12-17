@@ -603,7 +603,7 @@ Start weights are [pack default]: shapes to copy, not proven weights. The calibr
 
 ### Flags
 
-- **note**: Integrations live (share of the key integrations when listed), Support load within the account's value tier (open tickets ranked in its third): fewer than 10 accounts in this segment, so the percentile is the account's place in the whole company, not in the segment (segment_rank_min_accounts)
+- **note**: Integrations live (share of the key integrations when listed), Support load within the account's value tier (open tickets ranked in its third): fewer than 10 accounts in this segment, so the percentile is the account's place in the whole company, not in the segment (segment rank min accounts)
 - **note**: logins are not adoption: count actions tied to the use case where you have them
 - **mismatch**: Integrations live (share of the key integrations when listed) is scored, but it does not fit this business (product application); it is left out of the score unless you weight it yourself (you did)
 - **note**: few renewals a year: keep the score simple and review each churned account against its score history

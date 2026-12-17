@@ -172,6 +172,17 @@ shorter than a year. `..._as_amended` values use an amendment's terms and sit be
 about something else: a pilot, a quote's expiry, insurance, support windows, another agreement, optional add-ons, a
 price that may change. Confidence is at most pattern.
 
+`billing` needs words that say how often or when the invoice comes. "One invoice a year" is annual and "one invoice" for
+the whole term is `upfront`; "one invoice" alone is neither. Money already paid ("fees paid", "what you have paid"), a
+price rise, a rebate and "payable in each contract year" say nothing about billing. The next sentence gives the timing
+when it speaks of the same invoice ("It comes at the start of the year").
+
+`renewal` reads "no conduct shall be taken as a renewal" as no only when the same sentence says the term ends. Alone, it
+tells what staying on means, and the order may still renew by its own terms.
+
+`increase_cap` also reads a ceiling put as a comparison: "the fees for a renewal term shall not exceed those of the
+prior term by more than 4%". "Increased to 12 percent" is no yearly rise, and fewer seats are no discount.
+
 `rollover` reads what happens to usage left over: it needs both the balance and its fate in one sentence ("unused
 credits shall lapse", "added to the allowance for the next year"), so "this order expires" is not a no.
 
@@ -241,7 +252,7 @@ first, because they decide whether ARR is swapped or added:
 | `term` | Says |
 |---|---|
 | `replaces_earlier_paper` | the earlier one ends and this takes its place |
-| `replaces_part` | a named piece ends or is swapped out (lines, sites, seats, a whole schedule, exhibit or price list, or a section that lists what was sold); the rest goes on |
+| `replaces_part` | a named piece ends or is swapped out (lines, sites, seats, a whole schedule, exhibit or price list, all the prices for the prices in this paper, or a section that lists what was sold); the rest goes on |
 | `runs_alongside` | both stay in force ("concurrent with", "in addition to", "does not replace") |
 | `amends_earlier_paper` | a term changes in place (date, price, quantity, limit), or a section gets new wording; the rest stands |
 | `renews_earlier_paper` | the earlier one runs to its end and this carries on from there: a renewal, not a swap in mid-term |
@@ -275,7 +286,12 @@ A sentence or a figure changed inside a section ("the pricing in Section 4 is ch
 The thing acted on decides. "The price in contract SC-1 is replaced by $12" changes a term, so it never ends SC-1.
 `renews_earlier_paper` needs this paper, or the services under it, to carry on after the earlier one; "early", "no
 effect", "not touched" and "separate" rule it out. The two halves may stand in two sentences: "X runs to the end of
-its term." and then "This order continues the services from the next day."
+its term." and then "This order continues the services from the next day." A need that goes on and that this paper meets
+("the sites still have to be covered, and this contract sees to that") is a renewal too. "X ends on 30 June" alone is a
+date: `relation_unclear`.
+
+Two label lines are read as one: "Prior order: Order Form X" with "Status: replaced in full by this order" under it.
+A status that is planned, conditional or pending is `relation_unclear`.
 
 A right is not an act. "May", "can", "is entitled to", "has the option to" and "at its election" end and change
 nothing, so the sentence is `relation_unclear`. A right that is used ("exercises its option to cancel") counts, and so

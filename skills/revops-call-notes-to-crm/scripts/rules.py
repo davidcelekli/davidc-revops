@@ -230,7 +230,7 @@ def stage_jump(current, new, stages, meanings=None, ordered=True):
     if mean(to) == "lost" and mean(cur or "") != "won":
         return None  # closed lost: from any open stage
     if not ordered:
-        return f"The stage order isn't known (no stages list in the config), so a skip or a backward move can't be ruled out. {API_BYPASS}"
+        return f"The stage order isn't known, so a skip or a backward move can't be ruled out. {API_BYPASS}"
     if cur is None:
         return f"The current stage is blank or not one of your stages, so the move to {to} can't be checked for a skip. {API_BYPASS}"
     if mean(cur) == "won":

@@ -114,8 +114,8 @@ never acted on.
      the last stage before a loss. Loops are drops back a stage and a return; skips jump over stages.
    - Conversion: reached = entered the stage or any later one (the same definition as
      `revops-pipeline-health-forecast`, which a test pins). Each type and segment is tested against all other
-     deals per stage; only "higher/lower than the rest" is a finding. "Mostly skipped" means the high
-     rate comes from skipping, and "small sample" is never a finding.
+     deals per stage; only "higher/lower than the rest" is a finding. "Mostly skipped" means the rate
+     comes from skipping (the report says "looks like high conversion" only when it is above the others), and "small sample" is never a finding.
    - Exclusions: Duplicate, junk, spam and invalid records, and Unqualified or Disqualified ones, are left out
      as not deals: neither wins nor losses, the same rule as `revops-pipeline-health-forecast` (a parity test pins
      it). With an acceptance stage set, a deal disqualified after reaching it counts as lost. The Data section

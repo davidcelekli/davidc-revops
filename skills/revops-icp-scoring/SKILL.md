@@ -188,8 +188,8 @@ Hand back the `icp-report/` folder and a summary in chat:
 
 ## Rules
 
-- Best customers are defined by retention or NRR. Use ARR only when there's no outcome field, and
-  say the ICP will lean toward big deals.
+- Best customers are defined by retention or NRR. Use ARR, else lifetime revenue, only when there's no
+  outcome field, and say the ICP will lean toward big deals.
 - Keep fit and engagement on separate axes. Never blend them into one number.
 - Third-party intent breaks ties; it never sends an account to a person on its own.
 - Low fit never goes to a person, however engaged. Owned accounts go to their owner; SDRs get only

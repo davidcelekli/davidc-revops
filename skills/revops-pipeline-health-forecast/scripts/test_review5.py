@@ -29,7 +29,7 @@ class Dates(unittest.TestCase):
         top = report.split("## Data readiness")[1].strip().splitlines()[0]
         self.assertIn("opportunities: no date shows the day/month order", top)
         self.assertIn("6 dates with two readings (such as 03/04/2026), in 3 of 3 rows, were assumed to be month first", top)
-        self.assertIn('"date_order"', top)
+        self.assertIn("Say which comes first, the day or the month", top)
 
     def test_one_odd_row_does_not_stop_a_small_file(self):
         us = [won(f"W{n}", 10, f"05/{13 + n}/2026", f"08/{13 + n}/2026") for n in range(3)]

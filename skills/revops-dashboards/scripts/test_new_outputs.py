@@ -357,7 +357,7 @@ class CallNotes(Base):
         act = self.widget(spec, "to-check")
         self.assertEqual(len(self.data(out, act)), 8)
         self.assertIn("7 change a field", act["title"])
-        self.assertIn("call_outcomes", self.widget(spec, "not-assessed")["text"])
+        self.assertIn("no outcome words were set", self.widget(spec, "not-assessed")["text"])
         self.assertEqual(len(spec["takeaways"]), 3)
         self.assertIn("1 line", self.widget(spec, "flagged-lines")["title"])
 
@@ -405,7 +405,7 @@ class StaleInput(Base):
 
     def test_newer_input_warns_in_header_and_stdout(self):
         res, html = self.run_cli(*self.setup_dirs(120))
-        msg = "The skill's output is older than its input; rerun the skill"
+        msg = "The figures are older than the files they were read from: refresh them before using this page"
         self.assertIn(bd.esc(msg), html)
         self.assertIn("deals.csv", html)
         self.assertNotIn("notes.txt", html)

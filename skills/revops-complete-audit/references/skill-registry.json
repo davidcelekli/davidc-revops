@@ -6872,7 +6872,7 @@
  "interview_only": [
   {
    "failure_mode": "agent-workflows-without-an-owner",
-   "reason": "Who owns an AI workflow, its review rule and its change control are decisions and documents, not rows in an export; the lead-lifecycle AI SDR comparison measures output, not ownership."
+   "reason": "Who owns an AI workflow, its review rule and its change control are decisions and documents, not rows in an export; a comparison of AI and human SDR results measures output, not ownership."
   },
   {
    "failure_mode": "revops-as-ticket-queue",
@@ -6880,7 +6880,7 @@
   },
   {
    "failure_mode": "rpo-read-as-forecast",
-   "reason": "Whether finance reads RPO as the revenue forecast is a planning practice; billing-collections lists RPO inputs but can't see how they are used."
+   "reason": "Whether finance reads RPO as the revenue forecast is a planning practice; billing exports hold the inputs of RPO but can't show how it is used."
   }
  ]
 }

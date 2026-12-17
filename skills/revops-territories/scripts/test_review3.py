@@ -75,7 +75,7 @@ class Dates(Run):
         s, report = self.starts("25/03/2024", "03/26/2024", "03/04/2026", cfg={"expected_attainment": 80})
         self.assertIn("can't be decided", s["capacity"]["status"])
         self.assertTrue(s["data"]["date_check"][0]["withhold"])
-        self.assertIn('"date_order"', report)
+        self.assertIn("Say which comes first, the day or the month", report)
 
     def test_the_setting_settles_it(self):
         s, report = self.starts("25/03/2024", "26/03/2024", "03/04/2024", cfg={"expected_attainment": 80, "date_order": "dmy"})

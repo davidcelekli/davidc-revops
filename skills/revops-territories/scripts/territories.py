@@ -232,7 +232,7 @@ class Parse:
             self.order[f] = c["order"]
             if c["withhold"]:
                 self.withheld.add(f)
-                self.why[f] = "doesn't fit the order set in the config" if c["basis"] == "stated" else "can't be decided"
+                self.why[f] = "doesn't fit the order you set" if c["basis"] == "stated" else "can't be decided"
 
     def mixed_dates(self):
         return sorted(self.mixed | {f for f, n in self.date_dayfirst.items() if n and self.date_monthfirst[f]})
@@ -1401,7 +1401,7 @@ def capacity(reps, history, p, cfg, as_of, target):
         return res
     if not quotas:
         res["status"] = ("not assessed: no quotas (no rep roster, or no quota column)" if not excluded_roles else
-                         "not assessed: no rep in a quota-carrying role (quota_roles) has a quota")
+                         "not assessed: no rep in a quota-carrying role has a quota")
         return res
     ea = cfg["expected_attainment"]
     att, att_src = (None if ea is None else frac(ea)), "config"   # 85 is 85%, 0.85 is 85%, 105 is 105%
@@ -1432,10 +1432,10 @@ def capacity(reps, history, p, cfg, as_of, target):
     if att is None and trailing:
         att, att_src = statistics.median(trailing.values()), "trailing 12 months, median of reps ramped for the whole window"
     if att is None:
-        res["status"] = ("not assessed: no expected attainment in the config, and no rep with a quota was fully ramped "
+        res["status"] = ("not assessed: no expected attainment was given, and no rep with a quota was fully ramped "
                          "for the whole 12-month window, so there is no steady-state attainment to measure"
                          if readable else
-                         "not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
+                         "not assessed: no expected attainment was given and no dated, rep-level wins with a readable "
                          "amount in the last 12 months of history")
         return res
     res["attainment"], res["attainment_source"] = round(att, 3), att_src
@@ -1522,8 +1522,22 @@ def capacity(reps, history, p, cfg, as_of, target):
 
 # ---------- main ----------
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 # where the currency came from, in the reader's words (the summary keeps the short source)
-CURRENCY_SOURCE_TEXT = {"--currency": "currency given for this run", "config currency": "currency in the run's settings"}
+CURRENCY_SOURCE_TEXT = {"--currency": "currency given for this run", "config currency": "currency you gave"}
 # The run's currency, set once in main() from --currency, the config, a currency column or the signs on the
 # amounts (resolve_currency); the same convention as the pipeline-forecast skill. None keeps the old "$".
 # Only these three have a sign here; any other currency is written as its code before the figure.
@@ -2576,7 +2590,7 @@ def main(argv=None):
                  "quota × attainment, so most of the gap below is quota no rep carries. The hire counts are what closes "
                  "the gap only if quotas stay as they are.")
     if "capacity" in cap:
-        src = (f"config value {cfg['expected_attainment']} read as {cap['attainment']:.1%}" if cap["attainment_source"] == "config"
+        src = (f"your figure of {cfg['expected_attainment']} read as {cap['attainment']:.1%}" if cap["attainment_source"] == "config"
                else cap["attainment_source"])
         L.append(f"- Capacity for the next 12 months: **{money(cap['capacity'])}** = quota × attainment ({cap['attainment']:.0%}, "
                  f"{src}) × ramp ({cfg['ramp_months']}-month linear ramp [research firm: Bridge Group average; linear is a pack default]), "
@@ -2644,7 +2658,7 @@ def main(argv=None):
     if idle["status"] == "assessed":
         L.append(f"- Idle owned accounts: {idle['idle']} of {idle['owned']} owned accounts "
                  + (f"({idle['rate']:.0%}) " if idle["rate"] is not None else "")
-                 + f"have no open pipeline and no activity in {idle['idle_days']} days ({idle['idle_days_source']} [operator]); "
+                 + f"have no open pipeline and no activity in {idle['idle_days']} days ({'the number of days you set' if idle['idle_days_source'] == 'config' else idle['idle_days_source'] + ' [operator]'}); "
                  f"{idle['idle_without_activity_date']} of them have no activity date at all. Per rep in `territories_summary.json`.")
     if premature:
         L.append(f"- Team size: {n_quota_reps} quota-carrying reps. With {cfg['round_robin_max_reps']} or fewer [pack default], "
@@ -2669,7 +2683,7 @@ def main(argv=None):
         dec = " **(decision for you)**" if r.get("decision") else ""
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. Owner: {r['owner']}. Effort: {r['effort']}.")
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(L) + "\n")
+        fh.write(plain_dates("\n".join(L)) + "\n")
     print(json.dumps({"out": os.path.abspath(a.out), "companies": len(units), "reps_active": len(active),
                       "primary": summary["segments"]["primary"], "secondary": summary["segments"]["secondary"],
                       "moves": summary["moves"], "capacity_status": cap.get("status")}, indent=1))

@@ -154,8 +154,8 @@ takeaways computed from the files, and turns anything the folder lacks into a "N
 or panel instead of an empty chart. `--source-data` points at the skill's input folder for charts
 its output lacks: the pipeline preset reads closed-won dates from `pipeline_opportunities.csv`
 there to draw bookings pacing (only file names reach the page). If a table there is newer than the
-skill's summary file, the header and stdout say "The skill's output is older than its input; rerun
-the skill".
+skill's summary file, the header and stdout say "The figures are older than the files they were
+read from: refresh them before using this page".
 
 The presets also read the skills' newer outputs when present: the ICP back-test verdict as stated
 (passed, inconclusive, not passed), expansion list, expected-value order and lost-reason gaps; the

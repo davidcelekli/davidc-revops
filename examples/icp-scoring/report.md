@@ -120,7 +120,7 @@ The model is refitted without the wins of the last 90 days [pack default: a quar
 |---|---|---|---|
 | GTM share of headcount | 39% | 1.644 | job posts and professional-network headcount by department |
 | uses Stripe | 38% | 0.921 | website source code, job posts, technographic data providers |
-| company type | 51% | 0.717 | the company's own website and job posts, read by the skill (labelled inferred) |
+| company type | 51% | 0.717 | the company's own website and job posts, marked as inferred |
 | funding stage | 75% | 0.404 | public funding announcements, startup databases |
 | employees | 100% | 0.000 | company pages, professional-network headcount, firmographic data providers |
 

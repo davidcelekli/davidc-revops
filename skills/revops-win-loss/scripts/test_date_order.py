@@ -164,7 +164,7 @@ class DateOrder(unittest.TestCase):
         main = {MAIN[0]: (MAIN[1], [MAIN[2](i, "2026-06-19") for i in range(5)])}
         code, said, report = self.run_files({**main, SIDE[0]: (SIDE[1], [SIDE[2](i, v) for i, v in enumerate(self.TIE)])})
         self.assertEqual(code, 0, said)
-        self.assertIn("can't be decided (set date_order in the config)", report)
+        self.assertIn("can't be decided (set the date order in the settings)", report)
         notes = report[report.lower().index("## data notes"):]
         self.assertIn("3 of 5 rows have a date with two readings", next(x for x in notes.split("\n") if x.startswith("- ")))
         # near miss: one unread row in 41 is below 5%, so the file is used and the note still says so
@@ -186,7 +186,7 @@ class DateOrder(unittest.TestCase):
         code, said, report = self.run_files(both(quiet, quiet))
         self.assertEqual(code, 0, said)
         notes = report[report.lower().index("## data notes"):]
-        self.assertIn("set date_order to dmy", next(x for x in notes.split("\n") if x.startswith("- ")))
+        self.assertIn("set the date order to dmy", next(x for x in notes.split("\n") if x.startswith("- ")))
 
     def test_plain_files_stay_quiet(self):
         self.each(DAY, dt.date(2026, 4, 3))

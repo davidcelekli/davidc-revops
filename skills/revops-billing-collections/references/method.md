@@ -223,6 +223,10 @@ start to end, else the invoice month) fall inside a contract's term (start to th
 same account that has recurring billing. The wiki's warning sign for hybrid motion and its audit
 question BIL-Q10 ("a customer billed twice after moving to a contract"; unsourced).
 
+Two findings that are easy to mix up: **Schedule overbilled** is a contract's own recurring invoices adding up to more than its
+schedule; **Possible double billing** is a self-serve charge, with no contract, in a month that a contract also bills. The report
+names them apart and points from one to the other.
+
 ## Closed won to first invoice
 
 - **Billing start** = the later of close date and contract start (deal's, else the linked contract's).

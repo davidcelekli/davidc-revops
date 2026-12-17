@@ -118,6 +118,7 @@ export function carriesOn(text: string, paper: string): boolean {
   const go = String.raw`(?:continu\w*|prolongs?|carr(?:y|ies)\s+on|follow(?:s|ing)?(?:\s+on)?|picks?\s+up|renews?|succeeds?|takes?\s+over|goes\s+on|starts?|begins?)`;
   return new RegExp(String.raw`\bthis\s+(?:[\w-]+\s+){0,2}?${paper}\s+(?:\w+\s+)?${go}\b`, "i").test(text)
     || new RegExp(String.raw`\b(?:services?|access|use|supply|cover|work|support|subscription)\b[^.;,]{0,40}\bcontinu\w*\b[^.;]{0,40}\b(?:(?:under|on|by|through)\s+(?:the\s+terms\s+of\s+)?this\b|hereunder)`, "i").test(text)
+    || new RegExp(String.raw`\bthe\s+same\s+[\w-]+\b[^.;,]{0,40}\b(?:go(?:es)?\s+on|continues?|keeps?|remains?|stays?)\b[^.;]{0,40}\b(?:under|on|by|through)\s+this\s+(?:[\w-]+\s+){0,2}?${paper}`, "i").test(text)
     || /\b(?:you|we|parties|customer|client)\b[^.;,]{0,30}\b(?:stay(?:ing)?(?!\s+\w+\s+(?:until|to))|renew(?:s|ing)?|sign(?:s|ing)?\s+up\s+again)\b/i.test(text)
     || new RegExp(String.raw`\b(?:parties|we|you)\s+(?:\w+ly\s+|hereby\s+)?renew\b`, "i").test(text)
     || /\b(?:another|a\s+(?:further|new|second))\s+(?:term|year|period)\b/i.test(text);

@@ -108,8 +108,8 @@ Message-ID, In-Reply-To and References headers (or by subject for a "Re:" with n
   lie: matching uses the address, and a display name that shows a different email address is
   flagged, with that message's values lowered to Check.
 - **Attachments** are never opened. PDFs, DOCX and HTML files are saved to `<out>/attachments/`
-  under new names (up to 20 per message, 25 MB each). The report prints the revops-contract-extract
-  command for each. Don't run it unless the user asks. Other types are listed and skipped.
+  under new names (up to 20 per message, 25 MB each). `summary.json` (email, attachments)
+  has the revops-contract-extract command for each. Don't run it unless the user asks. Other types are listed and skipped.
 - Email text gets the same instruction and hidden-character checks as notes. Hidden HTML text is
   listed and never read. When the plain-text part says more than the HTML a person sees, the HTML is
   read and the message flagged.
@@ -160,10 +160,12 @@ python3 scripts/call_notes.py --calls emails/ --crm csv --records export.csv --c
      would not have been held back.
    - "Values that start like a spreadsheet formula" are kept exactly in the files the apply step
      uses. Tell the user to import those files as text.
-   - Amounts in `report.md` carry the currency the call writes before the figure (CA$, €, CAD).
-     The record's own currency isn't read, so the CRM amount is shown in that currency too. If the
-     record is kept in another currency, don't approve the amount. The CSV and the changes keep the
-     plain number.
+   - Amounts in `report.md` carry the record's currency when the CRM states it (a currency column,
+     an amount column such as "ARR (EUR)", `CurrencyIsoCode`, `deal_currency_code`), else the one the
+     call writes before the figure (CA$, €, CAD), and the CRM amount is then shown in that one too. If
+     the call and the record name different currencies the amount is a Check: convert it first. When
+     neither says, the report says so; never assume dollars. The CSV and the changes keep the plain
+     number.
 5. **Get approval for exact changes.** Show each change in `changes.proposed.json` (record, field,
    before, after, quote). Copy the file to `changes.approved.json` and set `"approved": true` only
    on the changes the user agreed to. Add `"approved_by"` (who, or the ticket) and `"approved_at"`

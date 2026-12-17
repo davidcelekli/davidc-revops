@@ -83,7 +83,9 @@ PINNED = {
     "merge_proposals.csv": "07b68bfaba67286359497eedfa3c1823bd6aec7d12d96a6443123334ce379def",
     "merge_rollback.csv": "72cd7c9d3f339feab72aa1a6a9f0d203ceb5c0367e5418b1ff0ac7247461e3a8",
     "prevention_rules.md": "02d8e619a7fde8006af7f246c8c86e050b74511a7577282076b6c2b4ca50e6fd",
-    "report.md": "959a26eb0c8528794269128b1b8874ba1a482871e911dc91d5801ed41d56a796",
+    # re-pinned 2026-12-16: one added sentence over the Stages table saying which open deals it counts (nothing else
+    # changed; the report before it hashes to 959a26eb...)
+    "report.md": "012a8a1626e92c11a7df27d1315374a54eb3ae60ff0b0b6cd395d6fafbd9ceb8",
 }
 
 

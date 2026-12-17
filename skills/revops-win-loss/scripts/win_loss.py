@@ -35,6 +35,7 @@ import revops_labels as rl  # noqa: E402
 
 # ---------------------------------------------------------------- config
 
+DETAIL_LINE_USD = 25000      # [company: GitLab requires written detail on losses above $25,000]
 DEFAULTS = {
     "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     # --- the win-rate definition: revops-pipeline-health-forecast's defaults, kept identical on purpose
@@ -53,7 +54,7 @@ DEFAULTS = {
     "catch_all_flag": 0.20,           # [pack default] blank + catch-all share of losses
     "outcome_flag": 0.25,             # [pack default] outcome reasons as a share of recorded reasons (Clozd saw 44%)
     "concentration_flag": 0.70,       # [pack default] the two largest reasons' share of recorded reasons
-    "detail_required_above": 25000,   # [company: GitLab requires written detail on losses above $25,000]
+    "detail_required_above": None,    # None = DETAIL_LINE_USD on US dollar data, no line in another currency
     "detail_missing_flag": 0.20,      # [pack default] share of large losses with no detail
     "stage_fit": {"Price": "Proposal", "Terms and procurement": "Negotiation"},   # [pack default] earliest stage
     "stage_mismatch_flag": 0.10,      # [pack default] share of stage-checkable losses whose reason doesn't fit
@@ -132,6 +133,8 @@ def check_config(cfg):
     if cfg["win_rate_basis"] not in ("narrow", "broad"):
         return "win_rate_basis must be 'narrow' or 'broad'"
     for k in ("competitor_fill_ratio", "detail_required_above"):
+        if k == "detail_required_above" and cfg[k] is None:
+            continue
         if not isinstance(cfg[k], (int, float)) or isinstance(cfg[k], bool) or cfg[k] <= 0:
             return f"{k} must be a positive number"
     for k in ("lost_stage_words", "excluded_stage_words", "unqualified_stage_words", "stage_order",
@@ -1347,8 +1350,14 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
             {"top_two": q["top_two"]}))
     # written detail on large losses (GitLab: above $25,000)
     if "loss_detail" in cols and "amount" in cols:
-        line = cfg["detail_required_above"]
-        if value_ok:
+        line = cfg["detail_required_above"] or (DETAIL_LINE_USD if ccy in (None, "USD") else None)
+        source = ("[set by you]" if cfg["detail_required_above"] else "[company: GitLab, USD 25,000]"
+                  + ("" if ccy else "; the data names no currency, read as US dollars"))
+        if value_ok and line is None:
+            q["detail_note"] = (f"not assessed: no line is set for amounts in {ccy}. GitLab's line is USD 25,000, a US figure, not "
+                                f"converted; set detail_required_above to your own amount in {ccy}")
+        elif value_ok:
+            q["detail_line"] = line
             large = [d for d in lost if (d["amount"] or 0) > line]
             no_detail = [d for d in large if not d["loss_detail"].strip()]
             q.update(large_losses=len(large), large_without_detail=len(no_detail),
@@ -1360,7 +1369,7 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
                     "written detail.", "loss reason quality: required detail",
                     f"losses above {line:,.0f} with a blank detail / losses above {line:,.0f}",
                     r4(len(no_detail) / len(large)), f"{pct(cfg['detail_missing_flag'])} [pack default]; the "
-                    f"line {line:,.0f} [company: GitLab, $25,000]", "wiki sources/gitlab-handbook-gtm-stages.md",
+                    f"line {line:,.0f} {source}", "wiki sources/gitlab-handbook-gtm-stages.md",
                     {"deals": [d["id"] for d in no_detail][:15]}))
         else:
             q["detail_note"] = "not assessed: several currencies"
@@ -1624,6 +1633,20 @@ def win_reasons(won, cols, cfg, findings):
     return out
 
 
+def fall_words(row):
+    """What the two win rates allow saying: only a tested, steady rate is 'not falling'."""
+    n = f"earlier n={row.get('earlier_n', 0)}, recent n={row.get('recent_n', 0)}"
+    if str(row["trend"]).startswith("not tested"):
+        return f"too few deals to call it falling or steady ({n})"
+    if row["trend"] == "lower, not significant":
+        return f"rate lower, within chance ({n})"
+    return "rate not falling"
+
+
+def cards_why(out):
+    return ", ".join(f"{c} ({out['unowned_or_old_why'][c]})" for c in out["unowned_or_old"])
+
+
 def battlecards(rows, comp, cfg, as_of, findings, notes):
     vals = [r.get(f) for r in rows for f in ("updated", "next_review") if r.get(f)]
     day_first = file_order(vals, "battlecards", notes)
@@ -1635,11 +1658,16 @@ def battlecards(rows, comp, cfg, as_of, findings, notes):
         upd = to_date(r.get("updated"), day_first)
         nxt = to_date(r.get("next_review"), day_first)
         age = (as_of - upd).days if upd else None
-        cards[key] = {"competitor": r.get("competitor"), "updated": upd.isoformat() if upd else "",
+        why = [x for x in (
+            "no update date" if age is None else f"updated {age} days ago, over the {cfg['battlecard_max_age_days']}-day limit"
+            if age > cfg["battlecard_max_age_days"] else "",
+            "" if r.get("owner", "").strip() else "no owner",
+            f"review was due {nxt.isoformat()}" if nxt and nxt < as_of else "") if x]
+        cards[key] = {"competitor": r.get("competitor"), "why": why, "updated": upd.isoformat() if upd else "",
                       "age_days": age, "owner": r.get("owner", ""), "next_review": nxt.isoformat() if nxt else "",
                       "old": age is None or age > cfg["battlecard_max_age_days"],
                       "review_overdue": bool(nxt and nxt < as_of)}
-    out = {"cards": cards, "stale_falling": [], "missing": [], "unowned_or_old": []}
+    out = {"cards": cards, "stale_falling": [], "missing": [], "unowned_or_old": [], "unowned_or_old_why": {}}
     comp_rows = {r["key"]: r for r in comp.get("rows", [])}
     for key, row in comp_rows.items():
         card = cards.get(key)
@@ -1677,13 +1705,17 @@ def battlecards(rows, comp, cfg, as_of, findings, notes):
         elif row["trend"] == "fell":
             status = "rate fell; card recent"
         elif card["old"]:
-            status = "card old; rate not falling"
+            status = "card old; " + fall_words(row)
         else:
-            status = "current"
+            status = "card recent"
+        if card:
+            extra = [w for w in card["why"] if not w.startswith(("updated ", "no update date"))]
+            status = "; ".join([status] + extra) if extra else "current" if status == "card recent" else status
         row["battlecard_status"] = status
     for key, card in sorted(cards.items()):
         if card["old"] or not card["owner"].strip() or card["review_overdue"]:
             out["unowned_or_old"].append(card["competitor"])
+            out["unowned_or_old_why"][card["competitor"]] = "; ".join(card["why"])
         if key not in comp_rows:
             comp.setdefault("rows", []).append({
                 "competitor": card["competitor"], "key": key, "closed": 0, "won": 0, "lost": 0, "no_decision": 0,
@@ -1693,8 +1725,7 @@ def battlecards(rows, comp, cfg, as_of, findings, notes):
     if out["unowned_or_old"]:
         findings.append(finding(
             "WL-BC-3", "battlecards", "review",
-            f"{len(out['unowned_or_old'])} battlecards are older than {cfg['battlecard_max_age_days']} days, have no "
-            f"owner or are past their review date: {', '.join(out['unowned_or_old'])}.",
+            f"{len(out['unowned_or_old'])} battlecard(s) need an update, an owner or a review: {cards_why(out)}.",
             "battlecard owner and review date", "cards with no owner, no update date, an update older than the age "
             "limit or a passed review date", len(out["unowned_or_old"]),
             f"{cfg['battlecard_max_age_days']} days [pack default]",
@@ -2078,8 +2109,10 @@ def report(R, cfg):
               f"- Two largest reasons: {', '.join(q['top_two'])} ({pct(q['top_two_share'])}).",
               f"- No-decision reasons: {q['no_decision_reason']}."]
         if "large_losses" in q:
-            L.append(f"- Losses above {cfg['detail_required_above']:,.0f} without written detail: "
+            L.append(f"- Losses above {q['detail_line']:,.0f} without written detail: "
                      f"{nofm(q['large_without_detail'], q['large_losses'])}.")
+        elif q.get("detail_note"):
+            L.append(f"- Written detail on large losses: {q['detail_note']}.")
         if q.get("stage_checkable"):
             L.append(f"- Reasons that don't fit the stage lost at: {nofm(q['stage_mismatch'], q['stage_checkable'])} "
                      f"of losses with a stage rule ({json.dumps(cfg['stage_fit'])}). Rows in lost_deals.csv.")
@@ -2147,7 +2180,10 @@ def report(R, cfg):
         L.append(f"- {len(c['cards'])} battlecards read. Stale with a falling win rate: "
                  f"{', '.join(c['stale_falling']) or 'none'}. Frequent competitors with no card: "
                  f"{', '.join(c['missing']) or 'none'}. Old, unowned or past review: "
-                 f"{', '.join(c['unowned_or_old']) or 'none'}.")
+                 f"{cards_why(c) or 'none'}.")
+        unsure = [r["competitor"] for r in comp.get("rows", []) if "too few deals" in (r.get("battlecard_status") or "")]
+        if unsure:
+            L.append(f"- Old card, and too few deals to say whether the win rate is falling: {', '.join(unsure)}.")
         L.append("- A falling rate next to an old card is a prompt to refresh it from recent won and lost deals, "
                  "not proof the card caused it (the evidence is vendor correlation).")
     if R["usage"]["rows"]:
@@ -2205,7 +2241,7 @@ def report(R, cfg):
 def write_outputs(R, cfg, out):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(report(R, cfg))
+        fh.write(for_reader(report(R, cfg), cfg))
     write_csv(os.path.join(out, "win_rates.csv"), R["rate_rows"],
               ["grain", "group", "won", "lost", "no_decision", "used", "used_count", "used_low", "used_high",
                "used_n", "used_small_sample", "narrow", "narrow_n", "broad", "broad_n", "used_value"])
@@ -2347,6 +2383,55 @@ def prep(a, cfg):
 
 
 # ---------------------------------------------------------------- main
+
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "opportunities": "opportunities file",
+    "stage-history": "stage history file",
+    "interviews": "buyer interviews file",
+    "battlecards": "battlecards file",
+    "content": "content library file",
+    "content-opens": "content opens file",
+    "reps": "reps file",
+}
+SETTING_WORDS = {"reason_map": "a reason map", "stage_order": "the stage order",
+                 "detail_required_above": "the amount above which written detail is required"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

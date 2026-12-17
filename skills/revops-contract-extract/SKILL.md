@@ -89,7 +89,9 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    Don't loosen the query until something turns up.
 4. **Read the cited text** in `reading_order.md` (page markers `=== page N ===`). Compare it with `fields.json`:
    the extractor's values are leads, not answers. Look hard at conflicting values (an amendment may override the
-   order form), `weak` confidence, and anything the report lists as not found.
+   order form), `weak` confidence, and anything the report lists as not found. Read the sentence behind confident
+   values too: "the fee goes up once a year" is a price rise, not yearly billing. Where you and the script differ, go
+   by the original words, quote them, and tell the reader the two readings. Never read from a rewrite.
 5. **Read "Where a missing or unclear value may be"** in `report.md` (`look_here` in `fields.json`) before saying a
    date, fee, billing, payment or renewal term is "not found". The extractor reads common wording; plain-English or
    unusual wording is yours to read. When you read a value it did not, claim it with its quote like any other. If
@@ -101,7 +103,7 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    | Kind | Means | ARR |
    |---|---|---|
    | `replaces` | the earlier order ends and this takes its place (supersedes, in lieu of, "your old plan stops") | swap: old out, new in |
-   | `replaces_part` | a named piece ends or is swapped out (lines, sites, seats, a whole schedule, exhibit or price list, or a section that lists what was sold); the rest goes on | swap only those lines |
+   | `replaces_part` | a named piece ends or is swapped out (lines, sites, seats, a whole schedule, exhibit or price list, all the prices for the prices in this paper, or a section that lists what was sold); the rest goes on | swap only those lines |
    | `renews` | the earlier one ran, or runs, to its end and this carries on | a renewal: no swap in mid-term |
    | `runs_alongside` | both stay in force (concurrent, in addition to, "does not replace") | add |
    | `amends` | a term changes in place (a date, price, quantity or limit), or a section gets new wording; the rest stands | change the same order |
@@ -305,8 +307,19 @@ For contracts with amendments, ramps or future start dates, compare versions at 
 
   The script's rules have grown since that table, and each time they met new sentences they were wrong on some. In the
   last three rounds, before any fix, 8 of 53 relationships were labelled wrong and 11 of 35 false claims passed
-  `verify.ts`. Those cases are fixed; wording nobody has tried yet will fail at some such rate. A person must check how
-  each order stands to the earlier ones, and every claim marked as proven, before money depends on it.
+  `verify.ts`. In the round after, 100 new sentences were picked for the kinds of wording the scripts had missed:
+
+  | Read by | Right | Wrong | Listed for a person | Missed with no sign |
+  |---|---|---|---|---|
+  | the scripts, before any fix for these | 51 | 17 | 22 | 10 |
+  | the scripts, on a plain-English rewrite | 62 | 18 | 13 | 7 |
+  | an agent reading the original sentence | 97 | 0 | 3 | 0 |
+
+  So read the original yourself, and don't rewrite it first: a rewrite helps the scripts find more but makes new mistakes.
+  Where your reading and the script's differ, quote the original and say so. These were single clean sentences, read
+  once, and written by the same family of model. The scripts' cases are fixed, but wording nobody has tried yet will
+  fail at some such rate. A person must check how each order stands to the earlier ones, and every claim marked as
+  proven, before money depends on it.
 
   The test papers were short (about 350 words at most) and simulated, so expect less on long or scanned paper. The
   agent was not compared with one working without the skill. Never treat "not found" in the scripts' output as "not

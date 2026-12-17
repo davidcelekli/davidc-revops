@@ -65,8 +65,7 @@ class CoverageRule(unittest.TestCase):
         self.assertEqual(cr["tolerance"], 0.25)
         self.assertIn("win rate by value", rows["SMB"]["basis"])
         self.assertIn("## Stated coverage rule", report)
-        self.assertIn("fixed-coverage-rule", report)
-        self.assertIn("pipeline-coverage", report)
+        self.assertIn("pages Fixed coverage rule and Pipeline coverage", report)
 
     def test_per_segment_rule_from_config(self):
         cfg = {"coverage_target_by_segment": {"Enterprise": 5, "SMB": 2.2, "Mid-market": 3}}

@@ -2128,7 +2128,7 @@ def write_outputs(R, F, cfg, out):
         json.dump(summary, fh, indent=2, default=str)
         fh.write("\n")
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(report_md(R, F, cfg))
+        fh.write(for_reader(report_md(R, F, cfg), cfg))
     return summary
 
 
@@ -2328,11 +2328,12 @@ def report_md(R, F, cfg):
             L.append("- Stock-based compensation: " + ("included." if r["sbc"] is True else "excluded." if r["sbc"] is False
                                                        else "not stated (say which: it can move the ratio by many points)."))
             L += ["- Benchmarks, by population: private B2B SaaS median 8% of ARR on marketing (SaaS Capital, 2026, 1,000+ "
-                  "companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly $1B+ "
-                  "revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, "
+                  "companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly above "
+                  "USD 1B revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, "
                   "Datadog 28%, HubSpot 44%). Read the ratio with growth and payback, not alone.", ""]
             if cfg["stage"] == "early":
-                L += ["- Early stage: the enterprise benchmark does not apply; SaaS Capital's $3-5M ARR band also shows 8%.", ""]
+                L += ["- Early stage: the enterprise benchmark does not apply; SaaS Capital's USD 3-5M ARR band (a US figure, not "
+                      "converted) also shows 8%.", ""]
     if R["cac"]:
         c = R["cac"]
         L += ["## CAC and CAC payback (new-customer ARR)", "",
@@ -2343,7 +2344,7 @@ def report_md(R, F, cfg):
                   f", gross margin {pct(c['margin']['value'], 0)}"
                   + ("." if c["margin"]["basis"] == "config" else f" ({c['margin']['basis']})."))
               + " This is the version on new-customer ARR; wiki metrics/cac-payback-period.md also lists the "
-              "public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the revops-dashboards "
+              "public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the dashboards' "
               "board metrics show as CAC payback (net new ARR). The two give different months for the same company.",
               ""]
         L += table(["Scope", "New customers", "New ARR", "S&M (lagged)", "Blended CAC", "CAC ratio", "Payback (months)", "Status"],
@@ -2360,7 +2361,8 @@ def report_md(R, F, cfg):
         if c["segment_note"]:
             L += [f"{c['segment_note']}.", ""]
         L += ["Targets: under 12 months SMB, 18 mid-market, 24 enterprise (Bessemer, 2021). Context: median 16 months in "
-              "a 2026 vendor dataset of 198 companies, 11 months under $5K ACV and 22 at $50-100K (Aleph x Benchmarkit).", ""]
+              "a 2026 vendor dataset of 198 companies, 11 months under USD 5K ACV and 22 at USD 50-100K (Aleph x "
+              "Benchmarkit; US figures, not converted).", ""]
         if c["channels"]:
             L += ["### By channel (programme spend only, not fully loaded)", ""]
             L += table(["Channel", "New customers", "Programme spend", "Programme CAC", "Programme payback"],
@@ -2474,6 +2476,55 @@ def prep(args, cfg, labels):
 
 
 # ---------------------------------------------------------------- main
+
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "opportunities": "opportunities file",
+    "history": "source change history file",
+    "touches": "campaign touches file",
+    "spend": "spend file",
+    "revenue": "revenue file",
+    "customer-revenue": "customer revenue file",
+    "leads": "leads file",
+    "signups": "sign-ups file",
+}
+SETTING_WORDS = {"entry_model": "the entry model", "gross_margin": "gross margin"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
 
 def main(argv=None):
     global LABELS, NAMES

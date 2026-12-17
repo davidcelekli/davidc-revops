@@ -163,6 +163,20 @@ def day_first(values):
     return None if c["withhold"] else c["order"] == "dmy"
 
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 def read_dates(values, name="dates", col="date"):
     """(a date or None for each value, the date_order check of the column); the check's "note" says what was assumed or
     left unread. When nothing settles the order, a date with two readings is None."""

@@ -41,7 +41,7 @@ Bias is forecast minus actual, as a share of actual: positive means the method c
 
 - A quarter's forecast can only be as good as the files' memory of that quarter. Without weekly snapshots, open deals keep today's amount and forecast category, which flatters every method; the replay notes below say how much was rebuilt.
 - 4 quarters is a small sample. A method that was closest twice in four quarters may just have been lucky; look for the same lean (bias) quarter after quarter before changing how the call is made.
-- Scores use the forecast's own definitions, so a change to the config changes the backtest too: rerun it after editing stage order, categories or thresholds.
+- Scores use the forecast's own definitions, so a change to the stage order, the categories or the thresholds changes the backtest too: run it again after one.
 
 ## Replay notes
 

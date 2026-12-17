@@ -41,6 +41,13 @@ ALIASES = {
 }
 
 
+# A record's currency is read to show its amounts, never written. The amount column's own name may say it: "ARR (EUR)".
+CURRENCY_COLUMNS = ("currency", "currency_code", "currency_iso_code", "currencyisocode", "deal_currency_code", "deal_currency",
+                    "amount_currency", "opportunity_currency")
+ISO_CODES = ("USD|CAD|AUD|NZD|EUR|GBP|JPY|CHF|SEK|NOK|DKK|INR|SGD|HKD|MXN|BRL|ZAR|CNY|PLN|CZK|ILS|AED|KRW|TRY|THB|IDR|MYR|PHP|VND|"
+             "SAR|QAR|KWD|EGP|NGN|KES|ARS|CLP|COP|PEN|HUF|RON|BGN|TWD|UAH|PKR|BDT|LKR|ISK|MAD")
+
+
 def norm(h):
     return re.sub(r"[^a-z0-9]+", "_", str(h or "").strip().lower()).strip("_")
 
@@ -137,8 +144,13 @@ class CsvAdapter:
         if "id" not in cols:
             raise CRMError("records file has no ID column; map one with config columns, e.g. {\"Opportunity ID\": \"id\"}")
         out = {}
+        money = next((header.index(h) for a in CURRENCY_COLUMNS for h in header if norm(h) == a), None)
+        named = re.search(r"(?<![A-Za-z])(" + ISO_CODES + r")(?![A-Za-z])", cols.get("amount", ""))
         for r in body:
             rec = {c: (r[header.index(h)] if header.index(h) < len(r) else "") for c, h in cols.items()}
+            cur = r[money].strip() if money is not None and money < len(r) else ""
+            if cur or named:
+                rec["_currency"] = cur or named.group(1)
             if ids is None or rec["id"] in ids:
                 out[rec["id"]] = rec
         return out
@@ -351,7 +363,8 @@ class SalesforceAdapter:
         for rid in ids:
             if not re.fullmatch(r"[A-Za-z0-9]{15,18}", rid):
                 raise CRMError(f"'{rid}' is not a Salesforce record ID")
-            q = urllib.parse.quote(",".join(sorted(set(cols.values()))), safe=",")
+            multi = any(f["name"] == "CurrencyIsoCode" for f in self.describe().get("fields", []))   # only in a multi-currency org
+            q = urllib.parse.quote(",".join(sorted(set(cols.values()) | ({"CurrencyIsoCode"} if multi else set()))), safe=",")
             status, body = self._call("GET", f"/services/data/{self._ver()}/sobjects/{self.sobject}/{rid}?fields={q}")
             if status == 404:
                 continue
@@ -359,6 +372,8 @@ class SalesforceAdapter:
                 raise _api_error(f"reading {rid}", status, body)
             out[rid] = {c: _text(body.get(api)) for c, api in cols.items()}
             out[rid]["id"] = rid
+            if multi and body.get("CurrencyIsoCode"):
+                out[rid]["_currency"] = body["CurrencyIsoCode"]
         return out
 
     def write(self, changes, out_dir=None):
@@ -477,7 +492,7 @@ class HubSpotAdapter:
         cols = self.columns()
         by_id = {i: label for _, _, i, label, _, _ in self.stages()}
         out = {}
-        props = ",".join(sorted(set(cols.values()) | {"pipeline"}))
+        props = ",".join(sorted(set(cols.values()) | {"pipeline"} | ({"deal_currency_code"} if self._prop("deal_currency_code") else set())))
         for rid in ids:
             if not re.fullmatch(r"\d{1,20}", rid):
                 raise CRMError(f"'{rid}' is not a HubSpot deal ID")
@@ -496,6 +511,8 @@ class HubSpotAdapter:
                     v = self._options(api).get(v, v)  # a dropdown is shown by its label
                 rec[c] = v
             rec["id"] = rid
+            if p.get("deal_currency_code"):
+                rec["_currency"] = p["deal_currency_code"]
             if rec.get("close_date"):
                 rec["close_date"] = rec["close_date"][:10]
             self._pipeline_of[rid] = p.get("pipeline") or ""

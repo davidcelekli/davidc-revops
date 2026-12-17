@@ -1853,7 +1853,7 @@ def spec_draft(leads, owners, accounts, spec, cfg, res):
           "## 8. Logging and testing", "",
           f"- Every routed record stores the rule ID that fired: {res['routing']['rule_logged_share']['text'] if res['routing'] else 'no routing_rule column in this file'}.",
           "- Before release, replay the last ___ weeks of leads through the new rules and compare owners "
-          "(this skill does that with --routing-rules).",
+          "(this check does that when it gets the rules).",
           "- Changes go through change control.", ""]
     return "\n".join(L)
 
@@ -2057,7 +2057,7 @@ def report(res, cfg):
                            for k, v in sorted(H['decomposition']['avg_value'].items())) or "-")
               + (f"; {H['decomposition']['converted_without_amount']} converted with no amount"
                  if H['decomposition']['converted_without_amount'] else "") + "). "
-              "Each currency on its own. Survey median $3.78M a year, driven by deal size [survey: Bridge Group 2025].", ""]
+              "Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal size [survey: Bridge Group 2025].", ""]
         ai = H["ai_agent"]
         if "agent_meetings" in ai:
             L += [f"AI agent: {ai['agent_meetings']} meetings, conversion {ai['agent_conversion']['text']}; humans in "
@@ -2139,6 +2139,52 @@ def prep(a, cfg):
     confirm.append("Are the SLA numbers in the config the ones your teams agreed (hand-raiser 5 min routing, 60 "
                    "business minutes to touch; MQL 120 business minutes)?")
     return rl.write_prep(a.out, "revops-lead-lifecycle", prof, proposal, confirm, [("Your values", lines)] if lines else ())
+
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "leads": "leads file",
+    "owners": "owners file",
+    "accounts": "accounts file",
+    "meetings": "meetings file",
+    "owner-history": "owner history file",
+    "routing-rules": "routing rules file",
+}
+SETTING_WORDS = {}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
 
 
 def main(argv=None):
@@ -2369,9 +2415,9 @@ def write_outputs(out, res, cfg):
         write_csv(os.path.join(out, "routing_check.csv"), res["routing"]["rows"], ROUTING_COLS)
     keep = NAMES.protected([f["subject"] for f in res["findings"]] + [f["evidence"] for f in res["findings"]])
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(NAMES.text(report(res, cfg), keep))
+        fh.write(for_reader(NAMES.text(report(res, cfg), keep), cfg))
     with open(os.path.join(out, "routing_spec_draft.md"), "w", encoding="utf-8") as fh:
-        fh.write(res["spec_draft"])
+        fh.write(for_reader(res["spec_draft"], cfg))
     with open(os.path.join(out, "lead_lifecycle_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary(res, cfg), fh, indent=2, default=str)
         fh.write("\n")

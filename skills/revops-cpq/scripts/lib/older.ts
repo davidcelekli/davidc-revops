@@ -1,4 +1,5 @@
 import type { Section } from "./types.ts";
+import { PRICING_COLUMNS } from "./types.ts";
 import type { WordingChange, WordingPolicy } from "./wording.ts";
 import { afterYear, differences, namesOf, printedReason } from "./wording.ts";
 import { freeTextReason } from "./free_text.ts";
@@ -54,6 +55,8 @@ function expectedOf(sections: readonly Section[]): Expected {
   }
   return out;
 }
+/** The price table quote.ts adds to a template without one. Its own heading line is the engine's (withoutEngine). */
+const ADDED = expectedOf([{ kind: "pricing", key: "year", currency: "USD", columns: [...PRICING_COLUMNS], items: [] } as unknown as Section]).pricing!;
 
 interface Found { where: string; text: string; kind: "year_period" | "line_description" | "unused_commitment" }
 interface Read { left: string[]; found: Found[]; sold: Set<string>; services: number }
@@ -92,7 +95,7 @@ function withoutEngine(markdown: string, expected: Expected): Read {
   const table = (header: string, separator: RegExp) => lines[at + 1] === header && separator.test(lines[at + 2] ?? "");
   while (at < lines.length) {
     const line = lines[at]!;
-    if (line === ":::pricing" && expected.pricing !== null) {
+    if (line === ":::pricing") {
       at += 1;
       const period = /^\*\*(.+)\*\*$/.exec(lines[at] ?? "")?.[1];
       if (period !== undefined) {
@@ -100,7 +103,7 @@ function withoutEngine(markdown: string, expected: Expected): Read {
         out.found.push({ kind: "year_period", where: "the line above a price table", text: unescaped(period) });
         at += 1;
       }
-      const { header, separator, columns } = expected.pricing;
+      const { header, separator, columns } = expected.pricing ?? ADDED;
       if (lines[at] === header && lines[at + 1] === separator) at += 2;
       const sold = new Map<string, number>();
       rows((cells) => {

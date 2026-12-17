@@ -4384,6 +4384,57 @@ def prep(a, cfg):
     return rl.write_prep(a.out, "revops-renewals", prof, proposal, confirm, [("Your values", lines)] if lines else ())
 
 
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "contracts": "contracts file",
+    "doc-extract": "contract terms file",
+    "arr-movements": "ARR movements file",
+    "signals": "signals file",
+    "contacts": "contacts file",
+    "usage": "usage file",
+    "signals-long": "long-format signals file",
+    "profile": "company profile",
+    "opportunities": "opportunities file",
+    "adoption": "product adoption file",
+    "activity": "customer activity file",
+}
+SETTING_WORDS = {}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--contracts", help="contracts CSV/XLSX")
@@ -4609,8 +4660,8 @@ def run(a):
         with open(os.path.join(a.out, "health_matrix.json"), "w", encoding="utf-8") as fh:
             json.dump(matrix, fh, indent=1, default=str)
         with open(os.path.join(a.out, "health_matrix.md"), "w", encoding="utf-8") as fh:
-            fh.write("\n".join(matrix_md(matrix) + (segments_md(matrix, seg_accounts) if seg_accounts is not None
-                                                     else [])) + "\n")
+            fh.write(for_reader("\n".join(matrix_md(matrix) + (segments_md(matrix, seg_accounts) if seg_accounts is not None
+                                                                else [])), cfg) + "\n")
         if not legacy:     # pack default mode keeps the summary and report as they were
             cal = matrix["calibration"]
             summary["health_matrix"] = {
@@ -4661,7 +4712,7 @@ def run(a):
         text = text[:at] + extra + text[at:]
     keep = {x for r in rows for x in (r["account"], r["contract_id"], r["owner"]) if x}
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text) + "\n")
+        fh.write(for_reader("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text), cfg) + "\n")
     print(json.dumps({"ok": True, "out": a.out, "as_of": as_of.isoformat(), "contracts": len(rows),
                       "traps": len(tr["traps"]), "over_cap": summary["uplift"]["over_cap"],
                       "missed_notice_windows": len(summary["missed_notice_windows"]),
@@ -4825,7 +4876,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
             f"Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went quiet for more "
             f"than {cfg['champion_inactive_days']} days [pack default].", "",
             matrix_calibration_line(matrix) + " The pack's back-test of the built-in signals alone: " +
-            (bt.get("status") or "") + " (renewals_summary.json, health.backtest)."]
+            (bt.get("status") or "") + "."]
         if matrix.get("segments"):
             L[-4:-4] = ["Accounts in a segment are scored with that segment's own matrix and bands (By segment, below); the "
                         "weights here are the company-wide ones, for accounts with no usable segment. " +

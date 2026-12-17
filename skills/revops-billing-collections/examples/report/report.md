@@ -31,22 +31,22 @@ Inputs: contracts (contracts.csv, 30 rows); invoices (invoices.csv, 162 rows); p
 
 | Finding | Definition | Source |
 |---|---|---|
-| Not chased | An open invoice more than chase_after_days past due with no chase recorded since its due date, or none in chase_recency_days. Failure mode: overdue invoices not chased. | wiki BIL-Q08 (30 days) [pack default 14-day recency] |
-| No owner | An open invoice more than owner_after_days past due with no named owner. The wiki: every invoice in the oldest ageing bands has an owner. | vendor: Stripe ageing; wiki, unsourced |
+| Not chased | An open invoice more than 30 days past due with no chase recorded since its due date, or none in 14 days. Failure mode: overdue invoices not chased. | wiki BIL-Q08 (30 days) [pack default 14-day recency] |
+| No owner | An open invoice more than 60 days past due with no named owner. The wiki: every invoice in the oldest ageing bands has an owner. | vendor: Stripe ageing; wiki, unsourced |
 | Failed payment | A card or debit payment that failed and is still open. Card-heavy sellers chase failed payments more than late ones. | vendor: Upflow |
 | Disputed | An open invoice the customer disputes: billing raises it, the account's CS owner acts (BIL-H02). | wiki handoff BIL-H02, unsourced default |
 | Unbilled usage | Billable usage (above the commitment, or pay-as-you-go) valued at the contract rate, in a month whose billing run has closed, with no usage invoice. Unbilled usage rate = unbilled value / billable value, at contract rates. | wiki metric unbilled-usage-rate (its own definition); research: MGI on revenue leakage |
 | Underbilled usage | Usage invoiced below its billable value at the contract rate, such as overage billed at the committed rate. Counts toward the unbilled usage rate as the shortfall. | wiki metric unbilled-usage-rate |
 | Commitment used up | Consumption has reached the commitment before the period ends: overage now; billing hands it to the renewal owner (BIL-H03). Amount: consumption above the commitment. | wiki metric commitment-burn-rate (its own definition); filing: Snowflake |
-| Slow burn | Burn ratio at or under burn_slow: commitment may go unused; read the rollover rule. | wiki metric commitment-burn-rate [pack default 0.8] |
+| Slow burn | Burn ratio at or under 0.8: commitment may go unused; read the rollover rule. | wiki metric commitment-burn-rate [pack default 0.8] |
 | Schedule underbilled | Recurring invoices (net of credit notes) below the schedule the contract sets (value x frequency, in advance unless arrears). Usage invoices are never counted here. | wiki: schedules come from the booked deal [operator]; filing: Datadog bills commitments in advance and overage in arrears |
 | Billing not set up | Recurring periods are due under the contract and no recurring invoice exists. | wiki BIL-Q01, BIL-Q02 |
 | Possible double billing | A self-serve recurring charge (no contract) in a month a contract for the same account also bills. The wiki's warning sign for hybrid motion. | wiki BIL-Q10, unsourced |
-| Won, not invoiced | A won deal whose billing could start more than first_invoice_days ago with no invoice. | wiki BIL-Q02 [pack default 30 days] |
-| Late first invoice | Days from billing start (the later of close and contract start) to the first invoice above first_invoice_days. | wiki: days from closed won to first invoice [pack default 30] |
-| Reconciliation gap | Billings differ from revenue + change in deferred revenue (- change in unbilled receivables) by more than reconcile_tolerance_pct of billings. | practitioner: Kellogg; filing: Okta 10-K [pack default 2%] |
+| Won, not invoiced | A won deal whose billing could start more than 30 days ago with no invoice. | wiki BIL-Q02 [pack default 30 days] |
+| Late first invoice | Days from billing start (the later of close and contract start) to the first invoice above 30 days. | wiki: days from closed won to first invoice [pack default 30] |
+| Reconciliation gap | Billings differ from revenue + change in deferred revenue (- change in unbilled receivables) by more than 2.0% of billings. | practitioner: Kellogg; filing: Okta 10-K [pack default 2%] |
 | Usage terms missing | A usage contract without its rate, overage rate, commitment period or rollover rule: billing can't price usage, and finance lacks the step-3 inputs (variable price, minimums and their reset period). | wiki BIL-Q03, BIL-Q04 [operator]; research: Deloitte 2019 |
-| Long payment terms | Invoices on terms longer than standard_terms_days. PostHog prices terms beyond net 30. | company: PostHog; vendor: Common Paper |
+| Long payment terms | Invoices on terms longer than 30 days. PostHog prices terms beyond net 30. | company: PostHog; vendor: Common Paper |
 | DSO above median | Countback DSO at the last month end above the vendor median (about 59 days for SaaS; top quartile 38). | vendor: Upflow 2024, countback method, data period not stated |
 
 ## AR ageing
@@ -142,7 +142,7 @@ Billing not set up: 1; Matches: 26; Schedule underbilled: 1; Starts later: 1. Re
 | C-3002 | Brisklane | $60,000 | $45,000 | -$15,000 | Schedule underbilled | 15,000.00 short of the schedule; no invoice for the period(s) starting 2026-10-01 |
 | C-3009 | Ivydale | $25,000 | $0 | -$25,000 | Billing not set up | 1 period(s) due, 25,000.00 scheduled, no recurring invoice |
 
-## Possible double billing
+## Possible double billing: self-serve charges on top of a contract
 
 | Account | Contract | Months | Self-serve invoices |
 |---|---|---|---|

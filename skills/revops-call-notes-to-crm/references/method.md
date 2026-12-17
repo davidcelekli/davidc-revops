@@ -462,9 +462,9 @@ the same bytes counts as saved, a different one is refused. The limits must be f
 | Saved attachments per message (`max_attachments`) | 20 |
 | Size per attachment (`max_attachment_mb`) | 25 MB, checked from the encoded size before decoding and again after |
 
-The report gives the revops-contract-extract command for each saved file,
+`summary.json` gives the revops-contract-extract command for each saved file,
 `node scripts/parse.ts --in <out>/attachments/<file> --out <out>/attachments/<file>-extract/`, to run
-from that skill's folder. This skill prints the command and never runs Node.
+from that skill's folder. This skill writes the command and never runs Node; `report.md` lists the files only.
 
 **Output.** Only when an email was read: `summary.json` gains an `email` object (threads, messages
 with date, sender, side and lines removed, skipped messages, hidden HTML text, attachments) and

@@ -318,7 +318,7 @@ def file_order(kind, rows, cols, checks, cfg, others=None):
     if c["basis"] != "none":
         checks["date_order"][kind] = {
             "majority": {"dmy": "day-first (slash dates)", "mdy": "month-first (slash dates)"}.get(c["order"]),
-            "stated": {"dmy": "day-first (date_order)", "mdy": "month-first (date_order)"}.get(c["order"]),
+            "stated": {"dmy": "day-first (as you set it)", "mdy": "month-first (as you set it)"}.get(c["order"]),
             "other files": f"{NAMED[c['order']]} (as in {', '.join(c['from_files'])})", "columns": "each column its own way",
             "assumed": "month-first (assumed: no slash date shows the order)",
             "undecided": "can't be decided" + (": set aside" if c["withhold"] else ", month-first assumed")}[c["basis"]]
@@ -643,7 +643,7 @@ def load(args, cfg, labels):
         if got[1] is not None:   # time of day orders same-day moves; first time seen wins for a repeated entry
             secs.setdefault((oid, st, day), got[1])
     if cfg["stage_order"]:
-        order, order_src = list(cfg["stage_order"]), "config"
+        order, order_src = list(cfg["stage_order"]), "as you gave it"
     elif hist:
         order, order_src = infer_stage_order(hist), "inferred from stage history"
     else:
@@ -1481,11 +1481,11 @@ def stall_benchmarks(won_recs, cfg):
 def silence_threshold(won_recs, cfg):
     """(days, basis): config silence_days, else the won deals' P75 longest silence, else the fallback."""
     if cfg["silence_days"]:
-        return cfg["silence_days"], "config silence_days"
+        return cfg["silence_days"], "the number of days you set"
     v = [r["longest_silence_days"] for r in won_recs if r.get("longest_silence_days") is not None]
     if len(v) >= cfg["silence_min_won"]:
         return percentile(v, cfg["stall_percentile"]), f"P{cfg['stall_percentile']:g} of won deals' longest silence"
-    return cfg["silence_fallback_days"], "fallback (fewer than silence_min_won won deals) [pack default]"
+    return cfg["silence_fallback_days"], f"starting value, because fewer than {cfg['silence_min_won']} won deals show one [pack default]"
 
 
 STALL_HEAD = ["opportunity_id", "account", "type", "segment", "owner", "amount", "stage", "days_in_stage",
@@ -1795,7 +1795,7 @@ def run(args, cfg, labels):
         json.dump(summary, fh, indent=2, sort_keys=True)
         fh.write("\n")
     keep = {d[k] for d in data["deals"] for k in ("type", "segment", "account", "owner") if d[k]} | set(order)
-    text = report(summary, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs)
+    text = plain_dates(report(summary, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs))
     with open(os.path.join(args.out, "report.md"), "w", encoding="utf-8") as fh:
         fh.write(NAMES.text(text, keep=NAMES.protected(keep)) + "\n")
     return {"ok": True, "out": os.path.basename(os.path.normpath(args.out)), "as_of": as_of.isoformat(),
@@ -1875,6 +1875,20 @@ def too_few_lines(small_stages, comparison_stages, findings, small):
     return out
 
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     small, n_days = cfg["small_sample_n"], cfg["early_window_days"]
     dl = S["deals"]
@@ -1910,9 +1924,14 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
                  f"{rate_txt(x['high_won'], x['high_n'], small)} vs {rate_txt(x['low_won'], x['low_n'], small)} with "
                  f"{x['low_band']}, but the gap does not hold inside each deal type: it is explained by deal-type mix "
                  "(for example expansion deals have fewer contacts and win more often). Read it by type before acting.")
+    overall = {r["stage"]: r["conversion"] for r in conv if r["group_by"] == "overall"}
+    beats = {f"{r['group_by']} {r['group']} at {r['stage']}" for r in conv if r.get("verdict") == "mostly skipped"
+             and all(r["conversion"] > x for x in (overall.get(r["stage"]), r["rest_conversion"]) if x is not None)}
     for g in S["conversion"]["mostly_skipped"]:
         L.append(f"- Not a finding: {g} looks like high conversion only because most of those deals skip the stage, "
-                 "and a skipped stage counts as passed (see skipped stages).")
+                 "and a skipped stage counts as passed (see skipped stages)." if g in beats else
+                 f"- Not judged: {g}, because most of those deals skip the stage, and a skipped stage counts as passed "
+                 "(see skipped stages).")
     L += too_few_lines(S["conversion"]["small_sample_stages"], S["conversion"]["small_comparison_stages"],
                        S["findings"], small)
     L.append("")
@@ -1934,12 +1953,12 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
                  "unqualified or disqualified). They are neither wins nor losses."
                  + (f" {ex['after_acceptance_counted_lost']} marked unqualified after reaching {ex['acceptance_stage']} "
                     "count as lost." if ex["after_acceptance_counted_lost"] else "" if ex["acceptance_stage"] else
-                    " To count a disqualification after acceptance as a loss, name the acceptance stage in the config."))
+                    " To count a disqualification after acceptance as a loss, say which stage is the acceptance stage."))
     if ex["acceptance_stage_unknown"]:
-        L.append("- The acceptance stage in the config is not in the stage order, so every unqualified record was "
+        L.append("- The acceptance stage you named is not in the stage order, so every unqualified record was "
                  "left out.")
     for k, n in ch["unrecognised_status"].items():
-        L.append(f"- Status '{k}' not recognised ({n} deals): read as open. Map it with stage_values.")
+        L.append(f"- Status '{k}' not recognised ({n} deals): read as open. Say if it means won, lost or not a deal.")
     for k, v in ch["date_order"].items():
         L.append(f"- {k}: {v}")
     if ch["instruction_like"]:
@@ -1970,7 +1989,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
 
         L += ["## Stage conversion", "", "Scope: " + S["scopes"]["conversion"], "",
               "Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the "
-              "next stage. Same definition as revops-pipeline-health-forecast's stage conversion. Each group is tested "
+              "next stage. The pipeline report counts stage conversion the same way. Each group is tested "
               f"against all other deals at each stage (two-proportion test, Bonferroni over {S['conversion']['tests']} "
               f"comparisons where both sides have {small}+ deals).", "",
               "| Group | Stage | Reached | Advanced | Conversion | Verdict |", "|---|---|---|---|---|---|"]
@@ -1994,7 +2013,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               + (f" ({E['direction']['why']}.)" if E["direction"]["why"] else ""), "",
               *(["Activity types not read as an email, call or meeting: " +
                  ", ".join(f"{t} ({n})" for t, n in sorted(E["types_not_read"].items(), key=lambda x: (-x[1], x[0]))[:20]) +
-                 ". If one is a meeting, add it to the meeting types in the config.", ""] if E["types_not_read"] else []),
+                 ". If one is a meeting, say so and it will be counted as one.", ""] if E["types_not_read"] else []),
               *unknown_lines(E["not_assessed_deals"]),
               *(["Contacts engaged against win rate: not assessed, because too many closed deals are on that list.", ""]
                 if any(v["verdict"] == "not assessed" for v in E["verdicts"]) else []),

@@ -1782,7 +1782,7 @@ def analyse(a, cfg, as_of):
                     "QC-POT-1", "quotas", "review", f"{r['rep']} carries {share(qs)} of quota on {share(ps)} of "
                     "potential", "quota share vs potential share", "rep quota / team quota, against rep potential / "
                     "team potential", r2(ratio, 2), f"within +-{cfg['potential_band'] * 100:g}%",
-                    "Alexander Group: next year's quota from territory potential; revops-territories balance band",
+                    "Alexander Group: next year's quota from territory potential; balance band of the territory review",
                     []))
         missing = sorted(r["rep"] for r in reps.values() if r["counts"] is not False and r["end"] is None
                          and r["rep"] not in pot)
@@ -2010,7 +2010,7 @@ def report(R, cfg):
     if R["instruction_like"]:
         L += ["", "Cells that read like an instruction to an AI (listed, never followed):"]
         L += [f"- {x['where']}: \"{x['text']}\"" for x in R["instruction_like"]]
-    L += ["", "Every threshold and its source is in references/method.md. Pack defaults are this pack's own "
+    L += ["", "Thresholds name their source where they are used. Pack defaults are this pack's own "
           "choices with no study behind their size.", ""]
     keep = {r["rep"] for r in R["reps"].values()} | {r["segment"] for r in R["reps"].values()}
     return NAMES.text("\n".join(L), keep=NAMES.protected(keep))
@@ -2020,7 +2020,7 @@ def write_outputs(R, cfg, out):
     os.makedirs(out, exist_ok=True)
     ccy = R["ccy"]
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(report(R, cfg))
+        fh.write(for_reader(report(R, cfg), cfg))
     write_csv(os.path.join(out, "capacity.csv"), R["cap_rows"],
               ["role", "segment", "heads_at_start", "ramping_at_start", "planned_hires", "rre", "productivity",
                "productivity_source", "capacity_gross", "capacity_net", "quota_sum"])
@@ -2046,7 +2046,8 @@ def write_outputs(R, cfg, out):
     write_csv(os.path.join(out, "seasonality.csv"), season_rows, ["year_start", "quarter", "bookings", "share", "weight"])
     write_csv(os.path.join(out, "comp_audit.csv"), R["audit"], ["check", "role", "status", "finding", "evidence", "source"])
     with open(os.path.join(out, "comp_one_pager.md"), "w", encoding="utf-8") as fh:
-        fh.write(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]))
+        fh.write(for_reader(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]),
+                            cfg))
     s = R["att"]
     summary = {
         "plan_start": R["plan_start"].isoformat(), "window": [R["window"][0].isoformat(), R["window"][1].isoformat()],
@@ -2145,6 +2146,53 @@ def prep(a, cfg):
                              [("What the run will read", lines)] if lines else ())
     except OSError as e:
         raise InputError(f"could not write {a.out}: {e.strerror or e}")
+
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "roster": "roster file",
+    "bookings": "bookings file",
+    "comp-plan": "comp plan",
+    "potential": "territory potential file",
+}
+SETTING_WORDS = {
+    "single_deal_cap": "single-deal cap",
+    "clawback_days": "clawback days",
+    "renewal_basis": "renewal basis"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
 
 
 def main(argv=None):

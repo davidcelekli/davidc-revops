@@ -35,7 +35,7 @@ class Registry(unittest.TestCase):
         f = cc.Definitions().lookup("cac payback")[0]["formula"]
         self.assertTrue(f.startswith("prior-period S&M / (net new ARR in the period x gross margin) x 12, in months"))
         self.assertIn("net new ARR version", f)
-        self.assertIn("metrics/cac-payback-period.md", f)
+        self.assertIn("the RevOps wiki also lists", f)
 
     def test_cac_payback_revenue_term_picks_the_formula(self):
         # the label's revenue term picks the version (wiki metrics/cac-payback-period.md: state which is used);
@@ -52,7 +52,7 @@ class Registry(unittest.TestCase):
             self.assertIsNotNone(got, label)
             self.assertEqual(got["name"], "cac payback (new-customer arr)", label)
             self.assertIn("new-customer ARR x gross margin", got["formula"])
-            self.assertIn("metrics/cac-payback-period.md", got["formula"])
+            self.assertIn("the RevOps wiki also lists", got["formula"])
         self.assertNotEqual(d.group("CAC payback (new-customer ARR)"), d.group("CAC payback (net new ARR)"))
         self.assertEqual(d.group("CAC payback"), d.group("CAC payback (net new ARR)"))
         self.assertIs(d.lookup("CAC payback target")[0], plain)

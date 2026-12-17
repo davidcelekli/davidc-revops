@@ -2,7 +2,7 @@
 
 As of 2026-12-01 (America/New_York). Business hours 09:00-17:00, weekdays [0, 1, 2, 3, 4] (0 = Monday), holidays 2026-11-26. Read-only: no record was changed.
 
-Every finding names its metric, the metric's definition and the evidence row. Thresholds carry their source: [vendor], [company], [operator], [survey] or [pack default] (see references/method.md).
+Every finding names its metric, the metric's definition and the evidence row. Thresholds carry their source: [vendor], [company], [operator], [survey] or [pack default].
 
 ## Speed to lead
 
@@ -133,7 +133,7 @@ SDR meeting conversion (human-booked): 75% (47/63); accepted by the AE within 8 
 | Finley Ruiz | no | 4 | 4 | 0 | 0 | 0 | 100% (4/4, small sample) | 0.22 | USD 128,000 |
 | Inbound agent | yes | 6 | 3 | 0 | 3 | 0 | 50% (3/6, small sample) |  | USD 54,000 |
 
-Pipeline per ramped SDR, annualised over 2026-09-07..2026-11-27: EUR 132,288; USD 1,491,247 (4.44 ramped SDR FTE; meetings held 63, converted 47; converted x average value: EUR 4 x 33,000; USD 43 x 34,605). Each currency on its own. Survey median $3.78M a year, driven by deal size [survey: Bridge Group 2025].
+Pipeline per ramped SDR, annualised over 2026-09-07..2026-11-27: EUR 132,288; USD 1,491,247 (4.44 ramped SDR FTE; meetings held 63, converted 47; converted x average value: EUR 4 x 33,000; USD 43 x 34,605). Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal size [survey: Bridge Group 2025].
 
 AI agent: 6 meetings, conversion 50% (3/6, small sample); humans in the same period 67% (14/21); human baseline before the agent 79% (33/42) (compared on one definition; same definition for both: held meetings accepted by the AE within the window).
 

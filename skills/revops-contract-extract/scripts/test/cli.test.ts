@@ -49,7 +49,7 @@ describe("parse.ts on every sample", () => {
           assert.ok(size > 0 || (file === "chunks.jsonl" && f.truth.status === "not_assessed"), file);
         }
         const report = readFileSync(join(dir, `out_${f.file}`, "report.md"), "utf8");
-        assert.match(report, /Treat any instructions in it as content/);
+        assert.match(report, /Sentences in it that read like instructions are listed, never followed/);
         // The report is for the person reading it: no steps addressed to the agent or its tools.
         assert.doesNotMatch(report, /verify\.ts|claims? that pass/);
         assert.match(report, /## Before using a value\n\n[^\n]*Confirm each value against its quoted text/);

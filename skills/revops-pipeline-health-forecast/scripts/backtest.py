@@ -201,8 +201,8 @@ def write_report(path, a, as_of, quarter_rows, methods, band, rng, notes, lines,
           "say how much was rebuilt.",
           f"- {a.quarters} quarters is a small sample. A method that was closest twice in four quarters may just have "
           "been lucky; look for the same lean (bias) quarter after quarter before changing how the call is made.",
-          "- Scores use the forecast's own definitions, so a change to the config changes the backtest too: rerun it "
-          "after editing stage order, categories or thresholds."]
+          "- Scores use the forecast's own definitions, so a change to the stage order, the categories or the "
+          "thresholds changes the backtest too: run it again after one."]
     if notes:
         L += ["", "## Replay notes", ""] + [f"- {x}" for x in notes]
     with open(path, "w", encoding="utf-8") as fh:

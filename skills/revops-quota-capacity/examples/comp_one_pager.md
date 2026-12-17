@@ -1,6 +1,6 @@
 # Sales compensation plan one-pager (draft)
 
-Filled from the comp plan JSON and the roster. A blank (___) is something the files don't say: fill it, don't guess it. Template: the wiki's sales-comp-plan-one-pager.
+Filled from the comp plan and the roster. A blank (___) is something the files don't say: fill it, don't guess it. Template: the wiki's sales-comp-plan-one-pager.
 
 ## AE
 

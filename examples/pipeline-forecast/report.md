@@ -7,11 +7,11 @@ Data as of 2026-11-30. Fiscal year starts in month 1. Current quarter 2026-Q4 (2
 - Opportunities: 1629 rows, 1629 unique IDs (137 open, 304 won, 1188 lost).
 - Optional files: stage history 6557 rows, snapshots 6892 rows, close-date history 1168 rows, forecast calls 104 rows; targets 25 rows.
 - Optional columns missing: contact_role, next_meeting.
-- No currency stated (no currency column, sign or --currency): amounts are shown with $.
+- No currency stated (no currency column, no sign on the amounts, and none given): amounts are shown with $.
 - Dates run from 2024-10-01 to 2027-08-28.
 - Closed history: 8 quarter(s) with closed deals before 2026-Q4; 736 deals closed in the 4-quarter window (2025-Q4 to 2026-Q3).
 - Deal type: not assessed (no deal type column). Win rate, coverage and the forecast blend new business, expansion and renewal, which close at very different rates; add a type column to split them.
-- Stage values read as open: Contract sent (33), Demo scheduled (22), Discovery (18), Negotiation (25), Proposal sent (22), Qualified (17). If any of these is really closed, add it to lost_stage_words or excluded_stage_words.
+- Stage values read as open: Contract sent (33), Demo scheduled (22), Discovery (18), Negotiation (25), Proposal sent (22), Qualified (17). If any of these is really closed, say whether it means lost or not a real deal.
 - 97 same-day stage changes were put in funnel order (the file can't say which came first).
 - CRM probability column read as percentages.
 - Stage order: Discovery, Qualified, Demo scheduled, Proposal sent, Security review, Negotiation, Contract sent (inferred from stage history).
@@ -85,7 +85,7 @@ Only deals open in the week-3 snapshot count on both sides. Wins that were not i
 | 2026-Q2 | $5,134,600 | $1,666,700 | 32% | $170,800 | $0 | $450,800 |
 | 2026-Q3 | $6,658,000 | $1,584,300 | 24% | $24,100 | $0 | $116,600 |
 
-All bookings of those quarters / week-3 pipeline would give 2.5x: a lower bar that only holds if as much is created and won inside the quarter again.
+Week-3 pipeline / all bookings of those quarters would give 2.5x: a lower bar that only holds if as much is created and won inside the quarter again.
 
 Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. To-go coverage = open pipeline / (target - won so far).
 
@@ -186,7 +186,7 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 
 - Range: **$4,280,000** (commit) to **$5,645,900** (best case).
 - Point estimate: **$4,652,746**, the median of 3 model method(s); they span $2,313,647 to $5,161,379. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
-- Simulated range: P10 **$4,237,900**, P50 $4,661,900, P90 **$5,067,000** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
+- Simulated range: P10 **$4,237,900**, P50 $4,661,900, P90 **$5,067,000** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. The simulation has not been back-tested, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 - The rep call is $461,046 below the model point.
 - Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability)): OP01555 Account 630 $100,788 of $227,000 at Proposal sent (56%); OP01619 Account 396 $46,494 of $212,300 at Negotiation (78%); OP01567 Account 119 $41,273 of $69,600 at Demo scheduled (41%); OP01559 Account 399 $41,019 of $187,300 at Negotiation (78%); OP01540 Account 563 $39,464 of $180,200 at Negotiation (78%).
 
@@ -205,7 +205,7 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 
 - Range: **$135,400** (commit) to **$559,900** (best case).
 - Point estimate: **$533,812**, the median of 3 model method(s); they span $273,215 to $541,251. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
-- Simulated range: P10 **$273,100**, P50 $532,600, P90 **$783,400** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
+- Simulated range: P10 **$273,100**, P50 $532,600, P90 **$783,400** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. The simulation has not been back-tested, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 
 ## Commit quality
 
@@ -293,7 +293,7 @@ Late-moving forecast: R03. Their early calls were far from where they ended; ask
 
 ## Forecast-call discipline
 
-Is the weekly forecast call run on current data, do the categories follow their rules, and are the actions agreed in the call done? No published benchmark exists for these measures: read them against your own trend (references/method.md).
+Is the weekly forecast call run on current data, do the categories follow their rules, and are the actions agreed in the call done? No published benchmark exists for these measures: read them against your own trend.
 
 **CRM update cutoff compliance** (field history): of the Commit and Best case deals open at each cutoff, the share whose close date, amount, stage, category or next step changed (or was marked reviewed) since the previous cutoff. Deals created since the previous cutoff are left out of the share. The cutoff is the calendar's, or 1 day before the call where it gives none [pack default]. Full list: `cutoff_compliance.csv`.
 

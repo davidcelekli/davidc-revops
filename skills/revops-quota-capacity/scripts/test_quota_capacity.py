@@ -238,7 +238,7 @@ class Capacity(Base):
     def test_top_down_needs_a_win_rate(self):
         s = self.go(THREE, THREE_BOOKED, {"target": 3000000})
         self.assertIsNone(s["plan"]["topdown"]["opportunities_needed"])
-        self.assertIn("give win_rate", self.report)
+        self.assertIn("give win rate", self.report)
         s = self.go(THREE, THREE_BOOKED, {"target": 3000000, "win_rate": 0.25, "avg_deal_size": 100000})
         self.assertEqual((s["plan"]["topdown"]["deals_needed"], s["plan"]["topdown"]["opportunities_needed"]),
                          (30.0, 120.0))

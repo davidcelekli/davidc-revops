@@ -210,6 +210,7 @@
       "No decision",
       "Price"
     ],
+    "detail_line": 25000,
     "large_losses": 143,
     "large_without_detail": 43,
     "detail_missing_share": 0.3007,
@@ -272,7 +273,7 @@
         "below_overall": false,
         "trend": "fell",
         "deals_recent": 30,
-        "battlecard_status": "stale: rate fell, card old"
+        "battlecard_status": "stale: rate fell, card old; review was due 2026-05-01"
       },
       "Quillon": {
         "closed": 30,
@@ -283,7 +284,7 @@
         "below_overall": false,
         "trend": "lower, not significant",
         "deals_recent": 20,
-        "battlecard_status": "card old; rate not falling"
+        "battlecard_status": "card old; rate lower, within chance (earlier n=15, recent n=15)"
       },
       "Tessaro": {
         "closed": 28,
@@ -305,7 +306,7 @@
         "below_overall": false,
         "trend": "not tested: too few",
         "deals_recent": 6,
-        "battlecard_status": "current"
+        "battlecard_status": "card recent; no owner"
       },
       "Vantrel": {
         "closed": 12,
@@ -389,7 +390,12 @@
       "Brightlark",
       "Corvane",
       "Quillon"
-    ]
+    ],
+    "unowned_or_old_why": {
+      "Brightlark": "no owner",
+      "Corvane": "updated 407 days ago, over the 180-day limit; review was due 2026-05-01",
+      "Quillon": "updated 562 days ago, over the 180-day limit"
+    }
   },
   "content_usage": {
     "status": "not assessed: needs --content (the live pages) and --content-opens (who opened what, when, on which opportunity)",
@@ -613,7 +619,7 @@
       "metric": "loss reason quality: required detail",
       "definition": "losses above 25,000 with a blank detail / losses above 25,000",
       "value": 0.3007,
-      "threshold": "20% [pack default]; the line 25,000 [company: GitLab, $25,000]",
+      "threshold": "20% [pack default]; the line 25,000 [company: GitLab, USD 25,000]",
       "source": "wiki sources/gitlab-handbook-gtm-stages.md",
       "evidence": {
         "deals": [
@@ -681,7 +687,7 @@
       "id": "WL-BC-3",
       "area": "battlecards",
       "severity": "review",
-      "finding": "3 battlecards are older than 180 days, have no owner or are past their review date: Brightlark, Corvane, Quillon.",
+      "finding": "3 battlecard(s) need an update, an owner or a review: Brightlark (no owner), Corvane (updated 407 days ago, over the 180-day limit; review was due 2026-05-01), Quillon (updated 562 days ago, over the 180-day limit).",
       "metric": "battlecard owner and review date",
       "definition": "cards with no owner, no update date, an update older than the age limit or a passed review date",
       "value": 3,

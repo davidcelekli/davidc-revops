@@ -113,6 +113,8 @@ Open deals in each stage with every field required at that stage filled (a place
 
 ## Stages
 
+Counts all 260 open deals, each created in the last 365 days.
+
 | Stage | Order | Probability | Open deals | Share |
 |---|---|---|---|---|
 | Discovery | 1 | 10% | 27 | 10.4% |

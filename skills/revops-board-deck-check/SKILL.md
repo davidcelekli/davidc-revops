@@ -186,7 +186,7 @@ Check whether the performance claim matches the strength of the evidence. Keep m
 coverage, unclaimed numbers, instruction-like lines), `claim_results.csv` (one row per claim, with the
 window the data states), `claim_check_summary.json`.
 
-`build_pack.py`: `pack.md` (the pack, with the appendix "Where each number comes from"), `deck.html`
+`build_pack.py`: `pack.md` (the pack, with the appendix "Where each number comes from" and, last, how to check it again), `deck.html`
 (the slides), `claims.json`, `claim_check.md`, `claim_results.csv`, `claim_check_summary.json`,
 `pack_summary.json` (inputs, data gaps, numbers not shown and why) and, with `--pptx`, `pack.pptx`
 (plain text slides). On failure: `build_failures.md` and `build_failures.json` only.

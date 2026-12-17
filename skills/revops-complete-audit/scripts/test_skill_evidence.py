@@ -288,8 +288,8 @@ class BackwardCompatible(unittest.TestCase):
             fd = [f for f in new["findings"] if f["path"].endswith("manual-provisioning-after-close.md")][0]
             self.assertEqual(fd["skill_evidence"][0]["file"], "revops-onboarding-support/findings.csv")
             md = read(os.path.join(out, "report.md"))
-            self.assertIn("Skill evidence: revops-onboarding-support `revops-onboarding-support/findings.csv` row 1", md)
-            self.assertIn("## Evidence from the other RevOps skills", md)
+            self.assertIn("In your data: onboarding and support `findings.csv` row 1", md)
+            self.assertIn("## Evidence from your data", md)
             self.assertIn("references/wiki/failure-modes/manual-provisioning-after-close.md", md)
         finally:
             shutil.rmtree(tmp)
@@ -312,7 +312,7 @@ class BackwardCompatible(unittest.TestCase):
         out = run_audit.add_evidence_to_report_md(base_md, report, block)
         pos1 = out.index("### 1. First finding")
         pos2 = out.index("### 2. Second finding")
-        ev_pos = out.index("- Skill evidence: revops-test `revops-test/findings.csv` row 1 (R1) (check c1)")
+        ev_pos = out.index("- In your data: revops-test `revops-test/findings.csv` row 1 (R1) (check c1)")
         self.assertGreater(ev_pos, pos1)
         self.assertLess(ev_pos, pos2)
 
@@ -408,7 +408,7 @@ class EndToEnd(unittest.TestCase):
             self.assertTrue(heard and heard[0]["answer"].startswith("From the data:"))
             md = read(os.path.join(out, "report.md"))
             self.assertIn("references/wiki/failure-modes/manual-provisioning-after-close.md", md)
-            self.assertIn("Skill evidence: revops-onboarding-support", md)
+            self.assertIn("In your data: onboarding and support", md)
             self.assertNotIn(tmp, md)
             self.assertNotIn(tmp, read(os.path.join(out, "report.json")))
             # interview plan after the run: data-settled questions leave the ask list

@@ -401,6 +401,20 @@ def file_date_order(rows, fields, label, stats, needed=None):
     return c["order"] == "dmy"
 
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 def undecided_note(label, stats):
     """Why a file's totals are withheld, or None: too many of its dates have two readings and no file settles them."""
     c = next((x for x in stats["date_checks"] if x["file"] == label and x["withhold"]), None)
@@ -897,7 +911,7 @@ def stage_order_for(cfg, hist, deals):
             seen.append(d["stage"])
     if seen and all(re.match(r"^\d+", s) for s in seen):
         return sorted(seen, key=lambda s: int(re.match(r"^\d+", s).group(0))), "numeric prefix"
-    return seen, "file order (unknown: add stage_order to the config)"
+    return seen, "file order (unknown: say what order your stages run in)"
 
 
 def stage_table(hist, deals_by_id, order, cfg):
@@ -1214,7 +1228,7 @@ def coverage_rule(cfg, team_conv, team_basis, team_why, closed, closed_all, snap
         src = "coverage_target_by_segment" if seg in by_seg else "coverage_target"
         if len(cl) < min_n:
             rows.append(judge(seg, stated, src, None, "", len(cl),
-                              f"fewer than {min_n} closed deals in this segment (segment_min_n)"))
+                              f"fewer than {min_n} closed deals in this segment"))
             continue
         quarters = []
         for qs, qe, s0 in week3_snaps:
@@ -1242,10 +1256,10 @@ def coverage_rule(cfg, team_conv, team_basis, team_why, closed, closed_all, snap
 def coverage_rule_report(cr):
     L = ["", "## Stated coverage rule", "",
          "Your stated coverage multiple against the coverage each scope's own history implies: 1 / the share of "
-         "week-3 pipeline that closed won in past quarters, or 1 / win rate by value without snapshots. The wiki "
-         "(failure-modes/fixed-coverage-rule.md, metrics/pipeline-coverage.md) sets coverage from that history, "
-         "separately by segment, rather than one fixed multiple such as 3x. A stated multiple more than "
-         f"{cr['tolerance']:.0%} off the implied one is flagged [{cr['tolerance_source']}].", "",
+         "week-3 pipeline that closed won in past quarters, or 1 / win rate by value without snapshots. The RevOps "
+         "wiki (pages Fixed coverage rule and Pipeline coverage) sets coverage from that history, separately by segment, rather than one fixed multiple such as 3x. A stated multiple more than "
+         f"{cr['tolerance']:.0%} off the implied one is flagged "
+         f"[{'your setting' if cr['tolerance_source'] == 'config' else cr['tolerance_source']}].", "",
          "| Scope | Stated | Implied by own history | Difference | Verdict | Basis |", "|---|---|---|---|---|---|"]
     for r in cr["rows"]:
         diff = "-" if r["difference"] is None else f"{r['difference']:+.0%}"
@@ -2158,11 +2172,11 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
         last_mod = {r.get("id"): d0 for r, d0 in zip(raw, lm) if r.get("id") and d0}
     comp = None
     if not cal_raw:
-        notes.append("CRM update cutoff compliance: not assessed: no call calendar (--call-calendar).")
+        notes.append("CRM update cutoff compliance: not assessed: no call calendar (the date of each forecast call).")
     elif not schedule:
         notes.append(f"CRM update cutoff compliance: not assessed: no call on or before {as_of}.")
     elif changes is None and last_mod is None:
-        notes.append("CRM update cutoff compliance: Not assessed: no field history (--field-history) and no "
+        notes.append("CRM update cutoff compliance: Not assessed: no field history (when each field was changed) and no "
                      "last-modified column in the opportunities file.")
     else:
         comp = fdisc.cutoff_compliance(schedule, by_id, snaps, snap_dates, changes, last_mod)
@@ -2174,7 +2188,7 @@ def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_
         if not conv["rows"]:
             conv = None
     if conv is None:
-        notes.append("Category conversion by quarter: not assessed: needs weekly snapshots (--snapshots) covering "
+        notes.append("Category conversion by quarter: not assessed: needs weekly pipeline snapshots covering "
                      "week 3 of past quarters.")
 
     ns_known = "next_step" in found
@@ -2264,7 +2278,7 @@ def discipline_lines(disc, cfg):
     L = ["## Forecast-call discipline", "",
          "Is the weekly forecast call run on current data, do the categories follow their rules, and are the actions "
          "agreed in the call done? No published benchmark exists for these measures: read them against your own "
-         "trend (references/method.md).", ""]
+         "trend.", ""]
     comp = disc["cutoff_compliance"]
     if comp:
         L += [f"**CRM update cutoff compliance** ({comp['basis']}): of the {C} and {B} deals open at each cutoff, the "
@@ -2357,7 +2371,7 @@ def discipline_lines(disc, cfg):
         L.append("- Every action: `review_actions.csv`.")
     else:
         why = next((n[len("Review actions: "):] for n in disc["notes"] if n.startswith("Review actions: ")), None)
-        L.append("- Not assessed: no actions log (--actions-log: call_date, action, owner, due, done)." if not why else
+        L.append("- Not assessed: no actions log (a list with the call date, action, owner, due date and done date)." if not why else
                  "- Not assessed: " + why.replace("actions log: not assessed, ", ""))
     return L
 
@@ -3435,12 +3449,12 @@ def run():
                  "written, not converted: totals, coverage and the forecast mix them. Convert to one currency, or "
                  "run once per currency, before relying on any amount.")
     elif cur_check["conflict"]:
-        L.append(f"- Amounts read as {cur_check['code']} (--currency), but the export also states "
+        L.append(f"- Amounts read as {cur_check['code']} (the currency you gave), but the export also states "
                  f"{', '.join(cur_check['conflict'])}: check that every amount is in {cur_check['code']}.")
     elif cur_check["code"]:
-        L.append(f"- Amounts are in {cur_check['code']} (from the {cur_check['source']}).")
+        L.append(f"- Amounts are in {cur_check['code']} ({'the currency you gave' if cur_check['source'] == '--currency' else 'from the ' + cur_check['source']}).")
     else:
-        L.append("- No currency stated (no currency column, sign or --currency): amounts are shown with $.")
+        L.append("- No currency stated (no currency column, no sign on the amounts, and none given): amounts are shown with $.")
     dates = [d["created"] for d in deals if d["created"]] + [d["close"] for d in deals if d["close"]]
     if dates:
         L.append(f"- Dates run from {min(dates)} to {max(dates)}.")
@@ -3466,13 +3480,13 @@ def run():
                  "pipeline." + (f" {excl['after_acceptance_counted_lost']} marked unqualified after reaching "
                                 f"{excl['acceptance_stage']} are counted as lost." if excl["after_acceptance_counted_lost"]
                                 else "" if excl["acceptance_stage"] else
-                                " Set acceptance_stage in the config to count a disqualification after acceptance as a loss."))
+                                " To count a disqualification after acceptance as a loss, say at which stage a deal counts as accepted."))
     if excl["acceptance_stage_unknown"]:
-        L.append(f"- acceptance_stage '{cfg['acceptance_stage']}' is not in the stage order, so every unqualified record "
+        L.append(f"- The acceptance stage you gave, '{cfg['acceptance_stage']}', is not in the stage order, so every unqualified record "
                  "was left out.")
     if excl["open_stage_values"]:
         L.append("- Stage values read as open: " + ", ".join(f"{k} ({v})" for k, v in excl["open_stage_values"].items())
-                 + ". If any of these is really closed, add it to lost_stage_words or excluded_stage_words.")
+                 + ". If any of these is really closed, say whether it means lost or not a real deal.")
     if indicative:
         L.append(f"- **Indicative only:** fewer than {hq} quarters of closed history or fewer than {cfg['min_stage_n']} closed deals.")
     if stats["parse_failures"]:
@@ -3504,7 +3518,7 @@ def run():
         L.append(f"- {stats['unknown_status']} deals have a status that isn't open, won or lost; they are treated as open.")
     for n_ in stats["notes"]:
         L.append(f"- {n_}")
-    L.append(f"- Stage order: {', '.join(order) or 'none found'} ({order_src}).")
+    L.append(f"- Stage order: {', '.join(order) or 'none found'} ({'the order you gave' if order_src == 'config' else order_src}).")
     if not_assessed:
         L += ["", "Not assessed (input missing):", ""] + [f"- {x}" for x in not_assessed]
 
@@ -3636,7 +3650,7 @@ def run():
         L += [f"| {r['quarter']} | {money(r['pipeline'])} | {money(r['won_from_pipeline'])} | {pct(r['conversion'])} | "
               f"{money(r['won_created_later'])} | {money(r['won_pulled_in'])} | {money(r['won_before_snapshot'])} |"
               for r in conv_rows]
-        L += ["", f"All bookings of those quarters / week-3 pipeline would give {ratio(target_coverage(all_bookings))}: "
+        L += ["", f"Week-3 pipeline / all bookings of those quarters would give {ratio(target_coverage(all_bookings))}: "
               "a lower bar that only holds if as much is created and won inside the quarter again.", ""]
     L += [          "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. "
           "To-go coverage = open pipeline / (target - won so far).", "",
@@ -3797,7 +3811,7 @@ def run():
                      f"({sim['runs']:,} runs, seed {sim['seed']}; each open deal wins with its {sim['by']}'s historical win "
                      "probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and "
                      "runs high late in a quarter. "
-                     "Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, "
+                     "The simulation has not been back-tested, so treat P10-P90 as the spread the rates imply, "
                      "not a calibrated interval. It is not part of the point estimate.")
             if sim.get("p10_above_best_case"):
                 L.append(f"- **Simulated P10 ({money(sim['p10'])}) is above the best-case roll-up ({money(f['high'])}).** "
@@ -3983,7 +3997,7 @@ def run():
     if not recs:
         L.append("- None triggered by the data.")
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(L) + "\n")
+        fh.write(plain_dates("\n".join(L) + "\n"))
     print(json.dumps({"out": os.path.abspath(a.out), "as_of": as_of.isoformat(), "open": len(open_deals),
                       "risks": len(risks), "not_assessed": len(not_assessed)}, indent=1))
     return 0

@@ -26,7 +26,7 @@ class Dates(unittest.TestCase):
 
     def test_a_set_order_that_does_not_fit_is_not_used(self):
         a = audit(["25/08/2026", "26/08/2026", "03/08/2026"], date_order="mdy")
-        self.assertIn("doesn't fit the order set in the config", a.not_assessed["past_close_date"])
+        self.assertIn("doesn't fit the order you set", a.not_assessed["past_close_date"])
         self.assertIn("2 dates are impossible in that order", a.notes[0])
         a = audit(["08/26/2026"] * 19 + ["25/08/2026"], date_order="mdy")
         self.assertNotIn("past_close_date", a.not_assessed)

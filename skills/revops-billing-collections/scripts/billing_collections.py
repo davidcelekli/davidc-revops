@@ -1720,7 +1720,8 @@ def contract_schedule(contracts, ledger, as_of, cfg):
                                                                   f"{', '.join(missing)}" if missing else "")
         else:
             row["flag"] = "Schedule overbilled"
-            row["what"] = f"{diff:,.2f} above the schedule: possible double billing (usage invoices are not counted)"
+            row["what"] = (f"{diff:,.2f} above the schedule: more invoiced than the contract sets (usage invoices are "
+                           "not counted)")
         rows.append(row)
     return rows
 
@@ -2285,7 +2286,8 @@ DEFINITIONS = {
                              "frequency, in advance unless arrears). Usage invoices are never counted here.",
                              "wiki: schedules come from the booked deal [operator]; filing: Datadog bills commitments "
                              "in advance and overage in arrears"),
-    "Schedule overbilled": ("Recurring invoices above the schedule: possible double billing. Usage and overage "
+    "Schedule overbilled": ("Recurring invoices on the contract above its schedule: check for a duplicate or a missed "
+                            "credit note. Self-serve charges on top of a contract are a separate check. Usage and overage "
                             "invoices are left out, so arrears overage is never read as overbilling.",
                             "filing: Datadog; pack default tolerance"),
     "Short last period": ("A question, not an error: the contract ends before its last billing period is over, and that period "
@@ -2552,10 +2554,16 @@ def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b
                          [[r["contract_id"], r["account"], money(r["scheduled_to_date"], r["currency"]),
                            money(r["recurring_billed"], r["currency"]), money(r["difference"], r["currency"]),
                            r["flag"], r["what"]] for r in off])]
-    L += ["", "## Possible double billing", ""]
+    over = [r for r in sched if r["flag"] == "Schedule overbilled"]
+    L += ["", "## Possible double billing: self-serve charges on top of a contract", ""]
     L += table(["Account", "Contract", "Months", "Self-serve invoices"],
                [[r["account"], r["contract_id"], r["months"], r["self_serve_invoices"]] for r in dbl]) if dbl else \
-        ["None found."]
+        ["No self-serve charge found in a month that a contract also bills."]
+    if over:
+        one = len(over) == 1
+        L += ["", f"{len(over)} contract{' is' if one else 's are'} billed above schedule, which is another matter: "
+                  f"{'its' if one else 'their'} own invoices add up to more than the contract sets. See Contract billing schedule "
+                  f"above: {', '.join(r['contract_id'] for r in over[:8])}{' and others' if len(over) > 8 else ''}."]
     L += ["", "## Closed won to first invoice", ""]
     if fi:
         L.append(f"{fstats['invoiced']} won deal(s) invoiced: median {fstats['median_days']} days, 90th percentile "
@@ -2702,6 +2710,63 @@ def prep(a):
 
 
 # ---------------------------------------------------------------- main
+
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "invoices": "invoices file",
+    "payments": "payments file",
+    "contracts": "contracts file",
+    "usage": "usage file",
+    "deals": "deals file",
+    "chases": "chase log",
+    "finance": "finance file",
+}
+SETTING_WORDS = {
+    "chase_after_days": "{chase_after_days} days",
+    "chase_recency_days": "{chase_recency_days} days",
+    "owner_after_days": "{owner_after_days} days",
+    "burn_fast": "{burn_fast}",
+    "burn_slow": "{burn_slow}",
+    "burn_runout_margin_days": "{burn_runout_margin_days} days",
+    "first_invoice_days": "{first_invoice_days} days",
+    "standard_terms_days": "{standard_terms_days} days",
+    "reconcile_tolerance_pct": "{reconcile_tolerance_pct}%"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -2933,7 +2998,7 @@ def run(a):
                                | {c["account"] for c in contracts.values()})
         text = NAMES.text(text, keep)   # report.md only: CSV and JSON keep the standard names
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(text)
+        fh.write(for_reader(text, cfg))
     with open(os.path.join(a.out, "billing_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     print(json.dumps({"ok": True, "out": a.out, "findings": len(F), "finding_counts": dict(counts)}))

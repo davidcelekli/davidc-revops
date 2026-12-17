@@ -281,7 +281,9 @@ function doubtAt(page: Page, span: { start: number; end: number }, value: Claim[
   // "The renewal term is 12 months" is this paper's term only when the paper names no first term.
   if (spec.name === "term_length" && /\brenewal\s+(?:term|period)\b/i.test(place.before) && !/\b(?:initial|first|original|subscription|minimum|contract)\s+(?:term|period)\b/i.test(page.text)) return undefined;
   // "The first month is free": the words for the field stand inside the value itself.
-  return notAbout(spec, spec.name === "free_months" ? { ...place, before: upTo } : place);
+  // "One invoice a year. It comes at the start of the year": the invoice is named inside the value's own words.
+  const inside = spec.type === "billing" && /\b(?:invoices?|bills?|instal?lments?|payments?)\b/i.test(page.text.slice(span.start, span.end)) ? `${place.before}${page.text.slice(span.start, span.end)} ` : place.before;
+  return notAbout(spec, { ...place, before: spec.name === "free_months" ? upTo : inside });
 }
 
 export function verifyClaims(doc: DocumentJson, claims: Claim[], schema: Schema | null): ClaimResult[] {
