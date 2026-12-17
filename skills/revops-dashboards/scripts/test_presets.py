@@ -141,6 +141,22 @@ class Pipeline(Base):
         self.assertIn("target is already met", spec["takeaways"][0])
         self.assertTrue(all(r["target_coverage"] == "" for r in self.csv_rows(spec, self.widget(spec, "coverage"))))
 
+    def test_the_coverage_tile_never_says_no_target_beside_a_target(self):
+        import shutil
+        # judge pass 4: "No target set" stood directly above "Target already met"
+        def tile(**kw):
+            def edit(s):
+                for c in (s["coverage"]["current"], s["coverage"]["next"]):
+                    c.update({"late": False, "total": 0.8, "target_met": False, "target_coverage": 3.7, **kw})
+            spec = self.edited(edit)
+            shutil.rmtree(os.path.join(self.dir, "pf"))
+            return next(w for w in spec["widgets"] if w["type"] == "kpi" and w["title"].startswith("Pipeline coverage"))
+        met = tile(target_met=True)
+        self.assertEqual(met["no_target"], "No coverage needed: the quarter's target is already met")
+        self.assertEqual(met["detail"], "This pipeline comes on top")
+        self.assertIn("no week-3 history", tile(target_coverage=None)["no_target"])
+        self.assertNotIn("no_target", tile())
+
     def test_movement_does_not_ask_a_met_quarter_for_cover(self):
         def edit(met):
             def f(s):

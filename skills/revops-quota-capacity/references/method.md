@@ -138,7 +138,7 @@ contribution(m) = alive(m) × ramp_share(tenure at m) × productivity / 12
 alive           = (1 - a)^(1/12) per month (a = the role's yearly attrition), 0 after a known end date
 backfill        = each departure's probability × ramp_share from (departure month + backfill_lead_months)
 gross           = the same with a = 0 and no backfill (known end dates kept)
-RREs            = net capacity / productivity
+RREs            = net capacity / productivity (counted from seats, so a productivity of 0 still shows the people)
 ```
 
 The backfill's own attrition is not modelled (a small overstatement, said here). Planned hires start at approved

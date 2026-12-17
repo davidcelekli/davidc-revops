@@ -1,7 +1,8 @@
 """What run_audit.py needs to know about each failure mode beyond its wiki page. All of it is the pack's own choice [pack default]:
 
 FIRST_PROOF   a share anyone can count today that moves when the fix is in place, and the records it is counted on
-NEEDS_FIRST   outcome metrics that can't be read until a definition, step or field exists, and which fix sets it
+NEEDS_FIRST   outcome metrics with no agreed figure until a definition, step or field exists, and which fix sets it
+WORKS_ON      fixes that write on a record another fix puts in place, and what to write on until then
 PRACTICE      the questions that ask about the practice a failure mode denies: a clean answer to one contradicts the finding
 LEVEL_CLAIMS  what a maturity level says about one practice, and the failure modes that touch the same practice
 FIT           the fix in words for a firm that sells services or goods, where the wiki page writes for usage, data or API products
@@ -94,7 +95,6 @@ FALLS = {"comp-pays-wrong-behaviour", "early-discounting", "idle-owned-accounts"
 
 # outcome metric: (failure modes whose fix sets what it needs, what it needs, which step of that fix sets it: 0 is the first)
 NEEDS_FIRST = {
-    "booking-accuracy": (("booked-deal-differs-from-contract",), "a check of each won deal against the signed paper", 2),
     "capacity-coverage": (("unplanned-ramp-and-attrition",), "a ramp-up period and a leaver rate in the plan", 1),
     "commit-slip-rate": (("forecast-without-category-rules",), "one written rule for commit", 0),
     "competitive-win-rate": (("undefined-win-rate",), "one written definition of win rate", 0),
@@ -118,6 +118,14 @@ NEEDS_FIRST = {
     "territory-potential-balance": (("unbalanced-territories",), "an agreed estimate of each territory's potential", 0),
     "tickets-per-account-by-tier": (("untiered-support-load",), "support tiers", 0),
     "time-to-value": (("onboarding-without-success-criteria",), "a first-value milestone", 2),
+}
+
+# failure mode: (the fix that puts in place what this one works on, what that is, what to use until then)
+WORKS_ON = {
+    "manual-provisioning-after-close": ("quotes-outside-the-crm", "quotes in the CRM", "capture the same details in fields on the opportunity"),
+    "unclear-discount-authority": ("quotes-outside-the-crm", "quotes in the CRM", "record each approval on the opportunity"),
+    "quote-order-mismatch": ("quotes-outside-the-crm", "quotes in the CRM", "compare the order with the signed paper"),
+    "booked-deal-differs-from-contract": ("quotes-outside-the-crm", "quotes in the CRM", "compare each won deal with the signed paper"),
 }
 
 PRACTICE = {
@@ -373,6 +381,24 @@ FIT = {
         "goods": (None, "Pay for the lane: the person who owns repeat orders or added product lines is the one whose pay depends on it.", None),
         "other": (None, None, None)},
 }
+# A firm that sells goods or services and also charges for use or by subscription (or the other way round) forecasts both.
+_RECURRING = {"usage-based", "hybrid-pricing", "seat-subscription", "vertical-saas", "horizontal-saas"}
+_BOTH = {"recurring": "Forecast subscription fees and charges that vary with use apart from these: the fees over the months they cover, the "
+                      "charges from what customers used in past periods.",
+         "goods": "Forecast goods apart from these, by delivery date: dated orders, undated orders and expected repeat orders.",
+         "services": "Forecast staffed work apart from these, by when it is delivered."}
+BOTH_IN = {"rpo-read-as-forecast", "usage-forecast-as-bookings"}
+
+
+def second_stream(failure, slugs):
+    """A sentence for the firm's other kind of revenue, where the fix is worded for one kind only."""
+    if failure not in BOTH_IN:
+        return None
+    if firm_kind(slugs) != "other":
+        return _BOTH["recurring"] if _RECURRING & slugs else None
+    return _BOTH["goods"] if "physical-product" in slugs else _BOTH["services"] if {"professional-services", "services-heavy"} & slugs else None
+
+
 PRODUCT = {"software-platform", "api-product", "data-product"}
 FIRM = {"services": "a firm that sells services", "goods": "a firm that sells goods"}
 

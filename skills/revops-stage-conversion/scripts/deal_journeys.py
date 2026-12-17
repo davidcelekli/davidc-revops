@@ -2164,7 +2164,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     tls = S.get("timelines")
     if tls:
         lanes = ", ".join(f"{n:,} {k.lower()}" for k, n in tls["by_lane"].items())
-        reach = ", ".join(f"{n} {tl.LABEL[k].lower()}" for k, n in tls["accounts_reaching"].items())
+        reach = ", ".join(f"{n} {tl.REACHED[k]}" for k, n in tls["accounts_reaching"].items())
         L += ["", "## Account timelines", "", "Scope: " + S["scopes"]["timelines"], "",
               f"Every touchpoint, product-usage week and deal update on one time axis per account: {tls['touchpoints']:,} "
               f"touchpoints across {tls['accounts']:,} accounts ({lanes}). Accounts reaching each milestone: {reach}. "

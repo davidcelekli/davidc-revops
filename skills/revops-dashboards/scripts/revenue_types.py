@@ -42,7 +42,7 @@ TYPE_KEYS = {
     "stage_durations": {"account", "time", "milestones", "accounts"},
     "kpi": {"value", "target", "agg", "x", "where", "spark", "explains", "period", "source", "target_source",
             "target_label", "elapsed", "period_label", "delta_good", "target_range", "value_labels", "missing", "detail",
-            "neutral", "window", "definition", "target_window"},
+            "neutral", "window", "definition", "target_window", "no_target"},
     "board_metrics": {"period", "finance", "selected"},
 }
 REQUIRED = {"pacing": ("x", "y"), "arr_bridge": (), "journey": (), "stage_durations": (), "kpi": ("value",),
@@ -1300,7 +1300,7 @@ def prepare_kpi(w, model, base, cache, spec):
                           "explains": w.get("explains"), "target_label": w.get("target_label") or "Target",
                           "delta_good": w.get("delta_good", "up"), "target_range": rng,
                           "value_labels": w.get("value_labels"), "missing": w.get("missing"), "detail": w.get("detail"),
-                          "neutral": bool(w.get("neutral"))})
+                          "neutral": bool(w.get("neutral")), "no_target": w.get("no_target")})
     model["data"] = {"cols": ["value", "target"], "rows": [[_clean(value), _clean(target)]]}
     model["table"] = [{"key": "value", "label": "Value", "num": True, "format": pattern},
                       {"key": "target", "label": model["opts"]["target_label"], "num": True, "format": pattern}]
@@ -1356,7 +1356,8 @@ def kpi_html(m):
             src += f'<span class="sr"> {esc(rest)}</span>'
     rng = o.get("target_range")
     if o["target"] is None and not rng:
-        h.append('<p class="kpi-target">No target set</p>')
+        # no_target says why there is none, so the line never contradicts a target shown elsewhere on the page
+        h.append(f'<p class="kpi-target">{esc(o.get("no_target") or "No target set")}</p>')
     else:
         tgt = (f"{fv(rng[0], pattern)}–{fv(rng[1], pattern)}" if rng else show(o["target"]))
         sep = ": " if labels else " "

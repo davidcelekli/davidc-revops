@@ -258,7 +258,7 @@ class Ctx:
             if k["value"] is None:
                 w["missing"] = "Not assessed: " + (k["missing"] or "the folder has no data for it")
             for opt in ("target_label", "target_range", "target_source", "value_labels", "elapsed", "period",
-                        "period_label", "delta_good", "detail", "neutral", "window"):
+                        "period_label", "delta_good", "detail", "neutral", "window", "no_target"):
                 if k.get(opt) is not None:
                     w[opt] = k[opt]
             if k.get("target_range"):
@@ -450,17 +450,20 @@ def pipeline(c):
         cp = cur if not cur.get("late") else (periods[1] if len(periods) > 1 else None)
         if cp:
             need_cp = None if cp.get("target_met") else cp.get("target_coverage")
+            why_none = ("No coverage needed: the quarter's target is already met" if cp.get("target_met") else
+                        "No sales target for this quarter" if cp.get("target") is None else
+                        "No coverage goal: no week-3 history to set one") if need_cp is None else None
             c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), need_cp,
                   "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion")
                   if need_cp is not None else None, "0.0x",
                   explains="why" if pace_id else "where",
-                  target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None,
+                  target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None, no_target=why_none,
                   missing=f"{cp['period']} has no target" if cp.get("target") is None else None,
                   detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else
-                          "Target already met: this pipeline comes on top" if cp.get("target_met") else None))
+                          "This pipeline comes on top" if cp.get("target_met") else None))
         else:
             c.kpi("coverage", "Pipeline coverage", cur.get("total"), None, None, "0.0x", explains="where",
-                  period=cur["period"], detail="Past week 3: judge the quarter by the forecast")
+                  period=cur["period"], no_target="No coverage goal after week 3", detail="Judge the quarter by the forecast")
         x = lambda v: "no figure" if v is None else fmt.format_value(v, "0.0x")
         # with no multiple from their own history there is nothing to compare with: say why, never "0.0x"
         no_need = (g(cov, "target_coverage_why_not") or "there is no week-3 conversion history").rstrip(".")

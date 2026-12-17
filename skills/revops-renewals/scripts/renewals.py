@@ -1434,11 +1434,12 @@ def uplift(rows, cfg):
         if r["bucket"] and usable(cur):
             k = (r["bucket"], cur_ccy)
             s = stake.setdefault(k, {"bucket": r["bucket"], "currency": cur_ccy, "contracts": 0, "annual_value": 0.0,
-                                     "allowed_uplift": 0.0, "planned": 0.0, "planned_contracts": 0})
+                                     "allowed_uplift": 0.0, "allowed_contracts": 0, "planned": 0.0, "planned_contracts": 0})
             s["contracts"] += 1
             s["annual_value"] += cur["value"]
             if row["allowed_uplift_amount"] != "":
                 s["allowed_uplift"] += row["allowed_uplift_amount"]
+                s["allowed_contracts"] += 1
             if usable(plan):
                 s["planned"] += plan["value"]
                 s["planned_contracts"] += 1
@@ -5030,10 +5031,14 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     if up["at_stake"]:
         in_cal = sum(1 for r in rows if is_open(r) or r["status"].startswith("past renewal"))
         missing = in_cal - sum(x["contracts"] for x in up["at_stake"])
-        L += table(["Bucket", "Currency", "Contracts", "Annual value", "Cap allows", "Planned (contracts)"],
+        L += table(["Bucket", "Currency", "Contracts", "Annual value", "Cap allows (contracts)", "Planned (contracts)"],
                    [[s["bucket"], s["currency"] or "-", s["contracts"], money(s["annual_value"]),
-                     money(s["allowed_uplift"]), f"{money(s['planned'])} ({s['planned_contracts']})"]
+                     f"{money(s['allowed_uplift'])} ({s['allowed_contracts']})" if s["allowed_contracts"] else "no usable cap",
+                     f"{money(s['planned'])} ({s['planned_contracts']})"]
                     for s in up["at_stake"]])
+        if any(s["allowed_contracts"] < s["contracts"] for s in up["at_stake"]):
+            L += ["", "Cap allows is the most the price may rise, added up over the contracts with a usable cap (their number "
+                      "is in brackets). The other contracts have no cap on file or one that can't be used: that is not a cap of 0."]
         if missing:
             L += ["", f"{plural(missing, 'contract')} in the renewal calendar {'is' if missing == 1 else 'are'} not in "
                       "this table (no renewal date or no readable annual value)."]

@@ -391,6 +391,21 @@ class Uplift(Tmp):
         self.assertEqual(stake[("T-30", "EUR")]["annual_value"], 3000.0)
         self.assertEqual(stake[("Later", "USD")]["annual_value"], 4000.0)
 
+    def test_a_contract_without_a_cap_is_not_a_cap_of_zero(self):
+        rows = [["A", "U1", "2026-01-01", "2026-12-20", "12", "no", "", "", "1000", "USD", "x", "5", "1050"],
+                ["B", "U2", "2026-01-01", "2026-12-21", "12", "no", "", "", "2000", "USD", "x", "", ""],
+                ["C", "U3", "2026-01-01", "2027-01-20", "12", "no", "", "", "264", "USD", "x", "", ""]]
+        stake = {s["bucket"]: s for s in self.up(rows)["at_stake"]}
+        self.assertEqual((stake["T-30"]["allowed_contracts"], stake["T-60"]["allowed_contracts"]), (1, 0))
+        out = os.path.join(self.d, "out")
+        code, _ = run("--contracts", write_csv(os.path.join(self.d, "x.csv"), HU, rows), "--as-of", "2026-12-01", "--out", out)
+        self.assertEqual(code, 0)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            rep = fh.read()
+        self.assertRegex(rep, r"\| T-30 \| USD \| 2 \| \S+ \| \S+ \(1\) \|")
+        self.assertRegex(rep, r"\| T-60 \| USD \| 1 \| \S+ \| no usable cap \|")
+        self.assertIn("that is not a cap of 0", rep)
+
 
 CH = ["account", "contact", "role", "last_activity", "left"]
 

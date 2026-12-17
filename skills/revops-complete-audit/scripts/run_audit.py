@@ -358,7 +358,7 @@ def accountable_role(owner, area_roles=()):
 METRIC_GROUP = {
     "automation-failure-rate": "all runs of each automation in the period",
     "average-discount-by-band": "won deals in the quarter, by size band",
-    "booking-accuracy": "won deals sent for the booking check in the period",
+    "booking-accuracy": "won deals in the period, each checked against the signed paper",
     "capacity-coverage": "every seller's expected output after ramp and leavers, against the period's bookings target",
     "close-date-push-rate": "open opportunities",
     "commit-slip-rate": "deals in commit on the snapshot date",
@@ -487,6 +487,9 @@ def fit_steps(steps, failure, slugs):
             st = {"text": new[i], "unsourced": False, "evidence": [],
                   "adapted": "in words for %s" % rules.FIRM[kind] if kind != "other" else "in general words"}
         out.append(st)
+    also = rules.second_stream(failure, slugs)
+    if also and out:
+        out[0] = dict(out[0], text="%s %s" % (out[0]["text"].rstrip(), also))
     return out
 
 
@@ -494,6 +497,9 @@ def settle_fact(failure):
     """What to count to see which of two statements is right."""
     share, group = rules.FIRST_PROOF.get(failure, (None, None))
     return "count the %s, among %s" % (share, group) if share else "look at the last ten records the finding is about"
+
+
+HIGH_LEVEL = 4                        # the top level: a high finding in the same area needs explaining [pack default]
 
 
 def level_conflicts(kit, maturity, answers, findings, scoped_stages):
@@ -522,6 +528,14 @@ def level_conflicts(kit, maturity, answers, findings, scoped_stages):
                 used = [x["question"] for key, xs in rows.items() for x in xs if kind == rules.LACKS or key == (level, words)]
                 if row and row["question"] not in used:
                     rows.setdefault((level, words), []).append(dict(row, settle=settle_fact(f)))
+        # The top level over a high finding in the same area is a clash even where no line of the rubric names the practice.
+        told = {a.get("rank") for xs in rows.values() for a in xs}
+        for fd in findings:
+            if (m["level"] >= HIGH_LEVEL and fd["severity"] == "high" and fd["rank"] not in told
+                    and wiki_ref(t["path"]) in [a["path"] for a in fd["areas"]]):
+                rows.setdefault((m["level"], None), []).append({
+                    "rank": fd["rank"], "finding": fd["title"], "question": fd["heard_in"][0]["id"],
+                    "answer": fd["heard_in"][0]["answer"], "settle": settle_fact(slug(fd["path"]))})
         for (level, words), against in rows.items():
             out.append({"area": t["title"], "level": m["level"], "level_name": rub[m["level"]]["name"] if m["level"] in rub else None,
                         "says": words, "says_level": level, "against": against})
@@ -722,7 +736,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
             first = fd["fix"][0]["text"] if fd["fix"] else "See the Fix section of the page"
             step = {"finding": fd["title"], "rank": fd["rank"], "action": first,
                     "owner": fd["owner"] or ", ".join(r["title"] for r in fd["owner_roles"]) or
-                    "none named", "page": fd["path"],
+                    "none named", "owner_from": "page" if fd["owner"] else "area", "page": fd["path"],
                     "done_when": [m["title"] for m in fd["proof_metrics"]] or ["none named"],
                     "accountable": accountable_role(fd["owner"], [x["title"] for x in fd["owner_roles"]]),
                     "due": day_text(day, as_of), "check_on": day_text(day + CHECK_AFTER, as_of),
@@ -736,6 +750,10 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
             if f in OUTCOME_NOTE:
                 step["outcome_note"] = OUTCOME_NOTE[f]
             step["other_steps"] = len(fd["fix"]) - 1 if fd["fix"] else 0
+            other, what, until = rules.WORKS_ON.get(f, (None, None, None))
+            if other in by_slug and day_of[by_slug[other]["path"]] >= day:
+                u = by_slug[other]
+                step["works_on"] = {"rank": u["rank"], "what": what, "until": until, "due": day_text(day_of[u["path"]], as_of)}
             ps = prereqs[fd["path"]]
             if ps:
                 step["prerequisites"] = [
@@ -747,8 +765,13 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
                     step["effort_window"] = WINDOW_LABEL[base_day[fd["path"]]]
             steps.append(step)
         if day == 90:
-            steps.append({"action": "Re-score maturity with the same rubric, and read each first proof and these metrics against the baseline from "
-                                    "the first week, or against their first value where they could only start later", "metrics": proof})
+            now = [fd for d in (30, 60) for fd in buckets[d]]
+            late = sorted(fd["rank"] for fd in buckets[90])
+            due = [m for m in proof if any(m in fd["proof_metrics"] for fd in now)]
+            steps.append({"action": "Re-score maturity with the same rubric" + (
+                ", and read the first proof of each fix from the first 60 days and these metrics against the baseline from the first week, or "
+                "against their first agreed value where they could only start later" if now else ""), "metrics": due, "read_later": late,
+                "read_later_on": day_text(90 + CHECK_AFTER, as_of) if late else None})
         phase = {"window": label, "steps": steps}
         lower = [fd for fd in buckets[day] if fd["severity"] != "high"]
         later = [fd for d in (60, 90) if d > day for fd in buckets[d] if fd["severity"] == "high"]
@@ -909,6 +932,11 @@ def conflict_lines(r):
         base = "" if x["says_level"] == x["level"] else " (from level %d, which level %d builds on)" % (
             x["says_level"], x["level"]) if x["says_level"] < x["level"] else " (the words of level %d, one it hasn't reached)" % x["says_level"]
         for a in x["against"]:
+            if x["says"] is None:
+                out.append(([a["rank"]], "**%s is scored level %d %s**, yet #%d %s (high) sits in the same area, where the answer was \"%s\" "
+                            "Either the finding touches a small part of the area or the level is too high. To settle it, %s." % (
+                                x["area"], x["level"], x["level_name"] or "", a["rank"], a["finding"], ended(short_answer(a["answer"])), a["settle"])))
+                continue
             who = "#%d %s, where the answer was" % (a["rank"], a["finding"]) if "rank" in a else "asked \"%s\", the answer was" % a["asked"].strip()
             out.append(([a["rank"]] if "rank" in a else [], "**%s is scored level %d %s**, which says \"%s\"%s. Against it: %s \"%s\" "
                         "To settle it, %s." % (x["area"], x["level"], x["level_name"] or "", x["says"], base, who,
@@ -939,7 +967,7 @@ def render_to_settle_md(r):
            "This report says what is wrong and in what order to look at it. It can't settle the following: the first step of the "
            "plan below does.\n\n"]
     out.append("- **Who answers for each action.** The owners are roles from the wiki, not people in this company"
-               + ("; %d of %d name more than one role, so the plan picks one to answer for the fix: the first the wiki names that is one person" % (
+               + ("; for %d of %d it names more than one role, for the fix or for its area, so the plan picks one to answer: the first that is one person" % (
                    len(shared), n) if shared else "")
                + ". For every action name one person in that role and the first deliverable; the plan gives the date it is due.\n")
     clash = answer_conflict_lines(r) + conflict_lines(r)
@@ -971,7 +999,8 @@ def render_to_settle_md(r):
                    x["first_proof"] for x in rows) else "")
                + ("%d metric%s the fix%s over time. Write down a target for each, and today's value where it can be read, before anything changes." % (
                    k, "s prove" if k != 1 else " proves", "es" if n != 1 else "") if k else "")
-               + (" %s can't be read yet: the plan says what each needs first and when it starts." % joined(later) if later else "")
+               + (" There is no agreed figure yet for %s, so a number heard today is an estimate: the plan says what each needs first and when it "
+                  "starts." % joined(later) if later else "")
                + (" No outcome metric is named for %s: use the first proof, or choose one." % ranks(none) if none else "") + "\n")
     one = s["single_answer"]
     out.append("- **How much it rests on.** %d of %d planned questions were answered, and %s on a single answer%s. Ask a second "
@@ -991,7 +1020,7 @@ def render_to_settle_md(r):
         out.append("| %d | %s | %s | %s | %s | %s | %s |\n" % (
             x["rank"], md_cell(x["finding"]), x["window"], md_cell(owner),
             md_cell("The %(share)s, among %(group)s" % x["first_proof"]) if x["first_proof"] else "none named",
-            md_cell(", ".join(m + (" (from %s, after #%d)" % (wait[m]["due"], wait[m]["rank"]) if m in wait else "")
+            md_cell(", ".join(m + (" (agreed figure from %s, after #%d)" % (wait[m]["due"], wait[m]["rank"]) if m in wait else "")
                               for m in x["proof_metrics"])) or "none named", rests))
     return "".join(out)
 
@@ -1050,7 +1079,9 @@ def role_text(st):
     if not st["accountable"]:
         return "nobody named; choose one person"
     owner = re.split(r"\. (?=[A-Z])", re.sub(r"\[[^\]]*\]|\s*\([^)]*\.md\)", "", st["owner"]))[0].rstrip(". ")
-    return "the %s" % st["accountable"] + (" (the wiki's split: %s)" % owner if shared_owner(owner) else "")
+    return "the %s" % st["accountable"] + (
+        "" if not shared_owner(owner) else " (the wiki's split: %s)" % owner if st.get("owner_from") != "area"
+        else " (the wiki names nobody for this fix; its area has: %s)" % owner)
 
 
 def proof_text(st):
@@ -1069,7 +1100,8 @@ def proof_text(st):
     if now and st.get("outcome_note"):
         out.append(st["outcome_note"])
     for m in wait.values():
-        out.append("%s can't be read yet: it needs %s (%s). Take its first value on %s, when that is due, and follow it from there." % (
+        out.append("There is no agreed figure for %s yet: it needs %s (%s). Until then treat any number for it, heard or counted, as an "
+                   "estimate. Take its first agreed value on %s, when that is due, and follow it from there." % (
             m["metric"], m["needs"], "this fix" + (", step %d" % m["step"] if m["step"] > 1 else "") if m["rank"] == st["rank"]
             else "#%d" % m["rank"] + (", step %d" % m["step"] if m["step"] > 1 else ""), m["due"]))
     return " ".join(out) or "No metric is named: choose one, and take its value before the change."
@@ -1229,15 +1261,21 @@ def render_report_md(r):
                         dep = " After: %s (deferred from %s)." % (names, st["effort_window"])
                     else:
                         dep = " After: %s." % names
+                w = st.get("works_on")
+                if w:
+                    dep += " It works on %s, which #%d only puts in place by %s: until then, %s." % (w["what"], w["rank"], w["due"], w["until"])
                 out.append("- **#%d %s.** %s%s Answers for it: %s. Due %s. %s (`%s`)\n" % (
                     st["rank"], st["finding"], st["action"], dep, role_text(st), st["due"], proof_text(st), st["page"]))
             elif "sizes" in st:
                 out.append("- %s. Answers for it: the %s. Due %s.\n" % (st["action"], st["accountable"], st["due"]))
             else:
                 later = "; ".join("%s (needs %s, #%d, %s)" % (m["metric"], m["needs"], m["rank"], m["due"]) for m in st.get("starts_later", []))
-                out.append("- %s: %s.%s%s\n" % (st["action"], ", ".join(m["title"] for m in st["metrics"]) or "none", (
+                after = st.get("read_later")
+                out.append("- %s%s.%s%s%s\n" % (st["action"], ": " + ", ".join(m["title"] for m in st["metrics"]) if st["metrics"] else "", (
                     " Answers for it: the %s. Due %s." % (st["accountable"], st["due"])) if st.get("due") else "",
-                    " Not yet: %s." % later if later else ""))
+                    " No agreed figure yet: %s." % later if later else "",
+                    " %s %s due at the end of this window, so %s proof is read on %s." % (
+                        ranks(after), "is" if len(after) == 1 else "are", "its" if len(after) == 1 else "their", st["read_later_on"]) if after else ""))
     if c["planned_unanswered"]:
         out.append("\n## Planned but not answered\n\n%d questions were not answered. What they cover is not assessed, which is not the same as "
                    "healthy.\n\n| Topic | Questions open |\n|---|---|\n%s" % (len(c["planned_unanswered"]), "".join(

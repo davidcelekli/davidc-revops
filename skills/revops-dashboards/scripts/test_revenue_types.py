@@ -429,6 +429,14 @@ class Kpi(Base):
     def kpi_html(self, w):
         return bd.render_html(self.page([w]), bd.pc.merge_theme({}))
 
+    def test_a_tile_can_say_why_it_has_no_target(self):
+        write_csv(os.path.join(self.dir, "cov.csv"), [["metric", "value"], ["coverage", "0.6"]])
+        w = {"type": "kpi", "title": "Coverage", "data": "cov.csv", "value": "value", "agg": "last", "format": "0.0x"}
+        self.assertIn("No target set", self.kpi_html(w))
+        html = self.kpi_html({**w, "no_target": "No coverage needed <yet>"})
+        self.assertIn("No coverage needed &lt;yet&gt;", html)
+        self.assertNotIn("No target set", html)
+
     # A value and its target must share a window (conflicting-metric-definitions; NRR Pitfalls, "different bases").
     def windows(self, value_window, target_window):
         write_csv(os.path.join(self.dir, "ret.csv"), [["quarter", "window", "nrr_pct"], ["2026-Q4", value_window, "102.5"]])

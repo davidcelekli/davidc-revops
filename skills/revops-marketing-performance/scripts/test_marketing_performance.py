@@ -355,6 +355,20 @@ class CreditFieldName(Base):
                 self.assertEqual(s["credit_changed_after_creation"], ["O1"])
                 self.assertEqual(s["credit_changes_status"], "assessed")
 
+    def whole(self):
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_credit_models_are_called_shown_only_when_they_are(self):
+        self.go([opp(1)])
+        self.assertIn("are not shown: they need a campaign touches file", self.whole())
+        self.assertNotIn("shown side by side", self.whole())
+        touches = self.f.csv("touches.csv", [{"opportunity_id": "O1", "touch_date": "2026-02-01", "campaign": "Spring",
+                                              "channel": "Webinar"}], ["opportunity_id", "touch_date", "campaign", "channel"])
+        self.go([opp(1)], "--touches", touches)
+        self.assertIn("are shown side by side", self.whole())
+        self.assertIn("### Credit models side by side", self.whole())
+
     def test_a_history_without_the_field_is_not_assessed(self):
         s = self.go([opp(1)], "--history", self.hist("Next Step"))
         self.assertEqual(s["credit_changed_after_creation"], [])

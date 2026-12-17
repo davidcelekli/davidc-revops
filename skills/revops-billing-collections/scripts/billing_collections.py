@@ -1900,7 +1900,8 @@ def bbr(deals, ledger, finance, as_of, cfg):
                 if abs(gap) > max(cfg["amount_tolerance_abs"], abs(billings) * cfg["reconcile_tolerance_pct"] / 100):
                     row["flag"] = "Reconciliation gap"
                     gaps.append({"period": month_label(m), "currency": ccy, "billings": round(billings, 2),
-                                 "implied": round(implied, 2), "gap": round(gap, 2)})
+                                 "implied": round(implied, 2), "gap": round(gap, 2),
+                                 "unbilled_known": unb is not None and prev_unb is not None})
             prev_def = dfr if dfr is not None else None
             prev_unb = unb
             rows.append(row)
@@ -2376,7 +2377,9 @@ def collect_findings(age, dso_res, ub, burn, sched, dbl, fi, b3, terms_missing, 
                                (f" ({r['days_to_first_invoice']} days)" if r["days_to_first_invoice"] != "" else "")))
     for g in b3["gaps"]:
         out.append(finding("Reconciliation gap", f"{g['period']} ({g['currency']})",
-                           f"billings {exact(g['billings'], g)} vs revenue + change in deferred {exact(g['implied'], g)}",
+                           f"billings {exact(g['billings'], g)} vs revenue + change in deferred "
+                           + ("- change in unbilled receivables " if g["unbilled_known"] else "")
+                           + exact(g["implied"], g),
                            g["currency"], g["gap"]))
     for r in terms_missing:
         out.append(finding("Usage terms missing", f"{r['contract_id']} ({r['account']})", f"missing: {r['missing']}"))

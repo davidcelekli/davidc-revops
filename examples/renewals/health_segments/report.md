@@ -144,10 +144,12 @@ Not compared: not assessed: planned renewal price (65).
 
 ARR at stake by bucket (annual value of open contracts and of those past their renewal date with no renewal recorded; each currency on its own):
 
-| Bucket | Currency | Contracts | Annual value | Cap allows | Planned (contracts) |
+| Bucket | Currency | Contracts | Annual value | Cap allows (contracts) | Planned (contracts) |
 |---|---|---|---|---|---|
-| T-90 | USD | 9 | 268,000 | 0 | 0 (0) |
-| Later | USD | 56 | 1,872,800 | 0 | 0 (0) |
+| T-90 | USD | 9 | 268,000 | no usable cap | 0 (0) |
+| Later | USD | 56 | 1,872,800 | no usable cap | 0 (0) |
+
+Cap allows is the most the price may rise, added up over the contracts with a usable cap (their number is in brackets). The other contracts have no cap on file or one that can't be used: that is not a cap of 0.
 
 ## Retention
 

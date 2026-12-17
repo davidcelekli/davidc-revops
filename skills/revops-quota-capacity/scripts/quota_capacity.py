@@ -1085,17 +1085,19 @@ def capacity(reps, prod, curve, attr, cfg, plan_start):
         g["ramping"] += 1 if ramped_by(rep) > plan_start else 0
         g["prod"], g["prod_source"] = p, src
         g["reps"].append(rep["rep"])
+        dm = rep["ramp_months"]
+        rate = attr.get(role, {}).get("rate_used", 0.0)
+        # seats, not money: a productivity of 0 or none at all must not turn people in seat into 0 ramped reps
+        g["rre"] += seat_capacity(rep["start"], rep["end"], role, 1 / 12, curve, dm, points, rate, True,
+                                  cfg["backfill_lead_months"])
         if p is None:
             no_prod.append(rep["rep"])
             continue
-        dm = rep["ramp_months"]
-        rate = attr.get(role, {}).get("rate_used", 0.0)
         gross = seat_capacity(rep["start"], rep["end"], role, p / 12, curve, dm, points, 0.0, False, 0)
         net = seat_capacity(rep["start"], rep["end"], role, p / 12, curve, dm, points, rate, True,
                             cfg["backfill_lead_months"])
         g["gross"] += gross
         g["net"] += net
-        g["rre"] += net / p if p else 0.0
     hires = []
     for h in cfg["planned_hires"]:
         role, seg, n = role_key(h["role"]), h.get("segment", ""), h.get("count", 1)
@@ -1112,7 +1114,8 @@ def capacity(reps, prod, curve, attr, cfg, plan_start):
                                cfg["backfill_lead_months"])
         g["gross"] += n * each_g
         g["net"] += n * each_n
-        g["rre"] += n * each_n / p if p else 0.0
+        g["rre"] += n * seat_capacity(start, None, role, 1 / 12, curve, dm, points, rate, True,
+                                      cfg["backfill_lead_months"])
         hires.append({"role": role, "segment": seg, "count": n, "approved": h["approved"],
                       "starts": start.isoformat(), "capacity_each": each_n})
     rows = []
@@ -1139,6 +1142,25 @@ def hire_capacity(prod, reps, curve, attr, cfg, plan_start):
     rate = attr.get(role, {}).get("rate_used", 0.0)
     return seat_capacity(start, None, role, p / 12, curve, ramp_months_for(cfg["hire_role"], cfg),
                          month_points(plan_start), rate, True, cfg["backfill_lead_months"]), role
+
+
+TYPE_LABEL = {"new": "new business", "expansion": "expansion", "renewal": "renewals", "auto_renewal": "automatic renewals",
+              "step_up": "contracted step-ups", "self_serve": "self-serve", "consumption": "consumption",
+              "commit": "commitments"}
+
+
+def counted_types(bookings, cfg, w0, w1, ccy):
+    """What credited bookings means in this report: the types counted, and last year's value of those left out."""
+    name = lambda t: TYPE_LABEL.get(t, t)
+    out = {}
+    for b in bookings:
+        if b["type"] in BOOKING_TYPES and b["type"] not in cfg["quota_types"] and w0 <= b["date"] < w1:
+            out[b["type"]] = out.get(b["type"], 0.0) + b["amount"]
+    left = ", ".join(f"{name(t)} {money(out[t], ccy)}" for t in BOOKING_TYPES if out.get(t))
+    return ("Credited bookings, attainment, productivity and capacity count " +
+            " and ".join(name(t) for t in cfg["quota_types"]) + " only (the quota types in the settings)." +
+            (f" Left out, all sellers last year: {left}. If the plan pays on these, add them to the quota types and use quotas that include them."
+             if left else ""))
 
 
 def utilisation(reps, bookings, prod, curve, cfg, w0, w1):
@@ -1934,12 +1956,18 @@ def report(R, cfg):
           f"the actual roster {m(u['capacity'])}). " if u["utilisation"] is not None else "not assessed: no capacity could be "
           "measured for last year. ") + "One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or "
           "under-use, not a capacity shortfall.", ""]
+    L += [counted_types(R["bookings"], cfg, *R["window"], ccy), ""]
     L += ["## Capacity by role", "", "| Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity "
           "(yearly) | Capacity net | Quota sum |", "|---|---|---|---|---|---|---|---|---|"]
     for r in R["cap_rows"]:
         L.append(f"| {r['role']} | {r['segment'] or '-'} | {r['heads_at_start']} | {r['ramping_at_start']} | "
                  f"{r['planned_hires']} | {r['rre']:.1f} | {m(r['productivity'])} ({r['productivity_source']}) | "
                  f"{m(r['capacity_net'])} | {m(r['quota_sum'])} |")
+    for r in R["cap_rows"]:
+        if r["productivity"] == 0 and r["heads_at_start"]:
+            L += ["", f"{r['role']}{' ' + r['segment'] if r['segment'] else ''} shows no capacity although {r['heads_at_start']} "
+                  f"{'person is' if r['heads_at_start'] == 1 else 'people are'} in seat: productivity is 0 "
+                  f"({r['productivity_source']}). Check that their bookings are in the export before planning on it."]
     ex = R["cap_info"]["excluded_roles"]
     if ex:
         L += ["", "Not counted as bookings capacity (their quota is meetings or assists): " +

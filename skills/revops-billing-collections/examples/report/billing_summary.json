@@ -264,7 +264,7 @@
       "subject": "2026-08 (USD)",
       "currency": "USD",
       "amount": -15000.0,
-      "evidence": "billings $109,300.00 vs revenue + change in deferred $124,300.00",
+      "evidence": "billings $109,300.00 vs revenue + change in deferred - change in unbilled receivables $124,300.00",
       "definition": "Billings differ from revenue + change in deferred revenue (- change in unbilled receivables) by more than reconcile_tolerance_pct of billings.",
       "source": "practitioner: Kellogg; filing: Okta 10-K [pack default 2%]",
       "id": "F15"
@@ -518,7 +518,8 @@
         "currency": "USD",
         "billings": 109300.0,
         "implied": 124300.0,
-        "gap": -15000.0
+        "gap": -15000.0,
+        "unbilled_known": true
       }
     ],
     "bookings_basis": "as in the deals file"

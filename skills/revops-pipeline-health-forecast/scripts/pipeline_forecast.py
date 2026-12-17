@@ -3685,8 +3685,8 @@ def run():
         c = cov[key]
         if c.get("stale_pipeline"):
             L += ["", f"{c['period']}: {money(c['stale_pipeline'])} of the open pipeline has had no activity in "
-                  f"{cfg['stale_activity_days']} days. Without it, open coverage is "
-                  f"{ratio(c['total_not_stale']) if c['total_not_stale'] is not None else '-'}."]
+                  f"{cfg['stale_activity_days']} days." +
+                  (f" Without it, open coverage is {ratio(c['total_not_stale'])}." if c["total_not_stale"] is not None else "")]
     for key in ("current", "next"):
         if cov[key]["reps"]:
             L += ["", f"By rep, open coverage, {cov[key]['period']}: " + "; ".join(
