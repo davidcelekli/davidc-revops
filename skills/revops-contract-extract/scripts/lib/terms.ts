@@ -62,7 +62,7 @@ const RULES: Rule[] = [
   { term: "discount_or_promotion", affects: ["arr", "renewal"], all: [/\b(?:discount\w*|promotion\w*|introductory|rebates?|incentive)\b/i], ask: "Does it end, and does the price step up at renewal?" },
   { term: "credit_or_concession", affects: ["arr", "revenue", "billing"], all: [/\b(?:credit(?:s|ed)?|concession|allowance|set[- ]?off|offset)\b/i, /[$€£%]|\b(?:against|toward|towards|applied|apply|receive|issue|credited)\b/i], none: /\b(?:credit card|credit report|creditworth\w*|credit check)\b/i, ask: "Is it owed whatever happens or only on an event, and against which fees?" },
   { term: "one_time_fee", affects: ["arr", "revenue", "billing"], all: [/\b(?:one[- ]time|non-?recurring|set-?up|implementation|onboarding|professional services|migration|training|configuration)\b/i, /[$€£]|\b(?:fees?|charges?)\b/i], ask: "Keep it out of ARR. Is the work distinct from the subscription, and when is it done?" },
-  { term: "ramp", affects: ["arr", "revenue", "billing"], all: [/\bramp(?:s|ed|ing|-up)?\b|\b(?:seats?|users?|licen[cs]es?|quantit\w+)\b.{0,60}\b(?:increas\w+|rises?|grow)\b.{0,60}\b(?:month|year|quarter)\b/i], ask: "What is contracted in each period, and is every step committed?" },
+  { term: "ramp", affects: ["arr", "revenue", "billing"], all: [/\bramp(?:s|ed|ing|-up)?\b|^\W*(?:\d[\d.]*\s+)?(?:[\w ]{3,30}:\s*)?(?:(?:first|second|third|fourth|fifth)\s+(?:contract\s+|licen[cs]e\s+|subscription\s+)?year|(?:contract\s+)?year\s+\d)\s*:\s*\d[\d,]*(?![\d,]*(?:\.\d|\s*(?:%|[$€£]|[A-Z]{3}\b|per\s?cent)))|\b(?:seats?|users?|licen[cs]es?|quantit\w+)\b.{0,60}\b(?:increas\w+|rises?|grow)\b.{0,60}\b(?:month|year|quarter)\b/i], ask: "What is contracted in each period, and is every step committed?" },
   { term: "price_by_period", affects: ["arr", "revenue", "billing"], all: [/^\W*(?:\w+\s+)?(?:year|yr|period|phase|quarter|months?)\s*(?:\d|one|two|three)/i, /[$€£]|\b(?:USD|EUR|GBP)\b/], ask: "Is each period committed? Use the period's own amount for ARR, not the average." },
   // Revenue timing
   { term: "acceptance", affects: ["revenue", "billing", "delivery"], all: [/\b(?:customer |final |written |user )?accept(?:ance|s|ed)\b/i, /\b(?:upon|until|after|following|subject to|criteria|test\w*|deemed|written|begin\w*|commenc\w*|within)\b/i], none: /\b(?:accept(?:s|ed|ance of)? (?:these|this|the) (?:terms|agreement|order|quote)|accepts? (?:orders|payment))\b/i, ask: "What counts as accepted, by when, and do fees or revenue wait for it?" },
@@ -103,8 +103,11 @@ const RULES: Rule[] = [
   { term: "assignment_or_change_of_control", affects: ["operations", "renewal"], all: [/\b(?:assign(?:ed|s|ment)?|change (?:of|in) control|merger|acquisition)\b/i, /\b(?:consent|terminat\w*|may|successor|prior written)\b/i], none: /\bassigned (?:to (?:a|the|each) (?:user|support)|users?)\b/i, ask: "Does a sale of either company need consent or allow an exit?" },
   { term: "affiliate_or_shared_use", affects: ["arr", "operations"], all: [/\b(?:affiliates?|subsidiar(?:y|ies)|acquired (?:companies|entities))\b/i, /\b(?:use|access|purchase|order|seats?|users?)\b/i], ask: "May group companies use it without buying more?" },
   { term: "exclusivity", affects: ["operations", "revenue"], all: [/\bexclusiv(?:e|ity|ely)\b/i], none: /\b(?:exclusive (?:remedy|jurisdiction|property|owner|venue)|non-?exclusive|exclusive of|exclusively (?:by|in)|sole and exclusive)\b/i, ask: "What is excluded, where and for how long?" },
-  { term: "market_restriction", affects: ["operations", "revenue"], all: [/\bcompetitors?\b|\bcompet(?:es?|ing) with\b|\b(?:sole|only) (?:customer|one|buyer|distributor|reseller)\b|\bonly one\b/i, /\b(?:supply|sell|offer|serve|accept|turn away|refuse|enquir\w+|deal with|have this|line of business|industry|sector|field|territory|position)\b/i], none: /\b(?:agreement of the other party|assign\w*|confidential\w*|reverse engineer\w*|access the services)\b/i, ask: "Who may not be served, where and for how long?" },
+  { term: "market_restriction", affects: ["operations", "revenue"], all: [/\bcompetitors?\b|\brivals?\b|\b(?:another|any\s+other|no\s+other)\s+[\w-]+\s+(?:of|in|from)\s+the\s+same\b|\bcompet(?:es?|ing) with\b|\b(?:sole|only) (?:customer|one|buyer|distributor|reseller)\b|\bonly one\b/i, /\b(?:supply|sell|offer|serve|accept|turn away|refuse|enquir\w+|deal with|have this|line of business|industry|sector|field|territory|position)\b/i], none: /\b(?:agreement of the other party|assign\w*|confidential\w*|reverse engineer\w*|access the services)\b/i, ask: "Who may not be served, where and for how long?" },
   { term: "data_residency", affects: ["operations", "delivery"], all: [/\b(?:data|records?|information|copy|copies|backups?|prompts?|outputs?|files|content|hosting|servers?)\b/i, /\b(?:held|host(?:ed|ing)|stored?|storage|process(?:ed|ing)|kept|handled|leave|located|resid\w+|servers?|data cent(?:re|er)s?)\b/i, /\b(?:within|in|inside|outside|leave|from)\s+(?:the\s+)?(?:[A-Z][\p{L}]+(?:\s+[A-Z][\p{L}]+){0,2})/u, /\b(?:only|nowhere else|not leave|never leave|at all times|exclusively|solely|must|shall|not (?:be )?(?:removed|transferred|moved))\b/i], none: /\b(?:court|jurisdiction|laws? of|training|train models)\b/i, ask: "Which data, which place, and do backups and support staff count? Can you deliver it?" },
+  // "Your files stay in Norway", "the records never leave Chile": one place, however plainly it is put.
+  { term: "data_residency", affects: ["operations", "delivery"], all: [/\b(?:data|records|files|backups)\b/i, /\b(?:(?:stays?|remains?|(?:is|are)\s+(?:kept|held|stored|hosted)|(?:[Ww]e|will|shall)\s+(?:keep|hold|store|host)\b[^.;]{0,40}?)\s+(?:with)?in|(?:never|not)\s+leaves?)\s+(?:the\s+)?(?!(?:Section|Schedule|Exhibit|Annex|Appendix|Clause|Customer|Client|Vendor|Provider|Supplier|Company|Licensor|Licensee|Agreement|Order|Contract|Services?|Platform|Software|January|February|March|April|May|June|July|August|September|October|November|December)\b)\p{Lu}\p{Ll}+/u], none: /\b(?:court|jurisdiction|laws? of|training|train models|property|confiden\w*)\b/i, ask: "Which data, and do backups, support access and sub-processors stay there too?" },
+  { term: "customer_paper", affects: ["operations", "billing"], all: [/\b(?:customer|client|buyer|purchaser)['\u2019]?s\s+(?:(?:own|standard|general|usual|current)\s+)*(?:(?:purchas|buy|procur)\w+\s+)?(?:terms|conditions)\b/i, /\bgoverned\s+by\s+(?:the\s+)?(?:customer|client|buyer|purchaser)|\bgoverns?\s+(?:this|the|all)\b|\bappl(?:y|ies)\s+(?:here|to\s+this|instead)\b/i], none: /\b(?:personal data|data processing|entire agreement|to the exclusion of|prevail\w*)\b/i, ask: "Whose terms win? Have legal read the customer's paper: your own terms may not apply." },
   { term: "customer_paper", affects: ["operations", "billing"], all: [/\b(?:contract paper|(?:customer|client|buyer|purchaser|authority|hospital|company|licensee)['\u2019]?s?\b[^.;]{0,40}\b(?:paper|terms|conditions|agreement)|conditions of (?:purchase|contract))\b/i, /\b(?:contract paper|to the exclusion of|shall apply|prevail\w*|rank\w* (?:below|above|before|ahead)|on the basis of|takes? (?:precedence|priority)|held to them|override\w*)\b/i], none: /\b(?:personal data|data processing|entire agreement)\b/i, ask: "Whose terms win? Have legal read the customer's paper: your own terms may not apply." },
   { term: "benchmarking", affects: ["arr", "renewal"], all: [/\bbenchmark\w*|\bmarket (?:average|comparison|rate|price|review)\b|\b(?:compar\w+|assess\w*|review\w*)\b[^.;]{0,80}\b(?:market|comparable (?:customers?|services?|suppliers?|providers?))\b/i, /\b(?:fees?|prices?|pricing|rates?|charges?|remuneration|costs?|average|report)\b/i], ask: "Who does the comparison, how often, and must the price come down to it?" },
   { term: "uncapped_liability", affects: ["operations"], all: [/\b(?:unlimited|uncapped|no (?:limit|cap))\b/i, /\bliabilit\w*\b/i], ask: "Send to legal." },
@@ -113,8 +116,10 @@ const RULES: Rule[] = [
 ];
 
 const OBLIGES = /\b(?:shall|will|must|may|agrees?|entitled|obligat\w*|required|requires|has the right|have the right|reserves?|waives?|guarantees?|warrants?|commits?|subject to|provided that|unless|except|notwithstanding|in lieu of|conditional|includ(?:es|ed)|exclud(?:es|ed)|receives?|appl(?:y|ies)|grants?|limited to|fixed|begins?|starts?|is owed|are owed|if|where|when|until|once|deemed|from (?:go-live|delivery|acceptance|activation|signature)|\w+[\u2019']ll|no (?:right|fee|charge)|not)\b/i;
+/** "31 May 2027" is a date; only the verb gives a right. */
+const withoutMay = (text: string): string => text.replace(/\bMay\b(?=[\s,]+\d)|(?<=\d(?:st|nd|rd|th)?\.?\s)May\b/g, "Mai");
 const COMMERCIAL: [Affects, RegExp][] = [
-  ["arr", /\b(?:fees?|prices?|pricing|subscription|seats?|users?|licen[cs]es?|discount\w*|spend|remuneration|consideration|rent(?:al)?|hire|rebates?|budget|royalt\w+|commissions?)\b|[$€£]/i],
+  ["arr", /\b(?:fees?|prices?|pricing|subscription|seats?|users?|licen[cs]es?|discount\w*|spend|remuneration|consideration|rent(?:al)?|hire|rebates?|budget|royalt\w+|commissions?|increases|(?:agreed|planned|yearly|annual|price)\s+rises?|(?:not|never|nor)\s+(?:\w+\s+)?free(?!\s+(?:to|of|from)\b))\b|[$€£]/i],
   ["revenue", /\b(?:deliver\w*|accept\w*|refund\w*|credits?|milestones?|performance|completion|terminat\w*|cancel\w*)\b/i],
   ["billing", /\b(?:invoic\w*|bill\w*|charg\w*|instal?lments?|paid|pay\w*|tax\w*|remit\w*|purchase order)\b/i],
   ["billing", /\b(?:every|each|per) (?:month|quarter|year)\b|\bexchange rates?\b|\b(?:invoice|billing|contract) currency\b/i],
@@ -124,7 +129,7 @@ const COMMERCIAL: [Affects, RegExp][] = [
   ["operations", /\b(?:reports?|audits?|approv\w*|access|provision\w*|contacts?|personnel|subcontract\w*|resell\w*|publicity|reference|case study|data export|transition)\b/i],
 ];
 /** What limits or binds somebody without naming a fee: who may, where, with whom, against whom. */
-const RESTRICTS = /\b(?:nowhere else|no ?one else|nobody else|(?:must|shall|may|will|can) ?not (?:leave|be (?:moved|removed|transferred|stored|opened|held|sold|offered|used) (?:outside|elsewhere|to any))|sole (?:customer|supplier|vendor|provider|source|buyer|distributor)|(?:does|do|is|are|has|have) not yet|(?:can|may) (?:exit|leave|walk away|step out|break)|the only (?:one|customer|supplier|vendor|provider|source|buyer|distributor|company)|competitors?|compet(?:es?|ing) with|turn away|refuse enquiries|without penalty|free to (?:leave|stop|end)|deposit(?:ed|s)? with|held (?:in trust|by (?:a|an) (?:neutral|independent|third))|ranks? (?:below|above|before|behind|ahead)|own (?:terms|conditions)|(?:outside|within) (?:the )?(?:European Union|EU|EEA|United (?:States|Kingdom)|country|territory))\b/i;
+const RESTRICTS = /^\W*(?:\d[\d.]*\s+)?(?:(?:sales|contract|exclusive)\s+)?(?:territor(?:y|ies)|area|region)\s*:\s*\S|\b(?:rivals?|(?:another|any\s+other|no\s+other|other)\s+[\w-]+\s+(?:of|in|from)\s+the\s+same|undertak(?:es|en)\s+to|nowhere else|no ?one else|nobody else|(?:must|shall|may|will|can) ?not (?:leave|be (?:moved|removed|transferred|stored|opened|held|sold|offered|used) (?:outside|elsewhere|to any))|sole (?:customer|supplier|vendor|provider|source|buyer|distributor)|(?:does|do|is|are|has|have) not yet|(?:can|may) (?:exit|leave|walk away|step out|break)|the only (?:one|customer|supplier|vendor|provider|source|buyer|distributor|company)|competitors?|compet(?:es?|ing) with|turn away|refuse enquiries|without penalty|free to (?:leave|stop|end)|deposit(?:ed|s)? with|held (?:in trust|by (?:a|an) (?:neutral|independent|third))|ranks? (?:below|above|before|behind|ahead)|own (?:terms|conditions)|(?:outside|within) (?:the )?(?:European Union|EU|EEA|United (?:States|Kingdom)|country|territory))\b/i;
 const SPECIAL_HEADING = /\b(?:special|additional|custom|negotiated|non-?standard|supplement\w*|other|operational|particular|specific|bespoke|agreed|deal[- ]specific|individual(?:ly agreed)?)\s+(?:commercial\s+|contract(?:ual)?\s+)?(?:terms|conditions|provisions|agreements|arrangements|notes|instructions)\b|\b(?:deviations?|departures?|exceptions?|variations?)\s+(?:from|to)\b|^\W*(?:(?:\d+[.)]?)+\s*)?(?:notes|exceptions|comments|rider|addend\w+|concessions|deviations)\W*$/i;
 
 /** Where one piece of the text ended up. Every piece has exactly one, so nothing is dropped without a trace. */
@@ -137,7 +142,7 @@ type Sentence = TermHit & { special: boolean };
 /** Sentence ends as in the field rules, kept here so a table row or a list line is never joined to the next. */
 function* pieces(text: string, from: number, to: number): Generator<[number, number]> {
   // A new line that opens with its own label ("Payment terms: ...") is its own statement.
-  const re = /[.!?](?=\s)|\n\n(?!(?<=[A-Za-z\d]\s*\n\n)(?:\(a\)\s|[a-z]{2}))|(?<=[.;:,!?]|\b(?:and|or)|^[^\n]{0,40})\n(?=\([a-z]\)\s)|\n(?=(?:[-*\u2022]|\d{1,2}[.)])\s|[*_]{0,2}[A-Z][\w /&-]{1,40}:[*_]{0,2}\s|[^\n]{1,200} \| )/g;
+  const re = /[.!?](?=\s)|\n\n(?!(?<=[A-Za-z\d]\s*\n\n)(?:\(a\)\s|[a-z]{2})|(?<=\b(?:at|of|by|to|than|within|for|exceed|and|or)\s*\n\n)\d[\d.,]*\s*(?:%|per\s?cent|days|months|years))|(?<=[.;:,!?]|\b(?:and|or)|^[^\n]{0,40})\n(?=\([a-z]\)\s)|\n(?=(?:[-*\u2022]|\d{1,2}[.)])\s|[*_]{0,2}[A-Z][\w /&-]{1,40}:[*_]{0,2}\s|[^\n]{1,200} \| )/g;
   let at = from;
   re.lastIndex = from;
   for (let m = re.exec(text); m !== null && m.index < to; m = re.exec(text)) {
@@ -150,7 +155,9 @@ function* pieces(text: string, from: number, to: number): Generator<[number, num
 }
 
 /** A paragraph break in the middle of a sentence: no full stop, colon or comma before it, "(a)" or a small letter after. */
-const RUNS_ON = /[\p{L}\d]\s*\n\n(?:\(a\)\s|\p{Ll}{2})/u;
+/** "... interest thereon at" / "1.5 percent per month": the figure looked like a clause number. */
+const BROKEN_AT_FIGURE = /\b(?:at|of|by|to|than|within|for|exceed|and|or)\s*\n\n\d[\d.,]*\s*(?:%|per\s?cent|days|months|years)/;
+const RUNS_ON = /[\p{L}\d]\s*\n\n(?:\(a\)\s|\p{Ll}{2})|\b(?:at|of|by|to|than|within|for|exceed|and|or)\s*\n\n\d[\d.,]*\s*(?:%|per\s?cent|days|months|years)/u;
 const NUMBERING = /^\W*(?:(?:section|clause|article|schedule|exhibit|annex|appendix)\s+)?(?:\d{1,3}(?:\.\d{1,3})*[.)]?|\([a-z\d]{1,3}\)|[A-Z][.)])\s+/i;
 /** A short numbered clause can be set like a heading: "2.1 Initial Term: 12 months", "4.2 No refund is given." */
 function saysSomething(title: string): boolean {
@@ -171,7 +178,7 @@ export function* piecesOf(pages: readonly Page[]): Generator<Piece> {
     for (const block of page.blocks) {
       const last = blocks[blocks.length - 1];
       // "... equal to the lesser of" / "(a) the increase in the index": one sentence set as two paragraphs.
-      if (last !== undefined && last.kind !== "heading" && last.kind !== "table" && block.kind !== "heading" && block.kind !== "table" && RUNS_ON.test(page.text.slice(last.start, block.start + 8))) blocks[blocks.length - 1] = { ...last, end: block.end, lines: [...last.lines, ...block.lines] };
+      if (last !== undefined && last.kind !== "heading" && last.kind !== "table" && block.kind !== "table" && (block.kind !== "heading" ? RUNS_ON : BROKEN_AT_FIGURE).test(page.text.slice(last.start, block.start + 20))) blocks[blocks.length - 1] = { ...last, end: block.end, lines: [...last.lines, ...block.lines] };
       else blocks.push(block);
     }
     for (const block of blocks) {
@@ -250,8 +257,10 @@ export function reviewTerms(doc: Pick<DocumentJson, "pages" | "date_order">, cov
   const toRead = new Set(statements.filter((s, i) => sectionSwap(s.text, after[i])?.read === true).map((s) => s.piece));
   const relations = pieces.map((): Relation[] => []);
   statements.forEach((s, i) => { const kind = kinds[i] ?? null; if (kind !== null) relations[s.piece]?.push(kind); });
+  let before: Place | undefined;
   for (const [i, { kind, ...sentence }] of pieces.entries()) {
-    const place = kind === "sentence" ? reviewOne(sentence, relations[i] ?? [], toRead.has(i), doc.date_order, covered, labels, out) : kind;
+    const place = kind === "sentence" ? reviewOne(sentence, relations[i] ?? [], toRead.has(i), doc.date_order, covered, labels, out, before) : kind;
+    before = place;
     if (kind === "sentence") out.sentences += 1;
     out.accounting[place] += 1;
   }
@@ -262,13 +271,13 @@ export function reviewTerms(doc: Pick<DocumentJson, "pages" | "date_order">, cov
 const statementsOf = (text: string): string[] => text.split(/;\s+(?!\(?[a-z\d]{1,3}\)\s)/);
 
 /** Put one sentence on its list, or say which field or table already holds it. */
-function reviewOne(sentence: Sentence, kinds: readonly Relation[], readSection: boolean, order: DateOrder | undefined, covered: readonly { page: number; start: number; end: number }[], labels: ReadonlySet<string>, out: TermReview): Place {
+function reviewOne(sentence: Sentence, kinds: readonly Relation[], readSection: boolean, order: DateOrder | undefined, covered: readonly { page: number; start: number; end: number }[], labels: ReadonlySet<string>, out: TermReview, before?: Place): Place {
   const { special, ...hit } = sentence;
   const figures = figuresIn(hit.text, order);
   if (figures.length > 0) hit.figures = figures;
   // A sentence is shown whole; a rule may fit it whole or one of the statements a semicolon parts ("...; this ends OF-9").
   const parts = [hit.text, ...statementsOf(hit.text).filter((p) => p !== hit.text)];
-  const rules = RULES.filter((r) => parts.some((t) => r.all.every((re) => re.test(t)) && r.none?.test(t) !== true));
+  const rules = RULES.filter((r) => parts.some((t) => r.all.every((re) => re.test(t)) && r.none?.test(t) !== true)).filter((r, i, all) => all.findIndex((o) => o.term === r.term) === i);
   for (const r of rules) out.known.push({ term: r.term, affects: r.affects, ...hit, ask: r.ask });
   const relations = new Set(kinds);
   if (relations.size > 1) relations.delete("relation_unclear");
@@ -277,15 +286,15 @@ function reviewOne(sentence: Sentence, kinds: readonly Relation[], readSection: 
   if (party) out.known.push({ term: "change_of_party", affects: ["arr", "billing", "renewal", "operations"], ...hit, ask: "Who is the customer from now on, from what date, and who owes what was invoiced before? Change the account, do not book a new deal." });
   if (rules.length > 0 || relations.size > 0 || party) return "known";
   const may = COMMERCIAL.filter(([, re]) => re.test(hit.text)).map(([name]) => name);
-  const obliges = OBLIGES.test(hit.text);
+  const obliges = OBLIGES.test(withoutMay(hit.text));
   const restricts = RESTRICTS.test(hit.text);
   const label = LABEL_LINE.test(hit.text);
   const known = covered.some((c) => c.page === hit.page && c.start < hit.end && hit.start < c.end);
   if (!special && !restricts) {
     if (known && !obliges && hit.text.length < 80) return "field";
     // "Subscription Start Date: April 1, 2026", already a field.
-    if (known && /^[^.:|]{2,60}:\s*\S+(?:\s+\S+){0,3}$/.test(hit.text) && !OBLIGES.test(hit.text.split(":")[1] ?? "")) return "field";
-    if (label && figures.length > 0 && labels.has(plainLabel(hit.text)) && !OBLIGES.test(hit.text.split(":")[1] ?? "")) return "field";
+    if (known && /^[^.:|]{2,60}:\s*\S+(?:\s+\S+){0,3}$/.test(hit.text) && !OBLIGES.test(withoutMay(hit.text.split(":")[1] ?? ""))) return "field";
+    if (label && figures.length > 0 && labels.has(plainLabel(hit.text)) && !OBLIGES.test(withoutMay(hit.text.split(":")[1] ?? ""))) return "field";
     // A price table's own rows ("Platform | 50 | $48,000.00"): short cells and no wording that changes anything.
     if (!obliges && hit.text.includes(" | ") && hit.text.split(" | ").every((cell) => cell.trim().split(/\s+/).length <= 6)) return "table_row";
   }
@@ -294,8 +303,10 @@ function reviewOne(sentence: Sentence, kinds: readonly Relation[], readSection: 
   const money = findMoney(value).length + findPercent(value).length + findDuration(value).length + findDays(value).length > 0;
   // "Mid-year step: quantity moves to 40 machines on 1 May": a label with a whole statement after it.
   const states = (value.match(/\b[a-z]{2,}\b/g) ?? []).length >= 4;
-  const commercial = label && !states ? money || COMMERCIAL.some(([, re]) => re.test(value)) : may.length > 0 || figures.length > 0 || counts(hit.text, order);
-  if (!special && !restricts && !commercial) {
+  const commercial = label && !states ? money || COMMERCIAL.some(([, re]) => re.test(value)) || (/\d/.test(value) && /\b(?:quantit(?:y|ies)|committed|contracted|number\s+of)\b/i.test(hit.text.split(":")[0] ?? "")) : may.length > 0 || figures.length > 0 || counts(hit.text, order);
+  // "The increases may lapse. They end if ...": the sentence goes on about the listed one before it, and adds a condition.
+  const goesOn = before === "known" || before === "unclassified" ? /^(?:They|These|Those|It|This|Such)\s+(?:\w+\s+){1,12}?(?:if|unless|once|until|as\s+soon\s+as)\b/.test(hit.text.replace(NUMBERING, "")) : false;
+  if (!special && !restricts && !commercial && !goesOn) {
     out.other.push(hit);
     return "other";
   }

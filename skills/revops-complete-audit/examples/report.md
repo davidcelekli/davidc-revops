@@ -11,6 +11,32 @@ Every finding cites the wiki page it comes from. Brackets after a statement give
 - First 30 days: **#1 Stale pipeline left open**, `references/wiki/failure-modes/stale-pipeline.md`.
 - First 30 days: **#8 Discounting before value is agreed**, `references/wiki/failure-modes/early-discounting.md`.
 
+## Before anyone acts: what is still to be settled
+
+This report says what is wrong and in what order to look at it. It can't settle the following.
+
+- **Who answers for each action.** The owners are roles from the wiki, not people in this company; 13 of 13 name more than one role. For every action name one person, the first deliverable and the date it is due.
+- **What it is worth and by when.** The order comes from severity and effort only. It doesn't know the money, the customers or the deadline behind a finding, so #8 (medium severity) starts in the first 30 days while #2, #4, #5, #6, #7, #9, #13 (high) wait. Put a figure and the next deadline (a renewal, a quarter end, an audit) beside each, and move up what can't wait.
+- **How you will know it worked.** 14 metrics prove the fixes. Each still needs today's value, who or what it counts, a target and a check date, written down before anything changes.
+- **How much it rests on.** 15 of 282 planned questions were answered, and 11 of 13 findings rest on a single answer (#1, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13). Ask a second person, or check the records, before spending money on one of those.
+- **Whether it applies here.** The wiki describes #5 for another kind of company. Confirm the fix fits this one.
+
+| # | Finding | Starts | Owner as the wiki has it | To prove it, baseline | Rests on |
+|---|---|---|---|---|---|
+| 1 | Stale pipeline left open | Days 1-30 | RevOps and sales managers | Close-date push rate | 1 answer |
+| 2 | Stages describe seller activity, not buyer progress | Days 31-60 | RevOps with sales leadership | Opportunity stage conversion | 2 answers |
+| 3 | Stage requirements that aren't enforced | Days 31-60 | RevOps, with the CRM administrator | Stage field completeness | 2 answers |
+| 4 | Forecast by gut, with no category rules | Days 31-60 | RevOps with sales leadership | Forecast accuracy | 1 answer |
+| 5 | Manual provisioning after close | Days 31-60 | RevOps for the data and integration; the product or delivery team for the set-up | Time to provision, Won without provisioning | 1 answer |
+| 6 | Unclear discount authority | Days 31-60 | the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job; in one operator's chain the sales VP held the final say | Average discount by band | 1 answer |
+| 7 | Booked deal differs from the contract | Days 31-60 | RevOps for the sync and rules; finance or order management for the check | Booking accuracy | 1 answer |
+| 8 | Discounting before value is agreed | Days 1-30 | sales leadership with the Deal desk; RevOps sets the field rules | Opportunity win rate | 1 answer |
+| 9 | Renewals worked late, through new-business stages | Days 31-60 | RevOps with customer success | Renewal opportunity lead time | 1 answer |
+| 10 | Health score never tested against churn | Days 31-60 | CS operations or RevOps, with the CS leader signing off weight changes | Health score churn lift | 1 answer |
+| 11 | Marketing measured on lead volume | Days 31-60 | the head of marketing and the CRO, with RevOps defining the measures | Sourced pipeline share | 1 answer |
+| 12 | RevOps run as a ticket queue | Days 31-60 | the RevOps leader, with the executive they report to | Forecast accuracy, Metric definition coverage | 1 answer |
+| 13 | Self-serve and sales run as separate funnels | Days 61-90 | RevOps, with product and data teams | PQA conversion to opportunity | 1 answer |
+
 ## Maturity by stage
 
 | Stage | Areas scored | Mean level | Lowest | Findings | Not scored |
@@ -284,7 +310,7 @@ Pack default: effort sets the starting window (S in 30 days, M in 60, L in 90), 
 
 ### Days 1-30
 
-- Take a baseline of the signal metrics before changing anything: Close-date push rate, Commit slip rate, Opportunity stage conversion, Stage field completeness, Forecast category conversion, Time to provision, Won without provisioning, Average discount by band, Non-standard deal share, Booking accuracy, Renewal opportunity lead time, Health score churn lift, MQL acceptance rate, SLA compliance rate, PQA conversion to opportunity.
+- Take a baseline of the signal metrics and of the metrics that prove each fix, before changing anything: Close-date push rate, Commit slip rate, Opportunity stage conversion, Stage field completeness, Forecast category conversion, Time to provision, Won without provisioning, Average discount by band, Non-standard deal share, Booking accuracy, Renewal opportunity lead time, Health score churn lift, MQL acceptance rate, SLA compliance rate, PQA conversion to opportunity, Forecast accuracy, Opportunity win rate, Sourced pipeline share, Metric definition coverage.
 - **#1 Stale pipeline left open.** Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor] Owner: RevOps and sales managers. Done when: Close-date push rate moves as the page says. (`references/wiki/failure-modes/stale-pipeline.md`)
 - **#8 Discounting before value is agreed.** Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor] Owner: sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules. Done when: Opportunity win rate moves as the page says. (`references/wiki/failure-modes/early-discounting.md`)
 

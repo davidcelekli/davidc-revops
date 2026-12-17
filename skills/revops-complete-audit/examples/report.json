@@ -2419,7 +2419,7 @@
    "window": "Days 1-30",
    "steps": [
     {
-     "action": "Take a baseline of the signal metrics before changing anything",
+     "action": "Take a baseline of the signal metrics and of the metrics that prove each fix, before changing anything",
      "metrics": [
       {
        "path": "references/wiki/metrics/close-date-push-rate.md",
@@ -2480,6 +2480,22 @@
       {
        "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
        "title": "PQA conversion to opportunity"
+      },
+      {
+       "path": "references/wiki/metrics/forecast-accuracy.md",
+       "title": "Forecast accuracy"
+      },
+      {
+       "path": "references/wiki/metrics/opportunity-win-rate.md",
+       "title": "Opportunity win rate"
+      },
+      {
+       "path": "references/wiki/metrics/sourced-pipeline-share.md",
+       "title": "Sourced pipeline share"
+      },
+      {
+       "path": "references/wiki/metrics/metric-definition-coverage.md",
+       "title": "Metric definition coverage"
       }
      ]
     },
@@ -2714,5 +2730,234 @@
  ],
  "warnings": [],
  "ranking_rule": "pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1); ties broken by downstream failures caused, then times heard, then page path",
- "missing_pages": []
+ "missing_pages": [],
+ "to_settle": {
+  "actions": [
+   {
+    "rank": 1,
+    "finding": "Stale pipeline left open",
+    "window": "Days 1-30",
+    "owner": "RevOps and sales managers.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Close-date push rate"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 2,
+    "finding": "Stages describe seller activity, not buyer progress",
+    "window": "Days 31-60",
+    "owner": "RevOps with sales leadership.",
+    "shared_owner": true,
+    "answers": 2,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Opportunity stage conversion"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 3,
+    "finding": "Stage requirements that aren't enforced",
+    "window": "Days 31-60",
+    "owner": "RevOps, with the CRM administrator.",
+    "shared_owner": true,
+    "answers": 2,
+    "severity": "medium",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Stage field completeness"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 4,
+    "finding": "Forecast by gut, with no category rules",
+    "window": "Days 31-60",
+    "owner": "RevOps with sales leadership.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Forecast accuracy"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 5,
+    "finding": "Manual provisioning after close",
+    "window": "Days 31-60",
+    "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Time to provision",
+     "Won without provisioning"
+    ],
+    "other_kind_of_company": true
+   },
+   {
+    "rank": 6,
+    "finding": "Unclear discount authority",
+    "window": "Days 31-60",
+    "owner": "the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Average discount by band"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 7,
+    "finding": "Booked deal differs from the contract",
+    "window": "Days 31-60",
+    "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Booking accuracy"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 8,
+    "finding": "Discounting before value is agreed",
+    "window": "Days 1-30",
+    "owner": "sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "medium",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Opportunity win rate"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 9,
+    "finding": "Renewals worked late, through new-business stages",
+    "window": "Days 31-60",
+    "owner": "RevOps with customer success.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Renewal opportunity lead time"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 10,
+    "finding": "Health score never tested against churn",
+    "window": "Days 31-60",
+    "owner": "CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "medium",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Health score churn lift"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 11,
+    "finding": "Marketing measured on lead volume",
+    "window": "Days 31-60",
+    "owner": "the head of marketing and the CRO, with RevOps defining the measures.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "medium",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Sourced pipeline share"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 12,
+    "finding": "RevOps run as a ticket queue",
+    "window": "Days 31-60",
+    "owner": "the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "medium",
+    "data_rows": 0,
+    "proof_metrics": [
+     "Forecast accuracy",
+     "Metric definition coverage"
+    ],
+    "other_kind_of_company": false
+   },
+   {
+    "rank": 13,
+    "finding": "Self-serve and sales run as separate funnels",
+    "window": "Days 61-90",
+    "owner": "RevOps, with product and data teams.",
+    "shared_owner": true,
+    "answers": 1,
+    "severity": "high",
+    "data_rows": 0,
+    "proof_metrics": [
+     "PQA conversion to opportunity"
+    ],
+    "other_kind_of_company": false
+   }
+  ],
+  "waiting_high": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   13
+  ],
+  "earlier_lower": [
+   8
+  ],
+  "proof_metrics": [
+   "Close-date push rate",
+   "Opportunity stage conversion",
+   "Stage field completeness",
+   "Forecast accuracy",
+   "Time to provision",
+   "Won without provisioning",
+   "Average discount by band",
+   "Booking accuracy",
+   "Opportunity win rate",
+   "Renewal opportunity lead time",
+   "Health score churn lift",
+   "Sourced pipeline share",
+   "Metric definition coverage",
+   "PQA conversion to opportunity"
+  ],
+  "single_answer": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ }
 }

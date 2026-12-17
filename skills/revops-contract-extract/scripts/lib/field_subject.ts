@@ -73,6 +73,9 @@ function firstStart(pattern: RegExp, text: string): number {
 /** The clause opens with something beside the subscription: its delivery, its invoices, an extra. */
 const BESIDE = /^\W*(?:(?:the|any|all|first|this|these|such|each|our|your|its|of)\s+)*(?:[\w-]+\s+)?(?:deliver(?:y|ies)|training|onboarding|installation|invoices?|payments?|credits?|overages?|excess(?:\s+usage)?|travel|expenses|hardware|maintenance|warrant(?:y|ies)|price\s+lists?)\b/i;
 
+const RANGE_AFTER = /^\s*(?:through|to|until|till|up\s+to|[-\u2013\u2014])\s*(?:and\s+including\s+)?(?:\d{1,4}\b|(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b)/i;
+const OWN_PERIOD = /^\W*(?:\d[\d.]*\s+)?(?:the\s+)?(?:(?:initial|service|subscription|contract|licen[cs]e|agreement|order)\s+)?(?:term|period)\s*(?::|from|is|runs)?\s*$/i;
+
 /** Where the value stands: the sentence around it, and what names it from outside (a row label, a column heading, a title). */
 export interface Place { before: string; after: string; /** Nearest first. */ names: string[]; table: boolean }
 
@@ -130,6 +133,13 @@ export function notAbout(spec: FieldSpec, place: Place): string | undefined {
   if (spec.name === "start_date" && /\b(?:from|on\s+and\s+from|starting|beginning)\s+(?:the\s+)?$/i.test(before)) return subject.never !== undefined && clause.search(subject.never) >= 0 ? other("offer") : undefined;
   if (spec.name === "end_date" && /\b(?:to|until|till|through|ending(?:\s+on)?)\s+(?:the\s+)?(?:and\s+including\s+)?$/i.test(before) ) return subject.never !== undefined && clause.search(subject.never) >= 0 ? other("offer") : undefined;
   const near = after.split(/[;]|,\s+(?:but|whereas|while|and)\b/)[0] ?? "";
+  // "Service period 1 May 2025 through 30 April 2027": the first date starts the contract's own period and the second ends it.
+  if ((spec.name === "start_date" || spec.name === "end_date") && RANGE_AFTER.test(near)) {
+    if (spec.name === "end_date") return other("the first date of a range");
+    if (OWN_PERIOD.test(clause)) return undefined;
+  }
+  // "The share is increased to 12 percent": raised to it, not by it.
+  if (spec.name === "price_escalator" && /\b(?:increased?|raised?|rises?|lifted)\s+to\s+(?:an?\s+)?$/i.test(before)) return other("to");
   if (spec.name === "term_length" && /^\s*(?:after|following|from)\s+(?:the\s+|its\s+|any\s+)?(?:terminat\w+|expir\w+|disclosure|delivery|end\b)/i.test(near)) return other("after");
   if (spec.name === "customer_name") {
     const role = /^[^.;]{0,80}?\(\s*(?:hereinafter\s+)?(?:referred\s+to\s+as\s+)?(?:the\s+|an?\s+)?["“”']?\s*(\w+)/i.exec(near)?.[1];

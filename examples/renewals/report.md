@@ -245,7 +245,7 @@ Limits: a login is not adoption: depth is only as good as the action that counts
 
 ### Contact only at renewal
 
-Not assessed: needs --activity (customer meetings: account, date, type).
+Not assessed: needs a customer activity file (customer meetings: account, date, type).
 
 ### Churn reasons
 

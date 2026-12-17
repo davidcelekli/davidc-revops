@@ -1,4 +1,5 @@
 import type { BillingTerms, PriceLine, Product, Quote, QuoteLine, Rule, Section, ServiceRow, Signatory } from "./types.ts";
+import { PRICING_COLUMNS } from "./types.ts";
 import type { Priced } from "./engine.ts";
 import { expandPackage, monthsOf } from "./engine.ts";
 import { formatQuantity, parseDecimal, TOTAL_DIGITS } from "./money.ts";
@@ -317,7 +318,7 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
   }
   if (!placed && quote.years.length > 0) {
     const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");
-    const tables: Section[] = quote.years.map((year, index) => ({ kind: "pricing", key: year.key, ...(index === 0 ? { title: "Services and pricing" } : {}), period: neutralise(yearPeriod(quote, year, index)), currency: quote.currency, columns: ["sku", "description", "quantity", "unit_price", "discount", "total"], items: [], show_list_total: true, show_discount_total: true }));
+    const tables: Section[] = quote.years.map((year, index) => ({ kind: "pricing", key: year.key, ...(index === 0 ? { title: "Services and pricing" } : {}), period: neutralise(yearPeriod(quote, year, index)), currency: quote.currency, columns: [...PRICING_COLUMNS], items: [], show_list_total: true, show_discount_total: true }));
     out.splice(at < 0 ? out.length : at, 0, ...tables);
   }
   // More than one contract year: each year's net and what they come to, right after the last year's prices. A reader who

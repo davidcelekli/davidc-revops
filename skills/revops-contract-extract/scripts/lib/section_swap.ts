@@ -19,6 +19,8 @@ const THING_INSIDE = /\b(?:sentences?|paragraphs?|lines?|words?|phrases?|figures
 const ALL_OF_IT = /\b(?:text|whole|entirety|contents?|wording|provisions|all)\s+of\s+(?:the\s+)?$/i;
 const LIST_INSIDE = /\b(?:(?:price|pricing|fee|rate|product|order|quantity)s?\s+(?:table|list|schedule|grid)|(?:table|list|schedule)\s+of\s+(?:products|prices|fees|rates|services|quantities))\s+(?:in|of|under|at)\s+(?:the\s+)?$/i;
 
+const LIST_WORD = /\b(?:(?:price|pricing|fee|rate|product|order|quantity)s?\s+(?:table|list|schedule|grid)|(?:table|list|schedule)\s+of\s+(?:products|prices|fees|rates|services|quantities))\b/i;
+
 const KIND_OF = String.raw`(?:(?:the|your|our|and|annual|monthly|quarterly|yearly|total|contract|subscription|licen[cs]ed?|licen[cs]es?|software|platform|products?|services?|hardware|equipment|users?|seats?|units?|net|agreed|applicable|initial|recurring|one-?time|implementation|professional|cloud|saas|order(?:ed)?|purchased|customer['’]?s?|client['’]?s?|list|usage|commercial)\s+)*`;
 const SOLD_THING = String.raw`(?:fees?|pric(?:es?|ing)|charges|rates|products?|goods|quantit(?:y|ies)|subscriptions?|line\s+items?|items|bill\s+of\s+materials|order(?:ed)?\s+(?:details?|summary|items?|lines?|products?|services?)|(?:products?|services?|subscriptions?|licen[cs]es?|items?|goods|modules?)\s+(?:ordered|purchased|sold|and\s+quantit(?:y|ies)|details?|summary)|what\s+(?:you|the\s+customer)\s+(?:buys?|bought|ordered|(?:is|are)\s+buying|pays?|gets?)|what\s+(?:it|this)\s+costs|(?:your|the)\s+order|licen[cs]es|modules|seats|contract\s+(?:value|price|sum)|consideration)`;
 const SOLD_NAME = new RegExp(String.raw`^${KIND_OF}${SOLD_THING}(?:\s+(?:table|list|schedule|summary|details?|section|ordered|purchased))?$`, "i");
@@ -72,6 +74,11 @@ export function listsWhatWasSold(text: string): boolean {
   });
 }
 
+/** "The substitution of the wording below for that now standing in Section 2": old text goes, new text comes. */
+const FOR_THAT_IN = /\bsubstitut\w*\s+(?:of\s+)?([^.;]{1,120}?)\s+for\s+(?:that|those|the\s+(?:present\s+|existing\s+|current\s+)?(?:words?|wording|text|provisions?|language|one))\s+(?:[\w-]+\s+){0,3}?(?:in|of|at|under)\s+(?:the\s+)?$/i;
+/** "By the replacement of Article 6 with ...", "by exchanging the present text of Section 8 for ...". */
+const NOUN_FORM = /\b(?:(?:replacement|deletion|exchange|substitution)\s+of|exchang(?:e|es|ing))\s+(?:the\s+)?(?:(?:existing|current|original|old|present|whole|entire)\s+)?(?:(?:text|wording|contents?)\s+of\s+)?(?:the\s+)?$/i;
+
 /** `after`: the text that follows the sentence in the same document, as far as it can be the new section (`newTextAfter`). */
 export function sectionSwap(raw: string, after = ""): SectionSwap | null {
   // A sentence of thousands of words is a broken layout: its first part is read, so the time stays in proportion.
@@ -82,11 +89,14 @@ export function sectionSwap(raw: string, after = ""): SectionSwap | null {
     const tail = text.slice(m.index);
     if (/\bthis\s+$/i.test(before) || /^\S+\s+(?:headings?|titles?|numbers?|numbering|references?)\b/i.test(tail)) continue;
     // "Section 4 is deleted and replaced", or "replaces Section 4", "delete Section 4 and replace it".
-    const active = /\b(?:replac(?:e|es|ing)|delet(?:e|es|ing)|supersed(?:e|es|ing)|substituted\s+for|in\s+(?:the\s+)?place\s+of|instead\s+of)\s+(?:the\s+)?(?:(?:existing|current|original|old|whole\s+of|entire)\s+)?(?:the\s+)?(?:(?!(?:under|in|of|from|at|for|to)\s)[\w’'&-]+\s+){0,3}$/i.test(before);
+    const swapped = FOR_THAT_IN.exec(before);
+    if (swapped !== null && LIST_WORD.test(swapped[1] ?? "") && !NOT_DONE.test(before)) return { kind: "replaces_part", read: false };
+    const noun = swapped !== null || NOUN_FORM.test(before);
+    const active = noun || /\b(?:replac(?:e|es|ing)|delet(?:e|es|ing)|supersed(?:e|es|ing)|substituted\s+for|in\s+(?:the\s+)?place\s+of|instead\s+of)\s+(?:the\s+)?(?:(?:existing|current|original|old|whole\s+of|entire)\s+)?(?:the\s+)?(?:(?!(?:under|in|of|from|at|for|to)\s)[\w’'&-]+\s+){0,3}$/i.test(before);
     // The verb is outside the name: "(What You Get)" says nothing about the section.
     const verb = active ? undefined : GONE.exec(tail.replace(/\([^()]*\)|["“][^"“”]*["”]/g, (q) => "_".repeat(q.length)));
     if (!active && (verb === null || verb === undefined || /[.;]\s/.test(tail.slice(0, verb.index).replace(/\bno\.\s/gi, " ")))) continue;
-    const head = active ? (/^[^.;]*?(?=\s+(?:and|with|by|shall|is|are|as|in\s+its)\s+(?:replac|substitut|the\s+following|the\s+text|be\b|hereby|entirety|set|follows)|[.;:]\s|[.;:]?$)/i.exec(tail)?.[0] ?? tail) : tail.slice(0, verb?.index);
+    const head = noun ? (/^[^,.;:]*?(?=\s+(?:and|with|by|for)\s|[,.;:]\s|[,.;:]?$)/i.exec(tail)?.[0] ?? tail) : active ? (/^[^.;]*?(?=\s+(?:and|with|by|shall|is|are|as|in\s+its)\s+(?:replac|substitut|the\s+following|the\s+text|be\b|hereby|entirety|set|follows)|[.;:]\s|[.;:]?$)/i.exec(tail)?.[0] ?? tail) : tail.slice(0, verb?.index);
     if (NOT_DONE.test(`${before} ${head}`.replace(/\bMay\s+(?=\d)|(?<=\d\s|\d(?:st|nd|rd|th)\s|\bof\s)May\b/g, " ")) || !(active || NEW_ONE.test(text))) continue;
     if (!active && INSIDE.test(before) && !ALL_OF_IT.test(before)) {
       // The whole price table of a section is the list itself; a sentence or a figure in it is wording changed in place.

@@ -680,7 +680,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
         xtype, xinfo = _detect_x([r.get(xcol) for r in raw])
         xdates, dates = tables.read_dates([r.get(xcol) for r in raw], w["data"], xcol)
         if dates["note"] and t not in ("hbar", "column", "stacked_column", "grouped_bar", "waterfall"):
-            model["notes"].append(dates["note"] + (" The axis shows the labels as written." if xtype != "time" else ""))
+            model["notes"].append(tables.plain_dates(dates["note"]) + (" The axis shows the labels as written." if xtype != "time" else ""))
         if t in ("hbar", "column", "stacked_column", "grouped_bar", "waterfall") and xtype == "time":
             xtype = "category"  # bars over dates read as categories; keep the label as written
             xinfo = {}
@@ -1383,6 +1383,17 @@ def widget_html(w, row0, level):
     return "\n".join(h)
 
 
+BADGES = (   # the bracketed word beside a target, explained once on the page when it is used
+    ("your targets", "comes from your own target figures"), ("your policy", "comes from the policy you gave"),
+    ("your history", "comes from your own past results"), ("your plan", "comes from your plan"),
+    ("pack default", "is a starting value this page uses because you gave none: replace it with your own"))
+
+
+def badge_note(body):
+    used = [f"[{name}] {what}" for name, what in BADGES if f"[{name}]" in body]
+    return f'<p class="page-note">What the brackets mean: {esc("; ".join(used))}.</p>' if used else ""
+
+
 def render_html(page, theme):
     css = theme_css(theme) + read_asset(CSS_FILE)
     js = read_asset(JS_FILE)
@@ -1416,6 +1427,7 @@ def render_html(page, theme):
     h.append('<form class="filters" hidden aria-label="Filters" onsubmit="return false"></form>')
     h.append('<p class="filter-status" hidden role="status" aria-live="polite"></p>')
     h.append('<main id="grid">')
+    below = len(h)         # the badges are explained under the tiles that carry them
     by_id = {w["id"]: w for w in widgets}
     if page.get("sections"):
         kpis = [w for w in widgets if w["type"] == "kpi"]
@@ -1423,6 +1435,7 @@ def render_html(page, theme):
             h.append('<div class="grid kpi-row">')
             h += [widget_html(w, kpis[0]["pos"]["row"], "h2") for w in kpis]
             h.append("</div>")
+            below = len(h)
         for sec in page["sections"]:
             ws = sorted((by_id[x] for x in sec["widgets"]), key=lambda w: (w["pos"]["row"], w["pos"]["col"]))
             row0 = min(w["pos"]["row"] for w in ws)
@@ -1444,7 +1457,8 @@ def render_html(page, theme):
         h += [widget_html(w, 0, "h2") for w in widgets]
         h.append("</div>")
     h.append("</main>")
-    h.append('<footer class="foot"><p>Built with the revops-dashboards skill. Charts drawn with d3 v7.9.0 (ISC licence); '
+    h.insert(below, badge_note("".join(h)))
+    h.append('<footer class="foot"><p>Charts drawn with d3 v7.9.0 (ISC licence); '
              'grid after Redash (BSD-2-Clause).</p><noscript><p>JavaScript is off, so this page shows the tables '
              'and takeaways without charts or filters.</p></noscript></footer>')
     h.append('<div class="tip" role="tooltip" hidden></div>')

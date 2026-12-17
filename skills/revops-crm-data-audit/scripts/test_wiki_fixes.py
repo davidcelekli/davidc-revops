@@ -291,7 +291,7 @@ class ProductLedSignupsAreABacklog(unittest.TestCase):
         self.assertEqual(flagged(run([opp(1)], account=self.ACCS, contact=cons), "orphan"), ["K1"])   # sales-led
         a = run([opp(1)], cfg(motion="plg"), account=self.ACCS, contact=cons)
         self.assertEqual(flagged(a, "orphan"), [])
-        self.assertEqual(a.motion, ("plg", "set in the config"))
+        self.assertEqual(a.motion, ("plg", "as you set it"))
 
     def test_sales_led_contact_without_account_is_still_an_orphan(self):
         cons = rows("contact", *self.signups(1),

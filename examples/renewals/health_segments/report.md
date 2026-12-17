@@ -20,7 +20,7 @@ Accounts in a segment are scored with that segment's own matrix and bands (By se
 
 Score from the health matrix, fitted to your profile (see the Health matrix section below and health_matrix.md): each signal on 0-100, weighted usage 30 (21.4%), seat_utilisation 25 (17.9%), support 20 (14.3%), nps 15 (10.7%), late_payment 10 (7.1%), champion 20 (14.3%), integrations_live 20 (14.3%) (weights used: start), over the signals each account has. Green 80+, Yellow 60-79, Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went quiet for more than 60 days [pack default].
 
-Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.80 (predicts). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. The pack's back-test of the built-in signals alone: tested: does not separate (renewals_summary.json, health.backtest).
+Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.80 (predicts). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. The pack's back-test of the built-in signals alone: tested: does not separate.
 
 Needing action (18): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); red first, then the largest annual value. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise.
 
@@ -272,7 +272,7 @@ Limits: a login is not adoption: depth is only as good as the action that counts
 
 ### Contact only at renewal
 
-Not assessed: needs --activity (customer meetings: account, date, type).
+Not assessed: needs a customer activity file (customer meetings: account, date, type).
 
 ### Churn reasons
 

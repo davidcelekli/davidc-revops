@@ -8,7 +8,8 @@ CRM: csv. 6 call(s), 6 matched to a record. **22 Update**, **7 Check**, 3 alread
 - **Check**: a person should confirm it before it is written.
 - **No change**: the record already says so.
 - **Held back**: the quote doesn't support the value, or the record is already won or lost, so it isn't recommended.
-- Amounts are shown in the currency the call names. The CRM record's own currency isn't read, so confirm the record is in that currency before an amount is written.
+- Amounts are shown in the currency the call names. The CRM record's own currency isn't stated, so confirm the record is in that currency before an amount is written.
+- An amount with no currency sign: neither the call nor the CRM record states its currency, so confirm which one it is before the amount is written.
 
 ## 01-harbor-pike: Harbor & Pike Logistics
 

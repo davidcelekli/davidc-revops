@@ -1,6 +1,6 @@
 # Quarterly business review: 2026-Q4
 
-Data as of 2026-11-30. Every number in this pack comes from a source file and was recomputed by check_claims.py before the pack was written; the appendix says where each one comes from.
+Data as of 2026-11-30. Every number in this pack comes from a source file and was recomputed from it before the pack was written; the appendix says where each one comes from.
 
 ## Executive summary
 
@@ -84,7 +84,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 <!-- claim-check: stop -->
 ## Where each number comes from
 
-Every number above, where it came from, and the check's verdict. All 83 claims are TRUE. Detail: claim_check.md and claims.json. To check again: `python3 check_claims.py --doc pack.md --claims claims.json --data <folder the source paths start from>`.
+Every number above, where it came from, and the check's verdict. All 83 claims are TRUE. Detail: claim_check.md and claims.json.
 
 | ID | As shown | Source | Verdict |
 |---|---|---|---|
@@ -171,3 +171,7 @@ Every number above, where it came from, and the check's verdict. All 83 claims a
 | audit_issue_types | 23 | examples/data-audit/audit_summary.json: issue_counts (count) | TRUE |
 | rebalance_segments | 2 | examples/territories/territories_summary.json: balance.before (count) where verdict = rebalance | TRUE |
 | territory_segments | 3 | examples/territories/territories_summary.json: balance.before (count) | TRUE |
+
+### For whoever rebuilds this pack
+
+To check it again: `python3 check_claims.py --doc pack.md --claims claims.json --data <folder the source paths start from>`. The situation, recommendations and asks come from commentary.json.

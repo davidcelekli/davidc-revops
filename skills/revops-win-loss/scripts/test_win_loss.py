@@ -209,7 +209,7 @@ class WinRate(Run):
         w = self.s["win_rate"]
         self.assertEqual((w["narrow"], w["broad"], w["used"], w["used_n"]), (0.375, 0.3, "broad", 10))
         self.assertTrue(w["used_small_sample"])
-        self.assertIn("same as revops-pipeline-health-forecast", self.report)
+        self.assertIn("same as the pipeline health forecast review", self.report)
 
     def test_narrow_when_no_decisions_cannot_be_told(self):
         cols = [c for c in COLS if c != "loss_reason"]
@@ -304,6 +304,20 @@ class Quality(Run):
         self.run_wl(many(1, 9, amount="9000") + [deal(20, amount="25000")])
         self.assertNotIn("WL-LRQ-5", self.ids)
         self.assertEqual(self.s["loss_reason_quality"]["large_losses"], 0)
+
+    def test_the_detail_line_is_a_dollar_amount(self):
+        big = [{**d, "currency": "SEK"} for d in many(1, 8, amount="30000")]
+        self.run_wl(big)
+        q = self.s["loss_reason_quality"]
+        self.assertNotIn("WL-LRQ-5", self.ids)
+        self.assertNotIn("large_losses", q)
+        self.assertIn("no line is set for amounts in SEK", q["detail_note"])
+        self.assertIn("a US figure, not converted", self.report)
+        self.run_wl(big, config={"detail_required_above": 20000})       # set by the company: used
+        self.assertIn("WL-LRQ-5", self.ids)
+        self.run_wl([{**d, "currency": "USD"} for d in big])
+        self.assertEqual(self.s["loss_reason_quality"]["detail_line"], 25000)
+        self.assertIn("WL-LRQ-5", self.ids)
 
     def test_stage_fit(self):
         opps = [deal(1, reason="Price"), deal(2, reason="No budget"), deal(3, reason="Price"),
@@ -531,6 +545,30 @@ class Names(Run):
         with open(os.path.join(self.out, "prep.json"), encoding="utf-8") as fh:
             prep = json.load(fh)
         self.assertTrue(any("'Acquired'" in t for t in prep["to_confirm"]))
+
+
+class CardWords(unittest.TestCase):
+    def go(self, trend, updated="2026-01-01", owner="Pat", review="", **n):
+        row = {"key": "orlo", "competitor": "Orlo", "trend": trend, "deals_recent": 9, "earlier_rate": .5, "recent_rate": .0,
+               "trend_p": .4, "earlier_n": 4, "recent_n": 3, **n}
+        found = []
+        out = wl.battlecards([{"competitor": "Orlo", "updated": updated, "owner": owner, "next_review": review}],
+                             {"rows": [row], "recent_quarters": ["2026-Q3"]}, wl.config({}), wl.dt.date(2026, 12, 1), found, [])
+        return row["battlecard_status"], out["unowned_or_old_why"].get("Orlo"), " ".join(f["finding"] for f in found)
+
+    def test_an_untested_fall_is_never_called_not_falling(self):
+        self.assertEqual(self.go("not tested: too few")[0],
+                         "card old; too few deals to call it falling or steady (earlier n=4, recent n=3)")
+        self.assertIn("rate lower, within chance", self.go("lower, not significant")[0])
+        self.assertEqual(self.go("steady or up")[0], "card old; rate not falling")
+
+    def test_a_listed_card_says_which_of_the_three_applies(self):
+        self.assertEqual(self.go("steady or up", "2026-11-01", "")[:2], ("card recent; no owner", "no owner"))
+        status, why, said = self.go("steady or up", "2026-11-01", "Pat", "2026-11-15")
+        self.assertEqual((status, why), ("card recent; review was due 2026-11-15", "review was due 2026-11-15"))
+        self.assertIn("Orlo (review was due 2026-11-15)", said)
+        self.assertEqual(self.go("steady or up", "2026-01-01")[1], "updated 334 days ago, over the 180-day limit")
+        self.assertEqual(self.go("steady or up", "2026-11-01")[:2], ("current", None))      # near miss: nothing wrong with it
 
 
 class ContentUse(Run):

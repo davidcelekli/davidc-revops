@@ -725,6 +725,11 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
       ctx.notes.add(`a match on page ${page.n} was dropped: its clause is about something else`);
       return false;
     }
+    // "The share is increased to 12 percent": a new figure, not a rise by that much every year.
+    if (spec.sentence === "increase" && /\b(?:increased?|raised?|rises?|lifted)\s+to\s+(?:an?\s+)?$/i.test(page.text.slice(from, c.end).replace(/\s*(?:\([^)]*\)|\d[\d.,]*)\s*(?:%|per\s?cent)?\s*$/i, " "))) {
+      ctx.notes.add(`a match on page ${page.n} was dropped: the figure is raised to it, not by it`);
+      return false;
+    }
     if (!excludedByContext(page, spec, c)) return true;
     ctx.notes.add(`a match on page ${page.n} was dropped: its sentence mentions ${[...(spec.exclude_context ?? []), ...(spec.exclude_unless?.words ?? [])].join(", ")}`);
     return false;

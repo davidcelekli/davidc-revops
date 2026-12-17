@@ -353,7 +353,7 @@ The score fitted to the business, laid out as the wiki's customer health score s
   [pack default] and is scaled by percentile among accounts on the same date. Scales: *share* reads 0-1 or 0-100;
   *trend* is this value against the one 20-45 days earlier, capped at 100; *percentile* = 100 x (accounts on the same
   date with a lower value + half of the other accounts with the same value) / (accounts on that date - 1), so the lowest
-  is 0, the top is 100, ties share the middle of their places and a lone account is 50; 1 decimal; *score* reads 0-100 or green/yellow/red. "Lower is healthier" flips the scale.
+  is 0, the top is 100, ties share the middle of their places and a lone account is 50 (shown to 1 decimal; ranked and scored unrounded, so rounding never makes a tie); *score* reads 0-100 or green/yellow/red. "Lower is healthier" flips the scale.
 - **Flags:** *mismatch* (a scored signal that doesn't fit the profile: left out when a stated dimension rules it out,
   unless the profile weights it; only flagged when the dimension was detected); *missing* (a signal the profile
   calls for is not in the data); *predicts nothing* and *wrong direction* (from the calibration); *notes* (logins

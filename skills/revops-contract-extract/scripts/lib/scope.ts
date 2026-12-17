@@ -52,16 +52,18 @@ const YEAR_BEFORE = /\b(?:previous|prior|preceding|last|earlier|past)\s+(?:contr
  * The whole clause is about something else, or takes the value back: "confidential for a term of 5 years", "the 10%
  * discount does not apply", "fees paid in the previous year were $40,000". `before` runs from the clause's start.
  */
+/** "May reduce the number of seats by up to 10%": less is bought, the price per seat stays. */
+const FEWER_BOUGHT = /\b(?:reduc\w*|cut|lower\w*|decreas\w*|shrink|give\s+(?:back|up)|return)\s+(?:[\w-]+\s+){0,4}?(?:quantit(?:y|ies)|volumes?|seats?|users?|sites?|licen[cs]es?|units?|machines?|headcount|commitment)\b(?:(?!\b(?:discounts?|prices?|off|and)\b)[^.;]){0,90}$|\b(?:quantit(?:y|ies)|volumes?|seats?|users?|sites?|licen[cs]es?|units?|machines?|headcount|commitment)\b[^.;]{0,20}\b(?:be\s+(?:reduced|cut|lowered)|go(?:es)?\s+down|fall|drop|decrease)\b(?:(?!\b(?:discounts?|prices?|off|and)\b)[^.;]){0,90}$/i;
 export function otherSubject(before: string, after: string, type: ValueType): boolean {
   const clause = before.split(/[;:|\n]/).pop() ?? "";
   if (type === "duration") return OTHER_LENGTH.test(clause) || AFTER_THE_END.test(after);
-  if (type === "percent") return NOT_GIVEN.test(after) || NOT_GIVEN.test(clause);
+  if (type === "percent") return NOT_GIVEN.test(after) || NOT_GIVEN.test(clause) || FEWER_BOUGHT.test((before.split(/[;:|]|\n\n/).pop() ?? "").replace(/\s+/g, " "));
   if (type === "money") return YEAR_BEFORE.test(clause) && /\b(?:was|were|had|paid)\b/i.test(clause);
   return false;
 }
 
 const LESS = /(?:\d\s*%|percent|per\s+cent)\)?\s+(?:\w+\s+)?(?:off|less|lower|cheaper)\b|\b(?:discount\w*|deduct\w*|rebate|reduc\w*|allowance|skonto|less)\b/i;
-const PAID_WITHIN = /\b(?:pa(?:y|ys|id|yment|yments)|settle[sd]?|settlement|credited|remit\w*|received)\b[^.;]{0,60}\b(?:within|in|by|before|inside)\b[^.;]{0,25}\bdays?\b/i;
+const PAID_WITHIN = /\b(?:pa(?:y|ys|id|yment|yments)|settle[sd]?|settlement|credited|remit\w*|received)\b[^.;]{0,60}\b(?:within|in|by|before|inside|(?:no|not)\s+later\s+than|at\s+most|up\s+to)\b[^.;]{0,25}\bdays?\b/i;
 
 /** `upTo` is the sentence up to and with the value, `after` the rest of it. */
 export function settlesEarly(upTo: string, after: string, type: ValueType): boolean {

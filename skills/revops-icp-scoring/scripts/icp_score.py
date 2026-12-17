@@ -681,7 +681,7 @@ def label_training(customers, lost, rules, cfg, has_status=True):
             unmapped[reason] += 1
         recs.append({"rec": l, "f": features(l), "pos": w["competitor_loss_positive"] if competitor else 0.0,
                      "neg": gw[g], "kind": "lost:" + g, "reason": reason, "won": 0, "retained": None})
-    notes = {"outcome_field": outcome, "active": len(active), "churned": len(churned), "lost": len(lost),
+    notes = {"outcome_field": outcome, "arr_known": has["arr"], "active": len(active), "churned": len(churned), "lost": len(lost),
              "best": len(best_ids), "reason_groups": {f"{k[0]}:{k[1]}": v for k, v in sorted(groups.items())},
              "unmapped_reasons": dict(unmapped.most_common(20)), "warnings": warnings}
     return recs, notes
@@ -1505,8 +1505,8 @@ ENRICH_SOURCES = {
     "size_band": "company pages, professional-network headcount, firmographic data providers",
     "country": "company website (HQ address), registries",
     "funding_stage": "public funding announcements, startup databases",
-    "company_type": "the company's own website and job posts, read by the skill (labelled inferred)",
-    "use_case": "your CRM discovery notes, or the company's website, read by the skill (labelled inferred)",
+    "company_type": "the company's own website and job posts, marked as inferred",
+    "use_case": "your CRM discovery notes, or the company's website, marked as inferred",
     "gtm_share_band": "job posts and professional-network headcount by department",
     "tech": "website source code, job posts, technographic data providers",
 }
@@ -1816,11 +1816,25 @@ def run(a):
         json.dump(model, fh, indent=2)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         keep = NAMES.protected({v for rec in customers + prospects + lost for v in rec["_raw"].values()})
-        fh.write(NAMES.text(keep=keep, s=render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
+        fh.write(NAMES.text(keep=keep, s=plain_dates(render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
                                           enrich, not_in_data, out_rows, n_p, wins, recs_out, weak, "domain" in pcols,
-                                          extra, cur_check)))
+                                          extra, cur_check))))
     return {"out": os.path.abspath(a.out), "attributes": [c["attr"] for c in chosen],
             "tiers": dict(tiers), "backtest": {k: v for k, v in bt.items() if k != "tiers"}}
+
+
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
 
 
 def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut, enrich,
@@ -1854,8 +1868,11 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
                  "only outcome: the ICP separates customers who stayed from those who churned or were lost.")
     else:
         L.append(f"- Best customers: top {notes['best']} active customers ({cfg['best_share']:.0%} [pack default]) by "
-                 f"{outcome_text}, ties broken by ARR, then shorter sales cycle."
-                 + ("" if notes["outcome_field"] == "nrr_pct" else " No usable NRR, so ARR was used: the ICP will lean toward big deals."))
+                 f"{outcome_text}, ties broken by " + ("ARR, then " if notes["outcome_field"] != "arr" and notes["arr_known"] else "")
+                 + "shorter sales cycle." + {
+                     "nrr_pct": "", "arr": " No usable NRR, so ARR was used: the ICP will lean toward big deals.",
+                     "lifetime_revenue": " No usable NRR or ARR, so lifetime revenue was used: the ICP will lean toward "
+                                         "customers who have bought most, often the oldest ones."}[notes["outcome_field"]])
     if notes["reason_groups"]:
         L.append("- Lost and churn reasons by group: " + ", ".join(f"{k} {v}" for k, v in notes["reason_groups"].items()) + ".")
     if notes["unmapped_reasons"]:

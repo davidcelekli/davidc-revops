@@ -159,6 +159,14 @@ Wiki `failure-modes/stale-playbooks-and-battlecards.md` and `connective/enableme
 - **Owner and review date (WL-BC-3):** cards that are old, have no owner or are past `next_review` (the wiki's fix:
   an owner and a review date for every page).
 
+**Large losses without detail.** GitLab's $25,000 line is a US amount: it is used on US dollar data (and on data that names
+no currency, which the finding says). In another currency no line is set, and the report says so, until
+`detail_required_above` holds your own amount.
+
+**Battlecard wording.** "Rate not falling" needs a test: under `competitor_min_n` deals in either part the table says too few
+deals to call it, with both counts; a lower rate that isn't significant is "within chance". Every listed card says which applies:
+its age against the limit, no owner, or the review date that passed (`unowned_or_old_why` in the JSON).
+
 ## Enablement content use
 
 Wiki `metrics/enablement-content-usage.md`; no published source defines it, and the wiki says so. Needs `--content` and
@@ -227,7 +235,7 @@ Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-mana
 | `catch_all_flag` | 0.20 | [pack default] |
 | `outcome_flag` | 0.25 | [pack default] |
 | `concentration_flag` | 0.70 | [pack default] |
-| `detail_required_above` | 25000 | [wiki] GitLab, $25,000 (company) |
+| `detail_required_above` | null | [setting]; null = GitLab's $25,000 [wiki, company] on US dollar data, no line in another currency |
 | `detail_missing_flag` | 0.20 | [pack default] |
 | `stage_fit` | Price: Proposal; Terms and procurement: Negotiation | [pack default] |
 | `stage_mismatch_flag` | 0.10 | [pack default] |

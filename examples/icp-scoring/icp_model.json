@@ -62,6 +62,7 @@
   },
   "labelling": {
     "outcome_field": "nrr_pct",
+    "arr_known": 110,
     "active": 110,
     "churned": 30,
     "lost": 110,
@@ -652,7 +653,7 @@
       "attribute": "company type",
       "prospect_coverage": 0.51,
       "priority": 0.717,
-      "where_to_get_it": "the company's own website and job posts, read by the skill (labelled inferred)"
+      "where_to_get_it": "the company's own website and job posts, marked as inferred"
     },
     {
       "attribute": "funding stage",

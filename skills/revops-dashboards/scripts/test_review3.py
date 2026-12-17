@@ -43,7 +43,7 @@ class Order(unittest.TestCase):
 
     def test_an_undecided_axis_keeps_the_labels_and_says_so(self):
         w = page(days("25/01/2026", "01/26/2026", "03/04/2026"), LINE)
-        self.assertIn('"date_order"', " ".join(w["notes"]))
+        self.assertIn("Say which comes first, the day or the month", " ".join(w["notes"]))
         self.assertIn("03/04/2026", json.dumps(w["data"]))
 
     def test_the_setting_settles_it(self):

@@ -115,6 +115,10 @@ const DEAD_QUOTE = /\b(?:quot(?:es?|ations?)|offers?|proposals?|tenders?|bids?)\
 /** One party steps out and another steps in: the paper itself goes on. */
 const NEW_PARTY = /\b(?:orders?|contracts?|agreements?|subscriptions?|forms?)\b[^.;]{0,30}\b(?:is|are)\s+(?:hereby\s+)?(?:assigned|transferred|novated)\b[^.;]{0,80}\bto\s+(?!an?\s)|\breleased\s+from\b[^.;]{0,80}\bassumes?\b|\bassumes?\s+all\s+(?:of\s+)?(?:its|the|their)\s+(?:rights|obligations)\b|\bnovat\w*\b|\bsubstituted\s+for\b[^.;]{0,60}\bas\s+(?:a\s+|the\s+)?(?:party|customer|buyer|client)\b|\b(?:in\s+(?:the\s+)?place\s+of|instead\s+of)\b[^.;]{0,60}\bas\s+(?:a\s+|the\s+)?(?:party|customer|buyer|client)\b|\bbecomes?\s+(?:the|a)\s+(?:new\s+)?(?:customer|client|buyer|party)\b|\bnew\s+(?:customer|party|contracting\s+party)\b|\b(?:takes?|steps?|stepping)\s+(?:over|into)\b[^.;]{0,60}\b(?:contract|agreement|order|rights|obligations|shoes)\b[^.;]{0,60}\b(?:from|of)\b|\b(?:transfers?|assigns?)\b[^.;]{0,40}\b(?:all|its|the)\b[^.;]{0,20}\brights\b[^.;]{0,30}\bobligations\b[^.;]{0,60}\bto\b/iu;
 const ENDS_BY_ITSELF = /\b(?:(?:runs?|ran|stay(?:s|ed)?|continue[sd]?|reach(?:es|ed)?|lasts?|remains?|goes)\b[^.;]{0,40}?\bend\s+of\s+(?:its|the|their)\s+(?:[\w-]+\s+)?(?:term|period|run|life)|at\s+the\s+(?:end|close)\s+of\s+(?:its|the)\s+(?:[\w-]+\s+)?(?:term|period)|on\s+(?:the\s+)?(?:expiry|expiration)\s+of|(?:term|period)\s+of\b[^.;]{0,60}?\b(?:finish(?:es)?|ends?|runs?)\s+(?:on|at|until)|(?:comes?|coming|came)\s+to\s+(?:the|its|an)\s+(?:\w+\s+)?end|(?:up\s+)?(?:to|until)\s+its\s+(?:\w+\s+)?end|has\s+(?:ended|expired|run\s+out)|(?:ended|expired)\s+(?:on|at|in)|laps(?:es|ed)\s+(?:on|at)|reach(?:es|ed)?\s+(?:the|its)\s+end|runs?\s+(?:out|to\s+its\s+end)|(?:is\s+)?(?:due|about)\s+to\s+(?:end|expire)|expires?\s+(?:on|at|in))\b/i;
+/** "When order X expires, the sites ...": it runs out by itself. */
+const WHEN_IT_EXPIRES = /\b(?:when|once|after|as\s+soon\s+as)\b[^.;,]{0,120}\b(?:expires?|runs?\s+out|lapses?)\b/i;
+/** "Cover under order X ends on 30 June 2027": with no word about this paper it is a date, and nobody ended anything. */
+const ENDS_ON_DATE = new RegExp(String.raw`\bends\s+on\s+(?:the\s+)?(?:\d|${MONTH})`, "i");
 const ONLY_TO_END = /(?<!\b(?:agree[ds]?|hereby|elect(?:s|ed)|deci(?:des?|ded)|chos(?:e|en)|opt(?:s|ed)|serves?|operates?|is|are|instruct(?:s|ed)|wish(?:es)?|intends?)\s+)\bto\s+(?:(?:fully|early|also)\s+)?(?:cancel|terminate|end(?=\s+(?:the|your|our|that|its|order|contract|agreement|[A-Z\d]))|stop|close|void|surrender|retire|discontinue|cease|delete)\b/gi;
 /** Added items made to end with the earlier order: both run until then. */
 const SAME_END = /\b(?:end|ends|ending|expir\w+|renew\w*|fall\s+due)\b[^.;]{0,40}\b(?:(?:on|at)\s+the\s+same\s+(?:day|date|time)|together|simultaneously)\b|\bco-?termin\w*\b|\bco-?terms?\b/i;
@@ -140,6 +144,34 @@ const OWN_NUMBER = /^\W*(?:(?:this\s+)?(?:order(?:\s+form)?|quote|agreement|cont
 
 /** "Clause 1: Clean slate" at the start of a sentence is this paper's own numbering, not a piece of another. */
 const tidy = (raw: string): string => raw.replace(/[*_`]+/g, "").replace(/\s+/g, " ").replace(/^\s*(?:clause|section|article|part|item)\s+\d+(?:\.\d+)*\s*[:.)]\s*/i, "");
+/** The whole set of prices, not one of them: "the pricing in", "the fees and rates set out in", "all prices under". */
+const ALL_PRICES = String.raw`(?:(?:all\s+(?:of\s+)?)?(?:the|your|our|its)|all)\s+(?:(?:annual|subscription|unit|list|agreed|current|licen[cs]e)\s+)?(?:pricing|prices|rates|fees|charges|tariffs)(?:\s*(?:,|and|,\s*and)\s+(?:the\s+)?(?:pricing|prices|rates|fees|charges|tariffs)){0,2}`;
+const STANDS = String.raw`(?:\s+(?:stated|set\s+out|set\s+forth|given|listed|shown|agreed|contained|printed|payable|named))?`;
+const HERE = String.raw`(?:(?:in|of|under|on)\s+th(?:is|ese)\b|herein|below|here\b|attached|hereto)`;
+/** "The fees and rates in X are replaced by the fees and rates in this order": every priced line gets a new price. */
+const PRICES_REPLACED = new RegExp([
+  String.raw`\b${ALL_PRICES}${STANDS}\s+(?:in|of|under|from)\s+(?:the\s+|your\s+|our\s+)?(?:${EARLIER_SRC})[^;.]{0,80}?\b(?:is|are|shall\s+be|will\s+be)\s+(?:hereby\s+)?(?:replaced|superseded|substituted)\s+(?:in\s+full\s+)?(?:by|with)\s+(?:${ALL_PRICES}|those|the\s+ones)${STANDS}\s+${HERE}`,
+  String.raw`\b${ALL_PRICES}${STANDS}\s+${HERE}[^;.]{0,60}?\b(?:replaces?|supersedes?|takes?\s+the\s+place\s+of|(?:is|are)\s+(?:substituted\s+for|in\s+place\s+of))\s+(?:${ALL_PRICES}|those|the\s+ones)${STANDS}\s+(?:in|of|under|from)\s+(?:the\s+|your\s+|our\s+)?(?:${EARLIER_SRC})`,
+].join("|"), "i");
+
+/** Only the signed paper counts: promises left out of it bind nobody, side agreements do not exist, drafts fall away. */
+const SAID = String.raw`(?:statements?|promises?|inducements?|assurances?|representations?|undertakings?|warrant(?:y|ies)|commitments?|declarations?|understandings?|proposals?|drafts?|offers?|presentations?|letters?\s+of\s+intent|declarations?\s+of\s+intent|notes|correspondence|e-?mails)`;
+const THE_PAPER = String.raw`(?:this\s+(?:[\w-]+\s+){0,2}?${PAPER}|this\s+(?:document|text)|it|here|herein|the\s+(?:signed|written)\s+(?:text|document|${PAPER}))`;
+const ONLY_SIGNED = new RegExp([
+  String.raw`\bno(?:ne\s+of\s+the)?\s+(?:\w+\s*,?\s+(?:or\s+)?){0,4}?${SAID}\b[^.;]{0,120}?\b(?:not\s+(?:\w+\s+)?(?:contained|written|set\s+out|recorded|included|stated|repeated|found)|left\s+out|outside)\b[^.;]{0,30}?\b${THE_PAPER}\b[^.;]{0,40}?\b(?:binds?|binding|(?:any|no)\s+(?:force|effect)|valid|counts?|relied)`,
+  String.raw`\b${SAID}\b[^.;]{0,80}?\b(?:not\s+(?:\w+\s+)?(?:contained|written|set\s+out|recorded|included|stated|repeated|found)|left\s+out)\b[^.;]{0,30}?\b${THE_PAPER}\b[^.;]{0,20}?\b(?:(?:have|has)\s+no|(?:are|is|shall|do|does)\s+not)\b[^.;]{0,20}?\b(?:force|effect|bind(?:ing)?|valid|count)`,
+  String.raw`\bonly\s+(?:what\s+(?:is|stands)\s+(?:\w+\s+)?in\s+${THE_PAPER}|${THE_PAPER})\s+(?:counts|binds|applies|matters|is\s+binding|can\s+be\s+relied\s+(?:up)?on)\b`,
+  String.raw`\b(?:there\s+(?:are|is|have\s+been|were)|(?:have|has|made|we\s+have)\s+)\s*(?:no|none)\s+(?:\w+\s+)?(?:(?:oral|verbal|side|collateral|ancillary)\s+)*(?:oral|verbal|side|collateral|ancillary)\s+(?:\w+\s+)?(?:agreements?|arrangements?|promises?|deals?|understandings?)\b|\bno\s+(?:(?:oral|verbal|side|collateral|ancillary)\s+)+(?:agreements?|arrangements?|promises?)\s+(?:exists?|(?:have|has)\s+been\s+made|(?:were|was)\s+made|(?:are|is)\s+(?:valid|binding))\b|\b(?:oral|verbal|side|collateral|ancillary)\s+(?:collateral\s+|ancillary\s+|side\s+)?(?:agreements?|arrangements?|promises?)\s+(?:(?:have|has)\s+not\s+been\s+made|(?:do|does)\s+not\s+exist|were\s+not\s+made|are\s+not\s+(?:valid|binding))\b`,
+  String.raw`\b(?:earlier|previous|prior|preceding|former)\s+(?:\w+\s*,?\s+(?:and\s+)?){0,3}?${SAID}\b[^.;]{0,80}?\b(?:los(?:e|es)\s+(?:their|its|all|any)\s+(?:\w+\s+)?(?:meaning|effect|force|validity)|fall(?:s)?\s+away|laps(?:e|es)|(?:are|become|is)\s+(?:void|of\s+no\s+(?:effect|force)))\b[^.;]{0,30}\b(?:signature|signing|signed|once|upon|with)\b`,
+  String.raw`\b${SAID}\b[^.;]{0,160}?\b(?:form|are|is|be)\s+(?:no|not\s+(?:a\s+)?)\s*part\s+of\s+${THE_PAPER}\b`,
+].join("|"), "i");
+
+/** "Once X has expired, the machines still need service, and this order supplies it": the need goes on and this paper meets it. */
+const RUN_OUT = /\b(?:expires?|expired|runs?\s+out|run\s+out|ran\s+out|lapses?|lapsed|ends?|ended|comes?\s+to\s+(?:an|its)\s+end|has\s+come\s+to\s+(?:an|its)\s+end|finish(?:es|ed)?)\b/i;
+const STILL_NEEDED = /\bstill\s+(?:need|require|want|have\s+to|has\s+to|must|requires|needs)\b|\bneeds?\b[^.;]{0,50}\b(?:goes\s+on|go\s+on|continues?|remains?)\b|\b(?:continues?|goes\s+on|go\s+on)\s+(?:to\s+(?:need|require)|needing|requiring)\b/i;
+const THIS_SUPPLIES = new RegExp(String.raw`\bthis\s+(?:[\w-]+\s+){0,2}?${PAPER}\s+(?:\w+ly\s+|now\s+|then\s+)?(?:provides?|supplies|supply|meets|covers|serves|delivers|secures|sees\s+to|takes\s+care\s+of|fills|answers)\b`, "i");
+const needGoesOn = (text: string): boolean => STILL_NEEDED.test(text) && THIS_SUPPLIES.test(text);
+
 /** The kind of one sentence, or null when it says nothing about an earlier paper. */
 export function relationOf(raw: string, after = ""): Relation | null {
   // A section deleted and written anew: its name, or the new text, says whether it lists what was sold.
@@ -156,9 +188,27 @@ export function relationOf(raw: string, after = ""): Relation | null {
 
 /** "X runs to the end of its term;" and then "this order continues the services from the next day": read as one statement. */
 function readOn(text: string, kind: Relation | null, next: string): Relation | null {
+  const labelled = underItsStatus(text, next);
+  if (labelled !== undefined) return labelled;
+  if (kind === "relation_unclear" && THIS_SUPPLIES.test(next) && needGoesOn(`${text} ${next}`) && !NOT_ENDED.test(next) && !EARLIER.test(next.replace(THIS, " ")) && RUN_OUT.test(text) && !onlyAllowed(text)) return "renews_earlier_paper";
   if (kind !== "relation_unclear" || !/^\W*(?:[\d.]+\s+)?this\b/i.test(next) || onlyAllowed(next)) return kind;
   const both = `${text.replace(/[.;\s]+$/, "")}; ${next.trim()}`;
   return carriesOnAfter(both, PAPER) && relationOf(both) === "renews_earlier_paper" ? "renews_earlier_paper" : kind;
+}
+
+/** "Prior order: Order Form KL-9, dated 3 May" and on the next line "Status: replaced in full by this order". */
+const PAPER_LINE = new RegExp(String.raw`^\W*(?:[\d.]+\s+)?(?:prior|previous|earlier|existing|current|original|old|former|preceding)\s+(?:[\w-]+\s+)?${PAPER}\s*:\s*(\S.*)$`, "i");
+const STATUS_LINE = /^\W*(?:[\d.]+\s+)?(?:(?:its|current|new)\s+)?(?:status|effect|outcome|result|treatment|consequence)\s*:\s*(\S.*)$/i;
+const NOT_YET = /\b(?:to\s+be|will|may|might|if|unless|pending|proposed|planned|subject\s+to|under\s+review)\b/i;
+function underItsStatus(text: string, next: string): Relation | undefined {
+  const paper = PAPER_LINE.exec(tidy(text))?.[1];
+  const status = STATUS_LINE.exec(tidy(next))?.[1]?.replace(/[.\s]+$/, "");
+  if (paper === undefined || status === undefined || !EARLIER.test(paper)) return undefined;
+  if (NOT_YET.test(status)) return "relation_unclear";
+  const verb = /^(?:stays?|remains?|continues?|runs?|ends?|expires?|is|are|keeps?|goes|carries)\b/i.test(status) ? "" : "is ";
+  const kind = relationOf(`${paper.replace(/[.;,\s]+$/, "")}, ${verb}${status}.`) ?? "relation_unclear";
+  // "Superseded by Order Form Y", or only "terminated": ended, but not by this paper.
+  return kind === "runs_alongside" || /\b(?:this|hereby|herein|hereunder)\b/i.test(status) ? kind : "relation_unclear";
 }
 
 const DONE_TO_PAPER: ReadonlySet<Relation> = new Set<Relation>(["replaces_earlier_paper", "replaces_part", "renews_earlier_paper", "amends_earlier_paper"]);
@@ -170,6 +220,7 @@ function kindOfSentence(raw: string): Relation | null {
   // "Section 4 receives a new wording": an amendment need not name its paper again.
   if (GIVES_WAY.test(text) && /^\W*(?:[\d.]+\s+)?(?:section|clause|article|paragraph)\s+\w+/i.test(text)) return "amends_earlier_paper";
   if (SWAP_ORDERED.test(text) && !onlyAllowed(text)) return "replaces_part";
+  if (ONLY_SIGNED.test(text) && !new RegExp(String.raw`\b${ISSUED}\s+${CODE}`, "i").test(text.replace(THIS, " ")) && !onlyAllowed(text)) return "entire_agreement";
   if (!ANY_PAPER.test(text)) return null;
   if (isNewParty(text) || (DEAD_QUOTE.test(text) && !/\b(?:replac|supersed|cancel|terminat)\w*/i.test(text))) return null;
   // A heading names the subject and says nothing yet.
@@ -193,6 +244,7 @@ function kindOfSentence(raw: string): Relation | null {
   if (!refused && earlier && NOTHING_LEFT.test(text)) return "replaces_earlier_paper";
   // A right to replace it one day: nothing has ended.
   if (!refused && earlier && ends && onlyAllowed(text)) return "relation_unclear";
+  if (!refused && earlier && PRICES_REPLACED.test(text)) return "replaces_part";
   // The paper is only the place where something stands: "the price in X is replaced" changes a price, not X.
   // "The first period of X ends on 30 June; this order continues ...": the period is X's own, so X runs out.
   const runsOut = /\b(?:term|period)\s+of\b/i.test(text) && carriesOnAfter(text, PAPER);
@@ -218,6 +270,7 @@ function kindOfSentence(raw: string): Relation | null {
   const beside = BESIDE.test(text);
   const apart = refused || beside || /\b(?:no|without)\s+(?:any\s+)?(?:effect|bearing|impact|influence)\b/i.test(text);
   const early = endsEarly(text);
+  if (!apart && !early && earlier && RUN_OUT.test(text) && needGoesOn(text) && !/\b(?:replac|cancel|terminat|supersed)\w*/i.test(text)) return "renews_earlier_paper";
   if (!apart && !early && earlier && !/\b(?:replac|cancel|terminat|supersed)\w*/i.test(text)) {
     if (!onlyAllowed(text) && saysRenewal(text, PAPER)) return "renews_earlier_paper";
     if (!firm && ((ENDS_BY_ITSELF.test(text) && carriesOn(text, PAPER)) || carriesOnAfter(text, PAPER))) return "renews_earlier_paper";
@@ -237,7 +290,7 @@ function kindOfSentence(raw: string): Relation | null {
   if (firm && earlier) return "replaces_earlier_paper";
   if (beside && (earlier || named || /\b(?:orders?|engagements?|contracts?|agreements?|subscriptions?)\b/i.test(rest))) return "runs_alongside";
   // "Order X expires on 30 June 2027": a date, not a replacement. What follows it is said elsewhere or not at all.
-  if (ends && earlier && !early && ENDS_BY_ITSELF.test(text) && !/\b(?:cancel|terminat|clos|stop)\w*/i.test(text.replace(/\bat\s+the\s+close\s+of\b/gi, " "))) return "relation_unclear";
+  if (ends && earlier && !early && (ENDS_BY_ITSELF.test(text) || WHEN_IT_EXPIRES.test(text) || (ENDS_ON_DATE.test(text) && rest === text && !/\b(?:hereby|agree\w*|new|early)\b/i.test(text))) && !/\b(?:cancel|terminat|clos|stop)\w*/i.test(text.replace(/\bat\s+the\s+close\s+of\b/gi, " "))) return "relation_unclear";
   // "A plan to cancel X", "free to end X": an infinitive is no act, unless somebody agreed or decided on it.
   if (ends && earlier && !USED.test(text) && !ENDS.test(left.replace(ONLY_TO_END, " "))) return "relation_unclear";
   if (ends && earlier) return onward ? "relation_unclear" : "replaces_earlier_paper";
@@ -290,7 +343,11 @@ const earlierThing = (t: string): boolean => PART_WORDING.test(t) || touchedIn(t
  */
 export function relationsOf(texts: readonly string[], after: readonly string[] = []): (Relation | null)[] {
   const clean = texts.map(tidy);
-  const kinds = texts.map((t, i) => readOn(t, relationOf(t, after[i] ?? ""), texts[i + 1] ?? ""));
+  const kinds = texts.map((t, i) => {
+    const kind = readOn(t, relationOf(t, after[i] ?? ""), texts[i + 1] ?? "");
+    // The status line speaks of the paper named on the line above it, and says no more on its own.
+    return kind === null ? null : underItsStatus(texts[i - 1] ?? "", t) ?? kind;
+  });
   // A section deleted and written anew is settled by its name or its new text (section_swap.ts).
   const swapped = texts.map((t, i) => sectionSwap(t, after[i] ?? "") !== null);
   const defined = clean.flatMap((t) => [...t.matchAll(/\((?:the\s+|together,?\s+the\s+)?["“]([^"”]{3,40})["”]\)/gi)].map((m) => m[1] ?? "")).filter((n) => !/\b(?:customer|client|supplier|provider|vendor|contractor|services?|seller|buyer|party|parties)\b/i.test(n));

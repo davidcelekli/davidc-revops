@@ -1488,13 +1488,24 @@ def prepaid_split(ps, pe, amt, years, invs, fee, tol, as_of, snap):
     """One invoice for several whole contract years priced differently (a ramp, an uplift, an amendment): {year: amount}.
     A split by days would call the cheap year overbilled and the dear one underbilled although the total is right. So
     each year gets its own price, and any difference in the total falls on the latest year begun. None (split by days)
-    unless the invoice covers whole years on its own and a split by days would show one year over and another under."""
+    unless the invoice covers whole years on its own (or with amendments prepaid to the same end) and a split by days would
+    show one year over and another under."""
     hit = [y for y in years if ps < y["ye"] and pe > y["ys"]]
     if len(hit) < 2 or abs((ps - hit[0]["ys"]).days) > snap or abs((pe - hit[-1]["ye"]).days) > snap:
         return None
-    if any(x[0] < pe and (x[1] or x[0] + dt.timedelta(days=1)) > ps for x in invs if (x[0], x[1], x[2]) != (ps, pe, amt)):
-        return None
     due = {y["k"]: y["exp"] + (fee if y["k"] == 0 else 0.0) for y in hit}
+    others = [x for x in invs if x[0] < pe and (x[1] or x[0] + dt.timedelta(days=1)) > ps and (x[0], x[1], x[2]) != (ps, pe, amt)]
+    if others:
+        # what an amendment added, prepaid on its own invoice to the same end: right when everything billed is everything due.
+        # This invoice then carries each year's price less the days the others put there
+        total = sum(due.values())
+        if any(not x[1] or x[0] <= ps or abs((x[1] - pe).days) > snap for x in others) \
+                or abs(amt + sum(x[2] for x in others) - total) > tol * total:
+            return None
+        for x in others:
+            for y in hit:
+                due[y["k"]] -= x[2] * overlap(x[0], x[1], y["ys"], y["ye"]) / max(1, (x[1] - x[0]).days)
+        return due
     by_day = {y["k"]: amt * (y["ye"] - y["ys"]).days / (hit[-1]["ye"] - hit[0]["ys"]).days for y in hit}
     off = [by_day[k] - due[k] for k in due]
     if not (any(o > 0 for o in off) and any(o < 0 for o in off)):

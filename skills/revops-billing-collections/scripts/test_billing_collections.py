@@ -1053,6 +1053,22 @@ class FiscalQuarters(Tmp):
             self.assertIn("fiscal_year_start_month", bc.check_config(bc.config({"fiscal_year_start_month": bad})))
 
 
+class AboveSchedule(Tmp):
+    def test_above_schedule_and_self_serve_overlap_have_their_own_names(self):
+        cons = [{"contract_id": "K1", "account": "Oak", "start_date": "2026-01-01", "end_date": "2026-12-31", "annual_value": "12000",
+                 "billing_frequency": "annual", "billing_timing": "advance", "currency": "SEK", "cancellable": "no"}]
+        one = inv(invoice_id="I1", contract_id="K1", account="Oak", invoice_date="2026-01-01", amount="12000", currency="SEK")
+        for bills, over in (([one, {**one, "invoice_id": "I2"}], True), ([one], False)):
+            out = self.run_skill(bills, contracts=cons, as_of="2026-08-01")[3]
+            with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+                text = fh.read()
+            table, rest = text.split("## Possible double billing: self-serve charges on top of a contract")
+            self.assertNotIn("double billing", table.split("## Contract billing schedule")[1])
+            self.assertIn("No self-serve charge found in a month that a contract also bills.", rest)
+            self.assertEqual("1 contract is billed above schedule, which is another matter" in rest, over)
+            self.assertEqual("above the schedule: more invoiced than the contract sets" in table, over)
+
+
 class WonAndWaiting(unittest.TestCase):
     def test_won_and_only_waiting_for_the_order_is_won(self):
         for x, want in (("Closed Won - awaiting PO", True), ("Won - pending invoice", True), ("Won - pending signature", None),

@@ -438,7 +438,7 @@ def sections(ctx, gaps, commentary, brief, vals):
         resolution = first_filled(vals, [
             f"The scenario range for {p} runs from {{{{forecast_low}}}} (commit) to {{{{forecast_high}}}} (best case); "
             "the stage-weighted forecast is {{forecast_stage_weighted}}.",
-        ], "Not written: no forecast input and no commentary; add commentary.json to say what happens next.")
+        ], "Not written: there is no forecast and nobody has said what happens next.")
         s.append(("p", "**Resolution.** " + resolution, {}))
     s.append(("p", "**Recommendations.**", {}))
     recs = (commentary or {}).get("recommendations") or []
@@ -447,8 +447,7 @@ def sections(ctx, gaps, commentary, brief, vals):
             s.append(("b", f"{r.get('action', '')} ({r.get('owner', '')}, by {r.get('date', '')}). "
                            f"Expected result: {r.get('expected_result', '')}.", {"required": True}))
     else:
-        s.append(("b", "No recommendations supplied: add them to commentary.json, each with an owner, a date and "
-                       "the expected result.", {}))
+        s.append(("b", "No recommendations supplied: each needs an owner, a date and the expected result.", {}))
     s.append(("p", "**Data gaps.**", {}))
     s += [("b", g, {}) for g in gaps]
     S["summary"] = s
@@ -513,8 +512,7 @@ def sections(ctx, gaps, commentary, brief, vals):
     ]
     asks = (commentary or {}).get("asks") or []
     S["asks"] = ([("b", f"{a.get('decision', '')} ({a.get('owner', '')}, by {a.get('date', '')}).", {"required": True})
-                  for a in asks] or [("b", "No asks supplied: add decisions to commentary.json, each with an owner "
-                                           "and a date.", {})])
+                  for a in asks] or [("b", "No asks supplied: each decision needs an owner and a date.", {})])
     if brief:
         S = {k: [i for i in v if not i[2].get("detail")] for k, v in S.items()}
     return S
@@ -890,7 +888,7 @@ def pptx_bytes(title, sub, slides, appendix_line, path):
         'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + _x(title) + "</dc:title></cp:coreProperties>")
     files["docProps/app.xml"] = (
         XML + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-        f"<Application>revops-board-deck-check</Application><Slides>{n}</Slides></Properties>")
+        f"<Application>RevOps pack</Application><Slides>{n}</Slides></Properties>")
     files["ppt/presentation.xml"] = (
         XML + f"<p:presentation {NS}>"
         '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>'
@@ -1028,8 +1026,8 @@ def build(a):
     title = ((commentary or {}).get("title") or "").strip() or (
         f"{tpl['title']}: {ctx['period']}" if ctx.get("period") else tpl["title"])
     sub = f"Data as of {ctx['as_of']}." if ctx.get("as_of") else "Data as of the dates in each source."
-    head = [f"# {title}", "", sub + " Every number in this pack comes from a source file and was recomputed by "
-            "check_claims.py before the pack was written; the appendix says where each one comes from.", ""]
+    head = [f"# {title}", "", sub + " Every number in this pack comes from a source file and was recomputed "
+            "from it before the pack was written; the appendix says where each one comes from.", ""]
     body_lines, slides = render(S, order, vals, names, failures)
     md_body, claims = resolve_markers(head + body_lines, vals)
     md_body = md_body.rstrip("\n") + "\n"
@@ -1072,11 +1070,13 @@ def build(a):
     try:
         appendix = ["", cc.STOP_LINE, f"## {names.cell(TITLES['appendix'])}", "",
                     f"Every number above, where it came from, and the check's verdict. All {len(claims)} claims are "
-                    "TRUE. Detail: claim_check.md and claims.json. To check again: `python3 check_claims.py --doc "
-                    "pack.md --claims claims.json --data <folder the source paths start from>`.", "",
+                    "TRUE. Detail: claim_check.md and claims.json.", "",
                     "| ID | As shown | Source | Verdict |", "|---|---|---|---|"]
         for r in res["claims"]:
             appendix.append(f"| {r['id']} | {cc._md(r['stated'])} | {cc._md(r['source'])} | {r['verdict']} |")
+        appendix += ["", "### For whoever rebuilds this pack", "",
+                     "To check it again: `python3 check_claims.py --doc pack.md --claims claims.json --data <folder the source "
+                     "paths start from>`. The situation, recommendations and asks come from commentary.json."]
         with open(os.path.join(stage, "pack.md"), "w", encoding="utf-8") as fh:
             fh.write(md_body + "\n".join(appendix) + "\n")
         with open(os.path.join(stage, "deck.html"), "w", encoding="utf-8") as fh:

@@ -193,11 +193,11 @@ class PipelineReaderText(Base):
 
     def test_bias_takeaway_says_one_quarter_not_one_quarters(self):
         def ch(s):
-            r = s["accuracy"]["reps"][0]
-            r.update(bias=0.5, periods=1)
+            for r in s["accuracy"]["reps"]:
+                r.update(bias=0.5, periods=1, verdict="no clear bias yet", over_optimistic=False, under_calling=False)
         self.summary(ch)
         spec, _, _ = self.build()
-        hit = [t for t in spec["takeaways"] if "bias band" in t]
+        hit = [t for t in spec["takeaways"] if "clear bias" in t]
         self.assertTrue(hit, spec["takeaways"])
         self.assertIn("over 1 quarter,", hit[0])
 

@@ -231,7 +231,8 @@ contract anniversary [pack default] are treated as on it. Amounts billed before 
 after the end fall into the first or last year. One invoice that covers two or more whole contract years on its own
 (a prepaid ramp, uplift or amendment) is the exception when days would show one year over and another under: each
 year gets its own expected amount, and a difference in the total, if it is beyond tolerance, falls on the
-latest year begun. So a correct prepayment raises nothing and a short one raises a single row for the missing amount.
+latest year begun. An amendment prepaid on its own invoice to the same end is read with it, when together they
+bill exactly what is due; if not, days decide. So a correct prepayment raises nothing and a short one raises a single row for the missing amount.
 
 **One-time fees.** A deal line is one-time when its `charge_type` (deal line first, then the
 price book) says one-time, once, one-off, non-recurring, setup, implementation, onboarding or
@@ -466,7 +467,9 @@ confounding caveat: hard deals can draw both an early discount and a loss.
   multi-year quote total is not a mismatch. When the order row's `flags` say the value is a price per year
   ("per_unit: per year, not a total") and the deal runs more than 12 months, or has no term, a difference is
   "not comparable" and listed under `orders_not_assessed`; a 12-month deal is still compared. Without that
-  flag read `source_field` (`net_price` can be one year).
+  flag read `source_field`: `net_price` means the paper labels no total contract value. It can be one year, or a ramp
+  table's total without the one-time fees the quote counts. So when it is below the quote and the deal runs more than
+  12 months (or has no term), it is "not comparable" too, with the gap named; above the quote it is a mismatch.
 
 ### Deal desk turnaround (`--approval-requests`)
 

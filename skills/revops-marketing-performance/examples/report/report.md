@@ -181,11 +181,11 @@ Score check (thirds at 52 and 68): low 17.5% (18 of 103; 95% CI 11.3-25.9%), mid
 - Marketing spend, trailing twelve months: $1,434,739 = **6.5%** of revenue (same twelve months) ($22,212,045).
 - Sales and marketing: $3,188,313 = **14.4%**.
 - Stock-based compensation: excluded.
-- Benchmarks, by population: private B2B SaaS median 8% of ARR on marketing (SaaS Capital, 2026, 1,000+ companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly $1B+ revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, Datadog 28%, HubSpot 44%). Read the ratio with growth and payback, not alone.
+- Benchmarks, by population: private B2B SaaS median 8% of ARR on marketing (SaaS Capital, 2026, 1,000+ companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly above USD 1B revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, Datadog 28%, HubSpot 44%). Read the ratio with growth and payback, not alone.
 
 ## CAC and CAC payback (new-customer ARR)
 
-New customers = accounts whose first won opportunity is new business. S&M is lagged 3 months. Blended CAC = S&M / new customers. CAC ratio = S&M / new-customer ARR. Payback = S&M / (new-customer ARR x gross margin) x 12, gross margin 78%. This is the version on new-customer ARR; wiki metrics/cac-payback-period.md also lists the public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the revops-dashboards board metrics show as CAC payback (net new ARR). The two give different months for the same company.
+New customers = accounts whose first won opportunity is new business. S&M is lagged 3 months. Blended CAC = S&M / new customers. CAC ratio = S&M / new-customer ARR. Payback = S&M / (new-customer ARR x gross margin) x 12, gross margin 78%. This is the version on new-customer ARR; RevOps wiki: CAC payback period also lists the public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the dashboards' board metrics show as CAC payback (net new ARR). The two give different months for the same company.
 
 | Scope | New customers | New ARR | S&M (lagged) | Blended CAC | CAC ratio | Payback (months) | Status |
 |---|---|---|---|---|---|---|---|
@@ -203,7 +203,7 @@ New customers = accounts whose first won opportunity is new business. S&M is lag
 | mid-market | 15.0 | 18 | within target | 25 | $879,640 |
 | smb | 17.0 | 12 | over target | 28 | $322,001 |
 
-Targets: under 12 months SMB, 18 mid-market, 24 enterprise (Bessemer, 2021). Context: median 16 months in a 2026 vendor dataset of 198 companies, 11 months under $5K ACV and 22 at $50-100K (Aleph x Benchmarkit).
+Targets: under 12 months SMB, 18 mid-market, 24 enterprise (Bessemer, 2021). Context: median 16 months in a 2026 vendor dataset of 198 companies, 11 months under USD 5K ACV and 22 at USD 50-100K (Aleph x Benchmarkit; US figures, not converted).
 
 ### By channel (programme spend only, not fully loaded)
 
@@ -220,15 +220,15 @@ These leave out people and tools, so they are lower than fully loaded CAC; compa
 
 ## Gross margin, lifetime value and magic number
 
-Gross margin used for payback and lifetime value: 78.0% (config).
+Gross margin used for payback and lifetime value: 78.0% (from the settings).
 
 ### Gross margin = (revenue - COGS) / revenue
 
-Not assessed: needs cogs in --revenue (or subscription_revenue and subscription_cogs).
+Not assessed: needs cogs in the revenue file (or subscription_revenue and subscription_cogs).
 
 ### Lifetime value (gross profit per new customer)
 
-Not assessed: needs --customer-revenue (account, month, revenue).
+Not assessed: needs a customer revenue file (account, month, revenue).
 
 ### Magic number = net new recurring revenue / the quarter before's S&M
 
@@ -261,8 +261,8 @@ The 12 and 24 month figures are measured; the lifespan one is a projection and m
 
 ## Not assessed
 
-- Gross margin: needs cogs in --revenue (or subscription_revenue and subscription_cogs)
-- Lifetime value and LTV:CAC: needs --customer-revenue (account, month, revenue)
+- Gross margin: needs cogs in the revenue file (or subscription_revenue and subscription_cogs)
+- Lifetime value and LTV:CAC: needs a customer revenue file (account, month, revenue)
 
 ## Text that reads like an instruction
 

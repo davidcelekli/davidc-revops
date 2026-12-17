@@ -485,6 +485,14 @@ class LongFormat(Book):
         self.assertEqual((i["direction"], i["weight"], i["scale"]), ("lower", 15, "percentile"))
         self.assertEqual(self.cal(hm, "failed_jobs")["verdict"], "predicts")
 
+    def test_rounding_for_display_makes_no_ties_in_the_ranking(self):
+        # 95.98% and 96.03% of the month before both print as 96.0; every account that left is the lower one
+        def long(a, d):
+            return [("active_users_trend", f"{1e6 * (0.9598 if a in CH else 0.9603) ** MONTH_ENDS.index(d):.4f}")]
+        hm, _ = self.go(self.book(long=long) + self.profile(motion="plg"))
+        self.assertEqual({r["signals"].get("active_users_trend") for r in hm["accounts"]} - {None}, {96.0})
+        self.assertEqual(self.cal(hm, "active_users_trend")["auc"], 1.0)
+
     def test_key_integrations_and_milestones_become_shares(self):
         def long(a, d):
             done = "0" if a in CH else "1"

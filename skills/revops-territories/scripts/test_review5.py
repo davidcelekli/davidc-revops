@@ -33,7 +33,7 @@ class Dates(Run):
     def test_a_set_order_that_does_not_fit(self):
         c, s, report = self.starts(["25/03/2024", "26/03/2024", "03/04/2024"], cfg={"date_order": "mdy"})
         self.assertEqual((c["withhold"], c["columns_withheld"]), (True, ["start_date"]))
-        self.assertIn("start dates doesn't fit the order set in the config", report)
+        self.assertIn("start dates doesn't fit the order you set", report)
         self.assertIn("2 dates are impossible in that order", report)
 
     def test_two_to_one_is_a_majority(self):

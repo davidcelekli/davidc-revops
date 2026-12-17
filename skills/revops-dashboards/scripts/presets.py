@@ -44,6 +44,26 @@ SKILL_NAMES = {"pipeline": "revops-pipeline-health-forecast", "deal_desk": "revo
                "onboarding_support": "revops-onboarding-support",
                "marketing_performance": "revops-marketing-performance", "win_loss": "revops-win-loss",
                "complete_audit": "revops-complete-audit"}
+# the same runs as a reader of the page knows them
+RUN_NAMES = {"pipeline": "pipeline and forecast", "deal_desk": "deal desk", "territories": "territories", "icp": "ICP scoring",
+             "data_audit": "CRM data audit", "call_notes": "call notes", "deal_journeys": "deal journeys",
+             "lead_lifecycle": "lead lifecycle", "quota_capacity": "quota and capacity",
+             "billing_collections": "billing and collections", "renewals": "renewals",
+             "onboarding_support": "onboarding and support", "marketing_performance": "marketing performance",
+             "win_loss": "win/loss", "complete_audit": "RevOps audit"}
+RUN_OF = {SKILL_NAMES[k]: f"the {v} run" for k, v in RUN_NAMES.items()}
+
+
+def reader_words(text):
+    """Text from another run for a reader of the page: no flag, setting, skill name or skill file. What is missing stays."""
+    text = re.sub(r"\s*\((?:[^()]*\W)?(?:config|references/|templates/|scripts/|SKILL\.md)(?:\W[^()]*|[\w./-]+[^()]*)?\)", "", text)
+    text = re.sub(r"\s*\(`?--[a-z][a-z-]*`?\)", "", text)
+    text = re.sub(r"\((`?--[a-z][a-z-]*`?):\s*", "(", text)
+    text = re.sub(r"`?(?<![\w-])--([a-z][a-z-]*)`?", lambda m: f"the {m.group(1).replace('-', ' ')} file", text)
+    text = re.sub(r"\brevops-(?!os\b)([a-z][a-z-]+)",
+                  lambda m: RUN_OF.get(m.group(), f"the {m.group(1).replace('-', ' ')} run"), text)
+    text = re.sub(r"\bin the config\b", "in the settings", text)
+    return re.sub(r"\b([Tt])he skill\b", r"\1he run", text)
 
 
 def detect(folder):
@@ -281,10 +301,10 @@ class Ctx:
                     cols |= set(next(csv.reader(fh), []))
         as_of = self.s.get("as_of")
         spec = {"title": title,
-                "subtitle": question or f"Built from the {SKILL_NAMES[kind]} output folder.",
-                "source": f"{SKILL_NAMES[kind]} output: " + ", ".join(self.files)
+                "subtitle": question or f"Built from {RUN_OF[SKILL_NAMES[kind]]}.",
+                "source": f"{RUN_NAMES[kind][:1].upper() + RUN_NAMES[kind][1:]} run: " + ", ".join(self.files)
                           + (f"; its input: {', '.join(self.inputs)}" if self.inputs else "")
-                          + ("" if as_of else " (as-of date: not stated in the skill's output)"),
+                          + ("" if as_of else " (as-of date: not stated in the run's output)"),
                 "takeaways": takeaways,
                 "filters": [f for f in filters if f["column"] in cols],
                 **self.top,
@@ -294,6 +314,7 @@ class Ctx:
             spec = {"title": spec.pop("title"), "subtitle": spec.pop("subtitle"), "as_of": str(as_of), **spec}
         if self.names:
             spec = self.show_names(spec)
+        spec = self.plain(spec)
         path = os.path.join(self.out, "dashboard.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(spec, fh, indent=2, ensure_ascii=False)
@@ -302,6 +323,15 @@ class Ctx:
     DISPLAY_KEYS = {"title", "subtitle", "claim", "text", "so_what", "note", "takeaways", "detail", "missing",
                     "highlight", "label", "target_label", "period_label", "x_label", "y_label", "diverging_labels",
                     "value_labels"}
+
+    def plain(self, x, show=False):
+        """reader_words on every text the reader sees; ids, paths, column names and the cells a chart looks up stay."""
+        if isinstance(x, dict):
+            return {k: self.plain(v, (show or k in self.DISPLAY_KEYS or k == "notes") and k not in (
+                "highlight", "field", "data", "where", "column", "format")) for k, v in x.items()}
+        if isinstance(x, list):
+            return [self.plain(v, show) for v in x]
+        return reader_words(x) if show and isinstance(x, str) else x
 
     def show_names(self, spec):
         """The user's names in every text the reader sees, and in the data cells the charts draw. Ids, file
@@ -326,7 +356,7 @@ class Ctx:
         return walk(spec, False)
 
 
-STALE_MSG = "The skill's output is older than its input; rerun the skill"
+STALE_MSG = "The figures are older than the files they were read from: refresh them before using this page"
 INPUT_EXT = (".csv", ".xlsx", ".json")
 STALE_SLACK = 2.0   # seconds: copies and checkouts can shift a file's time by a second [pack default]
 
@@ -412,7 +442,7 @@ def pipeline(c):
         facts.update(cur=cur["period"], won=cur.get("won"), target=cur.get("target"), el=el if running else None,
                      pace=bool(pace_id))
         c.kpi("bookings", f"Bookings{c.cur_label}, {cur['period']}" + (" so far" if running else ""), cur.get("won"), cur.get("target"),
-              "[your targets] pipeline_targets file", c.mfmt, explains="where",
+              "[your targets] quarterly target", c.mfmt, explains="where",
               target_label="Quarter target", elapsed=round(el, 4) if running else None,
               period_label="quarter" if running else None, period=cur["period"],
               detail=None if pace_id else "No pacing chart: this dashboard was built without each won deal's close date")
@@ -485,7 +515,7 @@ def pipeline(c):
     fcur = g(s, "forecast", "current") or {}
     if fcur.get("point") is not None:
         c.kpi("forecast", f"Forecast{c.cur_label}, {fcur.get('period')}", fcur["point"], (periods[0].get("target") if periods else None),
-              "[your targets] pipeline_targets file", c.mfmt, explains="where", target_label="Target",
+              "[your targets] quarterly target", c.mfmt, explains="where", target_label="Target",
               period="model point estimate",
               detail=f"{nm('commit', 'Commit')} {c.money(fcur.get('low'))} · {nm('best case', 'best case')} {c.money(fcur.get('high'))}")
     else:
@@ -599,24 +629,36 @@ def pipeline(c):
     if reps:
         rows = [[r["owner"], round(r["bias"] * 100, 1), r.get("periods"), r.get("verdict", "")] for r in reps if r.get("bias") is not None]
         data = c.write("rep_bias.csv", ["owner", "bias_pct", "periods", "verdict"], rows)
-        off = sorted([r for r in rows if abs(r[1]) > flag], key=lambda r: -abs(r[1]))
+        # over_optimistic / under_calling are the run's own verdict; a summary without them falls back on the band
+        biased = {r["owner"] for r in reps if (r.get("over_optimistic") or r.get("under_calling") if "over_optimistic" in r
+                                              else abs(r.get("bias") or 0) * 100 > flag)}
+        off = sorted([r for r in rows if r[0] in biased], key=lambda r: -abs(r[1]))
         facts["off"] = [r[0] for r in off]
         facts["off_top"] = (off[0][0], off[0][1]) if off else None
+        wide = sorted([r for r in rows if abs(r[1]) > flag and r not in off], key=lambda r: -abs(r[1]))
+        all_in = not off and all(str(r[3] or "within").startswith("within") for r in rows)
+        band = f"±{fmt.format_value(flag, '0%')}"
+        quarters = lambda r: f" over {r[2]} quarter{'' if r[2] == 1 else 's'}" if r[2] else ""  # noqa: E731
+        # the run calls a rep biased only with enough quarters that point one way; a wide bar alone is not a bias
+        early = ("No rep has a clear bias yet" + (f": {wide[0][0]} has called {fmt.format_value(wide[0][1], '+0%')} against "
+                 f"actuals{quarters(wide[0])}, which is not enough to act on" if wide else f": all {len(rows)} call within {band} "
+                 "of actuals, over too few quarters to rely on"))
         facts["flag"] = flag
         c.add(type="hbar", id="rep-bias",
               title=(f"{off[0][0]} calls {fmt.format_value(off[0][1], '+0%')} against actuals; {len(off)} of {len(rows)} reps "
-                     f"{'sits' if len(off) == 1 else 'sit'} outside ±{fmt.format_value(flag, '0%')}" if off else
-                     f"All {len(rows)} reps call within ±{fmt.format_value(flag, '0%')} of actuals"),
+                     f"{'has' if len(off) == 1 else 'have'} a clear bias, beyond {band}" if off else
+                     f"All {len(rows)} reps call within {band} of actuals" if all_in else early),
               data=data, x="owner", y="bias_pct", highlight=[r[0] for r in off] or None,
               diverging=True, band=[-flag, flag], diverging_labels=["Called under actual", "Called over actual"], format="+0.0%",
               y_label="Bias (% of actual)", subtitle=f"Each rep's forecast call against what closed, {_quarters_span(rows)} (%)",
-              so_what=(f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band." if off
-                       else "Rep calls can be taken at face value."),
+              so_what=((f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band."
+                        if off[0][1] > 0 else f"{off[0][0]} closes more than the call says: ask what is being held back.") if off
+                       else "Rep calls can be taken at face value." if all_in
+                       else "Take each call as given for now, and look again when more quarters have closed."),
               position={"sizeX": 6, "sizeY": 7})
         take.append(f"{off[0][0]} has called {fmt.format_value(off[0][1], '+0%')} against actuals"
-                    + (f" over {off[0][2]} quarter{'' if off[0][2] == 1 else 's'}" if off and off[0][2] else "") + ", "
-                    f"outside the ±{fmt.format_value(flag, '0%')} bias band." if off else
-                    f"All {len(rows)} reps call within ±{fmt.format_value(flag, '0%')} of actuals over their tracked quarters.")
+                    f"{quarters(off[0])}, outside the {band} bias band." if off else
+                    f"All {len(rows)} reps call within {band} of actuals over their tracked quarters." if all_in else early + ".")
     else:
         c.missing("Rep bias: no forecast calls with actuals to compare (pipeline_forecast_calls file missing or too short).")
 
@@ -673,7 +715,7 @@ def pipeline(c):
                       "date or stage moved and what the buyer agreed to next, then update the close date or the stage.",
               position={"sizeX": 12, "sizeY": 9})
     for t in g(s, "not_assessed") or []:
-        c.missing(f"{t} (reported by the pipeline skill)")
+        c.missing(t)
     while len(take) < 3:
         wr = g(s, "win_rate", "used_count")
         take.append(f"The win rate used is {pct(wr, '0.0%')} over {g(s, 'history', 'closed_in_window') or 'the'} closed deals."
@@ -1091,7 +1133,7 @@ def deal_desk(c):
     with_reason = (sum(1 for r in need if str(r.get(rcol) or "").strip()) / len(need) * 100) if need and rcol else None
     flag = g(s, "policy", "missing_reason_flag")
     c.kpi("reason", "Discounts with a reason", with_reason, None if flag is None else round((1 - flag) * 100, 1),
-          f"[pack default] missing_reason_flag {fmt.format_value((flag or 0) * 100, '0%')} missing" if flag is not None else None,
+          f"[pack default] at most {fmt.format_value((flag or 0) * 100, '0%')} missing" if flag is not None else None,
           "0.0%", period=f"{len(need)} deals at {fmt.format_value(reason_from, '0')}%+ off" if need else None,
           source="deal_checks.csv", explains="act",
           missing="no discount reason column in deal_checks.csv")
@@ -1423,7 +1465,7 @@ def territories(c):
     pv = [tables.to_num(r.get("potential_vs_peer_mean")) for r in (card or {}).get("rows", [])]
     pv = [v for v in pv if v is not None]
     c.kpi("in_band", f"Reps inside the ±{band}% band", sum(1 for v in pv if abs(v) <= band) if pv else None,
-          len(pv) if pv else None, f"[pack default] band_pct ±{band}%: every rep", "0,0", explains="where",
+          len(pv) if pv else None, f"[pack default] every rep inside ±{band}%", "0,0", explains="where",
           target_label="All reps", period="potential vs peer-group mean", source="balance_scorecard.csv", missing="balance_scorecard.csv is not in the folder")
     before = g(s, "balance", "before") or {}
     cvs = {k: v.get("cv") for k, v in before.items() if v.get("cv") is not None}
@@ -1431,7 +1473,7 @@ def territories(c):
     after_cv = g(s, "balance", "after", wg, "cv") if wg else None
     cv_ok = g(s, "config", "cv_ok")
     c.kpi("spread", "Book spread (CV), widest group", cvs.get(wg) if wg else None, cv_ok,
-          f"[pack default] cv_ok {cv_ok}" if cv_ok is not None else None, "0.00", explains="fix",
+          f"[pack default] a spread of {cv_ok} or less" if cv_ok is not None else None, "0.00", explains="fix",
           target_label="Ceiling", delta_good="down", period=wg,
           detail=(f"{fmt.format_value(after_cv, '0.00')} after the proposed moves" if after_cv is not None else None),
           missing="no peer-group balance in the summary")
@@ -1655,7 +1697,7 @@ def territories_win_rate(c):
                 f"(95% interval {fmt.format_value(top[2], '0')}–{fmt.format_value(top[3], '0%')}, n={top[4]})",
           data=data, x="group", y="win_rate_pct", low="low_pct", high="high_pct", n="n", format="0.0%",
           y_label="Win rate (%)", subtitle=f"Deals won by {label(prim).lower()} group; the whisker is the 95% interval",
-          so_what=f"The skill's verdict on win rate for this cut: {wr.get('verdict') or 'not stated'} (permutation "
+          so_what=f"The verdict on win rate for this cut: {wr.get('verdict') or 'not stated'} (permutation "
                   "test with a false-discovery control, not the intervals).",
           position={"sizeX": 6, "sizeY": 7})
 
@@ -1685,7 +1727,7 @@ def icp(c):
     total_p = sum(tiers.values()) if tiers else 0
     rng = cfg.get("tier_share_range") or [0.15, 0.35]
     c.kpi("tier12", "Tier 1-2 share", (tiers.get("Tier 1", 0) + tiers.get("Tier 2", 0)) / total_p * 100 if total_p else None,
-          None, "[pack default] tier_share_range", "0.0%", explains="where",
+          None, "[pack default] the usual range", "0.0%", explains="where",
           target_range=[round(rng[0] * 100, 1), round(rng[1] * 100, 1)], period=f"{total_p} prospects" if total_p else None,
           missing="no scored prospects")
     c.kpi("enrich", "Prospects needing enrichment", tiers.get("Enrich first") if tiers else None, fmt_="0,0",
@@ -1700,7 +1742,7 @@ def icp(c):
     cap = g(s, "backtest", "best_captured_tier12")
     flag = g(cfg, "backtest", "capture_flag")
     c.kpi("best12", "Best customers in Tier 1-2", None if cap is None else cap * 100,
-          None if flag is None else flag * 100, f"[pack default] capture_flag {fmt.format_value((flag or 0) * 100, '0%')}" if flag is not None else None,
+          None if flag is None else flag * 100, f"[pack default] at least {fmt.format_value((flag or 0) * 100, '0%')}" if flag is not None else None,
           "0%", explains="why", target_label="Floor", period="back-test",
           missing="too few customers or losses for a back-test")
     if tiers:
@@ -1789,10 +1831,10 @@ def icp(c):
         tied = [r[0] for r in rows if (tables.to_num(r[2]) or 0) == (tables.to_num(best[2]) or 0)]
         facts.update(enr_top=" and ".join(tied), enr_cov=best[1])
         c.add(type="hbar", id="enrichment-gap", title=f"{' and '.join(tied)} is known for only {fmt.format_value(best[1], '0%')} of prospects: fill it first",
-              subtitle="Share of prospects with each attribute filled; highlighted: the skill's top enrichment priority",
+              subtitle="Share of prospects with each attribute filled; highlighted: the one to fill first",
               data=data, x="attribute",
               y="prospect_coverage_pct", format="0%", sort="asc", y_label="Prospects with it filled (%)", highlight=tied,
-              so_what=f"{' and '.join(tied)} {'is' if len(tied) == 1 else 'are'} the skill's top enrichment priority "
+              so_what=f"{' and '.join(tied)} {'is' if len(tied) == 1 else 'are'} the top enrichment priority "
                       f"(filled for {fmt.format_value(best[1], '0%')} of prospects); filling it moves the most scores.",
               position={"sizeX": 12, "sizeY": 6})
     else:
@@ -1967,7 +2009,7 @@ def data_audit(c):
     lr = g(s, "loss_reasons") or {}
     ls = cfg.get("loss_reason_share")
     c.kpi("loss_reason", "Lost without a reason", None if lr.get("share") is None else lr["share"] * 100,
-          None if ls is None else ls * 100, f"[pack default] loss_reason_share {fmt.format_value((ls or 0) * 100, '0%')}"
+          None if ls is None else ls * 100, f"[pack default] at most {fmt.format_value((ls or 0) * 100, '0%')}"
           if ls is not None else None, "0.0%", explains="where", target_label="Ceiling", delta_good="down",
           period=f"{lr.get('lost')} lost deals" if lr.get("lost") else None, missing="no closed-lost deals")
     if dims:
@@ -2039,7 +2081,7 @@ def data_audit(c):
         c.add(type="table", id="fix-list", title=f"Fix these {min(ACTION_ROWS, len(fp['rows']))} issues in order",
               data="data/fix_plan.csv", limit=ACTION_ROWS,
               columns=table_cols(fp, cols, ("open_amount",), {"open_amount": "Open pipeline", "rank": "Order"}),
-              so_what="Each row names an owner and the effort (S, M, L); the success measure is in the skill's fix plan.",
+              so_what="Each row names an owner and the effort (S, M, L); the success measure is in the audit's fix plan.",
               position={"sizeX": 12, "sizeY": 8})
         fix = r1.get("fix", "").rstrip(".")
         take.append(f"Fix first: {fix[:1].lower() + fix[1:]} ({r1.get('records')} records, "
@@ -2185,8 +2227,8 @@ def call_notes(c):
               title=f"{top} pushback comes up most: {cats[top]} of {len(ob['rows'])} quoted objections",
               data=data, x="category", y="quotes", format="0,0", highlight=[top], y_label="Quoted objections",
               subtitle="What buyers pushed back on, one count per quoted sentence (not a CRM field)",
-              so_what=f"{len(accts)} account{'s' if len(accts) != 1 else ''} raised it; the sentences are in the skill's "
-                      "objections file, for the deal review.",
+              so_what=f"{len(accts)} account{'s' if len(accts) != 1 else ''} raised it; the sentences are in "
+                      "objections.csv, for the deal review.",
               position={"sizeX": 6, "sizeY": 7})
         take.append(f"{top} is the commonest objection: {cats[top]} of {len(ob['rows'])} quoted sentences, "
                     f"from {len(accts)} account{'s' if len(accts) != 1 else ''}.")
@@ -2212,7 +2254,7 @@ def call_notes(c):
               so_what="A call with no supported outcome had no sentence matching your outcome words.",
               position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Call outcomes: not configured (add call_outcomes to the call-notes config to read one per call).")
+        c.missing("Call outcomes: no outcome words were set, so no outcome is read per call.")
     held = [r for r in rrows if r.get("status") == "Held back"]
     if held:
         why = {}
@@ -2222,7 +2264,7 @@ def call_notes(c):
         data = c.write("held_back_reasons.csv", ["reason", "values"], sorted(why.items(), key=lambda kv: -kv[1]))
         c.add(type="hbar", id="held-back", title=f"{len(held)} values were held back, for {len(why)} reason{'s' if len(why) != 1 else ''}",
               data=data, x="reason", y="values", format="0,0", y_label="Values held back",
-              subtitle="Values the calls mention that the skill would not write, by its reason",
+              subtitle="Values the calls mention that were not proposed for the CRM, by reason",
               so_what="Nothing held back reaches the CRM import; read the quote before overriding one.",
               position={"sizeX": 12, "sizeY": 6})
     flagged = g(s, "flagged") or []
@@ -2244,7 +2286,7 @@ def call_notes(c):
               title=f"Check these {len(todo)} recommendations before writing: {n.get('check') or 0} change a field",
               data=data, limit=ACTION_ROWS,
               columns=table_cols({"columns": cols}, cols, labels={"current": "In the CRM", "recommended": "The call says"}),
-              so_what="Confirm each with the rep or the contract, then approve it in the skill's changes file; nothing "
+              so_what="Confirm each with the rep or the contract, then approve it in changes.proposed.json; nothing "
                       "is written until you do.",
               position={"sizeX": 12, "sizeY": 9})
     while len(take) < 3:
@@ -2290,7 +2332,7 @@ def measures(c, rows):
     rows = [r for r in rows if r]
     if rows:
         c.add(type="table", id="more-measures", title=f"{rows[0][0]}: {rows[0][1]}", data=c.write("more_measures.csv", ["measure", "value", "basis"], rows),
-              columns=["measure", "value", "basis"], so_what="Definitions are in the skill's method notes.",
+              columns=["measure", "value", "basis"], so_what="The last column says what each figure is measured on.",
               position={"sizeX": 12, "sizeY": 3 + min(8, len(rows))})
 
 
@@ -2402,8 +2444,8 @@ def deal_journeys(c):
         if td is not None:
             w["deals"] = "data/timeline_deals.csv"
         if f.get("trimmed"):
-            w["subtitle"] += (f" (the {f['trimmed'][0]} richest of {f['trimmed'][1]:,} accounts; every account is in the "
-                              "skill's touchpoint file)")
+            w["subtitle"] += (f" (the {f['trimmed'][0]} richest of {f['trimmed'][1]:,} accounts; every account is in "
+                              "the touchpoint file)")
         if sel:
             w["default_account"] = sel["account"]
             ms = sel.get("milestones") or []
@@ -2450,8 +2492,8 @@ def deal_journeys(c):
                   so_what="Usage counts one mark per account and week; deal updates count each stage move.",
                   position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Account timelines: timeline_touchpoints.csv is not in the folder (rerun revops-stage-conversion "
-                  "with an activities, stage history or usage file).")
+        c.missing("Account timelines: no touchpoints to draw (they need an activities, stage history or "
+                  "usage file).")
 
     # conversion differences by deal type
     diffs = (g(s, "conversion") or {}).get("differences") or []
@@ -2470,7 +2512,7 @@ def deal_journeys(c):
               highlight=[f"{d['group']} at {d['stage']}" for d in diffs if d["verdict"] == "higher than the rest"],
               y_label="Moved to the next stage (%)",
               subtitle="Stage conversion where a deal type differs clearly from the rest (closed deals in the window)",
-              so_what="Each bar passed the skill's test against the other types at the same stage; the full table is "
+              so_what="Each bar passed a significance test against the other types at the same stage; the full table is "
                       "in conversion_by_type.csv.", position={"sizeX": 6, "sizeY": 7})
         take.append(f"{best['group']} deals convert at {best['stage']} {round(best['conversion'] * 100)}% against "
                     f"{round(best['rest_conversion'] * 100)}% for the rest (n={best['n']}).")
@@ -2636,7 +2678,7 @@ def lead_lifecycle(c):
               title=f"{f_count} lead lifecycle findings to resolve",
               data="data/findings.csv", limit=ACTION_ROWS,
               columns=table_cols(ftbl, ["id", "check", "severity", "subject", "metric", "evidence"]),
-              so_what="Every row cites the source record and threshold from lead_lifecycle.py.",
+              so_what="Every row cites the source record and the threshold it broke.",
               position={"sizeX": 12, "sizeY": 8})
     else:
         c.missing("Lead lifecycle findings table: findings.csv is empty or missing.")
@@ -2822,7 +2864,7 @@ def billing_collections(c):
                   so_what="Focus collections on 61-90 and 91+ invoices with no owner or chase record.",
                   position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("AR ageing breakdown: no ageing buckets in billing_summary.json.")
+        c.missing("AR ageing breakdown: no ageing buckets were worked out.")
 
     dtbl = c.table("dso.csv")
     if dtbl and dtbl["rows"]:
@@ -3283,7 +3325,7 @@ def marketing_performance(c):
               so_what="Keep sourced credit separate from influenced touches when setting targets.",
               position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Sourced pipeline breakdown: no by_source totals in marketing_summary.json.")
+        c.missing("Sourced pipeline breakdown: no totals by source were worked out.")
 
     ctbl = c.table("channels.csv")
     if ctbl and ctbl["rows"]:
@@ -3513,7 +3555,7 @@ def complete_audit(c):
               so_what="Unscored areas are omitted here; they are not assessed rather than level 0.",
               position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Maturity by area: no funnel areas were scored in report.json.")
+        c.missing("Maturity by area: no funnel areas were scored.")
 
     if stages:
         st_rows = [[f"{st.get('order')}. {st.get('title')}", st.get("findings") or 0, st.get("areas_scored") or 0]
@@ -3524,13 +3566,13 @@ def complete_audit(c):
               title=f"{top_st[0]} carries the most findings ({top_st[1]})",
               data=data, x="stage", y="findings", format="0,0", sort="none", highlight=[top_st[0]],
               y_label="Failure modes found", subtitle="Failure modes grouped by funnel stage",
-              so_what="Use this to target stage-specific deep-dive skills and executive sponsorship.",
+              so_what="Use this to choose which stage to look at more closely first, and who sponsors it.",
               position={"sizeX": 6, "sizeY": 7})
 
     if findings:
         f_rows = [[fd.get("rank"), fd.get("title"), fd.get("severity"), fd.get("effort"), fd.get("score"),
                    ", ".join(a.get("title", "") for a in (fd.get("areas") or [])),
-                   fd.get("owner") or ""] for fd in findings]
+                   reader_words(fd.get("owner") or "")] for fd in findings]
         data = c.write("audit_findings_ranked.csv",
                        ["rank", "title", "severity", "effort", "score", "area", "owner"], f_rows)
         c.add(type="table", id="findings-ranked",
@@ -3548,7 +3590,7 @@ def complete_audit(c):
             pr = ", ".join(f"#{x['rank']} {x['finding']}" for x in (st.get("prerequisites") or []))
             if st.get("deferred_for_prerequisite"):
                 pr += f" (deferred from {st.get('effort_window', 'earlier')})"
-            rm_rows.append([ph.get("window"), st.get("rank"), st.get("finding"), st.get("owner") or "",
+            rm_rows.append([ph.get("window"), st.get("rank"), st.get("finding"), reader_words(st.get("owner") or ""),
                             pr or "-", ", ".join(st.get("done_when") or [])])
     if rm_rows:
         data = c.write("audit_roadmap.csv", ["window", "rank", "finding", "owner", "prerequisites", "done_when"],

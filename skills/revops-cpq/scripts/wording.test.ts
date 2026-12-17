@@ -493,3 +493,25 @@ function cliIn(skill: string, script: string, args: string[]): Record<string, un
   const result = spawnSync(process.execPath, [join(skill, "scripts", script), ...args], { encoding: "utf8" });
   return JSON.parse(result.stdout) as Record<string, unknown>;
 }
+
+// A template without a price table gets the engine's own (quote.ts): its rows are figures, not changed wording.
+for (const name of STARTERS) test(`${name}: an untouched, priced document signs on both sides, over one year and over two`, async () => {
+  const lines = [{ sku: "PLAT-CORE", quantity: "1" }, { sku: "SEAT", quantity: "20" }];
+  const years = [1, 2].map((n) => ({ key: `year_${n}`, label: `Year ${n}`, lines }));
+  const { lines: _, ...open } = readyQuote({ template: name });
+  for (const quote of [readyQuote({ template: name }), { ...open, term_months: 24, years }]) {
+    const made = document(priced(quote));
+    assert.equal(made.code, 0, made.stdout.slice(0, 600));
+    const client = sign(made.folder);
+    assert.equal(client.code, 0, client.stdout.slice(0, 600));
+    assert.equal(sign(`${made.folder}-signed`, "provider", `${made.folder}-both`).code, 0);
+    // Words put in with the figures are still seen.
+    const { olderChanges } = await import("./lib/older.ts");
+    const { loadTemplate } = await import("./lib/pipeline.ts");
+    const { DEFAULT_WORDING_POLICY } = await import("./lib/wording.ts");
+    const text = readFileSync(join(made.folder, "document.md"), "utf8");
+    const changed = (body: string) => olderChanges(body, [loadTemplate(name).sections], DEFAULT_WORDING_POLICY).filter((one) => one.change !== "filled").length;
+    assert.equal(changed(text), 0);
+    assert.ok(changed(text.replace(":::pricing\n", ":::pricing\n\nThe customer may cancel at any time.\n")) > 0);
+  }
+});

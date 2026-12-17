@@ -164,7 +164,7 @@ def _one_order(tbl, name):
                 d = tables.dates_rule.reading(r[c], check["order"])
                 r[c] = d.isoformat() if d else ""
         rows.append(r)
-    return {**tbl, "rows": rows, "date_note": check["note"]}
+    return {**tbl, "rows": rows, "date_note": tables.plain_dates(check["note"])}
 
 
 def _col(tbl, name, what, rel):
@@ -606,7 +606,7 @@ BOARD_FORMULAS = {
                      "the period, S&M from the one before"),
     # the label names the revenue term: revops-marketing-performance's CAC payback is on new-customer ARR
     "CAC payback (net new ARR)": ("prior-period S&M ÷ (net new ARR × gross margin) × 12, in months (public-company "
-                                  "version, on net new ARR; wiki metrics/cac-payback-period.md also lists a "
+                                  "version, on net new ARR; the RevOps wiki also lists a "
                                   "new-customer ARR version, which gives different months)",
                                   "the period, S&M from the one before"),
     "Burn multiple": ("net burn ÷ net new ARR, same period; not defined when net new ARR is zero or negative",

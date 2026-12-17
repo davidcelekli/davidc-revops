@@ -100,12 +100,18 @@ const IS_FOR = /^\W*(?:\d[\d.]*\s+)?(?:(?:this|the|our|your)\s+)?(?:agreement|co
 const SIGNS_UP = /\b(?:sign(?:s|ed|ing)?\s+up|subscrib(?:es?|ing)|commit(?:s|ting)?)\s+(?:to\s+(?:the|this|our)\s+[\w-]+\s+)?for\s+(?:an?\s+(?:fixed\s+|initial\s+)?(?:term|period)\s+of\s+)?$/i;
 const ENDS_THERE = /^\s*(?:$|,|\(|(?:from|starting|beginning|commencing|with)\b)/i;
 
+/** "Service period 1 May 2025 to 30 April 2027 (24 months)": the length in brackets after the contract's own dates. */
+const OWN_PERIOD = /^\W*(?:\d[\d.]*\s+)?(?:the\s+)?(?:(?:initial|service|subscription|contract|licen[cs]e|agreement|order)\s+)?(?:term|period)\b[^;()]{0,120}$/i;
+const IN_BRACKETS = /\(\s*(?:(?:i\.e\.|=|that\s+is|or)\s*)?$/i;
+
 function term(c: Clause): ValueMatch[] {
   return findDuration(c.text).flatMap((m) => {
     // "unless terminated earlier in accordance with clause 12," says nothing about the length.
     const lead = c.text.slice(0, m.start).replace(/,?\s*unless\s+(?:earlier\s+)?terminated[^,]*,/i, " ");
     const after = c.text.slice(m.end);
     if (OTHER_PERIOD.test(lead) || /\b(?:additional|successive|further|subsequent|renew\w*|each|every|notice|prior|first|unless|waiv\w*|free|no charge|suspend\w*|paused|holiday|trial|pilot)\b/i.test(lead)) return [];
+    const bracket = IN_BRACKETS.exec(lead);
+    if (bracket !== null && /^\s*\)/.test(after) && OWN_PERIOD.test(lead.slice(0, bracket.index)) && findDates(lead).length === 2) return [shift(c, m.start, m)];
     const before = /\b(?:(?:an?|the)\s+)?(?:initial|subscription|fixed|committed|full|whole|entire)\s+(?:term\s+of\s+)?$/i.test(lead) && (/\bterm\s+of\s+$/i.test(lead) || /^\s*(?:initial |subscription )?(?:term|period|subscription)\b/i.test(after));
     const length = SUBJECT.test(lead) && /\b(?:continues?|remains? in (?:full force and )?effect|runs?|lasts?|is|has a term|for)\b[^.;]{0,40}\b(?:for|of)\s+(?:an?\s+)?(?:(?:initial |fixed )?(?:term|period) of\s+)?$/i.test(lead) && /\b(?:term|continu\w*|remain\w*|runs?|lasts?|period)\b/i.test(lead);
     const opens = /^\W*$/.test(lead) && /^\s*(?:initial |subscription )?term\b/i.test(after);
@@ -117,23 +123,27 @@ function term(c: Clause): ValueMatch[] {
   });
 }
 
+/** "One invoice a year", "a single bill for every quarter": how often, not all at once. */
+const ONE_EACH = (unit: string): string => String.raw`(?:one|a single) (?:invoice|bill|payment|instal?lment) (?:a|per|each|every|in (?:each|every|a)|for (?:each|every|a)) (?:(?:contract|subscription|calendar|licen[cs]e|service) )?${unit}`;
+/** "All the months of a contract year are put on one invoice". */
+const YEAR_ON_ONE = String.raw`months (?:of|in) (?:a|each|every|the) (?:\w+ )?year\b[^.;]{0,60}\b(?:on|in) (?:one|a single) (?:invoice|bill)|(?:one|a single) (?:invoice|bill)\b[^.;]{0,40}\bmonths (?:of|in) (?:a|each|every|the) (?:\w+ )?year`;
 const CADENCE: [string, RegExp][] = [
-  ["semi-annually", /\b(?:semi-?\s?annual(?:ly)?|every (?:six|6) months|twice (?:a|per|each|every|in each) (?:(?:contract|subscription|calendar|licen[cs]e|service) )?year|half-?yearly|each half(?:[- ]year)?|two (?:equal )?(?:half-?yearly )?instal?lments\b[^.;]{0,80}\b(?:year|annum|annual))\b/i],
-  ["annually", /\b(?:annual(?:ly)?|yearly|once (?:a|per|each|every|in each|in every) (?:(?:contract|subscription|calendar|licen[cs]e|service) )?year|each (?:(?:contract|subscription|calendar|licen[cs]e|service) )?year|every (?:year|twelve months|12 months)|each (?:January|February|March|April|May|June|July|August|September|October|November|December))\b/i],
-  ["quarterly", /\b(?:quarterly|each (?:calendar )?quarter|every (?:quarter|three months|3 months))\b/i],
-  ["monthly", /\b(?:monthly|each (?:calendar )?month|every month)\b/i],
+  ["semi-annually", /\b(?:semi-?\s?annual(?:ly)?|every (?:six|6) months|every half[- ]year|twice (?:a|per|each|every|in each) (?:(?:contract|subscription|calendar|licen[cs]e|service) )?year|half-?yearly|(?:each|per) half(?:[- ]year)?|two (?:equal )?(?:half-?yearly )?instal?lments\b[^.;]{0,80}\b(?:year|annum|annual))\b/i],
+  ["annually", new RegExp(String.raw`\b(?:${ONE_EACH("year")}|${YEAR_ON_ONE}|annual(?:ly)?|yearly|once (?:a|per|each|every|in each|in every) (?:(?:contract|subscription|calendar|licen[cs]e|service) )?year|each (?:(?:contract|subscription|calendar|licen[cs]e|service) )?year|every (?:year|twelve months|12 months)|each (?:January|February|March|April|May|June|July|August|September|October|November|December))\b`, "i")],
+  ["quarterly", new RegExp(String.raw`\b(?:${ONE_EACH("quarter")}|quarterly|each (?:calendar )?quarter|every (?:quarter|three months|3 months))\b`, "i")],
+  ["monthly", new RegExp(String.raw`\b(?:${ONE_EACH("month")}|monthly|each (?:calendar )?month|every month)\b`, "i")],
   ["by milestone", /\bmilestones?\b|\b(?:in|by) stages\b|\d+\s?(?:%|per ?cent)\s+(?:up)?on\b[^.]{3,120}?\d+\s?(?:%|per ?cent)\s+(?:up)?on\b/i],
   ["upfront", /\b(?:up-?\s?front|in full (?:in advance|(?:up)?on|at|before)(?! (?:the |its )?due date)|(?:(?:in|as) )?(?:one|a single) (?:lump sum|amount|payment|sum|instal?lment|invoice)|once,? (?:and )?for the (?:whole|full|entire) (?:term|duration|contract)|for the (?:whole|full|entire|complete) (?:(?:initial|contract|subscription) )?(?:term|duration|period),? in advance|on (?:signature|signing|execution)|upon (?:signature|signing|execution))\b/i],
 ];
 const INVOICED = /\b(?:invoic(?:e|es|ed|ing)|bill(?:ed|s|ing)?|payable|paid|prepaid|charged|collect(?:ed)?|taken)\b/i;
-const NOT_BILLING = /\b(?:interest|late|overdue|overages?|excess|usage above|report\w*|implementation|one[- ]time|expenses|support ticket|audit\w*|review\w*|maintenance)\b/i;
+const NOT_BILLING = /\b(?:interest|rebates?|refund\w*|bonus(?:es)?|commissions?|compare[sd]?|late|overdue|overages?|excess|usage above|report\w*|implementation|one[- ]time|expenses|support ticket|audit\w*|review\w*|maintenance)\b/i;
 /** Words that price the thing rather than say when it is billed: "per month", "Annual fee". Blanked, so positions hold. */
-const PRICE_WORDS = /(?<!\b(?:(?:invoice|bill|instal?ment|payment)s?|once|twice)\s)(?:\b(?:per|a)\s+|(?<=\d\s)each\s+|\/\s*)(?:annum|year|yr|quarter|month|mo)\b|\b(?:annual|yearly|quarterly|monthly)(?=\s+(?:[a-z]+\s+)?(?:fees?|subscription|charges?|price|amount|commitment|total|rate|remuneration|consideration|sum|cost|value|entitlement|allowance)\b)/gi;
+const PRICE_WORDS = /(?<!\b(?:(?:invoice|bill|instal?ment|payment)s?|once|twice|months\s+(?:of|in))\s)(?:\b(?:per|a)\s+|(?<=\d\s)each\s+|\/\s*)(?:annum|year|yr|quarter|month|mo)\b|\b(?:annual|yearly|quarterly|monthly)(?=\s+(?:[a-z]+\s+)?(?:fees?|subscription|charges?|price|amount|commitment|total|rate|remuneration|consideration|sum|cost|value|entitlement|allowance)\b)/gi;
 
 const SPAN = String.raw`(?:calendar\s+|billing\s+|contract\s+|service\s+|subscription\s+|fee\s+)?(?:months?|quarters?|half-?years?|halves|half|years?|periods?|terms?|cycles?|(?:six|three|twelve|6|3|12)\s+months)`;
 const EACH = String.raw`(?:the|each|every|that|a|this|any|its|their|those|these)`;
 /** "for the month ahead", "for the quarter just gone": what the invoice covers, the surest sign. */
-const COVERS_NEXT = new RegExp(String.raw`\b(?:for|covering)\s+(?:the\s+|each\s+)?(?:${SPAN}\s+(?:ahead|to\s+come|to\s+follow|then\s+(?:beginning|starting)|(?:that\s+is\s+)?(?:about\s+to|just)\s+(?:begin\w*|start\w*)|it\s+opens)|(?:coming|next|following|upcoming|forthcoming)\s+${SPAN})\b`, "i");
+const COVERS_NEXT = new RegExp(String.raw`\b(?:for|covering)\s+(?:the\s+|each\s+)?(?:${SPAN}\s+(?:ahead|to\s+come|to\s+follow|then\s+(?:beginning|starting)|(?:that\s+is\s+)?(?:about\s+to|just)\s+(?:begin\w*|start\w*)|(?:that|which)\s+(?:follows?|lies?\s+ahead)|it\s+opens)|(?:coming|next|following|upcoming|forthcoming)\s+${SPAN})\b`, "i");
 const COVERS_PAST = new RegExp(String.raw`\b(?:for|covering)\s+(?:the\s+|each\s+)?(?:${SPAN}\s+(?:just\s+(?:gone|ended|finished|closed|past|completed)|(?:that\s+)?(?:has\s+)?(?:just\s+)?(?:gone|ended|passed|finished|closed)|before|past|behind)|(?:previous|preceding|prior|past|last)\s+${SPAN})\b`, "i");
 const AHEAD = new RegExp(String.raw`\bin\s+advance\b|\b(?:ahead|in\s+front)\s+of\s+${EACH}\s+(?:\w+\s+)?${SPAN}|\b(?:before|prior\s+to)\s+(?:the\s+(?:start|beginning)\s+of\s+)?${EACH}\s+(?:new\s+|relevant\s+)?${SPAN}(?!\s+(?:ends?|closes?|is\s+(?:over|out)|finishes))|\b(?:at|on|from)\s+(?:the\s+)?(?:very\s+)?(?:start|beginning|outset|opening|commencement)\s+of\s+${EACH}\s+(?:\w+\s+)?${SPAN}|\b(?:on\s+)?(?:the\s+)?(?:first|1st)\s+(?:business\s+|working\s+|calendar\s+)?day\s+of\s+(?:${EACH}\s+)?(?:new\s+|relevant\s+)?${SPAN}|\bas\s+${EACH}\s+(?:new\s+)?${SPAN}\s+(?:begins|starts|opens)\b|\bbeforehand\b|\bwhen\s+${EACH}\s+(?:\w+\s+)?${SPAN}\s+(?:begins|starts|opens)\b`, "i");
 const BEHIND = new RegExp(String.raw`\bin\s+arrears?\b|\b(?:once|when|as\s+soon\s+as)\s+${EACH}\s+(?:\w+\s+)?${SPAN}\s+(?:(?:it['\u2019]s\s+for|it\s+covers|concerned|in\s+question)\s+)?(?:(?:is|are|has|have)\s+)?(?:been\s+)?(?:done|over|finished|finishes|complete[ds]?|closed|closes|ended|ends|up|out|behind|passed|elapsed|run|gone)\b|\bafter\s+${EACH}\s+(?:\w+\s+)?${SPAN}(?:\s+(?:(?:it['\u2019]s\s+for|it\s+covers|concerned|in\s+question)\s+)?(?:(?:is|are|has|have)\s+)?(?:been\s+)?(?:done|over|finished|finishes|complete[ds]?|closed|closes|ended|ends|up|out|behind|passed|elapsed|run|gone))?\b|\b(?:at|after|following|on|upon)\s+(?:the\s+)?(?:very\s+)?(?:end|close|conclusion|completion|expiry|last\s+(?:business\s+|working\s+|calendar\s+)?day)\s+of\s+${EACH}\s+(?:\w+\s+)?${SPAN}|\b(?:at|after)\s+(?:month|quarter|year)-end\b|\bafter\s+the\s+(?:event|fact)\b|\b(?:retrospectively|afterwards)\b`, "i");
@@ -188,15 +198,49 @@ export function billingIn(raw: string): ValueMatch | null {
   return { start: Math.min(...starts), end: Math.max(...ends), value, display: value };
 }
 
+/** "Fees paid", "what you have paid", "whatever you paid": money that came in earlier, not how this order is billed. */
+const PAID_BEFORE = /\b(?:(?:fees?|amounts?|sums?|price|total|spend|anything|everything|what(?:ever)?)\s+(?:(?:that|which)\s+)?(?:(?:was|were|has\s+been|have\s+been)\s+)?(?:(?:you|we|they|it|(?:the\s+)?(?:customer|client|buyer|subscriber))\s+)?(?:(?:has|have|had)\s+)?(?:already\s+|actually\s+)?|(?:you|they|we|customer|client|buyer)\s+(?:(?:has|have|had)\s+)(?:already\s+)?|(?<=\b(?:invoices|bills)\s)(?:you|they|we)\s+(?:have\s+)?)paid\b(?!\s+(?:\w+ly\b|up|in\s+(?:advance|arrears?|full|stages|\d|one|two|three|four|equal)|once|twice|each|every|per|on|at|before|when|after|as|by|for|from|to|the\s+first|within)\b)/gi;
+/** The price moves, or the parties look at something: "goes up once a year by 4%", "every year the price is raised". */
+const PRICE_MOVES = /\b(?:prices?|pricing|fees?|charges?|rates?|subscription|it)\b[^.;:]{0,40}?\b(?:go(?:es)?\s+up|rises?|raised|increase[sd]?|climbs?|adjusted|indexed|uplifted)\b|\b(?:meet|look)\b[^.;]{0,40}\b(?:at|to)\b|\d\s*(?:%|per\s?cent)\s+(?:on\s+top\s+of|above|over|more\s+than)\b/i;
+/** One invoice for what: the whole term or price. "One invoice" alone says nothing about how often. */
+const ONE_LONE = /^(?:in |as )?(?:one|a single) (?:lump sum|amount|payment|sum|instal?lment|invoice)$/i;
+const FOR_ALL = /\b(?:whole|entire|full|total|complete|all|term|duration|signature|signing|execution|up-?\s?front|lump|in\s+advance|effective\s+date|start\s+date|commencement)\b/i;
+
 function billing(c: Clause): ValueMatch[] {
-  const verb = INVOICED.exec(c.text);
+  const verb = INVOICED.exec(c.text.replace(PAID_BEFORE, (w) => " ".repeat(w.length)));
   // "was paid for in full in 2024" is history, not how this order bills.
   // "5% less for each year paid up front" is what paying early earns, not how this order is billed.
   if (/\bfor (?:each|every|any) (?:year|quarter|month)s? (?:that is )?(?:pre)?paid\b/i.test(c.text)) return [];
   if (verb === null || /\bcancel\w*\b[^.;]{0,120}\balready paid\b/i.test(c.text) || /\b(?:was|were|has been|have been)\s+(?:already\s+)?(?:paid|invoiced|billed)\b/i.test(c.text)) return [];
+  // "Invoiced annually in advance, and the fee rises by 3% each year": only the half that bills is read.
+  const raised = (t: string): string => t.replace(/\b(?:invoices?|bills?)\b[^.;]*?\braised\b/gi, (w) => " ".repeat(w.length));
+  if (PRICE_MOVES.test(raised(c.text))) {
+    let from = 0;
+    for (const part of c.text.split(/(?<=,\s)|(?=\band\b)/i)) {
+      const here = { from: c.from + from, to: c.from + from + part.length, text: part };
+      from += part.length;
+      if (!PRICE_MOVES.test(raised(part)) && INVOICED.test(part.replace(PAID_BEFORE, " ")) && billingIn(part) !== null) return billing(here);
+    }
+    return [];
+  }
   const found = billingIn(c.text);
   if (found === null || (found.value !== "by milestone" && NOT_BILLING.test(c.text))) return [];
+  if (found.value.startsWith("upfront") && ONE_LONE.test(c.text.slice(found.start, found.end).trim()) && (!FOR_ALL.test(c.text) || /\b(?:travel|costs|expenses|project|set-?up)\b/i.test(c.text))) return [];
+  // "Payable in each Contract Year": which year's money it is, not how often the invoice comes.
+  if (/^(?:annually|quarterly|monthly)$/.test(found.value) && /(?<!\b(?:invoices?|bills?|invoiced|billed)\s+)\b(?:in|for|of|during|over)\s+$/i.test(c.text.slice(0, found.start)) && /^(?:each|every)\b/i.test(c.text.slice(found.start))) return [];
   return [{ ...found, start: c.from + Math.min(verb.index, found.start), end: c.from + Math.max(verb.index + verb[0].length, found.end) }];
+}
+
+/** "One invoice a year. It comes at the start of the year": the next sentence about the same invoice gives the timing. */
+const SAME_INVOICE = /^\s*(?:\d[\d.]*\s+)?(?:it|they|this|these|each|(?:the|that|this|each|every)\s+(?:invoice|bill)s?)\s+(?:(?:is|are|will\s+be|shall\s+be|will|shall|always|then)\s+)*(?:comes?|arrives?|sent|issued|raised|goes\s+out|go\s+out|made\s+out|covers?|reaches)\b/i;
+function billingWithNext(c: Clause, next: Clause | undefined): ValueMatch[] {
+  const read = billing(c);
+  const one = read[0];
+  if (one === undefined || next === undefined || !/^(?:annually|semi-annually|quarterly|monthly)$/.test(String(one.value)) || !SAME_INVOICE.test(next.text)) return read;
+  const timing = timingIn(next.text);
+  if (timing === null) return read;
+  const value = `${one.value} in ${timing.when}`;
+  return [{ ...one, end: next.from + timing.end, value, display: value }];
 }
 
 function fee(c: Clause, per: "year" | "month"): ValueMatch[] {
@@ -231,12 +275,22 @@ function free(c: Clause): ValueMatch[] {
 
 /** Words that a term keeps going for another period unless someone stops it, or that it needs a new agreement. */
 const GOES_ON = /\b(?:shall|will|is|are|be)\b[^.;]{0,30}\b(?:renew(?:s|ed)?|extend(?:ed|s)?|continue|roll(?:s|ed)? (?:over|on)|carry on)\b|\b(?:renews|extends|rolls (?:over|on)|continues|carr(?:y|ies) on)\b/i;
-const AGAIN = /\b(?:additional|successive|further|subsequent|consecutive|another|one-year|like|same|equal|every month|each month|every year|each year|monthly|from year to year|by one year|by (?:twelve|12) months|indefinitely|at a time|until either|year-to-year|month-to-month)\b/i;
+const AGAIN = /\b(?:additional|successive|further|subsequent|consecutive|another|one-year|like|same|equal|every month|each month|every year|each year|monthly|from year to year|by (?:one|a) (?:further )?year|by (?:twelve|12) months|indefinitely|at a time|until either|year-to-year|month-to-month)\b/i;
 const AGREED = /\b(?:mutual\w*|both parties|parties (?:sign|agree)|signed order|signed by|written agreement|new order|separate order|renewal order|by agreement|upon agreement|customer(?:'s)? (?:written )?(?:election|request)|at (?:its|customer's) option)\b/i;
 const OPTION = /\b(?:may|option to|right to)\s+(?:extend|renew)\s+(?:the\s+|this\s+)?(?:initial\s+)?(?:term|contract|agreement|order|subscription)\b/i;
 const LAPSES = /\b(?:term|order(?: form)?|agreement|subscription|contract|licen[cs]es?)\b[^.;]{0,60}\b(?:do|does|will|shall)\s+not\s+(?:automatically\s+)?renew\b|\b(?:terminate|expire|end)s?\s+automatically\b(?![^.;]*\bunless\b)/i;
 const NEEDED = /\b(?:any|each) (?:renewal|extension)(?: of [^.;]{0,30})? (?:requires?|is subject to|must|shall require|will require)\b|\bonly\b|\bexpires? (?:automatically )?at the end\b|\bunless renewed by\b|\bends? at the (?:close|end)\b|\brenewal will require\b/i;
-function renewal(c: Clause): ValueMatch[] {
+/** Staying on after the end renews nothing: conduct or use, a refusal, and the term, not a guarantee or an earlier order. */
+const STAYING_ON = (() => {
+  const doing = String.raw`(?:conduct|acts?|actions?|behaviou?r|course\s+of\s+dealing|performance|acceptance|(?:continued|further|later|subsequent|ongoing)\s+(?:use|access|service|supply|performance|payment)|(?:go(?:ing)?\s+on|carry(?:ing)?\s+on|keep(?:ing)?|continu(?:e|ing)\s+(?:to|the))\s+(?:us(?:e|ing)|pay(?:ing)?))`;
+  const again = String.raw`(?:(?:an?|any|the|tacit|implied|automatic)\s+){0,2}(?:renewal|extension|prolongation|renewing|extending|prolonging)\b(?!\s+of\s+(?!(?:the|this|its|any)\s+(?:(?!earlier|previous|prior|original|old|former)\w+\s+)?(?:term|order|contract|agreement|subscription|period)))`;
+  const read = String.raw`(?:(?:construed|read|taken|treated|regarded|deemed|understood|interpreted|seen|considered)\s+(?:as|to\s+be)|amounts?\s+to|constitutes?|counts?\s+as|(?:is|be|mean|means))`;
+  return new RegExp(String.raw`\b(?:no|nothing|neither)\b[^.;]{0,80}?\b(?:${doing}|do(?:es|ne)?\b)[^.;]{0,120}?\b${read}\s+${again}|\b${doing}[^.;]{0,120}?\b(?:not|never)\s+(?:be\s+)?${read}\s+${again}|\b${doing}[^.;]{0,120}?\bis\s+(?:not|never|no)\s+${again}`, "i");
+})();
+/** "The term expires on ...", said outright. "After the term ends, ..." only says when the rest of the sentence applies. */
+const ITS_END = /\b(?:term|order(?:\s+form)?|contract|agreement|subscription|licen[cs]e|it)\s+(?:(?:shall|will|simply|just|then|automatically)\s+)*(?:expires?|lapses?|ends?|terminates?|runs?\s+out|comes?\s+to\s+an\s+end)\b(?!\s+date)/i;
+const WHEN_OVER = /\b(?:after|once|when|whenever|if|where|upon|until|as\s+soon\s+as|before)\b[^,;]*/gi;
+function renewal(c: Clause, before = ""): ValueMatch[] {
   const nothing = /\b(?:nothing|none of (?:this|it|the \w+))\s+(?:here\s+)?(?:will\s+)?(?:automatically\s+)?(?:renews?|rolls? over|extends?|continues?|carr(?:y|ies) on)\b/i.exec(c.text);
   // "Nothing the Client holds under Order Form OF-9 carries on alongside this order": the earlier paper, not a renewal.
   const beside = /\b(?:alongside|beside|next to|in parallel)\b/i.test(c.text);
@@ -245,6 +299,11 @@ function renewal(c: Clause): ValueMatch[] {
   // "Any renewal clause in the general terms is not to be applied": whatever it says, this order does not renew by it.
   const unused = /\b(?:renewal|extension)\s+(?:clause|provision|term)s?\b[^.;]{0,80}\b(?:not|never)\s+(?:to\s+be\s+|be\s+)?appl(?:y|ied|icable)\b/i.exec(c.text);
   if (unused !== null) return [{ start: c.from + unused.index, end: c.from + unused.index + unused[0].length, value: "no", display: "no" }];
+  // "The term lapses, and no conduct is to be read as a renewal". Without the end beside it, the clause only says what
+  // happens to somebody who stays on, and the order may renew by its own terms.
+  const taken = STAYING_ON.exec(c.text) ?? /\b(?:continued|further|later|subsequent|ongoing)\s+(?:use|access)\b[^.;]{0,80}?\b(?:does|do|shall|will)\s+not\s+(?:renew|extend|prolong)\b/i.exec(c.text);
+  if (taken !== null && !ITS_END.test(`${before}; ${c.text.replace(taken[0], " ")}`.replace(WHEN_OVER, " "))) return [];
+  if (taken !== null) return [{ start: c.from + taken.index, end: c.from + taken.index + taken[0].length, value: "no", display: "no" }];
   // "Failing that, a new period of 12 months follows": the next period comes unless somebody acts.
   const next = /\b(?:failing (?:that|which|this)|otherwise|if not|in default of (?:that|which)),?\s+(?:a|another|the)\s+(?:new|further|next|fresh)\s+(?:period|term)\b[^.;]{0,40}\b(?:follows?|begins?|starts?|runs?)\b/i.exec(c.text);
   if (next !== null) return [{ start: c.from + next.index, end: c.from + next.index + next[0].length, value: "yes", display: "yes" }];
@@ -273,7 +332,7 @@ function renewal(c: Clause): ValueMatch[] {
   if (yes === null || agreed !== null || /\b(?:not|never)\b/i.test(yes[0])) return [];
   // "renews unless cancelled" needs no word for another period; "extended" does.
   const again = AGAIN.test(c.text) || /\brenew/i.test(yes[0]);
-  return again && (/\bunless\b|\bsave (?:where|that|if)\b|\buntil ended\b|\band either (?:side|party) (?:can|may)\b|\bautomatic\w*\b|\b(?:by itself|on its own|of its own accord|without (?:any )?(?:further|separate) (?:action|notice|order|signature|agreement))\b|\buntil (?:either|you|cancel\w*|terminat\w*)\b|\bfailing which\b|\botherwise\b|\bif\s+(?:nobody|no\s+one|neither\s+(?:party|side|of\s+us)|(?:you|we|they)\s+(?:do\s+not|don[\u2019']t))\b[^,;.]{0,50}\b(?:cancel|terminat|object|notice|stop)/i).test(c.text) ? [span(yes, true)] : [];
+  return again && (/\bunless\b|\bsave (?:where|that|if)\b|\buntil ended\b|\band either (?:side|party) (?:can|may)\b|\bautomatic\w*\b|\b(?:by itself|on its own|of its own accord|without (?:any )?(?:further|separate) (?:action|notice|order|signature|agreement))\b|\buntil (?:either|you|cancel\w*|terminat\w*)\b|\bwithout (?:any |prior |further )?notice\b|\bfailing which\b|\botherwise\b|\bif\s+(?:nobody|no\s+one|neither\s+(?:party|side|of\s+us)|(?:you|we|they)\s+(?:do\s+not|don[\u2019']t))\b[^,;.]{0,50}\b(?:cancel|terminat|object|notice|stop)/i).test(c.text) ? [span(yes, true)] : [];
 }
 
 const UNUSED = /\b(?:unused|unspent|unconsumed|undrawn|left ?over|unutili[sz]ed|(?:not|n['\u2019]t)\s+(?:been\s+)?(?:used|consumed|drawn|spent|taken)|remain(?:s|ing)?\s+(?:unused|unspent|unconsumed))\b/i;
@@ -332,16 +391,27 @@ function increase(c: Clause): ValueMatch[] {
 
 const NOT_ABOVE = new RegExp(String.raw`(?:\b(?:not|never)|n['\u2019]t)\s+(?:\w+\s+){0,2}?(?:raise|increase|put\s+up|put|lift|rise|go\s+up|be\s+(?:raised|increased))\s+(?:(?:the|our|your|its|any|up)\s+)*(?:(?:annual|subscription|renewal|contract|monthly)\s+)?(?:(?:prices?|pricing|fees?|charges?|rates?|subscription)\s+)?(?:up\s+)?by\s+(?:more|greater|higher)\s+than\s+$`, "i");
 const AT_MOST = new RegExp(String.raw`${OWN_PRICE}${RISES}\s+(?:by\s+)?(?:an?\s+maximum\s+of|at\s+most|up\s+to|no\s+more\s+than|not\s+more\s+than)\s+$`, "i");
+/** The fees of one term held against those of the term before: "shall not exceed the prior fees by more than 4%". */
+const NEXT_TERM = /\b(?:renewal|renewed|following|subsequent|succeeding|next|new|later|each|any)\s+(?:(?:contract|subscription|renewal)\s+)?(?:terms?|periods?|years?|fees?|prices?|charges?)\b|\b(?:on|at|upon)\s+renewal\b/i;
+const TERM_BEFORE = /\b(?:prior|previous|preceding|expiring|last|current|then[- ]current|ending|existing)\s+(?:(?:contract|subscription|renewal)\s+)?(?:terms?|periods?|years?|fees?|prices?|charges?)\b|\b(?:term|period|year)\s+(?:immediately\s+)?(?:before|preceding|just\s+ended)\b/i;
+const NEVER = /\b(?:not|never|no\s+(?:event|case|circumstances?)|cannot|neither)\b|n['\u2019]t\b/i;
+const ABOVE = /^\s*(?:above|over|higher\s+than|greater\s+than|in\s+excess\s+of|more\s+than)\b/i;
+function capOverTermBefore(lead: string, after: string): boolean {
+  const all = `${lead} ${after}`;
+  if (!/\b(?:prices?|pricing|fees?|charges?|subscription)\b/i.test(lead) || !NEXT_TERM.test(all) || !TERM_BEFORE.test(all) || /\b(?:usage|overages?|consumption|travel|estimates?|liabilit\w*|interest|late)\b/i.test(all)) return false;
+  if (NEVER.test(lead) && (/\b(?:exceed|(?:be\s+)?(?:higher|greater|more|above))\b.*\bby\s+(?:more\s+than|over|greater\s+than)\s+$/i.test(lead) || (/\bmore\s+than\s+$/i.test(lead) && ABOVE.test(after)))) return true;
+  return (/\b(?:at\s+(?:the\s+)?most|no\s+more\s+than|not\s+more\s+than|a\s+maximum\s+of|up\s+to)\s+$/i.test(lead) && ABOVE.test(after)) || /\bexceed\b.*\bby\s+(?:no\s+more\s+than|not\s+more\s+than|at\s+most|a\s+maximum\s+of)\s+$/i.test(lead);
+}
 /** "We will not raise your price by more than 5%", "the price can go up by a maximum of 4%". */
 function increaseCap(c: Clause): ValueMatch[] {
   return findPercent(c.text).filter((m) => {
     const lead = c.text.slice(0, m.start);
-    return AT_MOST.test(lead) || (NOT_ABOVE.test(lead) && /\b(?:(?:your|our|the|all|its|subscription|renewal|annual|contract)\s+(?:prices?|pricing|fees?|charges?|rates?|subscription)|^\W*(?:prices?|pricing|fees?|charges?|rates?))\b/i.test(lead) && !/\b(?:error|failure|response|tax|exchange|churn)\s+rates?\b/i.test(lead));
+    return capOverTermBefore(lead.replace(/\s+/g, " "), c.text.slice(m.end)) || AT_MOST.test(lead) || (NOT_ABOVE.test(lead) && /\b(?:(?:your|our|the|all|its|subscription|renewal|annual|contract)\s+(?:prices?|pricing|fees?|charges?|rates?|subscription)|^\W*(?:prices?|pricing|fees?|charges?|rates?))\b/i.test(lead) && !/\b(?:error|failure|response|tax|exchange|churn)\s+rates?\b/i.test(lead));
   }).map((m) => shift(c, m.start, m));
 }
 
 export function sentenceValues(text: string, rule: SentenceRule, order?: DateOrder): ValueMatch[] {
-  return clauses(text).flatMap((c) => {
+  return clauses(text).flatMap((c, i, all) => {
     switch (rule) {
       case "start":
       case "end":
@@ -353,11 +423,11 @@ export function sentenceValues(text: string, rule: SentenceRule, order?: DateOrd
       case "monthly_fee":
         return fee(c, "month");
       case "billing":
-        return billing(c);
+        return billingWithNext(c, all[i + 1]);
       case "free_period":
         return free(c);
       case "renewal":
-        return renewal(c);
+        return renewal(c, text[c.from - 1] === ";" ? all[i - 1]?.text : "");
       case "rollover":
         return rollover(c);
       case "total":

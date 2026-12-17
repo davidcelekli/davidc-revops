@@ -73,9 +73,10 @@ modes no skill can show from data are listed there as `interview_only`, with the
    was checked and the output shows the check ran. "No rows" alone is not "healthy": it stays in
    the interview. Your answers in `answers.json` win over the data; the report warns when the data
    shows a failure your answer didn't mark. Maturity is never scored from data.
-5. The report cites the wiki page for every finding and adds "Skill evidence" lines (skill, file,
-   rows, check) plus a table of what each skill ran, found and answered. A missing skill is named
-   there and its questions fall back to the interview.
+5. The report cites the wiki page for every finding and adds "In your data" lines (analysis, file,
+   rows, check) plus a table of what each analysis found and answered. One that wasn't supplied is
+   listed there and its questions fall back to the interview. `report.md` calls the skills by plain
+   names ("ICP scoring"); `report.json` and `plan.md` keep the skill names.
 
 **Single questions: route to the decision.** Read the matching wiki summary, select the sibling
 skill whose registry questions match, and run it on the evidence available. Use the result and
@@ -246,6 +247,10 @@ Hand back the `audit/` folder and a short summary in chat:
 1. **Plan** (`plan.md`, `plan.json`): questions to ask, by stage and page, with Listen for,
    Follow-up and notes; skipped questions with the reason.
 2. **Report** (`report.md`, `report.json`):
+   - "Before anyone acts: what is still to be settled" (`to_settle` in the JSON): one person, first
+     deliverable and date per action; the money and deadlines the severity x effort order leaves
+     out; a baseline, target and check date per proof metric; how many answers each finding rests
+     on. Settle these with the user; the report never fills them in;
    - maturity by stage (areas scored, mean, lowest, findings, what wasn't scored) and by area (the
      rubric text at the current level and what the next level needs);
    - failure modes found, ranked by severity × inverse effort (pack default weights: high 3,
@@ -255,7 +260,7 @@ Hand back the `audit/` folder and a short summary in chat:
      owner from the page and the owning roles of its area, the metric to watch, the metric that
      proves the fix, templates, cases, the failures it leads to and notes; every item cites its
      page path under `references/wiki/`;
-   - a 30/60/90-day plan (pack default rule): baseline the signal metrics first; effort S in days
+   - a 30/60/90-day plan (pack default rule): baseline the signal and proof metrics first; effort S in days
      1–30 (at most 3), M in 31–60, L in 61–90, with a fix moved later when the audit also found its
      root cause and that comes first; re-score and read the proof metrics at day 90;
    - questions planned but not answered (not assessed, not healthy) and warnings.
@@ -332,7 +337,7 @@ What came out (`examples/report.md`):
   scored. Stage 6 (operating system) has no area rubric, so it shows findings only: RevOps run as a
   ticket queue, plus manual provisioning and booked-vs-contract, which also occur in its systems
   topic.
-- Days 1–30: baseline the signal metrics; fix stale pipeline, enforce stage requirements, lock
+- Days 1–30: baseline the signal and proof metrics; fix stale pipeline, enforce stage requirements, lock
   discount fields until negotiation. Days 31–60: stage definitions, forecast category rules,
   provisioning, discount authority, booked-vs-contract, renewals at close, health score validation.
   Days 61–90: join self-serve and sales funnels; re-score.

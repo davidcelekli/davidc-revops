@@ -115,7 +115,7 @@ Customer accounts with no logged meeting: 33.3% (1 of 3; 95% CI 6.1-79.2%; small
 | Sorrelby | Tom Reyes | 2026-06-02 | 182 | 2026-12-20 | no meeting in 90 days |
 | Hazelmoor | Ines Vale | 2026-09-18 | 74 | 2027-02-01 | no meeting in 60 days |
 
-Activity types not read as a meeting: Email (1). Add any that are to meeting_types.
+Activity types not read as a meeting: Email (1). Add any that are to meeting types.
 
 Limits: meetings that were held but not logged look like no contact: sync calendars first; pooled or in-product contact for small accounts is not a meeting.
 

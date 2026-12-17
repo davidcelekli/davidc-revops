@@ -1029,7 +1029,7 @@ class Audit:
         self.archive = []            # contacts proposed for archiving
         self.loss_reason_stats = None
         self.owner_checked = set()   # objects whose blank owners the orphan check reports
-        self.motion = (cfg.get("motion") or "sales-led", "set in the config" if cfg.get("motion") else "not detected yet")
+        self.motion = (cfg.get("motion") or "sales-led", "as you set it" if cfg.get("motion") else "not detected yet")
         self.matching_backlog = 0    # sign-up contacts with no company yet (product-led), left unlinked
         self.backlog_ids = set()     # their IDs: no rep owns an unmatched sign-up yet, so no owner isn't flagged
         data = dict(data)
@@ -1074,13 +1074,13 @@ class Audit:
             n_bad += bool(ambiguous)
         if style == "eu":
             self.notes.append("Amounts use a decimal comma (1.234,56), detected from the file"
-                              + (" (set by decimal_separator in the config)." if self.cfg.get("decimal_separator")
-                                 else "; set decimal_separator in the config if that's wrong."))
+                              + (" (as you set it)." if self.cfg.get("decimal_separator")
+                                 else "; say so if that's wrong."))
         if style == "mixed":
             self.notes.append(f"The amount column mixes decimal-comma and decimal-point formats ({counts.get('eu', 0)} "
                               f"look like 1.234,56 and {counts.get('us', 0)} like 1,234.56), so {n_bad} amounts with a "
-                              "separator couldn't be read safely and are listed as unreadable. Set decimal_separator "
-                              "in the config to read them one way.")
+                              "separator couldn't be read safely and are listed as unreadable. Say which format "
+                              "is right to read them one way.")
 
     def amount(self, o):
         """The parsed amount, or None if blank or unreadable."""
@@ -1100,7 +1100,7 @@ class Audit:
         if check not in self.assessed:
             if self.no_dates and re.search(r"\bdate|activity|last.modified|push", reason):
                 reason = (f"the day/month order of the dates in the {', '.join(k.replace('_', ' ') for k in self.no_dates)} "
-                          "export " + ("doesn't fit the order set in the config" if self.date_stats[self.no_dates[0]]["_file"]["check"]["basis"]
+                          "export " + ("doesn't fit the order you set" if self.date_stats[self.no_dates[0]]["_file"]["check"]["basis"]
                                        == "stated" else "can't be decided"))
             self.not_assessed.setdefault(check, reason)
 
@@ -1918,9 +1918,9 @@ class Audit:
         """(motion, how it was set). A self-serve sign-up source on contacts (sign-up, free trial, self-serve,
         in-app) marks product-led sign-ups; plg when they are at least plg_signup_share of contacts."""
         if self.cfg.get("motion"):
-            return self.cfg["motion"], "set in the config"
+            return self.cfg["motion"], "as you set it"
         if self.cfg.get("unmatched_contacts_expected"):
-            return "plg", "set in the config (unmatched_contacts_expected)"
+            return "plg", "you said contacts without an account are expected"
         if not self.contacts or not (self.has("contact", "lead_source") or self.has("contact", "signup_date")):
             return "sales-led", "assumed: no contact source or sign-up date column to detect sign-ups from"
         n = sum(1 for c in self.contacts if self.signup_contact(c))
@@ -2169,6 +2169,7 @@ class Audit:
             date(o.get("created_date")) and (self.as_of - date(o["created_date"])).days <= cfg["stage_window_days"])]
         counts = Counter((o.get("stage") or "").strip().lower() for o in window)
         total = sum(counts.values())
+        self.stage_deals = (total, len(self.open_opps), self.has("opportunity", "created_date"))
         indicative = total < cfg["min_deals_for_stage_share"]
         top = None   # highest probability so far, in stage order
         for s in stages:
@@ -2399,13 +2400,13 @@ class Audit:
         self.automation_count = len(autos)
         by_name = {a["name"].strip().lower(): a for a in autos}
         if not autos:
-            self.skip("untested_automation_change", "no automation list (--automations)")
-            self.skip("automation_departed_owner", "no automation list (--automations)")
+            self.skip("untested_automation_change", "no automation list")
+            self.skip("automation_departed_owner", "no automation list")
         else:
             self._automation_changes(autos)
             self._automation_owners(autos)
         if not runs:
-            self.skip("automation_failure", "no automation run log (--automation-runs)")
+            self.skip("automation_failure", "no automation run log")
         else:
             self._automation_runs(runs, autos, by_name)
 
@@ -2443,7 +2444,7 @@ class Audit:
     def _automation_owners(self, autos):
         status = self._user_status()
         if status is None:
-            return self.skip("automation_departed_owner", "no user list (--users) to tell who has left")
+            return self.skip("automation_departed_owner", "no user list to tell who has left")
         col = "owner" if self.has("automation", "owner") else "modified_by" if self.has("automation", "modified_by") \
             else None
         if col is None:
@@ -2969,7 +2970,7 @@ def text_vars(audit):
             "window_days": cfg["stage_window_days"],
             "next_from": audit.required_label("next_step", {}) or "where your process requires one",
             "amount_from": audit.required_label("amount", {}) or "where your process requires one",
-            "child_owner_fix": ("; align child owners with the parent's owner (your config says children follow "
+            "child_owner_fix": ("; align child owners with the parent's owner (you said children follow "
                                 "the parent)" if cfg.get("child_owner_follows_parent") else "")}
 
 
@@ -2992,9 +2993,9 @@ def recommendations(audit, plan, sc):
     rec("past_close_date", "this week", f"Reps update or close the {n('past_close_date')} open deals with a past close date",
         f"they carry {amt('past_close_date')} of open pipeline that the forecast still counts",
         "open deals with a past close date, checked every Monday", "sales managers", "S")
-    inactive = sum(1 for i in audit.issues if i["check"] == "orphan" and "inactive" in i["detail"])
+    inactive = len({(i["object"], i["record_id"]) for i in audit.issues if i["check"] == "orphan" and "inactive" in i["detail"]})
     if inactive:
-        rec("orphan", "this week", f"Reassign the {inactive} records owned by inactive users",
+        rec("orphan", "this week", f"Reassign the {plural(inactive, 'record')} owned by inactive users",
             "nobody is working them, and open deals among them go unforecast", "records owned by inactive users: 0",
             "sales managers and RevOps", "S")
     acc_groups = [m for m in audit.merges if m["object"] == "account"]
@@ -3490,7 +3491,7 @@ def write_prevention(path, audit, plan):
     ]
     if cfg.get("child_owner_follows_parent"):
         rules.append(("account_hierarchy", "When a parent's owner changes, update child owners too (reparenting "
-                                           "doesn't); your config says children follow the parent's owner."))
+                                           "doesn't); you said children follow the parent's owner."))
     else:
         rules.append(("account_hierarchy", "Warn when a customer account has no ultimate parent set (ACC-001); a "
                                            "child account may keep its own owner, contract and renewal date."))
@@ -3622,6 +3623,20 @@ def reviewed_section(audit):
     if audit.not_found:
         L += ["", "Decisions that matched nothing (fixed, or the records changed): " + ", ".join(audit.not_found) + "."]
     return L
+
+
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
 
 
 def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
@@ -3773,7 +3788,11 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         for r in comp:
             L.append(f"| {r['stage']} | {r['order'] or '-'} | {r['deals']} | {r['complete']} | {r['share']:.0%} |")
     if getattr(audit, "stage_stats", None):
-        L += ["", "## Stages", "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
+        n, every, dated = audit.stage_deals
+        last = f"created in the last {audit.cfg['stage_window_days']} days"
+        L += ["", "## Stages", "", (f"Counts all {plural(every, 'open deal')}" + (f", each {last}." if dated else ".") if n == every else
+              f"Counts the {n} of {every} open deals {last}, so a stage nobody uses any more shows as empty. "
+              "The other tables count every open deal."), "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
         for s, v in audit.stage_stats.items():
             p = "-" if v["probability"] is None else f"{v['probability']:g}%"
             L.append(f"| {s} | {v['rank'] or '-'} | {p} | {v['open_deals']} | {v['share']:.1%} |")
@@ -3794,7 +3813,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
                  f"Owner: {r['owner']}. Effort: {r['effort']}.")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(mask_email("\n".join(L)) + "\n")
+        fh.write(plain_dates(mask_email("\n".join(L))) + "\n")
 
 
 # ---------- main ----------

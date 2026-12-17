@@ -156,7 +156,7 @@ class Sample(unittest.TestCase):
     def test_competitor_decoys(self):
         self.assertFalse(self.by["Brightlark"]["below_overall"])
         self.assertEqual(self.by["Tessaro"]["battlecard_status"], "rate fell; card recent")
-        self.assertEqual(self.by["Quillon"]["battlecard_status"], "card old; rate not falling")
+        self.assertEqual(self.by["Quillon"]["battlecard_status"], "card old; rate lower, within chance (earlier n=15, recent n=15)")
         self.assertTrue(self.by["Pellwick"]["shown"].startswith("too few"))
         self.assertEqual(len(self.finding("WL-CMP-3")), 1)
 

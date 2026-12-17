@@ -88,7 +88,7 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Corner 08 | 59.2 | Red | 0.857 | 2026-04-30 | usage 49; seat_utilisation 81.8; support 30; nps 100; late_payment 100; integrations_live 24.7 |
 | Bridge 05 | 60.6 | Yellow | 0.857 | 2026-11-30 | usage 41; seat_utilisation 100; support 30; nps 60; late_payment 100; integrations_live 52.3 |
 | Corner 02 | 60.7 | Yellow | 0.857 | 2026-04-30 | usage 33; seat_utilisation 100; support 70; nps 60; late_payment 100; integrations_live 24.7 |
-| Corner 17 | 63.3 | Yellow | 0.857 | 2026-11-30 | usage 33; seat_utilisation 92.9; support 100; nps 60; late_payment 100; integrations_live 19.5 |
+| Corner 17 | 63.4 | Yellow | 0.857 | 2026-11-30 | usage 33; seat_utilisation 92.9; support 100; nps 60; late_payment 100; integrations_live 19.5 |
 | Corner 03 | 64.1 | Yellow | 0.857 | 2026-05-31 | usage 40; seat_utilisation 83.3; support 70; nps 60; late_payment 100; integrations_live 55.6 |
 | Corner 10 | 65.3 | Yellow | 0.857 | 2026-06-30 | usage 35; seat_utilisation 92.3; support 70; nps 60; late_payment 100; integrations_live 59.2 |
 | Corner 14 | 66 | Yellow | 0.857 | 2026-04-30 | usage 34; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 24.7 |
@@ -100,8 +100,8 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Summit 02 | 68 | Yellow | 0.857 | 2026-04-30 | usage 100; seat_utilisation 100; support 30; nps 60; late_payment 100; integrations_live 8 |
 | Corner 05 | 68.2 | Yellow | 0.857 | 2026-07-31 | usage 59; seat_utilisation 92.9; support 70; nps 60; late_payment 100; integrations_live 39.6 |
 | Bridge 08 | 68.8 | Yellow | 0.857 | 2026-11-30 | usage 83; seat_utilisation 90.9; support 30; nps 100; late_payment 100; integrations_live 19.5 |
-| Corner 13 | 68.8 | Yellow | 0.857 | 2026-03-31 | usage 51; seat_utilisation 90; support 70; nps 60; late_payment 100; integrations_live 59.1 |
-| Corner 06 | 71.2 | Yellow | 0.857 | 2026-08-31 | usage 56; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 23.5 |
+| Corner 13 | 68.9 | Yellow | 0.857 | 2026-03-31 | usage 51; seat_utilisation 90; support 70; nps 60; late_payment 100; integrations_live 59.1 |
+| Corner 06 | 71.3 | Yellow | 0.857 | 2026-08-31 | usage 56; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 23.5 |
 | Summit 05 | 71.6 | Yellow | 0.857 | 2026-07-31 | usage 100; seat_utilisation 99; support 30; nps 100; late_payment 100; integrations_live 0.7 |
 | Summit 04 | 71.7 | Yellow | 0.857 | 2026-06-30 | usage 100; seat_utilisation 99.5; support 30; nps 100; late_payment 100; integrations_live 0.7 |
 | Summit 10 | 72.2 | Yellow | 0.857 | 2026-06-30 | usage 100; seat_utilisation 99; support 30; nps 100; late_payment 100; integrations_live 4.6 |
@@ -120,20 +120,20 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Corner 33 | 76.1 | Yellow | 0.857 | 2026-11-30 | usage 90; seat_utilisation 83.3; support 70; nps 60; late_payment 100; integrations_live 52.3 |
 | Corner 42 | 76.1 | Yellow | 0.857 | 2026-11-30 | usage 92; seat_utilisation 86.7; support 30; nps 60; late_payment 100; integrations_live 85.2 |
 | Corner 26 | 76.5 | Yellow | 0.857 | 2026-11-30 | usage 93; seat_utilisation 81.8; support 70; nps 60; late_payment 100; integrations_live 52.3 |
-| Corner 28 | 76.9 | Yellow | 0.857 | 2026-11-30 | usage 86; seat_utilisation 92.3; support 70; nps 60; late_payment 100; integrations_live 52.3 |
+| Corner 28 | 77 | Yellow | 0.857 | 2026-11-30 | usage 86; seat_utilisation 92.3; support 70; nps 60; late_payment 100; integrations_live 52.3 |
 | Summit 28 | 77.2 | Yellow | 0.857 | 2026-11-30 | usage 83; seat_utilisation 99.6; support 70; nps 100; late_payment 100; integrations_live 19.5 |
 | Corner 34 | 77.8 | Yellow | 0.857 | 2026-11-30 | usage 96; seat_utilisation 92.3; support 30; nps 100; late_payment 100; integrations_live 52.3 |
 | Summit 32 | 77.9 | Yellow | 0.857 | 2026-11-30 | usage 86; seat_utilisation 99.1; support 70; nps 100; late_payment 100; integrations_live 19.5 |
-| Summit 13 | 78.2 | Yellow | 0.857 | 2026-11-30 | usage 99; seat_utilisation 99.1; support 70; nps 100; late_payment 100; integrations_live 1.6 |
+| Summit 13 | 78.1 | Yellow | 0.857 | 2026-11-30 | usage 99; seat_utilisation 99.1; support 70; nps 100; late_payment 100; integrations_live 1.6 |
 | Corner 35 | 78.3 | Yellow | 0.857 | 2026-11-30 | usage 85; seat_utilisation 100; support 70; nps 60; late_payment 100; integrations_live 52.3 |
 | Summit 15 | 78.5 | Yellow | 0.857 | 2026-11-30 | usage 100; seat_utilisation 99.5; support 70; nps 100; late_payment 100; integrations_live 1.6 |
 | Summit 34 | 78.6 | Yellow | 0.857 | 2026-11-30 | usage 93; seat_utilisation 100; support 30; nps 100; late_payment 100; integrations_live 52.3 |
 | Summit 09 | 78.7 | Yellow | 0.857 | 2026-05-31 | usage 97; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 6.8 |
 | Corner 07 | 78.8 | Yellow | 0.857 | 2026-03-31 | usage 44; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 87.1 |
-| Plain 02 | 79 | Yellow | 0.857 | 2026-11-30 | usage 85; seat_utilisation 81.8; support 100; nps 100; late_payment 100; integrations_live 19.5 |
+| Plain 02 | 79.1 | Yellow | 0.857 | 2026-11-30 | usage 85; seat_utilisation 81.8; support 100; nps 100; late_payment 100; integrations_live 19.5 |
 | Corner 22 | 79.2 | Yellow | 0.857 | 2026-11-30 | usage 97; seat_utilisation 92.3; support 100; nps 60; late_payment 100; integrations_live 19.5 |
 | Corner 30 | 79.8 | Yellow | 0.857 | 2026-11-30 | usage 93; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 19.5 |
-| Corner 21 | 80.3 | Green | 0.857 | 2026-11-30 | usage 82; seat_utilisation 91.7; support 100; nps 100; late_payment 100; integrations_live 19.5 |
+| Corner 21 | 80.4 | Green | 0.857 | 2026-11-30 | usage 82; seat_utilisation 91.7; support 100; nps 100; late_payment 100; integrations_live 19.5 |
 | Plain 01 | 80.4 | Green | 0.857 | 2026-11-30 | usage 90; seat_utilisation 80; support 100; nps 60; late_payment 100; integrations_live 52.3 |
 | Bridge 06 | 80.5 | Green | 0.857 | 2026-11-30 | usage 52; seat_utilisation 100; support 70; nps 100; late_payment 100; integrations_live 85.2 |
 | Summit 29 | 80.5 | Green | 0.857 | 2026-11-30 | usage 96; seat_utilisation 99.6; support 100; nps 60; late_payment 100; integrations_live 19.5 |
@@ -145,11 +145,11 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Corner 12 | 81.9 | Green | 0.857 | 2026-08-31 | usage 39; seat_utilisation 100; support 100; nps 100; late_payment 100; integrations_live 83.1 |
 | Summit 27 | 81.9 | Green | 0.857 | 2026-11-30 | usage 85; seat_utilisation 99.1; support 30; nps 100; late_payment 100; integrations_live 85.2 |
 | Corner 36 | 82.2 | Green | 0.857 | 2026-11-30 | usage 86; seat_utilisation 93.3; support 70; nps 100; late_payment 100; integrations_live 52.3 |
-| Corner 09 | 82.3 | Green | 0.857 | 2026-05-31 | usage 45; seat_utilisation 91.7; support 100; nps 100; late_payment 100; integrations_live 87 |
+| Corner 09 | 82.4 | Green | 0.857 | 2026-05-31 | usage 45; seat_utilisation 91.7; support 100; nps 100; late_payment 100; integrations_live 87 |
 | Summit 14 | 82.5 | Green | 0.857 | 2026-11-30 | usage 96; seat_utilisation 99.5; support 100; nps 100; late_payment 100; integrations_live 1.6 |
 | Corner 20 | 83 | Green | 0.857 | 2026-11-30 | usage 82; seat_utilisation 100; support 70; nps 60; late_payment 100; integrations_live 85.2 |
 | Corner 41 | 83.1 | Green | 0.857 | 2026-11-30 | usage 89; seat_utilisation 100; support 30; nps 100; late_payment 100; integrations_live 85.2 |
-| Summit 11 | 83.4 | Green | 0.857 | 2026-07-31 | usage 100; seat_utilisation 99.5; support 100; nps 100; late_payment 100; integrations_live 0.7 |
+| Summit 11 | 83.3 | Green | 0.857 | 2026-07-31 | usage 100; seat_utilisation 99.5; support 100; nps 100; late_payment 100; integrations_live 0.7 |
 | Summit 03 | 83.5 | Green | 0.857 | 2026-05-31 | usage 96; seat_utilisation 100; support 100; nps 100; late_payment 100; integrations_live 6.8 |
 | Summit 19 | 83.5 | Green | 0.857 | 2026-11-30 | usage 88; seat_utilisation 99.5; support 100; nps 100; late_payment 100; integrations_live 19.5 |
 | Summit 06 | 83.6 | Green | 0.857 | 2026-08-31 | usage 100; seat_utilisation 100; support 100; nps 100; late_payment 100; integrations_live 1.5 |
@@ -157,11 +157,11 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Summit 08 | 83.7 | Green | 0.857 | 2026-04-30 | usage 96; seat_utilisation 100; support 100; nps 100; late_payment 100; integrations_live 8 |
 | Bridge 02 | 83.9 | Green | 0.857 | 2026-04-30 | usage 56; seat_utilisation 90.9; support 100; nps 100; late_payment 100; integrations_live 81 |
 | Corner 19 | 84.2 | Green | 0.857 | 2026-11-30 | usage 95; seat_utilisation 90; support 70; nps 60; late_payment 100; integrations_live 85.2 |
-| Summit 24 | 84.5 | Green | 0.857 | 2026-11-30 | usage 90; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 52.3 |
+| Summit 24 | 84.6 | Green | 0.857 | 2026-11-30 | usage 90; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 52.3 |
 | Corner 43 | 84.9 | Green | 0.857 | 2026-11-30 | usage 96; seat_utilisation 100; support 30; nps 100; late_payment 100; integrations_live 85.2 |
 | Summit 36 | 85.2 | Green | 0.857 | 2026-11-30 | usage 93; seat_utilisation 99.6; support 70; nps 100; late_payment 100; integrations_live 52.3 |
-| Summit 22 | 86 | Green | 0.857 | 2026-11-30 | usage 96; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 52.3 |
 | Summit 30 | 86 | Green | 0.857 | 2026-11-30 | usage 94; seat_utilisation 100; support 70; nps 60; late_payment 100; integrations_live 85.2 |
+| Summit 22 | 86.1 | Green | 0.857 | 2026-11-30 | usage 96; seat_utilisation 100; support 100; nps 60; late_payment 100; integrations_live 52.3 |
 | Summit 35 | 86.5 | Green | 0.857 | 2026-11-30 | usage 100; seat_utilisation 99.6; support 100; nps 100; late_payment 100; integrations_live 19.5 |
 | Summit 20 | 87.3 | Green | 0.857 | 2026-11-30 | usage 100; seat_utilisation 99.1; support 70; nps 60; late_payment 100; integrations_live 85.2 |
 | Summit 17 | 89 | Green | 0.857 | 2026-11-30 | usage 86; seat_utilisation 100; support 70; nps 100; late_payment 100; integrations_live 85.2 |
@@ -218,29 +218,29 @@ Everything above is the company-wide matrix, over all accounts. Each segment has
 | Corner 03 | SMB | small business |  | 40 | Red | 64.1 |
 | Corner 04 | SMB | small business |  | 41 | Red | 67.9 |
 | Corner 05 | SMB | small business |  | 59 | Red | 68.2 |
-| Corner 06 | SMB | small business |  | 56 | Red | 71.2 |
+| Corner 06 | SMB | small business |  | 56 | Red | 71.3 |
 | Corner 07 | SMB | small business |  | 44 | Red | 78.8 |
 | Corner 08 | SMB | small business |  | 49 | Red | 59.2 |
-| Corner 09 | SMB | small business |  | 45 | Red | 82.3 |
+| Corner 09 | SMB | small business |  | 45 | Red | 82.4 |
 | Corner 10 | SMB | small business |  | 35 | Red | 65.3 |
 | Corner 11 | SMB | small business |  | 45 | Red | 73.2 |
 | Corner 12 | SMB | small business |  | 39 | Red | 81.9 |
-| Corner 13 | SMB | small business |  | 51 | Red | 68.8 |
+| Corner 13 | SMB | small business |  | 51 | Red | 68.9 |
 | Corner 14 | SMB | small business |  | 34 | Red | 66 |
 | Corner 15 | SMB | small business |  | 50 | Red | 67.8 |
 | Corner 16 | SMB | small business |  | 54 | Red | 73.5 |
-| Corner 17 | SMB | small business |  | 33 | Red | 63.3 |
+| Corner 17 | SMB | small business |  | 33 | Red | 63.4 |
 | Corner 18 | SMB | small business |  | 100 | Green | 92.5 |
 | Corner 19 | SMB | small business |  | 95 | Green | 84.2 |
 | Corner 20 | SMB | small business |  | 82 | Yellow | 83 |
-| Corner 21 | SMB | small business |  | 82 | Yellow | 80.3 |
+| Corner 21 | SMB | small business |  | 82 | Yellow | 80.4 |
 | Corner 22 | SMB | small business |  | 97 | Green | 79.2 |
 | Corner 23 | SMB | small business |  | 82 | Yellow | 73.4 |
 | Corner 24 | SMB | small business |  | 88 | Green | 89.5 |
 | Corner 25 | SMB | small business |  | 99 | Green | 89.7 |
 | Corner 26 | SMB | small business |  | 93 | Green | 76.5 |
 | Corner 27 | SMB | small business |  | 98 | Green | 89.8 |
-| Corner 28 | SMB | small business |  | 86 | Green | 76.9 |
+| Corner 28 | SMB | small business |  | 86 | Green | 77 |
 | Corner 29 | SMB | small business |  | 97 | Green | 90.3 |
 | Corner 30 | SMB | small business |  | 93 | Green | 79.8 |
 | Corner 31 | SMB | small business |  | 91 | Green | 74.3 |
@@ -258,7 +258,7 @@ Everything above is the company-wide matrix, over all accounts. Each segment has
 | Corner 43 | SMB | small business |  | 96 | Green | 84.9 |
 | Corner 44 | SMB | small business |  | 82 | Yellow | 89.2 |
 | Plain 01 |  | company-wide | no segment | 80.4 | Green | 80.4 |
-| Plain 02 |  | company-wide | no segment | 79 | Yellow | 79 |
+| Plain 02 |  | company-wide | no segment | 79.1 | Yellow | 79.1 |
 | Summit 01 | Enterprise | enterprise |  | 10 | Red | 74 |
 | Summit 02 | Enterprise | enterprise |  | 21.2 | Red | 68 |
 | Summit 03 | Enterprise | enterprise |  | 17.7 | Red | 83.5 |
@@ -269,9 +269,9 @@ Everything above is the company-wide matrix, over all accounts. Each segment has
 | Summit 08 | Enterprise | enterprise |  | 21.2 | Red | 83.7 |
 | Summit 09 | Enterprise | enterprise |  | 17.7 | Red | 78.7 |
 | Summit 10 | Enterprise | enterprise |  | 12.1 | Red | 72.2 |
-| Summit 11 | Enterprise | enterprise |  | 1.9 | Red | 83.4 |
+| Summit 11 | Enterprise | enterprise |  | 1.9 | Red | 83.3 |
 | Summit 12 | Enterprise | enterprise |  | 4 | Red | 73.6 |
-| Summit 13 | Enterprise | enterprise |  | 4.3 | Red | 78.2 |
+| Summit 13 | Enterprise | enterprise |  | 4.3 | Red | 78.1 |
 | Summit 14 | Enterprise | enterprise |  | 4.3 | Red | 82.5 |
 | Summit 15 | Enterprise | enterprise |  | 4.3 | Red | 78.5 |
 | Summit 16 | Enterprise | enterprise |  | 28.3 | Red | 80.7 |
@@ -280,9 +280,9 @@ Everything above is the company-wide matrix, over all accounts. Each segment has
 | Summit 19 | Enterprise | enterprise |  | 28.3 | Red | 83.5 |
 | Summit 20 | Enterprise | enterprise |  | 89.1 | Green | 87.3 |
 | Summit 21 | Enterprise | enterprise |  | 60.9 | Yellow | 81.4 |
-| Summit 22 | Enterprise | enterprise |  | 60.9 | Yellow | 86 |
+| Summit 22 | Enterprise | enterprise |  | 60.9 | Yellow | 86.1 |
 | Summit 23 | Enterprise | enterprise |  | 60.9 | Yellow | 89.1 |
-| Summit 24 | Enterprise | enterprise |  | 60.9 | Yellow | 84.5 |
+| Summit 24 | Enterprise | enterprise |  | 60.9 | Yellow | 84.6 |
 | Summit 25 | Enterprise | enterprise |  | 89.1 | Green | 97.1 |
 | Summit 26 | Enterprise | enterprise |  | 60.9 | Yellow | 72.4 |
 | Summit 27 | Enterprise | enterprise |  | 89.1 | Green | 81.9 |
@@ -603,7 +603,7 @@ Start weights are [pack default]: shapes to copy, not proven weights. The calibr
 
 ### Flags
 
-- **note**: Integrations live (share of the key integrations when listed), Support load within the account's value tier (open tickets ranked in its third): fewer than 10 accounts in this segment, so the percentile is the account's place in the whole company, not in the segment (segment_rank_min_accounts)
+- **note**: Integrations live (share of the key integrations when listed), Support load within the account's value tier (open tickets ranked in its third): fewer than 10 accounts in this segment, so the percentile is the account's place in the whole company, not in the segment (segment rank min accounts)
 - **note**: logins are not adoption: count actions tied to the use case where you have them
 - **mismatch**: Integrations live (share of the key integrations when listed) is scored, but it does not fit this business (product application); it is left out of the score unless you weight it yourself (you did)
 - **note**: few renewals a year: keep the score simple and review each churned account against its score history
