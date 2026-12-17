@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Open, won and lost counts, coverage, closed won and forecast methods match pipeline_summary.json and forecast.csv.",
+   "quote": "| closed won to date | AUD 1,999,877 | 0 | won deals closed in the period so far |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are AUD, taken from the currency column.",
+   "quote": "- Amounts are in AUD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Each coverage label states its formula and follows it: 1,121,105 / 1,732,225 = 0.6x and (1,999,877 + 1,121,105) / 1,732,225 = 1.8x. The category-weighted 2,148,147 also follows its basis: closed-deal rates of 5/6 for commit and 1/16 for pipeline reproduce it, though the report does not print those rates.",
+   "quote": "| FY2027-Q2 | AUD 1,732,225 | AUD 1,999,877 | AUD 1,121,105 | 0.6x | 1.8x | target met | 1.9x | none: target met |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill note or placeholder found.",
+   "quote": "If any of these is really closed, say whether it means lost or not a real deal."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Pushed-deal counts (12, of which 10 out of the quarter) agree across slippage, push rate and agenda, and the range and point estimate agree with the methods table.",
+   "quote": "12 open deals pushed 30+ days, into a later month or out of the quarter (10 out of the quarter); 1 pushed 3+ times."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The call of 1,518,978 is below closed won of 1,999,877; the report flags it in bold and names four reps with the same problem.",
+   "quote": "**The rep call (AUD 1,518,978) is below what has already closed won this quarter (AUD 1,999,877).**"
+  }
+ ]
+}

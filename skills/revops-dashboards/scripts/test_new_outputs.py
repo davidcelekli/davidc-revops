@@ -104,6 +104,33 @@ class IcpVerdict(Base):
         act = [s for s in spec["sections"] if s["id"] == "act"][0]
         self.assertIn("inconclusive", act["claim"].lower())
 
+    def test_inconclusive_for_want_of_fit_failures_says_so(self):
+        src = self.patched("inconclusive")
+        p = os.path.join(src, "icp_model.json")
+        s = load(p)
+        s["backtest"].update(retention_rises_with_tier=True, fit_failures_fall_with_tier=None)
+        save(p, s)
+        said = self.widget(self.build(src)[0], "retention-by-tier")["so_what"]
+        self.assertIn("fit failures can't be tested", said)
+        self.assertNotIn("can't resolve", said)
+
+    def test_the_prospect_list_does_not_say_route_while_the_back_test_has_not_passed(self):
+        for v in ("inconclusive", "NOT passed"):
+            said = self.widget(self.build(self.patched(v))[0], "prospects")["so_what"]
+            self.assertNotIn("Route each one", said)
+            self.assertIn("don't route on the tiers", said)
+        self.assertIn("Route each one", self.widget(self.build(self.patched("passed", passed=True))[0], "prospects")["so_what"])
+
+    def test_not_passed_for_want_of_data_does_not_say_the_tiers_rank_wrongly(self):
+        src = self.patched("NOT passed")
+        p = os.path.join(src, "icp_model.json")
+        s = load(p)
+        s["backtest"].update(retention_rises_with_tier=None)
+        save(p, s)
+        said = self.widget(self.build(src)[0], "retention-by-tier")["so_what"]
+        self.assertIn("too few customers", said)
+        self.assertNotIn("right way round", said)
+
     def test_not_passed_reads_not_passed(self):
         spec, html, _ = self.build(self.patched("NOT passed"))
         self.assertIn(">Not passed<", html)

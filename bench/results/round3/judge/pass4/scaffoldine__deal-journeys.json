@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The four type-conversion findings and the stalled count match conversion_by_type.csv and stalled_open_deals.csv.",
+   "quote": "Type New business converts 67% (53%-78%, n=48) at Qualified vs 90% (80%-95%, n=68) for all others"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report works in counts, rates and days; no foreign currency sign appears.",
+   "quote": "As of 2026-11-30. 155 deals: 63 won, 68 lost, 24 open."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "'Accounts reaching each milestone' gives 63 closed won, but timeline_deals.csv has 106 accounts with a won deal: the 63 counts won New business deals only, and won renewals are counted under 'renewal' (86), which the line never says. 219 closed lost also falls short of the 282 accounts with a lost deal. The same section calls won renewals 'closed won'.",
+   "quote": "63 closed won, 219 closed lost, 24 expansion, 86 renewal"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill note or placeholder found; the stage-order note is a check for the reader.",
+   "quote": "Check it: a wrong order changes every stage number."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Findings, conversion tables and verdicts agree; engagement gaps that vanish on an equal window are labelled 'Not a finding'.",
+   "quote": "Those numbers move with how long a deal stays open; on an equal window the gap disappears."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Each cycle is one named deal from its own opening to its own close, e.g. account A00063's deals are listed separately, and 2022-03-07 to 2022-07-19 is 134 days.",
+   "quote": "O000034 (New business): opened 2022-03-07, closed won 2022-07-19 after 134 days."
+  }
+ ]
+}

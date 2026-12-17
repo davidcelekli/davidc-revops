@@ -2,7 +2,7 @@
 
 As of 2026-12-11. Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
 
-Every finding cites the wiki page it comes from. Brackets after a statement give the wiki's footnote id and evidence label (`standard`, `filing`, `research`, `survey`, `company`, `practitioner`, `vendor`, `operator`, `pack-default`). Statements marked unsourced are hypotheses, not established fact. Maturity levels are the auditor's judgement against the wiki's rubric.
+Every finding cites the wiki page it comes from. Brackets after a statement give the wiki's footnote id and evidence label (`standard`, `filing`, `research`, `survey`, `company`, `practitioner`, `vendor`, `operator`, `pack-default` for this audit's own rules). Statements marked unsourced are hypotheses, not established fact. Maturity levels are the auditor's judgement against the wiki's rubric. A code such as SAL-Q01 is the number of an interview question.
 
 ## Summary
 
@@ -15,27 +15,28 @@ Every finding cites the wiki page it comes from. Brackets after a statement give
 
 This report says what is wrong and in what order to look at it. It can't settle the following: the first step of the plan below does.
 
-- **Who answers for each action.** The owners are roles from the wiki, not people in this company; 13 of 13 name more than one role, so the plan picks one to answer for the fix: the first the wiki names. For every action name one person in that role and the first deliverable; the plan gives the date it is due.
-- **What it is worth.** The order comes from severity and effort: no answer so far gives the money, the customers or the deadline behind a finding, so #8 (medium severity) starts in the first 30 days while #2, #4, #5, #6, #7, #9, #13 (high) wait. Change the order once the plan's first step has put a figure and a deadline beside each.
-- **How you will know it worked.** 14 metrics prove the fixes. The plan says who or what each is measured on and when to check it. Each still needs today's value and a target, written down before anything changes.
+- **Who answers for each action.** The owners are roles from the wiki, not people in this company; 13 of 13 name more than one role, so the plan picks one to answer for the fix: the first the wiki names that is one person. For every action name one person in that role and the first deliverable; the plan gives the date it is due.
+- **Where the evidence disagrees.** This report's checks of answers against each other and against the levels found nothing that speaks against what comes first (#1, #2, #3, #8). They did find a clash on #6, the level of Deal desk against #6 and the level of Marketing: see "Levels and answers to check" below.
+- **What it is worth.** The order comes from severity and effort, not from what a finding costs, so #8 (medium severity) starts in the first 30 days while #2, #4, #5, #6, #7, #9, #13 (high) wait. The answers under #1, #9, #11, #12, #13 already hold a number to start from. Change the order once the plan's first step has put a figure and a deadline beside each.
+- **How you will know it worked.** Each fix has a first proof: a share that can be counted today and should move once the fix is in place. 14 metrics prove the fixes over time. Write down a target for each, and today's value where it can be read, before anything changes. Opportunity stage conversion, Forecast accuracy, Booking accuracy, Health score churn lift and PQA conversion to opportunity can't be read yet: the plan says what each needs first and when it starts.
 - **How much it rests on.** 15 of 282 planned questions were answered, and 11 of 13 findings rest on a single answer (#1, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13). Ask a second person, or check the records, before spending money on one of those.
 - **Whether it applies here.** The wiki describes #5 for another kind of company. Confirm the fix fits this one.
 
-| # | Finding | Starts | Who answers for it | To prove it, baseline | Rests on |
-|---|---|---|---|---|---|
-| 1 | Stale pipeline left open | Days 1-30 | RevOps leader | Close-date push rate | 1 answer |
-| 2 | Stages describe seller activity, not buyer progress | Days 31-60 | RevOps leader | Opportunity stage conversion | 2 answers |
-| 3 | Stage requirements that aren't enforced | Days 31-60 | RevOps leader | Stage field completeness | 2 answers |
-| 4 | Forecast by gut, with no category rules | Days 31-60 | RevOps leader | Forecast accuracy | 1 answer |
-| 5 | Manual provisioning after close | Days 31-60 | RevOps leader | Time to provision, Won without provisioning | 1 answer |
-| 6 | Unclear discount authority | Days 31-60 | deal desk lead | Average discount by band | 1 answer |
-| 7 | Booked deal differs from the contract | Days 31-60 | RevOps leader | Booking accuracy | 1 answer |
-| 8 | Discounting before value is agreed | Days 1-30 | head of sales | Opportunity win rate | 1 answer |
-| 9 | Renewals worked late, through new-business stages | Days 31-60 | RevOps leader | Renewal opportunity lead time | 1 answer |
-| 10 | Health score never tested against churn | Days 31-60 | CS operations lead | Health score churn lift | 1 answer |
-| 11 | Marketing measured on lead volume | Days 31-60 | head of marketing | Sourced pipeline share | 1 answer |
-| 12 | RevOps run as a ticket queue | Days 31-60 | RevOps leader | Forecast accuracy, Metric definition coverage | 1 answer |
-| 13 | Self-serve and sales run as separate funnels | Days 61-90 | RevOps leader | PQA conversion to opportunity | 1 answer |
+| # | Finding | Starts | Who answers for it | First proof (count it by day 7) | Then the outcome | Rests on |
+|---|---|---|---|---|---|---|
+| 1 | Stale pipeline left open | Days 1-30 | RevOps leader | The share with a close date in the past, among open deals | Close-date push rate | 1 answer |
+| 2 | Stages describe seller activity, not buyer progress | Days 31-60 | RevOps leader | The share whose stage rests on something the buyer did or confirmed, noted on the record, among a sample of 50 open deals | Opportunity stage conversion (from 2027-02-08 (day 60), after #2) | 2 answers |
+| 3 | Stage requirements that aren't enforced | Days 31-60 | RevOps leader | The share with every field their stage requires filled in, among open deals | Stage field completeness | 2 answers |
+| 4 | Forecast by gut, with no category rules | Days 31-60 | RevOps leader | The share with a confirmed date, a named signer and no open blocker on the record, among deals in commit today | Forecast accuracy (from 2027-02-08 (day 60), after #4) | 1 answer |
+| 5 | Manual provisioning after close | Days 31-60 | RevOps leader | The share set up without anyone retyping details from a contract or an email, among deals won in the last 30 days | Time to provision, Won without provisioning | 1 answer |
+| 6 | Unclear discount authority | Days 31-60 | deal desk lead | The share with the approver recorded on the quote, among discounted quotes sent in the last 30 days | Average discount by band | 1 answer |
+| 7 | Booked deal differs from the contract | Days 31-60 | RevOps leader | The share where amount, products and dates match the signed paper, among deals won in the last 30 days | Booking accuracy (from 2027-02-08 (day 60), after #7) | 1 answer |
+| 8 | Discounting before value is agreed | Days 1-30 | head of sales | The share where a discount was offered before the negotiation stage, among open deals at proposal stage or later | Opportunity win rate | 1 answer |
+| 9 | Renewals worked late, through new-business stages | Days 31-60 | RevOps leader | The share where renewal work has started, among contracts that end in the next 120 days | Renewal opportunity lead time | 1 answer |
+| 10 | Health score never tested against churn | Days 31-60 | CS operations lead | The share with a score stored before the renewal date, among customers whose renewal fell due in the last 90 days | Health score churn lift (from 2027-02-08 (day 60), after #10) | 1 answer |
+| 11 | Marketing measured on lead volume | Days 31-60 | head of marketing | The share that count pipeline or revenue rather than leads, among marketing's written targets and bonus measures | Sourced pipeline share | 1 answer |
+| 12 | RevOps run as a ticket queue | Days 31-60 | RevOps leader | The share spent on planned projects rather than incoming requests, among the RevOps team's hours in the last four weeks | Forecast accuracy (from 2027-02-08 (day 60), after #4), Metric definition coverage | 1 answer |
+| 13 | Self-serve and sales run as separate funnels | Days 61-90 | RevOps leader | The share matched to an account in the CRM, among people who enquired, ordered or signed up online in the last 30 days | PQA conversion to opportunity (from 2027-03-10 (day 90), after #13) | 1 answer |
 
 ## Maturity by stage
 
@@ -70,23 +71,25 @@ Connective topics have no maturity rubric in the wiki, so they are judged by the
 | Sales | 1 Informal | stages exist in the CRM, but reps move deals on activity; one contact per deal is common; discount offered whenever asked.[ebsta24: vendor][unsourced] | stage exit criteria, a qualification checklist and role ownership by segment are written; technical wins and trials have criteria on paper.[operator: operator][gitwin: company] | `references/wiki/areas/sales.md` |
 | Business development (SDR/BDR) | not scored | | | `references/wiki/areas/sdr-bdr.md` |
 
-### Levels to check against a high finding
+### Levels and answers to check
 
-These areas are scored 2 or higher although a high finding sits in the same area. Both can hold, for example for different teams, but where the answer contradicts what the level says, one of them is wrong. The fact that settles it: in the last 10 records the finding concerns [pack default], how many show it? If most do, lower the level; if few do, the finding is an exception.
+Each line sets two statements about the same practice side by side. Both can hold, for example for different teams or products, but as they stand one of them is probably wrong. Where the count shows the level is too high or too low, change the level.
 
-- **Deal desk**, level 2 Written: "a written matrix and standard exist; requests go through one channel; turnaround is roughly known." Against it: #6 Unclear discount authority (heard: "Discount comes up on the first call when buyers ask about price. Managers approve in chat.").
+- **#6 Unclear discount authority** rests on "Discount comes up on the first call when buyers ask about price. Managers approve in chat." But asked "Who can approve a discount, up to what level, and where is that written?", the answer was "Up to 15% the manager, above that the VP. It is written in the sales handbook." To settle it, count the share with the approver recorded on the quote, among discounted quotes sent in the last 30 days.
+- **Deal desk is scored level 2 Written**, which says "a written matrix and standard exist". Against it: #6 Unclear discount authority, where the answer was "Discount comes up on the first call when buyers ask about price. Managers approve in chat." To settle it, count the share with the approver recorded on the quote, among discounted quotes sent in the last 30 days.
+- **Marketing is scored level 1 Counting leads**, which says "marketing and sales define them differently". Against it: asked "Show me your written definitions of each lead stage. Who signed off on them?", the answer was "Lead stages are written in a shared doc that sales and marketing both signed last year." To settle it, count the share that sales and marketing put in the same stage when asked separately, among a sample of 50 leads from the last 30 days.
 
 ## Findings, ranked
 
-Pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1); ties broken by downstream failures caused, then times heard, then page path.
+This audit's own rule: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1); ties broken by downstream failures caused, then times heard, then page path.
 
 ### 1. Stale pipeline left open
 
 Severity high, effort S, score 9. Page: `references/wiki/failure-modes/stale-pipeline.md`. Area: Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
 
-Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.
+In general (the wiki's description; not every part need hold here): Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.
 
-- Heard in **SAL-Q04** (`references/wiki/areas/sales.md`): "About a third of open deals have a past close date; we clean them up at quarter end." Evidence: opportunity export, open deals with close date before the audit date.
+- Asked "How many open deals have a close date in the past, or have been pushed more than three times? What happens to them?" (SAL-Q04, `references/wiki/areas/sales.md`), the answer was: "About a third of open deals have a past close date; we clean them up at quarter end." Evidence: opportunity export, open deals with close date before the audit date (as named in the interview; not supplied or checked for this report).
 - Fix: Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor]
 - Fix: Count pushes. A scheduled flow can move overdue dates out 30 days and add one to a counter.[rcoop: practitioner] Reconfirm a twice-pushed date with the champion and lower its category; no deal is pushed a third time without a manager review.[revspire: vendor] One operator also required a reason and next step with every push and kept deals pushed more than twice out of commit.[operator: operator]
 - Fix: Close stalled deals as lost, including deals with no next step, and open a new opportunity if the buyer returns.[gitlab: company][pointnine: practitioner]
@@ -102,10 +105,10 @@ Opportunities with past or repeatedly pushed close dates, or no activity, stay o
 
 Severity high, effort M, score 6. Page: `references/wiki/failure-modes/seller-activity-stages.md`. Area: Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
 
-Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.
+In general (the wiki's description; not every part need hold here): Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.
 
-- Heard in **PIP-Q01** (`references/wiki/connective/pipeline-management.md`): "Stages are named after what the rep did: demo done, proposal sent."
-- Heard in **SAL-Q02** (`references/wiki/areas/sales.md`): "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM." Evidence: opportunity export: 0 of 12 stage fields required.
+- Asked "Walk me through your opportunity stages. For each, what has the buyer done to be in it?" (PIP-Q01, `references/wiki/connective/pipeline-management.md`), the answer was: "Stages are named after what the rep did: demo done, proposal sent."
+- Asked "What must be true, and recorded, before a deal can move into the value or proposal stage?" (SAL-Q02, `references/wiki/areas/sales.md`), the answer was: "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM." Evidence: opportunity export: 0 of 12 stage fields required (as named in the interview; not supplied or checked for this report).
 - Fix: Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner]
 - Fix: Write entry and exit criteria for each stage, applied the same way by every seller, and map the qualification method's elements to stages, as GitLab's published stages do.[firstround: practitioner][gitlab: company]
 - Fix: Set stage probabilities from your own conversion history, not defaults.[ktri: practitioner]
@@ -121,10 +124,10 @@ Opportunity stages are named after things the seller does (demo, proposal sent) 
 
 Severity medium, effort S, score 6. Page: `references/wiki/failure-modes/unenforced-stage-requirements.md`. Area: Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
 
-Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.
+In general (the wiki's description; not every part need hold here): Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.
 
-- Heard in **CWH-Q01** (`references/wiki/areas/closed-won-handoff.md`): "A deal can be marked won without a signed order form attached."
-- Heard in **SAL-Q02** (`references/wiki/areas/sales.md`): "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM." Evidence: opportunity export: 0 of 12 stage fields required.
+- Asked "What has to be true before a deal can be marked closed won, and what stops a rep marking it won early?" (CWH-Q01, `references/wiki/areas/closed-won-handoff.md`), the answer was: "A deal can be marked won without a signed order form attached."
+- Asked "What must be true, and recorded, before a deal can move into the value or proposal stage?" (SAL-Q02, `references/wiki/areas/sales.md`), the answer was: "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM." Evidence: opportunity export: 0 of 12 stage fields required (as named in the interview; not supplied or checked for this report).
 - Fix: Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]
 - Fix: Examples from public documentation: products before passing an early stage, no close dates in the past (on new or changed records only), a reason and competitor on loss, and written detail on large losses.[sfval: vendor][trailheadval: vendor][gitlab: company]
 - Fix: One operator's company enforced, by validation rule, a value case with linked executive backer and advocate, technical sign-off before the trial ended, and a quote matching the contract before the commercial offer closed.[operator: operator]
@@ -140,9 +143,9 @@ Required information for each stage is written down or shown on screen but not e
 
 Severity high, effort M, score 6. Page: `references/wiki/failure-modes/forecast-without-category-rules.md`. Area: Sales (`references/wiki/areas/sales.md`), Revenue forecasting (`references/wiki/connective/revenue-forecasting.md`).
 
-Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.
+In general (the wiki's description; not every part need hold here): Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.
 
-- Heard in **FCS-Q01** (`references/wiki/connective/revenue-forecasting.md`): "Managers send a number on Monday; there are no written rules for commit or best case."
+- Asked "Walk me through a forecast week. Who submits what, on which day, and how does it roll up to the number the company reports?" (FCS-Q01, `references/wiki/connective/revenue-forecasting.md`), the answer was: "Managers send a number on Monday; there are no written rules for commit or best case."
 - Fix: Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator]
 - Fix: Name the numbers. One CRO asked each leader for a commit (worst case), a most likely and a stretch number every week.[frdegnan: practitioner]
 - Fix: Let stages suggest, not decide. Map stages to default categories, let reps move a deal only within the rules, and record manager adjustments separately.[sfth: vendor] Forecasting research advises written reasons for every judgmental adjustment, and tracking whether they helped.[fildes07: research]
@@ -158,12 +161,12 @@ Forecast categories exist in the CRM but have no written evidence rules, so each
 
 Severity high, effort M, score 6. Page: `references/wiki/failure-modes/manual-provisioning-after-close.md`. Area: Closed-won handoff (`references/wiki/areas/closed-won-handoff.md`), Systems (`references/wiki/connective/systems.md`).
 
-After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.
+In general (the wiki's description; not every part need hold here): After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.
 
-- Heard in **CWH-Q04** (`references/wiki/areas/closed-won-handoff.md`): "Support creates the workspace by hand from an email the rep sends after signature."
-- Fix: Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator]
+- Asked "After a deal is won, how does the customer get access? Who sets it up, and from what data?" (CWH-Q04, `references/wiki/areas/closed-won-handoff.md`), the answer was: "Support creates the workspace by hand from an email the rep sends after signature."
+- Fix: Capture what set-up needs on the quote, not after close: product and plan, quantity or committed amount, start date, administrator contact and any special set-up. *(adapted from the wiki's step, in general words)*
 - Fix: Keep one product catalogue, with every sellable product mapped to an entitlement in the product.[operator: operator]
-- Fix: Pass the parameters automatically from the CRM to the product and to billing when the booking check passes.[operator: operator] Some companies staff this as a quote-to-cash engineering role; Ramp's sits in engineering, not RevOps.[ramp: company]
+- Fix: Pass these details automatically from the CRM to the product and to billing when the booking check passes. *(adapted from the wiki's step, in general words)*
 - Owner: RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]
 - Owner roles: Business systems analyst (`references/wiki/roles/business-systems-analyst.md`, area owner), CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Deal desk (`references/wiki/roles/deal-desk.md`, area owner), GTM engineer (`references/wiki/roles/gtm-engineer.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
 - Metric to watch: Time to provision (`references/wiki/metrics/time-to-provision.md`), Won without provisioning (`references/wiki/metrics/won-without-provisioning.md`)
@@ -177,9 +180,9 @@ After a deal is won, a technical or product team retypes delivery parameters fro
 
 Severity high, effort M, score 6. Page: `references/wiki/failure-modes/unclear-discount-authority.md`. Area: CPQ and quoting (`references/wiki/areas/cpq-quoting.md`), Deal desk (`references/wiki/areas/deal-desk.md`).
 
-Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.
+In general (the wiki's description; not every part need hold here): Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.
 
-- Heard in **SAL-Q03** (`references/wiki/areas/sales.md`): "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
+- Asked "At what stage do reps first talk about discount, and who approves it?" (SAL-Q03, `references/wiki/areas/sales.md`), the answer was: "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
 - Fix: Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks.
 - Fix: Tie discount to something the company gets. A product-led company publishes a ladder: the discount rises with yearly spend, is only given for upfront payment, and adjusts for more years paid upfront or longer payment terms.[posthog: company] Approval requests should state the reason, the previous discount and what the company gets in return.[gitorder: company]
 - Fix: Enforce it in the quoting tool. A quote above the rep's band can't be sent until approved, and an edited quote needs approval again.[gitorder: company]
@@ -195,13 +198,14 @@ Nobody can say in writing who may approve which discount or term, or the CRM doe
 
 Severity high, effort M, score 6. Page: `references/wiki/failure-modes/booked-deal-differs-from-contract.md`. Area: Closed-won handoff (`references/wiki/areas/closed-won-handoff.md`), Data model (`references/wiki/connective/data-model.md`).
 
-The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
+In general (the wiki's description; not every part need hold here): The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
 
-- Heard in **BIL-Q01** (`references/wiki/areas/billing-collections.md`): "Finance types the invoice schedule from the PDF contract."
+- Asked "How is a new customer's invoice schedule created: from the booked deal, or typed from the contract?" (BIL-Q01, `references/wiki/areas/billing-collections.md`), the answer was: "Finance types the invoice schedule from the PDF contract."
 - Fix: One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]
 - Fix: Re-approval on change: any change to an approved quote goes back through approval.[glorder: company]
 - Fix: An order check at close: order management or finance compares every won deal with the signed paper and records the result; GitLab targets 95% approved without rejection.[glkpi: company]
-- Owner: RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
+- Owner: RevOps for the sync and rules; finance or order management for the check.
+- Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
 - Owner roles: Business systems analyst (`references/wiki/roles/business-systems-analyst.md`, area owner), CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Deal desk (`references/wiki/roles/deal-desk.md`, area owner), RevOps leader (`references/wiki/roles/revops-leader.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
 - Metric to watch: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
 - Metric that proves the fix: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
@@ -212,9 +216,9 @@ The won opportunity, the billing schedule and the signed paper disagree, because
 
 Severity medium, effort S, score 6. Page: `references/wiki/failure-modes/early-discounting.md`. Area: Sales (`references/wiki/areas/sales.md`).
 
-Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
+In general (the wiki's description; not every part need hold here): Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
 
-- Heard in **SAL-Q03** (`references/wiki/areas/sales.md`): "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
+- Asked "At what stage do reps first talk about discount, and who approves it?" (SAL-Q03, `references/wiki/areas/sales.md`), the answer was: "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
 - Fix: Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor]
 - Fix: Tie every discount to a give-get, such as a larger commitment, longer term, upfront payment, design-partner work or a two-year reference, from a published ladder.[phrules: company][abel: practitioner]
 - Fix: Price early deals from what the problem costs the buyer, and treat each pricing conversation as an experiment.[koomen: practitioner]
@@ -229,9 +233,9 @@ Reps offer or discuss discounts before the buyer has agreed the value, which goe
 
 Severity high, effort M, score 6. Page: `references/wiki/failure-modes/renewals-worked-late.md`. Area: Renewals and expansion (`references/wiki/areas/renewals-expansion.md`), Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
 
-Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.
+In general (the wiki's description; not every part need hold here): Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.
 
-- Heard in **REN-Q01** (`references/wiki/areas/renewals-expansion.md`): "Renewal work starts about 30 days before the date, for every account."
+- Asked "How many days before the renewal date does renewal work start, and does it start earlier for at-risk accounts?" (REN-Q01, `references/wiki/areas/renewals-expansion.md`), the answer was: "Renewal work starts about 30 days before the date, for every account."
 - Fix: Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]
 - Fix: Use renewal stages when the work differs. One example: a health check, the renewal conversation, then pricing and terms.[hspipes: vendor][operator: operator]
 - Fix: Start renewal work at a set point in the term, such as day 270 of an annual subscription, with a call on usage, seats and tier.[gitrenew: company]
@@ -246,9 +250,9 @@ Renewal opportunities aren't created ahead of term end, or run through new-busin
 
 Severity medium, effort M, score 4. Page: `references/wiki/failure-modes/health-score-not-validated.md`. Area: Customer success (`references/wiki/areas/customer-success.md`).
 
-The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
+In general (the wiki's description; not every part need hold here): The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
 
-- Heard in **CSM-Q01** (`references/wiki/areas/customer-success.md`): "CSMs set a red/amber/green colour by feel. It has never been checked against churn."
+- Asked "What goes into your customer health score, and why those inputs?" (CSM-Q01, `references/wiki/areas/customer-success.md`), the answer was: "CSMs set a red/amber/green colour by feel. It has never been checked against churn."
 - Fix: Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md).
 - Fix: Store snapshots. Save each account's score and inputs monthly.[hackernoon: practitioner]
 - Fix: Test against outcomes. Compare bands with actual renewals and churn, placing each by its renewal due date, and benchmark the score against a one-line usage-drop rule.[gainsight: vendor][hackernoon: practitioner] The operator's teams calibrated inputs and weights against actual churn this way.[operator: operator]
@@ -264,9 +268,9 @@ The customer health score uses inputs and weights someone chose, and nobody has 
 
 Severity medium, effort M, score 4. Page: `references/wiki/failure-modes/marketing-measured-on-lead-volume.md`. Area: Marketing (`references/wiki/areas/marketing.md`), Lead lifecycle (`references/wiki/connective/lead-lifecycle.md`).
 
-Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.
+In general (the wiki's description; not every part need hold here): Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.
 
-- Heard in **MKT-Q01** (`references/wiki/areas/marketing.md`): "About 18% of revenue on marketing. Marketing is goaled on MQL volume; nobody reports pipeline sourced." Evidence: interview with the head of marketing.
+- Asked "How much do you spend on marketing, and on sales and marketing together, as a share of revenue? What do you compare it with?" (MKT-Q01, `references/wiki/areas/marketing.md`), the answer was: "About 18% of revenue on marketing. Marketing is goaled on MQL volume; nobody reports pipeline sourced." Evidence: interview with the head of marketing.
 - Fix: Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor]
 - Fix: Judge channels on win rate and contract value as well as volume.[ebsta: vendor]
 - Owner: the head of marketing and the CRO, with RevOps defining the measures.
@@ -281,9 +285,9 @@ Marketing's target is leads or MQLs, not pipeline, so volume rises while quality
 
 Severity medium, effort M, score 4. Page: `references/wiki/failure-modes/revops-as-ticket-queue.md`. Area: RevOps team design and hiring (`references/wiki/connective/revops-team-design.md`).
 
-RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.
+In general (the wiki's description; not every part need hold here): RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.
 
-- Heard in **RTD-Q01** (`references/wiki/connective/revops-team-design.md`): "RevOps is two people who take requests from a shared channel; nothing written about what they own."
+- Asked "What does RevOps own, what does it support, and where is that written down?" (RTD-Q01, `references/wiki/connective/revops-team-design.md`), the answer was: "RevOps is two people who take requests from a shared channel; nothing written about what they own."
 - Fix: Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch.
 - Fix: One front door: an intake form, a scoring rule and service tiers; see the RevOps intake template (references/wiki/templates/revops-intake-and-prioritisation.md). Changes to the CRM follow the change path on Systems (references/wiki/connective/systems.md).[glsys: company]
 - Fix: Protect project time. At one scaled company, ops team members get at least 50% of their time for their department's strategic project.[workato: practitioner]
@@ -298,9 +302,9 @@ RevOps has no written mandate or authority, so it spends its time on incoming re
 
 Severity high, effort L, score 3. Page: `references/wiki/failure-modes/self-serve-and-sales-split.md`. Area: Lead lifecycle (`references/wiki/connective/lead-lifecycle.md`).
 
-Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.
+In general (the wiki's description; not every part need hold here): Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.
 
-- Heard in **SAL-Q08** (`references/wiki/areas/sales.md`): "Self-serve accounts over 20 seats get a rep, but the rep cannot see what the customer already bought online."
+- Asked "When does a self-serve or product-led account get a seller, and what happens if the customer is mid-purchase?" (SAL-Q08, `references/wiki/areas/sales.md`), the answer was: "Self-serve accounts over 20 seats get a rep, but the rep cannot see what the customer already bought online."
 - Fix: Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor]
 - Fix: Define PQL and PQA thresholds and route accounts, not signups. A PQL is one user; a PQA groups connected users to show the account's potential, and working only PQLs means chasing the easiest prospects.[poyar: vendor] One practitioner example scores accounts 1–100 daily and sends 80+ to sales; thresholds need testing.[verna: practitioner][pocus: vendor] A new signup is not an MQL.[verna: practitioner]
 - Fix: Write the ownership rule by threshold, and log a paying account entering sales as expansion. A qualified signal from an existing customer goes to customer success.[pocus: vendor]
@@ -314,41 +318,67 @@ Product signups and sales leads live in separate systems and stages, so product 
 
 ## 30/60/90-day plan
 
-Pack default: effort sets the starting window (S in 30 days, M in 60, L in 90), adjusted along the wiki's causal links so a downstream symptom never runs ahead of an upstream root cause found in the same audit; the first 30 days hold at most 3 fixes, the rest move to days 31-60. One role answers for each fix: the first the wiki names, with a team read as the person who leads it. A fix is due at the end of its window and checked 30 days later.
+This audit's own rule: effort sets the starting window (S in 30 days, M in 60, L in 90), adjusted along the wiki's causal links so a downstream symptom never runs ahead of an upstream root cause found in the same audit; the first 30 days hold at most 3 fixes, the rest move to days 31-60. A fix whose result can only be read after another fix comes after that one when both start in the same window. One role answers for each fix: the first the wiki names that is one person, with a team read as the person who leads it. A fix is due at the end of its window and checked 30 days later. Each line gives the first step of the fix; its other steps are under the finding and are due the same day.
 
-The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR, contract value or usage revenue).
+The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or usage revenue).
 
 ### Days 1-30
 
 Why #8 starts before #2, #4, #5, #6, #7, #9, #13 (high): #2, #4, #5, #6, #7, #9, #13 take longer (effort M or L). If the first step shows that a high one can't wait, swap them.
 
 - Size the findings before fixing them: beside each one, the high ones first, write what it is worth, how many customers or deals it touches, the next deadline it could hurt (a renewal, a quarter end, an audit) and the name of the one person who answers for it. Then move up any finding whose deadline comes before its place in this plan. Answers for it: the RevOps leader. Due 2026-12-17 (day 7).
-- Take a baseline of the signal metrics and of the metrics that prove each fix, before changing anything: Close-date push rate, Commit slip rate, Opportunity stage conversion, Stage field completeness, Forecast category conversion, Time to provision, Won without provisioning, Average discount by band, Non-standard deal share, Booking accuracy, Renewal opportunity lead time, Health score churn lift, MQL acceptance rate, SLA compliance rate, PQA conversion to opportunity, Forecast accuracy, Opportunity win rate, Sourced pipeline share, Metric definition coverage. Answers for it: the RevOps leader. Due 2026-12-17 (day 7).
-- **#1 Stale pipeline left open.** Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor] Answers for it: the RevOps leader (the wiki's split: RevOps and sales managers). Due 2027-01-09 (day 30). Proof: Close-date push rate measured on open opportunities, against the baseline, on 2027-02-08 (day 60). (`references/wiki/failure-modes/stale-pipeline.md`)
-- **#8 Discounting before value is agreed.** Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor] Answers for it: the head of sales (the wiki's split: sales leadership with the Deal desk; RevOps sets the field rules). Due 2027-01-09 (day 30). Proof: Opportunity win rate measured on opportunities closed in the period, against the baseline, on 2027-02-08 (day 60). (`references/wiki/failure-modes/early-discounting.md`)
+- Take a baseline before changing anything: the first proof of each fix (the share named in its step below) and these metrics: Close-date push rate, Stage field completeness, Forecast category conversion, Time to provision, Won without provisioning, Average discount by band, Non-standard deal share, Renewal opportunity lead time, MQL acceptance rate, SLA compliance rate, Opportunity win rate, Sourced pipeline share, Metric definition coverage. Answers for it: the RevOps leader. Due 2026-12-17 (day 7). Not yet: Commit slip rate (needs one written rule for commit, #4, 2027-02-08 (day 60)); Opportunity stage conversion (needs stages with written entry and exit rules, #2, 2027-02-08 (day 60)); Booking accuracy (needs a check of each won deal against the signed paper, #7, 2027-02-08 (day 60)); Health score churn lift (needs a stored score for each account, #10, 2027-02-08 (day 60)); PQA conversion to opportunity (needs a written rule for which online accounts go to sales, #13, 2027-03-10 (day 90)); Forecast accuracy (needs one written rule for commit, #4, 2027-02-08 (day 60)).
+- **#1 Stale pipeline left open.** Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor] Answers for it: the RevOps leader (the wiki's split: RevOps and sales managers). Due 2027-01-09 (day 30). Proof: the share with a close date in the past, measured on open deals, against the baseline, on 2027-02-08 (day 60). It should fall. Outcome, read the same day: Close-date push rate measured on open opportunities. It can rise at first, while old dates are being corrected. (`references/wiki/failure-modes/stale-pipeline.md`)
+- **#8 Discounting before value is agreed.** Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor] Answers for it: the head of sales (the wiki's split: sales leadership with the Deal desk; RevOps sets the field rules). Due 2027-01-09 (day 30). Proof: the share where a discount was offered before the negotiation stage, measured on open deals at proposal stage or later, against the baseline, on 2027-02-08 (day 60). It should fall. Outcome, read the same day: Opportunity win rate measured on opportunities closed in the period. (`references/wiki/failure-modes/early-discounting.md`)
 
 ### Days 31-60
 
 Why #3, #10, #11, #12 start before #13 (high): #13 takes longer (effort L). If the first step shows that a high one can't wait, swap them.
 
-- **#2 Stages describe seller activity, not buyer progress.** Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner] Answers for it: the RevOps leader (the wiki's split: RevOps with sales leadership). Due 2027-02-08 (day 60). Proof: Opportunity stage conversion measured on opportunities that entered each stage in the same period, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/seller-activity-stages.md`)
-- **#3 Stage requirements that aren't enforced.** Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor] After: #2 Stages describe seller activity, not buyer progress (deferred from Days 1-30). Answers for it: the RevOps leader (the wiki's split: RevOps, with the CRM administrator). Due 2027-02-08 (day 60). Proof: Stage field completeness measured on opportunities in each stage, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/unenforced-stage-requirements.md`)
-- **#4 Forecast by gut, with no category rules.** Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator] Answers for it: the RevOps leader (the wiki's split: RevOps with sales leadership). Due 2027-02-08 (day 60). Proof: Forecast accuracy measured on each past period's forecast against its actual, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/forecast-without-category-rules.md`)
-- **#5 Manual provisioning after close.** Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator] Answers for it: the RevOps leader (the wiki's split: RevOps for the data and integration; the product or delivery team for the set-up). Due 2027-02-08 (day 60). Proof: Time to provision measured on won deals provisioned in the period; Won without provisioning measured on won deals whose set-up time limit has passed, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/manual-provisioning-after-close.md`)
-- **#6 Unclear discount authority.** Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks. Answers for it: the deal desk lead (the wiki's split: the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job; in one operator's chain the sales VP held the final say). Due 2027-02-08 (day 60). Proof: Average discount by band measured on won deals in the quarter, by size band, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/unclear-discount-authority.md`)
-- **#7 Booked deal differs from the contract.** One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator] After: #5 Manual provisioning after close. Answers for it: the RevOps leader (the wiki's split: RevOps for the sync and rules; finance or order management for the check). Due 2027-02-08 (day 60). Proof: Booking accuracy measured on won deals sent for the booking check in the period, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/booked-deal-differs-from-contract.md`)
-- **#10 Health score never tested against churn.** Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md). Answers for it: the CS operations lead (the wiki's split: CS operations or RevOps, with the CS leader signing off weight changes). Due 2027-02-08 (day 60). Proof: Health score churn lift measured on accounts with a renewal due after the snapshot date, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/health-score-not-validated.md`)
-- **#9 Renewals worked late, through new-business stages.** Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner] After: #10 Health score never tested against churn. Answers for it: the RevOps leader (the wiki's split: RevOps with customer success). Due 2027-02-08 (day 60). Proof: Renewal opportunity lead time measured on renewal opportunities, against each contract's end date, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/renewals-worked-late.md`)
-- **#11 Marketing measured on lead volume.** Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor] Answers for it: the head of marketing (the wiki's split: the head of marketing and the CRO, with RevOps defining the measures). Due 2027-02-08 (day 60). Proof: Sourced pipeline share measured on opportunities created in the period, renewals left out, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/marketing-measured-on-lead-volume.md`)
-- **#12 RevOps run as a ticket queue.** Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch. Answers for it: the RevOps leader (the wiki's split: the RevOps leader, with the executive they report to). Due 2027-02-08 (day 60). Proof: Forecast accuracy measured on each past period's forecast against its actual; Metric definition coverage measured on every metric shown in the latest leadership dashboards and decks, against the baseline, on 2027-03-10 (day 90). (`references/wiki/failure-modes/revops-as-ticket-queue.md`)
+- **#2 Stages describe seller activity, not buyer progress.** Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner] Answers for it: the RevOps leader (the wiki's split: RevOps with sales leadership). Due 2027-02-08 (day 60). Proof: the share whose stage rests on something the buyer did or confirmed, noted on the record, measured on a sample of 50 open deals, against the baseline, on 2027-03-10 (day 90). It should rise. Opportunity stage conversion can't be read yet: it needs stages with written entry and exit rules (this fix, step 2). Take its first value on 2027-02-08 (day 60), when that is due, and follow it from there. (`references/wiki/failure-modes/seller-activity-stages.md`)
+- **#3 Stage requirements that aren't enforced.** Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor] After: #2 Stages describe seller activity, not buyer progress (deferred from Days 1-30). Answers for it: the RevOps leader (the wiki's split: RevOps, with the CRM administrator). Due 2027-02-08 (day 60). Proof: the share with every field their stage requires filled in, measured on open deals, against the baseline, on 2027-03-10 (day 90). It should rise. Outcome, read the same day: Stage field completeness measured on opportunities in each stage. (`references/wiki/failure-modes/unenforced-stage-requirements.md`)
+- **#4 Forecast by gut, with no category rules.** Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator] Answers for it: the RevOps leader (the wiki's split: RevOps with sales leadership). Due 2027-02-08 (day 60). Proof: the share with a confirmed date, a named signer and no open blocker on the record, measured on deals in commit today, against the baseline, on 2027-03-10 (day 90). It should rise. Forecast accuracy can't be read yet: it needs one written rule for commit (this fix). Take its first value on 2027-02-08 (day 60), when that is due, and follow it from there. (`references/wiki/failure-modes/forecast-without-category-rules.md`)
+- **#5 Manual provisioning after close.** Capture what set-up needs on the quote, not after close: product and plan, quantity or committed amount, start date, administrator contact and any special set-up. Answers for it: the RevOps leader (the wiki's split: RevOps for the data and integration; the product or delivery team for the set-up). Due 2027-02-08 (day 60). Proof: the share set up without anyone retyping details from a contract or an email, measured on deals won in the last 30 days, against the baseline, on 2027-03-10 (day 90). It should rise. Outcome, read the same day: Time to provision measured on won deals provisioned in the period; Won without provisioning measured on won deals whose set-up time limit has passed. (`references/wiki/failure-modes/manual-provisioning-after-close.md`)
+- **#6 Unclear discount authority.** Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks. Answers for it: the deal desk lead (the wiki's split: the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job; in one operator's chain the sales VP held the final say). Due 2027-02-08 (day 60). Proof: the share with the approver recorded on the quote, measured on discounted quotes sent in the last 30 days, against the baseline, on 2027-03-10 (day 90). It should rise. Outcome, read the same day: Average discount by band measured on won deals in the quarter, by size band. (`references/wiki/failure-modes/unclear-discount-authority.md`)
+- **#7 Booked deal differs from the contract.** One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator] After: #5 Manual provisioning after close. Answers for it: the RevOps leader (the wiki's split: RevOps for the sync and rules; finance or order management for the check). Due 2027-02-08 (day 60). Proof: the share where amount, products and dates match the signed paper, measured on deals won in the last 30 days, against the baseline, on 2027-03-10 (day 90). It should rise. Booking accuracy can't be read yet: it needs a check of each won deal against the signed paper (this fix, step 3). Take its first value on 2027-02-08 (day 60), when that is due, and follow it from there. (`references/wiki/failure-modes/booked-deal-differs-from-contract.md`)
+- **#10 Health score never tested against churn.** Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md). Answers for it: the CS operations lead (the wiki's split: CS operations or RevOps, with the CS leader signing off weight changes). Due 2027-02-08 (day 60). Proof: the share with a score stored before the renewal date, measured on customers whose renewal fell due in the last 90 days, against the baseline, on 2027-03-10 (day 90). It should rise. Health score churn lift can't be read yet: it needs a stored score for each account (this fix, step 2). Take its first value on 2027-02-08 (day 60), when that is due, and follow it from there. (`references/wiki/failure-modes/health-score-not-validated.md`)
+- **#9 Renewals worked late, through new-business stages.** Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner] After: #10 Health score never tested against churn. Answers for it: the RevOps leader (the wiki's split: RevOps with customer success). Due 2027-02-08 (day 60). Proof: the share where renewal work has started, measured on contracts that end in the next 120 days, against the baseline, on 2027-03-10 (day 90). It should rise. Outcome, read the same day: Renewal opportunity lead time measured on renewal opportunities, against each contract's end date. (`references/wiki/failure-modes/renewals-worked-late.md`)
+- **#11 Marketing measured on lead volume.** Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor] Answers for it: the head of marketing (the wiki's split: the head of marketing and the CRO, with RevOps defining the measures). Due 2027-02-08 (day 60). Proof: the share that count pipeline or revenue rather than leads, measured on marketing's written targets and bonus measures, against the baseline, on 2027-03-10 (day 90). It should rise. Outcome, read the same day: Sourced pipeline share measured on opportunities created in the period, renewals left out. (`references/wiki/failure-modes/marketing-measured-on-lead-volume.md`)
+- **#12 RevOps run as a ticket queue.** Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch. Answers for it: the RevOps leader (the wiki's split: the RevOps leader, with the executive they report to). Due 2027-02-08 (day 60). Proof: the share spent on planned projects rather than incoming requests, measured on the RevOps team's hours in the last four weeks, against the baseline, on 2027-03-10 (day 90). It should rise. Outcome, read the same day: Metric definition coverage measured on every metric shown in the latest leadership dashboards and decks. Forecast accuracy can't be read yet: it needs one written rule for commit (#4). Take its first value on 2027-02-08 (day 60), when that is due, and follow it from there. (`references/wiki/failure-modes/revops-as-ticket-queue.md`)
 
 ### Days 61-90
 
-- **#13 Self-serve and sales run as separate funnels.** Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor] Answers for it: the RevOps leader (the wiki's split: RevOps, with product and data teams). Due 2027-03-10 (day 90). Proof: PQA conversion to opportunity measured on accounts that passed the product-usage threshold in the period, against the baseline, on 2027-04-09 (day 120). (`references/wiki/failure-modes/self-serve-and-sales-split.md`)
-- Re-score maturity with the same rubric and read the proof metrics against the baseline from the first week: Close-date push rate, Opportunity stage conversion, Stage field completeness, Forecast accuracy, Time to provision, Won without provisioning, Average discount by band, Booking accuracy, Opportunity win rate, Renewal opportunity lead time, Health score churn lift, Sourced pipeline share, Metric definition coverage, PQA conversion to opportunity.
+- **#13 Self-serve and sales run as separate funnels.** Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor] Answers for it: the RevOps leader (the wiki's split: RevOps, with product and data teams). Due 2027-03-10 (day 90). Proof: the share matched to an account in the CRM, measured on people who enquired, ordered or signed up online in the last 30 days, against the baseline, on 2027-04-09 (day 120). It should rise. PQA conversion to opportunity can't be read yet: it needs a written rule for which online accounts go to sales (this fix, step 2). Take its first value on 2027-03-10 (day 90), when that is due, and follow it from there. (`references/wiki/failure-modes/self-serve-and-sales-split.md`)
+- Re-score maturity with the same rubric, and read each first proof and these metrics against the baseline from the first week, or against their first value where they could only start later: Close-date push rate, Opportunity stage conversion, Stage field completeness, Forecast accuracy, Time to provision, Won without provisioning, Average discount by band, Booking accuracy, Opportunity win rate, Renewal opportunity lead time, Health score churn lift, Sourced pipeline share, Metric definition coverage, PQA conversion to opportunity.
 
 ## Planned but not answered
 
-MKT-Q02, MKT-Q03, MKT-Q04, MKT-Q05, MKT-Q06, MKT-Q07, MKT-Q08, MKT-Q09, MKT-Q10, MKT-Q11, SDR-Q01, SDR-Q02, SDR-Q03, SDR-Q04, SDR-Q05, SDR-Q06, SDR-Q07, SDR-Q08, SDR-Q09, SDR-Q10, SDR-Q11, ICP-Q01, ICP-Q02, ICP-Q03, ICP-Q04, ICP-Q05, ICP-Q06, ICP-Q07, ICP-Q08, ICP-Q09, ICP-Q10, ICP-Q11, LLC-Q02, LLC-Q03, LLC-Q04, LLC-Q05, LLC-Q06, LLC-Q07, LLC-Q08, LLC-Q09, LLC-Q10, LLC-Q11, LLC-Q12, LLC-Q13, LLC-Q14, LLC-Q15, LLC-Q17, LLC-Q18, LLC-Q19, LLC-Q20, CPQ-Q01, CPQ-Q02, CPQ-Q03, CPQ-Q04, CPQ-Q05, CPQ-Q06, CPQ-Q07, CPQ-Q08, CPQ-Q09, CPQ-Q10, DDK-Q02, DDK-Q03, DDK-Q04, DDK-Q05, DDK-Q06, DDK-Q07, DDK-Q08, DDK-Q09, DDK-Q10, PSC-Q01, PSC-Q03, PSC-Q04, PSC-Q05, PSC-Q06, PSC-Q07, PSC-Q09, PSC-Q10, PSC-Q11, PSC-Q13, PSC-Q14, SAL-Q01, SAL-Q05, SAL-Q06, SAL-Q07, SAL-Q09, SAL-Q10, SAL-Q13, PIP-Q02, PIP-Q03, PIP-Q04, PIP-Q05, PIP-Q06, PIP-Q07, PIP-Q08, PIP-Q09, PIP-Q10, PIP-Q11, PIP-Q12, PIP-Q13, PIP-Q14, PIP-Q15, PIP-Q17, FCS-Q02, FCS-Q03, FCS-Q04, FCS-Q05, FCS-Q06, FCS-Q07, FCS-Q08, FCS-Q09, FCS-Q10, FCS-Q11, FCS-Q12, BIL-Q02, BIL-Q03, BIL-Q04, BIL-Q05, BIL-Q06, BIL-Q07, BIL-Q08, BIL-Q10, CWH-Q02, CWH-Q03, CWH-Q05, CWH-Q07, CWH-Q08, CWH-Q10, FIN-Q01, FIN-Q02, FIN-Q03, FIN-Q04, FIN-Q05, FIN-Q07, FIN-Q08, FIN-Q09, CSM-Q02, CSM-Q03, CSM-Q04, CSM-Q05, CSM-Q06, CSM-Q07, CSM-Q08, CSM-Q09, CSM-Q10, CSM-Q11, CSM-Q12, SUP-Q01, SUP-Q02, SUP-Q03, SUP-Q04, SUP-Q05, SUP-Q06, SUP-Q07, SUP-Q09, SUP-Q10, ONB-Q01, ONB-Q02, ONB-Q03, ONB-Q04, ONB-Q05, ONB-Q06, ONB-Q07, ONB-Q08, ONB-Q09, ONB-Q10, ONB-Q11, ONB-Q12, REN-Q02, REN-Q03, REN-Q04, REN-Q05, REN-Q06, REN-Q07, REN-Q08, REN-Q09, REN-Q10, REN-Q11, REN-Q12, DMO-Q01, DMO-Q02, DMO-Q03, DMO-Q04, DMO-Q05, DMO-Q06, DMO-Q07, DMO-Q08, DMO-Q09, DMO-Q10, DMO-Q11, ENB-Q01, ENB-Q02, ENB-Q03, ENB-Q04, ENB-Q05, ENB-Q06, ENB-Q07, ENB-Q08, ENB-Q09, PLN-Q01, PLN-Q02, PLN-Q03, PLN-Q04, PLN-Q05, PLN-Q06, PLN-Q07, PLN-Q08, PLN-Q09, PLN-Q11, PLN-Q12, PLN-Q13, PLN-Q14, PLN-Q15, HND-Q01, HND-Q02, HND-Q04, HND-Q05, HND-Q06, HND-Q07, HND-Q08, HND-Q09, HND-Q10, HND-Q11, HND-Q12, HND-Q13, CAD-Q01, CAD-Q02, CAD-Q03, CAD-Q04, CAD-Q05, CAD-Q06, CAD-Q07, CAD-Q08, CAD-Q09, CAD-Q10, CAD-Q11, RPT-Q01, RPT-Q02, RPT-Q03, RPT-Q04, RPT-Q05, RPT-Q06, RPT-Q07, RPT-Q08, RPT-Q09, RPT-Q10, RPT-Q11, RPT-Q12, RTD-Q02, RTD-Q03, RTD-Q04, RTD-Q05, RTD-Q06, RTD-Q07, RTD-Q08, SYS-Q01, SYS-Q02, SYS-Q03, SYS-Q04, SYS-Q05, SYS-Q06, SYS-Q07, SYS-Q08, SYS-Q09, SYS-Q10, SYS-Q11, SYS-Q12, SYS-Q13
+267 questions were not answered. What they cover is not assessed, which is not the same as healthy.
 
-These areas are not assessed, which is not the same as healthy.
+| Topic | Questions open |
+|---|---|
+| Marketing | 10 |
+| Business development (SDR/BDR) | 11 |
+| ICP, segmentation and territories | 11 |
+| Lead lifecycle | 18 |
+| CPQ and quoting | 10 |
+| Deal desk | 9 |
+| Procurement, security and compliance review | 11 |
+| Sales | 7 |
+| Pipeline: stages, hygiene, coverage and win/loss | 15 |
+| Revenue forecasting | 11 |
+| Billing and collections | 8 |
+| Closed-won handoff | 6 |
+| Finance and revenue recognition | 8 |
+| Customer success | 11 |
+| Customer support | 9 |
+| Product delivery, onboarding and implementation | 12 |
+| Renewals and expansion | 11 |
+| Data model | 11 |
+| Enablement: playbooks, SOPs and battlecards | 9 |
+| Go-to-market planning, quotas and compensation | 14 |
+| Handoffs | 12 |
+| Operating cadences | 11 |
+| Reporting and dashboards | 12 |
+| RevOps team design and hiring | 7 |
+| Systems | 13 |

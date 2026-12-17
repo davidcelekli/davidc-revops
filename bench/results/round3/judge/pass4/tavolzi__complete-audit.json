@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 match report.json on severity, effort, score and answers; 285/19/266 match and the topic table sums to 266.",
+   "quote": "- 285 questions planned for this profile, 19 answered, 266 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount or currency sign is used; discount examples are percentages only.",
+   "quote": "The order comes from severity and effort, not from what a finding costs"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the printed rule; the sales stage mean of 3.8 is levels 4, 4, 4 and 3 (3.75); shares name numerator and population.",
+   "quote": "| 2. Sales and deal execution | 4 | 3.8 | 3 | 2 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Paths are citations or templates for the reader; adaptation and unsourced marks tell the reader how far to trust a step. No agent instruction or placeholder found.",
+   "quote": "Statements marked unsourced are hypotheses, not established fact."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The maturity table rates Closed-won handoff 4 Managed, 'top level', while the top-ranked high-severity finding is filed under that same area (the CSM gets 'A name and a start date'). The report never reconciles the area's top rating with its worst finding, and tells the reader its checks found nothing that speaks against #1.",
+   "quote": "found nothing that speaks against what comes first (#1, #2, #3)"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 quote answers with question numbers showing the mechanism: the CSM gets a name and start date, ninety ownerless leads, and meetings counted if the buyer turned up. No other answer disputes these; the top Closed-won handoff rating is a mismatch at area level, graded under consistent, since its text does not say what the CSM receives.",
+   "quote": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Explains severity, effort and causal order, sizes value and next deadline by day 7, and says when to swap a high finding ahead of medium #3. No documented deadline is skipped.",
+   "quote": "Why #3 starts before #4, #5 (high): #4, #5 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 head of customer success, #2 RevOps leader, #3 SDR leader: one role each, a deliverable and day 30. The joint SDR and sales ownership of #3 is resolved to the SDR leader.",
+   "quote": "Answers for it: the SDR leader (the wiki's split: the SDR and sales leaders, with RevOps building the fields and reports). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1-#3 have a share, population, day-7 baseline and day-60 check; #2's counts leads with a named owner in one working day, which tests the routing gap directly. The sizing and baseline steps are themselves the day-7 collection step.",
+   "quote": "Proof: the share with a named owner within one working day, measured on leads created in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 285 answered, one answer behind each finding, what to check before spending, and that open areas are not assessed.",
+   "quote": "266 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "The profile is a physical product plus vertical SaaS with hybrid pricing, but all three steps of the revenue forecast fix (#7) are worded for a goods seller: dated orders, undated orders and repeat orders. That is the action itself, not an example, and no part covers subscription or usage revenue, although the same finding says the problem is that RPO leaves usage out.",
+   "quote": "Forecast revenue in three parts, each as a range: open orders with a delivery date, open orders without one, and repeat orders expected from past buying."
+  }
+ ]
+}

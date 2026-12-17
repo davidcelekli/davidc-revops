@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The stalled-deal findings match stalled_open_deals.csv (2 + 3 = 5).",
+   "quote": "- 5 open deals look stalled: 2 past the won-deal P75 in their stage, 3 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "The report shows no money amounts and the evidence names no currency, so there is nothing to judge.",
+   "quote": ""
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Reached and advanced are defined and the conversion table follows the definitions.",
+   "quote": "Reached = entered the stage or any later one; advanced = reached the next stage."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Reader-facing text only.",
+   "quote": "Read-only: nothing in the CRM was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Findings and the stalled-deals section give the same 5 of 18.",
+   "quote": "5 of 18 open deals flagged; they are in"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Each timeline line names its deal and measures that deal's own open to close; every span was recomputed against timeline_deals.csv, e.g. 23 July to 29 August 2022 is 37 days.",
+   "quote": "- O000073 (New business): opened 2022-07-23, closed won 2022-08-29 after 37 days."
+  }
+ ]
+}

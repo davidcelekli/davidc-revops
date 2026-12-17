@@ -255,7 +255,7 @@ class Compatibility(Book):
     FROZEN = {"at_risk.csv": "d1078c16858c25f49948394036e27cd327bded0f",
               "renewal_calendar.csv": "30de6fe74d11271817792a0aba8470b27ea099b1",
               "renewals_summary.json": "5137bf1bc1e962e97d0fdf3b549ae3b2d1ea5f1f",
-              "report.md": "ee80604ca701a95eaae7cde8f374a6cc05eacef5",
+              "report.md": "0fece82341cb57f677045ba266de44be27a50621",
               "retention.csv": "9995679c95bfdf2884f1a71cb56d6156ea5a64f2",
               "uplift.csv": "d6c834bc8eb96dc36e654470a185a4d096794145",
               "usage_burn.csv": "9e2f767273b86827ae41026fbd16cdf3a54eb0ec"}

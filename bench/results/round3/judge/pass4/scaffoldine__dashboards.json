@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Bookings 2.0m vs 1.7m target (115%), coverage 0.6x, win rate 48.1% on 131 deals, forecast 2.3m and 10 slipped deals match kpis.csv and dashboard.json.",
+   "quote": "131 deals closed FY2026-Q2 to FY2027-Q1"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are labelled AUD, the data's reporting currency; no other currency sign is shown against a figure.",
+   "quote": "Commit AUD 2.1m · best case AUD 2.1m"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage, win rate, gap to target and slipped-deal labels match how the numbers are computed: 1.12m / 1.73m = 0.6x.",
+   "quote": "2 more had the close date pushed inside the quarter"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The visible page holds no agent instruction, skill note or placeholder; the bracket tags are explained to the reader.",
+   "quote": "No pacing chart: this dashboard was built without each won deal"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The 'Pipeline coverage, FY2027-Q2' card says 'No target set' and, on the next line, 'Target already met'. The card beside it gives a quarter target of 1.7m, and 0.6x is itself pipeline divided by that target. If the first line means no coverage goal was set, the card does not say so, and the two lines contradict each other as read.",
+   "quote": "<p class=\"kpi-value\">0.6x</p><p class=\"kpi-target\">No target set</p><p class=\"kpi-pace\">Target already met: this pipeline comes on top</p>"
+  }
+ ]
+}

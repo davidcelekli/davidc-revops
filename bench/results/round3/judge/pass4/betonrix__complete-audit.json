@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "#1-#5 answers, severity, effort and score match report.json; 5 high/5 medium and 19 of 254 (topic table sums to 235 open) recompute.",
+   "quote": "254 questions planned for this profile, 19 answered, 235 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The SDR/BDR row of the maturity table shows a dollar sign ('under $1M ARR'). Nothing in Betonrix's data is in dollars, or in any stated currency, and the figure is not marked as foreign.",
+   "quote": "which is the norm for companies under $1M ARR.[gu: survey]"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Means and lowest levels recompute (every scored area is 0), findings per stage match report.json, and a phrase borrowed from level 1 is labelled as such.",
+   "quote": "(the words of level 1, one it hasn't reached)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders; paths to templates and wiki pages are references for the reader.",
+   "quote": "The codes are in the renewal playbook (references/wiki/templates/renewal-playbook-and-churn-codes.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Sales at level 0 clashes with two answers (buyer-based stages, locked discount field) and both clashes are named with a count. Time to value waits for #7 in the table, the baseline step and the plan alike.",
+   "quote": "Time to value can't be read yet: it needs a first-value milestone (#7, step 3)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1-#3 name the mechanism heard (no written lead definition, CSM gets only a name and a date, meetings with nothing written down) and cite LLC-Q01, ONB-Q01 and CAD-Q01.",
+   "quote": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Explains why medium #3 starts before high #4, #7, #8 (effort), tells the reader to swap if a high one can't wait, and sizes exposure and deadlines first. #7 follows #2, and #8 follows #4.",
+   "quote": "Why #3 starts before #4, #7, #8 (high): #4, #7, #8 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "RevOps leader answers for sizing, baseline, #1 and #3; head of customer success for #2 with RevOps building the template. All have a deliverable and a day-7 or day-30 date.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 (50-lead agreement test), #2 (handoff record content on won deals) and #3 (meetings ending in owned, closed actions) each have a population, a day-7 baseline and a day-60 check that test the mechanism.",
+   "quote": "Proof: the share that ended in written actions, each with one owner, all closed by their due date, measured on review meetings held in the last four weeks, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States coverage of 19 of 254 and single-answer support for all ten findings, limits spending on that basis, and gives a count to settle each doubt about the Sales level.",
+   "quote": "Ask a second person, or check the records, before spending money on one of those."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "For an enterprise, services-heavy firm, the SDR/BDR row compares it with 'the norm for companies under $1M ARR': a size band and a recurring-revenue unit that aren't Betonrix's (the report itself asks for order value, units sold or fees billed). The survey's period and sample are not stated.",
+   "quote": "founders or AEs prospect ad hoc, which is the norm for companies under $1M ARR.[gu: survey]"
+  }
+ ]
+}

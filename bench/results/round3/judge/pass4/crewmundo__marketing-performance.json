@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first findings, including the changed-credit deals, match credit_changes.csv and the summary.",
+   "quote": "O000462,A00229,won,changed after creation,Outbound SDR,Inbound,2026-02-18 14:05:00"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Pipeline and won values are in pounds only.",
+   "quote": "Total: 62 opportunities, £2,809,595."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The index label gives its formula and channels.csv follows it.",
+   "quote": "Index = win rate x average won value / median won cycle days, relative to all channels (1.00x)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder found.",
+   "quote": "Read-only. Every figure below names its rule"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Only the channel with enough closed deals is ranked, as the rule states.",
+   "quote": "Channels with fewer than 10 closed deals [pack default] are listed, not ranked."
+  }
+ ]
+}

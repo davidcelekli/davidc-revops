@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five findings match the outputs: 5 stalled deals (3 over the stage P75, 3 silent) in stalled_open_deals.csv, and the engagement rows carry the stated differs / small sample results.",
+   "quote": "O000493,A00217,Renewal,SMB,Nyla Peixjy,296.1,Trial Started,45,22,\"Trial Started, Renewal\",yes,46,22,yes"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money, so no currency sign of any kind appears that the data lacks; every measure is a count, share or number of days.",
+   "quote": "As of 2026-11-30. 151 deals: 75 won, 62 lost, 14 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Moves, reached / advanced and win-rate columns follow their definitions. A few shares are one point off because an already rounded share was rounded again (22 of 62 is 35.48%, shown as 36%; 88 of 115 is 76.5%, shown as 76%); they still measure what the label says.",
+   "quote": "| Trial Started | 22 | 36% | 16% (11%-23%, n=137) |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Column mappings and file pointers are for the reader; no agent instruction or placeholder.",
+   "quote": "Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Outcomes by type add to 75 won, 62 lost and 14 open; full-life gaps marked differs are explained as not findings because the equal early window is too small.",
+   "quote": "Only this window can give a finding: over the full deal life, deals that stay open longer collect more of everything"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "All 22 per-deal lines name the deal and recompute from its own open and close dates (for example O000300, 2025-08-02 to 2025-10-16, is 75 days); the medians are per deal, not per account.",
+   "quote": "- O000300 (Renewal): opened 2025-08-02, closed won 2025-10-16 after 75 days."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, quoted answers and coverage (279 planned, 19 answered, 260 open) for findings 1-5 equal report.json; the per-topic table also sums to 260.",
+   "quote": "- 279 questions planned for this profile, 19 answered, 260 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount and no currency sign appears anywhere; the report says worth has not been sized yet, so no wrong currency is shown.",
+   "quote": "The order comes from severity and effort, not from what a finding costs"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the printed rule (high 3 x S 3 = 9, medium 2 x S 3 = 6); stage means and finding counts follow the area table, and the double counting across stages is explained.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths and evidence tags are explained citations; no agent instruction, SKILL.md note or placeholder found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Clashes between the Marketing and Renewals levels and the answers are flagged by the report itself with a count to settle each; owners, windows and metric lists agree across table, findings and plan. The 'level 0, which says Ownership is informal' line is awkward but corrects itself in brackets.",
+   "quote": "which says \"Ownership is informal\" (the words of level 1, one it hasn't reached)"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 each rest on a quoted answer with its question number that shows the mechanism (an email with only a name; renewals created by hand; set-up by hand), and the renewal level conflict is named with the count that resolves it.",
+   "quote": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Sizing exposure first is right, but a dependency between its own fixes is missed. #3 (all steps due day 60) captures delivery data on the quote and opens the project and billing plan from the quote, while #9 says quotes are documents on people's drives and only puts them in the CRM by day 90. The plan neither mentions this nor orders #9 first.",
+   "quote": "When the booking check passes, open the project and its billing plan from the quote, so nobody types it again."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Each first-phase item names one accountable role, a deliverable and a date: RevOps leader for sizing, baseline, #2 and #4; head of customer success for #1, with RevOps named to build the template.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1, #2 and #4 each have a share, a population, a day-7 baseline and a day-60 check that tests the missing record or field itself. The sizing and baseline steps are themselves the day-7 collection step.",
+   "quote": "Proof: the share with every field their stage requires filled in, measured on open deals, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 279 answered, that all ten findings rest on one answer, what to check next, and that unassessed is not healthy.",
+   "quote": "19 of 279 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Says the fiscal year and revenue unit are unknown and makes settling them step one, offers fees billed or signed work, reads signed work against staff, and rewords fixes for a services firm. The survey figure it cites carries its sample and date.",
+   "quote": "Revenue comes from staffed work, so read signed work next to the people available to deliver it."
+  }
+ ]
+}

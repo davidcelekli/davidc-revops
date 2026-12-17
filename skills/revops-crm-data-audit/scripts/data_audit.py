@@ -2267,6 +2267,22 @@ class Audit:
                           "deals skip, which current stage can't.")
 
     # ----- fields -----
+    def asked_for(self, obj, name):
+        """Where this audit asks people to fill a field ('from Proposal', 'on won deals'), or ''. Such a field is
+        never put on the list to retire: the same report would tell people to fill it."""
+        if obj not in ALIASES:
+            return ""
+        key = re.sub(r"_c$", "", norm_header(name))
+        names = {key, canonical(obj, key), canonical(obj, name)}
+        if obj == "opportunity":
+            hit = next((k for k in sorted(names) if k in self.required), None)
+            if hit:
+                return self.required_label(hit, {})
+            if names & set(self.cfg.get("won_required") or []):
+                return "on won deals"
+            return {"loss_reason": "on lost deals", "next_step_date": "with every next step"}.get(canonical(obj, key), "")
+        return f"on every {obj}" if names & set(self.cfg.get(f"{obj}_required") or []) else ""
+
     def check_fields(self):
         meta = [f for f in (self.d.get("field") or []) if f.get("field")]
         notes = {(obj_of(n.get("object")), norm_header(n.get("field"))): n
@@ -2281,7 +2297,7 @@ class Audit:
         has_owner_info = bool(notes) or any(f.get("owner") or f.get("source_system") for f in meta) or \
             bool({"owner", "source_system"} & self.cols.get("field", set()))
         stage_fields = self._from_settings() | set(self.required)
-        unmeasured = []
+        unmeasured, kept = [], []
         # fields named only in the owner notes are checked for ownership too
         listed = {(obj_of(f.get("object")), norm_header(f.get("field"))) for f in meta}
         extra = [{"object": n.get("object"), "field": n.get("field"), "_notes_only": True}
@@ -2320,6 +2336,11 @@ class Audit:
             if (idle_days is not None and idle_days > self.g("field_unused_days") and not new
                     and not truthy(f.get("required")) and status in ("in use", "not measured")):
                 status = "not used lately"
+            asked = self.asked_for(obj, name) if status in ("unused", "underused", "not used lately") else ""
+            if asked:
+                kept.append(f"{obj}.{name} (" + (f"last used {last_used}" if status == "not used lately" else
+                                                 f"{fill:.0%} filled") + f", asked for {asked})")
+                status = "little used, but this audit asks for it"
             note = notes.get((obj, key)) or {}
             owner = note.get("owner") or f.get("owner") or ""
             source = note.get("source_system") or f.get("source_system") or ""
@@ -2352,6 +2373,9 @@ class Audit:
                          f"no {gap}" + (" on an important field" if important else ""))
         if meta:
             self.ran("unused_field", ["field"])
+        if kept:
+            self.notes.append("Little used, but not on the list of fields to retire, because this audit asks people to "
+                              "fill them: " + "; ".join(sorted(kept)) + ".")
         if unmeasured:
             self.notes.append(f"Fill rate couldn't be measured for {len(unmeasured)} fields (not in the exports and "
                               "no fill counts): " + ", ".join(sorted(unmeasured)[:8]) + ".")
@@ -3022,7 +3046,16 @@ def fix_text(audit, check):
                     "that are one company")
         if review:
             return FIX_TEXT[check] + "; leave the groups marked review, don't merge until checked"
+    if check == "unused_field":
+        return FIX_TEXT[check].replace("unused fields:", f"{fields_to_retire(audit)}:", 1)
     return FIX_TEXT[check].format(**text_vars(audit))
+
+
+def fields_to_retire(audit, cap=10):
+    """The unused and underused fields by name; a long list is cut and points to issues.csv."""
+    names = sorted({str(i["record_id"]) for i in audit.issues if i["check"] == "unused_field"})
+    more = len(names) - cap
+    return ", ".join(names[:cap]) + (f" and {more} more (all in issues.csv)" if more > 0 else "")
 
 
 def plural(n, word):
@@ -3124,7 +3157,9 @@ def recommendations(audit, plan, sc):
         "Other/Unknown values", f"values outside the allowed lists: 0; placeholder share under {tv['placeholder_pct']}", "CRM admin", "M")
     unused = sum(1 for i in audit.issues if i["check"] == "unused_field")
     if unused:
-        rec("unused_field", "this quarter", f"Retire or repurpose {unused} unused and underused fields",
+        rec("unused_field", "this quarter", "Retire or repurpose " + ("1 unused or underused field" if unused == 1 else
+                                                             f"{unused} unused and underused fields") +
+            f": {fields_to_retire(audit)}",
             "fields nobody fills clutter layouts and confuse reports",
             f"fields under {tv['underused_pct']} filled (excluding new fields)",
             "CRM admin", "M", True)

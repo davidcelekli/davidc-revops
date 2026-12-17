@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first checks (9 approved below level, 0 without reason code, 0 off price book, 0 special terms, 0 custom products) match deal_checks.csv and deal_desk_summary.json.",
+   "quote": "Approved below the level the discount needed: **9** (3% of won deals; 95% interval 2-5%)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All 315 won deals are AUD and amounts are shown in AUD; the NZD rate used for other rows is stated.",
+   "quote": "- Currencies of won deals: AUD 315."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Discount bands, approval-tier and leakage labels follow the counts: 67+53+134+49+12 = 315, and 9/315 = 3%.",
+   "quote": "By band: 0% 67, 0-10% 53, 10-20% 134, 20-30% 49, 30%+ 12."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill-file note or placeholder; files named are the reader's own follow-up lists.",
+   "quote": "Every exception below is *possible* and needs finance to confirm."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Payment-term counts agree where repeated: 75 non-standard deals in the rule checks and 75 of 315 net_45 in the exceptions.",
+   "quote": "payment terms: net_45 on 75 of 315 (24%, 95% interval 19-29%) won deals."
+  }
+ ]
+}

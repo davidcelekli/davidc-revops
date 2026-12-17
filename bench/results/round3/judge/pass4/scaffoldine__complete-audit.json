@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 match report.json on severity, effort, score and answers (9, 9, 6, 6, 6), including ninety leads and 30% high; 272/19/253 reconciles.",
+   "quote": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no amount of money and no currency sign or code appears; value is left to the sizing step.",
+   "quote": "The order comes from severity and effort, not from what a finding costs"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (2.3 from levels 2, 3, 2; 2.0 from 2, 2) and finding tags (4, 4, 2, 1, 0, 1) recompute; proof columns name the share and its group.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder; wiki paths are citations explained at the top.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "#10 asks for the share of top-20 customers' tickets answered within one working day, countable by day 7, yet says First response time can't be read until support tiers exist on day 60. Counting the first requires reading response times. Likewise #5 quotes two managers 'always 30% high' and needs each person's past error by day 7, while saying Forecast accuracy can't be read yet.",
+   "quote": "First response time can't be read yet: it needs support tiers with a target each (this fix)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (no cutoff, pipeline updated during the call), #2 (unmatched leads have no owner) and #3 (commit differs by team) each quote a coded answer; the billing clash is named with a deciding count.",
+   "quote": "There is no cutoff. Half the pipeline is updated during the call."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Two high, low-effort findings go first; the early start of medium #4 is explained with a swap rule, #5's dependencies are shown, and unknown exposure, including the unowned overdue invoices, is sized by day 7.",
+   "quote": "Why #4 starts before #3, #8 (high): #3, #8 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 and #2 have the RevOps leader and #4 the SDR leader, each with a concrete output (cutoff, fallback owner and queue, written definition) due day 30; supporting roles are split out.",
+   "quote": "Answers for it: the SDR leader (the wiki's split: the SDR and sales leaders, with RevOps building the fields and reports). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1, #2 and #4 each have a population, a day-7 baseline and a day-60 check that test stale records, missing owners and missing qualification reasons.",
+   "quote": "Proof: the share with a named owner within one working day, measured on leads created in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 272 coverage and single-answer support for every finding, gives the next check, and says unanswered is not healthy.",
+   "quote": "253 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Separates partner from direct deals in every baseline, uses ARR or contract value and contract months for seats, admits the fiscal year is unknown; the payment-delay and ramp figures give source and date.",
+   "quote": "Part of the selling is done by partners, so count partner deals and direct deals apart in every baseline, and say for each fix whether partners have to follow it too."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings match the JSON and CSVs: 595,691 / 764,000 = 78%, gap 168,309, quotas 670,800 = -12.2%.",
+   "quote": "the team can deliver about 78% of the target: a gap of £168,309, about 7 more AE hire(s) approved now"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is in pounds and the data is GBP.",
+   "quote": "Plan year from 2026-12-01; last year read as 2025-12-01 to 2026-11-30. Currency GBP."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The RREs (ramped rep equivalents) column shows 0.0 for Enterprise, which has 3 heads, none ramping, and whose productivity is the 'median of 3 ramped AEs'. It should be 3.0, as Mid-market's 5 heads give 5.0; the zero comes from the £0 productivity, not from ramp.",
+   "quote": "| AE | Enterprise | 3 | 0 | 0 | 0.0 | £0 (median of 3 ramped AEs in Enterprise) | £0 | £68,700 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder in report.md; the blanks are in the separate draft one-pager.",
+   "quote": "The draft one-pager is in comp_one_pager.md."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report says the AE plan credits automatic renewals at rate 1 (£3,309,185 last year) and renewals in full (£690,901), yet gives actual credited bookings as only £1,170,162. The renewals it calls credited are left out of attainment and capacity, and the report never says so.",
+   "quote": "Utilisation last year: 2.12 (actual credited bookings £1,170,162 / capacity re-run on the actual roster £551,839)."
+  }
+ ]
+}

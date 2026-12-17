@@ -67,7 +67,7 @@ class Plan(Report):
         text = self.report()
         for line in (x for x in text.split("## 30/60/90-day plan")[1].splitlines() if x.startswith("- **#")):
             self.assertRegex(line, r"Answers for it: the [\w' ]+(?: \(the wiki's split: .*\))?\. Due 20\d\d-\d\d-\d\d \(day (?:30|60|90)\)\. "
-                                   r"Proof: .* measured on .*, against the baseline, on 20\d\d-\d\d-\d\d \(day (?:60|90|120)\)\.")
+                                   r"Proof: the share .* measured on .*, against the baseline, on 20\d\d-\d\d-\d\d \(day (?:60|90|120)\)\. It should (?:rise|fall)\.")
         self.assertNotIn("moves as the page says", text)
         fix = next(s for s in self.steps() if s.get("rank") == 1)
         self.assertEqual((fix["due"], fix["check_on"]), ("2027-01-09 (day 30)", "2027-02-08 (day 60)"))
@@ -80,10 +80,10 @@ class Plan(Report):
         self.assertEqual([sev[x] for x in why["lower"]], ["medium"])
         self.assertEqual([sev[x] for x in why["high_later"]], ["high"])
         self.assertIn("takes longer (effort M)", text)
-        self.assertNotIn("Agree how the win rate is counted first", text)
+        self.assertIn("needs one written definition of win rate (this fix)", text)
         text = self.report({"PIP-Q06": {"answer": "x", "heard": ["undefined-win-rate"]}, "SAL-Q03": {"answer": "x", "heard": ["early-discounting"]}})
         rank = {f["title"]: f["rank"] for f in self.json["findings"]}                     # judged on a rate nobody has defined yet
-        self.assertIn("Agree how the win rate is counted first (#%d)." % rank["Win rate without a definition"], text)
+        self.assertIn("it needs one written definition of win rate (#%d)." % rank["Win rate without a definition"], text)
         self.report({"SAL-Q04": {"answer": "x", "heard": ["stale-pipeline"]}})
         self.assertNotIn("why_lower_first", self.json["plan_30_60_90"][0])
 
@@ -94,6 +94,7 @@ class Plan(Report):
             role = run_audit.accountable_role(text, [r["title"] for r in f["owner_roles_from_areas"]])
             self.assertTrue(role, f["path"])
             self.assertFalse(run_audit.shared_owner(role), role)
+            self.assertNotRegex(role, r"'s |\b(?:each|every|owners|managers|leaders)\b")   # never a role many people hold at once
             for m in f["fix_verified_by"]:
                 self.assertIn(run_audit.slug(m["path"]), run_audit.METRIC_GROUP)
         role = run_audit.accountable_role
@@ -102,6 +103,9 @@ class Plan(Report):
         self.assertEqual(role("the partner manager with RevOps."), "partner manager")
         self.assertEqual(role(None, ["Business systems analyst"]), "business systems analyst")
         self.assertIsNone(role(None))
+        self.assertEqual(role("the meeting's chair for actions; RevOps for tracking."), "RevOps leader")
+        self.assertEqual(role("each team's manager; finance checks."), "finance leader")
+        self.assertEqual(role("the review's chair.", ["Head of sales"]), "head of sales")
 
     def test_the_company_calendar_and_unit_are_used_or_said_to_be_missing(self):
         text = self.report()
@@ -120,17 +124,81 @@ class Plan(Report):
 
 
 class Conflicts(Report):
-    def test_a_level_is_shown_against_a_high_finding_of_its_area(self):
+    def clashes(self, answers, maturity):
         path = os.path.join(self.d, "a.json")
-        for level, shown in ((2, True), (1, False)):
-            write(path, json.dumps({"answers": {"REN-Q05": {"answer": "It is created by hand when someone remembers.",
-                                                            "heard": ["renewal-not-created-at-close"]}},
-                                    "maturity": {"renewals-expansion": level}}))
-            code, res = run(["--profile", os.path.join(EX, "profile.json"), "--answers", path, "--out", os.path.join(self.d, "o")])
-            self.assertEqual(code, 0, res)
-            text = read(os.path.join(self.d, "o", "report.md"))
-            self.assertEqual("### Levels to check against a high finding" in text, shown)
-            self.assertEqual("- **Renewals and expansion**, level 2" in text, shown)
+        write(path, json.dumps({"answers": {q: {"answer": a, "heard": h} for q, (a, h) in answers.items()}, "maturity": maturity}))
+        code, res = run(["--profile", os.path.join(EX, "profile.json"), "--answers", path, "--out", os.path.join(self.d, "c")])
+        self.assertEqual(code, 0, res)
+        self.text = read(os.path.join(self.d, "c", "report.md"))
+        self.json = json.loads(read(os.path.join(self.d, "c", "report.json")))
+        return [(x["area"], x["says_level"], [a.get("rank", a["question"]) for a in x["against"]]) for x in self.json["level_conflicts"]]
+
+    def test_a_level_whose_words_clash_with_a_finding_is_listed(self):
+        for answers, maturity, want in (
+                ({"REN-Q05": ("We open it by hand a few weeks before.", ["renewal-not-created-at-close"])}, {"renewals-expansion": 0}, "No renewal opportunities"),
+                ({"BIL-Q08": ("No one in particular.", ["overdue-invoices-not-chased"])}, {"billing-collections": 2}, "An ageing report and DSO are reviewed monthly"),
+                ({"BIL-Q08": ("No one in particular.", ["overdue-invoices-not-chased"])}, {"billing-collections": 4}, "An ageing report and DSO are reviewed monthly"),
+                ({"HND-Q11": ("All in one queue, two days.", ["slow-untiered-lead-response"])}, {"sdr-bdr": 2}, "tiered response targets"),
+                ({"RTD-Q07": ("Ten of them, nobody owns them.", ["agent-workflows-without-an-owner"])}, {"sdr-bdr": 4}, "is reviewed by a named person")):
+            self.assertEqual(len(self.clashes(answers, maturity)), 1, want)
+            self.assertIn("### Levels and answers to check", self.text)
+            self.assertIn(want, self.text.split("### Levels and answers to check")[1])
+            self.assertIn("To settle it, count the share", self.text)
+
+    def test_a_low_level_clashes_with_a_clean_answer(self):
+        clean = {"BIL-Q08": ("The collections clerk calls every late payer each Monday.", [])}
+        self.assertEqual(self.clashes(clean, {"billing-collections": 1}), [("Billing and collections", 1, ["BIL-Q08"])])
+        self.assertEqual(self.clashes(clean, {"billing-collections": 2}), [])
+        self.assertEqual(self.clashes(clean, {"billing-collections": 0}), [("Billing and collections", 1, ["BIL-Q08"])])
+        self.assertEqual(self.clashes({"BIL-Q08": ("We don't know.", [])}, {"billing-collections": 1}), [])
+
+    def test_an_answer_that_repeats_the_levels_words_is_no_clash(self):
+        self.assertEqual(self.clashes({"SUP-Q02": ("A single queue, the top plan first.", [])}, {"customer-support": 1}), [])
+        self.assertEqual(len(self.clashes({"SUP-Q02": ("Two hours for the top plan, a day for others.", [])}, {"customer-support": 1})), 1)
+
+    def test_a_level_silent_on_the_practice_is_not_listed(self):
+        self.assertEqual(self.clashes({"PLN-Q02": ("No ramp in it.", ["unplanned-ramp-and-attrition"])}, {"sdr-bdr": 2}), [])
+        self.assertEqual(self.clashes({"FCS-Q01": ("Gut feel.", ["forecast-without-category-rules"])}, {"sales": 3}), [])
+        self.assertNotIn("Levels and answers to check", self.text)
+        self.assertIn("found nothing that speaks against what comes first (#1).", self.text)
+
+    def test_two_answers_about_one_practice_that_disagree(self):
+        self.clashes({"CWH-Q02": ("Amounts are often changed later.", ["booked-deal-differs-from-contract"]), "FIN-Q08": ("They always match.", [])}, {})
+        part = self.text.split(HEAD)[1].split("\n## ")[0]
+        self.assertIn("Where the evidence disagrees on what comes first (#1)", part)
+        for words in ("Amounts are often changed later.", "They always match.", "To settle it, count the share where amount, products and dates match"):
+            self.assertIn(words, part)
+
+    def test_a_clean_data_check_is_not_an_answer_that_disagrees(self):
+        kit = run_audit.Kit(json.loads(read(run_audit.DEFAULT_KIT)))
+        mode = "failure-modes/booked-deal-differs-from-contract.md"
+        for said, n in (("From the data: billing check X ran and found nothing.", 0), ("They always match.", 1)):
+            answers, _ = run_audit.read_answers(kit, {"answers": {"CWH-Q02": {"answer": "From the data: deal check Y found 3.", "heard": [mode]},
+                                                                  "FIN-Q08": {"answer": said, "heard": []}}})
+            rep = run_audit.build_report(kit, *run_audit.read_profile(kit, {"segments": {"size": "smb"}}), answers, {})
+            self.assertEqual(len(rep["answer_conflicts"]), n)
+            self.assertNotIn("already hold a number", run_audit.render_report_md(rep))
+
+    def test_every_rule_quotes_the_rubric_and_names_real_pages(self):
+        kit = json.loads(read(run_audit.DEFAULT_KIT))
+        modes = {run_audit.slug(f["path"]) for f in kit["failure_modes"]}
+        rubric = {(t["code"], r["level"]): r["text"] for t in kit["topics"] if t["kind"] == "area" for r in t["rubric"]}
+        questions = {q["id"] for q in kit["questions"]}
+        metrics = {run_audit.slug(m["path"]) for f in kit["failure_modes"] for m in f["fix_verified_by"] + f["signalled_by"]}
+        rules = run_audit.rules
+        self.assertEqual(set(rules.FIRST_PROOF), modes)
+        self.assertEqual(set(rules.PRACTICE), modes)
+        self.assertLessEqual(set(rules.FIT) | rules.FALLS | {f for fs, _, _ in rules.NEEDS_FIRST.values() for f in fs}, modes)
+        self.assertLessEqual(set(rules.NEEDS_FIRST), metrics)
+        self.assertLessEqual({q for qs in rules.PRACTICE.values() for q in qs}, questions)
+        for code, level, words, _, failures, _, asked in rules.LEVEL_CLAIMS:
+            self.assertIn(words, rubric[code, level])
+            self.assertLessEqual(set(failures), modes)
+            self.assertLessEqual(set(asked), questions)
+
+    def test_no_as_of_date_gives_days_only(self):
+        self.clashes({"REN-Q05": ("It is created by hand when someone remembers.", ["renewal-not-created-at-close"])}, {"renewals-expansion": 2})
+        text = self.text
         self.assertNotRegex(text, r"20\d\d-\d\d-\d\d \(day")                    # no as-of date: days only, never today's date
         self.assertIn("Due day 7.", text)
 
@@ -172,7 +240,7 @@ class ToSettle(Report):
 
     def test_the_order_leaves_exposure_out(self):
         part = self.part(self.report())
-        self.assertIn("The order comes from severity and effort: no answer so far gives the money", part)
+        self.assertIn("The order comes from severity and effort, not from what a finding costs", part)
         # a medium finding that is quick starts before high ones that take longer: the report must say so
         windows = {s["rank"]: i for i, p in enumerate(self.json["plan_30_60_90"]) for s in p["steps"] if "finding" in s}
         sev = {f["rank"]: f["severity"] for f in self.json["findings"]}
@@ -190,8 +258,10 @@ class ToSettle(Report):
             proof += [m["title"] for m in f["proof_metrics"] if m["title"] not in proof]
         self.assertIn(f"{len(proof)} metrics prove the fixes", part)
         base = next(x for x in text.splitlines() if x.startswith("- Take a baseline"))
-        for m in proof:                                                  # read against this baseline on day 90
+        wait = {x["metric"] for x in self.json["plan_30_60_90"][0]["steps"][1]["starts_later"]}
+        for m in proof:                                                  # read against this baseline on day 90, or named as starting later
             self.assertIn(m, base)
+            self.assertEqual(m in base.split(" Not yet: ")[0], m not in wait)
 
     def test_how_few_answers(self):
         part = self.part(self.report())
@@ -213,6 +283,119 @@ class ToSettle(Report):
     def test_json_keeps_it(self):
         self.report()
         self.assertEqual(len(self.json["to_settle"]["actions"]), len(self.json["findings"]))
+
+
+class Proof(Report):
+    """A fix is proved by something that can be counted before it starts, and no baseline rests on a definition nobody has written."""
+
+    def test_no_baseline_on_a_metric_another_finding_says_is_undefined(self):
+        kit = json.loads(read(run_audit.DEFAULT_KIT))
+        heard_in = {}
+        for q in kit["questions"]:
+            for f in q["listen_for"]:
+                heard_in.setdefault(run_audit.slug(f), q["id"])
+        for metric, (definers, needs, _) in run_audit.rules.NEEDS_FIRST.items():
+            users = [run_audit.slug(f["path"]) for f in kit["failure_modes"] if metric in [run_audit.slug(m["path"]) for m in f["fix_verified_by"]]]
+            for definer in definers:
+                answers = {}
+                for f in [definer] + users:
+                    answers.setdefault(heard_in[f], {"answer": "x", "heard": []})["heard"].append(f)
+                self.report({q: dict(a, heard=list(dict.fromkeys(a["heard"]))) for q, a in answers.items()})
+                steps = [st for ph in self.json["plan_30_60_90"] for st in ph["steps"]]
+                title = next(m["title"] for f in kit["failure_modes"] for m in f["fix_verified_by"] + f["signalled_by"] if run_audit.slug(m["path"]) == metric)
+                self.assertNotIn(title, [m["title"] for st in steps if "starts_later" in st for m in st["metrics"]])
+                for st in steps:
+                    if title in st.get("done_when", []):
+                        self.assertIn(title, [m["metric"] for m in st["not_yet_measurable"]])
+                        self.assertIn("%s can't be read yet: it needs %s" % (title, needs), run_audit.proof_text(st))
+
+    def test_the_definition_comes_before_the_fix_that_needs_it(self):
+        self.report({"PIP-Q06": {"answer": "x", "heard": ["undefined-win-rate"]}, "SAL-Q03": {"answer": "x", "heard": ["early-discounting"]},
+                     "SAL-Q04": {"answer": "x", "heard": ["stale-pipeline"]}, "CAD-Q01": {"answer": "x", "heard": ["reviews-without-actions"]}})
+        order = [run_audit.slug(st["page"]) for ph in self.json["plan_30_60_90"] for st in ph["steps"] if "finding" in st]
+        self.assertLess(order.index("undefined-win-rate"), order.index("early-discounting"))
+
+    def test_the_share_tests_the_fix_itself(self):
+        text = self.report({"SAL-Q04": {"answer": "x", "heard": ["stale-pipeline"]}, "CAD-Q01": {"answer": "x", "heard": ["reviews-without-actions"]}})
+        self.assertIn("Proof: the share with a close date in the past, measured on open deals,", text)
+        self.assertIn("written actions, each with one owner, all closed by their due date, measured on review meetings", text)
+
+
+class Fit(Report):
+    """The fix in words for the kind of company the profile describes."""
+    METERED = re.compile(r"\bAPI\b|credit balance|data (?:slice|product)|field bundle|consumption|\bmeter|\bseats?\b|licen[cs]es? in use|\bsign-?ups?\b"
+                         r"|entitlement|log-?ins?\b|free trial|\bARR\b|usage revenue", re.I)
+
+    def fixes(self, segments):
+        kit = run_audit.Kit(json.loads(read(run_audit.DEFAULT_KIT)))
+        segs, _, _ = run_audit.read_profile(kit, {"segments": segments})
+        slugs = {run_audit.slug(x) for x in segs}
+        for f in kit.fm.values():
+            yield run_audit.slug(f["path"]), run_audit.fit_steps(run_audit.evidence_lines(f["fix_summary"]), run_audit.slug(f["path"]), slugs)
+
+    def test_no_software_words_for_firms_that_sell_services_or_goods(self):
+        for seg in ({"offering": "professional-services"}, {"offering": "physical-product"}, {"offering": "physical-product", "pricing_model": "hybrid-pricing"}):
+            for failure, steps in self.fixes(seg):
+                for st in steps:
+                    self.assertNotRegex(st["text"], self.METERED, "%s %s" % (seg, failure))
+
+        for share, group in run_audit.rules.FIRST_PROOF.values():
+            self.assertNotRegex(share + " " + group, self.METERED)
+
+    def test_the_wikis_own_words_stay_where_they_fit(self):
+        step = lambda seg, f: dict(self.fixes(seg))[f][0]                                # noqa: E731
+        self.assertIn("rate limits", step({"offering": "api-product"}, "manual-provisioning-after-close")["text"])
+        self.assertIn("variable consumption", step({"pricing_model": "usage-based"}, "rpo-read-as-forecast")["text"])
+        self.assertNotIn("consumption", step({"offering": "software-platform", "pricing_model": "seat-subscription"}, "rpo-read-as-forecast")["text"])
+        self.assertEqual(step({"offering": "physical-product"}, "manual-provisioning-after-close")["adapted"], "in words for a firm that sells goods")
+
+    def test_no_case_about_usage_credits_for_a_goods_firm(self):
+        write(os.path.join(self.d, "p.json"), json.dumps({"segments": {"offering": "physical-product"}}))
+        write(os.path.join(self.d, "a.json"), json.dumps({"answers": {"LLC-Q18": {"answer": "x", "heard": ["self-serve-and-sales-split"]}}}))
+        for args, want in ((["--profile", os.path.join(self.d, "p.json")], False), (["--profile", os.path.join(EX, "profile.json")], True)):
+            code, res = run(args + ["--answers", os.path.join(self.d, "a.json"), "--out", os.path.join(self.d, "g")])
+            self.assertEqual(code, 0, res)
+            self.assertEqual("prepaid credits" in read(os.path.join(self.d, "g", "report.md")), want)
+
+    def test_the_revenue_unit_and_the_partners(self):
+        units = run_audit.rules.unit_examples
+        self.assertEqual(units({"physical-product"}), "order value or units sold")
+        self.assertEqual(units({"professional-services"}), "fees billed or value of signed work")
+        self.assertIn("partner deals and direct deals apart", " ".join(run_audit.calendar_lines({}, None, {"partner-channel"})))
+
+
+class Wording(Report):
+    """Nothing in a report that only makes sense to someone reading the wiki page or keeping the wiki."""
+    PAGE_WORDS = re.compile(r"\bthis page\b|\bthe pack's\b|\bmaintainer\b|company above|\(inference|[A-Z]{3}-H\d\d|\$\d|: - ", re.I)
+
+    def test_every_fix_owner_and_snag(self):
+        kit = json.loads(read(run_audit.DEFAULT_KIT))
+        for f in kit["failure_modes"]:
+            for text in [x["text"] for x in f["fix_summary"]] + [x["text"] for x in (f["owner"], f["snag"]) if x]:
+                self.assertNotRegex(text, self.PAGE_WORDS, f["path"])
+                self.assertFalse(text.rstrip().endswith(":"), text)
+                self.assertTrue("USD " not in text or "those companies' own" in text, text)
+                if re.search(r"\d+%[^.;]*\bvendor survey\b|\bvendor's (?:customer )?data\b[^.;]*\d|\d{4} [^.;]*\bsurvey\b", text):
+                    self.assertIn("The figure comes from: ", text)
+            self.assertNotIn("Common snag", f["owner"]["text"] if f["owner"] else "")
+
+    def test_the_whole_report(self):
+        text = self.report({"ENB-Q02": {"answer": "x", "heard": ["stale-playbooks-and-battlecards"]}, "SAL-Q04": {
+            "answer": "x", "heard": ["stale-pipeline"], "evidence": "interview, and the deals export it named"}})
+        self.assertNotRegex(text, r"not in wiki|not stated|failure-mode page|[Pp]ack default:")
+        self.assertIn("the deals export it named (as named in the interview; not supplied or checked for this report)", text)
+        self.assertNotRegex(text, r"[A-Z]{3}-Q\d\d, [A-Z]{3}-Q\d\d")
+        self.assertRegex(text, r"\| Sales \| \d+ \|")
+
+    def test_statements_about_the_answers_are_true(self):
+        text = self.report({"BIL-Q06": {"answer": "Nobody told them; thirty asked for money back.", "heard": ["pricing-change-surprises-customers"]},
+                            "FCS-Q04": {"answer": "We were too high four quarters in a row.", "heard": ["forecast-bias"]}})
+        self.assertNotIn("no answer", text.lower())
+        self.assertIn("already hold a number to start from", text)
+        for answer, figure in (("Set up in 2023, never since.", False), ("We have 12 of them.", True), ("In May 2024 we lost two.", True), ("See Q3.", False)):
+            self.assertEqual(bool(run_audit.FIGURE.search(answer)), figure, answer)
+        self.assertNotIn("nobody measures the bias", text)
+        self.assertIn("nobody measures the bias", self.report({"FCS-Q04": {"answer": "We have no idea.", "heard": ["forecast-bias"]}}))
 
 
 class ReaderText(Report):

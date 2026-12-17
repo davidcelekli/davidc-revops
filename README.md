@@ -310,23 +310,23 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-billing-collections | 153 | pass |
 | revops-board-deck-check | 168 | pass |
 | revops-call-notes-to-crm | 249 | pass |
-| revops-complete-audit | 107 | pass |
+| revops-complete-audit | 124 | pass |
 | revops-contract-extract (Node) | 771 | pass |
 | revops-cpq (Node) | 329 | pass |
-| revops-crm-data-audit | 331 | pass |
-| revops-dashboards | 440 | pass |
+| revops-crm-data-audit | 333 | pass |
+| revops-dashboards | 449 | pass |
 | revops-deal-desk | 344 | pass |
-| revops-icp-scoring | 179 | pass |
+| revops-icp-scoring | 185 | pass |
 | revops-lead-lifecycle | 144 | pass |
-| revops-marketing-performance | 143 | pass |
+| revops-marketing-performance | 144 | pass |
 | revops-onboarding-support | 133 | pass |
 | revops-pipeline-health-forecast | 309 | pass |
-| revops-quota-capacity | 119 | pass |
-| revops-renewals | 292 | pass |
-| revops-stage-conversion | 199 | pass |
+| revops-quota-capacity | 121 | pass |
+| revops-renewals | 295 | pass |
+| revops-stage-conversion | 201 | pass |
 | revops-territories | 242 | pass |
-| revops-win-loss | 135 | pass |
-| **all skills** | **4,787** | **pass** |
+| revops-win-loss | 138 | pass |
+| **all skills** | **4,832** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |

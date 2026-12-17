@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings match the summary: Tamberlyn on 9 recent deals with no card, competitor on 73 of 98 losses and 12 of 74 wins, 33 + 16 of 104 blank or catch-all, 18 of 71 outcomes, 8 of 12 stage mismatches.",
+   "quote": "- Competitor recorded on 73 of 98 losses and 12 of 74 wins: recorded mainly on losses, so competitive rates read low."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money is shown; the report names BRL, INR and USD as mixed and leaves value figures out.",
+   "quote": "Several currencies (BRL, INR, USD): win rates by value and amounts are not assessed (never added across currencies)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Broad and narrow rates follow their definitions (74 of 178 is 42%, 74 of 172 is 43%), and the text separates shares of all 104 losses from shares of the 71 with a reason.",
+   "quote": "- Two largest reasons: Catch-all, Price: 27 of the 71 losses with a reason (38%). The shares in the table below are of all 104 losses."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki names are cited as sources for thresholds; no agent instruction, SKILL.md note or placeholder.",
+   "quote": "- The CRM reason is never overwritten: interviews_compare.csv keeps both, so the truth rate can be tracked."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts that could look at odds are reconciled: 9 Tamberlyn deals against n=8, and 7 no-decision reasons against 6 no-decision outcomes. Quarterly losses add to 104.",
+   "quote": "1 losses carry a no-decision reason without the words \"no decision\" (e.g. status quo)"
+  }
+ ]
+}

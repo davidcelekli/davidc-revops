@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "307/309 and 304/306 for hand-raisers, 513/517 for MQLs and the listed breaches match the summary JSON and lead_timing.csv.",
+   "quote": "within 5 min: 99% (307/309)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Pipeline is shown separately in AUD and NZD; the one USD figure is a named outside benchmark.",
+   "quote": "23 x AUD 113,499; 6 x NZD 145,181"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Rates match their labels and denominators: 3/828 unassigned, 309 + 519 = 828 leads, source rows sum to the tier totals.",
+   "quote": "Unassigned lead rate: 0% (3/828) (assessed). By state: default 2, inactive 1."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill note or placeholder found.",
+   "quote": "Every finding names its metric, the metric's definition and the evidence row."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Breaches agree with the SLA rates: 2 late assignments for 307/309, and the three untouched leads are the three unassigned ones.",
+   "quote": "- L-00508: owned by 'Juno Syba', who is no longer active; MQL lead, sitting 151.3 d (leads.csv row 509)"
+  }
+ ]
+}

@@ -78,7 +78,8 @@ the defaults. An unknown key or a value of the wrong kind stops the run with a J
 - **Segments:** SMB/small, mid/MM, enterprise/ent/strategic/major map to a quota-to-OTE band. Ambiguous words
   ("Commercial", "Velocity", "Large") are not guessed: prep asks, and `quota_ote_bands` can name them.
 - **Roles:** role words map to AE, AM, SDR, BDR, SE or CSM, as in `revops-territories`. A blank or unknown role
-  is counted as quota-carrying and listed.
+  is counted as quota-carrying and listed when the person has a quota, this year's or last year's.
+  Without one there is nothing to count, so they are left out of capacity and quotas, and listed.
 - **Booking types:** new (new business, new logo), expansion (upsell, cross-sell, add-on, existing business), renewal;
   HubSpot's stored values `newbusiness`, `existingbusiness` and `renewal` read the same way. Also auto_renewal
   (auto-renewal, evergreen), step_up (contracted step-up, escalator), self_serve (self-serve, PLG, online),

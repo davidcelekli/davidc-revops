@@ -108,7 +108,7 @@ listed in the report and never followed.
    date has not, with days since the deadline, auto-renew and value; "None" in one line if there are
    none), then `## Notices due soon` (deadlines in the next 14 days [pack default]), then
    `## Accounts at risk` (needing action, with a pointer to the watch list), then `## Renewal calendar`
-   (open renewals only). Renewed and ended contracts are under `## Past renewals` near the end.
+   (open renewals only). Renewed and ended contracts are under `## Renewed and ended contracts` near the end.
    - **Calendar:** days to renewal and the T-30/T-60/T-90 bucket [pack default]. The notice deadline is
      renewal date minus notice days, for calendar-day notice, and says "computed". With no notice basis
      the calendar-day date is shown as the latest possible ("earlier if business days"): confirm the

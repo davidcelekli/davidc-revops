@@ -516,6 +516,15 @@ def carries_quota(role, cfg):
     return None if code is None else code.lower() in allowed
 
 
+def leave_out_unknown(reps, bookings):
+    """A blank or unknown role counts as quota-carrying only with a quota, this year's or last year's. Without one
+    there is nothing to count, so the person is left out of capacity and quotas and named in the report."""
+    booked = {b["rep"] for b in bookings}
+    for rep in reps.values():
+        if rep["counts"] is None and not rep["quota"] and not rep["prior_quota"]:
+            rep["counts"], rep["unknown_left_out"], rep["has_bookings"] = False, True, rep["rep"] in booked
+
+
 def role_key(role):
     return role_code(role) or (str(role or "").strip() or "(no role)")
 
@@ -841,7 +850,9 @@ def attainment(reps, bookings, cfg, w0, w1):
         q_src = "prior_quota" if rep["prior_quota"] is not None else "quota"
         got = credited(bookings, rep["rep"], w0, w1, types)
         reason = ""
-        if rep["counts"] is False:
+        if rep.get("unknown_left_out"):
+            reason = f"role not recognised ({rep['role_key'].strip('()')}), with no quota"
+        elif rep["counts"] is False:
             reason = f"not a quota role ({rep['role_key']}: its quota is not bookings)"
         elif rep.get("bad_dates") or rep["start"] is None:
             reason = "no usable start date"
@@ -1053,8 +1064,11 @@ def capacity(reps, prod, curve, attr, cfg, plan_start):
     plan_end = add_months(plan_start, 12)
     groups = defaultdict(lambda: {"heads": 0, "ramping": 0, "gross": 0.0, "net": 0.0, "rre": 0.0, "quota": 0.0,
                                   "prod": None, "prod_source": "", "reps": [], "planned_hires": 0})
-    excluded, unknown, no_prod = [], [], []
+    excluded, unknown, left_out, no_prod = [], [], [], []
     for rep in sorted(reps.values(), key=lambda r: r["rep"]):
+        if rep.get("unknown_left_out"):
+            left_out.append({"rep": rep["rep"], "role": rep["role_key"], "has_bookings": rep["has_bookings"]})
+            continue
         if rep["counts"] is False:
             excluded.append({"rep": rep["rep"], "role": rep["role_key"], "quota": rep["quota"]})
             continue
@@ -1109,7 +1123,8 @@ def capacity(reps, prod, curve, attr, cfg, plan_start):
                      "capacity_gross": None if g["prod"] is None else g["gross"],   # nothing measured is never 0
                      "capacity_net": None if g["prod"] is None else g["net"],
                      "quota_sum": g["quota"]})
-    return rows, {"excluded_roles": excluded, "unknown_roles_counted": unknown, "no_productivity": no_prod,
+    return rows, {"excluded_roles": excluded, "unknown_roles_counted": unknown, "unknown_roles_left_out": left_out,
+                  "no_productivity": no_prod,
                   "planned_hires": hires}
 
 
@@ -1599,6 +1614,7 @@ def analyse(a, cfg, as_of):
     bookings, binfo, braw = ([], None, [])
     if a.bookings:
         bookings, binfo, braw = load_bookings(a.bookings, reps, notes)
+    leave_out_unknown(reps, bookings)
     plan_start = to_date(cfg["plan_start"]) if cfg["plan_start"] else default_plan_start(as_of)
     w0, w1 = add_months(plan_start, -12), plan_start
     ccy = (cfg["currency"] or "").upper()
@@ -1878,6 +1894,10 @@ def analyse(a, cfg, as_of):
     }
 
 
+def named(rep, role):
+    return f"{rep} ({role.strip('()')})"
+
+
 def report(R, cfg):
     ccy = R["ccy"]
     w0, w1 = R["window"]
@@ -1926,7 +1946,11 @@ def report(R, cfg):
               ", ".join(f"{x['rep']} ({x['role']})" for x in ex) + "."]
     if R["cap_info"]["unknown_roles_counted"]:
         L += ["", "Blank or unknown role, counted as quota-carrying: " +
-              ", ".join(R["cap_info"]["unknown_roles_counted"]) + "."]
+              ", ".join(named(x, R["reps"][x]["role_key"]) for x in R["cap_info"]["unknown_roles_counted"]) + "."]
+    if R["cap_info"]["unknown_roles_left_out"]:
+        L += ["", "Blank or unknown role and no quota, so not counted: " +
+              ", ".join(named(x["rep"], x["role"].strip("()") + ", has bookings" * x["has_bookings"]) for x in R["cap_info"]["unknown_roles_left_out"]) +
+              ". If one of them carries a quota, add it to the roster and run again."]
     for h in R["cap_info"]["planned_hires"]:
         L.append(f"- Planned: {h['count']} {h['role']} {h['segment']} approved {h['approved']}, starting "
                  f"{h['starts']} ({m(h['capacity_each'])} each this year).")
@@ -2075,6 +2099,7 @@ def write_outputs(R, cfg, out):
                  "utilisation": {k: r2(v, 4) for k, v in R["util"].items()},
                  "excluded_roles": R["cap_info"]["excluded_roles"],
                  "unknown_roles_counted": R["cap_info"]["unknown_roles_counted"],
+                 "unknown_roles_left_out": R["cap_info"]["unknown_roles_left_out"],
                  "planned_hires": [{**h, "capacity_each": r2(h["capacity_each"])} for h in R["cap_info"]["planned_hires"]]},
         "ramp": {k: {"measured": v["measured"], "ramp_months": v["ramp_months"], "default_months": v["default_months"]}
                  for k, v in R["curve"].items()},

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01-F05 match findings.csv and the ledger files; ageing buckets, DSO and usage rate recompute.",
+   "quote": "INV0000614,Rouskworks,K000332,GBP,2026-08-01,2026-08-31,file,29670.0,29670.0,91,91+"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is in pounds, matching the GBP ledger.",
+   "quote": "**GBP**: £652,987 open on 26 invoice(s); 45.8% past due; 31.1% over 60 days past due."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "F20 labels £500,104.05 as 'revenue + change in deferred', but July revenue 447,854.95 + deferred change 43,552.89 = 491,407.84. The shown figure also takes off the unbilled change of -8,696.21, which the label omits.",
+   "quote": "billings £467,386.96 vs revenue + change in deferred £500,104.05"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Only reader-facing text; no agent instruction, file note about the skill, or placeholder found.",
+   "quote": "Read-only: nothing was sent, chased or changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Totals, buckets and findings agree with each other; over-billed contracts are kept apart from unbilled ones.",
+   "quote": "2 contracts are billed above schedule, which is another matter"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "There is no findings list, so the lead results were checked: books of $194,700, $116,700 and $129,600 (+32%, -21%, -12%), CV 0.232, 5 moves worth 29,000, and quota cover of 0.48x match the CSVs and summary.",
+   "quote": "Hale Braequy,SMB,16,11,16,11,194700,165700,-29000,0,0,+32%,+13%"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states USD and shows every amount with $.",
+   "quote": "- Amounts are in USD (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Mean, CV and max / min recompute from the books; pipeline coverage is defined as pipeline over what is left to close (5,056 / 18,400 = 0.27x); win rate is 69 of 140.",
+   "quote": "Pipeline coverage: open pipeline ÷ what each rep still has to close this period"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Method notes and decision prompts are for the sales leader; no agent instruction or placeholder.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The rebalance verdict with a CV under 0.25 rests on the other listed tests (2 of 3 reps outside the band, max / min 1.67 over 1.5). Gap, hires and 0.48x agree between the capacity section and the recommendation.",
+   "quote": "| SMB (indicative only) | 3 | $147,000 | 0.232 | 1.67 | 2 | rebalance | 0.091, 0 |"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section opens with quotas covering only 0.48x of target, before any hire count, and says 7, 13 or 49 hires for a team of 4 show the gap and are not a plan.",
+   "quote": "**Quota check: quotas cover only 0.48x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

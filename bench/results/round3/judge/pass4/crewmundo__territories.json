@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The balance and data-check figures match balance_scorecard.csv and the summary: Enterprise mean 8,357,000, 11,356,000 / 5,084,000 = 2.23.",
+   "quote": "| Enterprise (indicative only) | 3 | £8,357,000 | 0.307 | 2.23 | 2 | rebalance | 0.135, 1 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The company's money is in pounds; one US quota benchmark is written USD and labelled as not converted.",
+   "quote": "- Amounts are in GBP (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The capacity and coverage labels state their formulas and recompute: quotas 3,781,600 / 5,673,000 = 0.67x.",
+   "quote": "- Quota assigned vs target: 0.67x (sum of active reps' quotas ÷ target; under 0.8x it leads this section [pack default])."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder found; pointers to the output CSVs are for the reader.",
+   "quote": "Per rep before and after: `before_after.csv`. Apply moves at the start of a quarter, not mid-cycle."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts by group (5 + 4 + 12) equal the 21 stated, and the groups' stop reasons match the after-move columns.",
+   "quote": "- Balance moves: **21** companies (5.9% of companies, 5.0% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section opens with the quota shortfall, then says the 42-hire figure shows the size of the gap and is not a plan.",
+   "quote": "- **Quota check: quotas cover only 0.67x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

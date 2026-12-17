@@ -45,13 +45,13 @@ Needing action (2): of the listed accounts, those that are red or yellow, lost a
 
 Watch list: 1 more account, green or unscored, whose only signal is a champion or sponsor quiet for more than 60 days. They are under Watch list below and in at_risk.csv (tier watch).
 
-12 scored account(s) have no open contract, so they are left out of this list: Ambergate, Blythe & Co, Cindermoor, Corrigan Mills, Drakeshaw, Dunlin Freight, Fernhollow, Grisedale, ....
+12 scored accounts have no open contract, so they are left out of this list: Ambergate, Blythe & Co, Cindermoor, Corrigan Mills, Drakeshaw, Dunlin Freight, Fernhollow, Grisedale, ....
 
 Champions not assessed (no activity date): Ola Berg (Tidewell).
 
 ## Renewal calendar
 
-Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal recorded) [pack default T-30/T-60/T-90]: T-30 2, T-60 5, T-90 8, Later 32, Past renewal 0. No renewal date, so in no bucket: 1. Renewed and ended contracts (2) are under Past renewals below.
+Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal recorded) [pack default T-30/T-60/T-90]: T-30 2, T-60 5, T-90 8, Later 32, Past renewal 0. No renewal date, so in no bucket: 1. Renewed and ended contracts (2) are under Renewed and ended contracts below.
 Notice deadline = renewal date - notice days, for calendar-day notice ("computed"). Business-day notice gets no date: count it with the contract's own calendar. "not found" means a source was read and holds no value; "not assessed" means no deadline could be worked out, and its reason follows it, such as conflicting values (listed under Data notes), an unreadable notice period or no renewal date.
 
 | Renewal | Days | Bucket | Account | Contract | Owner | Auto-renew | Notice deadline | Annual value | Check |
@@ -207,9 +207,9 @@ Monthly figures and every cohort quarter are in retention.csv.
 - 2026-Q4 is only partly in the file (2 of 3 months), so it has no quarter row, and no cohort row ends in it
 - 1 account(s) with an open contract never appear in arr_movements (Sundial GmbH); if they hold ARR, the retention figures leave them out
 
-## Past renewals
+## Renewed and ended contracts
 
-Renewed or ended contracts, for the record; nothing here needs a notice.
+For the record; nothing here needs a notice.
 
 | Renewal | Account | Contract | Status | Auto-renew | Annual value |
 |---|---|---|---|---|---|

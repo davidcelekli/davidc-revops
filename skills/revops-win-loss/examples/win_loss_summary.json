@@ -210,6 +210,7 @@
       "No decision",
       "Price"
     ],
+    "top_two_losses": 95,
     "detail_line": 25000,
     "detail_line_text": "$25,000",
     "large_losses": 143,
@@ -470,7 +471,7 @@
       "id": "WL-BC-2",
       "area": "battlecards",
       "severity": "medium",
-      "finding": "Vantrel is on 12 deals since 2026-Q2 and has no battlecard.",
+      "finding": "Vantrel is on 12 deals since 2026-Q2 (12 closed, 0 open) and has no battlecard.",
       "metric": "battlecard coverage",
       "definition": "competitors on deals in the last two quarters with no battlecard",
       "value": 12,
@@ -650,7 +651,7 @@
       "metric": "reason fits the stage lost at",
       "definition": "losses whose reason's earliest stage comes after the stage lost at / losses whose reason has a stage rule",
       "value": 0.2553,
-      "threshold": "10% [pack default]; stage rules {\"Price\": \"Proposal\", \"Terms and procurement\": \"Negotiation\"} [pack default]",
+      "threshold": "10% [pack default]; earliest stage for each reason: Price from Proposal, Terms and procurement from Negotiation [pack default]",
       "source": "pack default reasoning on wiki failure-modes/unreliable-loss-reasons.md (reps pick \"price\" to close the record)",
       "evidence": {
         "deals": [

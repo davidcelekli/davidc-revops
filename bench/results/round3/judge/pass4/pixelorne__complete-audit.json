@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 match report.json on severity, effort, score and answers (9, 6, 6, 6, 4), and the scores follow the rule; 247/19/228 reconciles.",
+   "quote": "Severity high, effort S, score 9. Page: `references/wiki/failure-modes/context-lost-at-cs-handoff.md`."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The only amounts with a currency are other companies' redline floors, written with the ISO code before the figure and labelled as theirs; no sign is put on the company's own data.",
+   "quote": "These amounts are those companies' own, not a target: set yours in your own currency."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage counts (3, 4, 3, 2, 0, 3) and means (1.5 and 1.0) recompute from the findings and area levels; #5 openly shows no outcome metric.",
+   "quote": "No outcome metric is named for #5: use the first proof, or choose one."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder; 'none named' is a real result explained in the text, and wiki paths are citations.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The one level at odds with an answer (Deal desk) is openly flagged; metrics called not readable yet differ from the first proofs counted on day 7, and the windows agree between table and plan.",
+   "quote": "Time to value can't be read yet: it needs a first-value milestone (#2, step 3)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (only a name and start date handed over), #2 (no written plan) and #3 (win rate differs by report) each quote a coded answer naming the mechanism; the discount-approval conflict is named with a deciding count.",
+   "quote": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown, so the first step sizes value and deadlines by day 7 and reorders. #2 follows #1, #10 follows #6, and the early start of medium #3 is explained with a swap rule.",
+   "quote": "Why #3 starts before #2, #4, #10 (high): #2, #4, #10 take longer (effort M or L). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 has the head of customer success with a handoff template due day 30, with RevOps building it; #3 and the two preparation steps have the RevOps leader with dates.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 and #3 each have a share, a population, a day-7 baseline and a day-60 check that test the missing handoff content and the missing definition.",
+   "quote": "Proof: the share whose handoff record holds the customer's goals, what was promised and the risks, measured on deals won in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 247 coverage and that every finding rests on one answer, names the next check, and refuses to read gaps as health.",
+   "quote": "228 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Uses contract months, expected renewals and ARR or contract value for a seat subscription, admits the fiscal year is unknown, asks to confirm the usage-based page fits, and labels outside floors as not targets.",
+   "quote": "so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or contract value)."
+  }
+ ]
+}

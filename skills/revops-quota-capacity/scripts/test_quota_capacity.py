@@ -229,6 +229,27 @@ class Capacity(Base):
         s = self.go(reps, [bk("A", "2026-02-01", 500000), bk("B", "2026-02-01", 500000)])
         self.assertEqual(s["plan"]["unknown_roles_counted"], ["B"])
 
+    def test_unknown_role_with_no_quota_is_left_out_and_said(self):
+        # note, table and attainment agree: someone with nothing to count is never called quota-carrying
+        reps = THREE + [ae("P", role="Partner Manager", quota="", segment=""), ae("N", role="", quota="", segment=""),
+                        ae("F", role="Founder"), ae("H", role="Hunter", quota="")]
+        s = self.go(reps, THREE_BOOKED + [bk("F", "2026-02-01", 500000), bk("H", "2026-02-01", 500000)])
+        self.assertEqual(s["plan"]["unknown_roles_counted"], ["F"])
+        self.assertEqual([x["rep"] for x in s["plan"]["unknown_roles_left_out"]], ["H", "N", "P"])
+        self.assertEqual(s["plan"]["excluded_roles"], [])
+        self.assertNotIn("Partner Manager", [r["role"] for r in self.rows("capacity.csv")])
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("Blank or unknown role, counted as quota-carrying: F (Founder).", text)
+        self.assertIn("Blank or unknown role and no quota, so not counted: H (Hunter, has bookings), N (no role), "
+                      "P (Partner Manager).", text)
+        self.assertNotIn("Partner Manager: its quota is not bookings", text)
+
+    def test_unknown_role_with_a_quota_still_counts(self):
+        s = self.go(THREE + [ae("Q", role="Founder")], THREE_BOOKED)
+        self.assertEqual(s["plan"]["unknown_roles_counted"], ["Q"])
+        self.assertEqual(s["plan"]["unknown_roles_left_out"], [])
+
     def test_planned_hire_starts_after_the_lead(self):
         s = self.go(THREE, THREE_BOOKED, {"target": 3000000, "planned_hires": [
             {"role": "AE", "segment": "Mid-market", "approved": "2027-01-01", "count": 1}]})

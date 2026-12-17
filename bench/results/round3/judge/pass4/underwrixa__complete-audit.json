@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "#1-#5 (seven-month ramp, five of twenty left, both teams working the same expansion twice) match report.json; 4 high/6 medium and 274 open questions recompute.",
+   "quote": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report contains no money amount and no currency sign; ARR appears only as a unit.",
+   "quote": "the first step has to settle which unit the figures use (for example ARR or usage revenue)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Means recompute (CPQ 4 and procurement 3 = 3.5; three contract-to-cash areas at 3 = 3.0), and findings per stage match report.json.",
+   "quote": "| 2. Sales and deal execution | 2 | 3.5 | 3 | 4 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders; pointers to other wiki pages are references for the reader.",
+   "quote": "see Leads at owned accounts misrouted (references/wiki/failure-modes/owned-account-leads-misrouted.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Finance at level 3 clashes with finding #10 (ARR not written down); the report names the clash, says which level the wording comes from and how to settle it. Table and plan dates agree.",
+   "quote": "(from level 1, which level 3 builds on). Against it: #10 Conflicting metric definitions"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1-#3 name the mechanism (every head at full quota from day one, no customer-fit fields, commit meaning different things by team) and cite SAL-Q13, ICP-Q01 and CAD-Q05.",
+   "quote": "We know them when we see them; none of it is a field."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Explains why medium #4 and #7 start before high #2, #3, #6, offers a swap, and sizes value and deadlines first; #5 waits for #3's commit rule.",
+   "quote": "Why #4, #7 start before #2, #3, #6 (high): #2, #3, #6 take longer (effort M)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "RevOps leader for sizing, baseline, #1 and #7; the CRO decides expansion ownership, with RevOps writing the rule into routing. All are dated.",
+   "quote": "Answers for it: the CRO (the wiki's split: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 (plan positions with ramp and leaver rate), #4 (active customers with named owners) and #7 (rotated leads given to someone away) each have a population, a baseline and a day-60 check tied to the mechanism.",
+   "quote": "Proof: the share given to someone who was away that day, measured on leads shared out by rotation in the last 30 days, against the baseline, on 2027-01-28 (day 60). It should fall."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 293 answered and single-answer support for all ten findings, holds back four metrics until they can be read, and says unanswered areas are not healthy.",
+   "quote": "19 of 293 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Counts days because the fiscal year is unknown and uses ARR/usage, seats and tier for a vertical SaaS firm. The SDR ramp comparison gives the survey's scope, sample and date.",
+   "quote": "Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025)."
+  }
+ ]
+}

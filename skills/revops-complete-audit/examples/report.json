@@ -294,6 +294,108 @@
    "SYS-Q11",
    "SYS-Q12",
    "SYS-Q13"
+  ],
+  "unanswered_by_topic": [
+   {
+    "topic": "Marketing",
+    "questions": 10
+   },
+   {
+    "topic": "Business development (SDR/BDR)",
+    "questions": 11
+   },
+   {
+    "topic": "ICP, segmentation and territories",
+    "questions": 11
+   },
+   {
+    "topic": "Lead lifecycle",
+    "questions": 18
+   },
+   {
+    "topic": "CPQ and quoting",
+    "questions": 10
+   },
+   {
+    "topic": "Deal desk",
+    "questions": 9
+   },
+   {
+    "topic": "Procurement, security and compliance review",
+    "questions": 11
+   },
+   {
+    "topic": "Sales",
+    "questions": 7
+   },
+   {
+    "topic": "Pipeline: stages, hygiene, coverage and win/loss",
+    "questions": 15
+   },
+   {
+    "topic": "Revenue forecasting",
+    "questions": 11
+   },
+   {
+    "topic": "Billing and collections",
+    "questions": 8
+   },
+   {
+    "topic": "Closed-won handoff",
+    "questions": 6
+   },
+   {
+    "topic": "Finance and revenue recognition",
+    "questions": 8
+   },
+   {
+    "topic": "Customer success",
+    "questions": 11
+   },
+   {
+    "topic": "Customer support",
+    "questions": 9
+   },
+   {
+    "topic": "Product delivery, onboarding and implementation",
+    "questions": 12
+   },
+   {
+    "topic": "Renewals and expansion",
+    "questions": 11
+   },
+   {
+    "topic": "Data model",
+    "questions": 11
+   },
+   {
+    "topic": "Enablement: playbooks, SOPs and battlecards",
+    "questions": 9
+   },
+   {
+    "topic": "Go-to-market planning, quotas and compensation",
+    "questions": 14
+   },
+   {
+    "topic": "Handoffs",
+    "questions": 12
+   },
+   {
+    "topic": "Operating cadences",
+    "questions": 11
+   },
+   {
+    "topic": "Reporting and dashboards",
+    "questions": 12
+   },
+   {
+    "topic": "RevOps team design and hiring",
+    "questions": 7
+   },
+   {
+    "topic": "Systems",
+    "questions": 13
+   }
   ]
  },
  "severity_counts": {
@@ -564,14 +666,43 @@
    "area": "Deal desk",
    "level": 2,
    "level_name": "Written",
-   "observed": "a written matrix and standard exist; requests go through one channel; turnaround is roughly known.[operator: operator][unsourced]",
-   "findings": [
+   "says": "a written matrix and standard exist",
+   "says_level": 2,
+   "against": [
     {
      "rank": 6,
      "finding": "Unclear discount authority",
-     "heard": "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
+     "question": "SAL-Q03",
+     "answer": "Discount comes up on the first call when buyers ask about price. Managers approve in chat.",
+     "settle": "count the share with the approver recorded on the quote, among discounted quotes sent in the last 30 days"
     }
    ]
+  },
+  {
+   "area": "Marketing",
+   "level": 1,
+   "level_name": "Counting leads",
+   "says": "marketing and sales define them differently",
+   "says_level": 1,
+   "against": [
+    {
+     "question": "LLC-Q01",
+     "asked": "Show me your written definitions of each lead stage. Who signed off on them?",
+     "answer": "Lead stages are written in a shared doc that sales and marketing both signed last year.",
+     "settle": "count the share that sales and marketing put in the same stage when asked separately, among a sample of 50 leads from the last 30 days"
+    }
+   ]
+  }
+ ],
+ "answer_conflicts": [
+  {
+   "rank": 6,
+   "finding": "Unclear discount authority",
+   "answer": "Discount comes up on the first call when buyers ask about price. Managers approve in chat.",
+   "other_question": "DDK-Q01",
+   "other_asked": "Who can approve a discount, up to what level, and where is that written?",
+   "other_answer": "Up to 15% the manager, above that the VP. It is written in the sales handbook.",
+   "settle": "count the share with the approver recorded on the quote, among discounted quotes sent in the last 30 days"
   }
  ],
  "findings": [
@@ -659,6 +790,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "RevOps and sales managers.",
    "owner_roles": [
     {
@@ -798,6 +930,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "RevOps with sales leadership.",
    "owner_roles": [
     {
@@ -948,6 +1081,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "RevOps, with the CRM administrator.",
    "owner_roles": [
     {
@@ -1090,6 +1224,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "RevOps with sales leadership.",
    "owner_roles": [
     {
@@ -1221,15 +1356,10 @@
    ],
    "fix": [
     {
-     "text": "Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator]",
+     "text": "Capture what set-up needs on the quote, not after close: product and plan, quantity or committed amount, start date, administrator contact and any special set-up.",
      "unsourced": false,
-     "evidence": [
-      {
-       "id": "operator",
-       "label": "operator",
-       "source": null
-      }
-     ]
+     "evidence": [],
+     "adapted": "in general words"
     },
     {
      "text": "Keep one product catalogue, with every sellable product mapped to an entitlement in the product.[operator: operator]",
@@ -1243,22 +1373,13 @@
      ]
     },
     {
-     "text": "Pass the parameters automatically from the CRM to the product and to billing when the booking check passes.[operator: operator] Some companies staff this as a quote-to-cash engineering role; Ramp's sits in engineering, not RevOps.[ramp: company]",
+     "text": "Pass these details automatically from the CRM to the product and to billing when the booking check passes.",
      "unsourced": false,
-     "evidence": [
-      {
-       "id": "operator",
-       "label": "operator",
-       "source": null
-      },
-      {
-       "id": "ramp",
-       "label": "company",
-       "source": "references/wiki/sources/ramp-postings-2026.md"
-      }
-     ]
+     "evidence": [],
+     "adapted": "in general words"
     }
    ],
+   "snag": null,
    "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
    "owner_roles": [
     {
@@ -1426,6 +1547,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]",
    "owner_roles": [
     {
@@ -1561,7 +1683,8 @@
      ]
     }
    ],
-   "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+   "snag": "Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+   "owner": "RevOps for the sync and rules; finance or order management for the check.",
    "owner_roles": [
     {
      "path": "references/wiki/roles/business-systems-analyst.md",
@@ -1728,6 +1851,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.",
    "owner_roles": [
     {
@@ -1858,6 +1982,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "RevOps with customer success.",
    "owner_roles": [
     {
@@ -1999,6 +2124,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]",
    "owner_roles": [
     {
@@ -2110,6 +2236,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "the head of marketing and the CRO, with RevOps defining the measures.",
    "owner_roles": [
     {
@@ -2248,6 +2375,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.",
    "owner_roles": [
     {
@@ -2364,6 +2492,7 @@
      ]
     }
    ],
+   "snag": null,
    "owner": "RevOps, with product and data teams.",
    "owner_roles": [
     {
@@ -2430,7 +2559,7 @@
   }
  ],
  "calendar": [
-  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR, contract value or usage revenue)."
+  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or usage revenue)."
  ],
  "plan_30_60_90": [
   {
@@ -2457,19 +2586,11 @@
      ]
     },
     {
-     "action": "Take a baseline of the signal metrics and of the metrics that prove each fix, before changing anything",
+     "action": "Take a baseline before changing anything: the first proof of each fix (the share named in its step below) and these metrics",
      "metrics": [
       {
        "path": "references/wiki/metrics/close-date-push-rate.md",
        "title": "Close-date push rate"
-      },
-      {
-       "path": "references/wiki/metrics/commit-slip-rate.md",
-       "title": "Commit slip rate"
-      },
-      {
-       "path": "references/wiki/metrics/opportunity-stage-conversion.md",
-       "title": "Opportunity stage conversion"
       },
       {
        "path": "references/wiki/metrics/stage-field-completeness.md",
@@ -2496,16 +2617,8 @@
        "title": "Non-standard deal share"
       },
       {
-       "path": "references/wiki/metrics/booking-accuracy.md",
-       "title": "Booking accuracy"
-      },
-      {
        "path": "references/wiki/metrics/renewal-opportunity-lead-time.md",
        "title": "Renewal opportunity lead time"
-      },
-      {
-       "path": "references/wiki/metrics/health-score-churn-lift.md",
-       "title": "Health score churn lift"
       },
       {
        "path": "references/wiki/metrics/mql-acceptance-rate.md",
@@ -2514,14 +2627,6 @@
       {
        "path": "references/wiki/metrics/sla-compliance-rate.md",
        "title": "SLA compliance rate"
-      },
-      {
-       "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
-       "title": "PQA conversion to opportunity"
-      },
-      {
-       "path": "references/wiki/metrics/forecast-accuracy.md",
-       "title": "Forecast accuracy"
       },
       {
        "path": "references/wiki/metrics/opportunity-win-rate.md",
@@ -2534,6 +2639,50 @@
       {
        "path": "references/wiki/metrics/metric-definition-coverage.md",
        "title": "Metric definition coverage"
+      }
+     ],
+     "starts_later": [
+      {
+       "metric": "Commit slip rate",
+       "needs": "one written rule for commit",
+       "rank": 4,
+       "step": 1,
+       "due": "2027-02-08 (day 60)"
+      },
+      {
+       "metric": "Opportunity stage conversion",
+       "needs": "stages with written entry and exit rules",
+       "rank": 2,
+       "step": 2,
+       "due": "2027-02-08 (day 60)"
+      },
+      {
+       "metric": "Booking accuracy",
+       "needs": "a check of each won deal against the signed paper",
+       "rank": 7,
+       "step": 3,
+       "due": "2027-02-08 (day 60)"
+      },
+      {
+       "metric": "Health score churn lift",
+       "needs": "a stored score for each account",
+       "rank": 10,
+       "step": 2,
+       "due": "2027-02-08 (day 60)"
+      },
+      {
+       "metric": "PQA conversion to opportunity",
+       "needs": "a written rule for which online accounts go to sales",
+       "rank": 13,
+       "step": 2,
+       "due": "2027-03-10 (day 90)"
+      },
+      {
+       "metric": "Forecast accuracy",
+       "needs": "one written rule for commit",
+       "rank": 4,
+       "step": 1,
+       "due": "2027-02-08 (day 60)"
       }
      ],
      "accountable": "RevOps leader",
@@ -2556,7 +2705,14 @@
        "metric": "Close-date push rate",
        "group": "open opportunities"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share with a close date in the past",
+      "group": "open deals",
+      "should": "fall"
+     },
+     "outcome_note": "It can rise at first, while old dates are being corrected.",
+     "other_steps": 2
     },
     {
      "finding": "Discounting before value is agreed",
@@ -2575,7 +2731,13 @@
        "metric": "Opportunity win rate",
        "group": "opportunities closed in the period"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share where a discount was offered before the negotiation stage",
+      "group": "open deals at proposal stage or later",
+      "should": "fall"
+     },
+     "other_steps": 2
     }
    ],
    "why_lower_first": {
@@ -2614,7 +2776,22 @@
        "metric": "Opportunity stage conversion",
        "group": "opportunities that entered each stage in the same period"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share whose stage rests on something the buyer did or confirmed, noted on the record",
+      "group": "a sample of 50 open deals",
+      "should": "rise"
+     },
+     "not_yet_measurable": [
+      {
+       "metric": "Opportunity stage conversion",
+       "needs": "stages with written entry and exit rules",
+       "rank": 2,
+       "step": 2,
+       "due": "2027-02-08 (day 60)"
+      }
+     ],
+     "other_steps": 2
     },
     {
      "finding": "Stage requirements that aren't enforced",
@@ -2634,6 +2811,12 @@
        "group": "opportunities in each stage"
       }
      ],
+     "first_proof": {
+      "share": "share with every field their stage requires filled in",
+      "group": "open deals",
+      "should": "rise"
+     },
+     "other_steps": 2,
      "prerequisites": [
       {
        "rank": 2,
@@ -2661,12 +2844,27 @@
        "metric": "Forecast accuracy",
        "group": "each past period's forecast against its actual"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share with a confirmed date, a named signer and no open blocker on the record",
+      "group": "deals in commit today",
+      "should": "rise"
+     },
+     "not_yet_measurable": [
+      {
+       "metric": "Forecast accuracy",
+       "needs": "one written rule for commit",
+       "rank": 4,
+       "step": 1,
+       "due": "2027-02-08 (day 60)"
+      }
+     ],
+     "other_steps": 2
     },
     {
      "finding": "Manual provisioning after close",
      "rank": 5,
-     "action": "Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator]",
+     "action": "Capture what set-up needs on the quote, not after close: product and plan, quantity or committed amount, start date, administrator contact and any special set-up.",
      "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
      "page": "references/wiki/failure-modes/manual-provisioning-after-close.md",
      "done_when": [
@@ -2685,7 +2883,13 @@
        "metric": "Won without provisioning",
        "group": "won deals whose set-up time limit has passed"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share set up without anyone retyping details from a contract or an email",
+      "group": "deals won in the last 30 days",
+      "should": "rise"
+     },
+     "other_steps": 2
     },
     {
      "finding": "Unclear discount authority",
@@ -2704,13 +2908,19 @@
        "metric": "Average discount by band",
        "group": "won deals in the quarter, by size band"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share with the approver recorded on the quote",
+      "group": "discounted quotes sent in the last 30 days",
+      "should": "rise"
+     },
+     "other_steps": 2
     },
     {
      "finding": "Booked deal differs from the contract",
      "rank": 7,
      "action": "One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]",
-     "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+     "owner": "RevOps for the sync and rules; finance or order management for the check.",
      "page": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
      "done_when": [
       "Booking accuracy"
@@ -2724,6 +2934,21 @@
        "group": "won deals sent for the booking check in the period"
       }
      ],
+     "first_proof": {
+      "share": "share where amount, products and dates match the signed paper",
+      "group": "deals won in the last 30 days",
+      "should": "rise"
+     },
+     "not_yet_measurable": [
+      {
+       "metric": "Booking accuracy",
+       "needs": "a check of each won deal against the signed paper",
+       "rank": 7,
+       "step": 3,
+       "due": "2027-02-08 (day 60)"
+      }
+     ],
+     "other_steps": 2,
      "prerequisites": [
       {
        "rank": 5,
@@ -2749,7 +2974,22 @@
        "metric": "Health score churn lift",
        "group": "accounts with a renewal due after the snapshot date"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share with a score stored before the renewal date",
+      "group": "customers whose renewal fell due in the last 90 days",
+      "should": "rise"
+     },
+     "not_yet_measurable": [
+      {
+       "metric": "Health score churn lift",
+       "needs": "a stored score for each account",
+       "rank": 10,
+       "step": 2,
+       "due": "2027-02-08 (day 60)"
+      }
+     ],
+     "other_steps": 2
     },
     {
      "finding": "Renewals worked late, through new-business stages",
@@ -2769,6 +3009,12 @@
        "group": "renewal opportunities, against each contract's end date"
       }
      ],
+     "first_proof": {
+      "share": "share where renewal work has started",
+      "group": "contracts that end in the next 120 days",
+      "should": "rise"
+     },
+     "other_steps": 2,
      "prerequisites": [
       {
        "rank": 10,
@@ -2794,7 +3040,13 @@
        "metric": "Sourced pipeline share",
        "group": "opportunities created in the period, renewals left out"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share that count pipeline or revenue rather than leads",
+      "group": "marketing's written targets and bonus measures",
+      "should": "rise"
+     },
+     "other_steps": 1
     },
     {
      "finding": "RevOps run as a ticket queue",
@@ -2818,7 +3070,22 @@
        "metric": "Metric definition coverage",
        "group": "every metric shown in the latest leadership dashboards and decks"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share spent on planned projects rather than incoming requests",
+      "group": "the RevOps team's hours in the last four weeks",
+      "should": "rise"
+     },
+     "not_yet_measurable": [
+      {
+       "metric": "Forecast accuracy",
+       "needs": "one written rule for commit",
+       "rank": 4,
+       "step": 1,
+       "due": "2027-02-08 (day 60)"
+      }
+     ],
+     "other_steps": 2
     }
    ],
    "why_lower_first": {
@@ -2854,10 +3121,25 @@
        "metric": "PQA conversion to opportunity",
        "group": "accounts that passed the product-usage threshold in the period"
       }
-     ]
+     ],
+     "first_proof": {
+      "share": "share matched to an account in the CRM",
+      "group": "people who enquired, ordered or signed up online in the last 30 days",
+      "should": "rise"
+     },
+     "not_yet_measurable": [
+      {
+       "metric": "PQA conversion to opportunity",
+       "needs": "a written rule for which online accounts go to sales",
+       "rank": 13,
+       "step": 2,
+       "due": "2027-03-10 (day 90)"
+      }
+     ],
+     "other_steps": 2
     },
     {
-     "action": "Re-score maturity with the same rubric and read the proof metrics against the baseline from the first week",
+     "action": "Re-score maturity with the same rubric, and read each first proof and these metrics against the baseline from the first week, or against their first value where they could only start later",
      "metrics": [
       {
        "path": "references/wiki/metrics/close-date-push-rate.md",
@@ -2938,6 +3220,13 @@
     "proof_metrics": [
      "Close-date push rate"
     ],
+    "first_proof": {
+     "share": "share with a close date in the past",
+     "group": "open deals",
+     "should": "fall"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": true,
     "other_kind_of_company": false
    },
    {
@@ -2953,6 +3242,21 @@
     "proof_metrics": [
      "Opportunity stage conversion"
     ],
+    "first_proof": {
+     "share": "share whose stage rests on something the buyer did or confirmed, noted on the record",
+     "group": "a sample of 50 open deals",
+     "should": "rise"
+    },
+    "not_yet_measurable": [
+     {
+      "metric": "Opportunity stage conversion",
+      "needs": "stages with written entry and exit rules",
+      "rank": 2,
+      "step": 2,
+      "due": "2027-02-08 (day 60)"
+     }
+    ],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
@@ -2968,6 +3272,13 @@
     "proof_metrics": [
      "Stage field completeness"
     ],
+    "first_proof": {
+     "share": "share with every field their stage requires filled in",
+     "group": "open deals",
+     "should": "rise"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
@@ -2983,6 +3294,21 @@
     "proof_metrics": [
      "Forecast accuracy"
     ],
+    "first_proof": {
+     "share": "share with a confirmed date, a named signer and no open blocker on the record",
+     "group": "deals in commit today",
+     "should": "rise"
+    },
+    "not_yet_measurable": [
+     {
+      "metric": "Forecast accuracy",
+      "needs": "one written rule for commit",
+      "rank": 4,
+      "step": 1,
+      "due": "2027-02-08 (day 60)"
+     }
+    ],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
@@ -2999,6 +3325,13 @@
      "Time to provision",
      "Won without provisioning"
     ],
+    "first_proof": {
+     "share": "share set up without anyone retyping details from a contract or an email",
+     "group": "deals won in the last 30 days",
+     "should": "rise"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": false,
     "other_kind_of_company": true
    },
    {
@@ -3014,13 +3347,20 @@
     "proof_metrics": [
      "Average discount by band"
     ],
+    "first_proof": {
+     "share": "share with the approver recorded on the quote",
+     "group": "discounted quotes sent in the last 30 days",
+     "should": "rise"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
     "rank": 7,
     "finding": "Booked deal differs from the contract",
     "window": "Days 31-60",
-    "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+    "owner": "RevOps for the sync and rules; finance or order management for the check.",
     "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
@@ -3029,6 +3369,21 @@
     "proof_metrics": [
      "Booking accuracy"
     ],
+    "first_proof": {
+     "share": "share where amount, products and dates match the signed paper",
+     "group": "deals won in the last 30 days",
+     "should": "rise"
+    },
+    "not_yet_measurable": [
+     {
+      "metric": "Booking accuracy",
+      "needs": "a check of each won deal against the signed paper",
+      "rank": 7,
+      "step": 3,
+      "due": "2027-02-08 (day 60)"
+     }
+    ],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
@@ -3044,6 +3399,13 @@
     "proof_metrics": [
      "Opportunity win rate"
     ],
+    "first_proof": {
+     "share": "share where a discount was offered before the negotiation stage",
+     "group": "open deals at proposal stage or later",
+     "should": "fall"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
@@ -3059,6 +3421,13 @@
     "proof_metrics": [
      "Renewal opportunity lead time"
     ],
+    "first_proof": {
+     "share": "share where renewal work has started",
+     "group": "contracts that end in the next 120 days",
+     "should": "rise"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": true,
     "other_kind_of_company": false
    },
    {
@@ -3074,6 +3443,21 @@
     "proof_metrics": [
      "Health score churn lift"
     ],
+    "first_proof": {
+     "share": "share with a score stored before the renewal date",
+     "group": "customers whose renewal fell due in the last 90 days",
+     "should": "rise"
+    },
+    "not_yet_measurable": [
+     {
+      "metric": "Health score churn lift",
+      "needs": "a stored score for each account",
+      "rank": 10,
+      "step": 2,
+      "due": "2027-02-08 (day 60)"
+     }
+    ],
+    "figure_heard": false,
     "other_kind_of_company": false
    },
    {
@@ -3089,6 +3473,13 @@
     "proof_metrics": [
      "Sourced pipeline share"
     ],
+    "first_proof": {
+     "share": "share that count pipeline or revenue rather than leads",
+     "group": "marketing's written targets and bonus measures",
+     "should": "rise"
+    },
+    "not_yet_measurable": [],
+    "figure_heard": true,
     "other_kind_of_company": false
    },
    {
@@ -3105,6 +3496,21 @@
      "Forecast accuracy",
      "Metric definition coverage"
     ],
+    "first_proof": {
+     "share": "share spent on planned projects rather than incoming requests",
+     "group": "the RevOps team's hours in the last four weeks",
+     "should": "rise"
+    },
+    "not_yet_measurable": [
+     {
+      "metric": "Forecast accuracy",
+      "needs": "one written rule for commit",
+      "rank": 4,
+      "step": 1,
+      "due": "2027-02-08 (day 60)"
+     }
+    ],
+    "figure_heard": true,
     "other_kind_of_company": false
    },
    {
@@ -3120,6 +3526,21 @@
     "proof_metrics": [
      "PQA conversion to opportunity"
     ],
+    "first_proof": {
+     "share": "share matched to an account in the CRM",
+     "group": "people who enquired, ordered or signed up online in the last 30 days",
+     "should": "rise"
+    },
+    "not_yet_measurable": [
+     {
+      "metric": "PQA conversion to opportunity",
+      "needs": "a written rule for which online accounts go to sales",
+      "rank": 13,
+      "step": 2,
+      "due": "2027-03-10 (day 90)"
+     }
+    ],
+    "figure_heard": true,
     "other_kind_of_company": false
    }
   ],

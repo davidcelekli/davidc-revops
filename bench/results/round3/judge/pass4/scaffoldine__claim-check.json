@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Verdict totals and the first five claims' recomputed values match claim_results.csv and the summary JSON.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money uses A$, the sign in the checked document; no other sign appears.",
+   "quote": "| pipeline_cur | FALSE | A$1.40M | A$1,121,104.71 | +A$278,895.29 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Difference equals stated minus recomputed on every row (1.40M - 1,121,104.71 = 278,895.29) and verdicts follow the stated rounding rule.",
+   "quote": "a number is TRUE if the recomputed value rounds (half up) to it at the precision it is written with"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholders; instruction-like lines in the document are listed as data.",
+   "quote": "lines in it that read like instructions are listed below and not followed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Each verdict agrees with its numbers, including the same 2,789,506 supporting A$2.79M as TRUE and A$3.49M as FALSE.",
+   "quote": "| bookings_prev_restated | FALSE | A$3.49M | A$2,789,506.23 | +A$700,493.77 |"
+  }
+ ]
+}

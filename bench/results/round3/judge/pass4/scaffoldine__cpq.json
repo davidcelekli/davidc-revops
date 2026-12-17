@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "List 40,750, discount 3,040 and net 37,710 match priced_quote.json and add up from the two lines (27,360 + 10,350).",
+   "quote": "| SCF-PROJE-PLAN | Project plan | 1 | A$30,400.00 | 10% | A$27,360.00 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The order form states AUD and every price carries A$.",
+   "quote": "|  |  |  |  | **Net total** | **A$37,710.00** |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Unit price x quantity less discount gives each line total; list price, discount and net total follow from them.",
+   "quote": "| SCF-SITE-USER | Site user | 30 | A$345.00 | - | A$10,350.00 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or skill note. The [[signature:client]] style tokens are the signature fields of a form waiting to be signed, not missing content; every commercial field is filled.",
+   "quote": "| Signature | [[signature:client]] | Signature | [[signature:provider]] |"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Dates, 12-month term, Net 30 and annual-in-advance billing agree across the tables and clauses.",
+   "quote": "| **Subscription term** | 12 months | **Payment terms** | Net 30 |"
+  }
+ ]
+}

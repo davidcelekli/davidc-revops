@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, answers and fix text of findings 1-5 match report.json; 3x3=9 and 3x2=6 follow the stated rule; 255/19/236 and 6 high/4 medium also reconcile.",
+   "quote": "Severity high, effort S, score 9. Page: `references/wiki/failure-modes/stale-pipeline.md`."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no amount of money and no currency sign or code appears; it says value still has to be sized.",
+   "quote": "The order comes from severity and effort, not from what a finding costs"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Recounted the stage table: 1+4+3+1+1+3=13 tags over 10 findings, as the note explains; the means match the scored areas; proof columns name numerator and group.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder found; wiki paths are citations the introduction explains.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "#5's first proof, to be counted by day 7, is the share of won deals whose amount, products and dates match the signed paper. The same plan line says Booking accuracy can't be read until day 60 because it needs a check of each won deal against the signed paper. That is the same check, called both countable now and not yet possible.",
+   "quote": "Booking accuracy can't be read yet: it needs a check of each won deal against the signed paper (this fix, step 3)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (dates unchanged after review), #2 (hand set-up from email) and #3 (one contact in all six deals) each rest on a quoted, coded answer; so does #7, which starts first. The billing clash is named with the count that settles it.",
+   "quote": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown and said to be so; the first step sizes every finding and its deadline by day 7 and reorders. Why medium #7 starts before the high ones is stated, with a swap rule, and #1's dependency on #3 is shown.",
+   "quote": "Then move up any finding whose deadline comes before its place in this plan."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing and baseline have the RevOps leader at day 7; #7 has the finance leader at day 30 with a three-part forecast as deliverable and RevOps supplying the data.",
+   "quote": "Answers for it: the finance leader (the wiki's split: finance, with RevOps supplying delivery and pipeline data). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "The one first-phase fix, #7, has a population, a day-7 baseline and a day-60 check, and dated delivery directly tests the misuse of signed work as a forecast.",
+   "quote": "Proof: the share with an expected date of delivery or use beside it, measured on the signed revenue counted in next year's forecast, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 255 coverage, marks all ten findings as single-answer, asks for a second source before spending, and says unanswered is not healthy.",
+   "quote": "236 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Fixes are reworded for a services firm, forecasting uses staffed and dated work, the unknown fiscal year and unit are admitted, and outside discount bands are marked as examples.",
+   "quote": "Revenue comes from staffed work, so read signed work next to the people available to deliver it."
+  }
+ ]
+}

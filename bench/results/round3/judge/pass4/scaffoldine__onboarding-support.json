@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five rows (2, 1, 1, 5, 3) and their subjects match findings.csv.",
+   "quote": "| high | First value overdue | 2 | PO0020, PO0024 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amounts are reported against the client's data and no foreign sign appears; the report counts deals, days and tickets.",
+   "quote": "- Time to provision: median 0, p90 6 business days (service level: standard 0, custom 10)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Rates follow their labels: 3/33 = 9.1% won without provisioning; handoff, SLA and kickoff rates also recompute.",
+   "quote": "- Won without provisioning: 3 of 33 deals past their service level in the last 90 days (9.1%): PO0003, PO0001, PO0002."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder; the word 'placeholders' only defines what counts as an empty handoff field.",
+   "quote": "Every finding names its metric, the threshold with its source, and the rows behind it (findings.csv)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Subjects in the findings table are the ones named in the sections below, e.g. the three unprovisioned deals.",
+   "quote": "| high | Won without provisioning | 3 | PO0001, PO0002, PO0003 |"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 match report.json on severity, effort, score and answers (all 6, from 3x2 or 2x3); 257/19/238 and 4 high/6 medium reconcile.",
+   "quote": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no amount of money and no currency sign or code appears; value is left to the sizing step.",
+   "quote": "The order comes from severity and effort, not from what a finding costs"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (1.0, 1.0, 0.0, 1.0) and finding tags (2, 1, 3, 2, 1, 4) recompute from the area levels and findings; proof columns name the share and its group.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder; wiki paths are citations explained at the top.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Booking accuracy is said to be unreadable until day 60 for lack of a check of won deals against the signed paper. Yet #6's first proof is that very share, to be counted by day 7, and the report quotes an existing weekly comparison with the signed quote that found 2 of 140 deals different.",
+   "quote": "Booking accuracy can't be read yet: it needs a check of each won deal against the signed paper (this fix, step 3)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (no contact between onboarding and renewal), #2 (hand set-up from email) and #3 (nothing written down) each quote a coded answer. The conflicts on #6 (2 of 140) and on Sales are named with the counts that settle them.",
+   "quote": "Nobody calls between onboarding and the renewal notice."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Three medium fixes start before four high ones, but the report says why, gives a swap rule, and first sizes every finding's value and deadline by day 7. No waiting high finding has a documented deadline.",
+   "quote": "Why #3, #5, #7 start before #1, #2, #4, #6 (high): #1, #2, #4, #6 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#3 has the RevOps leader, #5 the CRO, who can decide between sales and customer success, and #7 the finance leader; each has a concrete output due day 30 and named support.",
+   "quote": "Answers for it: the CRO (the wiki's split: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#3, #5 and #7 each have a population, a day-7 baseline and a day-60 check that test missing actions, missing owners and unchased invoices; slower outcomes such as NRR are kept apart.",
+   "quote": "Proof: the share with one named owner for repeat business and one for added business, measured on active customers, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 257 coverage and single-answer support, sets the 2-of-140 answer against #6 with a count to settle it, and says unanswered is not healthy.",
+   "quote": "238 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Fixes are reworded for goods (item codes, stock, delivery, repeat orders), the unit is order value or units sold, partner deals are counted apart, and the unknown fiscal year is admitted; the accounts-per-CSM figure gives source and date.",
+   "quote": "Capture what the warehouse or partner needs on the quote, not after close: item codes, quantities, delivery address and date, and who ships."
+  }
+ ]
+}

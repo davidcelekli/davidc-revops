@@ -1902,6 +1902,19 @@ def type_rates(types):
     return f" (won in these two groups: {', '.join(got)})" if got else ""
 
 
+BASIS_WORDS = {"full life": "over the deal's full life", "per week": "per week the deal was open"}
+
+
+def exposure_text(x, n_days):
+    """A gap that shows only in counts that grow with the time a deal stays open, and what the equal window says."""
+    out = f"Not a finding: win rates by {x['label']} differ when counted {' and '.join(BASIS_WORDS[b] for b in x['bases'])}, but "
+    if x["early_window"] == "no clear difference":
+        return out + (f"not in its first {n_days} days. Those numbers move with how long a deal stays open; on an equal "
+                      "window the gap disappears.")
+    return out + (f"there are too few deals to compare on their first {n_days} days. Those numbers move with how long a deal "
+                  "stays open, so the gap may be no more than that.")
+
+
 def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     small, n_days = cfg["small_sample_n"], cfg["early_window_days"]
     dl = S["deals"]
@@ -1929,9 +1942,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
             L.append(f"- {f['open_deals']} open deals look stalled: {f['stage_stall']} past the won-deal "
                      f"P{cfg['stall_percentile']:g} in their stage, {f['long_silence']} in a long silence.")
     for x in S["engagement"]["exposure_only"]:
-        L.append(f"- Not a finding: win rates by {x['label']} differ over the {' and '.join(x['bases'])}, but not in "
-                 f"the first {n_days} days ({x['early_window']}). Those numbers move with how long a deal stays open; "
-                 "on an equal window the gap disappears.")
+        L.append("- " + exposure_text(x, n_days))
     for x in S["engagement"]["type_mix"]:
         L.append(f"- Not a finding: in the first {n_days} days, deals with {x['high_band']} {x['label']} won "
                  f"{rate_txt(x['high_won'], x['high_n'], small)} vs {rate_txt(x['low_won'], x['low_n'], small)} with "

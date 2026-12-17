@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "There is no findings list, so the first stated results were checked: 75 won of 137 (55%), losses of 248 / $107,680, stage conversion and the first forecast methods match the CSVs.",
+   "quote": "2026-Q4,closed won to date,9566.38,0,won deals closed in the period so far,,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data is in USD and every amount is shown with $.",
+   "quote": "- Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Open, won + open and to-go coverage follow their stated formulas (0.31x, 1.30x, 50.9x), and the point estimate is the median of the three model methods.",
+   "quote": "| 2026-Q4 | $9,625 | $9,566 | $2,984 | 0.3x | 1.3x | 50.9x | 2.5x | past week 3: use the forecast |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes on inputs and the weekly agenda are for the reader; no agent instruction or placeholder.",
+   "quote": "- Values that could not be read (left blank, not guessed): targets.period 2."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "6 aged and 6 pushed deals, 11 at risk for $7,275, 3 with no next step for $2,528 and the waterfall end of $2,984 agree wherever they recur; the simulated range above the point estimate is explained.",
+   "quote": "11 open deals ($7,275) have at least one risk reason."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The two reps whose latest call is below their closed won (6,093.42 against 6,810.54; 963.41 against 1,162.71) are flagged by name; the team call of 10,732 is above the 9,566 won.",
+   "quote": "Rep calls below their own closed won this quarter (stale or wrong calls): Amos Nehex called $6,093 with $6,811 already won; Perrin Bondbiax called $963 with $1,163 already won."
+  }
+ ]
+}

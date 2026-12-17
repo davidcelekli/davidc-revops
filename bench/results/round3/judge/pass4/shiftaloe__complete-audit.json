@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 carry the same severity, effort, score and answers as report.json, including the 'Two of 140' counter-answer; 281/19/262 match and the topic table sums to 262.",
+   "quote": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount or currency sign appears; the report asks for value to be sized first.",
+   "quote": "The order comes from severity and effort, not from what a finding costs"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the printed rule; the 2.3 mean for delivery is levels 2, 2 and 3; shares name their numerator and population.",
+   "quote": "| 4. Delivery and customer success | 3 | 2.3 | 2 | 1 | - |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are citations or named templates for the reader; no agent instruction, SKILL.md note or placeholder found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "On #5 the report says the share of won deals whose amount, products and dates match the signed paper can be counted by day 7 ('a share that can be counted today'), then says Booking accuracy can't be read until day 60 because it needs a check of each won deal against the signed paper. That is the same check. The other level and answer clashes are flagged properly.",
+   "quote": "Booking accuracy can't be read yet: it needs a check of each won deal against the signed paper (this fix, step 3)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 quote answers showing the mechanism (renewals by hand; a third of open deals past their close date; one rep holding 900 accounts and calling 40). The conflict on #1 is named with the count that resolves it.",
+   "quote": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Says the order ignores cost, sizes value and next deadline by day 7, explains why medium #3 runs before high #4, #5 and #7, and tells the reader to swap if one can't wait. No urgent deadline is documented that it skips.",
+   "quote": "Why #3 starts before #4, #5, #7 (high): #4, #5, #7 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "All first-phase actions name the RevOps leader as the one who answers, with a deliverable due day 30; sales managers are contributors on #2 and the renewal owner checks records on #1.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps and sales managers). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1-#3 have a share, population, day-7 baseline and day-60 check with direction; #2 also warns that push rate can rise while old dates are corrected. The sizing and baseline steps are themselves the day-7 collection step.",
+   "quote": "Proof: the share with a close date in the past, measured on open deals, against the baseline, on 2027-01-28 (day 60). It should fall."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 281 answered, one answer behind each finding, conflicting answers and how to settle them, and that unanswered areas are not healthy by default.",
+   "quote": "19 of 281 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Names marketplace revenue units (gross sales, fees, order value) as a question to settle, asks for buyers and sellers to be counted apart, uses day windows, and flags the usage and provisioning findings as possibly not applicable.",
+   "quote": "A marketplace has two sides, so count buyers and sellers apart in every baseline."
+  }
+ ]
+}

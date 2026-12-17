@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "425 companies, 14 reps, the balance statistics, the 37 moves and the AUD 4,688,479 gap match territories_summary.json, balance_scorecard.csv and moves.csv.",
+   "quote": "425 companies (426 accounts) across 14 active reps."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are AUD; the single USD 875K is a named US reference, marked as not converted.",
+   "quote": "- Amounts are in AUD (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels follow the numbers: 11,861,000 - 7,172,521 = 4,688,479, and the per-rep gaps to the peer mean recompute from the scorecard.",
+   "quote": "- Target AUD 11,861,000: **gap of AUD 4,688,479**."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill note or placeholder found.",
+   "quote": "Supply your own trailing rep attrition rate to add backfills (the pack sets no default rate)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Reps listed outside the band are the three per group counted in the table, and both groups' 'rebalance' verdicts match CVs above 0.3.",
+   "quote": "| Enterprise (indicative only) | 6 | AUD 18,887,500 | 0.346 | 2.95 | 3 | rebalance | 0.089, 1 |"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The hire counts (19, 39, 152 for a team of 14) are out of proportion, but the section opens by saying quotas cover only 0.58x of target and the recommendation is to fix quotas first.",
+   "quote": "**Quota check: quotas cover only 0.58x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

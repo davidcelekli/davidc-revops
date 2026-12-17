@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The data-used statements match the model: 98 customers (56 active, 42 churned), 162 lost, 22 best customers, and tiers of 6, 33 and 56 with 1 to check recount from scored_prospects.csv.",
+   "quote": "- Customers: 56 active, 42 churned. Lost deals: 162."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are stated as USD and shown with $; no other sign appears.",
+   "quote": "- Median won deal size by tier: Tier 1 $484, Tier 2 $406, Tier 3 $497."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Win rates and retention follow their headers (18 of 35 is 51%, 9 of 18 is 50%), and each reason difference equals the two shares shown beside it.",
+   "quote": "| industry = Photo studios | Timing | 10 of 41 (24.4%) | 16 of 121 (13.2%) | +11.2 points |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Advice on naming a domain measure or mapping reasons is for the reader who supplies the data; no agent instruction or placeholder.",
+   "quote": "**The model is weak:** fewer than 3 attributes reached IV 0.1 [convention]"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The failed backtest is carried through: the advice to work the top prospects first is framed as a test and routing on tiers is advised against. 12 prospects at the 66.5 cutoff and 6 at 70 recount from the CSV.",
+   "quote": "(the backtest did not validate the tiers, so treat this as a test)"
+  }
+ ]
+}

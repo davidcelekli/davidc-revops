@@ -428,6 +428,39 @@ class RequiredFields(unittest.TestCase):
         self.assertNotIn("opportunity.region", flagged(a, "unused_field"))
         self.assertIn("never filled", [i["detail"] for i in a.issues if i["record_id"] == "opportunity.region"][0])
 
+    def test_a_field_the_audit_asks_people_to_fill_is_never_on_the_retire_list(self):
+        # next step is asked for from a stage, the loss reason on every lost deal, and a stage setting asks for budget
+        new = "2020-01-01"
+        meta = rows("field", *[{"object": o, "field": f, "fill_rate": r, "created_date": new, "last_used": u} for o, f, r, u in (
+            ("Opportunity", "Next_Step__c", "3%", ""), ("Opportunity", "Closed_Lost_Reason", "0%", ""),
+            ("Opportunity", "budget", "1%", ""), ("Opportunity", "amount", "90%", "2020-02-01"),
+            ("Account", "website", "2%", ""), ("Opportunity", "old_code", "1%", ""), ("Account", "fax", "0%", ""))])
+        stages = rows("stage", {"stage": "Qualified", "order": "1", "probability": "10", "required_fields": ""},
+                      {"stage": "Proposal", "order": "2", "probability": "50", "required_fields": "budget"})
+        a = run([opp(1, stage="Proposal", budget="", next_step="")], field=meta, stage=stages)
+        self.assertEqual(flagged(a, "unused_field"), ["account.fax", "opportunity.old_code"])
+        note = next(n for n in a.notes if "not on the list of fields to retire" in n)
+        for part in ("opportunity.Next_Step__c (3% filled", "opportunity.budget (1% filled", "account.website (2% filled",
+                     "opportunity.amount (last used 2020-02-01"):
+            self.assertIn(part, note)
+        status = {r["field"]: r["status"] for r in a.field_rows}
+        self.assertEqual(status["Next_Step__c"], "little used, but this audit asks for it")
+        self.assertEqual(status["old_code"], "underused")
+
+    def test_the_fields_to_retire_are_named(self):
+        meta = rows("field", *[{"object": "Account", "field": f"old_{i:02d}", "fill_rate": "0%", "created_date": "2020-01-01"}
+                               for i in range(12)])
+        a = run([opp(1)], field=meta)
+        plan = da.fix_plan(a)
+        rec = next(r["what"] for r in da.recommendations(a, plan, da.score(a)) if "etire" in r["what"])
+        self.assertIn("12 unused and underused fields: account.old_00, account.old_01", rec)
+        self.assertIn("account.old_09 and 2 more (all in issues.csv)", rec)
+        self.assertNotIn("old_10", rec)
+        self.assertIn("account.old_00", da.fix_text(a, "unused_field"))
+        one = run([opp(1)], field=meta[:1])
+        rec = next(r["what"] for r in da.recommendations(one, da.fix_plan(one), da.score(one)) if "etire" in r["what"])
+        self.assertIn("Retire or repurpose 1 unused or underused field: account.old_00", rec)
+
     def test_check_labels_match_the_rule(self):
         self.assertNotIn("discovery", da.CHECKS["no_next_step"][0].lower())
         self.assertNotIn("qualification", da.CHECKS["zero_amount"][0].lower())

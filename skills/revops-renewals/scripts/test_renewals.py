@@ -1334,10 +1334,10 @@ class UrgentFirst(Tmp):
         self.assertNotIn("H1", cal)
         for cid in ("M1", "M2", "S1", "S2"):
             self.assertIn(cid, cal)
-        past = section(self.text, "## Past renewals")
+        past = section(self.text, "## Renewed and ended contracts")
         self.assertIn("H1", past)
         self.assertIn("renewed", past)
-        self.assertLess(self.text.index("## Renewal calendar"), self.text.index("## Past renewals"))
+        self.assertLess(self.text.index("## Renewal calendar"), self.text.index("## Renewed and ended contracts"))
 
     def test_passed_deadline_shows_in_the_check_column_and_csv(self):
         cal = section(self.text, "## Renewal calendar")
@@ -1373,7 +1373,7 @@ class UrgentFirst(Tmp):
         run("--contracts", self.c, "--config", cfgp, "--as-of", "2026-12-01", "--out", out)
         with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
             text = fh.read()
-        self.assertIn("\n## Past renewals\n", text)
+        self.assertIn("\n## Renewed and ended contracts\n", text)
         self.assertIn("\n## Missed notice windows\n", text)
 
     def test_no_missed_window_is_one_line(self):
@@ -1597,6 +1597,12 @@ class RetentionCurrency(Tmp):
         self.assertIn("which currency $ means is not stated (the contracts use AUD and USD)", sec)
         self.assertNotIn("already converted", sec)
 
+    def test_every_contract_currency_is_named_beside_an_unclear_sign(self):
+        book = [[r[0], r[1]] + [("$" + x if x not in ("", "0") else x) for x in r[2:]] for r in BOOK]
+        sec, _, _ = self.run_book([self.contract("A", "USD"), self.contract("B", "BRL"), self.contract("C", "INR"),
+                                   self.contract("D", "USD")], book)
+        self.assertIn("(the contracts use BRL, INR and USD, and $ could be BRL or USD)", sec)
+
     def test_other_currency_uses_its_code(self):
         sec, _, _ = self.run_book([self.contract(a, "CAD") for a in "ABCD"], BOOK)
         self.assertIn("| 2025-Q2 | CAD 4,000 |", sec)
@@ -1614,6 +1620,25 @@ class JudgeFindings(Tmp):
             text = fh.read()
         with open(os.path.join(out, "renewals_summary.json"), encoding="utf-8") as fh:
             return text, json.load(fh)
+
+    def test_renewed_and_ended_contracts_are_not_called_past_when_a_date_is_ahead(self):
+        rows = [r + [""] for r in URGENT[:4]] + [URGENT[4] + ["Renewed"],
+                ["Quit", "E1", "2026-06-01", "2027-05-31", "12", "no", "30", "calendar", "900", "USD", "x", "", "", "Cancelled"]]
+        text, _ = self.run_cli(rows)
+        self.assertNotIn("Past renewals", text)
+        sec = section(text, "## Renewed and ended contracts")
+        self.assertIn("E1", sec)
+        self.assertIn("1 of these 2 has a renewal date still ahead", sec)
+        self.assertNotIn("still ahead", section(self.run_cli(rows[:5])[0], "## Renewed and ended contracts"))
+
+    def test_only_accounts_with_a_band_are_called_scored(self):
+        rows = [r + [""] for r in URGENT[:4]]
+        sig = write_csv(os.path.join(self.d, "s.csv"), SH, [
+            ["Alder", "2026-11-30"] + GREEN_ROW, ["GoneRed", "2026-11-30"] + RED_ROW, ["GoneGreen", "2026-11-30"] + GREEN_ROW,
+            ["GoneBlank", "2026-11-30"] + [""] * len(GREEN_ROW), ["GoneThin", "2026-11-30"] + [GREEN_ROW[0]] + [""] * (len(GREEN_ROW) - 1)])
+        sec = section(self.run_cli(rows, "--signals", sig)[0], "## Accounts at risk")
+        self.assertIn("2 scored accounts have no open contract, so they are left out of this list: GoneGreen, GoneRed.", sec)
+        self.assertIn("2 more accounts with no open contract have no score either", sec)
 
     def test_summary_count_reconciles_with_the_buckets_and_arr_table(self):
         # feldspire: "116 open contracts" while the buckets and the ARR-at-stake table held 117: the extra one is

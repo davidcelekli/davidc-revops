@@ -89,7 +89,7 @@ The last column counts only accounts whose reason says they were not a fit. 32 m
 
 Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention must be at least 10 points higher in Tier 1 than in Tier 3, and beat the same model fitted on 5 shuffled copies of the outcomes; fit failures must fall by at least 5 points.
 
-- Retention, Tier 1 minus Tier 3: +33 points; on shuffled outcomes: -, -, -, -9, +7 points. Rises by the margin and beats shuffled outcomes: yes.
+- Retention, Tier 1 minus Tier 3: +33 points; on shuffled outcomes: -9, +7 points (3 of 5 shuffled copies left too few customers in a tier to compare). Rises by the margin and beats shuffled outcomes: yes.
 - Fit failures fall from Tier 3 to Tier 1 by the margin: yes (+23 points).
 - Best customers landing in Tier 1-2: 96% (flag under 60% [pack default], after MadKudu's recall scale [vendor]). All won deals: 44%.
 - Win rate, leaving out situational losses (competitor, timing), Tier 1 minus Tier 3: +43 points, at least the 10-point margin [pack default].

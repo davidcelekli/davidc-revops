@@ -10,9 +10,9 @@ Every rate shows n and a 95% Wilson interval; under 30 deals it says "small samp
 - Type New business converts 49% (43%-54%, n=356) at Proposal vs 73% (68%-78%, n=340) for all others; lower than the rest (p=0, Bonferroni over 26 comparisons).
 - In the first 30 days, deals with 4+ contacts engaged won 45% (39%-52%, n=240) vs 27% (21%-34%, n=188) with 1. It holds inside each deal type too. Association, not cause.
 - 7 open deals look stalled: 4 past the won-deal P75 in their stage, 3 in a long silence.
-- Not a finding: win rates by communications differ over the full life and per week, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
-- Not a finding: win rates by meetings differ over the full life, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
-- Not a finding: win rates by touchpoints differ over the full life and per week, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
+- Not a finding: win rates by communications differ when counted over the deal's full life and per week the deal was open, but not in its first 30 days. Those numbers move with how long a deal stays open; on an equal window the gap disappears.
+- Not a finding: win rates by meetings differ when counted over the deal's full life, but not in its first 30 days. Those numbers move with how long a deal stays open; on an equal window the gap disappears.
+- Not a finding: win rates by touchpoints differ when counted over the deal's full life and per week the deal was open, but not in its first 30 days. Those numbers move with how long a deal stays open; on an equal window the gap disappears.
 - Not a finding: type Renewal at Solution looks like high conversion only because most of those deals skip the stage, and a skipped stage counts as passed (see skipped stages).
 - Too few deals to judge type: Partner at Proposal (under 30 deals).
 

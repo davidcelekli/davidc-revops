@@ -102,6 +102,11 @@ class Sample(unittest.TestCase):
         self.assertGreater(seg["smb"]["payback_months"], 12)
         self.assertIn("payback-over-target:smb", self.ids)
 
+    def test_each_payback_finding_names_its_segment(self):
+        f = next(f for f in self.s["findings"] if f["id"] == "payback-over-target:smb")
+        self.assertTrue(f["value"].startswith("smb: "), f["value"])
+        self.assertIn(f"** {f['value']} (threshold", self.report)
+
     def test_new_business_at_a_paying_account_and_quiet_pqas(self):
         self.assertEqual(self.s["product_led"]["new_business_at_paying"], ["O-2050"])
         f = next(f for f in self.s["findings"] if f["id"] == "pqa-not-worked")

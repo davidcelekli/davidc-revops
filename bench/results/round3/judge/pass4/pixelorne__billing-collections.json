@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01-F05 (INR 6,469.17 / $72.00 / $311.77 / $648.15 / $900.00, with 60, 45, 60, 137 and 16 days past due) match findings.csv and ar_ageing.csv row by row.",
+   "quote": "\"INR 6,469.17 open, 60 days past due (due 2026-10-01); owner: Lark Meirkzei; last chase: none\""
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "BRL and INR amounts carry their codes, USD amounts carry $; the three currencies are never added and all three are in the data.",
+   "quote": "**INR**: INR 41,202 open on 6 invoice(s); 25.7% past due; 0.0% over 60 days past due."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Recomputed ageing totals by currency, countback and simple DSO, burn ratio and the unbilled rate (285.63 / 538.69 = 53.02%); the 17 closed BRL months run 2025-06 to 2026-10. Each label fits its number.",
+   "quote": "**BRL** unbilled usage rate: 53.02% (BRL 286 of BRL 539 billable at contract rates, 17 closed month(s)); latest closed month 2026-10: 100.0%."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Only reader-facing definitions, limits and data notes; no agent instruction, SKILL.md note or unfilled placeholder.",
+   "quote": "Read-only: nothing was sent, chased or changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Findings agree with the detail sections: the schedule flags add to 97 contracts, and the two overbilled contracts are kept apart from the self-serve double-billing case. The two RPO dates are explained.",
+   "quote": "Billing not set up: 1; Matches: 90; Schedule overbilled: 2; Schedule underbilled: 1; Starts later: 2; not assessed: 1."
+  }
+ ]
+}

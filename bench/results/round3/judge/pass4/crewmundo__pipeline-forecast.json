@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The forecast figures match forecast.csv.",
+   "quote": "FY2027-Q3,rep call,886719.63,,sum of each rep's latest call for the period"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "GBP is taken from the data's currency column and used throughout.",
+   "quote": "- Amounts are in GBP (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Both coverage labels state their formula and recompute, e.g. 431,269 / 945,400 = 0.46x.",
+   "quote": "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Input notes are for the reader; no agent instruction or placeholder.",
+   "quote": "- Optional columns missing: none."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "8 of 18 is 44%, and the risk list and totals agree.",
+   "quote": "- Close-date push rate: 44% of open deals (8 of 18) now close in a later month or quarter than first set"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The rep call is below closed won and the report says so in bold.",
+   "quote": "**The rep call (£886,720) is below what has already closed won this quarter (£1,093,583).**"
+  }
+ ]
+}

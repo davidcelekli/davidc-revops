@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five table findings match findings.csv and the detail files: PO0020 and PO0024 at 53 and 56 days, PO0027 with no record, Priority at 85.3% of 34, five Priority breaches, three deals without provisioning.",
+   "quote": "high,sla_below_goal,Priority,SLA compliance rate,85.3% of 34,95.0% within 4h (calendar)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money is shown; the report says accounts mix BRL, INR and USD and leaves revenue share out instead of adding them.",
+   "quote": "accounts mix currencies (BRL, INR, USD): revenue share is not assessed; ARR is never summed across currencies"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Tier compliance, ticket share and first-value shares recompute (29 of 34 is 85.3%; 34 of 150 is 22.7%; 140 of 147 is 95.2%), and the automation and resolution rates are told apart.",
+   "quote": "| Priority | 13 | 14.4% | n/a | 34 | 22.7% | 2.6 | 4h calendar | 2.5 | 7.5 | 85.3% of 34 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Definitions link to a public glossary and evidence cites input rows; no agent instruction or placeholder of the report's own (TBD is quoted from a record).",
+   "quote": "Read-only. Every finding names its metric, the threshold with its source, and the rows behind it (findings.csv)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "7 breaches, 6 to escalate and 5 in the findings are reconciled by name; 38 of 42 complete packages equals 3 incomplete plus 1 missing.",
+   "quote": "The findings list 5 of them: the top tier's that missed by 1h or more."
+  }
+ ]
+}
