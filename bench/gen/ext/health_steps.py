@@ -7,6 +7,8 @@
     health_steps.py sql FILES TEXT            put TEXT in place of the query in each exported query file
     health_steps.py copy FROM TO
     health_steps.py copytree FROM TO
+    health_steps.py legal PRICED QUOTE OUT    QUOTE with legal's approval of the wording PRICED is waiting for
+    health_steps.py house MADE SLUG RULES OUT RULES with the template that MADE reports on the approved list
     health_steps.py offline OUT SCRIPT ARGS   run SCRIPT with a Redash address that nothing answers and no API key, so it
                                               cannot send; keep its output and exit code as JSON, and exit 0
 """
@@ -47,6 +49,21 @@ def main(job, *args):
     elif job == "copy":
         with open(args[0], "rb") as src, open(args[1], "wb") as fh:
             fh.write(src.read())
+    elif job == "legal":
+        priced, quote = (json.load(open(p, encoding="utf-8")) for p in args[:2])
+        wait = [p for p in priced["approvals_pending"] if p["sku"] == "legal_wording"]
+        if len(wait) != 1:
+            raise SystemExit("no wording waits for legal")
+        quote["approved"] = [{"year": wait[0]["year"], "sku": "legal_wording", "discount_percent": "0", "by": "Legal", "role": "Legal", "at": "2026-12-03", "wording_hash": wait[0]["wording_hash"]}]
+        with open(args[2], "w", encoding="utf-8") as fh:
+            json.dump(quote, fh, indent=1)
+    elif job == "house":
+        made, slug, rules, out = args
+        with open(made, encoding="utf-8") as fh:
+            config = json.dumps({"approver": "Legal", "approved_templates": {slug: [json.load(fh)["wording_hash"]]}})
+        with open(rules, encoding="utf-8") as src, open(out, "w", encoding="utf-8") as fh:
+            quoted = config.replace('"', '""')
+            fh.write(src.read().rstrip("\n") + f'\nHouse templates,legal_wording,,,0,true,,,"{quoted}"\n')
     elif job == "offline":
         out, *cmd = args
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("REDASH")}

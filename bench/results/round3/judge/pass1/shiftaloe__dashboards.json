@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Recomputed from forecast.csv, coverage.csv, forecast_range.csv and rep_bias.csv: the coverage multiples, point estimate against the commit-to-best-case range, and the rep bias figure in the first findings all match the CSVs.",
+   "quote": "forecast,966731.939,463950,[your targets] pipeline_targets file"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money carries the data's own currency ($) in cards, tables and headings; no other currency sign appears.",
+   "quote": "point estimate of $966.7k"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings and table labels (coverage, bias % of actual, percent reached, days in stage) match what the numbers measure when recomputed from the CSVs.",
+   "quote": "Open deals pushed to a later period,31.8%,14 of 44"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Bracketed provenance badges such as '[your targets]' and '[pack default]' read as template placeholder text, and the page tells the reader 'Definitions are in the skill's method notes' and 'reported by the pipeline skill', which are notes about other files.",
+   "quote": "[your targets] pipeline_targets file"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The takeaway and rep section flag Faro Goskshirn +34% as outside the bias band and say to discount the commit, yet rep_bias.csv gives that rep the verdict 'no clear bias yet' on one quarter; the flag and its own verdict disagree.",
+   "quote": "Faro Goskshirn,33.8,1,no clear bias yet"
+  }
+ ]
+}

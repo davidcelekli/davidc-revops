@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings (2.8% = 16/581, 2 changed-after-creation with 0 won, 2 set late, 67.9% = 581/856, Content syndication 54.7% = 208/380) match mql_acceptance.csv, credit_changes.csv and the JSON.",
+   "quote": "2.8% (16 of 581; 95% CI 1.7-4.4%)"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The data is in SEK only, but the report prints dollar figures (\"$1B+ revenue\", \"$5K ACV\", \"$50-100K\") beside SEK amounts, so a currency sign the data does not have appears.",
+   "quote": "mostly $1B+ revenue, all industries"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels follow their calculations (trailing payback 41,392,325 / (39,539,469 x 46%) x 12 = 27.3; spend ratios 6.1% and 11.8%).",
+   "quote": "Payback = S&M / (new-customer ARR x gross margin) x 12, gross margin 46%."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report refers to other files and tool flags: \"wiki metrics/cac-payback-period.md\", \"needs --touches\", \"needs --customer-revenue\".",
+   "quote": "Influenced pipeline and attribution models: needs --touches"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Totals tie (34 opps, SEK 168,005,465; 7 customers; segment S&M gap of 23.1% matches); the model-free sections are stated as not assessed.",
+   "quote": "23.1% of lagged S&M carries no segment."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer-group means, CV (SMB 0.289, max/min 1.81), move count, capacity gap and hire counts recompute from balance_scorecard.csv, before_after.csv and segment_options.csv (1,130,963,000-664,857,036=466,105,964).",
+   "quote": "- Balance moves: **5** companies (2.5% of companies, 1.4% of potential)."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Data is KRW, yet the report shows a USD figure for a quota benchmark (\"USD 875K\"); a different currency code appears although the data has none. It is labelled a US reference, but still breaks the single-currency rule.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings and formulas (coverage = 1 / win rate, quota assigned vs target) match the numbers.",
+   "quote": "Needed: 2.2x = 1 \u00f7 your 44.7% win rate by count (38 of 85 closed deals won)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or file notes; bracketed tags are source labels.",
+   "quote": "Locks applied: 1 accounts (locks file and `locked` column)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Quota check, hire counts, the round-robin suggestion and the 5 SMB moves agree with each other and with before_after.csv.",
+   "quote": "Team size: 4 quota-carrying reps."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Hiring is conditioned on fixing quotas first; the 18 and 69 hire options are flagged \"Not a plan\" against the 5-rep team and the 9-hire option is tied to the real quota gap.",
+   "quote": "Not a plan: more than 3x the current team."
+  }
+ ]
+}

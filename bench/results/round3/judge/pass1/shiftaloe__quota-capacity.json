@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (share at quota and median attainment, quota vs capacity, comp-plan flags, quota-to-OTE ratios) recompute from attainment.csv, capacity.csv, quota_ote.csv and the summary JSON.",
+   "quote": "only 10% of ramped reps reached quota (median 53%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts carry the data currency code or sign before the figure.",
+   "quote": "Currency USD."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (RREs, productivity, capacity net, quota sum, coverage = net capacity / target) match the calculations; top-20% share uses the rounded-up rep count the tool defines.",
+   "quote": "| Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity (yearly) | Capacity net | Quota sum |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholders; the references/method.md pointer is a reader citation; the quoted instruction-like cell is listed as data and marked never followed.",
+   "quote": "Read-only: nothing was changed and no plan was sent."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Top-down table, findings and capacity table agree on gap, hires, quota sum and coverage.",
+   "quote": "| Capacity coverage | 1.15 | net capacity / target |"
+  }
+ ]
+}

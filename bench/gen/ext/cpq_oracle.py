@@ -23,6 +23,7 @@ Readings taken where method.md leaves room (each listed in the findings file):
 from __future__ import annotations
 
 import calendar
+import re
 from datetime import date, datetime, timedelta
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal, localcontext
 from fractions import Fraction
@@ -311,8 +312,9 @@ def price_quote(products, rules, quote, reading="restart"):
                 if len(bands) == 1 and bands[0][1] == list_unit:
                     off, own = F(disc), True                                                                  # R6
                 else:
-                    base = rnd(qty * list_unit, dg)
-                    off, own = (1 - F(net) / F(base)) * 100 if base else Fraction(0), False
+                    # before either side is rounded to the cent: on a 25.46 line the cents alone move it by 0.01 of a point
+                    base = F(qty) * F(list_unit)
+                    off, own = (1 - sum(F(q) * F(u) for q, u in bands) * (1 - F(disc) / 100) / base) * 100 if base else Fraction(0), False
                 if off > F(strict["config"]["max_percent"]):
                     band = next((b["approver"] for b in strict["config"].get("approvers", []) if off <= F(b["up_to"])), None)
                     out["approvals"].append({"year": y["label"], "sku": ln["sku"], "percent": text(disc) if own else None,
@@ -364,7 +366,8 @@ def price_quote(products, rules, quote, reading="restart"):
         out["approvals"].append({"year": "all", "sku": f"special_term:{i}", "percent": "0", "shown": "0.00",
                                  "basis": "special_term",
                                  "approver": "deal desk and finance (legal for a legal clause)"})
-    if quote.get("special_terms"):   # owner's rule: wording the approved template lacks waits for legal as well
+    promised = re.search(r"(?i)\b(guaranteed|risk-free)\b", (quote.get("values") or {}).get("use_case", ""))
+    if quote.get("special_terms") or promised:   # owner's rule: wording the approved template lacks waits for legal as well
         out["approvals"].append({"year": "all", "sku": "legal_wording", "percent": "0", "shown": "0.00", "basis": "legal_wording",
                                  "approver": "Legal"})
     _payment_terms(kinds, quote, out)

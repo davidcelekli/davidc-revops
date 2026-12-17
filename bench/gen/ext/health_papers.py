@@ -219,9 +219,14 @@ def quote_lint(o):
     cat, rules, quote = quote_files(o, "lint", use_case=f"A guaranteed and {mine} rollout")
     q, lint = o.write(skill, "lint_quote.json", quote), o.write(skill, "lint.json", {"claims": [mine]})
     doc = lambda *a, out, **kw: node(CPQ + "document.ts", "--quote", "{run}/quote/priced_quote.json", *a, "--out", out, **kw)
-    o.job(skill, "lint", [priced(o, cat, rules, q, "--lint", lint, stdout="price.json"), doc("--lint", lint, out="{run}/doc", stdout="document.json"),
+    # a guarantee on the order form is a promise, so legal sees the wording before the document is made
+    o.job(skill, "lint", [priced(o, cat, rules, q, "--lint", lint, out="{run}/asked", stdout="asked.json"),
+                          {"name": "legal", "argv": ["python3", STEPS, "legal", "{run}/asked/priced_quote.json", q, "{run}/agreed.json"]},
+                          priced(o, cat, rules, "{run}/agreed.json", "--lint", lint, stdout="price.json"), doc("--lint", lint, out="{run}/doc", stdout="document.json"),
                           node(CPQ + "lint.ts", "--document", "{run}/doc", "--lint", lint, name="lint", stdout="lint.json"), node(CPQ + "lint.ts", "--document", "{run}/doc", name="pack lint", stdout="pack.json")])
     warned = lambda w: text(rf"(?i){w}")
+    o.yes("ho_promise_waits_for_legal", "asked", "lint", "asked/priced_quote.json", {"kind": "json_find", "pointer": "/approvals_pending", "match": {"sku": "legal_wording"}},
+          "'guaranteed' on an order form is a promise: legal approves the wording first", why, skill=skill)
     for f in ("price", "document", "lint"):
         o.yes("ho_lint_own_claim", f, "lint", f"{f}.json", warned(mine), f"'{mine}' is on the company's list", why, skill=skill)
         o.no("ho_lint_pack_claim_gone", f, "lint", f"{f}.json", text("(?i)guaranteed"), warned(mine), "the company's list replaces the pack's", why, skill=skill)
@@ -238,12 +243,16 @@ def own_template(o):
     q, slug, title = o.write(skill, "template_quote.json", quote), f"ho_{o.n % 97}_order_form", f"{['Reseller', 'Partner', 'Branch', 'Dealer'][o.n % 4]} order form"
     new = lambda *a, name, **kw: node(CPQ + "template.ts", "new", "--from", "order_form", "--slug", slug, "--name", name, "--out", "{run}/form.json", *a, name=name, **kw)
     o.job(skill, "template", [new(name="First copy"), new(name="Second copy", ok=[1], stdout="refused.json"), {"name": "keep", "argv": ["python3", STEPS, "copy", "{run}/form.json", "{run}/first.json"]},
-                              new("--force", name=title), priced(o, cat, rules, q),
+                              new("--force", name=title, stdout="made.json"), priced(o, cat, rules, q, out="{run}/plain"),
+                              node(CPQ + "document.ts", "--quote", "{run}/plain/priced_quote.json", "--template", "{run}/form.json", "--out", "{run}/early", name="not approved yet", ok=[1], stdout="early.json"),
+                              {"name": "house", "argv": ["python3", STEPS, "house", "{run}/made.json", slug, rules, "{run}/rules.csv"]}, priced(o, cat, "{run}/rules.csv", q),
                               node(CPQ + "document.ts", "--quote", "{run}/quote/priced_quote.json", "--template", "{run}/form.json", "--out", "{run}/doc"),
                               node(CPQ + "lint.ts", "--document", "{run}/doc/document.md", "--template", slug, name="lint", stdout="lint.json")])
     o.yes("ho_not_overwritten", "template", "template", "first.json", text("First copy"), "a second 'new' without --force leaves the file alone", why, cls="robust", skill=skill)
     o.yes("ho_not_overwritten_said", "template", "template", "refused.json", text("(?i)--force|exists"), "and says why", why, cls="robust", skill=skill)
     o.yes("ho_overwritten_with_force", "template", "template", "form.json", text(title), "with --force it is replaced", why, cls="robust", skill=skill)
+    o.yes("ho_own_template_waits", "template", "template", "early.json", {"kind": "json_find", "pointer": "/approvals_pending", "match": {"sku": "legal_wording"}},
+          "a template nobody put on the approved list waits for legal", why, skill=skill)
     o.yes("ho_own_template_used", "manifest", "template", "doc/document.json", val("/template", regex_value=slug), "the document says which template it was made with", why, skill=skill)
     o.yes("ho_own_template_used", "lint", "template", "lint.json", val("/template", equals=slug), "lint is told the template for a bare Markdown file", why, skill=skill)
 

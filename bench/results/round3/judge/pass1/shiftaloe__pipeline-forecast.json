@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rate, loss totals (392 deals, $7,502,543), coverage, waterfall and forecast figures recompute from pipeline_summary.json and forecast.csv.",
+   "quote": "Narrow (won / won + lost): **51%** by count (95% CI 45%-58%, n=212), 58% by value (109 won, 103 lost)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money uses $, matching the USD currency column.",
+   "quote": "Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The sentence says all bookings / week-3 pipeline gives 0.7x, but that division is about 1.36 (444,643 / 327,867); 0.7x is week-3 pipeline / bookings, so the label claims a calculation the number does not follow.",
+   "quote": "All bookings of those quarters / week-3 pipeline would give 0.7x: a lower bar that only holds if as much is created and won inside the quarter again."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders in the report.",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The below-won flag, ranges and point estimate agree with each other and with forecast.csv.",
+   "quote": "- **The rep call ($777,481) is below what has already closed won this quarter ($794,368).** A call can't be lower than bookings already in, so the call is stale or wrong."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags that the team rep call is below closed won, and repeats it in the agenda.",
+   "quote": "**The rep call ($777,481) is below what has already closed won this quarter ($794,368).**"
+  }
+ ]
+}

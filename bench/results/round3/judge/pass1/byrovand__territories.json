@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Enterprise mean SEK 833,411,025, Mid-market CV 0.337 and max/min 3.51, 13 moves and the capacity gap (223,020,000-130,861,852=92,158,148) recompute from balance_scorecard.csv, moves.csv and before_after.csv.",
+   "quote": "- Balance moves: **13** companies (5.1% of companies, 1.5% of potential)."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Data is SEK, yet the report shows a USD figure for a quota benchmark (\"USD 875K\"); a different currency code appears although the data has none. It is labelled a US reference, but still breaks the single-currency rule.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings and formulas (coverage = 1 / win rate, quota assigned vs target) match the numbers.",
+   "quote": "Needed: 1.8x = 1 \u00f7 your 55.4% win rate by count (41 of 74 closed deals won)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or file notes; bracketed tags are source labels.",
+   "quote": "Locks applied: 1 accounts (locks file and `locked` column)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts (13 of 139, 9.4%), quota check, hire counts and recommendations agree with each other and with the data files.",
+   "quote": "Where each group stopped: Enterprise: thresholds met; Mid-market: disruption budget reached: 13 of 139 companies moved (9.4%)"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Hiring is conditioned on fixing quotas first and the 101-hire option is flagged \"Not a plan\" against the 10-rep team; the 13-hire option is tied to the real gap.",
+   "quote": "Not a plan: more than 3x the current team."
+  }
+ ]
+}

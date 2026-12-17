@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Deal counts, transition shares, where-deals-die rates and stalled deals recompute from the CSVs (e.g. 7/57=12%, 52/65=80%, 4 stalled deals match stalled_open_deals.csv).",
+   "quote": "4 open deals look stalled: 3 past the won-deal P75 in their stage, 1 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no money amounts, so no wrong currency sign appears.",
+   "quote": "As of 2026-11-30. 65 deals: 25 won, 32 lost, 8 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings such as Share, Conversion and Median days created to close match what the numbers measure (recomputed from timeline_deals.csv).",
+   "quote": "| Type | Outcome | Deals | Median days created to close | Median days first touch to close |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report points the reader at another skill's internals instead of explaining the metric: a note about another file/skill that is not for the reader.",
+   "quote": "Same definition as revops-pipeline-health-forecast's stage conversion."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "A finding says Expansion at Proposal looks like high conversion, but the table and conversion_by_type.csv show it at 71% (n=7), below the all-type 74% and the rest-of-deals 75%; it is not high.",
+   "quote": "Not a finding: type Expansion at Proposal looks like high conversion only because most of those deals skip the stage, and a skipped stage counts as passed (see skipped stages)."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are per deal from its own opening to its own close, with each deal named when an account has several, and the note states this.",
+   "quote": "Each deal measured on its own, from its opening to its close, so a lost first deal and a later won deal on one account read as two journeys."
+  }
+ ]
+}

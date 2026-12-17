@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings match win_loss_summary.json: Quessant deals_recent 8, competitor recorded 20 of 20 losses vs 5 of 18 wins (28%), truth rate 4/17 = 24%, reason blank 7 of 24 = 29%.",
+   "quote": "`WL-BC-2` Quessant is on 8 deals since FY2027-Q1 and has no battlecard."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money figures are shown; the report states that value-based figures are not assessed because the data mixes GBP, INR and USD.",
+   "quote": "Several currencies (GBP, INR, USD): win rates by value and amounts are not assessed"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Win-rate, share and truth-rate labels follow their stated formulas and recompute (18/42 = 43%, 18/38 = 47%).",
+   "quote": "Won 18, lost 20, no decision 4."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report cites other files and tool flags: \"Same rule as revops-pipeline-health-forecast\", wiki file paths as sources, and \"needs --content\", which are notes about other files, not report content.",
+   "quote": "Same rule as revops-pipeline-health-forecast."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The competitor table labels Orrimoor \"card old; rate not falling\" while showing its win rate going from 50% (earlier) to 0% (recent); the Battlecards section then says \"Stale with a falling win rate: none\". Also Tamberlyn is shown as \"current\" (120 days) yet listed as old, unowned or past review in WL-BC-3.",
+   "quote": "card old; rate not falling"
+  }
+ ]
+}

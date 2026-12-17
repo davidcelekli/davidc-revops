@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings (L-00070 108 min, L-00074 80.4 d, L-00192 38 min assign, L-00211, L-00328) match findings.csv and lead_timing.csv; medians and p90s recompute.",
+   "quote": "L-00070: Hand-raiser from Pricing request: 108 min business time to the first touch"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Pipeline is shown as KRW and USD with ISO codes before each figure, and each currency is kept separate.",
+   "quote": "Each currency on its own."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match their computation: 53/59 = 90%, 251/346 = 73%, KRW 698.5M / 38 = 18,382,065.",
+   "quote": "SDR meeting conversion (human-booked): 90% (53/59)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report points at another file, \"see references/method.md\", which is not part of the deliverable.",
+   "quote": "(see references/method.md)"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts reconcile across prose and tables (113/117, 231/232, 352 leads = 47+2+289+14, 5 routing exceptions listed).",
+   "quote": "Routed to the account's owner: 47. Routed elsewhere: 2."
+  }
+ ]
+}

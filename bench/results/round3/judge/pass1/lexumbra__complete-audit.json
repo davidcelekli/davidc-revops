@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Counts of high/medium failure modes, scores (severity x effort), question coverage and stage means match report.json; the first five findings are scored consistently.",
+   "quote": "- 10 failure modes found: 8 high, 2 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts, so no wrong currency sign appears.",
+   "quote": "Pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage and area table headings describe their contents; Findings counts match the findings per stage in report.json.",
+   "quote": "| Stage | Areas scored | Mean level | Lowest | Findings | Not scored |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are deliberate citations; no agent instructions or placeholder text.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary, findings and plan agree on which three fixes lead the first 30 days and on counts.",
+   "quote": "- **#1 Context lost at the CS handoff.** A required handoff template"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three planned fixes each cite an interview answer (question id and quoted words) naming the mechanism; no conflicting evidence is present.",
+   "quote": "- Heard in **CWH-Q10** (`references/wiki/areas/closed-won-handoff.md`): \"An email with the customer's name. What was promised stays with the rep.\" Evidence: interview, and the export it named."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Order follows only the formula severity x effort. #7 is medium severity but sits in Days 1-30, while high-severity #3, #4, #5 and #6 (ICP, quotas, onboarding, lead response) wait until Days 31-60; no business exposure or deadline explains it.",
+   "quote": "- **#7 Win rate without a definition.** Write one definition"
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "Owners are departments or shared: #2 \"RevOps with finance and recruiting\", #7 \"RevOps\", #3 \"RevOps\". No single accountable role, first deliverable or due point is named (only \"Done when: ... moves as the page says\").",
+   "quote": "- Owner: RevOps with finance and recruiting."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "Proof is only \"moves as the page says\": no eligible population, target or check date. Also #6 proof metric Lead stage conversion rate is absent from the Days 1-30 baseline list, so it has no baseline step.",
+   "quote": "Done when: Opportunity win rate moves as the page says."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "fail",
+   "reason": "Coverage is stated (19 of 282) and unassessed areas are not called healthy, but nothing explains how the single interview answer behind each finding limits action, and no finding is caveated or tied to a next check.",
+   "quote": "These areas are not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Report ignores the buyer's calendar and revenue unit (no fiscal period, currency or deal-size basis) and gives external examples (GitLab SLAs, Salesforce, vendor templates) without scope, period or limits; the Cases lists (M4 forecasts, Snowflake, MongoDB) are not tied to a services-heavy enterprise motion.",
+   "quote": "- Fix: Published examples all tier: GitLab gives new MQLs 2 working hours"
+  }
+ ]
+}

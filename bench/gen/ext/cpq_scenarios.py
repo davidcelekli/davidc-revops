@@ -495,15 +495,19 @@ def lint_text(d):
                              ok=(1,), stdout="refused.json")])
     d.status("x-draft", "problems", "placeholder_left", "recall", f"{field}: {text}", "launch")
     if r.random() < 0.5:
-        q = d.quote("plain", "Shared todo list for guarantee cases and lasting change", lines=lines)
+        q = d.quote("plain", "ordinary words", lines=lines)
+        q["values"]["use_case"] = "Shared todo list and lasting records for the field teams"
         run_, _ = d.add("plain", q, "base", "ordinary_words", cls="decoy", money=False, wiki="area",
-                        note="'todo', 'guarantee' and 'lasting' are ordinary words")
+                        note="'todo' and 'lasting' are ordinary words")
         d.check(run_, "quiet", "decoy", "claim_phrase_warning", PRICED, {"kind": JSON, "pointer": "/lint_warnings/0"}, False,
                 requires={"kind": JSON, "pointer": "/lint_warnings"}, wiki="area")
         return
     phrase = r.choice(["guaranteed", "Act now", "risk-free", "last chance"])
-    q = d.quote("claims", f"Rollout with {phrase} savings for the field teams", lines=lines)
-    run_, _ = d.add("claims", q, "base", "claim_phrase", cls="decoy", money=False, wiki="area", note="a claim warns, never blocks")
+    q = d.quote("claims", "a sales phrase in the use case", lines=lines)
+    q["values"]["use_case"] = f"Rollout with {phrase} savings for the field teams"
+    promise = phrase in ("guaranteed", "risk-free")
+    run_, _ = d.add("claims", q, "base", "claim_phrase", cls="recall" if promise else "decoy", money=False, wiki="area",
+                    note="a promise on the order form waits for legal" if promise else "a sales phrase warns, never blocks")
     d.check(run_, "warn", "recall", "claim_phrase_warning", PRICED,
             {"kind": JSON, "pointer": "/lint_warnings", "regex_value": "(?i)" + phrase}, wiki="area")
 

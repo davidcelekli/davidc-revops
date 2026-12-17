@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings (3 changed-after-creation with 1 won, 14.2% = 93/653, 2 set late, Content syndication rank 5 with 360 leads and 0 of 24, 62.1% = 238/383) match credit_changes.csv, mql_acceptance.csv, channels.csv and the JSON.",
+   "quote": "14.2% (93 of 653; 95% CI 11.8-17.1%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in USD ($) as the data states.",
+   "quote": "Currency: USD."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings follow their formulas; payback (S&M / (ARR x 61%) x 12 = 14.9 trailing) and the channel index recompute.",
+   "quote": "Payback = S&M / (new-customer ARR x gross margin) x 12, gross margin 61%."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains setup notes and file references meant for the operator or agent: \"Set `entry_model` to compare...\", \"needs --customer-revenue\", and a pointer to \"wiki metrics/cac-payback-period.md\".",
+   "quote": "Set `entry_model` to compare against the band for your entry model."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Tables tie to prose (179 opps, $3,076,137; 653 accepted; 55 customers); the model-disagreement note matches the credit table.",
+   "quote": "The models disagree on the top channel: first_touch: Webinar; last_touch: Events; linear: Events."
+  }
+ ]
+}

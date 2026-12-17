@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rate, losses, coverage, forecast and waterfall figures recompute from forecast.csv and pipeline_summary.json (e.g. 25/57=44%, 22,348,238/87,861,000=0.3x).",
+   "quote": "Narrow (won / won + lost): **47%** by count (95% CI 34%-60%, n=53), 53% by value (25 won, 28 lost)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts carry the INR code, matching the data currency column.",
+   "quote": "Amounts are in INR (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The sentence says all bookings / week-3 pipeline gives 4.0x, but that division is 0.25 (18,576,349 / 74,089,615; JSON bookings_to_pipeline 0.2507); 4.0x is week-3 pipeline / bookings, so the label claims a calculation the number does not follow.",
+   "quote": "All bookings of those quarters / week-3 pipeline would give 4.0x: a lower bar that only holds if as much is created and won inside the quarter again."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or file notes in the report body.",
+   "quote": "Data as of 2026-11-30."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "No contradictions found; the above-best-case notes and ranges agree with forecast.csv.",
+   "quote": "The model point is **above the best-case roll-up**."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "Report flags Wren Jeiszass whose call is below own closed won, matching call_below_won detail in the JSON.",
+   "quote": "Rep calls below their own closed won this quarter (stale or wrong calls): Wren Jeiszass called INR 27,041,809 with INR 38,631,156 already won."
+  }
+ ]
+}

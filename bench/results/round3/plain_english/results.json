@@ -1,0 +1,2129 @@
+{
+ "what": "100 new sentences, read four ways, scripts as they were before any fix for these sentences",
+ "result": {
+  "scripts on the original": {
+   "right": 51,
+   "wrong": 17,
+   "listed": 22,
+   "silent": 10
+  },
+  "scripts on a plain-English rewrite": {
+   "right": 62,
+   "wrong": 18,
+   "listed": 13,
+   "silent": 7
+  },
+  "an AI reading the original": {
+   "right": 97,
+   "wrong": 0,
+   "asked for a check": 3
+  },
+  "AI, accepted only when a script reading (original or rewrite) agrees": {
+   "accepted, all right": 62,
+   "sent to a person": 38
+  }
+ },
+ "limits": "One run. Single short sentences, written and labelled by another session of the same model family; the reader saw the question asked of each sentence, not the answers.",
+ "items": [
+  {
+   "id": "bill-01",
+   "field": "billing_frequency",
+   "text": "We send a single bill per year, in January, for the twelve months ahead.",
+   "expected": "annually in advance",
+   "script": {
+    "id": "bill-01",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "We bill annually in advance, with one invoice each January for the next twelve months.",
+   "script_on_plain": {
+    "id": "bill-01",
+    "answer": "annually in advance",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "annually in advance",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-02",
+   "field": "billing_frequency",
+   "text": "There is one bill for every year of the contract.",
+   "expected": "annually",
+   "script": {
+    "id": "bill-02",
+    "answer": "annually",
+    "state": "value"
+   },
+   "plain": "The contract is billed annually, with one invoice for each contract year.",
+   "script_on_plain": {
+    "id": "bill-02",
+    "answer": "annually in advance",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "annually",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-03",
+   "field": "billing_frequency",
+   "text": "Each year brings one invoice, sent before that year starts.",
+   "expected": "annually in advance",
+   "script": {
+    "id": "bill-03",
+    "answer": "annually in advance",
+    "state": "value"
+   },
+   "plain": "Billed annually in advance: one invoice per year, sent before that year starts.",
+   "script_on_plain": {
+    "id": "bill-03",
+    "answer": "annually in advance",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "annually in advance",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-04",
+   "field": "billing_frequency",
+   "text": "The fee goes up once a year by 4% of what you paid before.",
+   "expected": null,
+   "script": {
+    "id": "bill-04",
+    "answer": "annually",
+    "state": "value"
+   },
+   "plain": "The fee increases once a year by 4% over what you paid before.",
+   "script_on_plain": {
+    "id": "bill-04",
+    "answer": "annually",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-05",
+   "field": "billing_frequency",
+   "text": "Once a year we review how many seats you use.",
+   "expected": null,
+   "script": {
+    "id": "bill-05",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "We review the number of seats you use once a year.",
+   "script_on_plain": {
+    "id": "bill-05",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-06",
+   "field": "billing_frequency",
+   "text": "Annual bonus: 10% of fees paid above target.",
+   "expected": null,
+   "script": {
+    "id": "bill-06",
+    "answer": "annually",
+    "state": "value"
+   },
+   "plain": "Annual bonus: 10% of the fees paid above target.",
+   "script_on_plain": {
+    "id": "bill-06",
+    "answer": "annually",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-07",
+   "field": "billing_frequency",
+   "text": "At the end of each quarter we compare what was paid with what was used.",
+   "expected": null,
+   "script": {
+    "id": "bill-07",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "At the end of each quarter, we compare the amount paid with the amount used.",
+   "script_on_plain": {
+    "id": "bill-07",
+    "answer": "quarterly in arrears",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-08",
+   "field": "billing_frequency",
+   "text": "Every month we report on the invoices you have paid.",
+   "expected": null,
+   "script": {
+    "id": "bill-08",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "We send a monthly report on the invoices you have paid.",
+   "script_on_plain": {
+    "id": "bill-08",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-09",
+   "field": "billing_frequency",
+   "text": "You receive one invoice a month, at the end of the month, for the month just gone.",
+   "expected": "monthly in arrears",
+   "script": {
+    "id": "bill-09",
+    "answer": "monthly in arrears",
+    "state": "value"
+   },
+   "plain": "You are billed monthly in arrears, with one invoice at the end of each month for that month.",
+   "script_on_plain": {
+    "id": "bill-09",
+    "answer": "monthly in arrears",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "monthly in arrears",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-10",
+   "field": "billing_frequency",
+   "text": "One invoice per quarter is issued on the first day of the quarter for the quarter to come.",
+   "expected": "quarterly in advance",
+   "script": {
+    "id": "bill-10",
+    "answer": "quarterly in advance",
+    "state": "value"
+   },
+   "plain": "Billed quarterly in advance: one invoice is issued on the first day of each quarter for that quarter.",
+   "script_on_plain": {
+    "id": "bill-10",
+    "answer": "quarterly in advance",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "quarterly in advance",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-11",
+   "field": "billing_frequency",
+   "text": "The whole fee for the full term is billed in a single invoice at signature.",
+   "expected": "upfront",
+   "script": {
+    "id": "bill-11",
+    "answer": "upfront",
+    "state": "value"
+   },
+   "plain": "The total fee for the full term is billed upfront in one invoice at signature.",
+   "script_on_plain": {
+    "id": "bill-11",
+    "answer": "upfront",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "upfront",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-12",
+   "field": "billing_frequency",
+   "text": "If one invoice is wrong, tell us within ten days.",
+   "expected": null,
+   "script": {
+    "id": "bill-12",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "If an invoice is wrong, tell us within ten days.",
+   "script_on_plain": {
+    "id": "bill-12",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-13",
+   "field": "billing_frequency",
+   "text": "Travel costs are billed in one invoice when the project ends.",
+   "expected": null,
+   "script": {
+    "id": "bill-13",
+    "answer": "upfront",
+    "state": "value"
+   },
+   "plain": "Travel costs are billed in one invoice at the end of the project.",
+   "script_on_plain": {
+    "id": "bill-13",
+    "answer": "upfront",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-14",
+   "field": "billing_frequency",
+   "text": "The minimum spend is payable in each year of the contract as shown below.",
+   "expected": null,
+   "script": {
+    "id": "bill-14",
+    "answer": "annually",
+    "state": "value"
+   },
+   "plain": "The minimum spend must be paid in each contract year, as shown below.",
+   "script_on_plain": {
+    "id": "bill-14",
+    "answer": "annually",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": false
+   }
+  },
+  {
+   "id": "bill-15",
+   "field": "billing_frequency",
+   "text": "A yearly refund of 5% of the fees paid is credited in March.",
+   "expected": null,
+   "script": {
+    "id": "bill-15",
+    "answer": "annually",
+    "state": "value"
+   },
+   "plain": "Each year, a refund of 5% of the fees paid is credited in March.",
+   "script_on_plain": {
+    "id": "bill-15",
+    "answer": "annually",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-16",
+   "field": "billing_frequency",
+   "text": "Invoices go out twice a year, each for the six months that follow.",
+   "expected": "semi-annually in advance",
+   "script": {
+    "id": "bill-16",
+    "answer": "semi-annually",
+    "state": "value"
+   },
+   "plain": "Invoices are sent twice a year, each billing the next six months in advance.",
+   "script_on_plain": {
+    "id": "bill-16",
+    "answer": "semi-annually in advance",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "semi-annually in advance",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-17",
+   "field": "billing_frequency",
+   "text": "We bill once a year, after the year has ended.",
+   "expected": "annually in arrears",
+   "script": {
+    "id": "bill-17",
+    "answer": "annually in arrears",
+    "state": "value"
+   },
+   "plain": "We bill annually in arrears, once each year has ended.",
+   "script_on_plain": {
+    "id": "bill-17",
+    "answer": "annually in arrears",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "annually in arrears",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-18",
+   "field": "billing_frequency",
+   "text": "Every year on 1 May the price is raised by 3% on the amount paid.",
+   "expected": null,
+   "script": {
+    "id": "bill-18",
+    "answer": "annually",
+    "state": "value"
+   },
+   "plain": "The price increases by 3% over the amount paid every year on 1 May.",
+   "script_on_plain": {
+    "id": "bill-18",
+    "answer": "annually",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-19",
+   "field": "billing_frequency",
+   "text": "The customer gets one invoice a year, which is raised ahead of that year.",
+   "expected": "annually in advance",
+   "script": {
+    "id": "bill-19",
+    "answer": "upfront in advance",
+    "state": "value"
+   },
+   "plain": "The customer is billed annually in advance, with one invoice per year issued before that year starts.",
+   "script_on_plain": {
+    "id": "bill-19",
+    "answer": "annually in advance",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "annually in advance",
+    "sure": true
+   }
+  },
+  {
+   "id": "bill-20",
+   "field": "billing_frequency",
+   "text": "We meet four times a year to look at your invoices and payments.",
+   "expected": null,
+   "script": {
+    "id": "bill-20",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "We meet four times a year to review your invoices and payments.",
+   "script_on_plain": {
+    "id": "bill-20",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-01",
+   "field": "price_uplift_cap",
+   "text": "The fees for a renewal term shall not be higher than the fees for the term before it by more than 4 percent.",
+   "expected": "4",
+   "script": {
+    "id": "cap-01",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Fees for a renewal term may not increase by more than 4% over the fees for the previous term.",
+   "script_on_plain": {
+    "id": "cap-01",
+    "answer": "4",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "4",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-02",
+   "field": "price_uplift_cap",
+   "text": "Under no circumstances will renewal fees exceed those of the preceding term by more than 6%.",
+   "expected": "6",
+   "script": {
+    "id": "cap-02",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Renewal fees may never increase by more than 6% over the fees for the previous term.",
+   "script_on_plain": {
+    "id": "cap-02",
+    "answer": "6",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "6",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-03",
+   "field": "price_uplift_cap",
+   "text": "Renewal Term fees may be at most 3 percent above the fees of the prior term.",
+   "expected": "3",
+   "script": {
+    "id": "cap-03",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Fees for a Renewal Term may increase by no more than 3% over the fees for the previous term.",
+   "script_on_plain": {
+    "id": "cap-03",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "3",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-04",
+   "field": "price_uplift_cap",
+   "text": "The price for any following term must not exceed the price of the previous term by over 5 per cent.",
+   "expected": "5",
+   "script": {
+    "id": "cap-04",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The price for any later term may not increase by more than 5% over the price for the previous term.",
+   "script_on_plain": {
+    "id": "cap-04",
+    "answer": "5",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "5",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-05",
+   "field": "price_uplift_cap",
+   "text": "In no case may the charges for a Renewal Term be more than 7 percent above the charges for the expiring term.",
+   "expected": "7",
+   "script": {
+    "id": "cap-05",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Charges for a Renewal Term may never increase by more than 7% over the charges for the expiring term.",
+   "script_on_plain": {
+    "id": "cap-05",
+    "answer": "7",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "7",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-06",
+   "field": "price_uplift_cap",
+   "text": "The fees payable on renewal shall exceed the previous fees by no more than 8%.",
+   "expected": "8",
+   "script": {
+    "id": "cap-06",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Renewal fees may not increase by more than 8% over the previous fees.",
+   "script_on_plain": {
+    "id": "cap-06",
+    "answer": "8",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "8",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-07",
+   "field": "price_uplift_cap",
+   "text": "Actual usage may not exceed the usage of the prior month by more than 20 percent.",
+   "expected": null,
+   "script": {
+    "id": "cap-07",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Actual usage may not be more than 20% above the previous month's usage.",
+   "script_on_plain": {
+    "id": "cap-07",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-08",
+   "field": "price_uplift_cap",
+   "text": "Travel costs shall not exceed the estimate by more than 10 percent.",
+   "expected": null,
+   "script": {
+    "id": "cap-08",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Travel costs may not be more than 10% above the estimate.",
+   "script_on_plain": {
+    "id": "cap-08",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-09",
+   "field": "price_uplift_cap",
+   "text": "If the seats used exceed the seats bought by more than 5 percent, we talk.",
+   "expected": null,
+   "script": {
+    "id": "cap-09",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "If the number of seats used is more than 5% above the number purchased, the parties will discuss it.",
+   "script_on_plain": {
+    "id": "cap-09",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-10",
+   "field": "discount",
+   "text": "Early payment: a 3% discount for invoices settled within 8 days.",
+   "expected": null,
+   "script": {
+    "id": "cap-10",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "Invoices paid within 8 days get a 3% early payment discount.",
+   "script_on_plain": {
+    "id": "cap-10",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-11",
+   "field": "discount",
+   "text": "A 2% prompt payment rebate applies if you pay inside ten days.",
+   "expected": null,
+   "script": {
+    "id": "cap-11",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "You get a 2% early payment discount if you pay within ten days.",
+   "script_on_plain": {
+    "id": "cap-11",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-12",
+   "field": "discount",
+   "text": "Customer may cut the number of seats by up to 15% each year.",
+   "expected": null,
+   "script": {
+    "id": "cap-12",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The customer may reduce the number of seats by up to 15% each year.",
+   "script_on_plain": {
+    "id": "cap-12",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-13",
+   "field": "discount",
+   "text": "Annual reduction right: the number of users may go down by 10% at renewal.",
+   "expected": null,
+   "script": {
+    "id": "cap-13",
+    "answer": "10",
+    "state": "value"
+   },
+   "plain": "Annual right to reduce: the number of users may be reduced by 10% at renewal.",
+   "script_on_plain": {
+    "id": "cap-13",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-14",
+   "field": "discount",
+   "text": "The client gets a reduction of 15% on the list price.",
+   "expected": "15",
+   "script": {
+    "id": "cap-14",
+    "answer": "15",
+    "state": "value"
+   },
+   "plain": "The client gets a 15% discount off the list price.",
+   "script_on_plain": {
+    "id": "cap-14",
+    "answer": "15",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "15",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-15",
+   "field": "discount",
+   "text": "A 5% discount is taken off all fees.",
+   "expected": "5",
+   "script": {
+    "id": "cap-15",
+    "answer": "5",
+    "state": "value"
+   },
+   "plain": "A 5% discount applies to all fees.",
+   "script_on_plain": {
+    "id": "cap-15",
+    "answer": "5",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "5",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-16",
+   "field": "price_escalator",
+   "text": "The share of the Seller is increased to 12 percent.",
+   "expected": null,
+   "script": {
+    "id": "cap-16",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The Seller's share increases to 12%.",
+   "script_on_plain": {
+    "id": "cap-16",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-17",
+   "field": "price_escalator",
+   "text": "The commission shall be raised to 9 percent for premium goods.",
+   "expected": null,
+   "script": {
+    "id": "cap-17",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The commission increases to 9% for premium goods.",
+   "script_on_plain": {
+    "id": "cap-17",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-18",
+   "field": "price_escalator",
+   "text": "The annual fee is increased by 4 percent on each anniversary.",
+   "expected": "4",
+   "script": {
+    "id": "cap-18",
+    "answer": "4",
+    "state": "value"
+   },
+   "plain": "The annual fee increases by 4% on each anniversary.",
+   "script_on_plain": {
+    "id": "cap-18",
+    "answer": "4",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "4",
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-19",
+   "field": "payment_terms",
+   "text": "A 2% cash discount is given on invoices paid no later than 14 days after the invoice date.",
+   "expected": null,
+   "script": {
+    "id": "cap-19",
+    "answer": "Net 14",
+    "state": "value"
+   },
+   "plain": "Invoices paid within 14 days of the invoice date get a 2% early payment discount.",
+   "script_on_plain": {
+    "id": "cap-19",
+    "answer": "Net 14",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "cap-20",
+   "field": "payment_terms",
+   "text": "Invoices shall be paid no later than 14 days after the invoice date.",
+   "expected": "Net 14",
+   "script": {
+    "id": "cap-20",
+    "answer": "Net 14",
+    "state": "value"
+   },
+   "plain": "Invoices must be paid within 14 days of the invoice date.",
+   "script_on_plain": {
+    "id": "cap-20",
+    "answer": "Net 14",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "Net 14",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-01",
+   "field": "term_length",
+   "text": "Service period 1 May 2025 to 30 April 2027 (24 months).",
+   "expected": "24",
+   "script": {
+    "id": "term-01",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The service period runs from 1 May 2025 to 30 April 2027 (24 months).",
+   "script_on_plain": {
+    "id": "term-01",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "24",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-02",
+   "field": "term_length",
+   "text": "Contract period: 1 May 2025 until 30 April 2028 (36 months).",
+   "expected": "36",
+   "script": {
+    "id": "term-02",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The contract period runs from 1 May 2025 until 30 April 2028 (36 months).",
+   "script_on_plain": {
+    "id": "term-02",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "36",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-03",
+   "field": "term_length",
+   "text": "Licence period from 1 May 2025 through 30 April 2026 (12 months)",
+   "expected": "12",
+   "script": {
+    "id": "term-03",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The licence period runs from 1 May 2025 through 30 April 2026 (12 months).",
+   "script_on_plain": {
+    "id": "term-03",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "12",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-04",
+   "field": "start_date",
+   "text": "Service period 1 May 2025 to 30 April 2027 (24 months).",
+   "expected": "2025-05-01",
+   "script": {
+    "id": "term-04",
+    "answer": "2025-05-01",
+    "state": "value"
+   },
+   "plain": "The service period runs from 1 May 2025 to 30 April 2027 (24 months).",
+   "script_on_plain": {
+    "id": "term-04",
+    "answer": "2025-05-01",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "2025-05-01",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-05",
+   "field": "start_date",
+   "text": "Support period 1 May 2025 - 30 April 2026.",
+   "expected": "2025-05-01",
+   "script": {
+    "id": "term-05",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The support period runs from 1 May 2025 to 30 April 2026.",
+   "script_on_plain": {
+    "id": "term-05",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "2025-05-01",
+    "sure": false
+   }
+  },
+  {
+   "id": "term-06",
+   "field": "end_date",
+   "text": "Service period 1 May 2025 through 30 April 2027 (24 months).",
+   "expected": "2027-04-30",
+   "script": {
+    "id": "term-06",
+    "answer": "2027-04-30",
+    "state": "value"
+   },
+   "plain": "The service period runs from 1 May 2025 through 30 April 2027 (24 months).",
+   "script_on_plain": {
+    "id": "term-06",
+    "answer": "2027-04-30",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "2027-04-30",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-07",
+   "field": "start_date",
+   "text": "Subscription period May 1, 2025 through April 30, 2028.",
+   "expected": "2025-05-01",
+   "script": {
+    "id": "term-07",
+    "answer": "2025-05-01",
+    "state": "value"
+   },
+   "plain": "The subscription period runs from May 1, 2025 through April 30, 2028.",
+   "script_on_plain": {
+    "id": "term-07",
+    "answer": "2025-05-01",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "2025-05-01",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-08",
+   "field": "start_date",
+   "text": "Trial period 1 April 2025 through 30 April 2025.",
+   "expected": null,
+   "script": {
+    "id": "term-08",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The trial period runs from 1 April 2025 through 30 April 2025.",
+   "script_on_plain": {
+    "id": "term-08",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "term-09",
+   "field": "start_date",
+   "text": "Rollout runs from 1 April 2025 through 30 June 2025.",
+   "expected": null,
+   "script": {
+    "id": "term-09",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The rollout period is from 1 April 2025 through 30 June 2025.",
+   "script_on_plain": {
+    "id": "term-09",
+    "answer": "2025-04-01",
+    "state": "value"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "term-10",
+   "field": "term_length",
+   "text": "Warranty period 1 May 2025 through 30 April 2026 (12 months).",
+   "expected": null,
+   "script": {
+    "id": "term-10",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The warranty period runs from 1 May 2025 through 30 April 2026 (12 months).",
+   "script_on_plain": {
+    "id": "term-10",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "term-11",
+   "field": "auto_renewal",
+   "text": "The contract ends on its end date with no notice needed, and going on using the service is not a renewal.",
+   "expected": "false",
+   "script": {
+    "id": "term-11",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The contract expires automatically on its end date without notice, and continuing to use the service does not renew it.",
+   "script_on_plain": {
+    "id": "term-11",
+    "answer": "false",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "false",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-12",
+   "field": "auto_renewal",
+   "text": "The Term lapses on the end date without further notice; conduct of the parties shall not amount to a renewal.",
+   "expected": "false",
+   "script": {
+    "id": "term-12",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The Term expires automatically on the end date without further notice, and nothing the parties do will count as a renewal.",
+   "script_on_plain": {
+    "id": "term-12",
+    "answer": "false",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "false",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-13",
+   "field": "auto_renewal",
+   "text": "This order simply runs out at the end of the term, and nothing the parties do shall be taken as renewing it.",
+   "expected": "false",
+   "script": {
+    "id": "term-13",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "This order simply expires at the end of the term, and nothing the parties do will count as renewing it.",
+   "script_on_plain": {
+    "id": "term-13",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "false",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-14",
+   "field": "auto_renewal",
+   "text": "The subscription expires on the date stated and no continued use is to be read as an extension.",
+   "expected": "false",
+   "script": {
+    "id": "term-14",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The subscription expires on the stated date, and continued use does not count as an extension.",
+   "script_on_plain": {
+    "id": "term-14",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "false",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-15",
+   "field": "auto_renewal",
+   "text": "Continued use after the end date does not renew the agreement.",
+   "expected": null,
+   "script": {
+    "id": "term-15",
+    "answer": "false",
+    "state": "value"
+   },
+   "plain": "Continuing to use the service after the end date does not renew the agreement.",
+   "script_on_plain": {
+    "id": "term-15",
+    "answer": "false",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "false",
+    "sure": false
+   }
+  },
+  {
+   "id": "term-16",
+   "field": "auto_renewal",
+   "text": "The trial expires without notice after 14 days.",
+   "expected": null,
+   "script": {
+    "id": "term-16",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The trial expires after 14 days without notice.",
+   "script_on_plain": {
+    "id": "term-16",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "term-17",
+   "field": "auto_renewal",
+   "text": "The offer shall expire on 1 May without notice.",
+   "expected": null,
+   "script": {
+    "id": "term-17",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The offer expires on 1 May without notice.",
+   "script_on_plain": {
+    "id": "term-17",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "term-18",
+   "field": "auto_renewal",
+   "text": "The term is extended by a year each time unless someone cancels.",
+   "expected": "true",
+   "script": {
+    "id": "term-18",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The term renews automatically for one year each time unless someone cancels.",
+   "script_on_plain": {
+    "id": "term-18",
+    "answer": "true",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "true",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-19",
+   "field": "auto_renewal",
+   "text": "At its end date the contract renews for one year without notice.",
+   "expected": "true",
+   "script": {
+    "id": "term-19",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The contract renews automatically for one year at its end date, without notice.",
+   "script_on_plain": {
+    "id": "term-19",
+    "answer": "true",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "true",
+    "sure": true
+   }
+  },
+  {
+   "id": "term-20",
+   "field": "auto_renewal",
+   "text": "The change of address shall not be construed as a renewal of the guarantee.",
+   "expected": null,
+   "script": {
+    "id": "term-20",
+    "answer": null,
+    "state": "listed"
+   },
+   "plain": "The change of address does not count as a renewal of the guarantee.",
+   "script_on_plain": {
+    "id": "term-20",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": null,
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-01",
+   "field": "relation",
+   "text": "When the support period in Order Form KL-2044 runs out, the pumps still need support, and this order supplies it.",
+   "expected": "renews_earlier_paper",
+   "script": {
+    "id": "rel-01",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "plain": "The pumps will still need support when the support period in Order Form KL-2044 ends, and this order provides it.",
+   "script_on_plain": {
+    "id": "rel-01",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "renews_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-02",
+   "field": "relation",
+   "text": "Order Form KL-2044 expires in June and the need for the service goes on; this order meets that need.",
+   "expected": "renews_earlier_paper",
+   "script": {
+    "id": "rel-02",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "plain": "Order Form KL-2044 expires in June, but the service is still needed; this order meets that continuing need.",
+   "script_on_plain": {
+    "id": "rel-02",
+    "answer": "replaces_part",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "renews_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-03",
+   "field": "relation",
+   "text": "Cover under Order Form KL-2044 ends on 30 June 2027. The sites still have to be covered, and this contract sees to that.",
+   "expected": "renews_earlier_paper",
+   "script": {
+    "id": "rel-03",
+    "answer": "replaces_earlier_paper",
+    "state": "value"
+   },
+   "plain": "Coverage under Order Form KL-2044 ends on 30 June 2027. The sites still need to be covered after that, and this contract provides that coverage.",
+   "script_on_plain": {
+    "id": "rel-03",
+    "answer": "replaces_earlier_paper",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "renews_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-04",
+   "field": "relation",
+   "text": "Once Order Form KL-2044 has expired the same machines go on being serviced under this order.",
+   "expected": "renews_earlier_paper",
+   "script": {
+    "id": "rel-04",
+    "answer": "runs_alongside",
+    "state": "value"
+   },
+   "plain": "After Order Form KL-2044 expires, the same machines continue to be serviced under this order.",
+   "script_on_plain": {
+    "id": "rel-04",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "renews_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-05",
+   "field": "relation",
+   "text": "Order Form KL-2044 shall be amended by the insertion of the text below in place of Section 5, and otherwise stays in force.",
+   "expected": "amends_earlier_paper",
+   "script": {
+    "id": "rel-05",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "plain": "Order Form KL-2044 is amended by replacing Section 5 with the text below, and otherwise remains in force.",
+   "script_on_plain": {
+    "id": "rel-05",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "amends_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-06",
+   "field": "relation",
+   "text": "The parties vary Order Form KL-2044 by substituting the words set out below for those in Clause 3.",
+   "expected": "amends_earlier_paper",
+   "script": {
+    "id": "rel-06",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "plain": "The parties amend Order Form KL-2044 by replacing the wording in Clause 3 with the wording below.",
+   "script_on_plain": {
+    "id": "rel-06",
+    "answer": "replaces_part",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "amends_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-07",
+   "field": "relation",
+   "text": "Order Form KL-2044 is modified by exchanging the present text of Section 8 for the following text, all else being unchanged.",
+   "expected": "amends_earlier_paper",
+   "script": {
+    "id": "rel-07",
+    "answer": "runs_alongside",
+    "state": "value"
+   },
+   "plain": "Order Form KL-2044 is amended by replacing the current text of Section 8 with the text below. Everything else stays the same.",
+   "script_on_plain": {
+    "id": "rel-07",
+    "answer": "replaces_part",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "amends_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-08",
+   "field": "relation",
+   "text": "It is agreed that Contract KL-2044 be altered by the replacement of Article 6 with the wording that follows, and that it otherwise continues.",
+   "expected": "amends_earlier_paper",
+   "script": {
+    "id": "rel-08",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "plain": "The parties agree to amend Contract KL-2044 by replacing Article 6 with the wording below. The rest of the contract continues unchanged.",
+   "script_on_plain": {
+    "id": "rel-08",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "amends_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-09",
+   "field": "relation",
+   "text": "Earlier contract: Order Form KL-2044, dated 3 May 2025\nStatus: cancelled and superseded by this order from the Start Date",
+   "expected": "replaces_earlier_paper",
+   "script": {
+    "id": "rel-09",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "plain": "Earlier contract: Order Form KL-2044, dated 3 May 2025\nStatus: terminated and replaced by this order from the Start Date",
+   "script_on_plain": {
+    "id": "rel-09",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "replaces_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-10",
+   "field": "relation",
+   "text": "Previous agreement: Contract KL-2044\nOutcome: ended and replaced by this contract",
+   "expected": "replaces_earlier_paper",
+   "script": {
+    "id": "rel-10",
+    "answer": null,
+    "state": "none"
+   },
+   "plain": "Previous agreement: Contract KL-2044\nOutcome: terminated and replaced by this contract",
+   "script_on_plain": {
+    "id": "rel-10",
+    "answer": null,
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "replaces_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-11",
+   "field": "relation",
+   "text": "Existing order: Order Form KL-2044 of 4 June 2025\nEffect: replaced in full by this Order Form",
+   "expected": "replaces_earlier_paper",
+   "script": {
+    "id": "rel-11",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "plain": "Existing order: Order Form KL-2044, dated 4 June 2025\nEffect: replaced in full by this Order Form",
+   "script_on_plain": {
+    "id": "rel-11",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "replaces_earlier_paper",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-12",
+   "field": "relation",
+   "text": "Earlier order: Order Form KL-2044, dated 3 May 2025\nStatus: stays in force beside this order",
+   "expected": "runs_alongside",
+   "script": {
+    "id": "rel-12",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "plain": "Earlier order: Order Form KL-2044, dated 3 May 2025\nStatus: remains in force alongside this order",
+   "script_on_plain": {
+    "id": "rel-12",
+    "answer": "relation_unclear",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "runs_alongside",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-13",
+   "field": "relation",
+   "text": "The prices and charges in Order Form KL-2044 are superseded by the prices and charges in this order; its quantities stay as they are.",
+   "expected": "replaces_part",
+   "script": {
+    "id": "rel-13",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "plain": "The prices and charges in this order replace those in Order Form KL-2044; the quantities in Order Form KL-2044 stay the same.",
+   "script_on_plain": {
+    "id": "rel-13",
+    "answer": "replaces_earlier_paper,runs_alongside",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "replaces_part",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-14",
+   "field": "relation",
+   "text": "The rates set out in this Order Form take the place of the rates in Order Form KL-2044. Everything else in Order Form KL-2044 goes on.",
+   "expected": "replaces_part",
+   "script": {
+    "id": "rel-14",
+    "answer": "replaces_earlier_paper,runs_alongside",
+    "state": "value"
+   },
+   "plain": "The rates in this Order Form replace the rates in Order Form KL-2044. Everything else in Order Form KL-2044 continues unchanged.",
+   "script_on_plain": {
+    "id": "rel-14",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "replaces_part",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-15",
+   "field": "relation",
+   "text": "All pricing under Order Form KL-2044 is replaced by the pricing below, and the rest of that order stands.",
+   "expected": "replaces_part",
+   "script": {
+    "id": "rel-15",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "plain": "The pricing below replaces all pricing under Order Form KL-2044, and the rest of that order remains in force.",
+   "script_on_plain": {
+    "id": "rel-15",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "replaces_part",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-16",
+   "field": "relation",
+   "text": "The price in Order Form KL-2044 is replaced by $40 per seat.",
+   "expected": "amends_earlier_paper",
+   "script": {
+    "id": "rel-16",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "plain": "The price in Order Form KL-2044 is replaced with $40 per seat.",
+   "script_on_plain": {
+    "id": "rel-16",
+    "answer": "amends_earlier_paper",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "amends_earlier_paper",
+    "sure": false
+   }
+  },
+  {
+   "id": "rel-17",
+   "field": "relation",
+   "text": "No promise or statement made in talks and left out of this contract binds either party.",
+   "expected": "entire_agreement",
+   "script": {
+    "id": "rel-17",
+    "answer": null,
+    "state": "none"
+   },
+   "plain": "Neither party is bound by any promise or statement made during negotiations that is not included in this contract.",
+   "script_on_plain": {
+    "id": "rel-17",
+    "answer": null,
+    "state": "none"
+   },
+   "ai": {
+    "answer": "entire_agreement",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-18",
+   "field": "relation",
+   "text": "Assurances given before signature that are not written in this Order Form have no binding force.",
+   "expected": "entire_agreement",
+   "script": {
+    "id": "rel-18",
+    "answer": null,
+    "state": "none"
+   },
+   "plain": "Any assurances given before signature that are not written in this Order Form are not binding.",
+   "script_on_plain": {
+    "id": "rel-18",
+    "answer": null,
+    "state": "none"
+   },
+   "ai": {
+    "answer": "entire_agreement",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-19",
+   "field": "relation",
+   "text": "Only what is written in this contract counts; whatever was said or shown before signing does not.",
+   "expected": "entire_agreement",
+   "script": {
+    "id": "rel-19",
+    "answer": null,
+    "state": "none"
+   },
+   "plain": "This contract is the entire agreement between the parties; anything said or shown before signing does not count.",
+   "script_on_plain": {
+    "id": "rel-19",
+    "answer": "entire_agreement",
+    "state": "value"
+   },
+   "ai": {
+    "answer": "entire_agreement",
+    "sure": true
+   }
+  },
+  {
+   "id": "rel-20",
+   "field": "relation",
+   "text": "There are no side agreements by word of mouth, and earlier drafts and offers fall away on signature.",
+   "expected": "entire_agreement",
+   "script": {
+    "id": "rel-20",
+    "answer": null,
+    "state": "none"
+   },
+   "plain": "There are no verbal side agreements, and earlier drafts and offers no longer apply once the contract is signed.",
+   "script_on_plain": {
+    "id": "rel-20",
+    "answer": null,
+    "state": "none"
+   },
+   "ai": {
+    "answer": "entire_agreement",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-01",
+   "field": "special_term",
+   "text": "Exclusive supplier clause. Area: Norway. Provider must not sell to rivals there during the term.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-01",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "The provider is the exclusive supplier in Norway: it must not sell to competitors there during the term.",
+   "script_on_plain": {
+    "id": "spec-01",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-02",
+   "field": "special_term",
+   "text": "During the campaign the platform will not give the same slot to any other seller of sports shoes in Spain.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-02",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "During the campaign, the advertiser has exclusive use of the slot in Spain: the platform will not give the same slot to any other seller of sports shoes there.",
+   "script_on_plain": {
+    "id": "spec-02",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-03",
+   "field": "special_term",
+   "text": "Our partner keeps this offer to itself: no competitor gets it while the deal is running.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-03",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "Our partner has this offer exclusively: no competitor gets it during the term of the deal.",
+   "script_on_plain": {
+    "id": "spec-03",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-04",
+   "field": "special_term",
+   "text": "The data remains in Germany at all times, backups included.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-04",
+    "answer": "no",
+    "state": "none"
+   },
+   "plain": "The data, including backups, is stored in Germany at all times.",
+   "script_on_plain": {
+    "id": "spec-04",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-05",
+   "field": "special_term",
+   "text": "We hold all your records in Canada and will not move them without asking you.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-05",
+    "answer": "no",
+    "state": "none"
+   },
+   "plain": "All your data is stored in Canada, and we will not move it without asking you.",
+   "script_on_plain": {
+    "id": "spec-05",
+    "answer": "no",
+    "state": "none"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-06",
+   "field": "special_term",
+   "text": "Your files never leave Switzerland unless you agree first.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-06",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "Your files will not leave Switzerland unless you agree beforehand.",
+   "script_on_plain": {
+    "id": "spec-06",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-07",
+   "field": "special_term",
+   "text": "Committed users: Year 1: 100 Year 2: 200 Year 3: 300",
+   "expected": "yes",
+   "script": {
+    "id": "spec-07",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "Committed users: Year 1: 100, Year 2: 200, Year 3: 300.",
+   "script_on_plain": {
+    "id": "spec-07",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-08",
+   "field": "special_term",
+   "text": "First year: 40 sites. Second year: 60 sites. Third year: 90 sites.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-08",
+    "answer": "no",
+    "state": "none"
+   },
+   "plain": "Year 1: 40 sites. Year 2: 60 sites. Year 3: 90 sites.",
+   "script_on_plain": {
+    "id": "spec-08",
+    "answer": "no",
+    "state": "none"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-09",
+   "field": "special_term",
+   "text": "Overdue amounts bear interest at 1% per month until they are paid.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-09",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "Late payments are charged interest at 1% per month until paid.",
+   "script_on_plain": {
+    "id": "spec-09",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "no",
+    "sure": false
+   }
+  },
+  {
+   "id": "spec-10",
+   "field": "special_term",
+   "text": "If payment is late, the client owes interest of 2 percent a month on the sum.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-10",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "If the client pays late, it owes interest of 2% per month on the amount.",
+   "script_on_plain": {
+    "id": "spec-10",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "no",
+    "sure": false
+   }
+  },
+  {
+   "id": "spec-11",
+   "field": "special_term",
+   "text": "The buyer's own general terms of purchase govern this order; the seller's terms are excluded.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-11",
+    "answer": "no",
+    "state": "none"
+   },
+   "plain": "The buyer's own general purchasing terms apply to this order; the seller's terms do not apply.",
+   "script_on_plain": {
+    "id": "spec-11",
+    "answer": "no",
+    "state": "none"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-12",
+   "field": "special_term",
+   "text": "Customer's purchasing conditions apply here and those of the vendor do not.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-12",
+    "answer": "no",
+    "state": "none"
+   },
+   "plain": "The customer's purchasing terms apply to this deal, and the vendor's terms do not.",
+   "script_on_plain": {
+    "id": "spec-12",
+    "answer": "no",
+    "state": "none"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-13",
+   "field": "special_term",
+   "text": "After each quarter we charge you for the calls you made over your allowance.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-13",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "We bill you quarterly in arrears for calls you made above your allowance.",
+   "script_on_plain": {
+    "id": "spec-13",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-14",
+   "field": "special_term",
+   "text": "Excess use is settled every quarter at the normal rate.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-14",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "Overage is billed quarterly at the normal rate.",
+   "script_on_plain": {
+    "id": "spec-14",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": false
+   }
+  },
+  {
+   "id": "spec-15",
+   "field": "special_term",
+   "text": "The planned price rises fall away if the client shuts more than ten branches.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-15",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "The planned price increases no longer apply if the client closes more than ten branches.",
+   "script_on_plain": {
+    "id": "spec-15",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-16",
+   "field": "special_term",
+   "text": "The client signed only because the vendor undertook to deliver the mobile app by 1 March 2027.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-16",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "The client signed only because the vendor committed to deliver the mobile app by 1 March 2027.",
+   "script_on_plain": {
+    "id": "spec-16",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-17",
+   "field": "special_term",
+   "text": "The bill is split: half is invoiced on signature and half on 1 October 2026.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-17",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "The bill is split into two invoices: half at signature and half on 1 October 2026.",
+   "script_on_plain": {
+    "id": "spec-17",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-18",
+   "field": "special_term",
+   "text": "From 1 July 2026 the contracted quantity rises to 80 sites.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-18",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "The contracted quantity increases to 80 sites from 1 July 2026.",
+   "script_on_plain": {
+    "id": "spec-18",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-19",
+   "field": "special_term",
+   "text": "The fees may be compared with the market by an outside expert, and lowered if they are too high.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-19",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "An independent expert may benchmark the fees against the market, and the fees may be reduced if they are too high.",
+   "script_on_plain": {
+    "id": "spec-19",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  },
+  {
+   "id": "spec-20",
+   "field": "special_term",
+   "text": "No one else in the same trade may buy this package in France as long as we run it for you.",
+   "expected": "yes",
+   "script": {
+    "id": "spec-20",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "plain": "We will provide this package exclusively to you in France: no one else in the same trade may buy it there for as long as we run it for you.",
+   "script_on_plain": {
+    "id": "spec-20",
+    "answer": "yes",
+    "state": "listed"
+   },
+   "ai": {
+    "answer": "yes",
+    "sure": true
+   }
+  }
+ ]
+}

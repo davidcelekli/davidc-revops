@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer-group means, CVs, max/min, move counts, capacity gap and hire counts recompute from balance_scorecard.csv, before_after.csv and segment_options.csv (Enterprise mean $14,887,350, CV 0.31; 4,929,000-2,899,104=2,029,896).",
+   "quote": "- Balance moves: **34** companies (6.2% of companies, 4.1% of potential)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in $, matching the USD data; the $875K benchmark is the same currency.",
+   "quote": "Amounts are in USD (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings and formulas (coverage = 1 / win rate, quota assigned vs target) match the numbers shown.",
+   "quote": "Needed: 2.2x = 1 \u00f7 your 46.3% win rate by count (114 of 246 closed deals won)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or file notes; bracketed tags are source labels.",
+   "quote": "Locks applied: 1 accounts (locks file and `locked` column)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Quota check, hire counts and the recommendation to fix quotas first agree; 9 + 25 = 34 moves.",
+   "quote": "Where each group stopped: Enterprise: disruption budget reached: 9 of 94 companies moved (9.6%)"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Hire counts are tied to the real quota gap, the over-3x options are flagged \"Not a plan\", and the report says to fix quotas before hiring.",
+   "quote": "Not a plan: more than 3x the current team."
+  }
+ ]
+}

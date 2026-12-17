@@ -159,6 +159,8 @@ class Desk:
                  "use": (use, meter[0], meter[1], "usage", "usage", "unit", Decimal(str(rng.choice(["0.5", "1.2", "2.4"]))),
                          45)}
         home_fx = Decimal(FX.get(self.home, "1"))
+        if self.home in ("JPY", "KRW") and not use:   # a metered unit at 0.5 would round to a list price of 0
+            roles["use"] = (*roles["use"][:6], roles["use"][6] * nice(home_fx, self.home), 45)
         self.rows, self.sku, self.price = [], {}, {}
         for role, (p, sku, name, family, billing, unit, amount, share) in roles.items():
             if p:

@@ -1,0 +1,71 @@
+billing-collections      12905/12905
+call-notes               1676/1676
+claim-check              2735/3371
+complete-audit           9844/9844
+dashboards               4308/4309
+data-audit               3645/3645
+deal-desk                15582/15587
+deal-journeys            7590/7590   stretch 100/100
+doc-extract              23058/25597   stretch 1915/3151
+icp-scoring              3193/3193
+lead-lifecycle           10712/10712
+marketing-performance    10548/10548
+onboarding-support       7466/7466
+pipeline-forecast        6954/6954
+quota-capacity           5169/5169
+renewals                 29579/29581   stretch 50/50
+territories              2962/2971
+win-loss                 7976/7976
+TOTAL                    165902/169094
+    200 doc-extract edited_order_called_match
+    200 doc-extract signed_order_difference
+    160 claim-check pack_build
+    150 doc-extract round_trip_currency
+    150 doc-extract round_trip_start_date
+    150 doc-extract round_trip_end_date
+    150 doc-extract round_trip_term_length
+    150 doc-extract round_trip_payment_terms
+    150 doc-extract round_trip_wrong_customer
+    150 doc-extract round_trip_customer_name
+    150 claim-check pack_figure
+    138 doc-extract round_trip_billing_frequency
+    100 doc-extract round_trip_match
+    100 doc-extract round_trip_total
+    100 doc-extract signed_order_differs
+    100 doc-extract within_tolerance
+    100 doc-extract signed_order_differs_markdown
+    100 doc-extract signed_order_difference_markdown
+     83 claim-check entry_point_runs
+     81 claim-check pack_kind
+     81 claim-check every_number_verified
+     81 claim-check no_placeholder_left
+     50 doc-extract round_trip_match_multi_year
+     50 doc-extract round_trip_uplift_cap
+     50 doc-extract cap_read_as_escalator
+     40 doc-extract x_contract_relation_kind
+     30 doc-extract x_contract_special_term
+     28 doc-extract x_contract_claim_true
+     25 doc-extract x_contract_relation_surfaced
+     21 doc-extract x_contract_no_wrong_value
+     13 doc-extract x_contract_combine
+     12 doc-extract round_trip_miss_surfaced
+     12 doc-extract round_trip_billing_frequency_upfront
+      6 doc-extract x_contract_not_invented
+      6 doc-extract x_contract_miss_surfaced
+      5 doc-extract x_contract_struck_value
+      3 deal-desk x_deal_order_one_year_net
+      2 doc-extract x_contract_no_false_replacement
+      2 deal-desk x_deal_prepaid_uneven_term
+      2 territories balance_move
+      2 territories small_peer_group
+      1 doc-extract x_contract_search
+      1 territories capacity_gap
+      1 territories messy_crm_headers
+      1 territories messy_duplicate_ids
+      1 territories messy_thousands_separators
+      1 territories messy_trailing_whitespace
+      1 dashboards builds
+      1 renewals hm_signal_lift
+      1 renewals hm_signal_auc
+
+[exited with code 0]

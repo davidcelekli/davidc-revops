@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rate, losses (138 deals, SEK 763,117,299), coverage (100,944,104/35,349,500=2.9x), waterfall and forecast figures recompute from pipeline_summary.json and forecast.csv.",
+   "quote": "Narrow (won / won + lost): **61%** by count (95% CI 49%-72%, n=66), 65% by value (40 won, 26 lost)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts carry SEK, matching the data currency column.",
+   "quote": "Amounts are in SEK (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The sentence says all bookings / week-3 pipeline gives 2.9x, but that division is 0.35 (39,626,362 / 114,486,048; JSON bookings_to_pipeline 0.346); 2.9x is week-3 pipeline / bookings, so the label claims a calculation the number does not follow.",
+   "quote": "All bookings of those quarters / week-3 pipeline would give 2.9x: a lower bar that only holds if as much is created and won inside the quarter again."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders in the report.",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Ranges, point estimate and gap figures agree (rep call is 55,601,360 below the model point).",
+   "quote": "The rep call is SEK 55,601,360 below the model point."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The current-quarter rep call (SEK 54,998,854) is not below closed won (SEK 54,650,153) and no rep call is below own won per the JSON, so nothing needed flagging.",
+   "quote": "| rep call | SEK 54,998,854 | - | sum of each rep's latest call for the period |"
+  }
+ ]
+}

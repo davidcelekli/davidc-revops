@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings match win_loss_summary.json and the CSVs: competitor on 15/21 losses (71%) vs 1/14 wins (7%), truth rate 7/24 = 29%, 15 of 30 large losses with no detail, 3 old cards, 4 of 14 wins without reason.",
+   "quote": "`WL-INT-1` Buyers confirmed the CRM loss reason in 7 of 24 interviewed losses (29%, 95% interval 15%-49%)"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The data is in SEK only, but WL-LRQ-5 prints a dollar figure: \"[company: GitLab, $25,000]\" next to \"25,000 SEK\"; a $ sign appears that the data does not have.",
+   "quote": "the line 25,000 [company: GitLab, $25,000]"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels follow their formulas (14/44 = 32%, 14/35 = 40%, share-of-lost 8/21 = 38%).",
+   "quote": "Won 14, lost 21, no decision 9."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report refers to other files and tool flags: \"Same rule as revops-pipeline-health-forecast\", wiki file paths as sources, and \"needs --content\".",
+   "quote": "Same rule as revops-pipeline-health-forecast."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts reconcile (30 losses = 21 lost + 9 no-decision; reason table 30; stage table 21/9); Orrimoor at 0% to 0% is correctly \"not falling\".",
+   "quote": "Stale with a falling win rate: none."
+  }
+ ]
+}
