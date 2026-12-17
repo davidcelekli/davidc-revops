@@ -1,0 +1,232 @@
+{
+  "account": "Maevale AG",
+  "account_id": "A00099",
+  "arr": [
+    {
+      "arr": 912000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "IN",
+  "currency": "INR",
+  "docs": [
+    {
+      "annuals": [
+        912000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-23",
+      "discount": 5,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 30,
+      "number": "OF-2024-0318",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 912000,
+          "end": "2026-12-31",
+          "fee": 2736000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 45600,
+          "qty": 20,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Campus plan",
+      "quote_total": 2736000,
+      "recurring": 2736000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Ines Prejei",
+        "Elin Kondgrias"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 2736000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Geiridge",
+          "what": "party"
+        }
+      ],
+      "date": "2025-12-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.docx",
+      "format": "docx",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Rafe Bontherk",
+        "Edda Dandkoum"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2026-01-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-11-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 912000,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 912000,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 912000,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      }
+    ]
+  },
+  "moved_on": 20454,
+  "n": 3,
+  "new_party": "Geiridge",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 6",
+    "Audit Rights": "Section 7",
+    "Billing and Payment": "Section 4",
+    "Definitions": "Section 1",
+    "Execution in Counterparts": "Section 8",
+    "Fees": "Section 2",
+    "Limited Warranty": "Section 16",
+    "Maintenance of Insurance": "Section 11",
+    "Notices": "Section 12",
+    "Processing of Personal Data": "Section 9",
+    "Publicity": "Section 13",
+    "Severability": "Section 14",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 15",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 912000,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "Campus plan",
+      "start": "2024-01-01"
+    }
+  ],
+  "story": "novation"
+}

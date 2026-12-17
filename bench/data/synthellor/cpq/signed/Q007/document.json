@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Draextrurn",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Shaevgrind",
+      "email": "juno.shaevgrind@draextrurn.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gale Treiga",
+      "email": "gale.treiga@synthellor.example",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "files": {
+    "document.md": "8094b86385c80d371480530d68caafd92e473ee3b4449f5d1548c6e39236d559",
+    "document.html": "d1952d270f019f7d1e3515cd98665950d67e5b97dd6a9d1d7139b633149916d2",
+    "document.pdf": "fcc68a618e1cdbc2c9c69d9bad947a3ef7501384b4a427ff14331094307d8b3e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "78d2479714430d28791dac4a1f9229bd4e7cbdeff1689032dbed7779055b9c27",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

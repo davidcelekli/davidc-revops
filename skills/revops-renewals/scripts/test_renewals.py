@@ -564,6 +564,10 @@ class Retention(Tmp):
         before = self.get(out, "cohort", "2025-Q2", "before 2025-01")
         self.assertEqual(before["nrr_pct"], 105.0)
 
+    def test_a_cohort_that_lost_everything_reads_zero_not_minus_zero(self):
+        self.assertEqual([str(v) for v in rn.ratios(300.3, 0.1, 0.2, 300.2000001)], ["0.0", "0.0"])
+        self.assertEqual(rn.pct(-0.0), "0.0%")
+
     def test_unknown_opening_is_not_assessed_never_zero(self):
         out = self.ret(BOOK + [["E", "2025-03", "", "0", "50", "0", "0"]])
         self.assertTrue(self.get(out, "quarter", "2025-Q2")["status"].startswith("not assessed"))
@@ -828,7 +832,7 @@ class DocExtract(Tmp):
         docs = rn.load_doc_extract(DOC_EXAMPLES)
         self.assertGreaterEqual(len(docs), 10)
         cal = rn.calendar(rn.merge_documents([], docs), AS_OF, rn.config())
-        nw = [r for r in cal if r["account"] == "Northwind Analytics Ltd"]
+        nw = [r for r in cal if r["account"].rstrip(".") == "Northwind Analytics Ltd"]
         self.assertEqual(len(nw), 1)   # the order form in three formats, the redline and the OCR copy: one customer
         self.assertEqual(nw[0]["notice_deadline"], "2029-01-30")   # as doc-extract's own derived notice_deadline
         self.assertIn("5 (order_form.md p.1, pattern; order_form.pdf p.2, pattern)", nw[0]["uplift_cap_pct"])
@@ -906,6 +910,34 @@ class Backtest(Tmp):
         self.assertEqual((bt["missed_churn"], bt["false_alarms"]), (12, 3))
         self.assertLess(bt["auc"], 0.5)
         self.assertNotIn("validated", json.dumps(bt))
+
+    def test_a_seat_count_with_no_stated_window_is_not_given_one_as_fact(self):
+        self.build(self.CH12, self.ST28)
+        c = write_csv(os.path.join(self.d, "c.csv"), H, [[a, "K" + a, "2026-01-01", "2027-01-15", "12", "no", "", "", "1000",
+                                                        "USD", "x"] for a in self.ST28])
+        out = os.path.join(self.d, "seats")
+        run("--contracts", c, "--signals", os.path.join(self.d, "s.csv"), "--as-of", AS_OF.isoformat(), "--out", out)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("it doesn't state a window, so each figure is taken as covering 30 days", text)
+        self.assertNotIn("; window 30 days", text)
+
+    def test_a_run_whose_score_does_not_separate_lists_a_red_account_without_calling_for_action(self):
+        for red, tier in ((lambda a, d: a in ("S00", "S01", "S02"), "watch"),                    # red stayed: no signal in it
+                          (lambda a, d: a.startswith("C") or a == "S00", "action")):              # red churned: it separates
+            self.build(self.CH12, self.ST28, red=red)
+            with open(os.path.join(self.d, "s.csv"), "a", newline="", encoding="utf-8") as fh:   # today: red on one low signal
+                csv.writer(fh).writerow(["S00", "2026-11-30", "60", "100", "0", "50", "2", "8", "0"])
+            c = write_csv(os.path.join(self.d, "c.csv"), H, [[a, "K" + a, "2026-01-01", "2027-01-15", "12", "no", "", "", "1000",
+                                                            "USD", "x"] for a in self.ST28])
+            out = os.path.join(self.d, "o_" + tier)
+            code, res = run("--contracts", c, "--arr-movements", os.path.join(self.d, "m.csv"), "--signals", os.path.join(self.d, "s.csv"),
+                    "--as-of", AS_OF.isoformat(), "--out", out)
+            self.assertEqual(code, 0, res)
+            with open(os.path.join(out, "at_risk.csv"), newline="", encoding="utf-8") as fh:
+                self.assertEqual({r["account"]: r["tier"] for r in csv.DictReader(fh)}["S00"], tier)
+            with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+                self.assertEqual("puts no account in the action list" in fh.read(), tier == "watch")
 
     def test_small_sample_is_the_verdict_with_few_churns(self):
         bt = self.bt(["C1", "C2", "C3", "C4"], ["S1", "S2", "S3"], red=lambda a, d: a.startswith("C"))
@@ -1381,6 +1413,16 @@ class AtRiskTiers(Tmp):
         self.assertEqual(risk["RED"]["band"], "Red")                          # rn_at_risk reads account + band
         order = [r["tier"] for r in rn.at_risk(cal, h, champ, cfg)]
         self.assertEqual(order, sorted(order))                                # action rows first
+        # the back-test says not to act on the bands: a band alone is listed, not in the action list
+        calm = {k: {**v, "signals": {s: 100.0 for s in v["signals"]}} for k, v in h.items()}
+        loose = {r["account"]: r["tier"] for r in rn.at_risk(cal, calm, champ, cfg, trust_bands=False)}
+        self.assertEqual(loose, {"RED": "watch", "YEL": "watch", "LEFT": "action", "GRN": "watch", "NOSIG": "watch"})
+        weak = {k: {**v, "signals": {"usage": 10.0}} if v["band"] == "Red" else v for k, v in calm.items()}
+        weak["YEL"] = {**calm["YEL"], "signals": {"usage": 10.0}}            # quiet champion + a weak signal: two kinds
+        loose = {r["account"]: r["tier"] for r in rn.at_risk(cal, weak, champ, cfg, trust_bands=False)}
+        self.assertEqual((loose["RED"], loose["YEL"]), ("watch", "action"))
+        weak["RED"] = {**calm["RED"], "signals": {"usage": 10.0, "late_payment": 10.0}}     # two low signals: evidence, not the band
+        self.assertEqual({r["account"]: r["tier"] for r in rn.at_risk(cal, weak, champ, cfg, trust_bands=False)}["RED"], "action")
         self.assertIn("tier", rn.AT_RISK_COLS)
         self.assertEqual(rn.AT_RISK_COLS[:13], ["account", "health_score", "band", "coverage", "reasons", "renewal_date",
                                                 "days_to_renewal", "bucket", "owner", "annual_value", "currency",
@@ -1399,6 +1441,16 @@ class AtRiskTiers(Tmp):
         self.assertEqual((risk["Q"]["tier"], risk["P"]["tier"]), ("action", "watch"))   # champion's own 40 isn't extra
         self.assertIn("weak signal: late_payment 10", risk["Q"]["reasons"])
         self.assertNotIn("weak signal", risk["P"]["reasons"])
+
+    def test_the_part_of_an_account_that_renews_first_is_shown_beside_its_total(self):
+        cal = self.contracts(H, [["K", "C1", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"],
+                                 ["K", "C2", "2026-01-01", "2027-12-15", "24", "no", "", "", "9000", "USD", "x"],
+                                 ["L", "C3", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]])
+        champ = {"by_account": {k.lower(): {"account": k, "left": [], "inactive": ["x, 90 days"], "active": []} for k in "KL"}}
+        risk = {r["account"]: r for r in rn.at_risk(cal, {}, champ, rn.config())}
+        self.assertEqual((risk["K"]["annual_value"], risk["K"]["renewing_then"]), (10000, 1000))
+        self.assertEqual(rn.risk_value(risk["K"]), "$10,000 ($1,000 renews then)")
+        self.assertEqual(rn.risk_value(risk["L"]), "$1,000")
 
     def test_two_signals_on_a_green_account_need_action(self):
         cal = self.contracts(H, [["TWO", "C1", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]])
@@ -1431,6 +1483,30 @@ class WeightsStated(Tmp):
         text = self.report_text(rn.config({"health_weights": w}))
         self.assertIn("sum to 100", text)
         self.assertNotIn("sum to 120", text)
+
+    def test_cohort_table_says_its_rates_run_since_the_start(self):
+        ret = Retention.ret(self, BOOK)
+        text = "\n".join(rn.report(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []},
+                                   [], None, {}, {"status": "not tested on your data: x"}, ret, [], [], [], rn.config()))
+        head = next(x for x in text.splitlines() if x.startswith("| Cohort"))
+        for word in ("ARR at start", "NRR since start", "GRR since start", "Logos lost since start"):
+            self.assertIn(word, head)
+        self.assertIn("not over one quarter like the table above", text)
+
+    def test_a_failed_back_test_is_named_above_the_action_list(self):
+        row = {"account": "A", "health_score": "", "band": "Yellow", "reasons": "x", "renewal_date": "2027-01-15",
+               "bucket": "", "notice_window": "", "annual_value": 3000.0, "renewing_then": 1000.0, "currency": "USD", "owner": "",
+               "coverage": "", "days_to_renewal": 45, "signals": "", "signals_date": ""}
+        rows = [{**row, "tier": "action"}, {**row, "account": "B", "tier": "watch"}]
+        args = (AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, rows, {}, {})
+        tail = ({"rows": [], "notes": [], "months": []}, [], [], [], rn.config())
+        no = "\n".join(rn.report(*args, {"status": "tested: does not separate", "verdict": "does not separate"}, *tail))
+        self.assertIn("a red or yellow band alone puts no account in the action list", no)
+        self.assertNotIn("those that are red or yellow", no)
+        self.assertIn("$3,000 ($1,000 renews then)", no)                     # all contracts, and what renews on that date
+        yes = "\n".join(rn.report(*args, {"status": "tested: separates", "verdict": "separates"}, *tail))
+        self.assertIn("those that are red or yellow", yes)
+        self.assertNotIn("puts no account in the action list", yes)
 
     def test_summary_carries_the_sum(self):
         s = rn.build_summary(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, [], None,
@@ -1590,6 +1666,238 @@ class JudgeFindings(Tmp):
         text, _ = self.run_cli([r + [""] for r in URGENT[:2]], "--arr-movements", mv)
         self.assertNotIn("revops-", text)
         self.assertIn("bridge_nrr_pct / bridge_grr_pct", section(text, "## Retention"))
+
+
+class OpportunityTypes(unittest.TestCase):
+    def test_hubspot_stored_values_read_like_their_labels(self):
+        self.assertEqual([rn.opp_kind(x) for x in ("newbusiness", "existingbusiness", "Existing Business", "renewal",
+                                                   "Existing business renewal", "Other")],
+                         ["new", "expansion", "expansion", "renewal", "renewal", ""])
+
+
+class FiscalQuarters(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, True)
+
+    def ret(self, fs, months=("2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04")):
+        rows = [["Oak", m, "100" if i == 0 else "", "10" if m == "2026-03" else "", "", ""] for i, m in enumerate(months)]
+        p = write_csv(os.path.join(self.d, "m.csv"), ["account", "month", "new", "expansion", "contraction", "churn"], rows)
+        return rn.retention(rn.load_movements(p)[0], rn.config({"fiscal_year_start_month": fs}))
+
+    def test_a_february_year_start_moves_the_quarters(self):
+        rows = {r["period"]: r for r in self.ret(2)["rows"] if r["grain"] == "quarter"}
+        self.assertEqual(sorted(rows), ["FY2026-Q4", "FY2027-Q1"])   # Nov-Jan, Feb-Apr
+        self.assertEqual((rows["FY2027-Q1"]["start"], rows["FY2027-Q1"]["nrr_pct"]), (100.0, 110.0))
+        cohort = [r for r in self.ret(2)["rows"] if r["grain"] == "cohort"]
+        self.assertEqual([(r["cohort"], r["period"]) for r in cohort], [("FY2026-Q4", "FY2027-Q1")])
+
+    def test_calendar_quarters_stay_the_default(self):
+        self.assertEqual([r["period"] for r in self.ret(1)["rows"] if r["grain"] == "quarter"], ["2026-Q1"])
+
+    def test_a_bad_month_is_refused(self):
+        for bad in (0, 13, True, "2"):
+            self.assertIn("fiscal_year_start_month", rn.check_config(rn.config({"fiscal_year_start_month": bad})))
+
+
+class CustomerChecks(Tmp):
+    CON = ["account", "contract_id", "start", "renewal_date", "annual_value", "currency", "owner"]
+
+    def go(self, files, cons=None, cfg=None):
+        cons = cons or [["Oak", "C1", "2025-03-01", "2027-03-01", "1000", "USD", "Ana"],
+                        ["Elm", "C2", "2025-02-01", "2027-02-01", "1000", "USD", "Bo"],
+                        ["Fir", "C3", "2026-11-01", "2027-11-01", "1000", "USD", "Cy"]]   # a month old
+        args = ["--contracts", write_csv(os.path.join(self.d, "contracts.csv"), self.CON, cons), "--as-of", "2026-12-01",
+                "--out", os.path.join(self.d, "o")]
+        for flag, rows in files.items():
+            args += [f"--{flag}", write_csv(os.path.join(self.d, f"{flag}.csv"), rows[0], rows[1:])]
+        if cfg:
+            with open(os.path.join(self.d, "c.json"), "w") as fh:
+                json.dump(cfg, fh)
+            args += ["--config", os.path.join(self.d, "c.json")]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(rn.main(args), 0, buf.getvalue())
+        with open(os.path.join(self.d, "o", "renewals_summary.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def rows(self, name):
+        with open(os.path.join(self.d, "o", name), newline="", encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+
+    AD = ["account", "date", "unit", "item", "bought", "active", "activity", "environment"]
+
+    def test_depth_by_unit_with_the_exclusions(self):
+        s = self.go({"adoption": [self.AD,
+            ["Oak", "2026-08-20", "seats", "", "40", "30", "", ""], ["Oak", "2026-11-20", "seats", "", "40", "10", "", ""],
+            ["Elm", "2026-11-20", "seats", "", "20", "26", "", ""],      # more in use than bought counts as all of them
+            ["Fir", "2026-11-20", "seats", "", "50", "1", "", ""],       # still onboarding
+            ["Oak", "2026-11-20", "products", "Core", "1", "", "12", ""], ["Oak", "2026-11-20", "products", "Maps", "1", "", "0", ""],
+            ["Oak", "2026-11-20", "api keys", "billing", "1", "1", "", ""],
+            ["Oak", "2026-11-20", "api keys", "billing", "1", "1", "", "sandbox"]]})["adoption_depth"]
+        self.assertEqual((s["by_unit"]["seats"]["bought"], s["by_unit"]["seats"]["active"], s["by_unit"]["seats"]["depth_pct"]),
+                         (60, 30, 50.0))
+        self.assertEqual(s["by_unit"]["products"]["depth_pct"], 50.0)
+        self.assertEqual(s["by_unit"]["api keys"]["bought"], 1)
+        self.assertEqual((s["left_out"]["onboarding"], s["left_out"]["test_or_sandbox_rows"]), (1, 1))
+        oak = next(r for r in self.rows("adoption_depth.csv") if r["account"] == "Oak" and r["unit"] == "seats")
+        self.assertEqual((oak["depth_pct"], oak["previous_depth_pct"], oak["change_points"]), ("25.0", "75.0", "-50.0"))
+
+    def test_old_or_missing_figures_are_not_assessed(self):
+        s = self.go({"adoption": [self.AD, ["Oak", "2026-09-01", "seats", "", "40", "10", "", ""],
+                                  ["Elm", "2026-11-20", "seats", "", "20", "", "", ""]]})["adoption_depth"]
+        self.assertTrue(s["status"].startswith("not assessed"))
+        self.assertIsNone(s["by_unit"]["seats"]["depth_pct"])
+        self.assertIn("needs --adoption", self.go({})["adoption_depth"]["status"])
+
+    def test_seats_in_the_signals_file_are_used_without_an_adoption_file(self):
+        s = self.go({"signals": [["account", "date", "seats_used", "seats_purchased"], ["Oak", "2026-11-20", "15", "20"]]})
+        self.assertEqual(s["adoption_depth"]["by_unit"]["seats"]["depth_pct"], 75.0)
+
+    ACT = ["account", "date", "type", "status"]
+
+    def test_accounts_without_a_meeting(self):
+        s = self.go({"activity": [self.ACT, ["Oak", "2026-06-01", "Meeting", "Held"], ["Oak", "2026-11-25", "Email", ""],
+                                  ["Oak", "2026-11-26", "Call", "No-show"], ["Elm", "2026-09-20", "Zoom call", ""]]})
+        c = s["contact_only_at_renewal"]
+        self.assertEqual((c["accounts"], c["new_customers_left_out"]), (2, 1))
+        self.assertEqual((c["no_meeting_90_days"]["x"], c["no_meeting_60_days"]["x"]), (1, 2))   # Oak 183 days, Elm 72
+        self.assertEqual(c["accounts_without_contact"], ["Oak"])
+
+    def test_a_contract_with_no_renewal_date_is_still_checked(self):
+        s = self.go({"activity": [self.ACT, ["Oak", "2026-06-01", "Meeting", ""]], "adoption": [self.AD, ["Oak", "2026-11-20", "seats", "", "4", "2", "", ""]]},
+                    cons=[["Oak", "C1", "2025-03-01", "", "1000", "USD", "Ana"]])
+        self.assertEqual(s["contact_only_at_renewal"]["no_meeting_90_days"]["x"], 1)
+        self.assertEqual((self.rows("contact_gaps.csv")[0]["days_to_renewal"], self.rows("adoption_depth.csv")[0]["renewal_date"]), ("", ""))
+
+    def test_a_recent_meeting_stays_quiet_and_a_short_log_is_not_judged(self):
+        base = [self.ACT, ["Oak", "2026-06-01", "Email", ""]]
+        c = self.go({"activity": base + [["Oak", "2026-11-01", "QBR", ""], ["Elm", "2026-10-15", "Check-in", "Held"]]})
+        self.assertEqual(c["contact_only_at_renewal"]["no_meeting_60_days"]["x"], 0)
+        c = self.go({"activity": [self.ACT, ["Oak", "2026-11-01", "Meeting", "Held"]]})["contact_only_at_renewal"]
+        self.assertIn("starts on 2026-11-01", c["status"])
+
+    OPP = ["opportunity_id", "account", "type", "stage", "close_date", "churn_reason", "avoidable"]
+
+    def test_lost_renewals_without_a_usable_reason(self):
+        o = lambda i, reason, stage="Closed Lost", kind="Renewal", day="2026-05-01", flag="": [  # noqa: E731
+            f"O{i}", "Oak", kind, stage, day, reason, flag]
+        c = self.go({"opportunities": [self.OPP, o(1, ""), o(2, "Other"), o(3, "Champion left", flag="avoidable"),
+                                       o(4, "Other vendor chosen"), o(5, "", kind="New business"), o(6, "", stage="Closed Won"),
+                                       o(7, "", day="2025-11-30"), o(8, "", stage="Negotiation")]})["churn_not_classified"]
+        self.assertEqual((c["lost_renewals"], c["reason_blank"], c["reason_catch_all"], c["not_classified"]["pct"]), (4, 1, 1, 50.0))
+        self.assertEqual(c["with_avoidable_flag"]["x"], 1)
+        self.assertIn("not assessed", c["with_explanation"])
+        self.assertEqual(c["open_past_close_date"], 1)
+
+    def test_no_reason_column_is_not_assessed_not_all_blank(self):
+        c = self.go({"opportunities": [self.OPP[:5], ["O1", "Oak", "Renewal", "Closed Lost", "2026-05-01"]]})["churn_not_classified"]
+        self.assertIn("not assessed: needs a churn or loss reason column", c["status"])
+        self.assertNotIn("not_classified", c)
+
+
+class OutcomeWords(Tmp):
+    CON, AD, ACT, OPP = CustomerChecks.CON, CustomerChecks.AD, CustomerChecks.ACT, CustomerChecks.OPP
+    go, rows = CustomerChecks.go, CustomerChecks.rows
+
+    def test_a_renewals_outcome_is_read_with_the_negatives_first(self):
+        lost = ("Non-Renewed", "Did not renew", "Closed - Not Won", "Won't renew", "Unrenewed", "Declined", "Not renewing", "Churned",
+                "Cancelled", "Lost - non-renewal", "Closed Lost")
+        won = ("Renewed", "Closed Renewed", "Signed", "Completed", "Closed Won", "Renewal won", "Booked")
+        still = ("Negotiation", "Not yet renewed", "To be renewed", "Renewal", "Contract not signed", "At risk of churn",
+                 "Renewal expected", "", "Pending signed contract")
+        for want, words in (("lost", lost), ("won", won), ("", still)):
+            for w in words:
+                with self.subTest(w=w):
+                    self.assertEqual(rn.renewal_outcome(w), want)
+
+    def test_won_and_only_waiting_for_the_order_is_won(self):
+        for x, want in (("Closed Won - awaiting PO", "won"), ("Won - pending invoice", "won"), ("Renewed - pending signature", ""),
+                        ("Pending - won verbally", ""), ("Awaiting PO", "")):
+            self.assertEqual(rn.renewal_outcome(x), want, x)
+
+    def test_a_renewal_lost_in_other_words_is_counted_and_a_won_one_is_not_open(self):
+        stages = ["Non-Renewed", "Did not renew", "Closed - Not Won", "Renewed", "Signed", "Waiting on legal"]
+        c = self.go({"opportunities": [self.OPP] + [[f"O{i}", "Oak", "Renewal", x, "2026-05-01", "", ""]
+                                                    for i, x in enumerate(stages)]})["churn_not_classified"]
+        self.assertEqual((c["lost_renewals"], c["open_past_close_date"], c["stages_read_as_open"]),
+                         (3, 1, {"Waiting on legal": 1}))
+
+    def test_a_contract_status_in_other_negated_words_has_ended(self):
+        cons = [["Oak", "C1", "2025-03-01", "2027-03-01", "1000", "USD", "Ana", s] for s in
+                ("Not renewed", "Did not renew", "Non-renewal", "Non-cancellable", "Active")]
+        cons = [[r[0] + str(i), f"C{i}"] + r[2:] for i, r in enumerate(cons)]
+        got = self.by_id(self.contracts(self.CON + ["status"], cons))
+        self.assertEqual([got[f"C{i}"]["status"].startswith("ended") for i in range(5)], [True, True, True, False, False])
+
+    def test_a_category_of_other_is_a_catch_all_whatever_follows(self):
+        reasons = ["Other - see notes", "Other: see call", "Misc (see file)", "Other vendor chosen", "Another tool", "Unknown pricing terms"]
+        self.go({"opportunities": [self.OPP] + [[f"O{i}", "Oak", "Renewal", "Closed Lost", "2026-05-01", x, ""]
+                                                for i, x in enumerate(reasons)]})
+        got = {r["reason"]: r["reason_status"] for r in self.rows("churn_reasons.csv")}
+        self.assertEqual([got[x] for x in reasons], ["catch-all"] * 3 + ["classified"] * 3)
+
+
+class Joins(Tmp):
+    CON, AD, ACT, OPP = CustomerChecks.CON, CustomerChecks.AD, CustomerChecks.ACT, CustomerChecks.OPP
+    go, rows = CustomerChecks.go, CustomerChecks.rows
+
+    def test_a_call_nobody_answered_is_no_contact_and_a_video_call_is(self):
+        early = ["Oak", "2026-06-01", "Meeting", "Held"]
+        for kind, status, quiet in (("Call", "No answer", 1), ("Call", "Left voicemail", 1), ("Meeting", "Not held", 1),
+                                    ("Meeting", "Did not attend", 1), ("Call", "Declined", 1), ("Call", "Not Started", 1), ("Call", "In Progress", 1),
+                                    ("Call", "Waiting on someone else", 1), ("Call", "Deferred", 1), ("Call", "Open", 1), ("Call", "Completed - follow up open", 0), ("Teams message", "", 1), ("Call - no answer", "", 1),
+                                    ("Zoom", "", 0), ("Google Meet", "Completed", 0), ("1:1", "Held", 0), ("Event", "Attended", 0),
+                                    ("Sync", "", 0), ("Call", "Completed (rescheduled from 3 Nov)", 0), ("Call", "Connected", 0)):
+            with self.subTest(kind=kind, status=status):
+                c = self.go({"activity": [self.ACT, early, ["Elm", "2026-11-01", "QBR", "Held"], ["Oak", "2026-11-10", kind, status]]})
+                self.assertEqual(c["contact_only_at_renewal"]["no_meeting_60_days"]["x"], quiet)
+
+    def test_activity_types_not_read_as_a_meeting_are_listed(self):
+        c = self.go({"activity": [self.ACT, ["Oak", "2026-06-01", "Meeting", "Held"], ["Oak", "2026-11-10", "Termin", ""]]})
+        self.assertEqual(c["contact_only_at_renewal"]["types_not_counted"], {"Termin": 1})
+        with open(os.path.join(self.d, "o", "report.md"), encoding="utf-8") as fh:
+            self.assertIn("not read as a meeting: Termin (1)", fh.read())
+
+    def test_statuses_not_known_are_listed(self):
+        c = self.go({"activity": [self.ACT, ["Oak", "2026-06-01", "Meeting", "Held"], ["Oak", "2026-11-10", "Call", "Erledigt"],
+                                  ["Elm", "2026-11-01", "Call", ""]]})
+        self.assertEqual(c["contact_only_at_renewal"]["statuses_not_known"], {"Erledigt": 1})
+        with open(os.path.join(self.d, "o", "report.md"), encoding="utf-8") as fh:
+            self.assertIn("Statuses not known, counted as held: Erledigt (1)", fh.read())
+
+    def test_files_that_match_no_customer_are_not_assessed(self):
+        s = self.go({"activity": [self.ACT, ["0018a", "2026-06-01", "Meeting", ""], ["0018b", "2026-11-01", "Meeting", ""]],
+                     "adoption": [self.AD, ["0018a", "2026-11-20", "seats", "", "40", "30", "", ""]]})
+        self.assertIn("no account in the activity file matches", s["contact_only_at_renewal"]["status"])
+        self.assertIn("no account in the file matches", s["adoption_depth"]["status"])
+        # near miss: one match is enough, and the matched share is given
+        s = self.go({"activity": [self.ACT, ["0018a", "2026-06-01", "Meeting", ""], ["Oak", "2026-11-01", "Meeting", ""]]})
+        c = s["contact_only_at_renewal"]
+        self.assertEqual((c["activity_rows_matched"]["x"], c["activity_rows_matched"]["n"], c["accounts"]), (1, 2, 2))
+
+    def test_renewal_opportunities_that_join_nothing_do_not_make_every_renewal_missing(self):
+        head = ["opportunity_id", "account", "type", "stage", "close_date", "created_date"]
+        row = lambda a: ["O1", a, "Renewal", "Open", "2027-02-01", "2026-08-01"]  # noqa: E731
+        cons = [["Oak", "C1", "2025-03-01", "2027-01-15", "1000", "USD", "Ana"], ["Elm", "C2", "2025-02-01", "2027-02-01", "1000", "USD", "Bo"]]
+        self.go({"opportunities": [head, row("0018a")]}, cons=cons)
+        self.assertEqual({r["flag"] for r in self.rows("renewal_opportunities.csv")},
+                         {"not assessed: no renewal opportunity names a contract or account in the contracts file"})
+        self.go({"opportunities": [head, row("Elm")]}, cons=cons)
+        self.assertEqual([r["flag"] for r in self.rows("renewal_opportunities.csv")], ["No renewal opportunity", "On time"])
+
+
+class OldAccounts(Tmp):
+    CON, AD, ACT, OPP = CustomerChecks.CON, CustomerChecks.AD, CustomerChecks.ACT, CustomerChecks.OPP
+    go, rows = CustomerChecks.go, CustomerChecks.rows
+
+    def test_an_upsell_booked_as_new_does_not_hide_an_old_red_account(self):
+        bad = ["2026-11-20", "20", "100", "10", "50", "5", "3", "45"]
+        moves = [["account", "month", "new", "expansion", "contraction", "churn"], ["Oak", "2026-11", "500", "", "", ""],
+                 ["Fir", "2026-11", "1000", "", "", ""]]
+        self.go({"signals": [SH, ["Oak"] + bad, ["Fir"] + bad], "arr-movements": moves},
+                cons=[["Oak", "C1", "2023-01-01", "2027-01-01", "1000", "USD", "Ana"], ["Fir", "C3", "2026-11-01", "2027-11-01", "1000", "USD", "Cy"]])
+        self.assertEqual([r["account"] for r in self.rows("at_risk.csv")], ["Oak"])    # Fir really is new
 
 
 if __name__ == "__main__":

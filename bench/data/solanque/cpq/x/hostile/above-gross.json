@@ -1,0 +1,55 @@
+{
+ "name": "Order form: Tryltwound SA",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Tryltwound SA",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40802",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Dov Jeithfoun",
+  "billing_email": "ap@tryltwound.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Solanque",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SOLA-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tryltwound SA only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Solanque",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dov Jeithfoun",
+   "email": "dov.jeithfoun@tryltwound.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Odo Biàxstir",
+   "email": "odo.biaxstir@solanque.example",
+   "title": "Installer Channel Manager"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "SLN-LEASE-PANEL",
+   "quantity": "20",
+   "total": "999999999"
+  }
+ ]
+}

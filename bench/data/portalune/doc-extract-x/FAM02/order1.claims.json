@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further thousand events costing $1.40.",
+      "value": "1.40"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: $36,960.00",
+      "value": "36960.00"
+    },
+    {
+      "field": "discount",
+      "id": "true-5",
+      "page": 1,
+      "quote": "We have taken 30% off our normal prices for you.",
+      "value": 30
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-6",
+      "page": 1,
+      "quote": "At the beginning of every new contract year it is raised by 7 per cent, measured against the remuneration of the year just ended, without the need for a declaration by the Provider or the consent of the Customer.",
+      "value": 7
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further thousand events costing $1.40.",
+      "value": "2.40"
+    },
+    {
+      "field": "overage_rate",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further thousand events costing $8.40.",
+      "value": "1.40"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cuwell SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Burquia",
+      "email": "amos.burquia@cuwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Valtru",
+      "email": "vale.valtru@mainfrost.example",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5c6afc43c977314e3228887209fda2f6335def128826846c104a958645a672f0",
+    "document.html": "5f8118e00e789ee662c3a89db0413a424d1580a2ed6a2b9c7e62a010bdab6ec2",
+    "document.pdf": "3885349185de05eef0109b9c4aa27646d863fd6ce4717951c0487ee8c6d8c03d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ad3fc8aa367180608092726f196875ec82f30c48a627f9257701dad11adb8217",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

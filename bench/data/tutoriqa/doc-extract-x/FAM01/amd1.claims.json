@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Shouthaem",
+      "value": "Shouthaem"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Renewal price increase cap: 2% over the fees for the preceding term.",
+      "value": 2
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "It ends on 31 March 2028 without any declaration being necessary, the 48-month period having been calculated from 1 April 2024 irrespective of the date on which the last party signs.",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "It ends on 31 March 2028 without any declaration being necessary, the 48-month period having been calculated from 1 April 2024 irrespective of the date on which the last party signs.",
+      "value": "2028-03-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Shouthaem",
+      "value": "Shouthaem Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Renewal price increase cap: 2% over the fees for the preceding term.",
+      "value": 3
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "It ends on 31 March 2028 without any declaration being necessary, the 48-month period having been calculated from 1 April 2024 irrespective of the date on which the last party signs.",
+      "value": "2028-03-31"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Renewal price increase cap: 9% over the fees for the preceding term.",
+      "value": 2
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

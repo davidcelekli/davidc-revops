@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "An invoice is payable when 120 days have elapsed since the invoice date, and not earlier.",
+      "value": "Net 120"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-2",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 25% of the credits that came with the year just finished.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Non-renewal notice: 30 days prior to expiry, in writing, by either party",
+      "value": "30 days"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signature Date: 09/03/2025",
+      "value": "2025-03-09"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Consumption in excess of the contracted allowance shall be charged, in addition to the subscription fee, at the rate of EUR 1.40 per thousand events so consumed.",
+      "value": "1.40"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Subscription End Date: 31/03/2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "An invoice is payable when 120 days have elapsed since the invoice date, and not earlier.",
+      "value": "Net 75"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 25% of the credits that came with the year just finished.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "An invoice is payable when 127 days have elapsed since the invoice date, and not earlier.",
+      "value": "Net 120"
+    }
+  ]
+}

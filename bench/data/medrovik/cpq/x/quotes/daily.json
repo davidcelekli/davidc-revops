@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Soumwell AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 18,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Soumwell AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40654",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Rook Fiasdriand",
+  "billing_email": "ap@soumwell.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Soumwell AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rook Fiasdriand",
+   "email": "rook.fiasdriand@soumwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "20",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-06-21",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "45",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+   ]
+  }
+ ]
+}

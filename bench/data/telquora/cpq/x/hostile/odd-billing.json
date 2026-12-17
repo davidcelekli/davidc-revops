@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Giarnridge GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Giarnridge GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40802",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Lene Matryn",
+  "billing_email": "ap@giarnridge.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Giarnridge GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Lene Matryn",
+   "email": "lene.matryn@giarnridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TLQ-NETWO-ACCES-PLAN"
+  },
+  {
+   "quantity": "20",
+   "sku": "TLQ-ACTIV-DEVIC"
+  }
+ ],
+ "billing": {
+  "frequency": "fortnightly"
+ }
+}

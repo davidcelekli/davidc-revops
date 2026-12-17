@@ -1,0 +1,35 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Fugaess,FAM01-order-P1,2024-03-01,2024-04-15,2024-03-01,2024-05-31,2025,EUR,invoice,recurring,paid,2024-04-15,Noor Drythes
+B-FAM01-order-P1-002,Fugaess,FAM01-order-P1,2024-06-01,2024-07-16,2024-06-01,2024-08-31,2025,EUR,invoice,recurring,paid,2024-07-16,Noor Drythes
+B-FAM01-order-P2-001,Fugaess,FAM01-order-P2,2024-09-01,2024-10-16,2024-09-01,2024-11-30,2700,EUR,invoice,recurring,paid,2024-10-16,Noor Drythes
+B-FAM01-order-P2-002,Fugaess,FAM01-order-P2,2024-12-01,2025-01-15,2024-12-01,2025-02-28,2700,EUR,invoice,recurring,paid,2025-01-15,Noor Drythes
+B-FAM01-order-P2-003,Fugaess,FAM01-order-P2,2025-03-01,2025-04-15,2025-03-01,2025-05-31,2700,EUR,invoice,recurring,paid,2025-04-15,Noor Drythes
+B-FAM01-order-P2-004,Fugaess,FAM01-order-P2,2025-06-01,2025-07-16,2025-06-01,2025-08-31,2700,EUR,invoice,recurring,paid,2025-07-16,Noor Drythes
+B-FAM01-order-P4-001,Fugaess,FAM01-order-P4,2025-09-01,2025-10-16,2025-09-01,2025-11-30,675,EUR,invoice,recurring,paid,2025-10-16,Noor Drythes
+B-FAM01-order-P4-002,Fugaess,FAM01-order-P4,2025-12-01,2026-01-15,2025-12-01,2026-02-28,675,EUR,invoice,recurring,paid,2026-01-15,Noor Drythes
+B-FAM01-order-P4-003,Fugaess,FAM01-order-P4,2026-03-01,2026-04-15,2026-03-01,2026-05-31,675,EUR,invoice,recurring,paid,2026-04-15,Noor Drythes
+B-FAM01-order-P4-004,Fugaess,FAM01-order-P4,2026-06-01,2026-07-16,2026-06-01,2026-08-31,675,EUR,invoice,recurring,paid,2026-07-16,Noor Drythes
+B-FAM01-order-P5-001,Fugaess,FAM01-order-P5,2026-09-01,2026-10-16,2026-09-01,2026-11-30,4050,EUR,invoice,recurring,paid,2026-10-16,Noor Drythes
+B-FAM02-order1-P1-001,Neby,FAM02-order1-P1,2023-09-01,2023-11-30,2023-09-01,2023-11-30,2700,USD,invoice,recurring,paid,2023-11-30,Noor Drythes
+B-FAM02-order1-P1-002,Neby,FAM02-order1-P1,2023-12-01,2024-02-29,2023-12-01,2024-02-29,2700,USD,invoice,recurring,paid,2024-02-29,Noor Drythes
+B-FAM02-order1-P1-003,Neby,FAM02-order1-P1,2024-03-01,2024-05-30,2024-03-01,2024-05-31,2700,USD,invoice,recurring,paid,2024-05-30,Noor Drythes
+B-FAM02-order2-P1-001,Neby,FAM02-order2-P1,2024-06-01,2024-08-30,2024-06-01,2024-08-31,4860,USD,invoice,recurring,paid,2024-08-30,Noor Drythes
+B-FAM02-order2-P1-002,Neby,FAM02-order2-P1,2024-09-01,2024-11-30,2024-09-01,2024-11-30,4860,USD,invoice,recurring,paid,2024-11-30,Noor Drythes
+B-FAM02-order2-P1-003,Neby,FAM02-order2-P1,2024-12-01,2025-03-01,2024-12-01,2025-02-28,4860,USD,invoice,recurring,paid,2025-03-01,Noor Drythes
+B-FAM02-order2-P1-004,Neby,FAM02-order2-P1,2025-03-01,2025-05-30,2025-03-01,2025-05-31,4860,USD,invoice,recurring,paid,2025-05-30,Noor Drythes
+B-FAM02-order2-P2-001,Neby,FAM02-order2-P2,2025-06-01,2025-08-30,2025-06-01,2025-08-31,4860,USD,invoice,recurring,paid,2025-08-30,Noor Drythes
+B-FAM02-order2-P2-002,Neby,FAM02-order2-P2,2025-09-01,2025-11-30,2025-09-01,2025-11-30,4860,USD,invoice,recurring,paid,2025-11-30,Noor Drythes
+B-FAM02-order2-P2-003,Neby,FAM02-order2-P2,2025-12-01,2026-03-01,2025-12-01,2026-02-28,4860,USD,invoice,recurring,paid,2026-03-01,Noor Drythes
+B-FAM02-order2-P2-004,Neby,FAM02-order2-P2,2026-03-01,2026-05-30,2026-03-01,2026-05-31,4860,USD,invoice,recurring,paid,2026-05-30,Noor Drythes
+B-FAM02-order2-P3-001,Neby,FAM02-order2-P3,2026-06-01,2026-08-30,2026-06-01,2026-08-31,12960,USD,invoice,recurring,paid,2026-08-30,Noor Drythes
+B-FAM02-order2-P3-002,Neby,FAM02-order2-P3,2026-09-01,2026-11-30,2026-09-01,2026-11-30,12960,USD,invoice,recurring,open,,Noor Drythes
+B-FAM03-order-P1-001,Haendke,FAM03-order-P1,2024-11-01,2025-03-01,2024-11-01,2025-04-30,3360,SGD,invoice,recurring,paid,2025-03-01,Noor Drythes
+B-FAM03-order-P1-002,Haendke,FAM03-order-P1,2025-05-01,2025-08-29,2025-05-01,2025-10-31,3360,SGD,invoice,recurring,paid,2025-08-29,Noor Drythes
+B-FAM03-order-P2-001,Haendke,FAM03-order-P2,2025-11-01,2026-03-01,2025-11-01,2026-04-30,3360,SGD,invoice,recurring,paid,2026-03-01,Noor Drythes
+B-FAM03-order-P2-002,Haendke,FAM03-order-P2,2026-05-01,2026-08-29,2026-05-01,2026-10-31,3360,SGD,invoice,recurring,paid,2026-08-29,Noor Drythes
+B-FAM03-order-P2-003,Haendke,FAM03-order-P2,2026-11-01,2027-03-01,2026-11-01,2027-04-30,3360,SGD,invoice,recurring,open,,Noor Drythes
+B-FAM04-order1-P1-001,Ferkfield Pty Ltd,FAM04-order1-P1,2024-02-01,2024-05-01,2024-02-01,2024-07-31,3000,USD,invoice,recurring,paid,2024-05-01,Noor Drythes
+B-FAM04-order1-P1-002,Ferkfield Pty Ltd,FAM04-order1-P1,2024-08-01,2024-10-30,2024-08-01,2025-01-31,3000,USD,invoice,recurring,paid,2024-10-30,Noor Drythes
+B-FAM04-order1-P2-001,Ferkfield Pty Ltd,FAM04-order1-P2,2025-02-01,2025-05-02,2025-02-01,2025-07-31,3000,USD,invoice,recurring,paid,2025-05-02,Noor Drythes
+B-FAM04-order1-P2-002,Ferkfield Pty Ltd,FAM04-order1-P2,2025-08-01,2025-10-30,2025-08-01,2026-01-31,3000,USD,invoice,recurring,paid,2025-10-30,Noor Drythes
+B-FAM04-renewal-P1-001,Ferkfield Pty Ltd,FAM04-renewal-P1,2026-02-01,2026-03-03,2026-02-01,2027-01-31,10080,USD,invoice,recurring,paid,2026-03-03,Noor Drythes

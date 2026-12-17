@@ -5,6 +5,7 @@ Seat volume,volume_tier,SEAT,,10,true,,,"{""mode"":""volume"",""tiers"":[{""from
 Autumn promotion,term_discount,,platform,5,true,2025-09-01,2025-11-30,"{""min_months"":12,""discount_percent"":""15""}"
 Add-on discount limit,discount_limit,,addons,0,true,,,"{""max_percent"":""15""}"
 Core to Pro upgrade,upgrade,,,0,true,,,"{""from_sku"":""PLAT-CORE"",""to_sku"":""PLAT-PRO"",""credit_percent"":""100""}"
+Legal wording,legal_wording,,,0,true,,,"{""approver"":[""General Counsel"",""Legal Counsel""]}"
 Partner add-on bundle,bundle,,,0,true,,,"{""skus"":[""SSO"",""PARTNER-AUDIT""],""discount_percent"":""8"",""includes"":[]}"
 Platform with premium support,bundle,,,0,true,,,"{""skus"":[""PLAT-CORE"",""SUP-PREM""],""discount_percent"":""10"",""includes"":[{""sku"":""ONBOARD"",""quantity"":""1""}]}"
 Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"":""20""}"

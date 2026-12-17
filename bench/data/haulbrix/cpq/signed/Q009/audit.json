@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HAUL-Q009",
+      "quote_sha256": "b7d78cd8e39be7d9d1fbd23f49e4fdaf7032a0b352e9c068a4aa00512b637faf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yuki Nadyth",
+          "email": "yuki.nadyth@gymere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Drernfylt",
+          "email": "sian.drernfylt@haulbrix.example"
+        }
+      ],
+      "document_sha256": "933c77cefee511b89969e5a5d1b9a0f33d48116ee06447e8b7b24d53b28746fd",
+      "manifest_sha256": "c4451a89bd1ff74b9a477f78bb452f982ca108ca1fda5023837e663f196b03bb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9de7c56ae65848933a0744457cd5d6dfe3af4bc93ab6f5106c0bd24f8cec3db7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yuki Nadyth",
+      "email": "yuki.nadyth@gymere.example",
+      "signature_text": "Yuki Nadyth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "933c77cefee511b89969e5a5d1b9a0f33d48116ee06447e8b7b24d53b28746fd",
+      "manifest_sha256": "c4451a89bd1ff74b9a477f78bb452f982ca108ca1fda5023837e663f196b03bb",
+      "prev_hash": "9de7c56ae65848933a0744457cd5d6dfe3af4bc93ab6f5106c0bd24f8cec3db7",
+      "hash": "ee9f90ce4d7993e9331e1c57de3b3313aa081f8eae7534af6c799ee3aa5ebafe"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Drernfylt",
+      "email": "sian.drernfylt@haulbrix.example",
+      "signature_text": "Sian Drernfylt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "933c77cefee511b89969e5a5d1b9a0f33d48116ee06447e8b7b24d53b28746fd",
+      "manifest_sha256": "c4451a89bd1ff74b9a477f78bb452f982ca108ca1fda5023837e663f196b03bb",
+      "prev_hash": "ee9f90ce4d7993e9331e1c57de3b3313aa081f8eae7534af6c799ee3aa5ebafe",
+      "hash": "ef91bb5dbe3ddb1602cd535d9c44564a6be51961f2003b59079275c14628b820"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "933c77cefee511b89969e5a5d1b9a0f33d48116ee06447e8b7b24d53b28746fd",
+      "manifest_sha256": "c4451a89bd1ff74b9a477f78bb452f982ca108ca1fda5023837e663f196b03bb",
+      "prev_hash": "ef91bb5dbe3ddb1602cd535d9c44564a6be51961f2003b59079275c14628b820",
+      "hash": "4e73bba0972e2a37f7324cc0acdeefe655c857d24743839d1befb4d449a2046a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "59dbd3b2b1bd57f4265ee6206f69726651226c99549688a3e6b33d1089bcd40f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "933c77cefee511b89969e5a5d1b9a0f33d48116ee06447e8b7b24d53b28746fd",
+      "manifest_sha256": "c4451a89bd1ff74b9a477f78bb452f982ca108ca1fda5023837e663f196b03bb",
+      "prev_hash": "4e73bba0972e2a37f7324cc0acdeefe655c857d24743839d1befb4d449a2046a",
+      "hash": "cca990f9a828c7ea503f6e67fd635a841af444628ebc7fd17ca351d307019a44"
+    }
+  ]
+}

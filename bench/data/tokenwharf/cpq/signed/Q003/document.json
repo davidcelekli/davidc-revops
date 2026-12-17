@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quanqua",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Teitourn",
+      "email": "liv.teitourn@quanqua.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Thoukir",
+      "email": "orin.thoukir@tokenwharf.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a2c5dd3ec426a1ec5d87a67c330afa1ff46c37d40f779adb2d08cb02daca5fa6",
+    "document.html": "565a9a031e5bbf62f5ffe3a0d400143141790120ce61e30a014ad5644705e828",
+    "document.pdf": "715610ad2812a6826783b90de5993e48b46d3c97e2548abffc0abfeac2fd648e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "76cf0cf87b6a3f1209cb86e79c1238b779aa87d91cff758f02509af18d136bb6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

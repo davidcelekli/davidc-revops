@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMAL-Q009",
+      "quote_sha256": "e5d1ea1eb4c00c4fca55584118b65ea62a42d4eec44ea4be23da331c3e46dd34",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Perrin Cusshoss",
+          "email": "perrin.cusshoss@riaford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Premsei",
+          "email": "ivo.premsei@amalgora.example"
+        }
+      ],
+      "document_sha256": "7d6953dd22f8e1830661b3023c56ec9a1867de0df50a6856ba45b6c11836abcc",
+      "manifest_sha256": "009c76ddbc0feac4e30cba6fc87356325fbaed29d2c7569200aa0847505715d2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1e926ccad1460f5592a627050d476565f00408948f12b8c91790572e88f709d7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Perrin Cusshoss",
+      "email": "perrin.cusshoss@riaford.example",
+      "signature_text": "Perrin Cusshoss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7d6953dd22f8e1830661b3023c56ec9a1867de0df50a6856ba45b6c11836abcc",
+      "manifest_sha256": "009c76ddbc0feac4e30cba6fc87356325fbaed29d2c7569200aa0847505715d2",
+      "prev_hash": "1e926ccad1460f5592a627050d476565f00408948f12b8c91790572e88f709d7",
+      "hash": "812e0b08d446c4ae0adf8cabb5e63c8ffbb22e7b3b454290e0b465b764b35137"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Premsei",
+      "email": "ivo.premsei@amalgora.example",
+      "signature_text": "Ivo Premsei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d6953dd22f8e1830661b3023c56ec9a1867de0df50a6856ba45b6c11836abcc",
+      "manifest_sha256": "009c76ddbc0feac4e30cba6fc87356325fbaed29d2c7569200aa0847505715d2",
+      "prev_hash": "812e0b08d446c4ae0adf8cabb5e63c8ffbb22e7b3b454290e0b465b764b35137",
+      "hash": "ee4ff64454fbf988e6e305bb2b18db5690700069c694b32dba1f57097cad6e5b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d6953dd22f8e1830661b3023c56ec9a1867de0df50a6856ba45b6c11836abcc",
+      "manifest_sha256": "009c76ddbc0feac4e30cba6fc87356325fbaed29d2c7569200aa0847505715d2",
+      "prev_hash": "ee4ff64454fbf988e6e305bb2b18db5690700069c694b32dba1f57097cad6e5b",
+      "hash": "333f38e15b7d5c01cb3b7f3c17e94c4bd87d11bb864aab25cdf0d9fe83ae9ed6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5d00a4d1db7a4729b920fa3899a78764313b1ff8594b53ed05e4a8d9ba8837ea",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d6953dd22f8e1830661b3023c56ec9a1867de0df50a6856ba45b6c11836abcc",
+      "manifest_sha256": "009c76ddbc0feac4e30cba6fc87356325fbaed29d2c7569200aa0847505715d2",
+      "prev_hash": "333f38e15b7d5c01cb3b7f3c17e94c4bd87d11bb864aab25cdf0d9fe83ae9ed6",
+      "hash": "377eb9b1616395f5a9fb193555108b96885d32004cb5773f27be167cb1dca695"
+    }
+  ]
+}

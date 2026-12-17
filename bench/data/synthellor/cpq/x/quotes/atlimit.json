@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Terkbase Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Terkbase Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40284",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Teo Southy",
+  "billing_email": "ap@terkbase.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Terkbase Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Teo Southy",
+   "email": "teo.southy@terkbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "SYN-SCHEM-SUPPO"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "96",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SYN-CUSTO-SCHEM-BUILD"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "SYN-PRIVA-BRIEF"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: MX$428,400.00",
+      "value": "428400.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signature Date: 03/26/2025",
+      "value": "2025-03-26"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "We split the yearly fee evenly and bill you for a quarter at a time.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "End Date: 03/31/2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 3 percent for the same scope of Services.",
+      "value": 3
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "No renewal takes place where one party has informed the other in writing that it does not want one, except that such information is disregarded if fewer than 45 business days of the current term remained when it was received.",
+      "value": "45 business days"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: MX$428,400.00",
+      "value": "471240.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signature Date: 03/26/2025",
+      "value": "2025-04-26"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: MX$435,400.00",
+      "value": "428400.00"
+    }
+  ]
+}

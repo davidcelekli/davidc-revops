@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kyxloft Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Juty",
+      "email": "ulla.juty@kyxloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Guza",
+      "email": "wilf.guza@kafferino.example",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "files": {
+    "document.md": "3669cd721c83a41199f55f1e0225a19799b67fd3d54779e6f2f7e177ea64738a",
+    "document.html": "7a71c189129b92559a412d81538e0edf12a8be702878e9176f3911fedefb67ae",
+    "document.pdf": "c64bfee1f00f7c1bca23da2e2c9922b6316c52ec5d9559ce2ef6ad98a098ef05"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1354817f614313c7140d7bed18d5e65c2b474d1ccec9ace9282ed33f6d476fc2",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

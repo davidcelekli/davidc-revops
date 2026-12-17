@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LOCK-Q008",
+      "quote_sha256": "ea3928d796dd5e376534d423d0e635a6feeeacc8eecf52d45327171163e73115",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ines Dreirkhae",
+          "email": "ines.dreirkhae@prerford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Brilji",
+          "email": "cora.brilji@locksmara.example"
+        }
+      ],
+      "document_sha256": "e2fdec7169d9a442d99b1618631e2a0bc2d961396b8fea36cd8879eb32c26396",
+      "manifest_sha256": "d2be8be7c5c40e15ba69c2a517ca436a07413a032b52c1feb078ba7cf8605740",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7ff8c7156f8317f61f2b81c71335399ce5830c6dceb4f7c8292d83b0452f2625"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ines Dreirkhae",
+      "email": "ines.dreirkhae@prerford.example",
+      "signature_text": "Ines Dreirkhae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e2fdec7169d9a442d99b1618631e2a0bc2d961396b8fea36cd8879eb32c26396",
+      "manifest_sha256": "d2be8be7c5c40e15ba69c2a517ca436a07413a032b52c1feb078ba7cf8605740",
+      "prev_hash": "7ff8c7156f8317f61f2b81c71335399ce5830c6dceb4f7c8292d83b0452f2625",
+      "hash": "d8bbc48243a35a9be3652f396c40fc8d30c1b2647ddd25062c0847106242b6b9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Brilji",
+      "email": "cora.brilji@locksmara.example",
+      "signature_text": "Cora Brilji",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e2fdec7169d9a442d99b1618631e2a0bc2d961396b8fea36cd8879eb32c26396",
+      "manifest_sha256": "d2be8be7c5c40e15ba69c2a517ca436a07413a032b52c1feb078ba7cf8605740",
+      "prev_hash": "d8bbc48243a35a9be3652f396c40fc8d30c1b2647ddd25062c0847106242b6b9",
+      "hash": "520740269ef3c73e7e25e6fa6f19cac9d7f8d94b168eccd53264d227ef4627e4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e2fdec7169d9a442d99b1618631e2a0bc2d961396b8fea36cd8879eb32c26396",
+      "manifest_sha256": "d2be8be7c5c40e15ba69c2a517ca436a07413a032b52c1feb078ba7cf8605740",
+      "prev_hash": "520740269ef3c73e7e25e6fa6f19cac9d7f8d94b168eccd53264d227ef4627e4",
+      "hash": "b3e6eaf3e6d9a129c3c459fdabd39afc672c70c0af7a44df8d69c0012877e750"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c29dd8515b847ddb02a42e1d6341e63b9bf936b20480ce2edfff40bbacf393b8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e2fdec7169d9a442d99b1618631e2a0bc2d961396b8fea36cd8879eb32c26396",
+      "manifest_sha256": "d2be8be7c5c40e15ba69c2a517ca436a07413a032b52c1feb078ba7cf8605740",
+      "prev_hash": "b3e6eaf3e6d9a129c3c459fdabd39afc672c70c0af7a44df8d69c0012877e750",
+      "hash": "1f1b4bd54de09edb70a449197605aa6c79792a613cfb264d13f83a3082901279"
+    }
+  ]
+}

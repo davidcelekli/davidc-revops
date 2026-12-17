@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zeibase AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pia Souly",
+      "email": "pia.souly@zeibase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Stuvfia",
+      "email": "ada.stuvfia@voxumi.example",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "32b9a75c91c342d5b3037fe927f49d5a337b4622b9eaf0046cb855dbb028e8e3",
+    "document.html": "6bca610717329b2b1cd51d74f3419d7e412b9f53fa62d65377b21dbad6bd66fb",
+    "document.pdf": "334828dc42332f1baba7167dc66556902302068c06a9b38b95f06d01dd67a95f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "545e3ab1a5b472e4570f045f2fef75c11bd94ff8c427a6137794045fcbd7f987",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

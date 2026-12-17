@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: September 29, 2025",
+      "value": "2025-09-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Misstack GmbH",
+      "value": "Misstack GmbH"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: September 29, 2025",
+      "value": "2025-10-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Misstack GmbH",
+      "value": "Misstack GmbH Holdings"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Customer: Misstack GmbH",
+      "value": "Misstack GmbH"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: September 36, 2025",
+      "value": "2025-09-29"
+    }
+  ]
+}

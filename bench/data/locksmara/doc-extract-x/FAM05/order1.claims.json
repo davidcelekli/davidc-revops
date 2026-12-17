@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Drego",
+      "value": "Drego"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 562.200,00",
+      "value": "562200.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further seat costing EUR 2,60.",
+      "value": "2.60"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 3% of the fees in effect during the immediately preceding term.",
+      "value": 3
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 3,
+      "quote": "When the term is over, it is over.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Drego",
+      "value": "Drego Holdings"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 562.200,00",
+      "value": "618420.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "The last day covered by what you are paying for is 28 February 2027, which makes 24 months in all.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 569.200,00",
+      "value": "562200.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

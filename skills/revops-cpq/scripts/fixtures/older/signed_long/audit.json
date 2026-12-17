@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-482",
+      "quote_sha256": "8980507039e8c5ec573db2f89f4c7b3f45581f39b7afcb2520ccfa9ba4c3cd43",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wilhelmina Brandstetter-Osei",
+          "email": "wilhelmina.brandstetter-osei@lindqvist-tools-international.example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ravi Anand",
+          "email": "ravi@example.org"
+        }
+      ],
+      "document_sha256": "a25228d02c2ab3e731e82c4f32ad0915695b47373a5bd301d2f090359569538b",
+      "manifest_sha256": "f3d919e5e749af4ec1e8527e60f62f9a6af150ee6e80c5bf4620a832e22716d7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6fb89ed1c8f381b268690ced5a5a8f7c085a0deb31f8447d8cdd587c6206a696"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wilhelmina Katarina Brandstetter-Osei van den Heuvel IV, Esq.",
+      "email": "wilhelmina.brandstetter-osei@lindqvist-tools-international.example.com",
+      "signature_text": "Wilhelmina Katarina Brandstetter-Osei van den Heuvel IV, Esq.",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-09-10T09:00:00Z",
+      "document_sha256": "a25228d02c2ab3e731e82c4f32ad0915695b47373a5bd301d2f090359569538b",
+      "manifest_sha256": "f3d919e5e749af4ec1e8527e60f62f9a6af150ee6e80c5bf4620a832e22716d7",
+      "prev_hash": "6fb89ed1c8f381b268690ced5a5a8f7c085a0deb31f8447d8cdd587c6206a696",
+      "hash": "8a63b52c4b52246d925cabf8a1f9309d96ac64eeb5131bdbb27a1f73d4240103"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ravi Anand",
+      "email": "ravi@example.org",
+      "signature_text": "Ravi Anand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-09-10T10:00:00Z",
+      "document_sha256": "a25228d02c2ab3e731e82c4f32ad0915695b47373a5bd301d2f090359569538b",
+      "manifest_sha256": "f3d919e5e749af4ec1e8527e60f62f9a6af150ee6e80c5bf4620a832e22716d7",
+      "prev_hash": "8a63b52c4b52246d925cabf8a1f9309d96ac64eeb5131bdbb27a1f73d4240103",
+      "hash": "5b6e6dab44d7a7e51071f50987865b11990f81c57b4690a00396c125d76e17e9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-09-10T10:00:00Z",
+      "document_sha256": "a25228d02c2ab3e731e82c4f32ad0915695b47373a5bd301d2f090359569538b",
+      "manifest_sha256": "f3d919e5e749af4ec1e8527e60f62f9a6af150ee6e80c5bf4620a832e22716d7",
+      "prev_hash": "5b6e6dab44d7a7e51071f50987865b11990f81c57b4690a00396c125d76e17e9",
+      "hash": "4b5be9d90a8b73362a41f9813222cf0eea5e4fc7ebea343e8164ecdb5ee31ac0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c9c3f5560da066c04b22b72352b6fc30a4de1febba1a016aaf9e5833cf40ee60",
+      "at": "2026-09-10T10:00:00Z",
+      "document_sha256": "a25228d02c2ab3e731e82c4f32ad0915695b47373a5bd301d2f090359569538b",
+      "manifest_sha256": "f3d919e5e749af4ec1e8527e60f62f9a6af150ee6e80c5bf4620a832e22716d7",
+      "prev_hash": "4b5be9d90a8b73362a41f9813222cf0eea5e4fc7ebea343e8164ecdb5ee31ac0",
+      "hash": "ba259a499bb52bbcbee089f9099fc3b4d485cc3b66f4887ba40a4d2416888e35"
+    }
+  ]
+}

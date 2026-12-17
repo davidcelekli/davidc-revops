@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Souhub Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Souhub Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40580",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Orin Giandrix",
+  "billing_email": "ap@souhub.example",
+  "po_number": "PO-7310",
+  "segment": "SMB"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Souhub Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Orin Giandrix",
+   "email": "orin.giandrix@souhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "12",
+   "sku": "KFF-YEARL-BRAND-LICEN"
+  },
+  {
+   "quantity": "25",
+   "sku": "KFF-OUTLE-EQUIP-LEASE"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

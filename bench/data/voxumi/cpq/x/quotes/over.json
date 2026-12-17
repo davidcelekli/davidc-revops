@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Quuthhub Co., Ltd.",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Quuthhub Co., Ltd.",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40321",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Amos Virnfolt",
+  "billing_email": "ap@quuthhub.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Voxumi",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-VOXU-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quuthhub Co., Ltd. only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voxumi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Amos Virnfolt",
+   "email": "amos.virnfolt@quuthhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ada Stuvfia",
+   "email": "ada.stuvfia@voxumi.example",
+   "title": "Founding Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "VXM-SPEEC-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "VXM-ACCUR-SUPPO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "47554",
+   "sku": "VXM-CONCU-STREA"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "VXM-VOCAB-SET-UP"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "VXM-INTEG-DAY"
+  }
+ ]
+}

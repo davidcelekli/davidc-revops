@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUIL-Q001",
+      "quote_sha256": "b1bdd0a6f897f74e1098377465729bc00b43bbaf065da48d0754e60591227fa7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Jathteis",
+          "email": "kit.jathteis@daenjyth.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Giaxjo",
+          "email": "wilf.giaxjo@quillfen.example"
+        }
+      ],
+      "document_sha256": "afaee6e047cec1369443765416a15da791737e035e0b3e826ff5aa4b8bc521c9",
+      "manifest_sha256": "89c84a1bb0194d91a85bb572f33886c546d3354a69be48385135963b465b17a2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7c7acc16354ee20b32dce6081ae320090d30d48f13881cfb9151b3795be87333"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Jathteis",
+      "email": "kit.jathteis@daenjyth.example",
+      "signature_text": "Kit Jathteis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "afaee6e047cec1369443765416a15da791737e035e0b3e826ff5aa4b8bc521c9",
+      "manifest_sha256": "89c84a1bb0194d91a85bb572f33886c546d3354a69be48385135963b465b17a2",
+      "prev_hash": "7c7acc16354ee20b32dce6081ae320090d30d48f13881cfb9151b3795be87333",
+      "hash": "d6f4b773d52b8d041f6c3827815af5daf96ebf2246d0c3ca2f8d37eecd434c64"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Giaxjo",
+      "email": "wilf.giaxjo@quillfen.example",
+      "signature_text": "Wilf Giaxjo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "afaee6e047cec1369443765416a15da791737e035e0b3e826ff5aa4b8bc521c9",
+      "manifest_sha256": "89c84a1bb0194d91a85bb572f33886c546d3354a69be48385135963b465b17a2",
+      "prev_hash": "d6f4b773d52b8d041f6c3827815af5daf96ebf2246d0c3ca2f8d37eecd434c64",
+      "hash": "41c4160c05694fd3555afac9d37143aa4e63ce96fff9e0bbb5bdd269c6069bdd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "afaee6e047cec1369443765416a15da791737e035e0b3e826ff5aa4b8bc521c9",
+      "manifest_sha256": "89c84a1bb0194d91a85bb572f33886c546d3354a69be48385135963b465b17a2",
+      "prev_hash": "41c4160c05694fd3555afac9d37143aa4e63ce96fff9e0bbb5bdd269c6069bdd",
+      "hash": "28501ed652860cef740d08814796d874fd73b2429d06a8c6ba0a90195f84bd76"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "52d230008eb210af3f8be5ee52a08398a8ddbef2b97a768bfb7419f0202dc334",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "afaee6e047cec1369443765416a15da791737e035e0b3e826ff5aa4b8bc521c9",
+      "manifest_sha256": "89c84a1bb0194d91a85bb572f33886c546d3354a69be48385135963b465b17a2",
+      "prev_hash": "28501ed652860cef740d08814796d874fd73b2429d06a8c6ba0a90195f84bd76",
+      "hash": "37983b4456adc0a9ba8e5c805c0c784ea3a02fa58299d8fbb7acccbf266b7b2d"
+    }
+  ]
+}

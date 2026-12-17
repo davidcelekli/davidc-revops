@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Losgrove BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Prournkev",
+      "email": "joss.prournkev@losgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Trourkesk",
+      "email": "vero.trourkesk@semvektra.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "02b237051f26417eb3023e6725829a71ef0ca0210dd9337c77583641d14801aa",
+    "document.html": "61a95e8068865dc2ad5a093a04f3a6884e814240beffcc47344bdf90eced62f0",
+    "document.pdf": "c330b5a04185df79e75b7603fe3984a7edaf05d0be6601e869c4c9b7b75c6874"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "df767e2d81d0fc02bb4be06842fa136aff42b938de1c6afadea1b6b1f3721bc9",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five fields (customer Hunworks, order date, start, end, 12-month term) match fields output and the order form text.",
+   "quote": "| order_date | 2025-12-13 | 1 | Order Date: 13 December 2025 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All prices keep the form's SEK before the figure.",
+   "quote": "| net_price | SEK 1,798,455.00 | 1 | Net Price: SEK 1,798,455.00 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Field names fit their values; the 25% discount is the gap between the list price 2,397,940 and net price 1,798,455.",
+   "quote": "| Field | Value | Page | Quoted text | Confidence | Rule |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Processing instructions are left for an agent: how to read sections by span in tree.json, plus a note on chunk and token sizes.",
+   "quote": "Read a section by its span in `tree.json` or its pages in `reading_order.md`."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "'15 found, 0 conflicting' matches the table, and the term length agrees with the start and end dates.",
+   "quote": "15 found: 0 weak, 0 with conflicting values."
+  }
+ ]
+}

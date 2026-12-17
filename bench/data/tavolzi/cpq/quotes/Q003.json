@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "16 Example Road",
+    "billing_contact": "Sian Shirntae",
+    "billing_email": "ap@giso.example",
+    "company_number": "CN-55720",
+    "name": "Giso",
+    "phone": "555-0165",
+    "po_number": "PO-5836",
+    "registered_address": "84 Example Road",
+    "tax_id": "EX-TAX-869445"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TVL-TILL-PLAN"
+    },
+    {
+      "quantity": "58",
+      "sku": "TVL-LEASE-TILL"
+    }
+  ],
+  "name": "Order form: Giso",
+  "signatories": [
+    {
+      "email": "sian.shirntae@giso.example",
+      "name": "Sian Shirntae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.deisgriv@tavolzi.example",
+      "name": "Bram Deisgriv",
+      "role": "provider",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Giso only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVO-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavolzi Inc.",
+    "seller_name": "Tavolzi",
+    "use_case": "Analytics for Giso"
+  }
+}

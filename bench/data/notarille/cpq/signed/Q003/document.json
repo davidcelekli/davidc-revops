@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Woultford SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Wythzei",
+      "email": "bram.wythzei@woultford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esme Leingreim",
+      "email": "esme.leingreim@notarille.example",
+      "title": "Customer Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "21a4bc785b634e62521f53f74c3ac22c4c5a0b2bec3b34b938728c16fc8ada40",
+    "document.html": "99ac04625ebb271b40bbdcb7b56a857fcae50dded649c6e521caf18ced2af070",
+    "document.pdf": "2057ab9f3ae4945742eb77332780d097f69dd9ebe537f90d0671be6e4d1b8dfb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ade6d58a4f9f2b81830b9750a2dc9bf3ef7abcad8e04c7ba7934158b5bc7b1ef",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

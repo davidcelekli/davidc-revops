@@ -1,0 +1,74 @@
+{
+  "account_id": "A00047",
+  "contract_id": "K000021",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 541113.36
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Cyline"
+    },
+    "discount": {
+      "page": 1,
+      "value": 16.2
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 645720.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 541113.36
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-05-14"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1082226.72
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Cyline"
+}

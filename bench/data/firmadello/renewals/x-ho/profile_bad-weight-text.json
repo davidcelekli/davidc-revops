@@ -1,0 +1,15 @@
+{
+ "key_integrations": [
+  "crm_sync",
+  "risk_engine"
+ ],
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "data",
+ "signals": {
+  "site_visits": {
+   "weight": "heavy"
+  }
+ },
+ "weights": "start"
+}

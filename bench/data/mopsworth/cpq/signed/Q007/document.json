@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stouhub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Wuskbraen",
+      "email": "ulla.wuskbraen@stouhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Kuthwev",
+      "email": "faro.kuthwev@mopsworth.example",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "d8b2d4e5e39e8c8ed00b426c86818921beaa09920f4a93cb3a8d00273f5126a4",
+    "document.html": "04c7755424fb9723141bee8d71254366f3f7906a4180a0c91301be72d45d560b",
+    "document.pdf": "9581b21244460bd6a7f19532ae18f4d9289bd7a33baa298fa97129e4e0a7518c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c3741e8e5ff21e1e3693c8f4601cfda73bcd712d9116eb385b042fe394c5562d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

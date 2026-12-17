@@ -1,0 +1,540 @@
+{
+  "account": "Kyxvale",
+  "account_id": "A00001",
+  "arr": [
+    {
+      "arr": 272160,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 311040,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 417600,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 456480,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "AU",
+  "currency": "AUD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-12-30",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-013",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Juno Shotryx",
+        "Rhea Jourri"
+      ],
+      "specials": [
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        }
+      ],
+      "start": "2023-12-30"
+    },
+    {
+      "annuals": [
+        272160,
+        311040,
+        349920
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM01/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2024-0123",
+      "one_time": 68000,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 272160,
+          "end": "2025-01-31",
+          "fee": 272160,
+          "label": "Year 1",
+          "months": 12,
+          "price": 504,
+          "qty": 540,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 311040,
+          "end": "2026-01-31",
+          "fee": 311040,
+          "label": "Year 2",
+          "months": 12,
+          "price": 576,
+          "qty": 540,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 349920,
+          "end": "2027-01-31",
+          "fee": 349920,
+          "label": "Year 3",
+          "months": 12,
+          "price": 648,
+          "qty": 540,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Site platform fee",
+      "quote_total": 1001120,
+      "recurring": 933120,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Lene Druquiass",
+        "Una Noskdass"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 136150
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-10-15",
+            "feature": "single sign-on for field teams"
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 1001120,
+      "tcv_stated": "plain",
+      "term": 36,
+      "usage": {
+        "commitment": 272160,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            90,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 90,
+          "what": "net_days"
+        }
+      ],
+      "date": "2024-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Cass Verntriam",
+        "Gale Bryzei"
+      ],
+      "specials": [],
+      "start": "2024-09-01"
+    },
+    {
+      "add": {
+        "annual": 106560,
+        "end": "2027-01-31",
+        "fee": 204240,
+        "months": 23,
+        "price": 576,
+        "qty": 185,
+        "start": "2025-03-01"
+      },
+      "changes": [
+        {
+          "value": 106560,
+          "what": "add"
+        }
+      ],
+      "date": "2025-02-15",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Juno Shotryx",
+        "Edda Wiavle"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        }
+      ],
+      "start": "2025-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-09-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.txt",
+      "format": "txt",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Bryn Viltkei",
+        "Zara Vafy"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 68040,
+        "date": "2024-02-01",
+        "due": "2024-05-01",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 68040,
+        "date": "2024-05-01",
+        "due": "2024-07-30",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 68040,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 68040,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 77760,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 77760,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 77760,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 77760,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 87480,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 87480,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 87480,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 26640,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 87480,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 17760,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-01-31",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Kiassworks",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Export Control": "Section 7",
+    "Fees": "Section 1",
+    "Insurance": "Section 8",
+    "Invalidity of Provisions": "Section 11",
+    "Liability": "Section 9",
+    "Prevention of Bribery": "Section 6",
+    "Service of Notices": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 272160,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Site platform fee",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 311040,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Site platform fee",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 349920,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Site platform fee",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 106560,
+      "doc": "amd2",
+      "end": "2027-01-31",
+      "line": "added",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "amend"
+}

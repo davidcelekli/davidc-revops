@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BETO-Q003",
+      "quote_sha256": "90862682df3aa007ab918d541cd26f4fac0e545b2f258e379c62e9f0f1692cb2",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Mengru",
+          "email": "hollis.mengru@deindridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Milo Prythgei",
+          "email": "milo.prythgei@betonrix.example"
+        }
+      ],
+      "document_sha256": "8241e5ac1c961ad7c72ed7b047c94346b19db730763b5e89a8bfdea498fa24f9",
+      "manifest_sha256": "61aff0a3e782c3723f18e3740e9df0305e2e3199f0adcc72109e2b95d297419b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "21d2126fc86d766f099b21e9162259b9391c0b1213a2f4267be63408ba863794"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Mengru",
+      "email": "hollis.mengru@deindridge.example",
+      "signature_text": "Hollis Mengru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8241e5ac1c961ad7c72ed7b047c94346b19db730763b5e89a8bfdea498fa24f9",
+      "manifest_sha256": "61aff0a3e782c3723f18e3740e9df0305e2e3199f0adcc72109e2b95d297419b",
+      "prev_hash": "21d2126fc86d766f099b21e9162259b9391c0b1213a2f4267be63408ba863794",
+      "hash": "e7dcaa0a683a7ba8387ad1f9ba37cf8708eb554c4272e4d494968f9cb0775586"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Milo Prythgei",
+      "email": "milo.prythgei@betonrix.example",
+      "signature_text": "Milo Prythgei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8241e5ac1c961ad7c72ed7b047c94346b19db730763b5e89a8bfdea498fa24f9",
+      "manifest_sha256": "61aff0a3e782c3723f18e3740e9df0305e2e3199f0adcc72109e2b95d297419b",
+      "prev_hash": "e7dcaa0a683a7ba8387ad1f9ba37cf8708eb554c4272e4d494968f9cb0775586",
+      "hash": "ab2b11ee820c5bc459e85fcf2d48ef13c4688d7026ca69e6b67f7009eec193ef"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8241e5ac1c961ad7c72ed7b047c94346b19db730763b5e89a8bfdea498fa24f9",
+      "manifest_sha256": "61aff0a3e782c3723f18e3740e9df0305e2e3199f0adcc72109e2b95d297419b",
+      "prev_hash": "ab2b11ee820c5bc459e85fcf2d48ef13c4688d7026ca69e6b67f7009eec193ef",
+      "hash": "a425891250b763e452b0256360452f2f3dca8490852e02c63022c3db051c9889"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7c1525a88ce039460fadcca0718153bb7e96e75ad6749a413bda2d70bbf0c359",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8241e5ac1c961ad7c72ed7b047c94346b19db730763b5e89a8bfdea498fa24f9",
+      "manifest_sha256": "61aff0a3e782c3723f18e3740e9df0305e2e3199f0adcc72109e2b95d297419b",
+      "prev_hash": "a425891250b763e452b0256360452f2f3dca8490852e02c63022c3db051c9889",
+      "hash": "f686398c0f1aa90ae1e3d5a8da95ec04a906fd68551beb5446e6a7aedfc798f9"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{"name": "revops-bench lead-lifecycle robust 12", "schema": "gradia.agent-eval.dataset.v1", "cases": [
+{"baseline": {"duration_ms": 1122.197, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 69.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-hostile-touch_clock-1"},
+{"baseline": {"duration_ms": 1226.652, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-minimal-exit_clean-1"},
+{"baseline": {"duration_ms": 1310.189, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-minimal-missing_column-1"},
+{"baseline": {"duration_ms": 1206.38, "output": {"hit": false, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": false, "ran": true}, "id": "voxumi-Xrev-LL-x-minimal-missing_column-2"},
+{"baseline": {"duration_ms": 1286.355, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 23.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-minimal-touch_clock-1"},
+{"baseline": {"duration_ms": 1199.206, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-minimal-unassigned_lead-1"},
+{"baseline": {"duration_ms": 1299.135, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 129.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-acceptance_rate-1"},
+{"baseline": {"duration_ms": 1078.581, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-exit_clean-1"},
+{"baseline": {"duration_ms": 1345.358, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-no_disposition_by_day_n-1"},
+{"baseline": {"duration_ms": 1547.657, "output": {"hit": false, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": false, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-no_disposition_by_day_n-2"},
+{"baseline": {"duration_ms": 1280.841, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-owned_account_misrouted-1"},
+{"baseline": {"duration_ms": 1241.454, "output": {"hit": false, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": false, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-owned_account_misrouted-2"},
+{"baseline": {"duration_ms": 1155.33, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-slow_first_touch-1"},
+{"baseline": {"duration_ms": 1187.275, "output": {"hit": false, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": false, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-slow_first_touch-2"},
+{"baseline": {"duration_ms": 1285.23, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 121.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-touch_clock-1"},
+{"baseline": {"duration_ms": 1259.02, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-unassigned_lead-1"},
+{"baseline": {"duration_ms": 1224.509, "output": {"hit": false, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": false, "ran": true}, "id": "voxumi-Xrev-LL-x-shuffled-unassigned_lead-2"}
+]}

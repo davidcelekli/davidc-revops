@@ -1,0 +1,279 @@
+{
+  "account": "Grossbase",
+  "account_id": "A00289",
+  "arr": [
+    {
+      "arr": 3240000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 2592000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "annuals": [
+        3240000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 96000,
+      "net_days": 30,
+      "number": "OF-2024-0313",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 3240000,
+          "end": "2027-01-31",
+          "fee": 9720000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 72000,
+          "qty": 45,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Yearly casting agreement",
+      "quote_total": 10011600,
+      "recurring": 9720000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Bryn Gromly",
+        "Gale Geiskfo"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 259250,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 9720000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 2592000,
+            "price": 57600,
+            "qty": 45
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-01-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.html",
+      "format": "html",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0313-P1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Yves Grialfy",
+        "Elin Myssnae"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "a net promoter score above 45"
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1620000,
+        "date": "2024-02-01",
+        "due": "2024-03-02",
+        "end": "2024-07-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 1620000,
+        "date": "2024-08-01",
+        "due": "2024-08-31",
+        "end": "2025-01-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 1296000,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 1296000,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 1296000,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1296000,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Keiltnou",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 8",
+    "Billing and Payment": "Section 4",
+    "Declarations and Contact Persons": "Section 9",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 10",
+    "Personal data": "Section 7",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 11",
+    "What carries on afterwards": "Section 13",
+    "When the worst happens": "Section 6",
+    "When you need help": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 3240000,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Yearly casting agreement",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 2592000,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Yearly casting agreement",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "reprice"
+}

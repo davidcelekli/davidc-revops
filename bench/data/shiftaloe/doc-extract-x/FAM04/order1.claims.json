@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription End Date: December 31, 2025",
+      "value": "2025-12-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The notice by which a party declines to renew is measured in working days and not in calendar days: 45 of them must lie between receipt of the notice and the end of the running term, or the notice does not prevent the renewal.",
+      "value": "45 business days"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: December 15, 2023",
+      "value": "2023-12-15"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Renewal price increase cap: 7% over the fees for the preceding term.",
+      "value": 7
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 36
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Platform subscription, price per year: $12,960.00.",
+      "value": "12960.00"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Runs For: 31 months",
+      "value": 24
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Sian Muvgou",
+    "billing_email": "ap@ziline.example",
+    "company_number": "CN-83010",
+    "name": "Ziline",
+    "phone": "555-0132",
+    "po_number": "PO-5379",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-935242"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "43",
+      "sku": "TRD-LISTE-MACHI"
+    }
+  ],
+  "name": "Order form: Ziline",
+  "signatories": [
+    {
+      "email": "sian.muvgou@ziline.example",
+      "name": "Sian Muvgou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.hogir@tradozzle.example",
+      "name": "Ulla Hogir",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Ziline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Operations for Ziline"
+  }
+}

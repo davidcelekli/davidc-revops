@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SYNT-Q004",
+      "quote_sha256": "1149d89e351546e5065ecc58ef70f39172dec3caca951845a2efe2fef8663c64",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yuki Meistult",
+          "email": "yuki.meistult@tryvgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Teo Quilquev",
+          "email": "teo.quilquev@synthellor.example"
+        }
+      ],
+      "document_sha256": "fd7e9cade278ad42415981891bc6e0fbf85c92f663e682bc4cc8dad4e8a10453",
+      "manifest_sha256": "52a29538a854badb95b0e51eddca22d49a6737b586d4f92905f0117d81e7e347",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f0a4ef333b2ce06c968637ce60166d5b8a2451e9f57fb48d22ef2177d39be25e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yuki Meistult",
+      "email": "yuki.meistult@tryvgate.example",
+      "signature_text": "Yuki Meistult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fd7e9cade278ad42415981891bc6e0fbf85c92f663e682bc4cc8dad4e8a10453",
+      "manifest_sha256": "52a29538a854badb95b0e51eddca22d49a6737b586d4f92905f0117d81e7e347",
+      "prev_hash": "f0a4ef333b2ce06c968637ce60166d5b8a2451e9f57fb48d22ef2177d39be25e",
+      "hash": "0fb02c6627443fda0913f283e4c5122c2f9da4d56ffd9e8980f0de3cc27cc3b6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Teo Quilquev",
+      "email": "teo.quilquev@synthellor.example",
+      "signature_text": "Teo Quilquev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd7e9cade278ad42415981891bc6e0fbf85c92f663e682bc4cc8dad4e8a10453",
+      "manifest_sha256": "52a29538a854badb95b0e51eddca22d49a6737b586d4f92905f0117d81e7e347",
+      "prev_hash": "0fb02c6627443fda0913f283e4c5122c2f9da4d56ffd9e8980f0de3cc27cc3b6",
+      "hash": "05d32133924790ff8487c7dcaee4fc2a9dd8b53d6ef6ce2323611a0a38aeeb56"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd7e9cade278ad42415981891bc6e0fbf85c92f663e682bc4cc8dad4e8a10453",
+      "manifest_sha256": "52a29538a854badb95b0e51eddca22d49a6737b586d4f92905f0117d81e7e347",
+      "prev_hash": "05d32133924790ff8487c7dcaee4fc2a9dd8b53d6ef6ce2323611a0a38aeeb56",
+      "hash": "158023ad3c4b4d747aadcc8b12662b9f29cfe07a141500717ed8f736f525f643"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f24bada2cee5b953d8ae92126b68ffebda8172d4535a76b58b68ba0c8583c760",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd7e9cade278ad42415981891bc6e0fbf85c92f663e682bc4cc8dad4e8a10453",
+      "manifest_sha256": "52a29538a854badb95b0e51eddca22d49a6737b586d4f92905f0117d81e7e347",
+      "prev_hash": "158023ad3c4b4d747aadcc8b12662b9f29cfe07a141500717ed8f736f525f643",
+      "hash": "31d577d229821f230d5d2629fb7eb49dc16662940723994a23874df76eedf189"
+    }
+  ]
+}

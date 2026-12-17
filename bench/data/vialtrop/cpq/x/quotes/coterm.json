@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Sancraft AG",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 30,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Sancraft AG",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40247",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Zuri Treissprim",
+  "billing_email": "ap@sancraft.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Sancraft AG only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zuri Treissprim",
+   "email": "zuri.treissprim@sancraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "28",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "32",
+     "starts_on": "2027-12-01",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "2",
+     "sku": "VLT-PACKI-COURS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "60",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "60",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    }
+   ]
+  }
+ ]
+}

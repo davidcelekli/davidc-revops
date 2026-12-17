@@ -21,7 +21,7 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 | under_approved | TRUE | 32 | 32 | +0 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | - |
 | forecast_stage_weighted | TRUE | $4.65M | $4,652,746 | -$2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
 | forecast_stage_weighted_2 | TRUE | $4.65M | $4,652,746 | -$2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
-| next_gap | TRUE | $6.81M | $6,814,256.64 | -$4,256.64 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
+| next_gap | TRUE | $10.21M | $10,213,800.74 | -$3,800.74 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
 | bookings_qtd_2 | TRUE | $1.22M | $1,219,100 | +$900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
 | bookings_target_2 | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
 | bookings_attainment_2 | TRUE | 41% | 41.0748 | -0.0748 | ratio of [examples/pipeline-forecast/pipeline_summary.json: coverage.current.won (sum)] to [examples/pipeline-forecast/pipeline_summary.json: coverage.current.target (sum)]; x 100 | - |
@@ -55,11 +55,11 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 | bookings_target_5 | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
 | open_pipeline | TRUE | $5.00M | $4,996,500 | +$3,500 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.open_pipeline | - |
 | coverage_to_go | TRUE | 2.86x | 2.8569 | +0.0031 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.to_go | - |
-| coverage_needed | TRUE | 2.47x | 2.4691 | +0.0009 | examples/pipeline-forecast/pipeline_summary.json: coverage.target_coverage | - |
+| coverage_needed | TRUE | 3.51x | 3.5103 | -0.0003 | examples/pipeline-forecast/pipeline_summary.json: coverage.target_coverage | - |
 | next_open_pipeline_2 | TRUE | $1.25M | $1,247,200 | +$2,800 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | - |
 | next_target_2 | TRUE | $3.27M | $3,265,000 | +$5,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | - |
 | next_coverage_2 | TRUE | 0.38x | 0.382 | -0.002 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.total | - |
-| next_gap_2 | TRUE | $6.81M | $6,814,256.64 | -$4,256.64 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
+| next_gap_2 | TRUE | $10.21M | $10,213,800.74 | -$3,800.74 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
 | win_rate | TRUE | 20% | 20.38 | -0.38 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_count; x 100 | - |
 | win_rate_low | TRUE | 18% | 17.63 | +0.37 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_low; x 100 | - |
 | win_rate_high | TRUE | 23% | 23.44 | -0.44 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_high; x 100 | - |
@@ -107,7 +107,7 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 - under_approved: "32 won deals carried a discount above their approval level."
 - forecast_stage_weighted: "**Resolution.** Hold the forecast at the stage-weighted $4.65M and rebuild next quarter's pipeline before January."
 - forecast_stage_weighted_2: "Review every open deal outside Commit that closes in 2026-Q4 with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a quarter call that matches the stage-weighted $4.65M."
-- next_gap: "Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $6.81M pipeline gap."
+- next_gap: "Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $10.21M pipeline gap."
 - bookings_qtd_2: "Bookings 2026-Q4 to date \| $1.22M \| $2.97M \| 41%"
 - bookings_target_2: "Bookings 2026-Q4 to date \| $1.22M \| $2.97M \| 41%"
 - bookings_attainment_2: "Bookings 2026-Q4 to date \| $1.22M \| $2.97M \| 41%"
@@ -139,13 +139,13 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 - commit_close_goal_2: "Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal."
 - bookings_qtd_3: "Won so far in 2026-Q4: $1.22M against a $2.97M target."
 - bookings_target_5: "Won so far in 2026-Q4: $1.22M against a $2.97M target."
-- open_pipeline: "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x."
-- coverage_to_go: "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x."
-- coverage_needed: "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x."
-- next_open_pipeline_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion."
-- next_target_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion."
-- next_coverage_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion."
-- next_gap_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion."
+- open_pipeline: "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 3.51x."
+- coverage_to_go: "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 3.51x."
+- coverage_needed: "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 3.51x."
+- next_open_pipeline_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $10.21M more pipeline is needed at your conversion."
+- next_target_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $10.21M more pipeline is needed at your conversion."
+- next_coverage_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $10.21M more pipeline is needed at your conversion."
+- next_gap_2: "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $10.21M more pipeline is needed at your conversion."
 - win_rate: "Win rate on deals closed 2025-Q4 to 2026-Q3 (broad, by count): 20% (95% CI 18% to 23%, n=736)."
 - win_rate_low: "Win rate on deals closed 2025-Q4 to 2026-Q3 (broad, by count): 20% (95% CI 18% to 23%, n=736)."
 - win_rate_high: "Win rate on deals closed 2025-Q4 to 2026-Q3 (broad, by count): 20% (95% CI 18% to 23%, n=736)."

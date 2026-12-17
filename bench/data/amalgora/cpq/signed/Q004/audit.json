@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMAL-Q004",
+      "quote_sha256": "9f2a5f6954cb23ac1245c369bfd85cd23c34df3aec4414dc95040fd87bb9b736",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Bryndgre",
+          "email": "rhea.bryndgre@hiathcraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Pange",
+          "email": "keld.pange@amalgora.example"
+        }
+      ],
+      "document_sha256": "40b8e546e092308fa217c33e80abd5a01ed551f70b51dda72e21f661cfeeb86e",
+      "manifest_sha256": "ee6fe0ca210a851f53cef0c546cd60f38c5bd6826f3941c068435419f0aead17",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c9a1bf2e66d55e42abc452f30cb0a2f73174e8f46c272550ed27a052ccb4536c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Bryndgre",
+      "email": "rhea.bryndgre@hiathcraft.example",
+      "signature_text": "Rhea Bryndgre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "40b8e546e092308fa217c33e80abd5a01ed551f70b51dda72e21f661cfeeb86e",
+      "manifest_sha256": "ee6fe0ca210a851f53cef0c546cd60f38c5bd6826f3941c068435419f0aead17",
+      "prev_hash": "c9a1bf2e66d55e42abc452f30cb0a2f73174e8f46c272550ed27a052ccb4536c",
+      "hash": "7ee0ec45cd89fb2d45239684ab8db89ab699423c141ddf01e48f04d1219c4d9d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Pange",
+      "email": "keld.pange@amalgora.example",
+      "signature_text": "Keld Pange",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "40b8e546e092308fa217c33e80abd5a01ed551f70b51dda72e21f661cfeeb86e",
+      "manifest_sha256": "ee6fe0ca210a851f53cef0c546cd60f38c5bd6826f3941c068435419f0aead17",
+      "prev_hash": "7ee0ec45cd89fb2d45239684ab8db89ab699423c141ddf01e48f04d1219c4d9d",
+      "hash": "cce905c74422b593513922f56825ecfe799d819927a60e83763683ee732ff9e3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "40b8e546e092308fa217c33e80abd5a01ed551f70b51dda72e21f661cfeeb86e",
+      "manifest_sha256": "ee6fe0ca210a851f53cef0c546cd60f38c5bd6826f3941c068435419f0aead17",
+      "prev_hash": "cce905c74422b593513922f56825ecfe799d819927a60e83763683ee732ff9e3",
+      "hash": "4b1f871ae36887f28e36527b6b10b48be49d1d6be3946c31e51daf23cc284412"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "da457c3f2eb94f6b1f1a5d609d85248a31e87e7d1387334ee9e7e0566e11457e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "40b8e546e092308fa217c33e80abd5a01ed551f70b51dda72e21f661cfeeb86e",
+      "manifest_sha256": "ee6fe0ca210a851f53cef0c546cd60f38c5bd6826f3941c068435419f0aead17",
+      "prev_hash": "4b1f871ae36887f28e36527b6b10b48be49d1d6be3946c31e51daf23cc284412",
+      "hash": "9587ca7e4ec6888f5447d9f5846e6ff04d67349d14b436b08cc23c3fd68467b7"
+    }
+  ]
+}

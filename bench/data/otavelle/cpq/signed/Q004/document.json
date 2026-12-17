@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kiltpoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Trensto",
+      "email": "xan.trensto@kiltpoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Thaedem",
+      "email": "cass.thaedem@otavelle.example",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "bb6e87021926a8d4a753b0962eebca4888a9851ae2884d3c4057336bd70a7a60",
+    "document.html": "206f1ddacc5e0b85f5f427391b40773be2e38918c60e1f6cc612feb68114b4c7",
+    "document.pdf": "d7cc29ba60fd2dd6e6effe53a2b2c6a12cc7858b412bb92971bd8b831bf63ecb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7abdc7cabdab6468f54909d2ea238cb8d2316a851bc5a048eb4c65d57095f041",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

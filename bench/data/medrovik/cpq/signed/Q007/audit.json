@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MEDR-Q007",
+      "quote_sha256": "02f21b1d448669958692073892e2b2d90ab8c40ca25304ed3697d51099e91e03",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zuri Quoltbrind",
+          "email": "zuri.quoltbrind@kubase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Teo Jeirkhou",
+          "email": "teo.jeirkhou@medrovik.example"
+        }
+      ],
+      "document_sha256": "d498ce265b5bee1346f8cac14dfaf40d4d55c30685864f98a02d7580acf99092",
+      "manifest_sha256": "61fc895b662118a4a27a3e70d1945adb0521d2bf4180d7609aa7f12db28b1c77",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d88577130560b5455b0cac0ec88c885dec25ad7dfdd7329a95d0a03a3a576683"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zuri Quoltbrind",
+      "email": "zuri.quoltbrind@kubase.example",
+      "signature_text": "Zuri Quoltbrind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d498ce265b5bee1346f8cac14dfaf40d4d55c30685864f98a02d7580acf99092",
+      "manifest_sha256": "61fc895b662118a4a27a3e70d1945adb0521d2bf4180d7609aa7f12db28b1c77",
+      "prev_hash": "d88577130560b5455b0cac0ec88c885dec25ad7dfdd7329a95d0a03a3a576683",
+      "hash": "1ccf61dadfb6c2bf1906420f3d86630c9938157a15bd1a708d615287db941164"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Teo Jeirkhou",
+      "email": "teo.jeirkhou@medrovik.example",
+      "signature_text": "Teo Jeirkhou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d498ce265b5bee1346f8cac14dfaf40d4d55c30685864f98a02d7580acf99092",
+      "manifest_sha256": "61fc895b662118a4a27a3e70d1945adb0521d2bf4180d7609aa7f12db28b1c77",
+      "prev_hash": "1ccf61dadfb6c2bf1906420f3d86630c9938157a15bd1a708d615287db941164",
+      "hash": "59eaea46298439544153c79773610938445ee514b75b5322db6035cc5f8fc28e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d498ce265b5bee1346f8cac14dfaf40d4d55c30685864f98a02d7580acf99092",
+      "manifest_sha256": "61fc895b662118a4a27a3e70d1945adb0521d2bf4180d7609aa7f12db28b1c77",
+      "prev_hash": "59eaea46298439544153c79773610938445ee514b75b5322db6035cc5f8fc28e",
+      "hash": "b97e672b7d619e84b0d797a0fe3ccfc9aee3745333a9ab8a7a1c671e9b5a8842"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e0bd3f14496f5873213511b388957a5652d5aa5876d796bd53dae3a1251a429c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d498ce265b5bee1346f8cac14dfaf40d4d55c30685864f98a02d7580acf99092",
+      "manifest_sha256": "61fc895b662118a4a27a3e70d1945adb0521d2bf4180d7609aa7f12db28b1c77",
+      "prev_hash": "b97e672b7d619e84b0d797a0fe3ccfc9aee3745333a9ab8a7a1c671e9b5a8842",
+      "hash": "4e1eccef2b1acfe56e03106db1007641e6795ca0bdeb60cfebde1529fa4a006a"
+    }
+  ]
+}

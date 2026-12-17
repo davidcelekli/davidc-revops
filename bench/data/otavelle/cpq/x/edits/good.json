@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "20200",
+    "billing": "recurring",
+    "currency": "DKK"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "TVL-FITTE-HEARI-DEVIC",
+   "currency": "DKK",
+   "set": {
+    "list_price": "5780"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price DKK",
+   "set": {
+    "config": {
+     "currency": "DKK",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "5780"
+      },
+      {
+       "from": "20",
+       "unit_price": "5202"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FIRM-Q004",
+      "quote_sha256": "d8a5c1728e1e5c664271d7bd9629c72e8dd36e1677667549614328fc044db61c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Seimmae",
+          "email": "xan.seimmae@greiltstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Gesdros",
+          "email": "zev.gesdros@firmadello.example"
+        }
+      ],
+      "document_sha256": "ec8d7875f338ade8c75479fe99391a4b13747d434aaac7b8102927f256b9d760",
+      "manifest_sha256": "374b068ac36b91024a05fcdfbb03f0fe9bd27b83865a411fa1f3ba8612de6fb6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4c538263e50f2e80656770894dbcac98cbef819fee3892be12f4ccfce8e492d1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Seimmae",
+      "email": "xan.seimmae@greiltstack.example",
+      "signature_text": "Xan Seimmae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ec8d7875f338ade8c75479fe99391a4b13747d434aaac7b8102927f256b9d760",
+      "manifest_sha256": "374b068ac36b91024a05fcdfbb03f0fe9bd27b83865a411fa1f3ba8612de6fb6",
+      "prev_hash": "4c538263e50f2e80656770894dbcac98cbef819fee3892be12f4ccfce8e492d1",
+      "hash": "4c8f603e5c8b4f441e36c505ffbf35cf5f7369d7a5057e18f8f8eb0ce5f7959c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Gesdros",
+      "email": "zev.gesdros@firmadello.example",
+      "signature_text": "Zev Gesdros",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec8d7875f338ade8c75479fe99391a4b13747d434aaac7b8102927f256b9d760",
+      "manifest_sha256": "374b068ac36b91024a05fcdfbb03f0fe9bd27b83865a411fa1f3ba8612de6fb6",
+      "prev_hash": "4c8f603e5c8b4f441e36c505ffbf35cf5f7369d7a5057e18f8f8eb0ce5f7959c",
+      "hash": "7530b74c26edbe019f20a2ea86c1f6d618343a7b0c8138142b6a81ed3ebc7dff"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec8d7875f338ade8c75479fe99391a4b13747d434aaac7b8102927f256b9d760",
+      "manifest_sha256": "374b068ac36b91024a05fcdfbb03f0fe9bd27b83865a411fa1f3ba8612de6fb6",
+      "prev_hash": "7530b74c26edbe019f20a2ea86c1f6d618343a7b0c8138142b6a81ed3ebc7dff",
+      "hash": "ed15e9f1f64090d18310205e77296f2a1dbf79bb94c66aabb77a41418a62c3af"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7324cbf50793d3ede1d47509bba2f3bd988f9bfc4a47be9f334e6510be4a581d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec8d7875f338ade8c75479fe99391a4b13747d434aaac7b8102927f256b9d760",
+      "manifest_sha256": "374b068ac36b91024a05fcdfbb03f0fe9bd27b83865a411fa1f3ba8612de6fb6",
+      "prev_hash": "ed15e9f1f64090d18310205e77296f2a1dbf79bb94c66aabb77a41418a62c3af",
+      "hash": "d5eedcb884b674cb3029cc1d457ae0448128be6dca347109257c192a33f62bf9"
+    }
+  ]
+}

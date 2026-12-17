@@ -61,7 +61,7 @@ For the plan, the quotas and the pay, quote this skill. For which rep owns which
 | Bookings (CSV/XLSX) | Recommended | deal_id, rep, close_date, amount, type, currency. Optional: prior_amount (renewals: the value renewed), discount_pct, seller_involved (self-serve), account. Types read: new, expansion/upsell, renewal, auto-renewal, step-up, self-serve, consumption/usage, commit. Without bookings, productivity comes from quota × `expected_attainment` or is "not assessed". |
 | Comp plan (JSON) | Optional | `--comp-plan`: per role `credit` (rate per booking type), `renewal_basis` (full or increase), `self_serve_rule`, `accelerators`, `single_deal_cap`, `clawback_days`, `base_rate_pct`, `pay_mix`, `quota_measure`; plan-level `effective_date`, `commission_budget`, `double_credit_pct`, `spiffs` (name, start, end, cost). Shape in `templates/comp_plan.json`. Without it the comp audit says "not provided", which is not a pass. |
 | Territory potential (CSV) | Optional | `--potential`: rep, potential. Quota share against potential share per rep. |
-| Config (JSON) | Recommended | `plan_start`, `target`, `currency`, `planned_hires`, `quota_quarter_split`, `win_rate`, `avg_deal_size`, and the thresholds in `references/method.md`. `templates/config.json`. |
+| Config (JSON) | Recommended | `plan_start`, `target`, `currency`, `planned_hires`, `quota_quarter_split`, `win_rate`, `avg_deal_size`, and the thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`hire_date`, `start` and
 `start_date` all work).

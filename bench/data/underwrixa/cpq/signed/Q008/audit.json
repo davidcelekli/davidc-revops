@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-UNDE-Q008",
+      "quote_sha256": "49491d7e17a101a2e8177513467d98b0c44c5b7f6d8f938fbb5186fce6315116",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Feilgry",
+          "email": "otto.feilgry@votrou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Meirdeith",
+          "email": "wyn.meirdeith@underwrixa.example"
+        }
+      ],
+      "document_sha256": "594adba4a7a9e92d85eca9029e8cd821a1d7912be0b747d3ee2de658b94a46a5",
+      "manifest_sha256": "21aa3d07585f0e0a00fd4f7e8f79b93d4e5e4811ba36e58a8128b7e4d6e47b8f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7d138bfe2d00c7cf70b3f2df8964460b972f369368ddc1aec899b76bbab95985"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Feilgry",
+      "email": "otto.feilgry@votrou.example",
+      "signature_text": "Otto Feilgry",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "594adba4a7a9e92d85eca9029e8cd821a1d7912be0b747d3ee2de658b94a46a5",
+      "manifest_sha256": "21aa3d07585f0e0a00fd4f7e8f79b93d4e5e4811ba36e58a8128b7e4d6e47b8f",
+      "prev_hash": "7d138bfe2d00c7cf70b3f2df8964460b972f369368ddc1aec899b76bbab95985",
+      "hash": "22d754d83f93271e1e1f260e3601413b2fea28e85a233dd9934a04cadfa66fd2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Meirdeith",
+      "email": "wyn.meirdeith@underwrixa.example",
+      "signature_text": "Wyn Meirdeith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "594adba4a7a9e92d85eca9029e8cd821a1d7912be0b747d3ee2de658b94a46a5",
+      "manifest_sha256": "21aa3d07585f0e0a00fd4f7e8f79b93d4e5e4811ba36e58a8128b7e4d6e47b8f",
+      "prev_hash": "22d754d83f93271e1e1f260e3601413b2fea28e85a233dd9934a04cadfa66fd2",
+      "hash": "04c3f3ad2cffb0f451de0431072f759da46108061f39ba39f48a5618fb6f7266"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "594adba4a7a9e92d85eca9029e8cd821a1d7912be0b747d3ee2de658b94a46a5",
+      "manifest_sha256": "21aa3d07585f0e0a00fd4f7e8f79b93d4e5e4811ba36e58a8128b7e4d6e47b8f",
+      "prev_hash": "04c3f3ad2cffb0f451de0431072f759da46108061f39ba39f48a5618fb6f7266",
+      "hash": "550aaea94ae513f62c051f06d9188cab4976df6231a7b624374d627d44b4abdf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "41510ad7869bc846902c22715fd97d731a5dcd94437d20d5a631161b31c77ee7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "594adba4a7a9e92d85eca9029e8cd821a1d7912be0b747d3ee2de658b94a46a5",
+      "manifest_sha256": "21aa3d07585f0e0a00fd4f7e8f79b93d4e5e4811ba36e58a8128b7e4d6e47b8f",
+      "prev_hash": "550aaea94ae513f62c051f06d9188cab4976df6231a7b624374d627d44b4abdf",
+      "hash": "0e15aaa684da1988e6cd4ea520449013e4166076806512c21333feb0fa94b58e"
+    }
+  ]
+}

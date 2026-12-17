@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Shaesnond Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 36,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Shaesnond Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40654",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Kit Styskstesk",
+  "billing_email": "ap@shaesnond.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shaesnond Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Styskstesk",
+   "email": "kit.styskstesk@shaesnond.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "25840",
+     "sku": "SCF-PROJE-PLAN"
+    },
+    {
+     "quantity": "34",
+     "sku": "SCF-SITE-USER"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "SCF-RESEL-SUPPO-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "25840",
+     "sku": "SCF-PROJE-PLAN"
+    },
+    {
+     "quantity": "68",
+     "sku": "SCF-SITE-USER"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "SCF-RESEL-SUPPO-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "25840",
+     "sku": "SCF-PROJE-PLAN"
+    },
+    {
+     "quantity": "102",
+     "sku": "SCF-SITE-USER"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "SCF-RESEL-SUPPO-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Alder Daelia",
+    "billing_email": "ap@cirnbase.example",
+    "company_number": "CN-14469",
+    "name": "Cirnbase",
+    "phone": "555-0134",
+    "po_number": "PO-8782",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-781345"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "33",
+      "sku": "NDR-UNDER-SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Cirnbase",
+  "signatories": [
+    {
+      "email": "alder.daelia@cirnbase.example",
+      "name": "Alder Daelia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.rydi@underwrixa.example",
+      "name": "Una Rydi",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Cirnbase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Automation for Cirnbase"
+  }
+}

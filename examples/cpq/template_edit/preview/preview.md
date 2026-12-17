@@ -11,8 +11,6 @@
 
 # Reseller Order Form
 
-**Example terms, not legal advice.** Replace them with your own reviewed wording before use.
-
 ## Customer and order
 
 :::details
@@ -99,7 +97,7 @@ Prices exclude taxes.
 
 **5. Renewal** The subscription runs from the start date to the end date shown under Order. Any renewal is agreed in a new order form signed by Harbor Lane Analytics.
 
-**6. Additional purchases** The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.
+**6. Additional purchases** The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form.
 
 **7. Data protection** Each party follows the data protection law that applies to it. Personal data is processed under the data processing agreement between the parties.
 

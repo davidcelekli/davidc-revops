@@ -1,0 +1,322 @@
+{
+  "account": "Peloft BV",
+  "account_id": "A00023",
+  "arr": [
+    {
+      "arr": 400800000,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "annuals": [
+        400800000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-03-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480000,
+      "net_days": 30,
+      "number": "OF-2025-0512",
+      "one_time": 40080000,
+      "one_time_name": "Implementation Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 400800000,
+          "end": "2027-03-31",
+          "fee": 801600000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 480000,
+          "qty": 835,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Station operations agreement",
+      "quote_total": 711820800,
+      "recurring": 701400000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Amos Grysbia",
+        "Faro Drultkir"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 4015000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 741480000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-05-22",
+      "distractors": [],
+      "end": "2026-02-28",
+      "fee": 300000000,
+      "file": "doc-extract-x/FAM05/sow.pdf",
+      "format": "pdf",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 120000000,
+          "due": "2025-06-30",
+          "name": "Signature of this order",
+          "pct": 40
+        },
+        {
+          "amount": 120000000,
+          "due": "2025-11-30",
+          "name": "Delivery",
+          "pct": 40
+        },
+        {
+          "amount": 60000000,
+          "due": "2026-02-28",
+          "name": "Final acceptance",
+          "pct": 20
+        }
+      ],
+      "net_days": 90,
+      "number": "SOW-2025-502",
+      "one_time": 300000000,
+      "pages": 4,
+      "periods": [],
+      "product": "Station operations agreement",
+      "quote_total": 288000000,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Amos Grysbia",
+        "Bea Hevhas"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 3005000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 180
+          }
+        }
+      ],
+      "split": null,
+      "start": "2025-06-01",
+      "tcv": 300000000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 100200000,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 100200000,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 100200000,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 100200000,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 100200000,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 100200000,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 100200000,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Nosshub BV",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Checking up on us": "Section 6",
+    "Claims by Third Parties": "Section 10",
+    "Fault Clearance on Equipment": "Section 15",
+    "Fees": "Section 1",
+    "Foreign Trade Reservation": "Section 9",
+    "Getting in touch": "Section 13",
+    "If something goes wrong": "Section 12",
+    "Nature of Generated Output": "Section 16",
+    "No favours": "Section 5",
+    "People who help us": "Section 14",
+    "Security of Supply": "Section 7",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Training Data and Privacy": "Section 8",
+    "Who owns what": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 400800000,
+      "doc": "order1",
+      "end": "2027-03-31",
+      "line": "Station operations agreement",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "sow"
+}

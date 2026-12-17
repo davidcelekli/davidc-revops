@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zeisswell AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Broltal",
+      "email": "fia.broltal@zeisswell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Stirksturk",
+      "email": "cass.stirksturk@amalgora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5a355b5bfbca654ab6c991e656a867d79d6a8b9514ee24cf5b76f231ad920fa8",
+    "document.html": "1750a8881a6d1ee34d414994ef93a95fcbf7cdc11efda23c5e9ca82d1f5dc983",
+    "document.pdf": "9e810e1ad13905cb8f7c5e2b49fb2323f0920cc3bb2945e433d2f7906fc56983"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "764894ca4b768c7cbe628372dafbbbf10b252403d61282c0f55a3a46e847e899",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Naekith Ltd",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Naekith Ltd",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40654",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Nyla Trinmi",
+  "billing_email": "ap@naekith.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Naekith Ltd only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Nyla Trinmi",
+   "email": "nyla.trinmi@naekith.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "15",
+   "sku": "TLQ-NETWO-ACCES-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "TLQ-NETWO-OPERA-LINE"
+  },
+  {
+   "quantity": "30",
+   "sku": "TLQ-ACTIV-DEVIC"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

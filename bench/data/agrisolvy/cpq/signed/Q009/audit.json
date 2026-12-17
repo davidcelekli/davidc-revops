@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AGRI-Q009",
+      "quote_sha256": "70968572a4738f8c699db8ea33044bdc75394f8ae6b1c10a21cc17414b25cca7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Ceiszaeth",
+          "email": "pell.ceiszaeth@heixline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yves Ziarnmaelt",
+          "email": "yves.ziarnmaelt@agrisolvy.example"
+        }
+      ],
+      "document_sha256": "fc9f8720f8bbab16cdd789ccbf7ba31ca3a44e0700e834504d33d101404e0361",
+      "manifest_sha256": "f7242fcdb8aed8f274641a16add67a661a85ceae5bc00217ce30964b65f78849",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "727c8435cc3212a89a2825e6e3879f51d9923e773d555ec0bc3ac682dbc336d4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Ceiszaeth",
+      "email": "pell.ceiszaeth@heixline.example",
+      "signature_text": "Pell Ceiszaeth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fc9f8720f8bbab16cdd789ccbf7ba31ca3a44e0700e834504d33d101404e0361",
+      "manifest_sha256": "f7242fcdb8aed8f274641a16add67a661a85ceae5bc00217ce30964b65f78849",
+      "prev_hash": "727c8435cc3212a89a2825e6e3879f51d9923e773d555ec0bc3ac682dbc336d4",
+      "hash": "4467cb910fe4ace23686845be90ed126fffa4d5ac360caf3f76cd7653a5c8971"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yves Ziarnmaelt",
+      "email": "yves.ziarnmaelt@agrisolvy.example",
+      "signature_text": "Yves Ziarnmaelt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fc9f8720f8bbab16cdd789ccbf7ba31ca3a44e0700e834504d33d101404e0361",
+      "manifest_sha256": "f7242fcdb8aed8f274641a16add67a661a85ceae5bc00217ce30964b65f78849",
+      "prev_hash": "4467cb910fe4ace23686845be90ed126fffa4d5ac360caf3f76cd7653a5c8971",
+      "hash": "f08f0031921e515a4cb9481225f590544413cc0a275bcba82482f56381d81936"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fc9f8720f8bbab16cdd789ccbf7ba31ca3a44e0700e834504d33d101404e0361",
+      "manifest_sha256": "f7242fcdb8aed8f274641a16add67a661a85ceae5bc00217ce30964b65f78849",
+      "prev_hash": "f08f0031921e515a4cb9481225f590544413cc0a275bcba82482f56381d81936",
+      "hash": "d0d3fbd8cfaf4f9ec337ceeb90acccb2b8eb6384978c13c1db4f9d4ea4310ec0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "26fcfbaf390ffb8d60f46c91225f95038d6d93a20c551a516fb864e4fe4cfb81",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fc9f8720f8bbab16cdd789ccbf7ba31ca3a44e0700e834504d33d101404e0361",
+      "manifest_sha256": "f7242fcdb8aed8f274641a16add67a661a85ceae5bc00217ce30964b65f78849",
+      "prev_hash": "d0d3fbd8cfaf4f9ec337ceeb90acccb2b8eb6384978c13c1db4f9d4ea4310ec0",
+      "hash": "863234a3de7e83512a549c051d8216321038c5b59bd818fa5d46bdba7f129da4"
+    }
+  ]
+}

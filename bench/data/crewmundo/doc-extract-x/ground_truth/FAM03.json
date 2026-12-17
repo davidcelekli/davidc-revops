@@ -1,0 +1,502 @@
+{
+  "account": "Peilford LLC",
+  "account_id": "A00041",
+  "arr": [
+    {
+      "arr": 10560,
+      "date": "2025-04-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        10560
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-23",
+      "discount": 0,
+      "distractors": [],
+      "end": null,
+      "escalator": null,
+      "evergreen": true,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0319",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 10560,
+          "end": null,
+          "fee": 38720,
+          "label": "Period 1",
+          "months": 44,
+          "price": 192,
+          "qty": 55,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Managed crew agreement",
+      "quote_total": 10137,
+      "recurring": 10560,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "co44",
+      "signers": [
+        "Kaia Zupys",
+        "Bea Pouxnym"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 10560,
+      "tcv_stated": "no",
+      "term": null,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2028-11-30",
+      "escalator": null,
+      "evergreen": true,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 44
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 880,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 880,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 880,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-09-01",
+        "due": "2027-10-01",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-11-01",
+        "due": "2027-12-01",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 880,
+        "date": "2027-12-01",
+        "due": "2027-12-31",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-01-01",
+        "due": "2028-01-31",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-02-01",
+        "due": "2028-03-02",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-03-01",
+        "due": "2028-03-31",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-04-01",
+        "due": "2028-05-01",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-05-01",
+        "due": "2028-05-31",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-06-01",
+        "due": "2028-07-01",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-07-01",
+        "due": "2028-07-31",
+        "end": "2028-06-30",
+        "start": "2028-06-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-08-01",
+        "due": "2028-08-31",
+        "end": "2028-07-31",
+        "start": "2028-07-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-09-01",
+        "due": "2028-10-01",
+        "end": "2028-08-31",
+        "start": "2028-08-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-10-01",
+        "due": "2028-10-31",
+        "end": "2028-09-30",
+        "start": "2028-09-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-11-01",
+        "due": "2028-12-01",
+        "end": "2028-10-31",
+        "start": "2028-10-01"
+      },
+      {
+        "amount": 880,
+        "date": "2028-12-01",
+        "due": "2028-12-31",
+        "end": "2028-11-30",
+        "start": "2028-11-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Kiarnford SA",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 11",
+    "Billing and Payment": "Section 20",
+    "Countries and people we cannot serve": "Section 8",
+    "Declarations and Contact Persons": "Section 13",
+    "Disruption of Deliveries": "Section 9",
+    "Extent of Liability": "Section 12",
+    "Fees": "Section 18",
+    "If we cannot agree": "Section 10",
+    "Integrity Clause": "Section 4",
+    "Passing this on to somebody else": "Section 5",
+    "Personal data": "Section 7",
+    "Responsible Use of Models": "Section 3",
+    "Safeguarding Clause": "Section 15",
+    "Signing": "Section 6",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 19",
+    "Terms Used on the Marketplace": "Section 1",
+    "What you can expect from us": "Section 17",
+    "When you need help": "Section 16",
+    "Which page to follow": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 10560,
+      "doc": "order1",
+      "end": "2028-11-30",
+      "line": "Managed crew agreement",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "evergreen"
+}

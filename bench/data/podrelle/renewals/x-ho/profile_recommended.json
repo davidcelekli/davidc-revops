@@ -1,0 +1,20 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "marketplace",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "bookings_repeated": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "host_declines": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 15
+  }
+ },
+ "weights": "recommended"
+}

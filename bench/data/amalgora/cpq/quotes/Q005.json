@@ -1,0 +1,57 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Yuki Reixba",
+    "billing_email": "ap@shomquim.example",
+    "company_number": "CN-10398",
+    "name": "Shomquim GmbH",
+    "phone": "555-0180",
+    "po_number": "PO-8261",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-593030"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "25",
+      "sku": "MLG-OFFIC-USER"
+    }
+  ],
+  "name": "Order form: Shomquim GmbH",
+  "signatories": [
+    {
+      "email": "yuki.reixba@shomquim.example",
+      "name": "Yuki Reixba",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rook.zozou@amalgora.example",
+      "name": "Rook Zozou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Shomquim GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Reporting for Shomquim GmbH"
+  }
+}

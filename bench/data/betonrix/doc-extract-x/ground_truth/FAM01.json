@@ -1,0 +1,953 @@
+{
+  "account": "Trusia",
+  "account_id": "A00244",
+  "arr": [
+    {
+      "arr": 2880000,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 4560000,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 5280000,
+      "date": "2025-07-01"
+    },
+    {
+      "arr": 7920000,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-06-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-05-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-013",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Dace Kiskkou",
+        "Una Theirngruth"
+      ],
+      "specials": [
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2024-05-12"
+    },
+    {
+      "annuals": [
+        2880000,
+        4560000,
+        7200000
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 45,
+      "number": "OF-2024-0123",
+      "one_time": 720000,
+      "one_time_name": "Onboarding Fee",
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 2880000,
+          "end": "2025-05-31",
+          "fee": 2880000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 48000,
+          "qty": 60,
+          "start": "2024-06-01"
+        },
+        {
+          "annual": 4560000,
+          "end": "2026-05-31",
+          "fee": 4560000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 48000,
+          "qty": 95,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 7200000,
+          "end": "2027-05-31",
+          "fee": 7200000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 48000,
+          "qty": 150,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Yearly casting agreement",
+      "quote_total": 15360000,
+      "recurring": 14640000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Milo Prythgei",
+        "Gale Tyldraer"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 144050,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 5760050
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-01-15",
+            "feature": "the supplier portal"
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 15360000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            90,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": {
+            "end": "2028-05-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-12-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Amos Zouloum",
+        "Lark Nashaend"
+      ],
+      "specials": [],
+      "start": "2025-01-01"
+    },
+    {
+      "add": {
+        "annual": 720000,
+        "end": "2027-05-31",
+        "fee": 1380000,
+        "months": 23,
+        "price": 48000,
+        "qty": 15,
+        "start": "2025-07-01"
+      },
+      "changes": [
+        {
+          "value": [
+            45,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 720000,
+          "what": "add"
+        }
+      ],
+      "date": "2025-06-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.txt",
+      "format": "txt",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Vero Quiskwo",
+        "Lene Casktaesk"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4850,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2025-07-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2028-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2028-04-17",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 240000,
+        "date": "2024-07-01",
+        "due": "2024-08-15",
+        "end": "2024-06-30",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2024-08-01",
+        "due": "2024-09-15",
+        "end": "2024-07-31",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2024-09-01",
+        "due": "2024-10-16",
+        "end": "2024-08-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-09-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2024-10-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2024-12-01",
+        "due": "2025-01-15",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-03-01",
+        "due": "2025-04-15",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 380000,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-03-01",
+        "due": "2027-04-15",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-03-01",
+        "due": "2027-04-15",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-06-01",
+        "due": "2027-07-16",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-06-01",
+        "due": "2027-07-16",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-07-01",
+        "due": "2027-08-15",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-07-01",
+        "due": "2027-08-15",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-09-01",
+        "due": "2027-10-16",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-09-01",
+        "due": "2027-10-16",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-10-01",
+        "due": "2027-11-15",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-10-01",
+        "due": "2027-11-15",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-11-01",
+        "due": "2027-12-16",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-11-01",
+        "due": "2027-12-16",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-12-01",
+        "due": "2028-01-15",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2027-12-01",
+        "due": "2028-01-15",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2028-01-01",
+        "due": "2028-02-15",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2028-01-01",
+        "due": "2028-02-15",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2028-02-01",
+        "due": "2028-03-17",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2028-02-01",
+        "due": "2028-03-17",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2028-03-01",
+        "due": "2028-04-15",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2028-03-01",
+        "due": "2028-04-15",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2028-04-01",
+        "due": "2028-05-16",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2028-04-01",
+        "due": "2028-05-16",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2028-05-01",
+        "due": "2028-06-15",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2028-05-01",
+        "due": "2028-06-15",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2028-06-01",
+        "due": "2028-07-16",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 60000,
+        "date": "2028-06-01",
+        "due": "2028-07-16",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Kaemfield SA",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Countries and people we cannot serve": "Section 4",
+    "Disruption of Deliveries": "Section 5",
+    "Fees": "Section 8",
+    "Personal data": "Section 3",
+    "Safeguarding Clause": "Section 7",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "When the worst happens": "Section 2",
+    "Which page to follow": "Section 6"
+  },
+  "segments": [
+    {
+      "annual": 2880000,
+      "doc": "order",
+      "end": "2025-05-31",
+      "line": "Yearly casting agreement",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 4560000,
+      "doc": "order",
+      "end": "2026-05-31",
+      "line": "Yearly casting agreement",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 7200000,
+      "doc": "order",
+      "end": "2028-05-31",
+      "line": "Yearly casting agreement",
+      "start": "2026-06-01"
+    },
+    {
+      "annual": 720000,
+      "doc": "amd2",
+      "end": "2028-05-31",
+      "line": "added",
+      "start": "2025-07-01"
+    }
+  ],
+  "story": "amend"
+}

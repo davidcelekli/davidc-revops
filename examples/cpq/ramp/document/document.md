@@ -9,8 +9,6 @@
 
 # Order Form
 
-**Example terms, not legal advice.** Replace them with your own reviewed wording before use.
-
 ## Customer and order
 
 :::details
@@ -93,6 +91,14 @@ Each service below is provided as described in the provider's service documentat
 
 :::
 
+## Contract total
+
+| Contract year | Net total |
+| --- | ---: |
+| Year 1: 2027-01-01 to 2027-12-31 | £62,712.50 |
+| Year 2 (6 months): 2028-01-01 to 2028-06-30 | £32,169.38 |
+| **Total contract value** | **£94,881.88** |
+
 ## Payment
 
 :::details
@@ -106,7 +112,7 @@ Each service below is provided as described in the provider's service documentat
 ## Invoice schedule
 
 | Invoice | Invoice date | Due date | Covers | Amount |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | ---: |
 | 1 | 2027-01-01 | 2027-02-15 | 2027-01-01 to 2027-03-31 | £17,825.00 |
 | 2 | 2027-04-01 | 2027-05-16 | 2027-04-01 to 2027-06-30 | £12,825.00 |
 | 3 | 2027-07-01 | 2027-08-15 | 2027-07-01 to 2027-09-30 | £16,031.25 |
@@ -128,7 +134,7 @@ Amounts exclude taxes.
 
 **5. Renewal** At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any.
 
-**6. Additional purchases** The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.
+**6. Additional purchases** The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form.
 
 ## Terms of service
 

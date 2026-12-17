@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: January 15, 2025",
+      "value": "2025-01-15"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 4% of it.",
+      "value": 4
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Waskvan",
+      "value": "Waskvan"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Non-renewal notice: 30 days prior to expiry, in writing, by either party",
+      "value": "30 days"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Invoiced every half-year in advance.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: January 15, 2025",
+      "value": "2025-02-15"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 4% of it.",
+      "value": 5
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Signature Date: January 22, 2025",
+      "value": "2025-01-15"
+    }
+  ]
+}

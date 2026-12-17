@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SPOT-Q003",
+      "quote_sha256": "4d7d346d59a5cbb36568d0967f2b06c2032025adfc024c17d535f0682db056b2",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Birwiax",
+          "email": "quin.birwiax@quuskridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Quaeskbround",
+          "email": "pia.quaeskbround@spotvelde.example"
+        }
+      ],
+      "document_sha256": "bae19bfcd0c6783d1a7c02ffb5975bbb00a7b48c75ed9d26773e7abf8383111a",
+      "manifest_sha256": "ec8e5a048927e1831fd5224bd9327513bd3b960c5d4a682940b7cea3e0e6ef8c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1acddfcd6dfe61a83d60783ac1f160d503b37f09870956af872bcebe6ed72c6a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Birwiax",
+      "email": "quin.birwiax@quuskridge.example",
+      "signature_text": "Quin Birwiax",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bae19bfcd0c6783d1a7c02ffb5975bbb00a7b48c75ed9d26773e7abf8383111a",
+      "manifest_sha256": "ec8e5a048927e1831fd5224bd9327513bd3b960c5d4a682940b7cea3e0e6ef8c",
+      "prev_hash": "1acddfcd6dfe61a83d60783ac1f160d503b37f09870956af872bcebe6ed72c6a",
+      "hash": "120fa6c36b8a2572dc77e31c7ebd417f7c147104fbfe47a2df39a6b0d6430439"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Quaeskbround",
+      "email": "pia.quaeskbround@spotvelde.example",
+      "signature_text": "Pia Quaeskbround",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bae19bfcd0c6783d1a7c02ffb5975bbb00a7b48c75ed9d26773e7abf8383111a",
+      "manifest_sha256": "ec8e5a048927e1831fd5224bd9327513bd3b960c5d4a682940b7cea3e0e6ef8c",
+      "prev_hash": "120fa6c36b8a2572dc77e31c7ebd417f7c147104fbfe47a2df39a6b0d6430439",
+      "hash": "d4f5719ce819f7ebf89a9ca49d41d39be3b5cc2c9956802af632d8308970e6f1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bae19bfcd0c6783d1a7c02ffb5975bbb00a7b48c75ed9d26773e7abf8383111a",
+      "manifest_sha256": "ec8e5a048927e1831fd5224bd9327513bd3b960c5d4a682940b7cea3e0e6ef8c",
+      "prev_hash": "d4f5719ce819f7ebf89a9ca49d41d39be3b5cc2c9956802af632d8308970e6f1",
+      "hash": "bf17cd81348475fc0f15c99b1f000f1cbe1250109c717f29461771bb2f129890"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e3c42b9c854f29dc5e4dc874578e706e6489bc9a5fcae83def372cf7987766e7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bae19bfcd0c6783d1a7c02ffb5975bbb00a7b48c75ed9d26773e7abf8383111a",
+      "manifest_sha256": "ec8e5a048927e1831fd5224bd9327513bd3b960c5d4a682940b7cea3e0e6ef8c",
+      "prev_hash": "bf17cd81348475fc0f15c99b1f000f1cbe1250109c717f29461771bb2f129890",
+      "hash": "9759147df71cdeac9b232243dbfffc043c4ed91b6ae4b65e96fd2b23cde92f5b"
+    }
+  ]
+}

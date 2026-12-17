@@ -1,0 +1,19 @@
+{
+ "motion": "sales-led",
+ "pricing": "usage",
+ "product": "infrastructure",
+ "segment": "tiny",
+ "signals": {
+  "alert_noise": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 25
+  },
+  "partitions_monitored": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dryrkfield Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bryn Gimnaes",
+      "email": "bryn.gimnaes@dryrkfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Deisgriv",
+      "email": "bram.deisgriv@tavolzi.example",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "files": {
+    "document.md": "ed60d2849a179b2732eb168a49f3686a37df1b73ed145c3c4685407c3f0b3552",
+    "document.html": "931fc2654b338ae689e13134aa16781c35dd19edce2b4a355615a601210b00e2",
+    "document.pdf": "14e875f679154efe71f1caca859315800e3754b951f56fda0fe9749fae31e8f7"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0830f72bc4ae11ab16bec4e17cb43eb198d4331cbea2ff00ccf1de0c09bbc704",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

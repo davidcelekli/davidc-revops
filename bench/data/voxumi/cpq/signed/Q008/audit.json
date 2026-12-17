@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOXU-Q008",
+      "quote_sha256": "5ddeeade41fc7e14b0c5607a239e5f321737dbfd7c46df3f08833903780bd838",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kaia Thahou",
+          "email": "kaia.thahou@vundhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Moss Grourho",
+          "email": "moss.grourho@voxumi.example"
+        }
+      ],
+      "document_sha256": "7d4f807582654caaf1e595dba0513785215c8e0828e3b2d229606d7679964ce8",
+      "manifest_sha256": "965773e5641f5c2f535c293e9ea6bedeb4f761f278304afd9b589e99801c879d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0a00cac463c41e48bf2a5e0febb719a510065c9eae440fd2a898f23c89669adf"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kaia Thahou",
+      "email": "kaia.thahou@vundhub.example",
+      "signature_text": "Kaia Thahou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7d4f807582654caaf1e595dba0513785215c8e0828e3b2d229606d7679964ce8",
+      "manifest_sha256": "965773e5641f5c2f535c293e9ea6bedeb4f761f278304afd9b589e99801c879d",
+      "prev_hash": "0a00cac463c41e48bf2a5e0febb719a510065c9eae440fd2a898f23c89669adf",
+      "hash": "c78bd0c1acd3c1ea1f4e52ef8a175f867be70821f77c782ceed3447afe6c7d51"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Moss Grourho",
+      "email": "moss.grourho@voxumi.example",
+      "signature_text": "Moss Grourho",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d4f807582654caaf1e595dba0513785215c8e0828e3b2d229606d7679964ce8",
+      "manifest_sha256": "965773e5641f5c2f535c293e9ea6bedeb4f761f278304afd9b589e99801c879d",
+      "prev_hash": "c78bd0c1acd3c1ea1f4e52ef8a175f867be70821f77c782ceed3447afe6c7d51",
+      "hash": "f2aeaeaa97a037bc52a546f881d2b81ad72a362b4ebf3ffe9d16f5754c59f4b9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d4f807582654caaf1e595dba0513785215c8e0828e3b2d229606d7679964ce8",
+      "manifest_sha256": "965773e5641f5c2f535c293e9ea6bedeb4f761f278304afd9b589e99801c879d",
+      "prev_hash": "f2aeaeaa97a037bc52a546f881d2b81ad72a362b4ebf3ffe9d16f5754c59f4b9",
+      "hash": "428303e6e06b6620deafbfaa0620d70636a0dd492ce5afb8a84e4523ba81307a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "347fda4b569e395bbbfed73d20b51f580b708506b6f2a7a3cce40a780fa9c1b2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d4f807582654caaf1e595dba0513785215c8e0828e3b2d229606d7679964ce8",
+      "manifest_sha256": "965773e5641f5c2f535c293e9ea6bedeb4f761f278304afd9b589e99801c879d",
+      "prev_hash": "428303e6e06b6620deafbfaa0620d70636a0dd492ce5afb8a84e4523ba81307a",
+      "hash": "a41b2a34d219f88b3c404023686d9d2e8022edea72bc4809181b44fc4106b3a1"
+    }
+  ]
+}

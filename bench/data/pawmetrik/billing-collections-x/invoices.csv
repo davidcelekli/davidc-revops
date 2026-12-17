@@ -1,0 +1,41 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM02-order1-P1-001,Thuskmere,FAM02-order1-P1,2024-11-01,2024-12-16,2024-11-01,2025-01-31,2040,NZD,invoice,recurring,paid,2024-12-16,Bram Zorkthi
+B-FAM02-order1-P1-002,Thuskmere,FAM02-order1-P1,2025-02-01,2025-03-18,2025-02-01,2025-04-30,2040,NZD,invoice,recurring,paid,2025-03-18,Bram Zorkthi
+B-FAM02-order1-P1-003,Thuskmere,FAM02-order1-P1,2025-05-01,2025-06-15,2025-05-01,2025-07-31,2040,NZD,invoice,recurring,paid,2025-06-15,Bram Zorkthi
+B-FAM02-order1-P1-004,Thuskmere,FAM02-order1-P1,2025-08-01,2025-09-15,2025-08-01,2025-10-31,2040,NZD,invoice,recurring,paid,2025-09-15,Bram Zorkthi
+B-FAM02-order2-P1-001,Thuskmere,FAM02-order2-P1,2025-11-01,2025-12-31,2025-11-01,2026-10-31,20520,NZD,invoice,recurring,paid,2025-12-31,Bram Zorkthi
+B-FAM02-order2-P2-001,Thuskmere,FAM02-order2-P2,2026-11-01,2026-12-31,2026-11-01,2027-10-31,20520,NZD,invoice,recurring,open,,Bram Zorkthi
+B-FAM03-order-P1-001,Hornline plc,FAM03-order-P1,2024-02-01,2024-03-02,2024-02-01,2025-01-31,6840,NZD,invoice,recurring,paid,2024-03-02,Bram Zorkthi
+B-FAM03-order-P1-002,Sheithgate,FAM03-order-P1,2025-02-01,2025-03-03,2025-02-01,2026-01-31,6840,NZD,invoice,recurring,paid,2025-03-03,Bram Zorkthi
+B-FAM03-order-P1-003,Sheithgate,FAM03-order-P1,2026-02-01,2026-03-03,2026-02-01,2027-01-31,6840,NZD,invoice,recurring,paid,2026-03-03,Bram Zorkthi
+B-FAM04-order1-P1-001,Dreindpoint Oy,FAM04-order1-P1,2024-04-01,2024-07-30,2024-04-01,2024-06-30,1500,NZD,invoice,recurring,paid,2024-07-30,Bram Zorkthi
+B-FAM04-order1-P1-002,Dreindpoint Oy,FAM04-order1-P1,2024-07-01,2024-10-29,2024-07-01,2024-09-30,1500,NZD,invoice,recurring,paid,2024-10-29,Bram Zorkthi
+B-FAM04-order1-P1-003,Dreindpoint Oy,FAM04-order1-P1,2024-10-01,2025-01-29,2024-10-01,2024-12-31,1500,NZD,invoice,recurring,paid,2025-01-29,Bram Zorkthi
+B-FAM04-order1-P1-004,Dreindpoint Oy,FAM04-order1-P1,2025-01-01,2025-05-01,2025-01-01,2025-03-31,1500,NZD,invoice,recurring,paid,2025-05-01,Bram Zorkthi
+B-FAM04-order1-P2-001,Dreindpoint Oy,FAM04-order1-P2,2025-04-01,2025-07-30,2025-04-01,2025-06-30,1500,NZD,invoice,recurring,paid,2025-07-30,Bram Zorkthi
+B-FAM04-order1-P2-002,Dreindpoint Oy,FAM04-order1-P2,2025-07-01,2025-10-29,2025-07-01,2025-09-30,1500,NZD,invoice,recurring,paid,2025-10-29,Bram Zorkthi
+B-FAM04-order1-P2-003,Dreindpoint Oy,FAM04-order1-P2,2025-10-01,2026-01-29,2025-10-01,2025-12-31,1500,NZD,invoice,recurring,paid,2026-01-29,Bram Zorkthi
+B-FAM04-order1-P2-004,Dreindpoint Oy,FAM04-order1-P2,2026-01-01,2026-05-01,2026-01-01,2026-03-31,1500,NZD,invoice,recurring,paid,2026-05-01,Bram Zorkthi
+B-FAM04-renewal-P1-001,Dreindpoint Oy,FAM04-renewal-P1,2026-04-01,2026-05-16,2026-04-01,2027-03-31,10080,NZD,invoice,recurring,paid,2026-05-16,Bram Zorkthi
+B-FAM05-order1-P1-001,Woulcraft plc,FAM05-order1-P1,2025-09-01,2025-10-31,2025-08-01,2025-08-31,1500,NZD,invoice,recurring,paid,2025-10-31,Bram Zorkthi
+B-FAM05-order1-P1-002,Woulcraft plc,FAM05-order1-P1,2025-10-01,2025-11-30,2025-09-01,2025-09-30,1500,NZD,invoice,recurring,paid,2025-11-30,Bram Zorkthi
+B-FAM05-order1-P1-003,Woulcraft plc,FAM05-order1-P1,2025-11-01,2025-12-31,2025-10-01,2025-10-31,1500,NZD,invoice,recurring,paid,2025-12-31,Bram Zorkthi
+B-FAM05-order1-P1-004,Woulcraft plc,FAM05-order1-P1,2025-12-01,2026-01-30,2025-11-01,2025-11-30,1500,NZD,invoice,recurring,paid,2026-01-30,Bram Zorkthi
+B-FAM05-order1-P1-005,Woulcraft plc,FAM05-order1-P1,2026-01-01,2026-03-02,2025-12-01,2025-12-31,1500,NZD,invoice,recurring,paid,2026-03-02,Bram Zorkthi
+B-FAM05-order1-P1-006,Woulcraft plc,FAM05-order1-P1,2026-02-01,2026-04-02,2026-01-01,2026-01-31,1500,NZD,invoice,recurring,paid,2026-04-02,Bram Zorkthi
+B-FAM05-order1-P1-007,Woulcraft plc,FAM05-order1-P1,2026-03-01,2026-04-30,2026-02-01,2026-02-28,1500,NZD,invoice,recurring,paid,2026-04-30,Bram Zorkthi
+B-FAM05-order1-P1-008,Woulcraft plc,FAM05-order1-P1,2026-04-01,2026-05-31,2026-03-01,2026-03-31,1500,NZD,invoice,recurring,paid,2026-05-31,Bram Zorkthi
+B-FAM05-order1-P1-009,Woulcraft plc,FAM05-order1-P1,2026-05-01,2026-06-30,2026-04-01,2026-04-30,1500,NZD,invoice,recurring,paid,2026-06-30,Bram Zorkthi
+B-FAM05-order1-P1-010,Woulcraft plc,FAM05-order1-P1,2026-06-01,2026-07-31,2026-05-01,2026-05-31,1500,NZD,invoice,recurring,paid,2026-07-31,Bram Zorkthi
+B-FAM05-order1-P1-011,Woulcraft plc,FAM05-order1-P1,2026-07-01,2026-08-30,2026-06-01,2026-06-30,1500,NZD,invoice,recurring,paid,2026-08-30,Bram Zorkthi
+B-FAM05-order1-P1-012,Woulcraft plc,FAM05-order1-P1,2026-08-01,2026-09-30,2026-07-01,2026-07-31,1500,NZD,invoice,recurring,paid,2026-09-30,Bram Zorkthi
+B-FAM05-order1-P1-013,Woulcraft plc,FAM05-order1-P1,2026-09-01,2026-10-31,2026-08-01,2026-08-31,1500,NZD,invoice,recurring,paid,2026-10-31,Bram Zorkthi
+B-FAM05-order1-P1-014,Woulcraft plc,FAM05-order1-P1,2026-10-01,2026-11-30,2026-09-01,2026-09-30,1500,NZD,invoice,recurring,open,,Bram Zorkthi
+B-FAM05-order1-P1-015,Woulcraft plc,FAM05-order1-P1,2026-11-01,2026-12-31,2026-10-01,2026-10-31,1500,NZD,invoice,recurring,open,,Bram Zorkthi
+B-FAM05-order2-P1-001,Woulcraft plc,FAM05-order2-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,680,NZD,invoice,recurring,paid,2026-06-15,Bram Zorkthi
+B-FAM05-order2-P1-002,Woulcraft plc,FAM05-order2-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,680,NZD,invoice,recurring,paid,2026-07-16,Bram Zorkthi
+B-FAM05-order2-P1-003,Woulcraft plc,FAM05-order2-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,680,NZD,invoice,recurring,paid,2026-08-15,Bram Zorkthi
+B-FAM05-order2-P1-004,Woulcraft plc,FAM05-order2-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,680,NZD,invoice,recurring,paid,2026-09-15,Bram Zorkthi
+B-FAM05-order2-P1-005,Woulcraft plc,FAM05-order2-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,680,NZD,invoice,recurring,paid,2026-10-16,Bram Zorkthi
+B-FAM05-order2-P1-006,Woulcraft plc,FAM05-order2-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,680,NZD,invoice,recurring,paid,2026-11-15,Bram Zorkthi
+B-FAM05-order2-P1-007,Woulcraft plc,FAM05-order2-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,680,NZD,invoice,recurring,open,,Bram Zorkthi

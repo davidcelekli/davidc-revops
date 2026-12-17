@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+CVR-COUNC-NIGHT-SUPPO,Council-night support,support,"Council-night support (support, per year)",38000,year,recurring,true,USD
+CVR-COUNT-EDITI,County edition,platform,"County edition (platform, per year)",108000,year,recurring,true,USD
+CVR-COUNT-STAFF-TRAIN,Counter staff training,services,"Counter staff training (services, per day)",11000,day,one_time,true,USD
+CVR-DATA-MIGRA,Data migration,services,"Data migration (services, per project)",27000,project,one_time,true,USD
+CVR-INSPE-LICEN,Inspector licence,seats,"Inspector licence (seats, per user)",1240,user,recurring,true,USD
+CVR-PLAN-REVIE-MODUL,Plan-review module,modules,"Plan-review module (modules, per year)",32000,year,recurring,true,USD
+CVR-PUBLI-PORTA,Public portal,modules,"Public portal (modules, per year)",24000,year,recurring,true,USD
+CVR-RETIR-KIOSK-MODUL,Retired kiosk module,addons,"Retired kiosk module (addons, per year)",13000,year,recurring,false,USD
+CVR-STATE-EDITI,State edition,platform,"State edition (platform, per year)",260000,year,recurring,true,USD
+CVR-TOWN-EDITI,Town edition,platform,"Town edition (platform, per year)",49000,year,recurring,true,USD
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "That statement is not too late so long as, on the day it is received, at least 3 months of the current term are still to run.",
+      "value": "3 months"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Maworks",
+      "value": "Maworks"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: CA$249,300.00",
+      "value": "249300.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signature Date: May 23, 2025",
+      "value": "2025-05-23"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment terms: net 30 days from invoice date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 36
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "That statement is not too late so long as, on the day it is received, at least 3 months of the current term are still to run.",
+      "value": "18 months"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Contract Term: 31 months",
+      "value": 24
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KORV-Q007",
+      "quote_sha256": "8293f9996b902507694f628835f13142307507fa6d666dffe1248f0af4781de4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Heisksaeth",
+          "email": "quin.heisksaeth@saemstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Burnfylt",
+          "email": "tove.burnfylt@korvanta.example"
+        }
+      ],
+      "document_sha256": "d8227b674245a49e098818ac4dc98cb7172e20f3accfbea97059dddea81b0ddb",
+      "manifest_sha256": "e1712f1f4bf75d472e8a8901afb72063a354fd6ae7271c1ce70344fc80f83870",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2883bf29f8f49ed9a4282e3e2a36a0ad0735f394b161987c1627f24595a1351f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Heisksaeth",
+      "email": "quin.heisksaeth@saemstack.example",
+      "signature_text": "Quin Heisksaeth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d8227b674245a49e098818ac4dc98cb7172e20f3accfbea97059dddea81b0ddb",
+      "manifest_sha256": "e1712f1f4bf75d472e8a8901afb72063a354fd6ae7271c1ce70344fc80f83870",
+      "prev_hash": "2883bf29f8f49ed9a4282e3e2a36a0ad0735f394b161987c1627f24595a1351f",
+      "hash": "7acb07507455659282e416318737bdd0c36b7939ddfbe09f0a84be2199970a53"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Burnfylt",
+      "email": "tove.burnfylt@korvanta.example",
+      "signature_text": "Tove Burnfylt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d8227b674245a49e098818ac4dc98cb7172e20f3accfbea97059dddea81b0ddb",
+      "manifest_sha256": "e1712f1f4bf75d472e8a8901afb72063a354fd6ae7271c1ce70344fc80f83870",
+      "prev_hash": "7acb07507455659282e416318737bdd0c36b7939ddfbe09f0a84be2199970a53",
+      "hash": "63a89084d4bd508c9e8e1285a3f6b96b0bb623bc37ace6d86f9a4e37ebc9105c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d8227b674245a49e098818ac4dc98cb7172e20f3accfbea97059dddea81b0ddb",
+      "manifest_sha256": "e1712f1f4bf75d472e8a8901afb72063a354fd6ae7271c1ce70344fc80f83870",
+      "prev_hash": "63a89084d4bd508c9e8e1285a3f6b96b0bb623bc37ace6d86f9a4e37ebc9105c",
+      "hash": "13dd826ef50a42fe4b32ad5be82f92325e865562c30347c9c75db14c7cd6b402"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "87b8c6d015f356782116a3ba264cd3fa0f303ac424c8adad75fe19f83d24260d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d8227b674245a49e098818ac4dc98cb7172e20f3accfbea97059dddea81b0ddb",
+      "manifest_sha256": "e1712f1f4bf75d472e8a8901afb72063a354fd6ae7271c1ce70344fc80f83870",
+      "prev_hash": "13dd826ef50a42fe4b32ad5be82f92325e865562c30347c9c75db14c7cd6b402",
+      "hash": "bb7ace54f978ed48719f7336af2cd9974bd81c120a04237a45ee93de306f4c01"
+    }
+  ]
+}

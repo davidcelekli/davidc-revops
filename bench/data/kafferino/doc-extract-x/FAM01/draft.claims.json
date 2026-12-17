@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Kyrnwen",
+      "value": "Kyrnwen"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "An adjustment by more than 10 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 10
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 December 2025",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer Name: Kyrnwen",
+      "value": "Kyrnwen Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "An adjustment by more than 10 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 11
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "An adjustment by more than 17 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 10
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bessworks GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Soupo",
+      "email": "fenn.soupo@bessworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nell Zostass",
+      "email": "nell.zostass@clausarium.example",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "6ebd1e7f8bc8d369e4a253693f75901a12cad894289d5f24f81740dc78c0619e",
+    "document.html": "51f724280b18e2e62542f3c4873ca595fb6ec906519f47a187d5864af2d1b3be",
+    "document.pdf": "c8c0cd104905c4e27945cd396970795a917a7c0ccfc20892911aada7c9d17a31"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f33a07b600aa72d119d09e83aa45f15b62aa3ffbfdb20860b4dd00f290f2f9f0",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

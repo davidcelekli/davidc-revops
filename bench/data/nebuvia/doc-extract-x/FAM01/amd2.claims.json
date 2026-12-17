@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Tythwom Inc",
+      "value": "Tythwom Inc"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/02/2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Tythwom Inc",
+      "value": "Tythwom Inc Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: 01/02/2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 08/02/2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-8",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    }
+  ]
+}

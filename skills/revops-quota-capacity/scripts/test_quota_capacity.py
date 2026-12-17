@@ -238,7 +238,7 @@ class Capacity(Base):
     def test_top_down_needs_a_win_rate(self):
         s = self.go(THREE, THREE_BOOKED, {"target": 3000000})
         self.assertIsNone(s["plan"]["topdown"]["opportunities_needed"])
-        self.assertIn("give win_rate", self.report)
+        self.assertIn("give win rate", self.report)
         s = self.go(THREE, THREE_BOOKED, {"target": 3000000, "win_rate": 0.25, "avg_deal_size": 100000})
         self.assertEqual((s["plan"]["topdown"]["deals_needed"], s["plan"]["topdown"]["opportunities_needed"]),
                          (30.0, 120.0))
@@ -265,6 +265,8 @@ class Quotas(Base):
         reps = [ae("A", quota=1100000), ae("B", quota=1100000), ae("C", quota=1100000)]
         s = self.go(reps, THREE_BOOKED, {"target": 2700000})
         f = next(f for f in s["findings"] if f["id"] == "QC-QUO-2")   # 3.3M / 2.4M = +37.5%
+        self.assertIn("Metric: quota above capacity = 37.5%", self.report)
+        self.assertNotIn("Top 20% of reps", self.report)                   # 1 of 3 reps is not 20%
         self.assertEqual(f["value"], 0.375)
         s = self.go(reps, THREE_BOOKED, {"target": 2700000, "planned_hires": [
             {"role": "AE", "approved": "2027-01-01", "count": 2}]})
@@ -275,6 +277,9 @@ class Quotas(Base):
         reps = THREE + [ae("New", start="2026-11-02"), ae("Ramp", start="2026-10-01", quota=500000)]
         s = self.go(reps, THREE_BOOKED)
         self.assertEqual(s["full_quota_ramping"], ["New"])
+        # the figure is the quota carried, not relief given, and it reads as money
+        self.assertIn("Metric: quota carried while ramping = $", self.report)
+        self.assertNotIn("ramp quota relief", self.report)
 
     def test_quota_to_ote_by_segment(self):
         reps = THREE + [ae("Smb3", seg="SMB", quota=600000, ote=200000), ae("Com", seg="Commercial", quota=720000,
@@ -483,6 +488,17 @@ class Edges(Base):
         self.assertEqual(qc.money_currency("C$5,000"), "CAD")
         self.assertIsNone(qc.money_currency("$5,000"))
 
+    def test_hubspot_stored_types_count_like_their_labels(self):
+        self.assertEqual([qc.booking_type(x) for x in ("newbusiness", "existingbusiness", "Existing Business", "renewal",
+                                                       "Existing business - renewal")],
+                         ["new", "expansion", "expansion", "renewal", "renewal"])
+        self.assertIsNone(qc.booking_type("businessreview"))
+        roster = [{"rep": "Ida", "role": "AE", "start_date": "2024-01-01", "quota": "100000", "ote": "100000", "currency": "USD"}]
+        rows = [{"deal_id": f"B{i}", "rep": "Ida", "close_date": "2026-05-04", "amount": "10000", "currency": "USD", "type": t}
+                for i, t in enumerate(("newbusiness", "existingbusiness", "renewal", "misc"))]
+        s = self.go(roster, rows)
+        self.assertEqual(s["inputs"]["bookings"]["unknown_types"], {"misc": 1})
+
     def test_type_and_segment_words(self):
         self.assertEqual([qc.booking_type(x) for x in ("New Business", "Upsell", "Auto-renewal", "Renewal",
                                                        "Contracted step-up", "Self-serve", "Usage overage", "gifts")],
@@ -558,6 +574,20 @@ class Defaults(unittest.TestCase):
         self.assertEqual(qc.DEFAULTS["clawback_days"], [60, 120])
         self.assertEqual(qc.DEFAULTS["double_credit_max"], 0.10)
         self.assertEqual(qc.DEFAULTS["hire_lead_months"], 3)
+
+
+class NotMeasured(Base):
+    def test_no_measured_productivity_is_not_a_capacity_of_zero(self):
+        p = self.go(THREE, None, {"target": 3000000})["plan"]
+        self.assertEqual((p["capacity_net"], p["capacity_coverage"], p["gap"]), (None, None, None))
+        self.assertIn("Utilisation last year: not assessed: no capacity could be measured", self.report)
+        # near miss: with bookings the same team has a capacity
+        self.assertGreater(self.go(THREE, THREE_BOOKED, {"target": 3000000})["plan"]["capacity_net"], 0)
+
+    def test_booking_types(self):
+        self.assertEqual([qc.booking_type(x) for x in ("New product for existing customer", "New Business", "Renewal")],
+                         [qc.booking_type("Expansion"), qc.booking_type("New"), qc.booking_type("renewal")])
+        self.assertNotEqual(qc.booking_type("Expansion"), qc.booking_type("New"))
 
 
 if __name__ == "__main__":

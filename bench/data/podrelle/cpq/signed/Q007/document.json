@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zuvpoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Nafa",
+      "email": "yves.nafa@zuvpoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Pialto",
+      "email": "sian.pialto@podrelle.example",
+      "title": "Brand Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "d853fbc429bc9b763c8181bc220c5b8d8301ca2aa72c38aa023a0297d4f71c72",
+    "document.html": "4f2cc390989e385e3250ab64b090ff148fbe985e64506fcd423f266d6f95dd2d",
+    "document.pdf": "c528dddccf297f292e2a64e9dfafbbdea1b56b21dacf8ba48a9031a685f9d5fb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3f7935941b2786d03d8d0108cf9e002656ea3bd3a94b9a399432df057e9ee5bc",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

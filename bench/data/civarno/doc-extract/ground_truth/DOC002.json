@@ -1,0 +1,71 @@
+{
+  "account_id": "A00008",
+  "contract_id": "K000102",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC002",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 640880.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Thaltstack"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 640880.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 640880.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-05-19"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 7
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1281760.0
+    }
+  },
+  "file": "documents/DOC002.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "amendment",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Amendment - Thaltstack"
+}

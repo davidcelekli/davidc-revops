@@ -1,0 +1,377 @@
+{
+  "account": "Tryport",
+  "account_id": "A00119",
+  "arr": [
+    {
+      "arr": 8640,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 14520,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 8640,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        8640
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-09",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 60,
+      "number": "OF-2025-0411",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 8640,
+          "end": "2027-05-31",
+          "fee": 17280,
+          "label": "Period 1",
+          "months": 24,
+          "price": 216,
+          "qty": 40,
+          "start": "2025-06-01"
+        }
+      ],
+      "product": "Standard dataset licence",
+      "quote_total": 17280,
+      "recurring": 17280,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Gale Treiga",
+        "Moss Loubreth"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 17280,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        5880
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-26",
+      "discount": 30,
+      "distractors": [],
+      "end": "2026-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2025-0421",
+      "one_time": 600,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 5880,
+          "end": "2026-10-31",
+          "fee": 5880,
+          "label": "Year 1",
+          "months": 12,
+          "price": 168,
+          "qty": 35,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Exclusive dataset licence",
+      "quote_total": 6220,
+      "recurring": 5880,
+      "relation": {
+        "prev": "order1",
+        "slot": "negated_replacement"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Milo Reixgraes",
+        "Joss Torki"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 6480,
+      "tcv_stated": "unusual",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-04-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 17280,
+        "date": "2025-06-01",
+        "due": "2025-07-31",
+        "end": "2027-05-31",
+        "start": "2025-06-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 2940,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-04-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 2940,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-10-31",
+        "start": "2026-05-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Dreimhe",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 12",
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 7",
+    "Declarations and Contact Persons": "Section 15",
+    "Disruption of Deliveries": "Section 11",
+    "Earlier Agreements": "Section 4",
+    "Extent of Liability": "Section 9",
+    "Fees": "Section 1",
+    "Freedom of Information and Announcements": "Section 16",
+    "If we cannot agree": "Section 8",
+    "Integrity Clause": "Section 6",
+    "Other Provisions": "Section 12",
+    "Passing this on to somebody else": "Section 7",
+    "Rights in Work Results": "Section 13",
+    "Rights of the Court of Auditors": "Section 8",
+    "Secrecy": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 10",
+    "When the worst happens": "Section 9",
+    "When you need help": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 8640,
+      "doc": "order1",
+      "end": "2027-05-31",
+      "line": "Standard dataset licence",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 5880,
+      "doc": "order2",
+      "end": "2026-10-31",
+      "line": "Exclusive dataset licence",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "lookalike"
+}

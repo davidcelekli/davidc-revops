@@ -1,0 +1,24 @@
+{
+ "contraction_share": "a lot",
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "data",
+ "segment": "enterprise",
+ "signals": {
+  "label_fault_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "variants_accepted": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 20
+  }
+ },
+ "success_milestones": [
+  "sample_approved",
+  "first_model_trained"
+ ],
+ "weights": "start"
+}

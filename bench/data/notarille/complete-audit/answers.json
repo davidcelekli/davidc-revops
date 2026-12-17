@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q02": {
+   "answer": "Thursday 17:00. Later changes count for next week, and we list who was late.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q05": {
+   "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "CPQ-Q07": {
+   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "product-launched-before-quoting-ready"
+   ]
+  },
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q09": {
+   "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "owned-account-leads-misrouted"
+   ]
+  },
+  "CWH-Q02": {
+   "answer": "The desk checks every one. Last quarter it found two differences and fixed both before the invoice.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DDK-Q09": {
+   "answer": "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q08": {
+   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undocumented-crm-fields"
+   ]
+  },
+  "FCS-Q01": {
+   "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "FIN-Q08": {
+   "answer": "Eleven. Most were promises in emails that never reached us.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "side-terms-outside-deal-desk"
+   ]
+  },
+  "ICP-Q01": {
+   "answer": "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q11": {
+   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
+  },
+  "PIP-Q06": {
+   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q03": {
+   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q05": {
+   "answer": "Nothing. The renewal is created by hand when someone remembers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewal-not-created-at-close"
+   ]
+  },
+  "SAL-Q03": {
+   "answer": "On the first call, usually before anyone asks. It gets the next meeting.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "early-discounting"
+   ]
+  },
+  "SDR-Q10": {
+   "answer": "An agent has written to every lead since May. Nobody noted what people converted before that.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
+  }
+ },
+ "maturity": {
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  }
+ }
+}

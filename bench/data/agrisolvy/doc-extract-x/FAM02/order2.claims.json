@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "End Date: 31/07/2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Subscription Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: NZ$1,332,000.00",
+      "value": "1332000.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 5% on top of whatever you paid in the year before.",
+      "value": 5
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-5",
+      "page": 2,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: 31/07/2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Subscription Term: 24 months",
+      "value": 36
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Client: Kythport LLC",
+      "value": "Kythport LLC"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "End Date: 38/07/2027",
+      "value": "2027-07-31"
+    }
+  ]
+}

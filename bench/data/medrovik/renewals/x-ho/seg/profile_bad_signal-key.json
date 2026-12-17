@@ -1,0 +1,50 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "repair_days_open": {
+     "weight": 30
+    }
+   }
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "nps": {
+     "wieght": 10
+    }
+   },
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "repair_days_open": {
+   "direction": "lower",
+   "label": "repair days open",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

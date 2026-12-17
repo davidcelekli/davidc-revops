@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Biline Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Dynshylt",
+      "email": "juno.dynshylt@biline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ugo Qualshend",
+      "email": "ugo.qualshend@underwrixa.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "40403739b3f78b2e961df31460f173cf880999c86504f0720bb7d5308164779a",
+    "document.html": "0c1ae9c3e99174733f08e067d01a327f6bb1779428972f20b65d41cc2d2ba2fb",
+    "document.pdf": "5c3514609ae1f7510e9a4241f051b9717ec2bd317d232e0e41ef8d40ac6b1884"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "054a182cef29089c2793f2431056af3bd23c78e1dc1f24cdc1866e96fbf8bb81",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

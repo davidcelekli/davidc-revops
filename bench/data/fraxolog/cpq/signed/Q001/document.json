@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shouxzaex",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Noussfurk",
+      "email": "xan.noussfurk@shouxzaex.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Wexshund",
+      "email": "cass.wexshund@fraxolog.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "0c33d1c0fcb21542fe2bd6b321e8afce864f19912193f172ae0555cf6fa2cb15",
+    "document.html": "9f6916dd7e39f5131451c0bb76a5f9618d5e683250e95652772787b569f2704b",
+    "document.pdf": "915f599ab9236b03ea56166ff6df2714f05a1bb5691155f30ed3870c17eec4b2"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9a6cbc5e0551735d7be9ae31f9d07721fefab964ce1e9c1abd4c71e66b46f9c2",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

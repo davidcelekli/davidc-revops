@@ -1,0 +1,65 @@
+{
+ "name": "Order form: Thoucei Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 36,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Thoucei Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40691",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Ines Taegouss",
+  "billing_email": "ap@thoucei.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thoucei Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ines Taegouss",
+   "email": "ines.taegouss@thoucei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "HLP-AGENT-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "sku": "HLP-ESCAL-DESK"
+  },
+  {
+   "quantity": "140",
+   "sku": "HLP-CONNE-INBOX"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

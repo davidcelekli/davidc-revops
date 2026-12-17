@@ -157,6 +157,29 @@
   },
   "parse_failures": {},
   "mixed_date_formats": [],
+  "date_order": [],
+  "id_join": {
+    "stage_history": {
+      "rows": 6557,
+      "matched": 6557,
+      "matched_share": 1.0
+    },
+    "snapshots": {
+      "rows": 6892,
+      "matched": 6892,
+      "matched_share": 1.0
+    },
+    "close_date_history": {
+      "rows": 1168,
+      "matched": 1168,
+      "matched_share": 1.0
+    },
+    "field_history": {
+      "rows": 611,
+      "matched": 611,
+      "matched_share": 1.0
+    }
+  },
   "hygiene": {
     "duplicate_ids": 0,
     "missing_id": 0,
@@ -222,12 +245,28 @@
   "by_type": null,
   "usage": null,
   "median_won_cycle_days": 57.0,
+  "sales_cycle": {
+    "start": "created date",
+    "won_median": 57.0,
+    "won_n": 150,
+    "won_without_start": 0,
+    "won_same_day": 0,
+    "won_median_from_created": 57.0,
+    "lost_median": 25.0,
+    "lost_n": 586,
+    "lost_without_start": 0,
+    "lost_same_day": 0,
+    "lost_median_from_created": 25.0
+  },
   "stage_probability_source": "own history (stage history file)",
   "probability_conflicts": [],
   "coverage": {
-    "conversion": 0.4050136528778744,
+    "conversion": 0.2848791369387007,
     "conversion_basis": "week-3 pipeline conversion, mean of 4 quarter(s)",
-    "target_coverage": 2.469052568708183,
+    "target_coverage": 3.510260564343034,
+    "target_coverage_why_not": null,
+    "bookings_to_pipeline": 0.4050136528778744,
+    "all_bookings_coverage": 2.469052568708183,
     "rule_of_thumb": 3.0,
     "week3": [
       {
@@ -235,28 +274,48 @@
         "snapshot": "2025-10-20",
         "pipeline": 4138800.0,
         "won": 2271800.0,
-        "conversion": 0.5489030636899584
+        "won_from_pipeline": 1495400.0,
+        "conversion": 0.3613124577172127,
+        "won_created_later": 161300.0,
+        "won_before_snapshot": 571000.0,
+        "won_pulled_in": 0.0,
+        "bookings_to_pipeline": 0.5489030636899584
       },
       {
         "quarter": "2026-Q1",
         "snapshot": "2026-01-19",
         "pipeline": 4152600.0,
         "won": 1516900.0,
-        "conversion": 0.365289216394548
+        "won_from_pipeline": 895500.0,
+        "conversion": 0.21564802774165584,
+        "won_created_later": 106300.0,
+        "won_before_snapshot": 513600.0,
+        "won_pulled_in": 0.0,
+        "bookings_to_pipeline": 0.365289216394548
       },
       {
         "quarter": "2026-Q2",
         "snapshot": "2026-04-20",
         "pipeline": 5134600.0,
         "won": 2291700.0,
-        "conversion": 0.44632493280878743
+        "won_from_pipeline": 1666700.0,
+        "conversion": 0.3246017216530986,
+        "won_created_later": 170800.0,
+        "won_before_snapshot": 450800.0,
+        "won_pulled_in": 0.0,
+        "bookings_to_pipeline": 0.44632493280878743
       },
       {
         "quarter": "2026-Q3",
         "snapshot": "2026-07-20",
         "pipeline": 6658000.0,
         "won": 1728000.0,
-        "conversion": 0.2595373986182037
+        "won_from_pipeline": 1584300.0,
+        "conversion": 0.2379543406428357,
+        "won_created_later": 24100.0,
+        "won_before_snapshot": 116600.0,
+        "won_pulled_in": 0.0,
+        "bookings_to_pipeline": 0.2595373986182037
       }
     ],
     "current": {
@@ -266,7 +325,7 @@
       "total": 1.6834568733153639,
       "to_go": 2.856938647149637,
       "target_met": false,
-      "target_coverage": 2.469052568708183,
+      "target_coverage": 3.510260564343034,
       "needed_pipeline": null,
       "gap": null,
       "won_plus_open": 2.0942048517520218,
@@ -283,7 +342,7 @@
           "total": 0.30619946091644207,
           "to_go": null,
           "target_met": true,
-          "target_coverage": 2.469052568708183,
+          "target_coverage": 3.510260564343034,
           "needed_pipeline": 0,
           "gap": 0,
           "won_plus_open": 1.5415094339622641,
@@ -296,9 +355,9 @@
           "total": 1.462533692722372,
           "to_go": 1.8866481223922114,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 710099.5187604734,
-          "gap": 167499.51876047335,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1009550.9383050565,
+          "gap": 466950.93830505654,
           "won_plus_open": 1.6873315363881403,
           "owner": "R02"
         },
@@ -309,9 +368,9 @@
           "total": 0.7113207547169811,
           "to_go": 0.7328519855595668,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 889105.8299918167,
-          "gap": 625205.8299918167,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1264044.8292199264,
+          "gap": 1000144.8292199264,
           "won_plus_open": 0.7407008086253369,
           "owner": "R03"
         },
@@ -322,8 +381,8 @@
           "total": 2.771967654986523,
           "to_go": 5.4412698412698415,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 466650.93548584654,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 663439.2466608334,
           "gap": 0.0,
           "won_plus_open": 3.262533692722372,
           "owner": "R04"
@@ -335,8 +394,8 @@
           "total": 2.9099730458221025,
           "to_go": 3.9749631811487482,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 670594.6776611424,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 953386.769275568,
           "gap": 0.0,
           "won_plus_open": 3.1778975741239894,
           "owner": "R05"
@@ -348,8 +407,8 @@
           "total": 2.74177897574124,
           "to_go": 3.598160594269544,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 698001.1611738033,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 992350.6615397757,
           "gap": 0.0,
           "won_plus_open": 2.9797843665768196,
           "owner": "R06"
@@ -361,9 +420,9 @@
           "total": 0.715633423180593,
           "to_go": 1.362237044638276,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 481218.3456412248,
-          "gap": 215718.34564122482,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 684149.7839904573,
+          "gap": 418649.7839904573,
           "won_plus_open": 1.1902964959568734,
           "owner": "R07"
         },
@@ -374,9 +433,9 @@
           "total": 1.8482479784366577,
           "to_go": 2.7395125848981223,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 618003.8579476582,
-          "gap": 0.0,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 878618.2192550614,
+          "gap": 192918.21925506135,
           "won_plus_open": 2.1735849056603773,
           "owner": "R08"
         }
@@ -389,9 +448,9 @@
       "total": 0.3819908116385911,
       "to_go": 0.3819908116385911,
       "target_met": false,
-      "target_coverage": 2.469052568708183,
-      "needed_pipeline": 8061456.636832217,
-      "gap": 6814256.636832217,
+      "target_coverage": 3.510260564343034,
+      "needed_pipeline": 11461000.742580006,
+      "gap": 10213800.742580006,
       "won_plus_open": 0.3819908116385911,
       "period": "2027-Q1",
       "stale_pipeline": 0.0,
@@ -406,9 +465,9 @@
           "total": 0.633578431372549,
           "to_go": 0.633578431372549,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 748873.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1173686.3102519577,
           "won_plus_open": 0.633578431372549,
           "owner": "R01"
         },
@@ -419,9 +478,9 @@
           "total": 0.045588235294117645,
           "to_go": 0.045588235294117645,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 988773.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1413586.3102519577,
           "won_plus_open": 0.045588235294117645,
           "owner": "R02"
         },
@@ -432,9 +491,9 @@
           "total": 0.0571078431372549,
           "to_go": 0.0571078431372549,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 984073.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1408886.3102519577,
           "won_plus_open": 0.0571078431372549,
           "owner": "R03"
         },
@@ -445,9 +504,9 @@
           "total": 0.2752450980392157,
           "to_go": 0.2752450980392157,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 895073.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1319886.3102519577,
           "won_plus_open": 0.2752450980392157,
           "owner": "R04"
         },
@@ -458,9 +517,9 @@
           "total": 0.5696078431372549,
           "to_go": 0.5696078431372549,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 774973.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1199786.3102519577,
           "won_plus_open": 0.5696078431372549,
           "owner": "R05"
         },
@@ -471,9 +530,9 @@
           "total": 0.054411764705882354,
           "to_go": 0.054411764705882354,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 985173.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1409986.3102519577,
           "won_plus_open": 0.054411764705882354,
           "owner": "R06"
         },
@@ -484,9 +543,9 @@
           "total": 1.2745098039215685,
           "to_go": 1.2745098039215685,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 487373.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 912186.3102519577,
           "won_plus_open": 1.2745098039215685,
           "owner": "R07"
         },
@@ -497,9 +556,9 @@
           "total": 0.14681372549019608,
           "to_go": 0.14681372549019608,
           "target_met": false,
-          "target_coverage": 2.469052568708183,
-          "needed_pipeline": 1007373.4480329385,
-          "gap": 947473.4480329385,
+          "target_coverage": 3.510260564343034,
+          "needed_pipeline": 1432186.3102519577,
+          "gap": 1372286.3102519577,
           "won_plus_open": 0.14681372549019608,
           "owner": "R08"
         }
@@ -618,7 +677,19 @@
       ],
       "verdict": "no clear difference"
     },
-    "dated_deals": 137
+    "dated_deals": 137,
+    "push_rate": {
+      "scope": "all",
+      "group": "all",
+      "open_deals": 137,
+      "pushed_later_period": 8,
+      "push_rate": 0.0584,
+      "past_due": 5,
+      "past_due_rate": 0.0365,
+      "pushes": 34,
+      "pushes_per_deal": 0.25,
+      "first_date_unknown": 0
+    }
   },
   "waterfall": {
     "start": 7552100.0,
@@ -824,6 +895,58 @@
           "amount": 180200.0,
           "stage_probability": 0.781,
           "shortfall": 39463.799999999996
+        }
+      ],
+      "model_deals": [
+        {
+          "id": "OP01552",
+          "account": "Account 297",
+          "owner": "R06",
+          "stage": "Proposal sent",
+          "amount": 189900.0,
+          "category": "best case",
+          "stage_probability": 0.556,
+          "expected": 105584.40000000001
+        },
+        {
+          "id": "OP01612",
+          "account": "Account 683",
+          "owner": "R05",
+          "stage": "Demo scheduled",
+          "amount": 250100.0,
+          "category": "best case",
+          "stage_probability": 0.407,
+          "expected": 101790.7
+        },
+        {
+          "id": "OP01566",
+          "account": "Account 417",
+          "owner": "R04",
+          "stage": "Proposal sent",
+          "amount": 165700.0,
+          "category": "best case",
+          "stage_probability": 0.556,
+          "expected": 92129.20000000001
+        },
+        {
+          "id": "OP01551",
+          "account": "Account 338",
+          "owner": "R02",
+          "stage": "Demo scheduled",
+          "amount": 160300.0,
+          "category": "pipeline",
+          "stage_probability": 0.407,
+          "expected": 65242.1
+        },
+        {
+          "id": "OP01517",
+          "account": "Account 217",
+          "owner": "R06",
+          "stage": "Contract sent",
+          "amount": 55100.0,
+          "category": "best case",
+          "stage_probability": 0.909,
+          "expected": 50085.9
         }
       ]
     },
@@ -1789,8 +1912,8 @@
     },
     {
       "when": "this quarter",
-      "what": "Have $8,061,457 of pipeline closing in 2027-Q1 by week 3 of 2027-Q1 (day 20); $6,814,257 more than today",
-      "why": "2027-Q1 has $1,247,200 of pipeline against a $3,265,000 target (0.4x); your target coverage is 2.5x, from week-3 pipeline conversion, mean of 4 quarter(s). You created $10,944,225 per quarter on average over the last 4 quarter(s), created per quarter being the pace to compare with",
+      "what": "Have $11,461,001 of pipeline closing in 2027-Q1 by week 3 of 2027-Q1 (day 20); $10,213,801 more than today",
+      "why": "2027-Q1 has $1,247,200 of pipeline against a $3,265,000 target (0.4x); your target coverage is 3.5x, from week-3 pipeline conversion, mean of 4 quarter(s). You created $10,944,225 per quarter on average over the last 4 quarter(s), created per quarter being the pace to compare with",
       "measure": "2027-Q1 coverage, checked weekly to week 3",
       "owner": "sales leader and marketing",
       "effort": "L"
@@ -1869,7 +1992,7 @@
       "discipline": true,
       "decision": true,
       "what": "Hold a written CRM update cutoff before each forecast call and run the call from a snapshot taken at the cutoff; changes after it count next week",
-      "why": "39 in-scope deals were changed only after the cutoff, before the call, so the call ran on data that moved under it",
+      "why": "101 in-scope deals were changed after the cutoff, up to the call, so the call ran on data that moved under it",
       "measure": "CRM update cutoff compliance per call, by rep",
       "owner": "RevOps (sets it) and sales managers (enforce it)",
       "effort": "S"
@@ -3337,7 +3460,8 @@
           "assessed": 44,
           "updated": 36,
           "not_updated": 8,
-          "changed_after_cutoff": 4,
+          "changed_after_cutoff": 11,
+          "changed_only_after_cutoff": 4,
           "unknown": 0,
           "share": 0.8182,
           "commit_past_close": 0,
@@ -3354,7 +3478,8 @@
           "assessed": 52,
           "updated": 40,
           "not_updated": 12,
-          "changed_after_cutoff": 5,
+          "changed_after_cutoff": 13,
+          "changed_only_after_cutoff": 5,
           "unknown": 0,
           "share": 0.7692,
           "commit_past_close": 0,
@@ -3371,7 +3496,8 @@
           "assessed": 57,
           "updated": 50,
           "not_updated": 7,
-          "changed_after_cutoff": 4,
+          "changed_after_cutoff": 13,
+          "changed_only_after_cutoff": 4,
           "unknown": 0,
           "share": 0.8772,
           "commit_past_close": 1,
@@ -3388,7 +3514,8 @@
           "assessed": 59,
           "updated": 56,
           "not_updated": 3,
-          "changed_after_cutoff": 1,
+          "changed_after_cutoff": 7,
+          "changed_only_after_cutoff": 1,
           "unknown": 0,
           "share": 0.9492,
           "commit_past_close": 0,
@@ -3405,7 +3532,8 @@
           "assessed": 66,
           "updated": 57,
           "not_updated": 9,
-          "changed_after_cutoff": 7,
+          "changed_after_cutoff": 20,
+          "changed_only_after_cutoff": 7,
           "unknown": 0,
           "share": 0.8636,
           "commit_past_close": 1,
@@ -3422,7 +3550,8 @@
           "assessed": 72,
           "updated": 59,
           "not_updated": 13,
-          "changed_after_cutoff": 6,
+          "changed_after_cutoff": 11,
+          "changed_only_after_cutoff": 6,
           "unknown": 0,
           "share": 0.8194,
           "commit_past_close": 1,
@@ -3439,7 +3568,8 @@
           "assessed": 72,
           "updated": 58,
           "not_updated": 14,
-          "changed_after_cutoff": 6,
+          "changed_after_cutoff": 16,
+          "changed_only_after_cutoff": 6,
           "unknown": 0,
           "share": 0.8056,
           "commit_past_close": 1,
@@ -3456,7 +3586,8 @@
           "assessed": 85,
           "updated": 74,
           "not_updated": 11,
-          "changed_after_cutoff": 6,
+          "changed_after_cutoff": 10,
+          "changed_only_after_cutoff": 6,
           "unknown": 0,
           "share": 0.8706,
           "commit_past_close": 2,
@@ -3475,7 +3606,8 @@
         "assessed": 85,
         "updated": 74,
         "not_updated": 11,
-        "changed_after_cutoff": 6,
+        "changed_after_cutoff": 10,
+        "changed_only_after_cutoff": 6,
         "unknown": 0,
         "share": 0.8706,
         "commit_past_close": 2,
@@ -3488,56 +3620,64 @@
           "updated": 48,
           "assessed": 58,
           "share": 0.8276,
-          "changed_after_cutoff": 4
+          "changed_after_cutoff": 9,
+          "changed_only_after_cutoff": 4
         },
         {
           "owner": "R02",
           "updated": 29,
           "assessed": 34,
           "share": 0.8529,
-          "changed_after_cutoff": 2
+          "changed_after_cutoff": 4,
+          "changed_only_after_cutoff": 2
         },
         {
           "owner": "R03",
           "updated": 35,
           "assessed": 37,
           "share": 0.9459,
-          "changed_after_cutoff": 1
+          "changed_after_cutoff": 8,
+          "changed_only_after_cutoff": 1
         },
         {
           "owner": "R04",
           "updated": 80,
           "assessed": 92,
           "share": 0.8696,
-          "changed_after_cutoff": 3
+          "changed_after_cutoff": 10,
+          "changed_only_after_cutoff": 3
         },
         {
           "owner": "R05",
           "updated": 57,
           "assessed": 59,
           "share": 0.9661,
-          "changed_after_cutoff": 1
+          "changed_after_cutoff": 8,
+          "changed_only_after_cutoff": 1
         },
         {
           "owner": "R06",
           "updated": 58,
           "assessed": 63,
           "share": 0.9206,
-          "changed_after_cutoff": 1
+          "changed_after_cutoff": 5,
+          "changed_only_after_cutoff": 1
         },
         {
           "owner": "R07",
           "updated": 34,
           "assessed": 62,
           "share": 0.5484,
-          "changed_after_cutoff": 22
+          "changed_after_cutoff": 40,
+          "changed_only_after_cutoff": 22
         },
         {
           "owner": "R08",
           "updated": 89,
           "assessed": 102,
           "share": 0.8725,
-          "changed_after_cutoff": 5
+          "changed_after_cutoff": 17,
+          "changed_only_after_cutoff": 5
         }
       ]
     },

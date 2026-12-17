@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Vywell GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Vywell GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40506",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Greer Seithiss",
+  "billing_email": "ap@vywell.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vywell GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Greer Seithiss",
+   "email": "greer.seithiss@vywell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "TLQ-NETWO-ACCES-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "TLQ-NETWO-OPERA-LINE"
+  },
+  {
+   "quantity": "60",
+   "sku": "TLQ-ACTIV-DEVIC"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "TLQ-DEVIC-CERTI"
+  }
+ ]
+}

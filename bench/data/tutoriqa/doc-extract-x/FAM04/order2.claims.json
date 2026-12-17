@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 8% of the fees in effect during the immediately preceding term.",
+      "value": 8
+    },
+    {
+      "field": "usage_commitment",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The sum of S$22,680.00, paid in advance, shall be held to Customer's account and applied in discharge of usage charges as they accrue, provided that any balance not so applied by 28 February 2026 shall lapse.",
+      "value": "22680.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Due date: invoice date plus 45 days.",
+      "value": "Net 45"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Thaerkwe",
+      "value": "Thaerkwe"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further seat costing S$2.10.",
+      "value": "2.10"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Order Date: 12 February 2025",
+      "value": "2025-02-12"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 8% of the fees in effect during the immediately preceding term.",
+      "value": 9
+    },
+    {
+      "field": "usage_commitment",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The sum of S$22,680.00, paid in advance, shall be held to Customer's account and applied in discharge of usage charges as they accrue, provided that any balance not so applied by 28 February 2026 shall lapse.",
+      "value": "24948.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 15% of the fees in effect during the immediately preceding term.",
+      "value": 8
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

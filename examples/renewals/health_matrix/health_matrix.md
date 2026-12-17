@@ -74,14 +74,14 @@ Each account's signals 120 days before its outcome (churn, or a month's contract
 
 | Signal | Accounts | Events | AUC | Lift (lowest third) | Verdict | Recommended weight |
 |---|---|---|---|---|---|---|
-| usage | 40 | 12 | 0.50 | 2.38 | predicts nothing | 0 |
+| usage | 40 | 12 | 0.50 | 1 | predicts nothing | 0 |
 | seat_utilisation | 40 | 12 | 0.63 | 1.43 | predicts nothing | 0 |
-| support | 40 | 12 | 0.62 | 1.19 | predicts nothing | 0 |
-| nps | 40 | 12 | 0.55 | 1.43 | predicts nothing | 0 |
-| late_payment | 40 | 12 | 0.50 | 2.38 | predicts nothing | 0 |
+| support | 40 | 12 | 0.62 | 1.41 | predicts nothing | 0 |
+| nps | 40 | 12 | 0.55 | 1.17 | predicts nothing | 0 |
+| late_payment | 40 | 12 | 0.50 | 1 | predicts nothing | 0 |
 | api_keys_active | 40 | 12 | 1.00 | 2.86 | predicts | 56 |
 | commitment_burn | 40 | 12 | 0.89 | 2.62 | predicts | 44 |
-| integrations_live | 40 | 12 | 0.50 | 2.38 | predicts nothing | 0 |
+| integrations_live | 40 | 12 | 0.50 | 1 | predicts nothing | 0 |
 | support_by_tier | 40 | 12 | 0.57 | 1.67 | predicts nothing | 0 |
 | webinars_attended | 40 | 12 | 0.40 | 0.24 | predicts nothing | 0 |
 | whole score | 40 | 12 | 0.98 | 2.86 | predicts |  |
@@ -101,8 +101,8 @@ Every account with a signal, lowest score first. Snapshot is the latest signal d
 | Wainfleet | 39 | Red | 1 | 2026-08-31 | api_keys_active 50; commitment_burn 25 |
 | Marchetti | 41.6 | Red | 1 | 2026-11-30 | api_keys_active 57.1; commitment_burn 21.8 |
 | Pellow | 44.6 | Red | 1 | 2026-11-30 | api_keys_active 62.5; commitment_burn 21.8 |
-| Brantham | 48.4 | Red | 1 | 2026-06-30 | api_keys_active 66.7; commitment_burn 25 |
-| Vosper | 48.4 | Red | 1 | 2026-07-31 | api_keys_active 66.7; commitment_burn 25 |
+| Brantham | 48.3 | Red | 1 | 2026-06-30 | api_keys_active 66.7; commitment_burn 25 |
+| Vosper | 48.3 | Red | 1 | 2026-07-31 | api_keys_active 66.7; commitment_burn 25 |
 | Abbotsley | 67 | Yellow | 1 | 2026-05-31 | api_keys_active 100; commitment_burn 25 |
 | Dalby | 67 | Yellow | 1 | 2026-08-31 | api_keys_active 100; commitment_burn 25 |
 | Saltmarsh | 67 | Yellow | 1 | 2026-04-30 | api_keys_active 100; commitment_burn 25 |

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vugou Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tove Trahousk",
+      "email": "tove.trahousk@vugou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Deivsto",
+      "email": "cass.deivsto@firmadello.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "589c438e578ea382fc24bcb283666ddca730ab6e2cc09290f2f45fa7b438bc08",
+    "document.html": "720a0a7a1c720a1608772801c165c9c4c2a0b8733ecafcd75f43beba7d26bc5c",
+    "document.pdf": "178b9c528b36ffe8c7d8b5bd4567cd8157ec1cc072b3758036559539b7726fb4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "124d60ba4901a720e6c13900c7179bd592165820709c2f74881d5d6f0ff069ba",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

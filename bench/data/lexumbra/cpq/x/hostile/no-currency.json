@@ -1,0 +1,57 @@
+{
+ "name": "Order form: Trocraft Pvt Ltd",
+ "template": "order_form",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Trocraft Pvt Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40802",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Rafe Pilbri",
+  "billing_email": "ap@trocraft.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Lexumbra",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-LEXU-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Trocraft Pvt Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Lexumbra",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rafe Pilbri",
+   "email": "rafe.pilbri@trocraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ines Jybreil",
+   "email": "ines.jybreil@lexumbra.example",
+   "title": "Client Partner"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "LXM-REVIE-RETAI"
+  },
+  {
+   "quantity": "20",
+   "sku": "LXM-REVIE-DAY"
+  }
+ ]
+}

@@ -13,6 +13,7 @@ Every key can be set in the config JSON. Unknown keys stop the run with a JSON e
 |---|---|---|---|
 | `period_months` | 12 | [wiki: marketing-spend-ratio] | Window for sourced share, channels and the spend ratio: the twelve complete months before the as-of month ("a trailing twelve months") |
 | `fiscal_year_start_month` | 1 | [pack default] | Quarter boundaries |
+| `date_order` | auto | [setting] | `dmy`, `mdy` or `auto`: how `03/04/2026` reads (see Day/month order) |
 | `utc_offset_hours` | 0 | [pack default] | Timestamps with a zone (`Z`, `+02:00`, `-0500`) are moved to this offset before they are put in a day or month; timestamps without a zone are taken as already local |
 | `currency` | "" | [pack default] | The one currency every amount must be in; blank: the one the files use |
 | `fx` | {} | [setting] | Rates into `currency`. Without them, mixed currencies are "not assessed", never added |
@@ -30,7 +31,9 @@ Every key can be set in the config JSON. Unknown keys stop the run with a JSON e
 | `rejection_trigger_months` | 2 | [vendor: Rework, a placeholder] | ... for this many complete months running |
 | `sal_to_opp_floor` | 0.5 | [operator] | Accepted MQLs linked to an opportunity below this share: look at scoring and definitions |
 | `cac_lag_months` | 3 | [practitioner: Clouded Judgement] | S&M lag for CAC and payback (one quarter) |
-| `gross_margin` | null | [setting] | Required for payback. Never assumed; without it payback is "not assessed" |
+| `gross_margin` | null | [setting] | For payback and lifetime value. Blank: the subscription margin measured from the revenue file, else the total one; with neither, "not assessed". Never assumed |
+| `ltv_match_min` | 0.9 | [pack default] | Share of a cohort that must be found in the customer revenue file before its lifetime value is shown |
+| `ltv_min_churned` | 5 | [pack default] | Fewer churned customers than this give no lifespan: one churn more or less would change it by a fifth or more |
 | `payback_targets` | smb 12, mid-market 18, enterprise 24 | [practitioner: Bessemer 2021] | Payback targets by segment (segments are matched loosely: "SMB", "Mid-Market", "Ent") |
 | `segment_untagged_max` | 0.10 | [pack default] | More S&M without a segment than this: segment payback is shown but not judged |
 | `spend_includes_sbc` | null | [setting] | Whether spend includes stock-based compensation; the report says "not stated" until set |
@@ -56,6 +59,12 @@ management [company: GitLab Handbook].
 2. else the field history (`--history`): a value set or corrected within `set_at_creation_grace_days` of the
    created date is the value at creation; otherwise the old value of the first change after creation;
 3. else the current value (said in `credit_changes.csv`, column `kind`, and in the report).
+
+The history is read for the sourced-by field under its usual names (sourced by, source, opportunity source, pipeline
+source, lead source) and under your own column name when the config's `columns` maps one to `sourced_by`; a Salesforce
+API name (`Lead_Source__c`) is the same field. "None" under "Pipeline credit changes" means the field was looked for and
+no change was found. When the history never names the field, or there is no history and no filled
+`original_sourced_by`, the report and `credit_changes_status` in the JSON say "not assessed" and list the fields seen.
 
 Values are compared after mapping and ignoring case and spacing, so "marketing " and "Marketing" are the same.
 
@@ -103,6 +112,11 @@ are labelled as such" (vendor: HubSpot attribution reports)]
 - Index = win rate x average won value / median won cycle days, divided by the same figure for all channels
   together (1.00x). This is the vendor benchmark's method; its published values (partner referral 1.3x, paid 0.68x)
   are context, not thresholds.
+- A channel with enough closed deals and no win has an index of 0 (a 0% win rate times anything) and ranks last. It
+  is not left out: many leads and no wins is what the finding below looks for.
+- A channel is listed without a rank when it has fewer than `min_closed_to_rank` closed deals, when amounts are in
+  mixed currencies, or when its won deals carry no amount or readable cycle. `channels.csv` `note` and
+  `why_not_ranked` in the JSON say which.
 - Ranked on the index. Lead count (from `--leads`, leads created in the period) is shown beside it and not used.
 - Finding: the channel with the most leads ranks in the bottom half on the index [pack default rule].
 
@@ -168,6 +182,47 @@ Not used as thresholds: the 13% "MQL to SQL" figure (it measured lead to opportu
   through that channel. Labelled "programme spend only, not fully loaded" on every row: compare channels with each
   other, never with a benchmark. Spend channels with no matching opportunity channel are listed.
 
+## Gross margin, lifetime value and magic number
+
+[wiki: gross-margin, customer-lifetime-value, ltv-to-cac-ratio, magic-number]. All in `unit_economics.csv` (measure,
+basis, scope, period, customers, numerator, denominator, value, small_sample, status) and `unit_economics` in the JSON.
+One currency; a mix with no `fx` is "not assessed".
+
+**Gross margin** = (revenue - COGS) / revenue, per complete quarter and over the trailing four, as a share to 4 decimals.
+
+- Total from `revenue` and `cogs`; subscription from `subscription_revenue` and `subscription_cogs` (services out);
+  services the same way. With no total column, the total is the sum of the two parts. COGS is hosting, third-party data or
+  software in the product and front-line operations, not S&M, R&D or G&A: the file must already say so.
+- A month with no figure in a period makes that period "not assessed".
+- **Used for payback and lifetime value:** the config's `gross_margin`; else subscription; else total, trailing four
+  quarters. The report and `margin_used` say which. A config value more than 5 points from the measured one is noted.
+
+**Lifetime value** is gross profit, never revenue. Needs `--customer-revenue` (account, month, revenue).
+
+- **Measured cohorts (the version to quote, and the only safe one for a young company):** a cohort is the new customers won
+  in a quarter. Each customer's clock starts at their first month with revenue from the won month on. 12-month value =
+  revenue in those 12 months x gross margin, summed / customers in the cohort; the same for 24. A customer who leaves adds
+  nothing after that.
+- "Not assessed" when a customer in the cohort has had less than 12 (24) months, when under `ltv_match_min` (90%) of the
+  cohort is in the file, or when the file skips a month. Cohort counts are customers found.
+- **Net of CAC** = that value - blended CAC for the same quarter (S&M lagged `cac_lag_months` / new customers), and
+  **LTV:CAC** = the value / that CAC: same customers, same period.
+- **Lifespan version** (last 12 months of the file): yearly gross profit per customer x lifespan. Yearly gross profit =
+  12-month revenue x gross margin / average paying customers; lifespan in years = 1 / share of the customers paying just
+  before those months who paid nothing in the last one. The status states the lifespan and says when it is longer than the
+  history. With no churn the lifespan is infinite, and with fewer than `ltv_min_churned` (5) churned customers it rests on
+  chance (1 of 200 gives 200 years), so no figure is given. Its LTV:CAC uses the trailing four quarters' CAC.
+- Skok's 3:1 is a guideline for the whole lifetime [practitioner, 2013]: don't hold a 12-month ratio to it. Not cut by
+  segment.
+
+**Magic number** = net new ARR in the quarter / S&M in the quarter before (the wiki's ARR version, on net new ARR).
+
+- Net new ARR = ARR at the quarter's last month - ARR at the last month of the quarter before. With no `arr` column:
+  (quarterly revenue - the quarter before's) x 4, on subscription revenue when given; on total revenue the basis says that
+  one-time revenue is still in it.
+- The spend file must have sales costs: on marketing spend alone it is "not assessed". The lag is one quarter whatever
+  `cac_lag_months` says.
+
 ## Product-led funnel
 
 [wiki: marketing (product-led acquisition), pqa-to-opportunity-rate, failure mode self-serve-and-sales-split]
@@ -188,12 +243,25 @@ Not used as thresholds: the 13% "MQL to SQL" figure (it measured lead to opportu
 
 - Headers are matched loosely (`lead_source` reads as sourced_by; `acv`, `arr` as amount). The `columns` config
   key maps any other header.
-- Dates: ISO, `2026-03`, US or day-first numeric dates (decided once per file from values that can only be read one
-  way), "Mar 10, 2026". Timestamps accept ISO or numeric dates such as `24/08/2026 09:30`, with `T` or a space and
+- Dates: ISO, `2026-03`, US or day-first numeric dates (see the next line), "Mar 10, 2026". Timestamps accept ISO or numeric dates such as `24/08/2026 09:30`, with `T` or a space and
   an optional zone. The same file-wide day/month order applies to numeric timestamps.
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: a file the run needs
+  (opportunities) stops it with an error that names the setting, any other file is left out and what needs it says
+  "not assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`) always wins. A
+  time after the date (`01/02/2026, 10:15 AM`) is fine.
 - Amounts: `.` decimal, `,` thousands, a currency sign or code before or after. "$" alone names several currencies
   and is left to the currency column.
-- Statuses: "won" in the words is won, "lost" is lost, anything else (blank too) is open. Types: "renewal",
+- Statuses: negated forms are read first ("Closed - Not Won" is lost, "Not yet won" is open);
+  "Closed Won - awaiting PO" is won, "Won - pending signature" isn't yet; then "won" in the words is won,
+  "lost" is lost, anything else (blank too) is open. A lead's decision comes from its accepted or rejected date, else its
+  status: rejected, declined, disqualified, not accepted and the like are rejections; statuses that decide nothing are listed
+  in the data notes. Types: "renewal", then
   expansion words (expansion, upsell, cross-sell, add-on, upgrade, existing), else new business; with no type
   column every opportunity is new business and the report says so.
 - Cells that read like an instruction to an AI are listed and never followed. CSV cells that start with `=`, `+`,

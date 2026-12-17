@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-UNDE-Q007",
+      "quote_sha256": "deac62fd7750606fc0ba3b08deb3ef0fda6b827cbfb751fe622739e09db73b63",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Vuskcae",
+          "email": "kit.vuskcae@sarkport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Soren Quouguth",
+          "email": "soren.quouguth@underwrixa.example"
+        }
+      ],
+      "document_sha256": "0871e6caa712a39e9e99e0b69324ac51aaf055a794b812cb5273fd680818e57a",
+      "manifest_sha256": "64913d4d6a83d6b12e986743f620b1c5f505ed1a3d50a6bb1bd3bdbfa47f48a1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1be823ab6f2d793a3b7b780c73dcdd773ea8bb27f0ee0dcf5341cb6d44858c5f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Vuskcae",
+      "email": "kit.vuskcae@sarkport.example",
+      "signature_text": "Kit Vuskcae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0871e6caa712a39e9e99e0b69324ac51aaf055a794b812cb5273fd680818e57a",
+      "manifest_sha256": "64913d4d6a83d6b12e986743f620b1c5f505ed1a3d50a6bb1bd3bdbfa47f48a1",
+      "prev_hash": "1be823ab6f2d793a3b7b780c73dcdd773ea8bb27f0ee0dcf5341cb6d44858c5f",
+      "hash": "75bf1455c6bf1ea67732c3a94a9d9a6e461b6da60a42f06034f8cd03c76ac6f1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Soren Quouguth",
+      "email": "soren.quouguth@underwrixa.example",
+      "signature_text": "Soren Quouguth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0871e6caa712a39e9e99e0b69324ac51aaf055a794b812cb5273fd680818e57a",
+      "manifest_sha256": "64913d4d6a83d6b12e986743f620b1c5f505ed1a3d50a6bb1bd3bdbfa47f48a1",
+      "prev_hash": "75bf1455c6bf1ea67732c3a94a9d9a6e461b6da60a42f06034f8cd03c76ac6f1",
+      "hash": "3f2d54bbb49efcd7b380cc9872db2b1b2d735da6abf7c19428e14356efeb69eb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0871e6caa712a39e9e99e0b69324ac51aaf055a794b812cb5273fd680818e57a",
+      "manifest_sha256": "64913d4d6a83d6b12e986743f620b1c5f505ed1a3d50a6bb1bd3bdbfa47f48a1",
+      "prev_hash": "3f2d54bbb49efcd7b380cc9872db2b1b2d735da6abf7c19428e14356efeb69eb",
+      "hash": "181ac7e721423a4ee5f0f89beb16ec2d2b682c0907c346f69ac3ccd7111c5b39"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0d7e91e76516716f2a58a7419185aab7cd3ffa54da40d37df7d61d86b8e4a0af",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0871e6caa712a39e9e99e0b69324ac51aaf055a794b812cb5273fd680818e57a",
+      "manifest_sha256": "64913d4d6a83d6b12e986743f620b1c5f505ed1a3d50a6bb1bd3bdbfa47f48a1",
+      "prev_hash": "181ac7e721423a4ee5f0f89beb16ec2d2b682c0907c346f69ac3ccd7111c5b39",
+      "hash": "e2aeb0f972a1dc615016bc32122253f56504a9ced1c7289104a22df9c37b17ff"
+    }
+  ]
+}

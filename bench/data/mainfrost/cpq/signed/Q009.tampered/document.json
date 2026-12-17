@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gysscraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pia Kiamfo",
+      "email": "pia.kiamfo@gysscraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Zousri",
+      "email": "ulla.zousri@mainfrost.example",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "41c6f88a756a23540a7856e3b59dc126445950af589df14d23f4810961e66b19",
+    "document.html": "d48f93f5ed7054945b7a841ab291a1cc8dbd333d21595c170859d5964911065d",
+    "document.pdf": "3e0578e68bb7feb7da5a2299dfc10e0e44921cb6a0622c1b9d3dcec8dabf297c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9946793c956e20c714cf40a466be1970383aec1dcb0fd69df6412b5dd5a28fc3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

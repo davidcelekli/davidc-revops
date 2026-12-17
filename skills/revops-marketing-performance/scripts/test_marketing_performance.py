@@ -338,6 +338,85 @@ class Influence(Base):
         self.assertEqual(s["influence"]["top_channel_by_model"]["first_touch_value"], "Paid social")
 
 
+class CreditFieldName(Base):
+    def hist(self, field):
+        return self.f.csv("h.csv", [{"opportunity_id": "O1", "field": field, "old_value": "AE", "new_value": "Marketing",
+                                     "changed_at": "2026-05-01", "changed_by": "x"}])
+
+    def report(self):
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            return fh.read().split("## Pipeline credit changes")[1].split("##")[0]
+
+    def test_history_names_the_field_by_the_mapped_label(self):
+        cfg = {"columns": {"Who Found It": "sourced_by"}}
+        for name in ("Who Found It", "Who_Found_It__c", "who found it"):
+            with self.subTest(field=name):
+                s = self.go([opp(1)], "--history", self.hist(name), cfg=cfg)
+                self.assertEqual(s["credit_changed_after_creation"], ["O1"])
+                self.assertEqual(s["credit_changes_status"], "assessed")
+
+    def test_a_history_without_the_field_is_not_assessed(self):
+        s = self.go([opp(1)], "--history", self.hist("Next Step"))
+        self.assertEqual(s["credit_changed_after_creation"], [])
+        self.assertIn("Next Step", s["credit_changes_status"])
+        self.assertTrue(any(x.startswith("Credit changed after creation") for x in s["not_assessed"]))
+        self.assertIn("Not assessed: the field history names no field", self.report())
+
+    def test_a_history_with_the_field_and_no_change_says_none(self):
+        h = self.f.csv("h.csv", [{"opportunity_id": "O1", "field": "Lead Source", "old_value": "", "new_value": "Marketing",
+                                  "changed_at": "2026-03-01", "changed_by": "x"}])
+        s = self.go([opp(1)], "--history", h)
+        self.assertEqual(s["credit_changes_status"], "assessed")
+        self.assertFalse(any(x.startswith("Credit changed") for x in s["not_assessed"]))
+
+    def test_a_label_mapped_to_another_field_is_not_credit(self):
+        s = self.go([opp(1)], "--history", self.hist("Route In"), cfg={"columns": {"Route In": "channel"}})
+        self.assertEqual(s["credit_changed_after_creation"], [])
+        self.assertIn("not assessed", s["credit_changes_status"])
+
+
+class ChannelsWithoutWins(Base):
+    def rows(self, start, n, chan, won=0, **kw):
+        return [opp(start + i, channel=chan, status="Closed Won" if i < won else "Closed Lost", **kw) for i in range(n)]
+
+    def leads(self, **per):
+        return self.f.csv("l.csv", [{"lead_id": f"{c}{i}", "channel": c.replace("_", " "), "created_at": "2026-02-01"}
+                                    for c, n in per.items() for i in range(n)])
+
+    def test_enough_closed_deals_and_no_win_ranks_last(self):
+        rows = self.rows(100, 14, "Content syndication") + self.rows(200, 12, "Referral", 5) + self.rows(300, 12, "Events", 2)
+        s = self.go(rows, "--leads", self.leads(Content_syndication=90, Referral=5, Events=9))
+        ch = {c["channel"]: c for c in s["channels"]}
+        self.assertEqual([ch[c]["rank"] for c in ("Referral", "Events", "Content syndication")], [1, 2, 3])
+        self.assertEqual(ch["Content syndication"]["index"], 0)
+        hit = [f for f in s["findings"] if f["id"] == "most-leads-lowest-quality"]
+        self.assertEqual(len(hit), 1)
+        self.assertIn("Content syndication", hit[0]["value"])
+
+    def test_too_few_closed_deals_stays_unranked_and_quiet(self):
+        rows = self.rows(100, 9, "Content syndication") + self.rows(200, 12, "Referral", 5) + self.rows(300, 12, "Events", 2)
+        rows += self.rows(400, 12, "Organic", 3)
+        s = self.go(rows, "--leads", self.leads(Content_syndication=90, Referral=15, Events=9, Organic=4))
+        ch = {c["channel"]: c for c in s["channels"]}
+        self.assertIsNone(ch["Content syndication"]["rank"])
+        self.assertIn("fewer than 10 closed", ch["Content syndication"]["why_not_ranked"])
+        self.assertNotIn("most-leads-lowest-quality", [f["id"] for f in s["findings"]])
+
+    def test_the_note_gives_the_real_reason(self):
+        rows = self.rows(100, 12, "Referral", 5, close_date="") + self.rows(200, 12, "Events", 3)
+        ch = {c["channel"]: c for c in self.go(rows)["channels"]}
+        self.assertIn("readable cycle", ch["Referral"]["why_not_ranked"])
+        rows = self.rows(100, 12, "Referral", 5) + self.rows(200, 12, "Events", 3, currency="EUR")
+        ch = {c["channel"]: c for c in self.go(rows)["channels"]}
+        self.assertIn("mixed currencies", ch["Events"]["why_not_ranked"])
+
+
+class TypeValues(Base):
+    def test_hubspot_internal_deal_types(self):
+        self.assertEqual([mp.type_of(x) for x in ("newbusiness", "existingbusiness", "renewal")],
+                         ["new business", "expansion", "renewal"])
+
+
 class Channels(Base):
     def test_fewer_leads_higher_win_rate_ranks_higher(self):
         rows = []
@@ -440,6 +519,121 @@ class Acceptance(Base):
         self.assertIn("score-bands-dont-separate", self.ids(s))
 
 
+class UnitEconomics(Base):
+    """As of 2026-12-01: complete quarters 2025-Q4 to 2026-Q3."""
+
+    def series(self, start, n):
+        y, m = start
+        for _ in range(n):
+            yield f"{y}-{m:02d}"
+            y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+    def rev(self, start=(2025, 7), n=17, **cols):
+        rows = [{"month": m, **{k: str(v(i) if callable(v) else v) for k, v in cols.items()}}
+                for i, m in enumerate(self.series(start, n))]
+        return self.f.csv("rev.csv", rows)
+
+    def spend(self, start=(2024, 7), n=29, sales=True):
+        rows = [{"month": m, "function": f, "amount": "1000"} for m in self.series(start, n)
+                for f in (("Marketing", "Sales") if sales else ("Marketing",))]
+        return self.f.csv("s.csv", rows)
+
+    def cust(self, book):
+        return self.f.csv("c.csv", [{"account": a, "month": m, "revenue": str(v)} for a, start, n, v in book
+                                    for m in self.series(start, n)], ["account", "month", "revenue"])
+
+    def wins(self, *names, close="2025-02-10"):
+        return [opp(i, account=a, created_date="2025-01-05", close_date=close, amount="12000") for i, a in enumerate(names)]
+
+    def rows(self, s, key):
+        return {(x["measure"], x["basis"], x["scope"]): x for x in s["unit_economics"][key]["rows"]}
+
+    def test_margins_apart_and_subscription_feeds_payback(self):
+        s = self.go(self.wins("A") + [opp(9, account="N", created_date="2026-02-01", close_date="2026-02-02", amount="24000")],
+                    "--spend", self.spend(), "--revenue", self.rev(revenue=1000, cogs=400, subscription_revenue=800,
+                                                                   subscription_cogs=200, services_revenue=200, services_cogs=200))
+        g = self.rows(s, "gross_margin")
+        self.assertEqual([g[("gross margin", k, "trailing 4 quarters")]["value"] for k in ("total", "subscription", "services")],
+                         [0.6, 0.75, 0.0])
+        self.assertEqual(s["unit_economics"]["margin_used"]["value"], 0.75)
+        # lagged S&M 24,000 / (24,000 x 0.75) x 12
+        self.assertEqual(s["cac_payback"]["trailing"]["payback_months"], 16.0)
+
+    def test_a_config_margin_wins_and_a_missing_one_is_not_assumed(self):
+        rev = self.rev(revenue=1000, cogs=400)
+        s = self.go(self.wins("A"), "--revenue", rev, cfg={"gross_margin": 0.8})
+        self.assertEqual(s["unit_economics"]["margin_used"], {"value": 0.8, "basis": "config"})
+        self.assertTrue(any("60.0%" in n and "check which" in n for n in s["data_notes"]))
+        s = self.go(self.wins("A"), "--revenue", self.rev(revenue=1000))
+        self.assertIsNone(s["unit_economics"]["margin_used"]["value"])
+        self.assertIn("needs cogs", s["unit_economics"]["gross_margin"]["status"])
+        s = self.go(self.wins("A"), "--revenue", self.rev(revenue=1000, cogs=lambda i: "" if i == 8 else 400))
+        self.assertIn("11 of 12", self.rows(s, "gross_margin")[("gross margin", "total", "trailing 4 quarters")]["status"])
+
+    def test_cohort_value_is_gross_profit_net_of_cac(self):
+        # A pays 1,000 a month throughout; B 500 for six months, then leaves
+        book = [("A", (2025, 2), 22, 1000), ("B", (2025, 3), 6, 500), ("Old", (2025, 1), 1, 10)]
+        s = self.go(self.wins("A", "B"), "--customer-revenue", self.cust(book), "--spend", self.spend(), cfg={"gross_margin": 0.8})
+        x = self.rows(s, "lifetime_value")
+        c = "12-month cohort", "2025-Q1"
+        # (12,000 + 3,000) x 0.8 / 2; CAC = 3 months x 2,000 / 2 customers
+        self.assertEqual((x[("lifetime value",) + c]["value"], x[("lifetime value net of CAC",) + c]["value"],
+                          x[("LTV:CAC",) + c]["value"]), (6000, 3000, 2.0))
+        self.assertIn("under 24 months", x[("lifetime value", "24-month cohort", "2025-Q1")]["status"])
+        # last 12 months: 2 customers at the start? B had left by November 2025, so one, and nobody churned
+        life = [v for k, v in x.items() if k[1].startswith("lifespan")]
+        self.assertIn("infinite", life[0]["status"])
+        self.assertEqual(life[0]["value"], "")
+
+    def test_lifespan_version_states_its_assumption(self):
+        book = [("A", (2025, 2), 22, 1000), ("B", (2025, 2), 22, 1000), ("C", (2025, 2), 16, 1000)]   # C leaves after May 2026
+        s = self.go(self.wins("A", "B", "C"), "--customer-revenue", self.cust(book), cfg={"gross_margin": 0.8, "ltv_min_churned": 1})
+        v = next(v for k, v in self.rows(s, "lifetime_value").items() if k[1].startswith("lifespan"))
+        # 1 of 3 churned: 3 years. Yearly gross profit per customer = 0.8 x 12,000
+        self.assertEqual((v["value"], v["small_sample"]), (28800, True))
+        self.assertIn("3.0-year lifespan, longer than the 22 months", v["status"])
+
+    def test_unmatched_or_gappy_revenue_gives_no_figure(self):
+        s = self.go(self.wins("A", "B"), "--customer-revenue", self.cust([("A", (2025, 1), 23, 1000)]), cfg={"gross_margin": 0.8})
+        self.assertIn("1 of 2 new customers", self.rows(s, "lifetime_value")[("lifetime value", "12-month cohort", "2025-Q1")]["status"])
+        s = self.go(self.wins("A"), "--customer-revenue", self.cust([("A", (2025, 2), 5, 1000), ("A", (2025, 8), 16, 1000)]),
+                    cfg={"gross_margin": 0.8})
+        self.assertIn("no rows for 2025-07", s["unit_economics"]["lifetime_value"]["status"])
+        s = self.go(self.wins("A"), "--customer-revenue", self.cust([("A", (2025, 2), 22, 1000)]), cfg={"gross_margin": 0.8})
+        self.assertIn("starts in 2025-02", self.rows(s, "lifetime_value")[("lifetime value", "12-month cohort", "2025-Q1")]["status"])
+        s = self.go(self.wins("A"), "--customer-revenue", self.cust([("A", (2025, 2), 22, 1000)]))
+        self.assertIn("no gross margin", s["unit_economics"]["lifetime_value"]["status"])
+
+    def report(self):
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_an_implausible_magic_number_is_not_ok(self):
+        s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 10 ** 8 + 10 ** 6 * i))
+        m = self.rows(s, "magic_number")[("magic number", "net new ARR", "2026-Q3")]
+        self.assertEqual(m["value"], 500)                     # the figure stays, its status says why not to trust it
+        self.assertIn("same unit and currency", m["status"])
+        self.assertEqual(s["unit_economics"]["magic_number"]["status"], "assessed")
+        s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 100000 + 1000 * i))
+        self.assertEqual(self.rows(s, "magic_number")[("magic number", "net new ARR", "2026-Q3")]["status"], "ok")
+
+    def test_the_lifetime_value_note_needs_a_lifetime_value(self):
+        self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 100000 + 1000 * i))
+        self.assertNotIn("12 and 24 month figures", self.report())
+        self.assertNotIn("{'", self.report())
+
+    def test_magic_number_versions(self):
+        s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 100000 + 1000 * i, revenue=9000))
+        m = self.rows(s, "magic_number")[("magic number", "net new ARR", "2026-Q3")]
+        self.assertEqual((m["numerator"], m["denominator"], m["value"]), (3000, 6000, 0.5))
+        s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(revenue=lambda i: 1000 + 100 * i))
+        m = next(v for k, v in self.rows(s, "magic_number").items() if k[2] == "2026-Q3")
+        self.assertEqual((m["numerator"], m["value"]), (3600, 0.6))   # quarterly revenue up 900, x 4
+        self.assertIn("one-time revenue not taken out", m["basis"])
+        s = self.go(self.wins("A"), "--spend", self.spend(sales=False), "--revenue", self.rev(arr=1))
+        self.assertIn("no sales costs", s["unit_economics"]["magic_number"]["status"])
+
+
 class Payback(Base):
     def spend(self, rows):
         return self.f.csv("s.csv", rows, ["month", "function", "channel", "segment", "amount"])
@@ -470,7 +664,7 @@ class Payback(Base):
 
     def test_label_names_the_new_customer_arr_formula(self):
         # consistency check: revops-dashboards' board metrics show "CAC payback (net new ARR)", prior-period S&M on
-        # net new ARR; wiki metrics/cac-payback-period.md lists both and says to state which is used
+        # net new ARR; wiki RevOps wiki: CAC payback period lists both and says to state which is used
         s = self.go(self.wins(), "--spend", self.spend(self.months(amount=12000)), cfg={"gross_margin": 0.8})
         f = next(x for x in s["findings"] if x["id"] == "payback-over-target:smb")
         self.assertEqual(f["check"], "CAC payback (new-customer ARR) by segment")
@@ -479,7 +673,7 @@ class Payback(Base):
         with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
             md = fh.read()
         self.assertIn("## CAC and CAC payback (new-customer ARR)", md)
-        self.assertIn("metrics/cac-payback-period.md", md.split("## CAC and CAC payback", 1)[1].split("\n## ", 1)[0])
+        self.assertIn("RevOps wiki: CAC payback period", md.split("## CAC and CAC payback", 1)[1].split("\n## ", 1)[0])
         self.assertIn("CAC payback (net new ARR)", md)
         self.assertEqual(s["cac_payback"]["trailing"]["payback_months"], 13.5)   # the number is unchanged
 
@@ -608,6 +802,53 @@ class Outputs(Base):
         with open(os.path.join(self.out, "marketing_summary.json"), encoding="utf-8") as fh:
             s = json.load(fh)
         self.assertEqual(len(s["instruction_like"]), 1)
+
+
+class NegatedWords(Base):
+    def test_deal_status_and_type(self):
+        self.assertEqual([mp.status_of(x) for x in ("Closed - Not Won", "Never won", "Not yet won", "Closed Won")],
+                         ["lost", "lost", "open", "won"])
+        self.assertEqual([mp.type_of(x) for x in ("New product for existing customer", "New, not a renewal", "Renewal")],
+                         ["expansion", "new business", "renewal"])
+
+    def test_lead_decisions(self):
+        for want, words in (("rejected", ("Not accepted", "Unaccepted", "Declined", "Sales declined", "Sales rejected", "Disapproved", "Not qualified")),
+                            ("accepted", ("Accepted", "Sales accepted", "SAL", "Working")),
+                            ("", ("Not yet accepted", "New", "", "Not contacted", "Open"))):
+            for w in words:
+                with self.subTest(w=w):
+                    self.assertEqual(mp.decision_of(w), want)
+
+    def test_a_declined_lead_lowers_acceptance_and_unknown_words_are_listed(self):
+        L = [{"lead_id": str(i), "channel": "Organic", "mql_at": "2026-05-04T10:00:00Z", "status": x}
+             for i, x in enumerate(["Accepted", "Not accepted", "Sales declined", "Parked"])]
+        s = self.go([opp(1)], "--leads", self.f.csv("l.csv", L))
+        self.assertEqual((s["mql_acceptance"]["overall"]["x"], s["mql_acceptance"]["overall"]["n"]), (1, 3))
+        self.assertTrue(any("Parked (1)" in n for n in s["data_notes"]))
+
+
+class FewChurns(Base):
+    series, cust, wins, rows = UnitEconomics.series, UnitEconomics.cust, UnitEconomics.wins, UnitEconomics.rows
+
+    def life(self, gone, n=40):
+        book = [(f"K{i}", (2025, 2), 16 if i < gone else 22, 1000) for i in range(n)]
+        s = self.go(self.wins("K0", "K1"), "--customer-revenue", self.cust(book), cfg={"gross_margin": 0.8})
+        return next(v for k, v in self.rows(s, "lifetime_value").items() if k[0] == "lifetime value" and k[1].startswith("lifespan"))
+
+    def test_a_lifespan_from_one_churn_is_not_assessed(self):
+        x = self.life(1)
+        self.assertIn("not assessed: 1 of 40 customers churned", x["status"])
+        self.assertEqual(x["value"], "")
+
+    def test_five_churns_give_a_lifespan(self):
+        self.assertEqual(self.life(5)["value"], 0.8 * 12000 * 8)
+
+
+class WonAndWaiting(unittest.TestCase):
+    def test_won_and_only_waiting_for_the_order_is_won(self):
+        for x, want in (("Closed Won - awaiting PO", True), ("Won - pending invoice", True), ("Won - pending signature", None),
+                        ("Pending - won verbally", None), ("Awaiting PO", None)):
+            self.assertEqual(mp.won_state(x), want, x)
 
 
 if __name__ == "__main__":

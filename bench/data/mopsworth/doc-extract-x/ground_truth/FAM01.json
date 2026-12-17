@@ -1,0 +1,410 @@
+{
+  "account": "Ceisvaev BV",
+  "account_id": "A00188",
+  "arr": [
+    {
+      "arr": 21600,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 28800,
+      "date": "2024-12-01"
+    },
+    {
+      "arr": 36000,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 50400,
+      "date": "2025-12-01"
+    },
+    {
+      "arr": 57600,
+      "date": "2026-12-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "CAD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-04-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-017",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Fenn Praewo",
+        "Joss Grunjyn"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-04-29"
+    },
+    {
+      "annuals": [
+        21600,
+        28800,
+        43200,
+        50400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 30,
+      "number": "OF-2024-0127",
+      "one_time": 5400,
+      "one_time_name": "Implementation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 21600,
+          "end": "2024-11-30",
+          "fee": 10800,
+          "label": "Period 1",
+          "months": 6,
+          "price": 1440,
+          "qty": 15,
+          "start": "2024-06-01"
+        },
+        {
+          "annual": 28800,
+          "end": "2025-11-30",
+          "fee": 28800,
+          "label": "Period 2",
+          "months": 12,
+          "price": 1440,
+          "qty": 20,
+          "start": "2024-12-01"
+        },
+        {
+          "annual": 43200,
+          "end": "2026-11-30",
+          "fee": 43200,
+          "label": "Period 3",
+          "months": 12,
+          "price": 1440,
+          "qty": 30,
+          "start": "2025-12-01"
+        },
+        {
+          "annual": 50400,
+          "end": "2027-05-31",
+          "fee": 25200,
+          "label": "Period 4",
+          "months": 6,
+          "price": 1440,
+          "qty": 35,
+          "start": "2026-12-01"
+        }
+      ],
+      "product": "Territory licence",
+      "quote_total": 113400,
+      "recurring": 108000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Bryn Wialtby",
+        "Kit Gremvos"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1750,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 113400,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "add": {
+        "annual": 7200,
+        "end": "2027-05-31",
+        "fee": 17400,
+        "months": 29,
+        "price": 1440,
+        "qty": 5,
+        "start": "2025-01-01"
+      },
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": 7200,
+          "what": "add"
+        }
+      ],
+      "date": "2024-12-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.html",
+      "format": "html",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Faro Kuthwev",
+        "Orin Giarzu"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4850,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2025-01-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2026-01-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Bryn Wialtby",
+        "Teo Nialdeil"
+      ],
+      "specials": [],
+      "start": "2026-02-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 2,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 25200,
+        "date": "2024-06-01",
+        "due": "2024-07-01",
+        "end": "2025-05-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 46800,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-05-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Triamhub SA",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 16",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 6",
+    "Counterparts": "Section 8",
+    "Events Beyond Control": "Section 9",
+    "Fees": "Section 1",
+    "Governing Law": "Section 10",
+    "Indemnification": "Section 11",
+    "Insurance": "Section 12",
+    "Liability": "Section 14",
+    "Non-Disclosure": "Section 7",
+    "Order of Precedence": "Section 15",
+    "Proprietary Rights": "Section 13",
+    "Restrictions on Use": "Section 5",
+    "Special Terms": "Section 4",
+    "Sub-Contracting": "Section 17",
+    "Support": "Section 18",
+    "Survival": "Section 19",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 20"
+  },
+  "segments": [
+    {
+      "annual": 21600,
+      "doc": "order",
+      "end": "2024-11-30",
+      "line": "Territory licence",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 28800,
+      "doc": "order",
+      "end": "2025-11-30",
+      "line": "Territory licence",
+      "start": "2024-12-01"
+    },
+    {
+      "annual": 43200,
+      "doc": "order",
+      "end": "2026-11-30",
+      "line": "Territory licence",
+      "start": "2025-12-01"
+    },
+    {
+      "annual": 50400,
+      "doc": "order",
+      "end": "2027-05-31",
+      "line": "Territory licence",
+      "start": "2026-12-01"
+    },
+    {
+      "annual": 7200,
+      "doc": "amd1",
+      "end": "2027-05-31",
+      "line": "added",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "amend"
+}

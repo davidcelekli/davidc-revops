@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Nothing is payable per thousand events as long as consumption stays within the bundle.",
+      "value": "1.75"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 January 2024",
+      "value": "2024-01-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 2,
+      "quote": "It is A$97,920.00: every fee for every year of the term is contained in that sum.",
+      "value": "97920.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer: Voutrae",
+      "value": "Voutrae"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Nothing is payable per thousand events as long as consumption stays within the bundle.",
+      "value": "2.75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Date Signed: 20 December 2023",
+      "value": "2023-12-20"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription End Date: 38 December 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 2,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    }
+  ]
+}

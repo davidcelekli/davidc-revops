@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Milo Brirstia",
+    "billing_email": "ap@trombase.example",
+    "company_number": "CN-62489",
+    "name": "Trombase BV",
+    "phone": "555-0152",
+    "po_number": "PO-7168",
+    "registered_address": "31 Example Road",
+    "tax_id": "EX-TAX-150710"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "10",
+      "sku": "MLG-OFFIC-USER"
+    }
+  ],
+  "name": "Order form: Trombase BV",
+  "signatories": [
+    {
+      "email": "milo.brirstia@trombase.example",
+      "name": "Milo Brirstia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.cibre@amalgora.example",
+      "name": "Calla Cibre",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Trombase BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Automation for Trombase BV"
+  }
+}

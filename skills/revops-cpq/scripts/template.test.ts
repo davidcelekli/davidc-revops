@@ -10,7 +10,7 @@ import { ChangeError } from "./lib/quote.ts";
 import { applyTemplateChanges, blankTemplate, readTemplateChanges, templateOutline } from "./lib/template_changes.ts";
 import { loadTemplate, SKILL_DIR } from "./lib/pipeline.ts";
 import { parseDocument, plain } from "./lib/markdown.ts";
-import { cli, ORDER_FORM_FIXTURE, pdfStrings, readyQuote, SAMPLES, scratch, writeJson } from "./test_helpers.ts";
+import { cli, legalEntry, ORDER_FORM_FIXTURE, pdfStrings, priceLegal, readyQuote, SAMPLES, scratch, writeJson } from "./test_helpers.ts";
 
 /** Templates: made, inspected, edited with typed changes (all or nothing) and previewed, never signable. */
 
@@ -224,8 +224,8 @@ test("template.ts new writes a validated template, refuses to overwrite without 
 test("template.ts show prints the outline (exit 0), and exits 0 listing the problem when the file does not read", () => {
   const shown = cli("template.ts", ["show", "--template", "order_form"]);
   assert.equal(shown.code, 0, shown.stdout);
-  assert.deepEqual([shown.json["slug"], (shown.json["sections"] as unknown[]).length, shown.json["problems"]], ["order_form", 14, []]);
-  assert.equal((shown.json["sections"] as { summary: string }[])[6]!.summary, "Services: one row per product on the quote (name, description)");
+  assert.deepEqual([shown.json["slug"], (shown.json["sections"] as unknown[]).length, shown.json["problems"]], ["order_form", 13, []]);
+  assert.equal((shown.json["sections"] as { summary: string }[])[5]!.summary, "Services: one row per product on the quote (name, description)");
   const dir = scratch();
   const bad = writeJson(dir, "bad.json", { slug: "bad", name: "Bad", roles: [{ slug: "client", name: "C" }], sections: [{ kind: "signatures", parties: [{ role: "ghost", label: "G" }] }] });
   const shownBad = cli("template.ts", ["show", "--template", bad]);
@@ -269,7 +269,7 @@ test("document.ts keeps a quote's own section changes when its template is a fil
   quote.template = file;
   quote.signatories.push({ role: "reseller", name: "Rae Seller", email: "rae@example.net" });
   const changes = writeJson(dir, "c.json", [{ action: "insert_section", section: { kind: "text", title: "Quote-only note", body: "Added on this quote." } }]);
-  const priced = cli("price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", writeJson(dir, "q.json", quote), "--changes", changes, "--out", join(dir, "p")]);
+  const priced = priceLegal(["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", writeJson(dir, "q.json", quote), "--changes", changes, "--out", join(dir, "p")]);
   assert.equal(priced.json["status"], "ready", priced.stdout);
   const make = (name: string, extra: string[] = []) => {
     const result = cli("document.ts", ["--quote", join(dir, "p", "priced_quote.json"), ...extra, "--out", join(dir, name)]);
@@ -291,7 +291,7 @@ test("document.ts keeps a quote's own section changes when its template is a fil
 test("document.ts with a starter named by short name or by its file keeps the quote's sections", () => {
   const dir = scratch();
   const changes = writeJson(dir, "c.json", [{ action: "insert_section", section: { kind: "text", title: "Quote-only note", body: "Added." } }]);
-  assert.equal(cli("price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", join(SAMPLES, "quote_annual.json"), "--changes", changes, "--out", join(dir, "p")]).code, 0);
+  assert.equal(priceLegal(["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", join(SAMPLES, "quote_annual.json"), "--changes", changes, "--out", join(dir, "p")]).code, 0);
   for (const [name, template] of [["short", "order_form"], ["file", join(SKILL_DIR, "templates", "order_form.json")]] as const) {
     const result = cli("document.ts", ["--quote", join(dir, "p", "priced_quote.json"), "--template", template, "--out", join(dir, name)]);
     assert.deepEqual([result.code, result.json["sections_from"]], [0, "quote"], result.stdout);
@@ -435,7 +435,7 @@ test("review P0: a doubled backslash in a clause opens no tag and no link in pre
   // The same text as a quote's own section change, through price.ts and document.ts.
   const quote = writeJson(dir, "q.json", readyQuote());
   const quoteChanges = writeJson(dir, "qc.json", [{ action: "insert_section", section: { kind: "text", title: "Note", body: text } }]);
-  assert.equal(cli("price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", quote, "--changes", quoteChanges, "--out", join(dir, "p")]).json["status"], "ready");
+  assert.equal(priceLegal(["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", quote, "--changes", quoteChanges, "--out", join(dir, "p")]).json["status"], "ready");
   assert.equal(cli("document.ts", ["--quote", join(dir, "p", "priced_quote.json"), "--out", join(dir, "d")]).code, 0);
   const markdown = readFileSync(join(dir, "d", "document.md"), "utf8");
   assert.match(markdown, /here/);
@@ -454,7 +454,10 @@ test("review P1: the quote's own sections are kept for its template by any path 
   writeJson(work, "q.json", readyQuote({ template: "tpl/mine.json" }));
   writeJson(work, "ch.json", [{ action: "insert_section", section: { kind: "text", title: "Quote-only clause", body: "Added on the quote." } }]);
   const priced = node(work, "price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", "q.json", "--changes", "ch.json", "--out", "p"]);
-  assert.equal(priced.json["status"], "ready", JSON.stringify(priced.json));
+  assert.equal(priced.json["status"], "needs_approval", JSON.stringify(priced.json));
+  const asked = JSON.parse(readFileSync(join(work, "q.json"), "utf8")) as object;
+  writeJson(work, "q.json", { ...asked, approved: [legalEntry(priced.json["approvals_pending"])] });
+  assert.equal(node(work, "price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", join(SAMPLES, "price_rules.csv"), "--quote", "q.json", "--changes", "ch.json", "--out", "p"]).json["status"], "ready");
   const pricedFile = join(work, "p", "priced_quote.json");
   const documentOf = (cwd: string, extra: string[], out: string) => {
     const made = node(cwd, "document.ts", ["--quote", pricedFile, ...extra, "--out", join(elsewhere, out)]);

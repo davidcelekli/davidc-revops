@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tripoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Starcoult",
+      "email": "alder.starcoult@tripoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Maelgraern",
+      "email": "vale.maelgraern@telquora.example",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "c245650e05a67f8b6850481d1f1326b3e42c9f6b0ee09f860b8381ca6c6705d2",
+    "document.html": "873af9afcb95d82847a4934062d5b5312802bf67d98e84a83308cf2926b3a5d1",
+    "document.pdf": "42d7924ee2c38be30243c64e947b63f4e4c0c83b0f0406ec65b16759c6d49486"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "837c79057452bbc49e5e5b4640f0fba5d019b7a453e093fd906bb98a50c54139",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

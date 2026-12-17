@@ -108,7 +108,9 @@ class Status(unittest.TestCase):
                 self.assertEqual(wl.norm_status(status, stage, reason, CFG)[:2], want)
 
     def test_fiscal_quarter_naming(self):
-        self.assertEqual(wl.fiscal_quarter(wl.dt.date(2026, 11, 3), 2)[0], "2027-Q4")
+        self.assertEqual(wl.fiscal_quarter(wl.dt.date(2026, 11, 3), 2)[0], "FY2027-Q4")
+        # the year says FY only when it isn't the calendar year
+        self.assertEqual([q[0] for q in wl.quarters_before(wl.dt.date(2026, 12, 15), 2, 10)], ["FY2026-Q3", "FY2026-Q4"])
         self.assertEqual([q[0] for q in wl.quarters_before(wl.dt.date(2026, 12, 15), 4, 1)],
                          ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"])
 
@@ -207,7 +209,7 @@ class WinRate(Run):
         w = self.s["win_rate"]
         self.assertEqual((w["narrow"], w["broad"], w["used"], w["used_n"]), (0.375, 0.3, "broad", 10))
         self.assertTrue(w["used_small_sample"])
-        self.assertIn("same as revops-pipeline-health-forecast", self.report)
+        self.assertIn("same as the pipeline health forecast review", self.report)
 
     def test_narrow_when_no_decisions_cannot_be_told(self):
         cols = [c for c in COLS if c != "loss_reason"]
@@ -302,6 +304,22 @@ class Quality(Run):
         self.run_wl(many(1, 9, amount="9000") + [deal(20, amount="25000")])
         self.assertNotIn("WL-LRQ-5", self.ids)
         self.assertEqual(self.s["loss_reason_quality"]["large_losses"], 0)
+
+    def test_the_detail_line_is_a_dollar_amount(self):
+        big = [{**d, "currency": "SEK"} for d in many(1, 8, amount="30000")]
+        self.run_wl(big)
+        q = self.s["loss_reason_quality"]
+        self.assertNotIn("WL-LRQ-5", self.ids)
+        self.assertNotIn("large_losses", q)
+        self.assertIn("no line is set for amounts in SEK", q["detail_note"])
+        self.assertIn("a US figure, not converted", self.report)
+        self.run_wl(big, config={"detail_required_above": 20000})       # set by the company: used
+        self.assertIn("Losses above SEK 20,000 without written detail", self.report)
+        self.assertIn("WL-LRQ-5", self.ids)
+        self.run_wl([{**d, "currency": "USD"} for d in big])
+        self.assertEqual(self.s["loss_reason_quality"]["detail_line"], 25000)
+        self.assertIn("Losses above $25,000 without written detail", self.report)   # the amount names its currency
+        self.assertIn("WL-LRQ-5", self.ids)
 
     def test_stage_fit(self):
         opps = [deal(1, reason="Price"), deal(2, reason="No budget"), deal(3, reason="Price"),
@@ -417,6 +435,11 @@ class Trend(Run):
         self.assertNotIn("WL-TRD-1", self.ids)
         self.assertTrue(all(s["status"] == "small sample: not tested" for s in self.s["reason_shifts"]
                             if s["from"] == "2026-Q2"))
+        # a row that was not tested shows no p-value, in the summary or in the report
+        self.assertTrue(all(s["p"] is None for s in self.s["reason_shifts"] if s["status"].endswith("not tested")))
+        rows = [x for x in self.report.splitlines() if "not tested |" in x]
+        self.assertTrue(rows)
+        self.assertFalse([x for x in rows if "p=" in x or "p<" in x])
 
 
 class Battlecards(Run):
@@ -529,6 +552,175 @@ class Names(Run):
         with open(os.path.join(self.out, "prep.json"), encoding="utf-8") as fh:
             prep = json.load(fh)
         self.assertTrue(any("'Acquired'" in t for t in prep["to_confirm"]))
+
+
+class CardWords(unittest.TestCase):
+    def go(self, trend, updated="2026-01-01", owner="Pat", review="", **n):
+        row = {"key": "orlo", "competitor": "Orlo", "trend": trend, "deals_recent": 9, "earlier_rate": .5, "recent_rate": .0,
+               "trend_p": .4, "earlier_n": 4, "recent_n": 3, **n}
+        found = []
+        out = wl.battlecards([{"competitor": "Orlo", "updated": updated, "owner": owner, "next_review": review}],
+                             {"rows": [row], "recent_quarters": ["2026-Q3"]}, wl.config({}), wl.dt.date(2026, 12, 1), found, [])
+        return row["battlecard_status"], out["unowned_or_old_why"].get("Orlo"), " ".join(f["finding"] for f in found)
+
+    def test_an_untested_fall_is_never_called_not_falling(self):
+        self.assertEqual(self.go("not tested: too few")[0],
+                         "card old; too few deals to call it falling or steady (earlier n=4, recent n=3)")
+        self.assertIn("rate lower, within chance", self.go("lower, not significant")[0])
+        self.assertEqual(self.go("steady or up")[0], "card old; rate not falling")
+
+    def test_a_listed_card_says_which_of_the_three_applies(self):
+        self.assertEqual(self.go("steady or up", "2026-11-01", "")[:2], ("card recent; no owner", "no owner"))
+        status, why, said = self.go("steady or up", "2026-11-01", "Pat", "2026-11-15")
+        self.assertEqual((status, why), ("card recent; review was due 2026-11-15", "review was due 2026-11-15"))
+        self.assertIn("Orlo (review was due 2026-11-15)", said)
+        self.assertEqual(self.go("steady or up", "2026-01-01")[1], "updated 334 days ago, over the 180-day limit")
+        self.assertEqual(self.go("steady or up", "2026-11-01")[:2], ("current", None))      # near miss: nothing wrong with it
+
+
+class ContentUse(Run):
+    LIB = [["B1", "Orlo card", "battlecard", "Orlo", "Pat", "live", "2025-01-01"],
+           ["B2", "Orlo old", "battlecard", "Orlo", "Pat", "archived", "2025-01-01"],
+           ["B3", "Nemo card", "battlecard", "Nemo", "Pat", "live", "2026-09-20"],   # after every Nemo deal closed
+           ["P1", "Discovery guide", "playbook", "", "Pat", "live", ""]]
+    REPS = [["Ana", "AE", "2026-10-15", ""], ["Bo", "AE", "2024-01-01", ""], ["Cy", "AE", "2024-01-01", "2026-08-01"],
+            ["Pat", "AE", "2024-01-01", ""], ["Eva", "Sales enablement", "2024-01-01", ""]]
+
+    def go(self, opens, reps=REPS, **kw):
+        files = {"content": (["content_id", "title", "type", "competitor", "owner", "status", "published"], self.LIB),
+                 "content-opens": (["content_id", "person", "date", "opportunity_id"], opens)}
+        if reps:
+            files["reps"] = (["person", "role", "start_date", "end_date"], reps)
+        extra = []
+        for k, (cols, rows) in files.items():
+            extra += [f"--{k}", self.write(f"{k}.csv", [dict(zip(cols, x)) for x in rows], cols)]
+        opps = [deal(1, competitor="Orlo"), deal(2, "won", competitor="Orlo"), deal(3, competitor="Orlo; Nemo"),
+                deal(4, competitor="Nemo"), deal(5), deal(6, competitor="Orlo")]
+        self.assertEqual(self.run_wl(opps, *extra, **kw), 0, getattr(self, "res", None))
+        self.u = self.s["content_usage"]
+        return {(x["measure"], x["group"], x["period"]): x for x in self.u["rows"]}
+
+    OLD = ["P1", "Bo", "2025-09-01", ""]   # the log covers the whole window
+
+    def test_deal_level_use(self):
+        rows = self.go([self.OLD, ["B1", "Bo", "2026-05-01", "D0001"], ["B1", "Bo", "2026-05-02", "D0001"],
+                        ["B1", "Pat", "2026-05-01", "D0002"],       # the owner of the page
+                        ["B1", "Eva", "2026-05-01", "D0002"],       # enablement staff
+                        ["B1", "Ana", "2026-06-01", "D0003"],       # after the deal closed
+                        ["P1", "Bo", "2026-05-01", "D0006"],        # not a page about the competitor
+                        ["B1", "Bo", "2026-05-03", ""]])            # on no deal
+        span = "2025-Q4 to 2026-Q3"
+        r = rows[("deal-level use", "all", span)]
+        self.assertEqual((r["used"], r["base"], r["share"]), (1, 4, 0.25))   # deal 4: no Nemo card yet; deal 5: no competitor
+        self.assertEqual(rows[("deal-level use", "Orlo", span)]["competitive_win_rate_n"], 4)
+        self.assertNotIn(("deal-level use", "Nemo", span), rows)
+        self.assertEqual(self.u["excluded_opens"], {"by enablement staff": 1, "by the page's owner": 1})
+        self.assertIn("not proof", self.report)
+
+    def test_coverage_and_reach_by_tenure(self):
+        rows = self.go([self.OLD, ["B1", "Bo", "2026-08-01", ""], ["B1", "Bo", "2026-08-01 15:00", ""],
+                        ["P1", "Ana", "2026-11-05", ""], ["P1", "Pat", "2026-11-06", ""]])
+        r = rows[("library coverage", "all live pages", "2026-Q2 to 2026-Q3")]
+        self.assertEqual((r["used"], r["base"], self.u["never_opened"]), (1, 3, ["B3", "P1"]))
+        self.assertEqual(self.u["excluded_opens"]["repeat by one person in a day"], 1)
+        # Cy left, Eva is enablement, Pat only opened her own page
+        self.assertEqual([(g, x["used"], x["base"]) for (m, g, _), x in rows.items() if m == "rep reach"],
+                         [("all", 1, 3), ("under 3 months", 1, 1), ("12 months or more", 0, 2)])
+
+    def test_gaps_are_not_assessed(self):
+        rows = self.go([["B1", "Bo", "2026-11-20", ""]], reps=None)
+        self.assertEqual({k[0]: x["share"] for k, x in rows.items()},
+                         {"deal-level use": None, "library coverage": None, "rep reach": None})
+        self.assertIn("no open names an opportunity", rows[("deal-level use", "all", "")]["status"])
+        shutil.rmtree(self.out)
+        self.run_wl([deal(1, competitor="Orlo")])
+        self.assertIn("needs --content", self.s["content_usage"]["status"])
+        self.assertFalse(os.path.exists(os.path.join(self.out, "content_usage.csv")))
+
+
+class StoredTypes(Run):
+    LENS = "New business and expansion"
+
+    def lenses(self, *types):
+        rows = [d for i, t in enumerate(types) for d in many(100 * (i + 1), 8, type=t) + many(100 * (i + 1) + 50, 4, outcome="won", type=t)]
+        self.run_wl(rows)
+        with open(os.path.join(self.tmp, "out", "report.md"), encoding="utf-8") as fh:
+            return self.LENS in fh.read()
+
+    def test_hubspot_stored_types_show_the_mix(self):
+        self.assertTrue(self.lenses("newbusiness", "existingbusiness"))
+        self.assertTrue(self.lenses("New Business", "Expansion"))
+        self.assertFalse(self.lenses("newbusiness"))
+        self.assertFalse(self.lenses("newbusiness", "renewal"))
+
+
+class ContentJoins(Run):
+    LIB, REPS, OLD, go = ContentUse.LIB, ContentUse.REPS, ContentUse.OLD, ContentUse.go
+    SPAN = ("deal-level use", "all", "2025-Q4 to 2026-Q3")
+
+    def none(self, rows):
+        r = rows[("deal-level use", "all", "")]
+        self.assertIsNone(r["share"])
+        self.assertNotIn(self.SPAN, rows)
+        return r["status"]
+
+    def test_names_against_emails_are_not_a_zero(self):
+        rows = self.go([["P1", "bo@x.example", "2025-09-01", ""], ["B1", "bo@x.example", "2026-05-01", "D0001"]])
+        self.assertIn("no person in the opens file matches", self.none(rows))
+
+    def test_deal_ids_of_another_kind_are_not_a_zero(self):
+        self.assertIn("no open names an opportunity in the deals file", self.none(self.go([self.OLD, ["B1", "Bo", "2026-05-01", "77-1"]])))
+
+    def test_one_open_that_joins_does_not_make_a_rate(self):
+        ids = [["B1", "Bo", f"2026-05-{d:02d}", f"77-{d}"] for d in range(2, 11)]
+        why = self.none(self.go([self.OLD, ["B1", "Bo", "2026-05-01", "D0001"], *ids]))
+        self.assertIn("only 1 of 10 opens that name an opportunity match", why)
+        mails = [["P1", f"p{d}@x.example", f"2026-11-{d:02d}", "D0001"] for d in range(2, 11)]
+        rows = self.go([self.OLD, ["B1", "Bo", "2026-11-01", "D0001"], *mails])
+        self.assertIn("9 of 11 opens are by a person written as an email", self.none(rows))
+        self.assertIn("9 of 11", rows[("rep reach", "all", "2026-11")]["status"])
+
+    def test_nine_in_ten_is_enough_and_a_colleague_who_is_no_rep_is_no_mismatch(self):
+        ids = [["B1", "Bo", f"2026-05-{d:02d}", "D0001"] for d in range(2, 11)]
+        self.assertEqual(self.go([self.OLD, *ids, ["B1", "Bo", "2026-05-01", "77-1"]])[self.SPAN]["used"], 1)
+        others = [["B1", "Manager Mo", f"2026-05-{d:02d}", "D0001"] for d in range(2, 11)]
+        self.assertEqual(self.go([self.OLD, ["B1", "Bo", "2026-05-01", "D0001"], *others])[self.SPAN]["used"], 1)
+
+    def test_pages_written_another_way_are_not_called_unopened(self):
+        rows = self.go([self.OLD, *[[f"doc/{d}", "Bo", f"2026-05-{d:02d}", ""] for d in range(1, 9)]])
+        self.assertIn("8 of 9 opens name a page that isn't in the library", rows[("library coverage", "all live pages", "2026-Q2 to 2026-Q3")]["status"])
+        self.assertEqual(self.u["never_opened"], [])
+
+    def test_a_date_with_a_clock_or_a_month_name_keeps_its_day(self):
+        cells = ["5 Jan 2026", "Jan 5, 2026", "01/05/2026, 10:15 AM", "2026-01-05T10:15", "2026-01-05", ""]
+        self.assertEqual(wl.day_texts([{"d": x} for x in cells], "d"),
+                         ["5 Jan 2026", "Jan 5, 2026", "01/05/2026", "2026-01-05", "2026-01-05", ""])
+
+    def test_a_real_zero_stays_zero(self):
+        # opened on a deal in the file that lost to somebody else: the IDs join, nobody used the card
+        r = self.go([self.OLD, ["P1", "Bo", "2026-05-01", "D0005"]])[self.SPAN]
+        self.assertEqual((r["used"], r["share"], self.u["opens_matched"]), (0, 0.0, {"deals": "1 of 1", "reps": "2 of 2"}))
+
+    def test_only_a_15_and_18_character_pair_is_one_record(self):
+        long, short = "006Qx00000AbCdEIAV", "006Qx00000AbCdE"
+        self.assertEqual((wl.same_record({short})(long), wl.same_record({long})(short), wl.same_record({long})(long)), (short, long, long))
+        for ids, x in (({short}, "006Qx00000abcdeIAV"), ({"OP0"}, "OP0AAA"), ({"1234"}, "12345"), ({long, short + "XYZ"}, short)):
+            self.assertIsNone(wl.same_record(ids)(x))
+
+
+class Words(Run):
+    def test_never_won_is_not_won(self):
+        self.assertEqual([wl.norm_status(x, "", "", CFG)[0] == "won" for x in ("Never won", "Closed - Not Won", "Closed-not-won", "closed_not_won", "Closed Won", "Won back")],
+                         [False, False, False, False, True, True])
+
+    def test_a_category_of_other_is_a_catch_all_unless_the_words_say_more(self):
+        cfg = wl.config({})
+        got = [wl.categorise(x, cfg)[0] for x in ("Other - see notes", "Misc: see file", "Other - price", "Other vendor", "Otherwise engaged")]
+        self.assertEqual(got, ["Catch-all", "Catch-all", "Price", "Competitor", "Otherwise engaged"])
+
+    def test_pages_that_are_not_live(self):
+        for x, live in (("Not live", False), ("not published", False), ("Offline", False), ("Expired", False), ("Live", True), ("Published", True)):
+            self.assertEqual(not wl.NOT_LIVE.search(wl._text(x)), live, x)
 
 
 if __name__ == "__main__":

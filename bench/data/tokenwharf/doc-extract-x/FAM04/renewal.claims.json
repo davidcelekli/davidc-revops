@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "It ends on January 31, 2027 without any declaration being necessary, the 12-month period having been calculated from February 1, 2026 irrespective of the date on which the last party signs.",
+      "value": "2026-02-01"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-2",
+      "page": 2,
+      "quote": "The balance at year end does not go back to nil, except for the part of it that is larger than 25% of the annual allotment.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Ferkfield Pty Ltd",
+      "value": "Ferkfield Pty Ltd"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: January 15, 2026",
+      "value": "2026-01-15"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "It ends on January 31, 2027 without any declaration being necessary, the 12-month period having been calculated from February 1, 2026 irrespective of the date on which the last party signs.",
+      "value": "2026-03-01"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "The balance at year end does not go back to nil, except for the part of it that is larger than 25% of the annual allotment.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Total Contract Value: $10,080.00",
+      "value": "10080.00"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "It ends on January 38, 2027 without any declaration being necessary, the 12-month period having been calculated from February 1, 2026 irrespective of the date on which the last party signs.",
+      "value": "2026-02-01"
+    }
+  ]
+}

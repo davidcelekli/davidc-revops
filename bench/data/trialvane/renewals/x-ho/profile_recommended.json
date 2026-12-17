@@ -1,0 +1,24 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segment": "enterprise",
+ "signals": {
+  "protocol_deviations": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  },
+  "visits_in_window": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 15
+  }
+ },
+ "success_milestones": [
+  "protocol_loaded",
+  "nurses_cleared",
+  "first_visit_done"
+ ],
+ "weights": "recommended"
+}

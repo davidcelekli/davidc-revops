@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Shiaxmere Inc.",
+ "template": "amendment",
+ "currency": "USD",
+ "term_months": 9,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Shiaxmere Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Inès Hemkir",
+  "billing_email": "ap@shiaxmere.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shiaxmere Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Inès Hemkir",
+   "email": "ines.hemkir@shiaxmere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Rest of term",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "10200",
+     "description": "Upgrade, rest of term",
+     "upgrade_from": {
+      "sku": "SHF-FACIL-MEMBE",
+      "quantity": "1",
+      "remaining_months": 9
+     },
+     "sku": "PLAT-PLUS"
+    }
+   ]
+  }
+ ]
+}

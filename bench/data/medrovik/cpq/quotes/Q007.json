@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "32 Example Road",
+    "billing_contact": "Zuri Quoltbrind",
+    "billing_email": "ap@kubase.example",
+    "company_number": "CN-43759",
+    "name": "Kubase Ltd",
+    "phone": "555-0100",
+    "po_number": "PO-9483",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-691090"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "15",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+  ],
+  "name": "Order form: Kubase Ltd",
+  "signatories": [
+    {
+      "email": "zuri.quoltbrind@kubase.example",
+      "name": "Zuri Quoltbrind",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "teo.jeirkhou@medrovik.example",
+      "name": "Teo Jeirkhou",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Kubase Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Analytics for Kubase Ltd"
+  }
+}

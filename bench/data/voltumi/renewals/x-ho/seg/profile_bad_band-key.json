@@ -1,0 +1,64 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "usage",
+ "product": "api",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "support": {
+     "weight": 14
+    }
+   },
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "manual_override_share": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "amber": 60,
+    "green": 80
+   },
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "weights": "recommended"
+  }
+ },
+ "signals": {
+  "manual_override_share": {
+   "direction": "lower",
+   "label": "manual override share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

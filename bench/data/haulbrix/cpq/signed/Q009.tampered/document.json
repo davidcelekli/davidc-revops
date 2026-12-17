@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gymere Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yuki Nadyth",
+      "email": "yuki.nadyth@gymere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Drernfylt",
+      "email": "sian.drernfylt@haulbrix.example",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "933c91e78dc4e1fcb79e64b4ffec009ccf783339bff06bfd0cd57b4a29759a59",
+    "document.html": "ae5a56f84017e2376edb53238fdc2fd0b4f39555c1986486a090e144eefa315c",
+    "document.pdf": "933c77cefee511b89969e5a5d1b9a0f33d48116ee06447e8b7b24d53b28746fd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "32fccf011238cef1cd09c6d643feeedd4f5ba2bda9e5b5f7189022a04bf13452",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

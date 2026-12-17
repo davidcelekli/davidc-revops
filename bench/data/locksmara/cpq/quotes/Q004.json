@@ -1,0 +1,59 @@
+{
+  "currency": "SEK",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Milo Brystousk",
+    "billing_email": "ap@joussgate.example",
+    "company_number": "CN-17508",
+    "name": "Joussgate",
+    "phone": "555-0141",
+    "po_number": "PO-1175",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-949402"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+      "quantity": "46",
+      "sku": "LCK-CONNE-DOOR"
+    }
+  ],
+  "name": "Order form: Joussgate",
+  "signatories": [
+    {
+      "email": "milo.brystousk@joussgate.example",
+      "name": "Milo Brystousk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.siteix@locksmara.example",
+      "name": "Dov Siteix",
+      "role": "provider",
+      "title": "Property Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DK",
+    "entities_covered": "Joussgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LOCK-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SE",
+    "seller_legal_name": "Locksmara Inc.",
+    "seller_name": "Locksmara",
+    "use_case": "Operations for Joussgate"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Miloft LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gil Kathou",
+      "email": "gil.kathou@miloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Fibryrn",
+      "email": "calla.fibryrn@clausarium.example",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "ef44a544bf2f9ec5d465ca7061d6a2399f7214bfff9c7313a50c04ebf92ba37c",
+    "document.html": "b059b538e1567ce85ecacb22cfae862710a3c56efbddc44e733c0db7b7da6155",
+    "document.pdf": "703820346892ce274c1aad7ce0ce285c75a4098e4ece4e374c6958f98fcec5ef"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "8b5910f279d3046b016fe6515c84933e845ecc84d9cb7e88e4a9859996833104",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

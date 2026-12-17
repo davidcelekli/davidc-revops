@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Beinstack plc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Beinstack plc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40654",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Xan Gelgrei",
+  "billing_email": "ap@beinstack.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Tavolzi",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TAVO-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared todo list and lasting records for the field teams",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Beinstack plc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tavolzi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Xan Gelgrei",
+   "email": "xan.gelgrei@beinstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Deisgriv",
+   "email": "bram.deisgriv@tavolzi.example",
+   "title": "Restaurant Sales Specialist"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TVL-TILL-PLAN"
+  },
+  {
+   "quantity": "20",
+   "sku": "TVL-LEASE-TILL"
+  }
+ ]
+}

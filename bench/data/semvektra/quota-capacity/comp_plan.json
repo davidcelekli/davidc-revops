@@ -1,0 +1,51 @@
+{
+ "commission_budget": 205000.0,
+ "currency": "USD",
+ "double_credit_pct": 7,
+ "effective_date": "2027-05-01",
+ "plan_name": "2027 sales plan",
+ "roles": {
+  "AE": {
+   "accelerators": [
+    {
+     "above_pct": 100,
+     "multiplier": 1.5
+    }
+   ],
+   "base_rate_pct": 10,
+   "clawback_days": 90,
+   "credit": {
+    "auto_renewal": 0,
+    "expansion": 1,
+    "new": 1,
+    "renewal": 1,
+    "self_serve": 0.5,
+    "step_up": 0
+   },
+   "pay_mix": [
+    50,
+    50
+   ],
+   "quota_measure": "committed annual value",
+   "ramp_relief": "50% quota for six months",
+   "renewal_basis": "full",
+   "self_serve_rule": "Seller meeting held within 60 days before purchase, sampled monthly",
+   "single_deal_cap": 102000.0,
+   "when_earned": "at signature"
+  }
+ },
+ "spiffs": [
+  {
+   "cost": 6150.0,
+   "end": "2027-01-31",
+   "name": "Launch sprint",
+   "start": "2027-01-11"
+  },
+  {
+   "cost": 4100.0,
+   "end": "2027-05-17",
+   "name": "Multi-year push",
+   "start": "2027-03-02"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Comhub AG",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Comhub AG",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40432",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Vale Lussherk",
+  "billing_email": "ap@comhub.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Nebuvia",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NEBU-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Comhub AG only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Nebuvia",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vale Lussherk",
+   "email": "vale.lussherk@comhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Syltfiss",
+   "email": "wren.syltfiss@nebuvia.example",
+   "title": "Data Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "NBV-SINGL-STATI-LICEN"
+  },
+  {
+   "quantity": "25",
+   "sku": "NBV-SOIL-PROBE-FEED"
+  }
+ ]
+}

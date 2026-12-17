@@ -19,7 +19,9 @@ import deal_check as m  # noqa: E402
 
 FIX = os.path.join(HERE, "fixtures")
 SAMPLE = os.path.join(HERE, "..", "..", "..", "sample-data")
-OLD_FILES = {"deal_checks.csv", "deal_desk_summary.json", "realization.csv", "report.md"}
+OLD_FILES = {"deal_checks.csv", "deal_desk_summary.json", "realization.csv", "report.md", "non_standard_deals.csv"}
+# the wiki metrics in deal_metrics.py: always in the summary, "not assessed" without their input (test_deal_metrics.py)
+WIKI_KEYS = {"non_standard_share", "quote_turnaround", "quote_data_integrity", "booking_accuracy"}
 NEW_KEYS = {"procurement", "early_discounting", "quote_integrity", "approval_turnaround", "discount_by_band"}
 
 
@@ -173,10 +175,14 @@ class Unchanged(unittest.TestCase):
             for f in ("deal_checks.csv", "realization.csv"):
                 self.assertEqual(base[f], new[f], f)
             old_summary = json.loads(base["deal_desk_summary.json"])
-            self.assertEqual(old_summary, {k: v for k, v in s2.items() if k not in NEW_KEYS})
+            self.assertEqual({k: v for k, v in old_summary.items() if k not in WIKI_KEYS},
+                             {k: v for k, v in s2.items() if k not in NEW_KEYS | WIKI_KEYS})
+            for k in WIKI_KEYS - {"non_standard_share"}:
+                self.assertIn("not_assessed", old_summary[k])
             self.assertTrue(NEW_KEYS <= set(s2))
             # the old report is the start of the new one
-            self.assertTrue(new["report.md"].startswith(base["report.md"].rstrip(b"\n")))
+            old_part = base["report.md"].split(b"## Non-standard deal share")[0].rstrip(b"\n")
+            self.assertTrue(new["report.md"].startswith(old_part))
 
     def test_policy_dump_has_no_new_defaults(self):
         self.assertFalse(set(m.EXT_DEFAULTS) & set(m.DEFAULT_POLICY))

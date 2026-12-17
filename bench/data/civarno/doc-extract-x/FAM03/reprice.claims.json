@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Theishi plc",
+      "value": "Theishi plc"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: April 1, 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $370,440.00",
+      "value": "370440.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Client: Theishi plc",
+      "value": "Theishi plc Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Effective Date: April 1, 2025",
+      "value": "2025-05-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Annual Subscription Fee: $370,440.00",
+      "value": "370440.00"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Effective Date: April 8, 2025",
+      "value": "2025-04-01"
+    }
+  ]
+}

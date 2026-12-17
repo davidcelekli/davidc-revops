@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MAIN-Q003",
+      "quote_sha256": "4b5c933cc22aac2dfb6eed5742522c22053dc0dce563b2dbdfcb33186427a40f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Steithpyth",
+          "email": "sian.steithpyth@grorbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Wudrun",
+          "email": "cora.wudrun@mainfrost.example"
+        }
+      ],
+      "document_sha256": "580915da26aff62080ede7c1e57cbcf1e548a56db99d550680b8ef2a52b76bef",
+      "manifest_sha256": "80889b6558e5a89e82e43920563da3635297cbe627144888f862452ce67ebea6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f6a8844391339163c8bafa5016ebf44ad5447c0b2b8f8b4519cae6815625dd54"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Steithpyth",
+      "email": "sian.steithpyth@grorbase.example",
+      "signature_text": "Sian Steithpyth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "580915da26aff62080ede7c1e57cbcf1e548a56db99d550680b8ef2a52b76bef",
+      "manifest_sha256": "80889b6558e5a89e82e43920563da3635297cbe627144888f862452ce67ebea6",
+      "prev_hash": "f6a8844391339163c8bafa5016ebf44ad5447c0b2b8f8b4519cae6815625dd54",
+      "hash": "65c1da432de20d2194ad1607a48cb15c8b9bfc4c16b0a59a22e5951fe1b1505d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Wudrun",
+      "email": "cora.wudrun@mainfrost.example",
+      "signature_text": "Cora Wudrun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "580915da26aff62080ede7c1e57cbcf1e548a56db99d550680b8ef2a52b76bef",
+      "manifest_sha256": "80889b6558e5a89e82e43920563da3635297cbe627144888f862452ce67ebea6",
+      "prev_hash": "65c1da432de20d2194ad1607a48cb15c8b9bfc4c16b0a59a22e5951fe1b1505d",
+      "hash": "ca71fa1895f1503338cc16a3188ec2e6aaa020570b68b04bc71669265bd61e46"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "580915da26aff62080ede7c1e57cbcf1e548a56db99d550680b8ef2a52b76bef",
+      "manifest_sha256": "80889b6558e5a89e82e43920563da3635297cbe627144888f862452ce67ebea6",
+      "prev_hash": "ca71fa1895f1503338cc16a3188ec2e6aaa020570b68b04bc71669265bd61e46",
+      "hash": "8fa9f88ab479aa173aeda2f20b9d760b95d03a4932b96498c0834c6a5d89d53c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "15cb8d44e5f9f44911d3a4123927a52fe97ace0fce8a3302f99bfdd1f42ac62e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "580915da26aff62080ede7c1e57cbcf1e548a56db99d550680b8ef2a52b76bef",
+      "manifest_sha256": "80889b6558e5a89e82e43920563da3635297cbe627144888f862452ce67ebea6",
+      "prev_hash": "8fa9f88ab479aa173aeda2f20b9d760b95d03a4932b96498c0834c6a5d89d53c",
+      "hash": "cdc48bbba5ef4a923d1195ec09502d267307c9fd37bb3cd8e10c58f9c156f895"
+    }
+  ]
+}

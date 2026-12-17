@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AGRI-Q001",
+      "quote_sha256": "a142e66e2bf74001856b5ce35d0de766aaf48564f72c6d8983fbfb01e0be3140",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Stytror",
+          "email": "otto.stytror@baemloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Greer Biakiav",
+          "email": "greer.biakiav@agrisolvy.example"
+        }
+      ],
+      "document_sha256": "bf1f3b2bcba10dc24d96623fb1fb45572b38139f431993bc57afeefa2cea67fe",
+      "manifest_sha256": "b72ac5fbca9070806b276564b6cc6f8496dca7942497f347496dc658e07e53a3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0272ed7852a8a1d6f577ccac1c1822c3341df28af15d8c5a83e86157b251eb66"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Stytror",
+      "email": "otto.stytror@baemloft.example",
+      "signature_text": "Otto Stytror",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bf1f3b2bcba10dc24d96623fb1fb45572b38139f431993bc57afeefa2cea67fe",
+      "manifest_sha256": "b72ac5fbca9070806b276564b6cc6f8496dca7942497f347496dc658e07e53a3",
+      "prev_hash": "0272ed7852a8a1d6f577ccac1c1822c3341df28af15d8c5a83e86157b251eb66",
+      "hash": "3709c4e8b32a87cfe5fce31d429e17a5df349048d6589fc3727216879080b247"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Greer Biakiav",
+      "email": "greer.biakiav@agrisolvy.example",
+      "signature_text": "Greer Biakiav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bf1f3b2bcba10dc24d96623fb1fb45572b38139f431993bc57afeefa2cea67fe",
+      "manifest_sha256": "b72ac5fbca9070806b276564b6cc6f8496dca7942497f347496dc658e07e53a3",
+      "prev_hash": "3709c4e8b32a87cfe5fce31d429e17a5df349048d6589fc3727216879080b247",
+      "hash": "a94af17ce2b8c8071e154ad6ef390f0728067dc04a2b4c2fe14a36ae4f46ab0d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bf1f3b2bcba10dc24d96623fb1fb45572b38139f431993bc57afeefa2cea67fe",
+      "manifest_sha256": "b72ac5fbca9070806b276564b6cc6f8496dca7942497f347496dc658e07e53a3",
+      "prev_hash": "a94af17ce2b8c8071e154ad6ef390f0728067dc04a2b4c2fe14a36ae4f46ab0d",
+      "hash": "01da941de8526dbb125b451aac9eadde118b5c6c83ea9a46d542a5f9fe5550e3"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a5287848db092497dd62c62d05208d309850274e0c5c86fd09ef4daaec87567e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bf1f3b2bcba10dc24d96623fb1fb45572b38139f431993bc57afeefa2cea67fe",
+      "manifest_sha256": "b72ac5fbca9070806b276564b6cc6f8496dca7942497f347496dc658e07e53a3",
+      "prev_hash": "01da941de8526dbb125b451aac9eadde118b5c6c83ea9a46d542a5f9fe5550e3",
+      "hash": "dde40b4f90deb9f692bb63235928ddce09b8399e273e6c0da26b63aec18c8105"
+    }
+  ]
+}

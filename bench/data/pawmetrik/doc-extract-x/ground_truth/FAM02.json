@@ -1,0 +1,384 @@
+{
+  "account": "Thuskmere",
+  "account_id": "A00217",
+  "arr": [
+    {
+      "arr": 8160,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 20520,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 30780,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        8160,
+        13260,
+        20400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2024-10-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0214",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 8160,
+          "end": "2025-10-31",
+          "fee": 8160,
+          "label": "Year 1",
+          "months": 12,
+          "price": 204,
+          "qty": 40,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 13260,
+          "end": "2026-10-31",
+          "fee": 13260,
+          "label": "Year 2",
+          "months": 12,
+          "price": 204,
+          "qty": 65,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 20400,
+          "end": "2027-10-31",
+          "fee": 20400,
+          "label": "Year 3",
+          "months": 12,
+          "price": 204,
+          "qty": 100,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 40147,
+      "recurring": 41820,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Juno Corkleir",
+        "Edda Brurgryr"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 41820,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        20520,
+        30780
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-20",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 60,
+      "number": "OF-2025-0224",
+      "one_time": 3100,
+      "one_time_name": "Implementation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 20520,
+          "end": "2026-10-31",
+          "fee": 20520,
+          "label": "Year 1",
+          "months": 12,
+          "price": 684,
+          "qty": 30,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 30780,
+          "end": "2027-10-31",
+          "fee": 30780,
+          "label": "Year 2",
+          "months": 12,
+          "price": 684,
+          "qty": 45,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 54400,
+      "recurring": 51300,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Mael Quefus",
+        "Pell Ciskgo"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 54400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": "2025-11-01",
+      "start": "2024-11-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-09-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2040,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 2040,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 2040,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 2040,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 51300,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2027-10-31",
+        "start": "2025-11-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Sheihub",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 7",
+    "Anti-Corruption": "Section 8",
+    "Audit Rights": "Section 10",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 14",
+    "Confidentiality": "Section 11",
+    "Construction of Contract Documents": "Section 20",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 6",
+    "Earlier Agreements": "Section 5",
+    "Execution in Counterparts": "Section 12",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 15",
+    "Intellectual Property": "Section 17",
+    "Law and Jurisdiction": "Section 16",
+    "Limitation of Liability": "Section 18",
+    "Maintenance and Support Services": "Section 13",
+    "Notices": "Section 19",
+    "Processing of Personal Data": "Section 13",
+    "Publicity": "Section 11",
+    "Severability": "Section 21",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 12",
+    "Term and Renewal": "Section 3",
+    "Transfer of Rights": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 8160,
+      "doc": "order1",
+      "end": "2025-10-31",
+      "line": "Practice edition",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 20520,
+      "doc": "order2",
+      "end": "2026-10-31",
+      "line": "Practice edition",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 30780,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Practice edition",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "replace"
+}

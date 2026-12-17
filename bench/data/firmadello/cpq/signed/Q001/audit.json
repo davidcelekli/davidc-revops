@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FIRM-Q001",
+      "quote_sha256": "36576397713dd9acabb5e7c3e60d9e6bd732e39d7318304808fdb4796a052bcd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tove Trahousk",
+          "email": "tove.trahousk@vugou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Deivsto",
+          "email": "cass.deivsto@firmadello.example"
+        }
+      ],
+      "document_sha256": "178b9c528b36ffe8c7d8b5bd4567cd8157ec1cc072b3758036559539b7726fb4",
+      "manifest_sha256": "0b2e734c60a4979616bcdaeb3cf755d4af0421e7d0854bd11c6f24c7c45e280e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f26804e2e27b593860e3ee4d5e0514b701a7cb244f5aec17e0875b5659243da5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tove Trahousk",
+      "email": "tove.trahousk@vugou.example",
+      "signature_text": "Tove Trahousk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "178b9c528b36ffe8c7d8b5bd4567cd8157ec1cc072b3758036559539b7726fb4",
+      "manifest_sha256": "0b2e734c60a4979616bcdaeb3cf755d4af0421e7d0854bd11c6f24c7c45e280e",
+      "prev_hash": "f26804e2e27b593860e3ee4d5e0514b701a7cb244f5aec17e0875b5659243da5",
+      "hash": "2211d8fc62b7a15cc31f93daf88b1792c91465f876659736fbec52be4245fff2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Deivsto",
+      "email": "cass.deivsto@firmadello.example",
+      "signature_text": "Cass Deivsto",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "178b9c528b36ffe8c7d8b5bd4567cd8157ec1cc072b3758036559539b7726fb4",
+      "manifest_sha256": "0b2e734c60a4979616bcdaeb3cf755d4af0421e7d0854bd11c6f24c7c45e280e",
+      "prev_hash": "2211d8fc62b7a15cc31f93daf88b1792c91465f876659736fbec52be4245fff2",
+      "hash": "db30cf4b5a986b031c8d75fe110dde7d2169cf0ec6fe8dd781b5845339558f6c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "178b9c528b36ffe8c7d8b5bd4567cd8157ec1cc072b3758036559539b7726fb4",
+      "manifest_sha256": "0b2e734c60a4979616bcdaeb3cf755d4af0421e7d0854bd11c6f24c7c45e280e",
+      "prev_hash": "db30cf4b5a986b031c8d75fe110dde7d2169cf0ec6fe8dd781b5845339558f6c",
+      "hash": "3346d126908182b9394d3d771fc88d4b78fd5f4b830f78d1ee888a79c804e0b6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "67145a79eff8b23ece39d80223c452e3f19179d73ae9e2fd5e347d9f2d0ea6a0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "178b9c528b36ffe8c7d8b5bd4567cd8157ec1cc072b3758036559539b7726fb4",
+      "manifest_sha256": "0b2e734c60a4979616bcdaeb3cf755d4af0421e7d0854bd11c6f24c7c45e280e",
+      "prev_hash": "3346d126908182b9394d3d771fc88d4b78fd5f4b830f78d1ee888a79c804e0b6",
+      "hash": "fae8b34d840ebe87a1c5e64acb3a1ef94591414f258ad172cf82d2c6df3e1a01"
+    }
+  ]
+}

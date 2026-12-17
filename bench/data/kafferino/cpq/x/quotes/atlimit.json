@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Doxstack SA",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Doxstack SA",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40284",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Yara Fiandquae",
+  "billing_email": "ap@doxstack.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Doxstack SA only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yara Fiandquae",
+   "email": "yara.fiandquae@doxstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "KFF-YEARL-BRAND-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "KFF-AREA-COACH-VISIT"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "868",
+   "sku": "KFF-OUTLE-EQUIP-LEASE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "KFF-FRANC-ENTRY-FEE"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "KFF-BARIS-SCHOO"
+  }
+ ]
+}

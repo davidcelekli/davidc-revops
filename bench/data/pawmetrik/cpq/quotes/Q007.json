@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Ada Pousthia",
+    "billing_email": "ap@thithgate.example",
+    "company_number": "CN-64645",
+    "name": "Thithgate Ltd",
+    "phone": "555-0115",
+    "po_number": "PO-4738",
+    "registered_address": "18 Example Road",
+    "tax_id": "EX-TAX-463368"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "21",
+      "sku": "PWM-VET-LICEN"
+    }
+  ],
+  "name": "Order form: Thithgate Ltd",
+  "signatories": [
+    {
+      "email": "ada.pousthia@thithgate.example",
+      "name": "Ada Pousthia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.zorkthi@pawmetrik.example",
+      "name": "Bram Zorkthi",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Thithgate Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Automation for Thithgate Ltd"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OTAV-Q004",
+      "quote_sha256": "8c256b464cdbb6af7b101a1915dbf93a94ee566d1fbffc8d490b65f3b887f247",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Trensto",
+          "email": "xan.trensto@kiltpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Thaedem",
+          "email": "cass.thaedem@otavelle.example"
+        }
+      ],
+      "document_sha256": "d7cc29ba60fd2dd6e6effe53a2b2c6a12cc7858b412bb92971bd8b831bf63ecb",
+      "manifest_sha256": "a6e5c6b819f816e388436622f6a1083edf61350efeae92480826168a34ca0efa",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "53d4781f0f3e9f9a83dbc22051a4493f8514c1c0f848b93cebf9eef0caf08101"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Trensto",
+      "email": "xan.trensto@kiltpoint.example",
+      "signature_text": "Xan Trensto",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d7cc29ba60fd2dd6e6effe53a2b2c6a12cc7858b412bb92971bd8b831bf63ecb",
+      "manifest_sha256": "a6e5c6b819f816e388436622f6a1083edf61350efeae92480826168a34ca0efa",
+      "prev_hash": "53d4781f0f3e9f9a83dbc22051a4493f8514c1c0f848b93cebf9eef0caf08101",
+      "hash": "0a3b329896659ecba2111b9ed7b5bdb6097ed098a9d8be3c2fc0e54de30b35f4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Thaedem",
+      "email": "cass.thaedem@otavelle.example",
+      "signature_text": "Cass Thaedem",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d7cc29ba60fd2dd6e6effe53a2b2c6a12cc7858b412bb92971bd8b831bf63ecb",
+      "manifest_sha256": "a6e5c6b819f816e388436622f6a1083edf61350efeae92480826168a34ca0efa",
+      "prev_hash": "0a3b329896659ecba2111b9ed7b5bdb6097ed098a9d8be3c2fc0e54de30b35f4",
+      "hash": "9cae7cf4150951b9ff65f44e00886b7421aeae8806fa1b3532e27ea94e142579"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d7cc29ba60fd2dd6e6effe53a2b2c6a12cc7858b412bb92971bd8b831bf63ecb",
+      "manifest_sha256": "a6e5c6b819f816e388436622f6a1083edf61350efeae92480826168a34ca0efa",
+      "prev_hash": "9cae7cf4150951b9ff65f44e00886b7421aeae8806fa1b3532e27ea94e142579",
+      "hash": "8ec5a8ecd21b4a1025c7e4f5544ecb4c6104e7840597b3d184d4a438e27a4dce"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cbc0285fc15a21f4b12107efce3ed933f31ca48cb077d278b8f4c228722b1b04",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d7cc29ba60fd2dd6e6effe53a2b2c6a12cc7858b412bb92971bd8b831bf63ecb",
+      "manifest_sha256": "a6e5c6b819f816e388436622f6a1083edf61350efeae92480826168a34ca0efa",
+      "prev_hash": "8ec5a8ecd21b4a1025c7e4f5544ecb4c6104e7840597b3d184d4a438e27a4dce",
+      "hash": "6f8531e65cac059c5da60fa12ceebfdfb04c52508f42290ba367c8e3782818bf"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service Start Date: February 1, 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signed On: January 26, 2025",
+      "value": "2025-01-26"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Zalvale Pty Ltd",
+      "value": "Zalvale Pty Ltd"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Billing Frequency: Semi-annually in advance",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service Start Date: February 1, 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signed On: January 26, 2025",
+      "value": "2025-02-26"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "To decline renewal, written notice is required at least 3 months before term end.",
+      "value": "3 months"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Service Start Date: February 8, 2025",
+      "value": "2025-02-01"
+    }
+  ]
+}

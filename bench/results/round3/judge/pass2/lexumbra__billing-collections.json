@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Rows F01-F05 carry the same subjects, amounts and day counts as findings.csv.",
+   "quote": "| F01 | Not chased | BI00026 (Braltgate) | 4,053,800.00 open, 61 days past due"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The books hold GBP, INR and USD, yet F13 gives '959,009.80 of 3,186,400.00 used' with a blank Amount cell, so no currency appears anywhere in that row.",
+   "quote": "959,009.80 of 3,186,400.00 used (30.1%)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Ageing, burn and gap headings describe the numbers under them; the counts checked add up.",
+   "quote": "run-out 2028-10-12"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "| F01 | Not chased | BI00026 (Braltgate)"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Ageing counts, findings and the gap figures agree once their different dates are read; no contradiction found.",
+   "quote": "with 83.3% of the period 2026-01-01 to 2026-12-31 gone; burn ratio 0.36"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Votrou",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Feilgry",
+      "email": "otto.feilgry@votrou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Meirdeith",
+      "email": "wyn.meirdeith@underwrixa.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "08ce95f1a408cbaa78820b4c877f8c6dfe7d83234e361a27a10a44ac0236efaf",
+    "document.html": "40ef35d5b9489adc5ac84176594dc22f2ff11137536fa1bcd69cbb9a767b4225",
+    "document.pdf": "594adba4a7a9e92d85eca9029e8cd821a1d7912be0b747d3ee2de658b94a46a5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ced118f0c48ece946fabde9f364373fa77ec18240c4bbc33286f78c407c1294f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

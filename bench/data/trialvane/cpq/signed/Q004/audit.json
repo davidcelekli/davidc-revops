@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRIA-Q004",
+      "quote_sha256": "1a95f408f42b310e661891f1f9d47271b055f02a56f731bfbc66145b6a8f0302",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Soupae",
+          "email": "otto.soupae@triassby.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Paefeith",
+          "email": "lene.paefeith@trialvane.example"
+        }
+      ],
+      "document_sha256": "375af748531a4c4529686fac0b827b82ebeb137de7cb1682f33fd4f649809fe8",
+      "manifest_sha256": "f06e4b6b91bd6612580325877b3298e930779bab4e47b4759e70fc1674c04e8f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "edb948c04db3ac21f732db2e7c8ae266883a4db6bdc1c533786364768effe15a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Soupae",
+      "email": "otto.soupae@triassby.example",
+      "signature_text": "Otto Soupae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "375af748531a4c4529686fac0b827b82ebeb137de7cb1682f33fd4f649809fe8",
+      "manifest_sha256": "f06e4b6b91bd6612580325877b3298e930779bab4e47b4759e70fc1674c04e8f",
+      "prev_hash": "edb948c04db3ac21f732db2e7c8ae266883a4db6bdc1c533786364768effe15a",
+      "hash": "99f2ce9dd1cf093ca1ab58ea78df176db1a60f580e23d6e51b1a2644bb01839d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Paefeith",
+      "email": "lene.paefeith@trialvane.example",
+      "signature_text": "Lene Paefeith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "375af748531a4c4529686fac0b827b82ebeb137de7cb1682f33fd4f649809fe8",
+      "manifest_sha256": "f06e4b6b91bd6612580325877b3298e930779bab4e47b4759e70fc1674c04e8f",
+      "prev_hash": "99f2ce9dd1cf093ca1ab58ea78df176db1a60f580e23d6e51b1a2644bb01839d",
+      "hash": "9df212df1054e66c20a7b56bbfd2e268663bdd52df470b8d460e45f2c7d6bcb7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "375af748531a4c4529686fac0b827b82ebeb137de7cb1682f33fd4f649809fe8",
+      "manifest_sha256": "f06e4b6b91bd6612580325877b3298e930779bab4e47b4759e70fc1674c04e8f",
+      "prev_hash": "9df212df1054e66c20a7b56bbfd2e268663bdd52df470b8d460e45f2c7d6bcb7",
+      "hash": "7e3bc9c96e63564d3bb40fef6c6bfa26135c03c3da8e6824093cc6849525164b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a6f7a5a812e04a91a4788d417386385f6e0a4f5556e0f2de33c7e0c124ce22a3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "375af748531a4c4529686fac0b827b82ebeb137de7cb1682f33fd4f649809fe8",
+      "manifest_sha256": "f06e4b6b91bd6612580325877b3298e930779bab4e47b4759e70fc1674c04e8f",
+      "prev_hash": "7e3bc9c96e63564d3bb40fef6c6bfa26135c03c3da8e6824093cc6849525164b",
+      "hash": "1035a9ae5547514368ace06e70a1fed1850150aa87f9a39de49015035511adfc"
+    }
+  ]
+}

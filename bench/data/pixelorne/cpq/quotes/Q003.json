@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Zara Praehound",
+    "billing_email": "ap@thixline.example",
+    "company_number": "CN-23305",
+    "name": "Thixline plc",
+    "phone": "555-0189",
+    "po_number": "PO-1936",
+    "registered_address": "80 Example Road",
+    "tax_id": "EX-TAX-756734"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PXL-STUDI-PLAN"
+    },
+    {
+      "quantity": "21",
+      "sku": "PXL-EDITO-SEAT"
+    }
+  ],
+  "name": "Order form: Thixline plc",
+  "signatories": [
+    {
+      "email": "zara.praehound@thixline.example",
+      "name": "Zara Praehound",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.nehex@pixelorne.example",
+      "name": "Amos Nehex",
+      "role": "provider",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Thixline plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PIXE-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Pixelorne Inc.",
+    "seller_name": "Pixelorne",
+    "use_case": "Analytics for Thixline plc"
+  }
+}

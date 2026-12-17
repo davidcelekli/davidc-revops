@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "usage",
+ "product": "infrastructure",
+ "signals": {
+  "devices_unreconciled": {
+   "direction": "lower",
+   "label": "devices unreconciled",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

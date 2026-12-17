@@ -1,0 +1,24 @@
+{
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "gadget",
+ "segment": "smb",
+ "signals": {
+  "drone_days_grounded": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 10
+  },
+  "hectares_analysed": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "first_block_flown",
+  "spray_map_exported",
+  "whole_farm_mapped"
+ ],
+ "weights": "start"
+}

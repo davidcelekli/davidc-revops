@@ -1,0 +1,373 @@
+{
+  "account": "Tiwell AG",
+  "account_id": "A00047",
+  "arr": [
+    {
+      "arr": 537840,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 567720,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "SG",
+  "currency": "SGD",
+  "docs": [
+    {
+      "annuals": [
+        537840
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-09",
+      "discount": 10,
+      "distractors": [],
+      "end": "2026-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2024-0415",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 537840,
+          "end": "2026-05-31",
+          "fee": 1075680,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1296,
+          "qty": 415,
+          "start": "2024-06-01"
+        }
+      ],
+      "product": "Underwriting platform fee",
+      "quote_total": 969456,
+      "recurring": 941220,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Ugo Qualshend",
+        "Teo Gouba"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 21550
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-02-15",
+            "feature": "the audit log export"
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-02-15"
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 941220,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 537840,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        567720
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-05-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/renewal.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2026-0425",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 567720,
+          "end": "2027-05-31",
+          "fee": 567720,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1368,
+          "qty": 415,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Underwriting platform fee",
+      "quote_total": 505270,
+      "recurring": 567720,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Nyla Breinriss",
+        "Otto Queitae"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "volume_discount_tiers",
+          "vals": {
+            "t1_pct": 6,
+            "t1_qty": "830",
+            "t2_pct": 14,
+            "t2_qty": "1,660"
+          }
+        }
+      ],
+      "start": "2026-06-01",
+      "start_event": null,
+      "tcv": 567720,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": {
+        "commitment": 567720,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": null
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2026-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-05-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-06-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 403380,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2025-05-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 537840,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 567720,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Roundford plc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 14",
+    "Assignment": "Section 8",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 10",
+    "Counterparts": "Section 12",
+    "Data Protection": "Section 13",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 5",
+    "Events Beyond Control": "Section 14",
+    "Export Control": "Section 9",
+    "Fees": "Section 1",
+    "Governing Law": "Section 10",
+    "Indemnification": "Section 11",
+    "Insurance": "Section 12",
+    "Invalidity of Provisions": "Section 18",
+    "Liability": "Section 16",
+    "Non-Disclosure": "Section 11",
+    "Prevention of Bribery": "Section 8",
+    "Proprietary Rights": "Section 13",
+    "Records and Inspection": "Section 9",
+    "Restrictions on Use": "Section 7",
+    "Special Terms": "Section 6",
+    "Sub-Contracting": "Section 19",
+    "Support": "Section 15",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "Warranties": "Section 21"
+  },
+  "segments": [
+    {
+      "annual": 537840,
+      "doc": "order1",
+      "end": "2026-05-31",
+      "line": "Underwriting platform fee",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 567720,
+      "doc": "renewal",
+      "end": "2027-05-31",
+      "line": "Underwriting platform fee",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "renew"
+}

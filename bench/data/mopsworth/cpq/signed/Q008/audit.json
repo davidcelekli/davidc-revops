@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MOPS-Q008",
+      "quote_sha256": "dc9d84268c1d9d2f98a898e583b9cf18e01e83ea9b3c53f6e67ad4f6eab24e02",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Trevseim",
+          "email": "yara.trevseim@komark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bryn Wialtby",
+          "email": "bryn.wialtby@mopsworth.example"
+        }
+      ],
+      "document_sha256": "8446822ad34d9e7a40803d40fef4b5e19b66cfd1347fa9b65ec870b4af6f8813",
+      "manifest_sha256": "aa594df6f30906aafb390225d69fc6a7161051f663bbdd94f81db777af92045f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "46d6980a17344d6953d79db9f40f566ef39ffcdf8f58478e57df1d2109ce0ab5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Trevseim",
+      "email": "yara.trevseim@komark.example",
+      "signature_text": "Yara Trevseim",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8446822ad34d9e7a40803d40fef4b5e19b66cfd1347fa9b65ec870b4af6f8813",
+      "manifest_sha256": "aa594df6f30906aafb390225d69fc6a7161051f663bbdd94f81db777af92045f",
+      "prev_hash": "46d6980a17344d6953d79db9f40f566ef39ffcdf8f58478e57df1d2109ce0ab5",
+      "hash": "5e4685e0c73418c9a71a9c6b67796aa4bdfa686faf14cc148166a47788b4c182"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bryn Wialtby",
+      "email": "bryn.wialtby@mopsworth.example",
+      "signature_text": "Bryn Wialtby",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8446822ad34d9e7a40803d40fef4b5e19b66cfd1347fa9b65ec870b4af6f8813",
+      "manifest_sha256": "aa594df6f30906aafb390225d69fc6a7161051f663bbdd94f81db777af92045f",
+      "prev_hash": "5e4685e0c73418c9a71a9c6b67796aa4bdfa686faf14cc148166a47788b4c182",
+      "hash": "942465b4c409752502e964d6680adff2ed85641499509545cd164305ac9e8aef"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8446822ad34d9e7a40803d40fef4b5e19b66cfd1347fa9b65ec870b4af6f8813",
+      "manifest_sha256": "aa594df6f30906aafb390225d69fc6a7161051f663bbdd94f81db777af92045f",
+      "prev_hash": "942465b4c409752502e964d6680adff2ed85641499509545cd164305ac9e8aef",
+      "hash": "ee80ff734d74602b422a5bb00a2d36c93a0df6b24b92fcbbf10dd0cc961addc9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "46143b588d3666e26822187a221e5e2d30903b2d3fff78f8477d69ef415a8b97",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8446822ad34d9e7a40803d40fef4b5e19b66cfd1347fa9b65ec870b4af6f8813",
+      "manifest_sha256": "aa594df6f30906aafb390225d69fc6a7161051f663bbdd94f81db777af92045f",
+      "prev_hash": "ee80ff734d74602b422a5bb00a2d36c93a0df6b24b92fcbbf10dd0cc961addc9",
+      "hash": "c95c2466143477ef947d18402290d7d3ede4d8f37c8edca6e2b6a1e1a6ffd6fd"
+    }
+  ]
+}

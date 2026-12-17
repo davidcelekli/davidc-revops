@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "8 Example Road",
+    "billing_contact": "Bea Stevex",
+    "billing_email": "ap@nissworks.example",
+    "company_number": "CN-88085",
+    "name": "Nissworks",
+    "phone": "555-0147",
+    "po_number": "PO-4569",
+    "registered_address": "33 Example Road",
+    "tax_id": "EX-TAX-153730"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Nissworks",
+  "signatories": [
+    {
+      "email": "bea.stevex@nissworks.example",
+      "name": "Bea Stevex",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wilf.korov@spotvelde.example",
+      "name": "Wilf Korov",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Nissworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Compliance for Nissworks"
+  }
+}

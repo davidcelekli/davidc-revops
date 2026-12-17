@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CREW-Q004",
+      "quote_sha256": "75690f31919f3490913a8ac29ebddb45bd8a3987ab7e86b5429406ceef5f180c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Stousprousk",
+          "email": "sian.stousprousk@raemark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Quaegeim",
+          "email": "zev.quaegeim@crewmundo.example"
+        }
+      ],
+      "document_sha256": "d0a54020fdc525c8d98c2989068158a70898f0e0449f941b8a65b643085c1a12",
+      "manifest_sha256": "9c614fe7c951353c85e1640717effac7e20517d8f7fd5dd6467919bff713a849",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1ac2361a4f252eda65ad015211df1f30bec035e78ea97bfa4ae4115b27470661"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Stousprousk",
+      "email": "sian.stousprousk@raemark.example",
+      "signature_text": "Sian Stousprousk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d0a54020fdc525c8d98c2989068158a70898f0e0449f941b8a65b643085c1a12",
+      "manifest_sha256": "9c614fe7c951353c85e1640717effac7e20517d8f7fd5dd6467919bff713a849",
+      "prev_hash": "1ac2361a4f252eda65ad015211df1f30bec035e78ea97bfa4ae4115b27470661",
+      "hash": "a5ad0dcf5f4bb02d58177ad872cb8b74b7a94d45a58ec40158f89219c56a086f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Quaegeim",
+      "email": "zev.quaegeim@crewmundo.example",
+      "signature_text": "Zev Quaegeim",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d0a54020fdc525c8d98c2989068158a70898f0e0449f941b8a65b643085c1a12",
+      "manifest_sha256": "9c614fe7c951353c85e1640717effac7e20517d8f7fd5dd6467919bff713a849",
+      "prev_hash": "a5ad0dcf5f4bb02d58177ad872cb8b74b7a94d45a58ec40158f89219c56a086f",
+      "hash": "1f8c3d2c3bee669f9a82ee518bc106fcc41f1e3338da900e055a3f84480a0933"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d0a54020fdc525c8d98c2989068158a70898f0e0449f941b8a65b643085c1a12",
+      "manifest_sha256": "9c614fe7c951353c85e1640717effac7e20517d8f7fd5dd6467919bff713a849",
+      "prev_hash": "1f8c3d2c3bee669f9a82ee518bc106fcc41f1e3338da900e055a3f84480a0933",
+      "hash": "d8feec2b400fba20a3913b205273897f78baddf8cbf0f3f5d6634337f9f67f12"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f05c87c0df175e2f33132d0d3fae082568e91273bf5b5a7ae1bad5eca77047bc",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d0a54020fdc525c8d98c2989068158a70898f0e0449f941b8a65b643085c1a12",
+      "manifest_sha256": "9c614fe7c951353c85e1640717effac7e20517d8f7fd5dd6467919bff713a849",
+      "prev_hash": "d8feec2b400fba20a3913b205273897f78baddf8cbf0f3f5d6634337f9f67f12",
+      "hash": "0cba89f23a5ea36cb4b64ce8585a9ab91665a7da645a61010c684cf5e950a79f"
+    }
+  ]
+}

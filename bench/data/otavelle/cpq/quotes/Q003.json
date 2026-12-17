@@ -1,0 +1,59 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Greer Quessgro",
+    "billing_email": "ap@waenfield.example",
+    "company_number": "CN-57203",
+    "name": "Waenfield Pty Ltd",
+    "phone": "555-0191",
+    "po_number": "PO-5432",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-658599"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "50",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Waenfield Pty Ltd",
+  "signatories": [
+    {
+      "email": "greer.quessgro@waenfield.example",
+      "name": "Greer Quessgro",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "edda.bresssturk@otavelle.example",
+      "name": "Edda Bresssturk",
+      "role": "provider",
+      "title": "Clinic Acquisition Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Waenfield Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Compliance for Waenfield Pty Ltd"
+  }
+}

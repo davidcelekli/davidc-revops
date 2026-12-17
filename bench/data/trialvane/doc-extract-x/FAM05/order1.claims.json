@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Payment terms: net 120 days from invoice date (extended terms approved for this order).",
+      "value": "Net 120"
+    },
+    {
+      "field": "discount",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Discount: 30%",
+      "value": 30
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Service End Date: December 31, 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: December 26, 2024",
+      "value": "2024-12-26"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer: Kovwell BV",
+      "value": "Kovwell BV"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Payment terms: net 120 days from invoice date (extended terms approved for this order).",
+      "value": "Net 75"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Annual Subscription Fee: $282,240.00",
+      "value": "282240.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 19 months, and the same thing happens again when those months are over.",
+      "value": true
+    }
+  ]
+}

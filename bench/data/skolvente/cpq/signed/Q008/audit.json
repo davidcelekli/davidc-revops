@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SKOL-Q008",
+      "quote_sha256": "13243a17325eef4ac06e7459174c904ac569a340d2dd6678210833197b01af0c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Preimbriam",
+          "email": "cass.preimbriam@souxmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yara Saexgou",
+          "email": "yara.saexgou@skolvente.example"
+        }
+      ],
+      "document_sha256": "158cadca143917effbe8ea3980eb65949e697f31c51e19b1f65a1c64403c71bf",
+      "manifest_sha256": "1a4e4298a1bbd505c0bfc7c614cc1d7d6334b9cb4b549e645369ab039d6312f6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "849f27a407cc7c823c67f1fbf0b4dd587c247c25c6341df0b689b71130d4c8e4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Preimbriam",
+      "email": "cass.preimbriam@souxmark.example",
+      "signature_text": "Cass Preimbriam",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "158cadca143917effbe8ea3980eb65949e697f31c51e19b1f65a1c64403c71bf",
+      "manifest_sha256": "1a4e4298a1bbd505c0bfc7c614cc1d7d6334b9cb4b549e645369ab039d6312f6",
+      "prev_hash": "849f27a407cc7c823c67f1fbf0b4dd587c247c25c6341df0b689b71130d4c8e4",
+      "hash": "3e428418475698c67025a5fa8622e197529cd4b7798a3a59960f62b4585a6abe"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yara Saexgou",
+      "email": "yara.saexgou@skolvente.example",
+      "signature_text": "Yara Saexgou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "158cadca143917effbe8ea3980eb65949e697f31c51e19b1f65a1c64403c71bf",
+      "manifest_sha256": "1a4e4298a1bbd505c0bfc7c614cc1d7d6334b9cb4b549e645369ab039d6312f6",
+      "prev_hash": "3e428418475698c67025a5fa8622e197529cd4b7798a3a59960f62b4585a6abe",
+      "hash": "aca550817bdd28ef5f46c4e10f0088ee83ff45c8bc7c059a73487f2c9b7fd5ea"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "158cadca143917effbe8ea3980eb65949e697f31c51e19b1f65a1c64403c71bf",
+      "manifest_sha256": "1a4e4298a1bbd505c0bfc7c614cc1d7d6334b9cb4b549e645369ab039d6312f6",
+      "prev_hash": "aca550817bdd28ef5f46c4e10f0088ee83ff45c8bc7c059a73487f2c9b7fd5ea",
+      "hash": "bf93a7e0d241691bfb72c1b5423b524c52d24c74cfa92c2f9c9bb9fd4bdcda43"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "45411d8247f7569530e93c5071eef09a8af01bd1bed95e02655c33d0a3e82b79",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "158cadca143917effbe8ea3980eb65949e697f31c51e19b1f65a1c64403c71bf",
+      "manifest_sha256": "1a4e4298a1bbd505c0bfc7c614cc1d7d6334b9cb4b549e645369ab039d6312f6",
+      "prev_hash": "bf93a7e0d241691bfb72c1b5423b524c52d24c74cfa92c2f9c9bb9fd4bdcda43",
+      "hash": "8508687dcbce653cfd9ed622f6cdfa7bcbe11eca39225e9ddeed3dabbe577b71"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Seskloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Teo Trouceix",
+      "email": "teo.trouceix@seskloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Liv Shevfaend",
+      "email": "liv.shevfaend@skolvente.example",
+      "title": "Municipal Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "9a44031ecd1396c126a4a990bf6cbda9ea7bc22b75b6e7443c90447eeff72a5d",
+    "document.html": "846cc0634ea39991dd53667b0e7b7bbd329af14bec7b7dbffdba6dd8bee08e6e",
+    "document.pdf": "f3526d90a60ff5261b0995da8a1c108048cba66a5889ca8fd66d114d1a82b93e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "8f703c5b98aae2dd44d591fef64cc59a5daaf930792cb2e4e5b90ff5545865c6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

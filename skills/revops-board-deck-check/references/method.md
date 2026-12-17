@@ -44,6 +44,7 @@ A file aggregation (paths relative to `--data`; absolute paths and `..` are refu
 | `file` | a CSV under the data folder (UTF-8, else Windows-1252) |
 | `filter` | `{"column": value}`; a list means any of; `{"not": v}`; `{"gte": x, "lte": y}` (also `gt`, `lt`); `true`/`false` match yes/no/1/0. Text compares trimmed and case-blind. |
 | `period_column` | a date (`2026-11-03`), month (`2026-11`), quarter (`2026-Q4`) or year column; rows are kept for the claim's period, in fiscal terms |
+| `quarters` | `"fiscal"` when a source writes fiscal quarters or years without FY. With a fiscal year that doesn't start in January, a plain `2025-Q3` in a source (a period column or a JSON `period`) is taken for a calendar quarter: it can't prove or disprove a claim about FY2025-Q3, which is then PARTIAL (the number matches) or UNVERIFIED. The other skills write FY in that case |
 | `measure`, `agg` | `sum`, `count`, `mean`, `min`, `max`, `value` (the filter must select exactly one row) |
 | `agg: ratio` | `numerator` and `denominator` sub-specs; each inherits file, period column and filter (filters merge) and may name its own file. Shown as a percent (x 100) when the claim is a percent. Two counts give n and a 95% Wilson interval. |
 | `agg: change_pct`, `difference` | `current` and `previous` sub-specs; `"period": "previous"` or `"year_ago"` shifts from the claim's period |
@@ -190,6 +191,10 @@ same source specs as above, with the claim's period taken from the source (never
 - One source per metric: bookings and their target come from the pipeline forecast output when given;
   the revenue CSVs give ARR and retention only, so the two never state one metric twice.
 - The revenue period is the pipeline's current quarter, else the latest quarter in `revenue_retention.csv`.
+- The quarters in the revenue CSVs are fiscal quarters, with or without FY. When the fiscal year doesn't start in
+  January the builder writes `"quarters": "fiscal"` on their claims. If a `window_end` in `revenue_retention.csv`
+  falls outside the fiscal quarter its row names, the labels are not fiscal: the builder doesn't write it, and the
+  build stops on those numbers.
 - A number its source can't give is left out (the line or table row drops) and listed under data gaps
   and in `pack_summary.json` `not_shown` with the reason.
 - Without commentary the summary is written from the data: the situation from the first input that has a

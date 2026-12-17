@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quofield Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Steiskthov",
+      "email": "pell.steiskthov@quofield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yves Nythshurn",
+      "email": "yves.nythshurn@kioskara.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "4e64e728ae083cd561bfe5841948beb742140958668ddbfcb4f2ec30b6a0e311",
+    "document.html": "04e8c4497a538a2d18614d2c2b55ae9b9a16958743a22c5cf69431914022a827",
+    "document.pdf": "5e937204a2cde236c3ed980140f42b48c7c3b6282e862c0dc66b51c13e800088"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "34c136dfcaeadd15fbd84e78272585e3adcee4fe0f802e728f93a0f38f31b667",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

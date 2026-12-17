@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shuport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Lene Theiko",
+      "email": "lene.theiko@shuport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tamsin Foudro",
+      "email": "tamsin.foudro@crewmundo.example",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "93cbe1ecd59b0398aa6605a5e7e1d840b120e5518e8822075a0ba3a011a8314b",
+    "document.html": "93989a9ba9d4286a0e8199a78529a3f167538a6fddb272a103c3aa72145bd6b7",
+    "document.pdf": "2715b4b47bc888b34b576ac68bbd1758356a0ef3a8c2f2afaed5cb7420ea6030"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d85f7e6bd465e70997831a8a0e78a2235a915c5ceadd3cf8079ffdea2a5a5730",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

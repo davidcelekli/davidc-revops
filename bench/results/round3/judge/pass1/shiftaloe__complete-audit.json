@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Counts of high/medium failure modes, scores (severity x effort), question coverage and stage means match report.json; the first five findings are scored consistently.",
+   "quote": "- 10 failure modes found: 5 high, 5 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts, so no wrong currency sign appears.",
+   "quote": "Pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage and area table headings describe their contents; Findings counts match the findings per stage in report.json.",
+   "quote": "| Stage | Areas scored | Mean level | Lowest | Findings | Not scored |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are deliberate citations; no agent instructions or placeholder text.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary, findings and plan agree on which three fixes lead the first 30 days and on counts.",
+   "quote": "- **#1 Renewal not created when the deal closes.** Create the renewal"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three planned fixes each cite an interview answer (question id and quoted words) naming the mechanism; no conflicting evidence is present.",
+   "quote": "- Heard in **REN-Q05** (`references/wiki/areas/renewals-expansion.md`): \"Nothing. The renewal is created by hand when someone remembers.\" Evidence: interview, and the export it named."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Order follows only the formula severity x effort. Medium-severity #3 (idle accounts) is in Days 1-30 while high-severity #4, #5 and #7 (manual provisioning, booked deal differs, unbilled usage) wait to Days 31-60; no exposure or deadline reasoning is given.",
+   "quote": "- **#3 Accounts held but not worked.** Cap how many accounts"
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "First-phase owners are shared or disjunctive: #2 \"RevOps and sales managers\", #1 \"RevOps or the CRM administrator builds it; the renewal owner checks\", #3 \"RevOps\". No single accountable role, first deliverable or due point.",
+   "quote": "- Owner: RevOps and sales managers."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "Proof is \"moves as the page says\" with no eligible population, target or check date. #6 proof metric Opportunity win rate is missing from the Days 1-30 baseline list (\"Take a baseline of the signal metrics...\"), so it has no baseline step.",
+   "quote": "Done when: Close-date push rate moves as the page says."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives coverage (19 answered of 281), says unassessed areas are not healthy, and flags scoped failures (#4, #7) with a \"confirm it applies here\" check.",
+   "quote": "- Note: the wiki scopes this failure to API product, Complex deals, Data product, Usage-based; confirm it applies here"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Profile is a transactional, two-sided marketplace, yet the plan schedules usage-billing (#7) and API/data-product provisioning (#4) without that caveat, and nothing uses marketplace units (GMV, take rate, two-sided supply/demand) or the buyer calendar; external examples (Datadog, GitLab, Ramp) have no scope or period.",
+   "quote": "- Note: the wiki scopes this failure to API product, Hybrid pricing, Usage-based; confirm it applies here"
+  }
+ ]
+}

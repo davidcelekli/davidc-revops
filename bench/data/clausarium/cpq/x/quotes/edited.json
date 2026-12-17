@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Turknork GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Turknork GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40728",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Una Tiaquux",
+  "billing_email": "ap@turknork.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Clausarium",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-CLAU-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Turknork GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Clausarium",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Una Tiaquux",
+   "email": "una.tiaquux@turknork.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Drupry",
+   "email": "yara.drupry@clausarium.example",
+   "title": "Legal Solutions Advisor"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "CLS-LAWYE-SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "CLS-LEGAL-TEAM-PLAN"
+  }
+ ]
+}

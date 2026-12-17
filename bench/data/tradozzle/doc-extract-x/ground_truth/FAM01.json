@@ -1,0 +1,384 @@
+{
+  "account": "Drouncraft",
+  "account_id": "A00308",
+  "arr": [
+    {
+      "arr": 2520000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 3360000,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 3720000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 4080000,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-12-30",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-017",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Liv Thupraeth",
+        "Alder Muvpaen"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2023-12-30"
+    },
+    {
+      "annuals": [
+        2520000,
+        2880000,
+        3240000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240000,
+      "net_days": 45,
+      "number": "OF-2024-0127",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 2520000,
+          "end": "2025-01-31",
+          "fee": 2520000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 168000,
+          "qty": 15,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 2880000,
+          "end": "2026-01-31",
+          "fee": 2880000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 192000,
+          "qty": 15,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 3240000,
+          "end": "2027-01-31",
+          "fee": 3240000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 216000,
+          "qty": 15,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Dealer membership",
+      "quote_total": 8294400,
+      "recurring": 8640000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Tove Sheirnroun",
+        "Bryn Liahou"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 5045000
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 8640000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "add": {
+        "annual": 840000,
+        "end": "2027-01-31",
+        "fee": 2030000,
+        "months": 29,
+        "price": 168000,
+        "qty": 5,
+        "start": "2024-09-01"
+      },
+      "changes": [
+        {
+          "value": 6,
+          "what": "cap"
+        },
+        {
+          "value": 840000,
+          "what": "add"
+        }
+      ],
+      "date": "2024-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Mael Nuboun",
+        "Ada Dryssvyth"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 95000
+          }
+        }
+      ],
+      "start": "2024-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Hourngrove",
+      "date": "2025-09-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.html",
+      "format": "html",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "prev_number": "OF-2024-9017",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Gale Gouxbound",
+        "Dov Stequy"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 95000
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 6,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 8640000,
+        "date": "2024-02-01",
+        "due": "2024-03-17",
+        "end": "2027-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 2030000,
+        "date": "2024-09-01",
+        "due": "2024-10-16",
+        "end": "2027-01-31",
+        "start": "2024-09-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Hourngrove",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 15",
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 12",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 16",
+    "If someone sues you because of us": "Section 14",
+    "If we cannot agree": "Section 13",
+    "Integrity Clause": "Section 6",
+    "Personal data": "Section 11",
+    "Rights of the Court of Auditors": "Section 7",
+    "Safeguarding Clause": "Section 17",
+    "Secrecy": "Section 9",
+    "Signing": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 18",
+    "What carries on afterwards": "Section 20",
+    "When the worst happens": "Section 8",
+    "When you need help": "Section 19"
+  },
+  "segments": [
+    {
+      "annual": 2520000,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Dealer membership",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 2880000,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Dealer membership",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 3240000,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Dealer membership",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 840000,
+      "doc": "amd1",
+      "end": "2027-01-31",
+      "line": "added",
+      "start": "2024-09-01"
+    }
+  ],
+  "story": "amend"
+}

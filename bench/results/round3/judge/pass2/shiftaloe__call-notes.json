@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "6 Update, 1 Check and 3 held match summary.json; $88,900 and the other proposed values match changes.proposed.json.",
+   "quote": "**6 Update**, **1 Check**, 0 already right, 3 held back."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Only $ is used, the currency named on the calls; the report flags that the CRM's own currency is unstated.",
+   "quote": "| Amount (yearly) (Amount) | $74,121.72 | $88,900 | Update |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Update, Check and held-back labels are defined and the rows follow the definitions; the odd '(named: Bought, In)' candidate names are an extraction error, not a mislabelled number.",
+   "quote": "**Check**: a person should confirm it before it is written."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The open-questions section tells the tool operator to answer with a proposal and run again, which is an instruction to the agent, not the sales reader.",
+   "quote": "Answer each with a proposal (value plus the exact words) and run again."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts in the headline match the tables, and held items are described as held throughout.",
+   "quote": "**6 Update**, **1 Check**, 0 already right, 3 held back. Nothing has been written to the CRM."
+  }
+ ]
+}

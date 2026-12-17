@@ -1,0 +1,71 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Tythwom Inc,FAM01-order-P1,2024-01-01,2024-01-31,2024-01-01,2024-03-31,17100,EUR,invoice,recurring,paid,2024-01-31,Hale Coufou
+B-FAM01-order-P1-002,Tythwom Inc,FAM01-order-P1,2024-04-01,2024-05-01,2024-04-01,2024-06-30,17100,EUR,invoice,recurring,paid,2024-05-01,Hale Coufou
+B-FAM01-order-P2-001,Tythwom Inc,FAM01-order-P2,2024-07-01,2024-07-31,2024-07-01,2024-09-30,17100,EUR,invoice,recurring,paid,2024-07-31,Hale Coufou
+B-FAM01-order-P2-002,Tythwom Inc,FAM01-order-P2,2024-10-01,2024-10-31,2024-10-01,2024-12-31,17100,EUR,invoice,recurring,paid,2024-10-31,Hale Coufou
+B-FAM01-order-P2-003,Tythwom Inc,FAM01-order-P2,2025-01-01,2025-01-31,2025-01-01,2025-03-31,17100,EUR,invoice,recurring,paid,2025-01-31,Hale Coufou
+B-FAM01-order-P2-004,Tythwom Inc,FAM01-order-P2,2025-04-01,2025-05-01,2025-04-01,2025-06-30,17100,EUR,invoice,recurring,paid,2025-05-01,Hale Coufou
+B-FAM01-order-P3-001,Tythwom Inc,FAM01-order-P3,2025-07-01,2025-07-31,2025-07-01,2025-09-30,34200,EUR,invoice,recurring,paid,2025-07-31,Hale Coufou
+B-FAM01-order-P3-002,Tythwom Inc,FAM01-order-P3,2025-10-01,2025-10-31,2025-10-01,2025-12-31,34200,EUR,invoice,recurring,paid,2025-10-31,Hale Coufou
+B-FAM01-order-P3-003,Tythwom Inc,FAM01-order-P3,2026-01-01,2026-01-31,2026-01-01,2026-03-31,34200,EUR,invoice,recurring,paid,2026-01-31,Hale Coufou
+B-FAM01-order-P3-004,Tythwom Inc,FAM01-order-P3,2026-04-01,2026-05-01,2026-04-01,2026-06-30,34200,EUR,invoice,recurring,paid,2026-05-01,Hale Coufou
+B-FAM01-order-P4-001,Tythwom Inc,FAM01-order-P4,2026-07-01,2026-07-31,2026-07-01,2026-09-30,34200,EUR,invoice,recurring,paid,2026-07-31,Hale Coufou
+B-FAM01-order-P4-002,Tythwom Inc,FAM01-order-P4,2026-10-01,2026-10-31,2026-10-01,2026-12-31,34200,EUR,invoice,recurring,paid,2026-10-31,Hale Coufou
+B-FAM02-order1-P1-001,Rowell,FAM02-order1-P1,2023-12-01,2024-01-15,2023-12-01,2024-02-29,2430,EUR,invoice,recurring,paid,2024-01-15,Hale Coufou
+B-FAM02-order1-P1-002,Rowell,FAM02-order1-P1,2024-03-01,2024-04-15,2024-03-01,2024-05-31,2430,EUR,invoice,recurring,paid,2024-04-15,Hale Coufou
+B-FAM02-order1-P1-003,Rowell,FAM02-order1-P1,2024-06-01,2024-07-16,2024-06-01,2024-08-31,2430,EUR,invoice,recurring,paid,2024-07-16,Hale Coufou
+B-FAM02-order1-P1-004,Rowell,FAM02-order1-P1,2024-09-01,2024-10-16,2024-09-01,2024-11-30,2430,EUR,invoice,recurring,paid,2024-10-16,Hale Coufou
+B-FAM02-order1-P2-001,Rowell,FAM02-order1-P2,2024-12-01,2025-01-15,2024-12-01,2025-02-28,4050,EUR,invoice,recurring,paid,2025-01-15,Hale Coufou
+B-FAM02-order2-P1-001,Rowell,FAM02-order2-P1,2025-03-01,2025-04-30,2025-03-01,2026-02-28,25920,EUR,invoice,recurring,paid,2025-04-30,Hale Coufou
+B-FAM02-order2-P2-001,Rowell,FAM02-order2-P2,2026-03-01,2026-04-30,2026-03-01,2027-02-28,25920,EUR,invoice,recurring,paid,2026-04-30,Hale Coufou
+B-FAM03-order1-P1-001,Gaeltworks BV,FAM03-order1-P1,2025-06-01,2025-08-30,2025-06-01,2025-08-31,4200,EUR,invoice,recurring,paid,2025-08-30,Hale Coufou
+B-FAM03-order1-P1-002,Gaeltworks BV,FAM03-order1-P1,2025-09-01,2025-11-30,2025-09-01,2025-11-30,4200,EUR,invoice,recurring,paid,2025-11-30,Hale Coufou
+B-FAM03-order1-P1-003,Gaeltworks BV,FAM03-order1-P1,2025-12-01,2026-03-01,2025-12-01,2026-02-28,4200,EUR,invoice,recurring,paid,2026-03-01,Hale Coufou
+B-FAM03-order1-P1-004,Gaeltworks BV,FAM03-order1-P1,2026-03-01,2026-05-30,2026-03-01,2026-05-31,4200,EUR,invoice,recurring,paid,2026-05-30,Hale Coufou
+B-FAM03-order1-P1-005,Gaeltworks BV,FAM03-order1-P1,2026-06-01,2026-08-30,2026-06-01,2026-08-31,4200,EUR,invoice,recurring,paid,2026-08-30,Hale Coufou
+B-FAM03-order1-P1-006,Gaeltworks BV,FAM03-order1-P1,2026-09-01,2026-11-30,2026-09-01,2026-11-30,4200,EUR,invoice,recurring,open,,Hale Coufou
+BV-FAM03-order1-P1-001,Gaeltworks BV,FAM03-order1-P1,2025-07-01,2025-09-29,2025-06-01,2025-06-30,444,EUR,invoice,usage,paid,2025-09-29,Hale Coufou
+BV-FAM03-order1-P1-002,Gaeltworks BV,FAM03-order1-P1,2025-08-01,2025-10-30,2025-07-01,2025-07-31,756,EUR,invoice,usage,paid,2025-10-30,Hale Coufou
+BV-FAM03-order1-P1-003,Gaeltworks BV,FAM03-order1-P1,2025-09-01,2025-11-30,2025-08-01,2025-08-31,890,EUR,invoice,usage,paid,2025-11-30,Hale Coufou
+BV-FAM03-order1-P1-004,Gaeltworks BV,FAM03-order1-P1,2025-10-01,2025-12-30,2025-09-01,2025-09-30,742,EUR,invoice,usage,paid,2025-12-30,Hale Coufou
+BV-FAM03-order1-P1-005,Gaeltworks BV,FAM03-order1-P1,2025-11-01,2026-01-30,2025-10-01,2025-10-31,875,EUR,invoice,usage,paid,2026-01-30,Hale Coufou
+BV-FAM03-order1-P1-006,Gaeltworks BV,FAM03-order1-P1,2025-12-01,2026-03-01,2025-11-01,2025-11-30,381,EUR,invoice,usage,paid,2026-03-01,Hale Coufou
+BV-FAM03-order1-P1-007,Gaeltworks BV,FAM03-order1-P1,2026-01-01,2026-04-01,2025-12-01,2025-12-31,892,EUR,invoice,usage,paid,2026-04-01,Hale Coufou
+BV-FAM03-order1-P1-008,Gaeltworks BV,FAM03-order1-P1,2026-02-01,2026-05-02,2026-01-01,2026-01-31,820,EUR,invoice,usage,paid,2026-05-02,Hale Coufou
+BV-FAM03-order1-P1-009,Gaeltworks BV,FAM03-order1-P1,2026-03-01,2026-05-30,2026-02-01,2026-02-28,753,EUR,invoice,usage,paid,2026-05-30,Hale Coufou
+BV-FAM03-order1-P1-010,Gaeltworks BV,FAM03-order1-P1,2026-04-01,2026-06-30,2026-03-01,2026-03-31,763,EUR,invoice,usage,paid,2026-06-30,Hale Coufou
+BV-FAM03-order1-P1-011,Gaeltworks BV,FAM03-order1-P1,2026-05-01,2026-07-30,2026-04-01,2026-04-30,680,EUR,invoice,usage,paid,2026-07-30,Hale Coufou
+BV-FAM03-order1-P1-012,Gaeltworks BV,FAM03-order1-P1,2026-06-01,2026-08-30,2026-05-01,2026-05-31,920,EUR,invoice,usage,paid,2026-08-30,Hale Coufou
+BV-FAM03-order1-P1-013,Gaeltworks BV,FAM03-order1-P1,2026-07-01,2026-09-29,2026-06-01,2026-06-30,590,EUR,invoice,usage,paid,2026-09-29,Hale Coufou
+BV-FAM03-order1-P1-014,Gaeltworks BV,FAM03-order1-P1,2026-08-01,2026-10-30,2026-07-01,2026-07-31,634,EUR,invoice,usage,paid,2026-10-30,Hale Coufou
+BV-FAM03-order1-P1-015,Gaeltworks BV,FAM03-order1-P1,2026-09-01,2026-11-30,2026-08-01,2026-08-31,478,EUR,invoice,usage,open,,Hale Coufou
+BV-FAM03-order1-P1-016,Gaeltworks BV,FAM03-order1-P1,2026-10-01,2026-12-30,2026-09-01,2026-09-30,844,EUR,invoice,usage,open,,Hale Coufou
+BV-FAM03-order1-P1-017,Gaeltworks BV,FAM03-order1-P1,2026-11-01,2027-01-30,2026-10-01,2026-10-31,890,EUR,invoice,usage,open,,Hale Coufou
+B-FAM04-order1-P1-001,Kialpoint,FAM04-order1-P1,2025-06-01,2025-07-31,2025-05-01,2025-05-31,4320,EUR,invoice,recurring,paid,2025-07-31,Hale Coufou
+B-FAM04-order1-P1-002,Kialpoint,FAM04-order1-P1,2025-07-01,2025-08-30,2025-06-01,2025-06-30,4320,EUR,invoice,recurring,paid,2025-08-30,Hale Coufou
+B-FAM04-order1-P1-003,Kialpoint,FAM04-order1-P1,2025-08-01,2025-09-30,2025-07-01,2025-07-31,4320,EUR,invoice,recurring,paid,2025-09-30,Hale Coufou
+B-FAM04-order1-P1-004,Kialpoint,FAM04-order1-P1,2025-09-01,2025-10-31,2025-08-01,2025-08-31,4320,EUR,invoice,recurring,paid,2025-10-31,Hale Coufou
+B-FAM04-order1-P1-005,Kialpoint,FAM04-order1-P1,2025-10-01,2025-11-30,2025-09-01,2025-09-30,4320,EUR,invoice,recurring,paid,2025-11-30,Hale Coufou
+B-FAM04-order1-P1-006,Kialpoint,FAM04-order1-P1,2025-11-01,2025-12-31,2025-10-01,2025-10-31,4320,EUR,invoice,recurring,paid,2025-12-31,Hale Coufou
+B-FAM04-order1-P1-007,Kialpoint,FAM04-order1-P1,2025-12-01,2026-01-30,2025-11-01,2025-11-30,4320,EUR,invoice,recurring,paid,2026-01-30,Hale Coufou
+B-FAM04-order1-P1-008,Kialpoint,FAM04-order1-P1,2026-01-01,2026-03-02,2025-12-01,2025-12-31,4320,EUR,invoice,recurring,paid,2026-03-02,Hale Coufou
+B-FAM04-order1-P1-009,Kialpoint,FAM04-order1-P1,2026-02-01,2026-04-02,2026-01-01,2026-01-31,4320,EUR,invoice,recurring,paid,2026-04-02,Hale Coufou
+B-FAM04-order1-P1-010,Kialpoint,FAM04-order1-P1,2026-03-01,2026-04-30,2026-02-01,2026-02-28,4320,EUR,invoice,recurring,paid,2026-04-30,Hale Coufou
+B-FAM04-order1-P1-011,Kialpoint,FAM04-order1-P1,2026-04-01,2026-05-31,2026-03-01,2026-03-31,4320,EUR,invoice,recurring,paid,2026-05-31,Hale Coufou
+B-FAM04-order1-P1-012,Kialpoint,FAM04-order1-P1,2026-05-01,2026-06-30,2026-04-01,2026-04-30,4320,EUR,invoice,recurring,paid,2026-06-30,Hale Coufou
+B-FAM04-order1-P1-013,Kialpoint,FAM04-order1-P1,2026-06-01,2026-07-31,2026-05-01,2026-05-31,4320,EUR,invoice,recurring,paid,2026-07-31,Hale Coufou
+B-FAM04-order1-P1-014,Kialpoint,FAM04-order1-P1,2026-07-01,2026-08-30,2026-06-01,2026-06-30,4320,EUR,invoice,recurring,paid,2026-08-30,Hale Coufou
+B-FAM04-order1-P1-015,Kialpoint,FAM04-order1-P1,2026-08-01,2026-09-30,2026-07-01,2026-07-31,4320,EUR,invoice,recurring,paid,2026-09-30,Hale Coufou
+B-FAM04-order1-P1-016,Kialpoint,FAM04-order1-P1,2026-09-01,2026-10-31,2026-08-01,2026-08-31,4320,EUR,invoice,recurring,paid,2026-10-31,Hale Coufou
+B-FAM04-order1-P1-017,Kialpoint,FAM04-order1-P1,2026-10-01,2026-11-30,2026-09-01,2026-09-30,4320,EUR,invoice,recurring,open,,Hale Coufou
+B-FAM04-order1-P1-018,Kialpoint,FAM04-order1-P1,2026-11-01,2026-12-31,2026-10-01,2026-10-31,4320,EUR,invoice,recurring,open,,Hale Coufou
+B-FAM04-order1-P2-001,Kialpoint,FAM04-order1-P2,2025-06-01,2025-07-31,2025-05-01,2025-05-31,2880,EUR,invoice,recurring,paid,2025-07-31,Hale Coufou
+B-FAM04-order1-P2-002,Kialpoint,FAM04-order1-P2,2025-07-01,2025-08-30,2025-06-01,2025-06-30,2880,EUR,invoice,recurring,paid,2025-08-30,Hale Coufou
+B-FAM04-order1-P2-003,Kialpoint,FAM04-order1-P2,2025-08-01,2025-09-30,2025-07-01,2025-07-31,2880,EUR,invoice,recurring,paid,2025-09-30,Hale Coufou
+B-FAM04-order1-P2-004,Kialpoint,FAM04-order1-P2,2025-09-01,2025-10-31,2025-08-01,2025-08-31,2880,EUR,invoice,recurring,paid,2025-10-31,Hale Coufou
+B-FAM04-order1-P2-005,Kialpoint,FAM04-order1-P2,2025-10-01,2025-11-30,2025-09-01,2025-09-30,2880,EUR,invoice,recurring,paid,2025-11-30,Hale Coufou
+B-FAM04-order1-P2-006,Kialpoint,FAM04-order1-P2,2025-11-01,2025-12-31,2025-10-01,2025-10-31,2880,EUR,invoice,recurring,paid,2025-12-31,Hale Coufou
+B-FAM04-order2-P1-001,Kialpoint,FAM04-order2-P1,2025-11-01,2026-01-30,2025-11-01,2026-10-31,43200,EUR,invoice,recurring,paid,2026-01-30,Hale Coufou
+B-FAM04-order2-P1-002,Kialpoint,FAM04-order2-P1,2026-11-01,2027-01-30,2026-11-01,2027-10-31,43200,EUR,invoice,recurring,open,,Hale Coufou
+B-FAM05-order1-P1-001,Brissmere GmbH,FAM05-order1-P1,2025-02-01,2025-03-03,2025-02-01,2026-01-31,8640,EUR,invoice,recurring,paid,2025-03-03,Hale Coufou
+B-FAM05-order1-P2-001,Brissmere GmbH,FAM05-order1-P2,2026-02-01,2026-03-03,2026-02-01,2027-01-31,8640,EUR,invoice,recurring,paid,2026-03-03,Hale Coufou

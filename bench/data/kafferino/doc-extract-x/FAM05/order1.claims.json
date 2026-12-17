@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 5,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 7% of the fees in effect during the immediately preceding term.",
+      "value": 7
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 5,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Order Date: 23 May 2025",
+      "value": "2025-05-23"
+    },
+    {
+      "field": "arr",
+      "id": "true-4",
+      "page": 5,
+      "quote": "Fee Each Year: $32,400.00",
+      "value": "32400.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription End Date: 31 May 2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 5,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-7",
+      "page": 5,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 7% of the fees in effect during the immediately preceding term.",
+      "value": 8
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 6,
+      "quote": "The aggregate consideration payable by Customer to Vendor in respect of all Services to be supplied during the whole of the Term shall be $68,000.00.",
+      "value": "68000.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-10",
+      "page": 5,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 14% of the fees in effect during the immediately preceding term.",
+      "value": 7
+    }
+  ]
+}

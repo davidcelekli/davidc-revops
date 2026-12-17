@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "usage",
+ "product": "infrastructure",
+ "signals": {
+  "alert_noise": {
+   "direction": "lower",
+   "label": "alert noise",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

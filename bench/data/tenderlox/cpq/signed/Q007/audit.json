@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TEND-Q007",
+      "quote_sha256": "7602944b500e71fdfde4f4e6950ec24db5a2749a7877ba4b6b270cbaab2ff55d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kaia Weitri",
+          "email": "kaia.weitri@jexmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Dysspei",
+          "email": "dorin.dysspei@tenderlox.example"
+        }
+      ],
+      "document_sha256": "249a3fd8ef29822d5b284791ffc3c5de4c1b56b551f21bf9e7d99911e15d5d7f",
+      "manifest_sha256": "f431944e9e35f8ea5c6ae885c29c1fc4ca3e7b58f525c11831d579c879add15f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0e6660e0178a5aaca65e602f4174f97f78b3957de9a2f9bef0e9340516ff1fe2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kaia Weitri",
+      "email": "kaia.weitri@jexmark.example",
+      "signature_text": "Kaia Weitri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "249a3fd8ef29822d5b284791ffc3c5de4c1b56b551f21bf9e7d99911e15d5d7f",
+      "manifest_sha256": "f431944e9e35f8ea5c6ae885c29c1fc4ca3e7b58f525c11831d579c879add15f",
+      "prev_hash": "0e6660e0178a5aaca65e602f4174f97f78b3957de9a2f9bef0e9340516ff1fe2",
+      "hash": "b2c0fb7eef17d1534aedcfdc87f700cf718c8bbbba4b626187262add22c495d2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Dysspei",
+      "email": "dorin.dysspei@tenderlox.example",
+      "signature_text": "Dorin Dysspei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "249a3fd8ef29822d5b284791ffc3c5de4c1b56b551f21bf9e7d99911e15d5d7f",
+      "manifest_sha256": "f431944e9e35f8ea5c6ae885c29c1fc4ca3e7b58f525c11831d579c879add15f",
+      "prev_hash": "b2c0fb7eef17d1534aedcfdc87f700cf718c8bbbba4b626187262add22c495d2",
+      "hash": "07123469af86ffe62ace4e3eb5288e7b095999e4b65b110b9e0f11bfb8498d48"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "249a3fd8ef29822d5b284791ffc3c5de4c1b56b551f21bf9e7d99911e15d5d7f",
+      "manifest_sha256": "f431944e9e35f8ea5c6ae885c29c1fc4ca3e7b58f525c11831d579c879add15f",
+      "prev_hash": "07123469af86ffe62ace4e3eb5288e7b095999e4b65b110b9e0f11bfb8498d48",
+      "hash": "32444c5d6dbb686a6bf7d60e350592bde342ce80ff4b19796323e705ac52f858"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cc544264a435947a494c900509728422f074a17ca9461d88df5823a8d30748de",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "249a3fd8ef29822d5b284791ffc3c5de4c1b56b551f21bf9e7d99911e15d5d7f",
+      "manifest_sha256": "f431944e9e35f8ea5c6ae885c29c1fc4ca3e7b58f525c11831d579c879add15f",
+      "prev_hash": "32444c5d6dbb686a6bf7d60e350592bde342ce80ff4b19796323e705ac52f858",
+      "hash": "7f8fc3cf490fc47d540a577103209738fc7149a95f216db3b344584765c462f4"
+    }
+  ]
+}

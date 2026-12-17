@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AGRI-Q004",
+      "quote_sha256": "37efca9290be37df4d43fed4dee9b4b0fcb183f48ff45c6af996fbe6794a6629",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Perrin Nerncoth",
+          "email": "perrin.nerncoth@routhilt.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Stuthraerk",
+          "email": "ulla.stuthraerk@agrisolvy.example"
+        }
+      ],
+      "document_sha256": "8911fdc6872bfc9b11d946edbda50fbd2342a37f5b29ae1ea2403383bac9744a",
+      "manifest_sha256": "ba8f68de7137f424f1856e79c2b437f20d219cb7658f157e25125d86daaea0c0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1367aec426593c3c53da1ac9bba5a719305b70c8d97867f2ca8f29d786fa5543"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Perrin Nerncoth",
+      "email": "perrin.nerncoth@routhilt.example",
+      "signature_text": "Perrin Nerncoth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8911fdc6872bfc9b11d946edbda50fbd2342a37f5b29ae1ea2403383bac9744a",
+      "manifest_sha256": "ba8f68de7137f424f1856e79c2b437f20d219cb7658f157e25125d86daaea0c0",
+      "prev_hash": "1367aec426593c3c53da1ac9bba5a719305b70c8d97867f2ca8f29d786fa5543",
+      "hash": "38f3778f2d9c185557bb9a165bc16de6b8cc45f931a3014cf4aed280922afd23"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Stuthraerk",
+      "email": "ulla.stuthraerk@agrisolvy.example",
+      "signature_text": "Ulla Stuthraerk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8911fdc6872bfc9b11d946edbda50fbd2342a37f5b29ae1ea2403383bac9744a",
+      "manifest_sha256": "ba8f68de7137f424f1856e79c2b437f20d219cb7658f157e25125d86daaea0c0",
+      "prev_hash": "38f3778f2d9c185557bb9a165bc16de6b8cc45f931a3014cf4aed280922afd23",
+      "hash": "d562a3aef503067f2f213fabaf09f67806b232c612282a47da50a489e1f81205"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8911fdc6872bfc9b11d946edbda50fbd2342a37f5b29ae1ea2403383bac9744a",
+      "manifest_sha256": "ba8f68de7137f424f1856e79c2b437f20d219cb7658f157e25125d86daaea0c0",
+      "prev_hash": "d562a3aef503067f2f213fabaf09f67806b232c612282a47da50a489e1f81205",
+      "hash": "b1b99d1ba67123713424d3efab12c49584a75aa0e032628845486a44ffddb696"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "33ea683245021053ea8fbcd4bf8f36949bac2589b59d3150cc74af1c166502aa",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8911fdc6872bfc9b11d946edbda50fbd2342a37f5b29ae1ea2403383bac9744a",
+      "manifest_sha256": "ba8f68de7137f424f1856e79c2b437f20d219cb7658f157e25125d86daaea0c0",
+      "prev_hash": "b1b99d1ba67123713424d3efab12c49584a75aa0e032628845486a44ffddb696",
+      "hash": "7f2cfa40200437d5dea0651d3fbbee7c95daa107b08217f4cb5a3ab22fabbe9b"
+    }
+  ]
+}

@@ -24,6 +24,8 @@ export interface OrderRow {
   confidence: string | null;
   flags: string[];
   document: string;
+  /** The order's own term in months, when the document states it. Not a CSV column: compare() uses it. */
+  term_months?: number;
 }
 
 export interface Comparison {
@@ -65,6 +67,16 @@ export function readDecimal(text: string, what: string): string {
   return value;
 }
 
+/** The term stated, or counted from the start and end dates; undefined when neither is read. */
+function termMonths(byName: (name: string) => FieldResult | undefined): number | undefined {
+  const of = (name: string): FieldResult | undefined => { const f = byName(name); return f?.status === "found" && f.confidence !== "weak" ? f : undefined; };
+  const stated = of("term_length")?.value;
+  if (typeof stated === "number") return stated;
+  const [start, end] = [String(of("start_date")?.value ?? ""), String(of("end_date")?.value ?? "")];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end) || end <= start) return undefined;
+  return Math.round((Date.parse(end) - Date.parse(start)) / 86_400_000 / 30.4375);
+}
+
 /** The order row from a parse output folder. Reads only; writes nothing there. */
 export function orderRow(doc: string, dealId: string): OrderRow {
   const path = join(doc, "fields.json");
@@ -78,13 +90,14 @@ export function orderRow(doc: string, dealId: string): OrderRow {
   if (!Array.isArray(file.fields)) throw new OrderRowError("fields.json has no fields: run parse.ts again");
   const document = file.document?.name ?? "";
   const byName = (name: string) => file.fields!.find((f) => f.name === name);
+  const term = termMonths(byName);
   for (const name of TOTAL_FIELDS) {
     const field = byName(name);
     if (field?.status !== "found" || typeof field.value !== "string") continue;
     const flags = [...(field.flags ?? []), ...((field.conflicts ?? []).length > 0 ? ["conflict"] : [])];
     return {
       deal_id: dealId, order_total: field.value, currency: field.currency ?? null, page: field.page ?? field.matches?.[0]?.page ?? null,
-      source_field: name, confidence: field.confidence ?? "pattern", flags, document,
+      source_field: name, confidence: field.confidence ?? "pattern", flags, document, ...(term === undefined ? {} : { term_months: term }),
     };
   }
   // Nothing to read: a page not assessed (scan, encryption) says so; otherwise the total is not in the text.
@@ -122,6 +135,10 @@ export function compare(row: OrderRow, quote: { total: string; currency: string;
   const quoteMagnitude = scaled(quote.total) < 0n ? -scaled(quote.total) : scaled(quote.total);
   // |diff| <= quote * pct / 100, all at the same scale: |diff| * 100 * 10^6 <= quote * pct * 10^6.
   const within = magnitude * 100n * 10n ** BigInt(SCALE) <= quoteMagnitude * scaled(tolerancePct);
+  // A net price total is often one year's. On a longer order a difference says nothing about the whole term.
+  if (!within && row.source_field === "net_price" && (row.term_months ?? 0) > 12) {
+    return { ...base, match: null, note: `not assessed: the order states a net price total, which may be one year, and its term is ${row.term_months} months; the quote total is the whole term. Find the contract's own total or add up its years by hand` };
+  }
   const decimals = Math.max(2, decimalsOf(row.order_total), decimalsOf(quote.total));
   return {
     ...base, difference: unscaled(diff, decimals), match: within,

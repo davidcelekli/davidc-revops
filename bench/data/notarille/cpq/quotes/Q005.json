@@ -1,0 +1,53 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "29 Example Road",
+    "billing_contact": "Sable Shurkgran",
+    "billing_email": "ap@naprour.example",
+    "company_number": "CN-84352",
+    "name": "Naprour",
+    "phone": "555-0111",
+    "po_number": "PO-3347",
+    "registered_address": "18 Example Road",
+    "tax_id": "EX-TAX-673071"
+  },
+  "lines": [
+    {
+      "quantity": "36",
+      "sku": "NTR-SIGNA-PLAN"
+    }
+  ],
+  "name": "Order form: Naprour",
+  "signatories": [
+    {
+      "email": "sable.shurkgran@naprour.example",
+      "name": "Sable Shurkgran",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.someiv@notarille.example",
+      "name": "Faro Someiv",
+      "role": "provider",
+      "title": "Customer Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Naprour only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NOTA-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Notarille Ltd",
+    "seller_name": "Notarille",
+    "use_case": "Operations for Naprour"
+  }
+}

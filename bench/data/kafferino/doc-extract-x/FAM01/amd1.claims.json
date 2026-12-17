@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 March 2028, which makes 48 months in all.",
+      "value": "2028-03-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 March 2028, which makes 48 months in all.",
+      "value": 48
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Kyrnwen",
+      "value": "Kyrnwen"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 March 2028, which makes 48 months in all.",
+      "value": "2028-04-30"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 March 2028, which makes 48 months in all.",
+      "value": 60
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 38 March 2028, which makes 48 months in all.",
+      "value": "2028-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

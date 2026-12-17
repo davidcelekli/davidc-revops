@@ -1,0 +1,17 @@
+{
+ "fiscal_year_start_month": 2,
+ "size_bands": [
+  70200.0,
+  280800.0
+ ],
+ "tiers": [
+  {
+   "approver": "Manager",
+   "max_discount": 20
+  },
+  {
+   "approver": "CFO",
+   "max_discount": 100
+  }
+ ]
+}

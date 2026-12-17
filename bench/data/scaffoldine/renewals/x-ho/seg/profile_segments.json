@@ -1,0 +1,47 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "plans_out_of_date": {
+     "weight": 30
+    }
+   }
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "plans_out_of_date": {
+   "direction": "lower",
+   "label": "plans out of date",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

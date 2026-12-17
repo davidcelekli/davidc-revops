@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Four stalled deals (three past P75, two silent, one both) match stalled_open_deals.csv, and the small-sample findings match the group sizes in conversion_by_type.csv.",
+   "quote": "O000199,A00041,Renewal,SMB,Pell Quaemshael,7455000,Trial Started,41,20"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report gives counts, rates and days only; no amount of money or currency sign is printed.",
+   "quote": "94 deals: 31 won, 47 lost, 16 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Move shares use moves out of the stage (70/94 = 74%), \"died there\" uses closed deals that entered it (12/49 = 24%), and wins straight from Decision Maker Bought-In are shown as their own row.",
+   "quote": "| Decision Maker Bought-In | Won | end | 7 | 12% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Method notes and file pointers are for the reader; no agent instruction, skill note or placeholder.",
+   "quote": "Questions for the deal review, not verdicts on the deals."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Late-stage count of 9 equals 5 + 4 open deals, 36 + 31 closed plus 12 open gives the 79 that reached stage 2, and each section states its differing scope.",
+   "quote": "A decision-maker was engaged by the end of stage 2 on 53% of 79 deals that reached it."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Every created-to-close figure is per opportunity: I recomputed all closed rows with no mismatch, the type medians agree, and accounts with several deals list each ID with its own days.",
+   "quote": "Each deal measured on its own, from its opening to its close, so a lost first deal and a later won deal on one account read as two journeys."
+  }
+ ]
+}

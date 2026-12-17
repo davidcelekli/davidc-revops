@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "marketplace",
+ "product": "application",
+ "signals": {
+  "host_declines": {
+   "direction": "lower",
+   "label": "host declines",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

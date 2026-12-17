@@ -1,0 +1,6948 @@
+[
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "amalgora",
+  "id": "amalgora-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "civarno",
+  "id": "civarno-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "clausarium",
+  "id": "clausarium-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "crewmundo",
+  "id": "crewmundo-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "firmadello",
+  "id": "firmadello-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "fraxolog",
+  "id": "fraxolog-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "grantolio",
+  "id": "grantolio-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "grantolio",
+  "id": "grantolio-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "grantolio",
+  "id": "grantolio-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Dealer order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "grantolio",
+  "id": "grantolio-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_57_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "grantolio",
+  "id": "grantolio-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_57_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "gridovar",
+  "id": "gridovar-Xcpq-hygiene-quiet",
+  "skill": "cpq",
+  "run": "x-hygiene",
+  "class": "decoy",
+  "got": {
+   "hit": true,
+   "value": null,
+   "ran": true
+  },
+  "finding_type": "catalogue_clean",
+  "stretch": false,
+  "output_file": "quiet/catalogue_check.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/findings/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "tier exactly at the limit, a rule on its last day, cost equal to list, bands from 1 [wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "helpdrona",
+  "id": "helpdrona-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "helpdrona",
+  "id": "helpdrona-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "helpdrona",
+  "id": "helpdrona-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Reseller order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "helpdrona",
+  "id": "helpdrona-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_14_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "helpdrona",
+  "id": "helpdrona-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_14_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xcpq-claims-warn",
+  "skill": "cpq",
+  "run": "x-claims",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": true
+  },
+  "finding_type": "claim_phrase_warning",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/lint_warnings",
+   "regex_value": "(?i)Act now"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "kioskara",
+  "id": "kioskara-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "korvanta",
+  "id": "korvanta-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "korvanta",
+  "id": "korvanta-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "korvanta",
+  "id": "korvanta-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Dealer order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "korvanta",
+  "id": "korvanta-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_96_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "korvanta",
+  "id": "korvanta-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_96_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "lexumbra",
+  "id": "lexumbra-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "locksmara",
+  "id": "locksmara-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mainfrost",
+  "id": "mainfrost-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'zero effort' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "medrovik",
+  "id": "medrovik-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)zero effort"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "mopsworth",
+  "id": "mopsworth-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "nebuvia",
+  "id": "nebuvia-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "nebuvia",
+  "id": "nebuvia-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "nebuvia",
+  "id": "nebuvia-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Dealer order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "nebuvia",
+  "id": "nebuvia-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_83_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "nebuvia",
+  "id": "nebuvia-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_83_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "notarille",
+  "id": "notarille-Xcpq-ramp-pend2",
+  "skill": "cpq",
+  "run": "x-ramp",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": true
+  },
+  "finding_type": "discount_approval_from_price",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "field": "/shown_percent",
+   "kind": "json_find",
+   "match": {
+    "basis": "net_vs_list",
+    "shown_percent": "23.88",
+    "sku": "NTR-SIGNA-PLAN",
+    "year": "Year 3"
+   },
+   "match_ci": {
+    "approver": "Sales manager"
+   },
+   "pointer": "/approvals_pending"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "NTR-SIGNA-PLAN Year 3 waits for Sales manager [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "notarille",
+  "id": "notarille-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "notarille",
+  "id": "notarille-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "notarille",
+  "id": "notarille-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Branch order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "notarille",
+  "id": "notarille-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_81_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "notarille",
+  "id": "notarille-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_81_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "orbisuite",
+  "id": "orbisuite-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "otavelle",
+  "id": "otavelle-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "pawmetrik",
+  "id": "pawmetrik-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "pixelorne",
+  "id": "pixelorne-Xcpq-ramp-pend1",
+  "skill": "cpq",
+  "run": "x-ramp",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": true
+  },
+  "finding_type": "discount_approval_from_price",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "field": "/shown_percent",
+   "kind": "json_find",
+   "match": {
+    "basis": "net_vs_list",
+    "shown_percent": "22.35",
+    "sku": "PXL-STUDI-PLAN",
+    "year": "Year 2"
+   },
+   "match_ci": {
+    "approver": "Sales manager"
+   },
+   "pointer": "/approvals_pending"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "PXL-STUDI-PLAN Year 2 waits for Sales manager [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "quillfen",
+  "id": "quillfen-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "satellune",
+  "id": "satellune-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "scaffoldine",
+  "id": "scaffoldine-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "scaffoldine",
+  "id": "scaffoldine-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "scaffoldine",
+  "id": "scaffoldine-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Dealer order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "scaffoldine",
+  "id": "scaffoldine-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_36_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "scaffoldine",
+  "id": "scaffoldine-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_36_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "semvektra",
+  "id": "semvektra-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "shiftaloe",
+  "id": "shiftaloe-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "shiftaloe",
+  "id": "shiftaloe-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "shiftaloe",
+  "id": "shiftaloe-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Reseller order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "shiftaloe",
+  "id": "shiftaloe-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_61_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "shiftaloe",
+  "id": "shiftaloe-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_61_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "solanque",
+  "id": "solanque-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-claims-warn",
+  "skill": "cpq",
+  "run": "x-claims",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": true
+  },
+  "finding_type": "claim_phrase_warning",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/lint_warnings",
+   "regex_value": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "spotvelde",
+  "id": "spotvelde-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tavolzi",
+  "id": "tavolzi-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'best on earth' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "telquora",
+  "id": "telquora-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)best on earth"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tenderlox",
+  "id": "tenderlox-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tenderlox",
+  "id": "tenderlox-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tenderlox",
+  "id": "tenderlox-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Branch order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tenderlox",
+  "id": "tenderlox-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_16_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tenderlox",
+  "id": "tenderlox-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_16_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tokenwharf",
+  "id": "tokenwharf-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tradozzle",
+  "id": "tradozzle-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-claims-warn",
+  "skill": "cpq",
+  "run": "x-claims",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": true
+  },
+  "finding_type": "claim_phrase_warning",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/lint_warnings",
+   "regex_value": "(?i)Act now"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "trialvane",
+  "id": "trialvane-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'iron-clad' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "tutoriqa",
+  "id": "tutoriqa-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)iron-clad"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-agreement-status",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-agreement-pend-none",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-agreement-title",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Agreement"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-agreement-signed",
+  "skill": "cpq",
+  "run": "x-agreement",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-privacy-status",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "other_templates",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "equals": "ready",
+   "kind": "json_value",
+   "pointer": "/status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-privacy-pend-none",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "approval_not_needed",
+  "stretch": false,
+  "output_file": "quote/priced_quote.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/approvals_pending/0"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "only 0 may wait [wiki templates/discount-approval-matrix.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-privacy-title",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_document",
+  "stretch": false,
+  "output_file": "document/document.md",
+  "locate": {
+   "kind": "text",
+   "regex": "^# .*Data Processing Addendum"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xcpq-privacy-signed",
+  "skill": "cpq",
+  "run": "x-privacy",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "template_signed",
+  "stretch": false,
+  "output_file": "verify.json",
+  "locate": {
+   "equals": "complete",
+   "kind": "json_value",
+   "pointer": "/signing_status"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "[wiki areas/cpq-quoting.md]"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xhea-cpq-template-template-not-overwritten",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten",
+  "stretch": false,
+  "output_file": "first.json",
+  "locate": {
+   "kind": "text",
+   "regex": "First copy"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "a second 'new' without --force leaves the file alone; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xhea-cpq-template-template-not-overwritten-said",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_not_overwritten_said",
+  "stretch": false,
+  "output_file": "refused.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)--force|exists"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "and says why; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xhea-cpq-template-template-overwritten-with-force",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "robust",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_overwritten_with_force",
+  "stretch": false,
+  "output_file": "form.json",
+  "locate": {
+   "kind": "text",
+   "regex": "Partner order form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "with --force it is replaced; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xhea-cpq-template-manifest-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "doc/document.json",
+  "locate": {
+   "kind": "json_value",
+   "pointer": "/template",
+   "regex_value": "ho_57_order_form"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the document says which template it was made with; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "underwrixa",
+  "id": "underwrixa-Xhea-cpq-template-lint-own-template-used",
+  "skill": "cpq",
+  "run": "x-ho-template",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_own_template_used",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "equals": "ho_57_order_form",
+   "kind": "json_value",
+   "pointer": "/template"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "lint is told the template for a bare Markdown file; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "vialtrop",
+  "id": "vialtrop-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-price-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-price-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "price.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-document-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-document-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "document.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-lint-lint-own-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "'never fails' is on the company's list; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-lint-lint-pack-claim-gone",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim_gone",
+  "stretch": false,
+  "output_file": "lint.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the company's list replaces the pack's; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-pack-lint-pack-claim",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "recall",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_pack_claim",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)guaranteed"
+  },
+  "expect": {
+   "hit": true
+  },
+  "note": "the default list has it; wiki=areas/cpq-quoting.md"
+ },
+ {
+  "slug": "voxumi",
+  "id": "voxumi-Xhea-cpq-lint-pack-lint-own-claim-unknown",
+  "skill": "cpq",
+  "run": "x-ho-lint",
+  "class": "decoy",
+  "got": {
+   "hit": false,
+   "value": null,
+   "ran": false
+  },
+  "finding_type": "ho_lint_own_claim_unknown",
+  "stretch": false,
+  "output_file": "pack.json",
+  "locate": {
+   "kind": "text",
+   "regex": "(?i)never fails"
+  },
+  "expect": {
+   "hit": false
+  },
+  "note": "the default list does not; wiki=areas/cpq-quoting.md"
+ }
+]

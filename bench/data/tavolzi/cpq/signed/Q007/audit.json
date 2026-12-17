@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVO-Q007",
+      "quote_sha256": "306ec92071aec317f85abdaa0eb1e2b1f59766521e32a358733b95f02c56da84",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bryn Gimnaes",
+          "email": "bryn.gimnaes@dryrkfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Deisgriv",
+          "email": "bram.deisgriv@tavolzi.example"
+        }
+      ],
+      "document_sha256": "14e875f679154efe71f1caca859315800e3754b951f56fda0fe9749fae31e8f7",
+      "manifest_sha256": "51bc0687e0ac7febc472a956ff68cf7fd81489dd1a88887f9dc88698bc04ab8c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f85695d767dd473cb2b8b9af18be63ed1ef51fb74d21e0c962e9a0d718c7390a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bryn Gimnaes",
+      "email": "bryn.gimnaes@dryrkfield.example",
+      "signature_text": "Bryn Gimnaes",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "14e875f679154efe71f1caca859315800e3754b951f56fda0fe9749fae31e8f7",
+      "manifest_sha256": "51bc0687e0ac7febc472a956ff68cf7fd81489dd1a88887f9dc88698bc04ab8c",
+      "prev_hash": "f85695d767dd473cb2b8b9af18be63ed1ef51fb74d21e0c962e9a0d718c7390a",
+      "hash": "c13b5d8c147fea6790ac1b2d1066115a4452061a3caf572fff782ac3eb58fbef"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Deisgriv",
+      "email": "bram.deisgriv@tavolzi.example",
+      "signature_text": "Bram Deisgriv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "14e875f679154efe71f1caca859315800e3754b951f56fda0fe9749fae31e8f7",
+      "manifest_sha256": "51bc0687e0ac7febc472a956ff68cf7fd81489dd1a88887f9dc88698bc04ab8c",
+      "prev_hash": "c13b5d8c147fea6790ac1b2d1066115a4452061a3caf572fff782ac3eb58fbef",
+      "hash": "48146f10d041692019c087b798e1bfa865ab48be41f15a4ff7423d48c1154f1b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "14e875f679154efe71f1caca859315800e3754b951f56fda0fe9749fae31e8f7",
+      "manifest_sha256": "51bc0687e0ac7febc472a956ff68cf7fd81489dd1a88887f9dc88698bc04ab8c",
+      "prev_hash": "48146f10d041692019c087b798e1bfa865ab48be41f15a4ff7423d48c1154f1b",
+      "hash": "009c124a578caaab68dc6ac62052afe0027a45507e586e73bc8bb0a28aa7a559"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e4c7ec6685881e9d19b83293467e15c1bc0243b654903b193004de1418334196",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "14e875f679154efe71f1caca859315800e3754b951f56fda0fe9749fae31e8f7",
+      "manifest_sha256": "51bc0687e0ac7febc472a956ff68cf7fd81489dd1a88887f9dc88698bc04ab8c",
+      "prev_hash": "009c124a578caaab68dc6ac62052afe0027a45507e586e73bc8bb0a28aa7a559",
+      "hash": "1937a8c3d956fcc6e7e3a91fa099932cbda4ed6f9b5be80a5fce0d9abc77d46f"
+    }
+  ]
+}

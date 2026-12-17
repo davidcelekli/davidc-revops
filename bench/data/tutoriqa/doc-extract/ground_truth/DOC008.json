@@ -1,0 +1,74 @@
+{
+  "account_id": "A00112",
+  "contract_id": "K000129",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 27204.21
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Nouskcraft GmbH"
+    },
+    "discount": {
+      "page": 1,
+      "value": 19.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 33710.3
+    },
+    "net_price": {
+      "page": 1,
+      "value": 27204.21
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-08-15"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 27204.21
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Nouskcraft GmbH"
+}

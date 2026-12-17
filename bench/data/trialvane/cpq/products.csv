@@ -1,0 +1,10 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+TRL-DATA-MANAG-DAY,Data manager day,day_rates,"Data manager day (day rates, per day)",2000,day,recurring,true,USD
+TRL-INVES-MEETI,Investigator meeting,services,"Investigator meeting (services, per day)",10000,day,one_time,true,USD
+TRL-NURSE-VISIT,Nurse visit,seats,"Nurse visit (seats, per visit)",1170,visit,recurring,true,USD
+TRL-RESEA-NURSE-DAY,Research nurse day,day_rates,"Research nurse day (day rates, per day)",1400,day,recurring,true,USD
+TRL-RETIR-PAPER-DIARY,Retired paper diary,addons,"Retired paper diary (addons, per year)",12000,year,recurring,false,USD
+TRL-STUDY-COORD-DAY,Study coordinator day,day_rates,"Study coordinator day (day rates, per day)",1800,day,recurring,true,USD
+TRL-STUDY-MANAG-RETAI,Study management retainer,platform,"Study management retainer (platform, per year)",102000,year,recurring,true,USD
+TRL-STUDY-START-UP,Study start-up,services,"Study start-up (services, per project)",26000,project,one_time,true,USD
+TRL-WEEKE-VISIT-COVER,Weekend visit cover,support,"Weekend visit cover (support, per year)",36000,year,recurring,true,USD

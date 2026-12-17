@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q05": {
+   "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "CPQ-Q01": {
+   "answer": "In a spreadsheet on the rep's laptop; most are never linked to a deal.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quotes-outside-the-crm"
+   ]
+  },
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q09": {
+   "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "owned-account-leads-misrouted"
+   ]
+  },
+  "DDK-Q09": {
+   "answer": "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Two managers are always 30% high. We take it off in our heads.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "FIN-Q01": {
+   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "conflicting-metric-definitions"
+   ]
+  },
+  "FIN-Q06": {
+   "answer": "Signed and not yet recognised; next year's part is split out. The board sees it beside the forecast, with a note that it is not one.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "HND-Q09": {
+   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q14": {
+   "answer": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "uneven-lead-distribution"
+   ]
+  },
+  "ONB-Q04": {
+   "answer": "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q05": {
+   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "fixed-coverage-rule"
+   ]
+  },
+  "PSC-Q03": {
+   "answer": "Usually when their procurement team sends the questionnaire, the week we expected to sign.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "security-review-found-late"
+   ]
+  },
+  "REN-Q02": {
+   "answer": "Nobody calls between onboarding and the renewal notice.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "contact-only-at-renewal"
+   ]
+  },
+  "REN-Q10": {
+   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RTD-Q01": {
+   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "revops-as-ticket-queue"
+   ]
+  },
+  "SAL-Q01": {
+   "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SAL-Q04": {
+   "answer": "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SUP-Q02": {
+   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "cpq-quoting": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Handford Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Handford Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40284",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Ines Vowand",
+  "billing_email": "ap@handford.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Crewmundo",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-CREW-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Handford Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Crewmundo",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ines Vowand",
+   "email": "ines.vowand@handford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Faro Nathvo",
+   "email": "faro.nathvo@crewmundo.example",
+   "title": "Staffing Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "CRW-MANAG-CREW-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "CRW-OUT-HOURS-DESK"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "152",
+   "sku": "CRW-PICKE-SHIFT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "CRW-SITE-INDUC"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "CRW-FORKL-REFRE"
+  }
+ ]
+}

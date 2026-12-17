@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Futirn plc",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Futirn plc",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40395",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Gale Druquisk",
+  "billing_email": "ap@futirn.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Gridovar",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-GRID-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Futirn plc only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Gridovar",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Gale Druquisk",
+   "email": "gale.druquisk@futirn.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ugo Gathdresk",
+   "email": "ugo.gathdresk@gridovar.example",
+   "title": "Project Sales Director"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+     "quantity": "115",
+     "discount_percent": "3.35",
+     "sku": "GRD-BATTE-CONTA-SERVI"
+    },
+    {
+     "quantity": "1",
+     "sku": "GRD-ROUND-CLOCK-CONTR"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

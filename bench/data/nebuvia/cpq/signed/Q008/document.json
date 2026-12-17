@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zitha",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Niashia",
+      "email": "ulla.niashia@zitha.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wren Syltfiss",
+      "email": "wren.syltfiss@nebuvia.example",
+      "title": "Data Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "8cfe966bffb98e6ff53a8b77b36af572978340a1cfda312229a087fedf035ea7",
+    "document.html": "a08e74bd25c8a22c286dd0ca6b5b360d312bfa952eb4a6b7564581bc8c2ee02a",
+    "document.pdf": "91397600d3f0e73436f8c2c070a3bbd3546e938b9c183ab4f0c7cbcd94a77478"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6d8cd36994329927c60a4312bec7868fa440430b1f2de5626b20503ce3907a3e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

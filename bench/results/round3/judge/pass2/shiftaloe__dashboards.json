@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The headline tiles and movement figures match the dashboard's CSV data.",
+   "quote": "Open pipeline fell from $1.1m to $497.3k since 2026-10-05"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Only $ is used, the data's currency.",
+   "quote": "Open pipeline fell from $1.1m to $497.3k since 2026-10-05"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The heading says 'Open pipeline fell ... to $497.3k' but counts only deals closing in 2026-Q4; the page's own deal table holds about $1,220.9k open, including $723.6k closing in 2027-Q1. The heading does not state the limit.",
+   "quote": "Open pipeline fell from $1.1m to $497.3k since 2026-10-05"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The visible text holds no agent instruction, file note or placeholder.",
+   "quote": "Sian Draquou calls +30% against actuals"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The heading says 1 of 12 reps has a clear bias beyond 10% and names Sian Draquou (+29.7%), yet the first row of its own table is Faro Goskshirn at +33.8%, with no visible explanation.",
+   "quote": "Sian Draquou calls +30% against actuals; 1 of 12 reps has a clear bias, beyond ±10%"
+  }
+ ]
+}

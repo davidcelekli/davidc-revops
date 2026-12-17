@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shiahub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Teo Vycov",
+      "email": "teo.vycov@shiahub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Perrin Jeiltnu",
+      "email": "perrin.jeiltnu@notarille.example",
+      "title": "Customer Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "84e6cae3f33ed4ca6f2ba1df0699eed0d103094e72644eb4b3ca1c8a68d3b505",
+    "document.html": "f732221d027bc7009d889b0635d94af0510917307618e3b11f9e237924680e21",
+    "document.pdf": "d4579ffe926451936549aeaa77de8c5be22f45cf2982af0ce639c9a59fa39558"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "37d3dbbdd5a333325f5b563f429f48240627e57b8d41f4f465f3b4e2acd2345c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -243,5 +243,32 @@ class Cli(unittest.TestCase):
         self.assertEqual(2, rc)
 
 
+class ExtensionChecks(unittest.TestCase):
+    def test_cohort_3_extension_checks_get_no_cells(self):
+        chk = {"id": "a", "skill": "claim-check", "run": "x-more", "class": "recall", "finding_type": "t",
+               "locate": {"regex": "text"}, "expect": {"hit": True}}
+        self.assertEqual(CV.facts({"slug": "aa", "checks": [chk, dict(chk, skill="win-loss", run="main")]}), [])
+        self.assertEqual(len(CV.facts({"slug": "aa", "checks": [dict(chk, run="main", locate={})]})), 1)
+
+
+class Breadth(unittest.TestCase):
+    def test_counts_only_companies_with_a_key_and_skips_absent_fields(self):
+        roster = {"companies": [
+            {"slug": "aa", "currencies": ["JPY", "USD"], "home_currency": "JPY", "fy_start_month": 4,
+             "wiki_segments": ["plg"]},
+            {"slug": "bb", "currencies": ["USD", "JPY"], "home_currency": "USD", "fy_start_month": 4,
+             "wiki_segments": ["plg"]}]}
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("plg.md", "smb.md"):
+                open(os.path.join(d, n), "w").close()
+            res = CV.breadth(roster, ["aa", "bb"], d)
+            self.assertEqual([(c["rule"], c["value"], c["have"]) for c in res["short"]], [("wiki_segment", "smb", 0)])
+            res = CV.breadth(roster, ["bb"], d)
+            self.assertEqual({(c["rule"], c["value"]) for c in res["short"]},
+                             {("wiki_segment", "plg"), ("wiki_segment", "smb"), ("currency", "JPY"),
+                              ("home_currency", "JPY"), ("fy_start", 4)})
+        self.assertEqual(CV.breadth({"companies": [{"slug": "aa"}]}, ["aa"])["cells"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

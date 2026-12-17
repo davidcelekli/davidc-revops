@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Expiry Date: January 31, 2028",
+      "value": "2028-01-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Beworks",
+      "value": "Beworks"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-5",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 5 percent over the annual fee for the preceding Contract Year.",
+      "value": 5
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "The annual remuneration is divided by quarters.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Expiry Date: January 31, 2028",
+      "value": "2028-02-29"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Runs For: 43 months",
+      "value": 36
+    }
+  ]
+}

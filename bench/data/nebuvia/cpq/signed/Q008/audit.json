@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NEBU-Q008",
+      "quote_sha256": "f74f4a481afd5c7cff08d7493c0036e5fba9c292a0f2dd23b830e544eb425a7a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Niashia",
+          "email": "ulla.niashia@zitha.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wren Syltfiss",
+          "email": "wren.syltfiss@nebuvia.example"
+        }
+      ],
+      "document_sha256": "91397600d3f0e73436f8c2c070a3bbd3546e938b9c183ab4f0c7cbcd94a77478",
+      "manifest_sha256": "438fa69311b1a76412c22c98c7046f6e98fa8ecb7f2dd6f77a73e848a5a881ab",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "87f4a673c932c9c2eb58201828db30d111f42b7a3a43dff7f0c12aaf0e928675"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Niashia",
+      "email": "ulla.niashia@zitha.example",
+      "signature_text": "Ulla Niashia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "91397600d3f0e73436f8c2c070a3bbd3546e938b9c183ab4f0c7cbcd94a77478",
+      "manifest_sha256": "438fa69311b1a76412c22c98c7046f6e98fa8ecb7f2dd6f77a73e848a5a881ab",
+      "prev_hash": "87f4a673c932c9c2eb58201828db30d111f42b7a3a43dff7f0c12aaf0e928675",
+      "hash": "c3d8b4cca132f15fdcbd782c2d01798625637644503893d22409bfff36607f13"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wren Syltfiss",
+      "email": "wren.syltfiss@nebuvia.example",
+      "signature_text": "Wren Syltfiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "91397600d3f0e73436f8c2c070a3bbd3546e938b9c183ab4f0c7cbcd94a77478",
+      "manifest_sha256": "438fa69311b1a76412c22c98c7046f6e98fa8ecb7f2dd6f77a73e848a5a881ab",
+      "prev_hash": "c3d8b4cca132f15fdcbd782c2d01798625637644503893d22409bfff36607f13",
+      "hash": "2d8a0170f71923d5a81a66cffa31af33c85cfb46c9d1fd5cc493cebad5c28d8a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "91397600d3f0e73436f8c2c070a3bbd3546e938b9c183ab4f0c7cbcd94a77478",
+      "manifest_sha256": "438fa69311b1a76412c22c98c7046f6e98fa8ecb7f2dd6f77a73e848a5a881ab",
+      "prev_hash": "2d8a0170f71923d5a81a66cffa31af33c85cfb46c9d1fd5cc493cebad5c28d8a",
+      "hash": "41bc880e073f965b5052858fecef926d9d357934399b97535266fac072cb5a96"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7da5974555d6c78185ef447724144b3dd26d3c8e40e2e9ebbeab37aa82d62166",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "91397600d3f0e73436f8c2c070a3bbd3546e938b9c183ab4f0c7cbcd94a77478",
+      "manifest_sha256": "438fa69311b1a76412c22c98c7046f6e98fa8ecb7f2dd6f77a73e848a5a881ab",
+      "prev_hash": "41bc880e073f965b5052858fecef926d9d357934399b97535266fac072cb5a96",
+      "hash": "2b6333c648c4e46f81943aaca1c675cf23a9e2639e3bfd7c296ff6b4425981eb"
+    }
+  ]
+}

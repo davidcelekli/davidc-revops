@@ -1,0 +1,280 @@
+{
+  "account": "Zomstack",
+  "account_id": "A00184",
+  "arr": [
+    {
+      "arr": 8640,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        8640
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-07-15",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 120,
+      "number": "OF-2025-0310",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 8640,
+          "end": "2027-07-31",
+          "fee": 17280,
+          "label": "Period 1",
+          "months": 24,
+          "price": 432,
+          "qty": 20,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Facility membership",
+      "quote_total": 16588,
+      "recurring": 17280,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Pia Quaekaern",
+        "Joss Vedresk"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 17350
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 17280,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "share",
+        "monthly": [
+          282,
+          189,
+          434,
+          353,
+          310,
+          270,
+          414,
+          420,
+          173,
+          173,
+          311,
+          293,
+          488,
+          243,
+          227,
+          489,
+          221,
+          234,
+          183,
+          427,
+          410,
+          318,
+          510,
+          413
+        ],
+        "rates": [
+          9,
+          7,
+          5.5
+        ],
+        "tops": [
+          100000,
+          400000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2160,
+        "date": "2025-08-01",
+        "due": "2025-11-29",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Grobase",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 3",
+    "Audit Rights": "Section 4",
+    "Billing and Payment": "Section 11",
+    "Definitions": "Section 1",
+    "Fees": "Section 9",
+    "Limited Warranty": "Section 7",
+    "Maintenance and Support Services": "Section 6",
+    "Other Provisions": "Section 8",
+    "Publicity": "Section 5",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 8640,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Facility membership",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "commission"
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Cora Seivaesk",
+    "billing_email": "ap@cyxpry.example",
+    "company_number": "CN-62445",
+    "name": "Cyxpry",
+    "phone": "555-0193",
+    "po_number": "PO-9833",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-857889"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+      "quantity": "42",
+      "sku": "HLP-CONNE-INBOX"
+    }
+  ],
+  "name": "Order form: Cyxpry",
+  "signatories": [
+    {
+      "email": "cora.seivaesk@cyxpry.example",
+      "name": "Cora Seivaesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.shondheind@helpdrona.example",
+      "name": "Lene Shondheind",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Cyxpry only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HELP-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Helpdrona Inc.",
+    "seller_name": "Helpdrona",
+    "use_case": "Automation for Cyxpry"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SATE-Q001",
+      "quote_sha256": "ba64cc041f4f64a4be250ba2d5a04a8c21b4eeb9d6259990d6e086ecebf62699",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Greer Quexmyth",
+          "email": "greer.quexmyth@styskfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Greer Tryvthei",
+          "email": "greer.tryvthei@satellune.example"
+        }
+      ],
+      "document_sha256": "4e78c30e6440a847d8c52e10c62ee6e39f1ce004d9eecec16ae8dc558f967e6e",
+      "manifest_sha256": "852071101cf2078227261d965dd36f3b3f6073b45f97354568adf751e8f878f6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5fcf8538e44985f9c34f2dec188c6a7e0990f8bd466f9884fc363d799f4bd16c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Greer Quexmyth",
+      "email": "greer.quexmyth@styskfield.example",
+      "signature_text": "Greer Quexmyth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4e78c30e6440a847d8c52e10c62ee6e39f1ce004d9eecec16ae8dc558f967e6e",
+      "manifest_sha256": "852071101cf2078227261d965dd36f3b3f6073b45f97354568adf751e8f878f6",
+      "prev_hash": "5fcf8538e44985f9c34f2dec188c6a7e0990f8bd466f9884fc363d799f4bd16c",
+      "hash": "f9ff7e8c223a3ec58d99a16a5116d40f8b262056b13cfb82ae1edee631526630"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Greer Tryvthei",
+      "email": "greer.tryvthei@satellune.example",
+      "signature_text": "Greer Tryvthei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4e78c30e6440a847d8c52e10c62ee6e39f1ce004d9eecec16ae8dc558f967e6e",
+      "manifest_sha256": "852071101cf2078227261d965dd36f3b3f6073b45f97354568adf751e8f878f6",
+      "prev_hash": "f9ff7e8c223a3ec58d99a16a5116d40f8b262056b13cfb82ae1edee631526630",
+      "hash": "04f140aa979750a3a4a12ae3f0cac70f6a6426383b3df9b51649e1ae53e091e6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4e78c30e6440a847d8c52e10c62ee6e39f1ce004d9eecec16ae8dc558f967e6e",
+      "manifest_sha256": "852071101cf2078227261d965dd36f3b3f6073b45f97354568adf751e8f878f6",
+      "prev_hash": "04f140aa979750a3a4a12ae3f0cac70f6a6426383b3df9b51649e1ae53e091e6",
+      "hash": "12ef3896600e88a2c97b4e948278db0b909b4f587ad64b46c411057cb23f8bff"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f77fc2d46131f6d0c1233fa00dd4a3a71d8293c48fbca37da65481958f0d0593",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4e78c30e6440a847d8c52e10c62ee6e39f1ce004d9eecec16ae8dc558f967e6e",
+      "manifest_sha256": "852071101cf2078227261d965dd36f3b3f6073b45f97354568adf751e8f878f6",
+      "prev_hash": "12ef3896600e88a2c97b4e948278db0b909b4f587ad64b46c411057cb23f8bff",
+      "hash": "3db1a98a07c88acfdd025d351c00fc160303d54d4f76055c0981129da3c51114"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hama LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Javtou",
+      "email": "nell.javtou@hama.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pell Woskso",
+      "email": "pell.woskso@kafferino.example",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "files": {
+    "document.md": "772bb00a6590f1231fd2773fba1c26f079328e488a8a5f75f1b697b55fbf642e",
+    "document.html": "a33b231acf92040c5a6797c062fcfe394292e870dfa8119c01aa077b7ad68323",
+    "document.pdf": "6b014c99bacecf6153b1023a1fcbe7430069bfab7785641039577c040813b964"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5e78baa875270bf796060b25b270017ace18de6c9dd6b33d239a780d1fd894b6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

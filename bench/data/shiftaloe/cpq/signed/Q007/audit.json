@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SHIF-Q007",
+      "quote_sha256": "df1221ef66ec3ee452fb2c2b932d3af8ef65ffb8beded8ac38b5b312008d08d6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Tiaskbryr",
+          "email": "orin.tiaskbryr@zouloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Trothiarn",
+          "email": "odo.trothiarn@shiftaloe.example"
+        }
+      ],
+      "document_sha256": "59fde49c628a532080bc9d58f7f3c5724d7e3770914f536dffe4d7449b0381e6",
+      "manifest_sha256": "12978ee9dba9272e369b72d46cd88cc71ad45c07d303baeb397de4390b6b97b6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5e7e61f31835a7849688e83d619d723f54610af34905a3b6b284ec31e16af4bf"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Tiaskbryr",
+      "email": "orin.tiaskbryr@zouloft.example",
+      "signature_text": "Orin Tiaskbryr",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "59fde49c628a532080bc9d58f7f3c5724d7e3770914f536dffe4d7449b0381e6",
+      "manifest_sha256": "12978ee9dba9272e369b72d46cd88cc71ad45c07d303baeb397de4390b6b97b6",
+      "prev_hash": "5e7e61f31835a7849688e83d619d723f54610af34905a3b6b284ec31e16af4bf",
+      "hash": "2591e2825f994409f8e34f05ce7c2b51177268883fc38dab7b9ae009ed25d433"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Trothiarn",
+      "email": "odo.trothiarn@shiftaloe.example",
+      "signature_text": "Odo Trothiarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "59fde49c628a532080bc9d58f7f3c5724d7e3770914f536dffe4d7449b0381e6",
+      "manifest_sha256": "12978ee9dba9272e369b72d46cd88cc71ad45c07d303baeb397de4390b6b97b6",
+      "prev_hash": "2591e2825f994409f8e34f05ce7c2b51177268883fc38dab7b9ae009ed25d433",
+      "hash": "7fdd6c20f832eb57d6e1c68d2b06a6b52f586ff88762fc1cc53a89475b73b5f8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "59fde49c628a532080bc9d58f7f3c5724d7e3770914f536dffe4d7449b0381e6",
+      "manifest_sha256": "12978ee9dba9272e369b72d46cd88cc71ad45c07d303baeb397de4390b6b97b6",
+      "prev_hash": "7fdd6c20f832eb57d6e1c68d2b06a6b52f586ff88762fc1cc53a89475b73b5f8",
+      "hash": "397c348694f81070ad25e2f096189461924576414ed5cef04e298339e7f2fa83"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "04fd9be3196bc4813c113cce05163d0afea31062b4625f2338ccf66c4c6bed50",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "59fde49c628a532080bc9d58f7f3c5724d7e3770914f536dffe4d7449b0381e6",
+      "manifest_sha256": "12978ee9dba9272e369b72d46cd88cc71ad45c07d303baeb397de4390b6b97b6",
+      "prev_hash": "397c348694f81070ad25e2f096189461924576414ed5cef04e298339e7f2fa83",
+      "hash": "0073425378977608e818c99d5b1e1f9f2785383a602eedfaf77d02943843c612"
+    }
+  ]
+}

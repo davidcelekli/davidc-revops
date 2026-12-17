@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Muthbase",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Touzy",
+      "email": "fia.touzy@muthbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Preifox",
+      "email": "cora.preifox@clausarium.example",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "8c3c9ffcb9483d09c4d7fdd3ce0767b91a177adf915ed306b92f43f5da76ca24",
+    "document.html": "55feb253810ddb042ea7d5a38c5a630a16b682271c2e0fb504a4109df3081e6f",
+    "document.pdf": "7a84d87c0b5c00c5c73bfa20bef036ab045851c111129b4f8c7af4dbb0cbfba0"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "576994d4157eaf6a23dcd14d3d6d1f9282395d6a2676f745f80d8aae0c547406",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

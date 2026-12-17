@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tandcraft BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dorin Rixgoux",
+      "email": "dorin.rixgoux@tandcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bryn Gromly",
+      "email": "bryn.gromly@betonrix.example",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "files": {
+    "document.md": "4ecb371d8e00c2a9004ff9c18ecd49105085b3889e5f8b37003142141a340f01",
+    "document.html": "e2f20d8a699bc17712a3f1f43a829578778769c7e3bcf13759c175f7db4a60f2",
+    "document.pdf": "8c18c202bedaa11cce7931ffbb5ae3ba32730e7cd531e51b84628dfb7ff68ec6"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c25490bde26dc1bf74d2139405db3d9401fc6cb3498b538e441d1b2bc9c9cf15",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "data",
+ "signals": {
+  "stale_record_share": {
+   "direction": "lower",
+   "label": "stale record share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

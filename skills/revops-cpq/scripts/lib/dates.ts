@@ -8,24 +8,22 @@ export const addDays = (date: string, days: number): string => iso((dayNumber(da
 /** Days from `from` to `to`, both counted. */
 export const daysInclusive = (from: string, to: string): number => dayNumber(to) - dayNumber(from) + 1;
 
-/** The day `months` months after `start`; a day the month lacks rolls into the next month. Contract years start this way. */
+/**
+ * The day `months` months after `start`: the same day of the month, or the month's last day when it has no such day
+ * (18 months after 31 August 2027 is 28 February 2029). Every boundary of a term counts from its start date this way,
+ * never from another boundary, so a start on the 29th to 31st comes back to its own day and no day is skipped or
+ * counted twice.
+ */
 export function addMonths(start: string, months: number): string {
-  const [y, m, d] = parts(start);
-  return iso(Date.UTC(y, m - 1 + months, d));
-}
-/** The last day of a term that starts on `start`: start + months, less a day. */
-export const endOf = (start: string, months: number): string => addDays(addMonths(start, months), -1);
-
-/** The same day `months` months later, or the month's last day when it has no such day (31 January, 28 February, 31 March). */
-export function monthlyAnniversary(start: string, months: number): string {
   const [y, m, d] = parts(start);
   const last = new Date(Date.UTC(y, m + months, 0)).getUTCDate();
   return iso(Date.UTC(y, m - 1 + months, Math.min(d, last)));
 }
+/** The last day of a term that starts on `start`: the day before start + months. */
+export const endOf = (start: string, months: number): string => addDays(addMonths(start, months), -1);
 
 /** The first and last day of contract year `index`, covering `months` months, or null with no start date. */
 export function yearDates(startOn: string | null, index: number, months: number): { from: string; to: string } | null {
   if (startOn === null || months <= 0) return null;
-  const from = addMonths(startOn, 12 * index);
-  return { from, to: endOf(from, months) };
+  return { from: addMonths(startOn, 12 * index), to: endOf(startOn, 12 * index + months) };
 }

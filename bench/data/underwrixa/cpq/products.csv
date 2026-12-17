@@ -1,0 +1,10 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+NDR-BOOK-BACK-TEST,Book back-test,services,"Book back-test (services, per project)",29000,project,one_time,true,SGD
+NDR-DECID-CASE,Decided case,usage,"Decided case (usage, per case)",2.7,case,usage,true,SGD
+NDR-DOCUM-PAGE-READ,Document page read,usage,"Document page read (usage, per page)",0.67,page,usage,true,SGD
+NDR-MODEL-ASSUR-SUPPO,Model assurance support,support,"Model assurance support (support, per year)",44700,year,recurring,true,SGD
+NDR-REFER-CASE,Referred case,usage,"Referred case (usage, per case)",6.7,case,usage,true,SGD
+NDR-RETIR-RATIN-SHEET,Retired rating sheet,addons,"Retired rating sheet (addons, per year)",14000,year,recurring,false,SGD
+NDR-UNDER-PLATF-FEE,Underwriting platform fee,platform,"Underwriting platform fee (platform, per year)",128000,year,recurring,true,SGD
+NDR-UNDER-SEAT,Underwriter seat,seats,"Underwriter seat (seats, per user)",1500,user,recurring,true,SGD
+NDR-UNDER-TRAIN,Underwriter training,services,"Underwriter training (services, per day)",12000,day,one_time,true,SGD

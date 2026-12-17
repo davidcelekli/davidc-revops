@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Faro Quousknask",
+    "billing_email": "ap@rysvou.example",
+    "company_number": "CN-25959",
+    "name": "Rysvou",
+    "phone": "555-0179",
+    "po_number": "PO-7796",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-180384"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+      "quantity": "16",
+      "sku": "TRL-NURSE-VISIT"
+    }
+  ],
+  "name": "Order form: Rysvou",
+  "signatories": [
+    {
+      "email": "faro.quousknask@rysvou.example",
+      "name": "Faro Quousknask",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "joss.donuth@trialvane.example",
+      "name": "Joss Donuth",
+      "role": "provider",
+      "title": "Account Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Rysvou only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRIA-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Trialvane Inc.",
+    "seller_name": "Trialvane",
+    "use_case": "Analytics for Rysvou"
+  }
+}

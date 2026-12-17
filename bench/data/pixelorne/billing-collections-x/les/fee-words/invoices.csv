@@ -1,0 +1,6 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status
+LI000,Purnworks,LC00,2026-06-01,2026-07-01,2026-06-01,2027-05-31,18876.00,USD,invoice,Annual subscription,paid
+LI010,Griassgate Pty Ltd,LC01,2026-05-01,2026-05-31,2026-05-01,2027-04-30,17160.00,USD,invoice,Recurring,paid
+LI020,Thisklo Pty Ltd,LC02,2026-08-01,2026-08-31,2026-08-01,2027-07-31,23724.00,USD,invoice,Platform fee,paid
+LI030,Gabriask Ltd,LC03,2026-01-01,2026-01-31,2026-01-01,2026-12-31,22620.00,USD,invoice,recurring,paid
+LI031,Gabriask Ltd,LC03,2026-01-21,2026-02-20,,,6786.00,USD,invoice,Implementation fee,paid

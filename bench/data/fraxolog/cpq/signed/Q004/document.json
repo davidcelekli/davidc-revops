@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nyford Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rook Pianweth",
+      "email": "rook.pianweth@nyford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Povgro",
+      "email": "lene.povgro@fraxolog.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b87b947f19b07544d4da0e9ec13023452d3a0fb4c936d723a4cddacc195b2e1d",
+    "document.html": "0d39748646615c888c76a6e2346fd845eeed5b2dc9dac9ec46bc3a6d5f422250",
+    "document.pdf": "bfdafd315b9d86346c6d8c83a709d1dfe0ac00a6b8dbc8ad08694a45ad0e0fe9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "23321c461b361efa65de512c499671ef5ed1997447faf91c4c8e51e317c4986c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

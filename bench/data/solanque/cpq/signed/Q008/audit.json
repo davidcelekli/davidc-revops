@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SOLA-Q008",
+      "quote_sha256": "4874ae0e7e6c56187de94f3c1f36e56bf9ad275648ff5bf308c84fb8052493f8",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Landciv",
+          "email": "pell.landciv@nywell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Grouxsael",
+          "email": "sian.grouxsael@solanque.example"
+        }
+      ],
+      "document_sha256": "a5ad7cd3b92e83038e9d9dd543cb9156b38e870cf019108f33b1e0358f79bc9a",
+      "manifest_sha256": "6264f7cf07a112dfaa6ee2eeef929f85d16499c1cd2fc8118d2751b125ca6b3d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b9afdf0f9b6a7ce62ec15ce5f213e04aab317d40e21cfdf1e9cfafd85b4c77eb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Landciv",
+      "email": "pell.landciv@nywell.example",
+      "signature_text": "Pell Landciv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a5ad7cd3b92e83038e9d9dd543cb9156b38e870cf019108f33b1e0358f79bc9a",
+      "manifest_sha256": "6264f7cf07a112dfaa6ee2eeef929f85d16499c1cd2fc8118d2751b125ca6b3d",
+      "prev_hash": "b9afdf0f9b6a7ce62ec15ce5f213e04aab317d40e21cfdf1e9cfafd85b4c77eb",
+      "hash": "032853b5ef61e9167be42b8450fbba1748b992608dd895930673ba9f0adf7c70"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Grouxsael",
+      "email": "sian.grouxsael@solanque.example",
+      "signature_text": "Sian Grouxsael",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5ad7cd3b92e83038e9d9dd543cb9156b38e870cf019108f33b1e0358f79bc9a",
+      "manifest_sha256": "6264f7cf07a112dfaa6ee2eeef929f85d16499c1cd2fc8118d2751b125ca6b3d",
+      "prev_hash": "032853b5ef61e9167be42b8450fbba1748b992608dd895930673ba9f0adf7c70",
+      "hash": "1ec2808f7f575c0cbfc3613337e05244126a369ec255884b901a4965d83d5bac"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5ad7cd3b92e83038e9d9dd543cb9156b38e870cf019108f33b1e0358f79bc9a",
+      "manifest_sha256": "6264f7cf07a112dfaa6ee2eeef929f85d16499c1cd2fc8118d2751b125ca6b3d",
+      "prev_hash": "1ec2808f7f575c0cbfc3613337e05244126a369ec255884b901a4965d83d5bac",
+      "hash": "82a86b0640705c5e752a69095e453ce4153dd29ffb7cda3c611c47ef63a4c6d0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a33f897e2210301cf4d8143ef407395966885ffe9201ec7a071a49ea7b9bc10b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5ad7cd3b92e83038e9d9dd543cb9156b38e870cf019108f33b1e0358f79bc9a",
+      "manifest_sha256": "6264f7cf07a112dfaa6ee2eeef929f85d16499c1cd2fc8118d2751b125ca6b3d",
+      "prev_hash": "82a86b0640705c5e752a69095e453ce4153dd29ffb7cda3c611c47ef63a4c6d0",
+      "hash": "4ab30492d95b4891bc7895a6e892760574b5a173e3cd302929befef5929d968f"
+    }
+  ]
+}

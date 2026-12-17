@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIVA-Q001",
+      "quote_sha256": "d2e29096846c9737b4e409c5e92c046878c5513fa83982d49456e3bb77e41adc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Elin Nibrynd",
+          "email": "elin.nibrynd@theigate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Thetrei",
+          "email": "nyla.thetrei@civarno.example"
+        }
+      ],
+      "document_sha256": "78b07269c44cafa1ce8d976c7096e09f094a514ad86977a6f3f933e24ba2544c",
+      "manifest_sha256": "631eec3f194798273d3ea2f3affb3ebcf4ad3125e87892b7737bf5aad90a07ee",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e74909a0a5c3960a535f421c2b028eef061539bbc8d63e4cbc829a1d66e7d4d4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Elin Nibrynd",
+      "email": "elin.nibrynd@theigate.example",
+      "signature_text": "Elin Nibrynd",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "78b07269c44cafa1ce8d976c7096e09f094a514ad86977a6f3f933e24ba2544c",
+      "manifest_sha256": "631eec3f194798273d3ea2f3affb3ebcf4ad3125e87892b7737bf5aad90a07ee",
+      "prev_hash": "e74909a0a5c3960a535f421c2b028eef061539bbc8d63e4cbc829a1d66e7d4d4",
+      "hash": "73907b06879884f2cec358396d44765ed9d3da9f43826d333a4a0aacdd2fb8c0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Thetrei",
+      "email": "nyla.thetrei@civarno.example",
+      "signature_text": "Nyla Thetrei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "78b07269c44cafa1ce8d976c7096e09f094a514ad86977a6f3f933e24ba2544c",
+      "manifest_sha256": "631eec3f194798273d3ea2f3affb3ebcf4ad3125e87892b7737bf5aad90a07ee",
+      "prev_hash": "73907b06879884f2cec358396d44765ed9d3da9f43826d333a4a0aacdd2fb8c0",
+      "hash": "584ef7566325f5b9a22e296648c4d79c0211366ec4c76f0edfdcbc1d11099a10"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "78b07269c44cafa1ce8d976c7096e09f094a514ad86977a6f3f933e24ba2544c",
+      "manifest_sha256": "631eec3f194798273d3ea2f3affb3ebcf4ad3125e87892b7737bf5aad90a07ee",
+      "prev_hash": "584ef7566325f5b9a22e296648c4d79c0211366ec4c76f0edfdcbc1d11099a10",
+      "hash": "6b4a6b9a66b7b9e169fefe0fb4b5f6a07e13a657d6e720bd3d5d4d898d49415b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bc56629e21050dae4f4d88119f1fedee7f05af561aa97c60342cb59e925995ac",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "78b07269c44cafa1ce8d976c7096e09f094a514ad86977a6f3f933e24ba2544c",
+      "manifest_sha256": "631eec3f194798273d3ea2f3affb3ebcf4ad3125e87892b7737bf5aad90a07ee",
+      "prev_hash": "6b4a6b9a66b7b9e169fefe0fb4b5f6a07e13a657d6e720bd3d5d4d898d49415b",
+      "hash": "83c309da6936e73192cb2c1b1a1499829f04a009e3bc471b7f88cdec8803f0e1"
+    }
+  ]
+}

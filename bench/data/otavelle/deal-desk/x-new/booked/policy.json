@@ -1,0 +1,29 @@
+{
+ "fiscal_year_start_month": 1,
+ "metrics_from": "2026-07-01",
+ "metrics_to": "2026-09-30",
+ "standard_billing_frequencies": [
+  "annual"
+ ],
+ "standard_payment_terms": [
+  "net_30",
+  "annual_upfront"
+ ],
+ "standard_uplift_pct": 5,
+ "term_max": 36,
+ "term_min": 12,
+ "tiers": [
+  {
+   "approver": "none",
+   "max_discount": 10
+  },
+  {
+   "approver": "Manager",
+   "max_discount": 20
+  },
+  {
+   "approver": "CFO",
+   "max_discount": 100
+  }
+ ]
+}

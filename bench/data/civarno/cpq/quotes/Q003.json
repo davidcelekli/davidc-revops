@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "20 Example Road",
+    "billing_contact": "Alder Notraelt",
+    "billing_email": "ap@dathhub.example",
+    "company_number": "CN-53438",
+    "name": "Dathhub",
+    "phone": "555-0132",
+    "po_number": "PO-2249",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-952719"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "CVR-COUNT-EDITI"
+    },
+    {
+      "quantity": "35",
+      "sku": "CVR-INSPE-LICEN"
+    }
+  ],
+  "name": "Order form: Dathhub",
+  "signatories": [
+    {
+      "email": "alder.notraelt@dathhub.example",
+      "name": "Alder Notraelt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.riskmor@civarno.example",
+      "name": "Cass Riskmor",
+      "role": "provider",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Dathhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIVA-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Civarno Inc.",
+    "seller_name": "Civarno",
+    "use_case": "Operations for Dathhub"
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "gadget",
+ "signals": {
+  "failed_request_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 10
+  },
+  "models_routed": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

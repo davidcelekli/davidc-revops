@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "marketplace",
+ "signals": {
+  "buyer_no_reply_share": {
+   "direction": "lower",
+   "label": "buyer no reply share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

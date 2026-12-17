@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "73 Example Road",
+    "billing_contact": "Nell Nussnouss",
+    "billing_email": "ap@stounstack.example",
+    "company_number": "CN-18401",
+    "name": "Stounstack Oy",
+    "phone": "555-0141",
+    "po_number": "PO-8516",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-824443"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "35",
+      "sku": "PWM-VET-LICEN"
+    }
+  ],
+  "name": "Order form: Stounstack Oy",
+  "signatories": [
+    {
+      "email": "nell.nussnouss@stounstack.example",
+      "name": "Nell Nussnouss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.wagei@pawmetrik.example",
+      "name": "Zev Wagei",
+      "role": "provider",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Stounstack Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Reporting for Stounstack Oy"
+  }
+}

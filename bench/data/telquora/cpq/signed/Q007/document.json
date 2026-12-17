@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Propoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Dintha",
+      "email": "nell.dintha@propoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Myproth",
+      "email": "soren.myproth@telquora.example",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a257de199abd4a6395a78e2b3ca3dc26182f1836453a737eaab2ab0e163aaabd",
+    "document.html": "afb55c86a09c0827f7fff0057aad6ee44cae02597d792e01673fbbdfdd83e007",
+    "document.pdf": "24fc4557fac04a6a146048dc7418e6867062b11b1fbc2da066274daa8944cafd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5c42e27d2c82c1bbb700dd65e45d08b98b2472f50095655065723898d980c34c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

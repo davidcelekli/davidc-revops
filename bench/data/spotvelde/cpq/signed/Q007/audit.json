@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SPOT-Q007",
+      "quote_sha256": "d1f7513a7b1d9ceddf6e7ec4139623c98b7d6cb8429e069a59fd85c93cbd4e7f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Stevex",
+          "email": "bea.stevex@nissworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Korov",
+          "email": "wilf.korov@spotvelde.example"
+        }
+      ],
+      "document_sha256": "02648cec121faef1d0682d53d3c648e374723df22a02410c5a4221073a1663fe",
+      "manifest_sha256": "d2783f6949840adc782601e1dc00e8aef88c1c843823be4d29bbc652230f5a82",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "31015ad1421e19cd4b5fdcb9219b5efa205ac7e7802b6260c31eed54b975c5e3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Stevex",
+      "email": "bea.stevex@nissworks.example",
+      "signature_text": "Bea Stevex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "02648cec121faef1d0682d53d3c648e374723df22a02410c5a4221073a1663fe",
+      "manifest_sha256": "d2783f6949840adc782601e1dc00e8aef88c1c843823be4d29bbc652230f5a82",
+      "prev_hash": "31015ad1421e19cd4b5fdcb9219b5efa205ac7e7802b6260c31eed54b975c5e3",
+      "hash": "1a1723c63814eb58669081e75431b2647052af5e6786ef415076789e4ce11412"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Korov",
+      "email": "wilf.korov@spotvelde.example",
+      "signature_text": "Wilf Korov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "02648cec121faef1d0682d53d3c648e374723df22a02410c5a4221073a1663fe",
+      "manifest_sha256": "d2783f6949840adc782601e1dc00e8aef88c1c843823be4d29bbc652230f5a82",
+      "prev_hash": "1a1723c63814eb58669081e75431b2647052af5e6786ef415076789e4ce11412",
+      "hash": "281c0b508dd6c8ba9d177f6f1d765288f0a8918304d05ede674700c26d1bfaaa"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "02648cec121faef1d0682d53d3c648e374723df22a02410c5a4221073a1663fe",
+      "manifest_sha256": "d2783f6949840adc782601e1dc00e8aef88c1c843823be4d29bbc652230f5a82",
+      "prev_hash": "281c0b508dd6c8ba9d177f6f1d765288f0a8918304d05ede674700c26d1bfaaa",
+      "hash": "9e0cc0eca4de801d09d968723e0fd69d57e43cbc3612721969a4f2e7872883bb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "67479eabed97922365af303365b6e9cfb15edf41c1c99ddd2ee56956fd45101c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "02648cec121faef1d0682d53d3c648e374723df22a02410c5a4221073a1663fe",
+      "manifest_sha256": "d2783f6949840adc782601e1dc00e8aef88c1c843823be4d29bbc652230f5a82",
+      "prev_hash": "9e0cc0eca4de801d09d968723e0fd69d57e43cbc3612721969a4f2e7872883bb",
+      "hash": "1487981cf20cb538a71974f47ee2fe6cf97289d28a7245c6f01312720a925d1b"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First findings (slow first touch L-00228/L-00440/L-00530/L-00723, misrouted owned account L-00267) match findings.csv; 528, 299, 277 business minutes equal 8.8, 5.0, 4.6 h; medians and p90s recompute from lead_timing.csv.",
+   "quote": "L-00440: MQL from Partner referral: 8.8 h business time to the first touch"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "GBP, INR and USD each carry an ISO code and are kept separate, matching the multi-currency data.",
+   "quote": "Each currency on its own."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match what is computed; counts and rates recompute (e.g. 807/1186 acceptance, 32/56 conversion).",
+   "quote": "Acceptance: 68% (807/1186)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report points the reader at another file: \"see references/method.md\" (a file not in the deliverable); it should state the sources inline instead.",
+   "quote": "(see references/method.md)"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Table totals reconcile with the prose (323/326, 860/861, 1193 lead states).",
+   "quote": "within 120 business minutes: 99% (323/326)"
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+  "account": "Gossstack",
+  "account_id": "A00081",
+  "arr": [
+    {
+      "arr": 154800,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 193500,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 232200,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "SG",
+  "currency": "SGD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-07-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-015",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Ivo Wiaththourk",
+        "Rafe Thyvva"
+      ],
+      "specials": [
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        }
+      ],
+      "start": "2024-07-12"
+    },
+    {
+      "annuals": [
+        154800,
+        193500,
+        232200
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 30,
+      "number": "OF-2024-0125",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 154800,
+          "end": "2025-07-31",
+          "fee": 154800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 720,
+          "qty": 215,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 193500,
+          "end": "2026-07-31",
+          "fee": 193500,
+          "label": "Year 2",
+          "months": 12,
+          "price": 900,
+          "qty": 215,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 232200,
+          "end": "2027-07-31",
+          "fee": 232200,
+          "label": "Year 3",
+          "months": 12,
+          "price": 1080,
+          "qty": 215,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Underwriting platform fee",
+      "quote_total": 580500,
+      "recurring": 580500,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Pia Niagrae",
+        "Soren Noulour"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 850
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-12-15",
+            "feature": "the offline mode"
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 580500,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 154800,
+        "kind": "commitment",
+        "overage": 3.2,
+        "rollover": 10
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            90,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 120,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-02-21",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Hana Reshe",
+        "Amos Holthia"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2025-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "customer": "Quoupoint Europe",
+      "date": "2026-03-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.html",
+      "format": "html",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "prev_number": "OF-2024-9015",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Jory Wernliath",
+        "Perrin Stogrel"
+      ],
+      "specials": [],
+      "start": "2026-04-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2027-05-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 580500,
+        "date": "2024-08-01",
+        "due": "2024-11-29",
+        "end": "2027-07-31",
+        "start": "2024-08-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Quoupoint Europe",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Data Protection": "Section 11",
+    "Definitions and Interpretation": "Section 1",
+    "Fees": "Section 2",
+    "Indemnification": "Section 12",
+    "Insurance": "Section 13",
+    "Non-Disclosure": "Section 10",
+    "Order of Precedence": "Section 15",
+    "Prevention of Bribery": "Section 8",
+    "Records and Inspection": "Section 9",
+    "Restrictions on Use": "Section 7",
+    "Service of Notices": "Section 14",
+    "Special Terms": "Section 6",
+    "Sub-Contracting": "Section 16",
+    "Survival": "Section 17",
+    "Term and Renewal": "Section 3",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 154800,
+      "doc": "order",
+      "end": "2025-07-31",
+      "line": "Underwriting platform fee",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 193500,
+      "doc": "order",
+      "end": "2026-07-31",
+      "line": "Underwriting platform fee",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 232200,
+      "doc": "order",
+      "end": "2027-07-31",
+      "line": "Underwriting platform fee",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "amend"
+}

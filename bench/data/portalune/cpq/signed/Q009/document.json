@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Braekynd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Jothvae",
+      "email": "quin.jothvae@braekynd.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esme Heisza",
+      "email": "esme.heisza@portalune.example",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "91701b586bb711fc721e3c73ee7205fb03747ca92e8075fb140d6432f37874a8",
+    "document.html": "320b1a4eb242dd35d833d9b28a7c1483cd8d358f18072e01ee89fcfd40f61645",
+    "document.pdf": "7c1a07236963a1635c453f0d5e17a4e9034c84d3a213b64e38ae9710a002b7be"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4f9a39fc4d2a737074c86f8f7b344c3ec27f3a284a5717c409c23b424616a294",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

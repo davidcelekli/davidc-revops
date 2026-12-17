@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Drusnalt AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 18,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Drusnalt AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40654",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Mael Zurnpir",
+  "billing_email": "ap@drusnalt.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Pixelorne",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PIXE-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Drusnalt AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pixelorne",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Mael Zurnpir",
+   "email": "mael.zurnpir@drusnalt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Nehex",
+   "email": "amos.nehex@pixelorne.example",
+   "title": "Studio Sales Lead"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "PXL-STUDI-PLAN"
+    },
+    {
+     "quantity": "20",
+     "sku": "PXL-EDITO-SEAT"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-04-11",
+     "sku": "PXL-EDITO-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "PXL-STUDI-PLAN"
+    },
+    {
+     "quantity": "45",
+     "sku": "PXL-EDITO-SEAT"
+    }
+   ]
+  }
+ ]
+}

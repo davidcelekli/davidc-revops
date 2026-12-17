@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CREW-Q007",
+      "quote_sha256": "2ee3663c3188e863f710bf67b6cd47b58c9968c869b10e34144a5aab35367643",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lene Theiko",
+          "email": "lene.theiko@shuport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tamsin Foudro",
+          "email": "tamsin.foudro@crewmundo.example"
+        }
+      ],
+      "document_sha256": "2715b4b47bc888b34b576ac68bbd1758356a0ef3a8c2f2afaed5cb7420ea6030",
+      "manifest_sha256": "5b7dc4b5a5aa702bb256785adbca6c045ee29c3a0303b106c450f78a9c8f0f30",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6792a91aafd49a4c745fd15842baaf04081db2a70e7167c97d17d3e8ee9501ff"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lene Theiko",
+      "email": "lene.theiko@shuport.example",
+      "signature_text": "Lene Theiko",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2715b4b47bc888b34b576ac68bbd1758356a0ef3a8c2f2afaed5cb7420ea6030",
+      "manifest_sha256": "5b7dc4b5a5aa702bb256785adbca6c045ee29c3a0303b106c450f78a9c8f0f30",
+      "prev_hash": "6792a91aafd49a4c745fd15842baaf04081db2a70e7167c97d17d3e8ee9501ff",
+      "hash": "6e976c7f202185c6830014c13d2538a957f86476afb39226c4b0c270e150b184"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tamsin Foudro",
+      "email": "tamsin.foudro@crewmundo.example",
+      "signature_text": "Tamsin Foudro",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2715b4b47bc888b34b576ac68bbd1758356a0ef3a8c2f2afaed5cb7420ea6030",
+      "manifest_sha256": "5b7dc4b5a5aa702bb256785adbca6c045ee29c3a0303b106c450f78a9c8f0f30",
+      "prev_hash": "6e976c7f202185c6830014c13d2538a957f86476afb39226c4b0c270e150b184",
+      "hash": "420da1690ef6f6346ec5d84dde7af183913414eba7770e8bf40b278638d939b4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2715b4b47bc888b34b576ac68bbd1758356a0ef3a8c2f2afaed5cb7420ea6030",
+      "manifest_sha256": "5b7dc4b5a5aa702bb256785adbca6c045ee29c3a0303b106c450f78a9c8f0f30",
+      "prev_hash": "420da1690ef6f6346ec5d84dde7af183913414eba7770e8bf40b278638d939b4",
+      "hash": "b004104d7009f9f3ac88521e98aa3cfecf251d0d51c7b8cb8685709dc8b886dc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "08e33f33ac4acf607979bdedd312114006216dae5c250d2641586792a7ce0ab2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2715b4b47bc888b34b576ac68bbd1758356a0ef3a8c2f2afaed5cb7420ea6030",
+      "manifest_sha256": "5b7dc4b5a5aa702bb256785adbca6c045ee29c3a0303b106c450f78a9c8f0f30",
+      "prev_hash": "b004104d7009f9f3ac88521e98aa3cfecf251d0d51c7b8cb8685709dc8b886dc",
+      "hash": "c5a591f1ce13475203e37a3254e3072b2f22d4468263321cbb3a62b2cbbbe3e9"
+    }
+  ]
+}

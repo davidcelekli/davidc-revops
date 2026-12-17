@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kouhub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Soren Cutur",
+      "email": "soren.cutur@kouhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rafe Gourkcou",
+      "email": "rafe.gourkcou@nebuvia.example",
+      "title": "Data Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "90779f82920b28af2e789d50bf4af6fff28ba2cd94e8cda04c8494eb011421af",
+    "document.html": "66bd893c5318ed1a5e23e2ab2641e20b284754d0af23dce323da5ceb391fed24",
+    "document.pdf": "df74e01a6e1b9556b927a222022c7e0f02151fb54f53c5b2f7ab98c88da02eb4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0d75097395501b5617723b66e6fad1804b10cf40c3342ead3d3f705349f2cd08",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Zialhub Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 36,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Zialhub Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40691",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Cass Grodrae",
+  "billing_email": "ap@zialhub.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zialhub Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cass Grodrae",
+   "email": "cass.grodrae@zialhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "package": "Starter pack",
+   "sku": "SCF-PROJE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "sku": "SCF-RESEL-SUPPO-LINE"
+  },
+  {
+   "quantity": "190",
+   "sku": "SCF-SITE-USER"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

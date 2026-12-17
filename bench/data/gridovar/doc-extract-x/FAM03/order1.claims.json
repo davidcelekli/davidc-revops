@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 3,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 120 days from the date thereof.",
+      "value": "Net 120"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signature Date: 8 April 2026",
+      "value": "2026-04-08"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Gexmere",
+      "value": "Gexmere"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Taken month by month, the subscription comes to KRW 33,320,000.",
+      "value": "33320000"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-6",
+      "page": 3,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 120 days from the date thereof.",
+      "value": "Net 75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: 8 April 2026",
+      "value": "2026-05-08"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongpage-8",
+      "page": 4,
+      "quote": "Taken month by month, the subscription comes to KRW 33,320,000.",
+      "value": "33320000"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 3,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 127 days from the date thereof.",
+      "value": "Net 120"
+    }
+  ]
+}

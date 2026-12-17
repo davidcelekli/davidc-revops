@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wawell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Esme Naelthol",
+      "email": "esme.naelthol@wawell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Drernfylt",
+      "email": "sian.drernfylt@haulbrix.example",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "43c8283057e9fa0492747fcc3d9df0cc8c14d3ca65118dddf71df304923333b2",
+    "document.html": "cc65b38da6929e0b955a5070bc08097822069de26e693e3029d50de7fb53457a",
+    "document.pdf": "b168948760016a582c97524f4d85de7fc1ad2d1020bb113e0e39326d778758ed"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ec71e9ebd042834ce4a40ffdda235d527b6bf60f667a89ff1692a6687b756c99",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

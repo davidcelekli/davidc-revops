@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Boustack A/S",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Boustack A/S",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40321",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Joss Jyjaen",
+  "billing_email": "ap@boustack.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Boustack A/S only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Joss Jyjaen",
+   "email": "joss.jyjaen@boustack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "TVL-CLINI-CARE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "TVL-EXPRE-REPLA"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "1705.1",
+   "sku": "TVL-FITTE-HEARI-DEVIC"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "TVL-CLINI-SET-UP"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "TVL-FITTI-COURS"
+  }
+ ]
+}

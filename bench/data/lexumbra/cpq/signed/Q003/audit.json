@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LEXU-Q003",
+      "quote_sha256": "7a9b5c1a566ccac30d9e8dea0fe2e6e56d96b53aaef8efe9599fc027dd994d7f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Weltques",
+          "email": "tamsin.weltques@staeworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Peltvouth",
+          "email": "wyn.peltvouth@lexumbra.example"
+        }
+      ],
+      "document_sha256": "62cede801abf93eb093161d60a82196e22388f7b71c9a58321bedb1984bf6d0f",
+      "manifest_sha256": "bc48ad9d20ca1fb548260f9eaf420ada5201ad9915bbd8d98edd71a77d51d102",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fba46c1c87a006d3ab760083b51ee6ba3b50e3114463722a8aef38066a7d9ce6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Weltques",
+      "email": "tamsin.weltques@staeworks.example",
+      "signature_text": "Tamsin Weltques",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "62cede801abf93eb093161d60a82196e22388f7b71c9a58321bedb1984bf6d0f",
+      "manifest_sha256": "bc48ad9d20ca1fb548260f9eaf420ada5201ad9915bbd8d98edd71a77d51d102",
+      "prev_hash": "fba46c1c87a006d3ab760083b51ee6ba3b50e3114463722a8aef38066a7d9ce6",
+      "hash": "1edc31c4142d16857a5756b9d1636f1ec77a2d6a6ea8110f1d48c07d333386ef"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Peltvouth",
+      "email": "wyn.peltvouth@lexumbra.example",
+      "signature_text": "Wyn Peltvouth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "62cede801abf93eb093161d60a82196e22388f7b71c9a58321bedb1984bf6d0f",
+      "manifest_sha256": "bc48ad9d20ca1fb548260f9eaf420ada5201ad9915bbd8d98edd71a77d51d102",
+      "prev_hash": "1edc31c4142d16857a5756b9d1636f1ec77a2d6a6ea8110f1d48c07d333386ef",
+      "hash": "d9d3da37fcddac3e6e63ada0b2e168bc9fecfee80b0ece60bfe01c2f5474d603"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "62cede801abf93eb093161d60a82196e22388f7b71c9a58321bedb1984bf6d0f",
+      "manifest_sha256": "bc48ad9d20ca1fb548260f9eaf420ada5201ad9915bbd8d98edd71a77d51d102",
+      "prev_hash": "d9d3da37fcddac3e6e63ada0b2e168bc9fecfee80b0ece60bfe01c2f5474d603",
+      "hash": "487e39c3965d5fcac00f329f93fcc55bc15a3b524a82340249e90ff21a2170ea"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2d4c2235e30b51274c69663e5384c653129813fe3b36529ed67d062f306814c2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "62cede801abf93eb093161d60a82196e22388f7b71c9a58321bedb1984bf6d0f",
+      "manifest_sha256": "bc48ad9d20ca1fb548260f9eaf420ada5201ad9915bbd8d98edd71a77d51d102",
+      "prev_hash": "487e39c3965d5fcac00f329f93fcc55bc15a3b524a82340249e90ff21a2170ea",
+      "hash": "3901177c3c49c08b71cc011fc6c1e7c25325ea64cc1c101a23bee2e59582ecaf"
+    }
+  ]
+}

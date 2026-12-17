@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Liathworks A/S",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Liathworks A/S",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40395",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Sian Joussgrom",
+  "billing_email": "ap@liathworks.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Spotvelde Media",
+  "seller_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "order_number": "X-SPOT-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Liathworks A/S only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Spotvelde Media",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sian Joussgrom",
+   "email": "sian.joussgrom@liathworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Pruvur",
+   "email": "wren.pruvur@spotvelde.example",
+   "title": "Media Sales Consultant"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+     "quantity": "61",
+     "discount_percent": "3.35",
+     "sku": "SPT-STAND-SPOT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SPT-CAMPA-REPOR"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

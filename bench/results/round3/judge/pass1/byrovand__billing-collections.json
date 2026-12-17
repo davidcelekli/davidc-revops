@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (F01-F05) match findings.csv in evidence, subject, days past due, owner, last chase and amount; AR ageing totals and past-due shares recompute from ar_ageing.csv.",
+   "quote": "| F01 | Not chased | INV0000351 (Thungate Pty Ltd) | 3,087,922.56 open, 60 days past due (due 2026-10-01); owner: Odo Riagelt; last chase: none | SEK 3,087,923 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount carries the sign or ISO code of its contract currency; no foreign sign appears.",
+   "quote": "**SEK**: SEK 78,449,148 open on 23 invoice(s); 51.7% past due; 28.0% over 60 days past due."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings (Billed, Simple, Countback, Billable, Invoiced, Burn ratio) match what the figures measure; I recomputed several (DSO, burn ratio, usage shortfall) and they follow the stated method.",
+   "quote": "| Month end | AR | Billed | Simple | Countback |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders in the report.",
+   "quote": "Read-only: nothing was sent, chased or changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The contract billing schedule flags overbilled contracts as \"possible double billing\", yet the later section headed \"Possible double billing\" says \"None found.\" One of the two statements is wrong: that section should list the overbilled contracts (or the schedule flag should not use the double-billing label).",
+   "quote": "11,859,120.32 above the schedule: possible double billing (usage invoices are not counted)"
+  }
+ ]
+}

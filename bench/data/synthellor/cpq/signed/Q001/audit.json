@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SYNT-Q001",
+      "quote_sha256": "d46e501219275c30ae06ef0361c2dfe825bd4b9b7966fa73c4ddd266be21f64f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Odo Goussmyv",
+          "email": "odo.goussmyv@tryrworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Drezal",
+          "email": "xan.drezal@synthellor.example"
+        }
+      ],
+      "document_sha256": "ec7d14f492a057c3c8cd644a56ba049017c3cb6a75a66e3bccc7c8f49e4662d9",
+      "manifest_sha256": "ed0252146f2dbabb013e5267aca367e5cd9a82ff6309b5f790fa3380e0a853ba",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "aba735856d9ddeecd79fa71dd6004c06d067dc5049db9d3dc10575dd5eb9ebc7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Odo Goussmyv",
+      "email": "odo.goussmyv@tryrworks.example",
+      "signature_text": "Odo Goussmyv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ec7d14f492a057c3c8cd644a56ba049017c3cb6a75a66e3bccc7c8f49e4662d9",
+      "manifest_sha256": "ed0252146f2dbabb013e5267aca367e5cd9a82ff6309b5f790fa3380e0a853ba",
+      "prev_hash": "aba735856d9ddeecd79fa71dd6004c06d067dc5049db9d3dc10575dd5eb9ebc7",
+      "hash": "322d356deabc31732f0ce7d167fa543b4286814d65e52f4e6395e526afe8cb71"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Drezal",
+      "email": "xan.drezal@synthellor.example",
+      "signature_text": "Xan Drezal",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec7d14f492a057c3c8cd644a56ba049017c3cb6a75a66e3bccc7c8f49e4662d9",
+      "manifest_sha256": "ed0252146f2dbabb013e5267aca367e5cd9a82ff6309b5f790fa3380e0a853ba",
+      "prev_hash": "322d356deabc31732f0ce7d167fa543b4286814d65e52f4e6395e526afe8cb71",
+      "hash": "2c284ed8ca21b2d223b9f75d620a1e96deb83fb31172fcb19734067b727595ca"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec7d14f492a057c3c8cd644a56ba049017c3cb6a75a66e3bccc7c8f49e4662d9",
+      "manifest_sha256": "ed0252146f2dbabb013e5267aca367e5cd9a82ff6309b5f790fa3380e0a853ba",
+      "prev_hash": "2c284ed8ca21b2d223b9f75d620a1e96deb83fb31172fcb19734067b727595ca",
+      "hash": "0aba9f356fd5b275cf1948cd5d3ace827f0b6a34ffddc004fe3677a68c3ad434"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "be9bb1f0c064901833ee3ee128250040e01947199359ebd6914e09166c5dd147",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec7d14f492a057c3c8cd644a56ba049017c3cb6a75a66e3bccc7c8f49e4662d9",
+      "manifest_sha256": "ed0252146f2dbabb013e5267aca367e5cd9a82ff6309b5f790fa3380e0a853ba",
+      "prev_hash": "0aba9f356fd5b275cf1948cd5d3ace827f0b6a34ffddc004fe3677a68c3ad434",
+      "hash": "7007cd4a0ec8bad4dcc4fdb94f3c8c366649e712730dda7cf3c39c57a5a33c0c"
+    }
+  ]
+}

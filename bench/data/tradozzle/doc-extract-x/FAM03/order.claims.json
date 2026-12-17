@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "price_escalator",
+      "id": "true-1",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 7 percent over the annual fee for the preceding Contract Year.",
+      "value": 7
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Service period 1 August 2024 through 31 July 2027 (36 months).",
+      "value": "2024-08-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service period 1 August 2024 through 31 July 2027 (36 months).",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": false
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: 9 July 2024",
+      "value": "2024-07-09"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 4,920,000",
+      "value": "4920000"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 7 percent over the annual fee for the preceding Contract Year.",
+      "value": 8
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Service period 1 August 2024 through 31 July 2027 (36 months).",
+      "value": "2024-09-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 14 percent over the annual fee for the preceding Contract Year.",
+      "value": 7
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    }
+  ]
+}

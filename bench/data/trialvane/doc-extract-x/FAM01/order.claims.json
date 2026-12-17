@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $183,600.00",
+      "value": "183600.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The annual remuneration is divided by quarters.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signed On: 10/26/2025",
+      "value": "2025-10-26"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from November 1, 2025, whether or not the Authority has by then issued its first request, and shall not be required to perform after October 31, 2027.",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 60 days or more before the period we are in runs out.",
+      "value": "60 days"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $183,600.00",
+      "value": "201960.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": false
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $190,600.00",
+      "value": "183600.00"
+    }
+  ]
+}

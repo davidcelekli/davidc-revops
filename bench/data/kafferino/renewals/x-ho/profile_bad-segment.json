@@ -1,0 +1,22 @@
+{
+ "motion": "sales-led",
+ "segment": "tiny",
+ "signals": {
+  "beans_bought_vs_plan": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  },
+  "hygiene_findings": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "lease_signed",
+  "barista_course_passed",
+  "opening_day"
+ ],
+ "weights": "start"
+}

@@ -1,0 +1,462 @@
+{
+  "account": "Veisshub LLC",
+  "account_id": "A00060",
+  "arr": [
+    {
+      "arr": 268800,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 307200,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 345600,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-12-30",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-018",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Teo Moulynd",
+        "Rook Gripaer"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2023-12-30"
+    },
+    {
+      "annuals": [
+        268800,
+        307200,
+        345600
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 45,
+      "number": "OF-2024-0128",
+      "one_time": 26900,
+      "one_time_name": "Implementation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 268800,
+          "end": "2025-01-31",
+          "fee": 268800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 6720,
+          "qty": 40,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 307200,
+          "end": "2026-01-31",
+          "fee": 307200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 7680,
+          "qty": 40,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 345600,
+          "end": "2027-01-31",
+          "fee": 345600,
+          "label": "Year 3",
+          "months": 12,
+          "price": 8640,
+          "qty": 40,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Finance suite plan",
+      "quote_total": 976955,
+      "recurring": 921600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Sian Sastern",
+        "Zev Monhind"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 13450,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 948500,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": {
+            "end": "2028-01-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.md",
+      "format": "md",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Ugo Bianesk",
+        "Otto Zouxze"
+      ],
+      "specials": [],
+      "start": "2024-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-09-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.docx",
+      "format": "docx",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Fenn Waezir",
+        "Faro Fydryrn"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 67200,
+        "date": "2024-02-01",
+        "due": "2024-03-17",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2024-05-01",
+        "due": "2024-06-15",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2024-08-01",
+        "due": "2024-09-15",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 86400,
+        "date": "2027-11-01",
+        "due": "2027-12-16",
+        "end": "2028-01-31",
+        "start": "2027-11-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Nirgate",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 6",
+    "Audit Rights": "Section 8",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 12",
+    "Confidentiality": "Section 9",
+    "Definitions": "Section 1",
+    "Execution in Counterparts": "Section 10",
+    "Fees": "Section 2",
+    "Intellectual Property": "Section 14",
+    "Law and Jurisdiction": "Section 13",
+    "Limitation of Liability": "Section 15",
+    "Limited Warranty": "Section 20",
+    "Notices": "Section 16",
+    "Processing of Personal Data": "Section 11",
+    "Publicity": "Section 17",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 18",
+    "Surviving Provisions": "Section 19",
+    "Term and Renewal": "Section 3",
+    "Transfer of Rights": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 268800,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Finance suite plan",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 307200,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Finance suite plan",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 345600,
+      "doc": "order",
+      "end": "2028-01-31",
+      "line": "Finance suite plan",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "amend"
+}

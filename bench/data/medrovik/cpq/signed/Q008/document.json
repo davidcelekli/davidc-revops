@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Baline GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Brykei",
+      "email": "tamsin.brykei@baline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Thessjeirn",
+      "email": "odo.thessjeirn@medrovik.example",
+      "title": "Group CEO"
+    }
+  ],
+  "files": {
+    "document.md": "bde994a099c22c459ae706fd9c056fd6e8ad53eaa8577689f2ebe9bb2a83c4f2",
+    "document.html": "d4b9352f0ac528ffb8881c572f9c4a3f4fe064683e6f4e629fbf2c7c9b3388c5",
+    "document.pdf": "0dd6b7218e859dafa8170f1c7433f5ec3b57c926dad63bf9dde506bab9248e8b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "bbf7f43a535af5a95443701c7853c66cd9898467fd96999401c20e5a4246b2da",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

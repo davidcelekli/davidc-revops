@@ -29,6 +29,7 @@ KINDS = (("pipeline_summary.json", "pipeline"), ("deal_desk_summary.json", "deal
          ("lead_lifecycle_summary.json", "lead_lifecycle"),
          ("quota_capacity_summary.json", "quota_capacity"),
          ("billing_summary.json", "billing_collections"),
+         ("renewals_summary.json", "renewals"),
          ("onboarding_support_summary.json", "onboarding_support"),
          ("marketing_summary.json", "marketing_performance"),
          ("win_loss_summary.json", "win_loss"),
@@ -39,9 +40,30 @@ SKILL_NAMES = {"pipeline": "revops-pipeline-health-forecast", "deal_desk": "revo
                "territories": "revops-territories", "icp": "revops-icp-scoring", "data_audit": "revops-crm-data-audit",
                "call_notes": "revops-call-notes-to-crm", "deal_journeys": "revops-stage-conversion",
                "lead_lifecycle": "revops-lead-lifecycle", "quota_capacity": "revops-quota-capacity",
-               "billing_collections": "revops-billing-collections", "onboarding_support": "revops-onboarding-support",
+               "billing_collections": "revops-billing-collections", "renewals": "revops-renewals",
+               "onboarding_support": "revops-onboarding-support",
                "marketing_performance": "revops-marketing-performance", "win_loss": "revops-win-loss",
                "complete_audit": "revops-complete-audit"}
+# the same runs as a reader of the page knows them
+RUN_NAMES = {"pipeline": "pipeline and forecast", "deal_desk": "deal desk", "territories": "territories", "icp": "ICP scoring",
+             "data_audit": "CRM data audit", "call_notes": "call notes", "deal_journeys": "deal journeys",
+             "lead_lifecycle": "lead lifecycle", "quota_capacity": "quota and capacity",
+             "billing_collections": "billing and collections", "renewals": "renewals",
+             "onboarding_support": "onboarding and support", "marketing_performance": "marketing performance",
+             "win_loss": "win/loss", "complete_audit": "RevOps audit"}
+RUN_OF = {SKILL_NAMES[k]: f"the {v} run" for k, v in RUN_NAMES.items()}
+
+
+def reader_words(text):
+    """Text from another run for a reader of the page: no flag, setting, skill name or skill file. What is missing stays."""
+    text = re.sub(r"\s*\((?:[^()]*\W)?(?:config|references/|templates/|scripts/|SKILL\.md)(?:\W[^()]*|[\w./-]+[^()]*)?\)", "", text)
+    text = re.sub(r"\s*\(`?--[a-z][a-z-]*`?\)", "", text)
+    text = re.sub(r"\((`?--[a-z][a-z-]*`?):\s*", "(", text)
+    text = re.sub(r"`?(?<![\w-])--([a-z][a-z-]*)`?", lambda m: f"the {m.group(1).replace('-', ' ')} file", text)
+    text = re.sub(r"\brevops-(?!os\b)([a-z][a-z-]+)",
+                  lambda m: RUN_OF.get(m.group(), f"the {m.group(1).replace('-', ' ')} run"), text)
+    text = re.sub(r"\bin the config\b", "in the settings", text)
+    return re.sub(r"\b([Tt])he skill\b", r"\1he run", text)
 
 
 def detect(folder):
@@ -101,7 +123,7 @@ def table_cols(tbl, wanted, money_cols=(), labels=None, money_fmt="$0,0", unit="
 def quarter_elapsed(label_text, as_of, fy_start=1):
     """Share of a fiscal quarter gone on as_of (inclusive), or None. Quarters are named for the
     calendar year in which the fiscal year ends, the pipeline skill's convention."""
-    m = re.fullmatch(r"(\d{4})-Q([1-4])", str(label_text or ""))
+    m = re.fullmatch(r"(?:FY)?(\d{4})-Q([1-4])", str(label_text or ""))
     try:
         day = dt.date.fromisoformat(str(as_of))
     except ValueError:
@@ -236,7 +258,7 @@ class Ctx:
             if k["value"] is None:
                 w["missing"] = "Not assessed: " + (k["missing"] or "the folder has no data for it")
             for opt in ("target_label", "target_range", "target_source", "value_labels", "elapsed", "period",
-                        "period_label", "delta_good", "detail", "neutral"):
+                        "period_label", "delta_good", "detail", "neutral", "window"):
                 if k.get(opt) is not None:
                     w[opt] = k[opt]
             if k.get("target_range"):
@@ -279,10 +301,10 @@ class Ctx:
                     cols |= set(next(csv.reader(fh), []))
         as_of = self.s.get("as_of")
         spec = {"title": title,
-                "subtitle": question or f"Built from the {SKILL_NAMES[kind]} output folder.",
-                "source": f"{SKILL_NAMES[kind]} output: " + ", ".join(self.files)
+                "subtitle": question or f"Built from {RUN_OF[SKILL_NAMES[kind]]}.",
+                "source": f"{RUN_NAMES[kind][:1].upper() + RUN_NAMES[kind][1:]} run: " + ", ".join(self.files)
                           + (f"; its input: {', '.join(self.inputs)}" if self.inputs else "")
-                          + ("" if as_of else " (as-of date: not stated in the skill's output)"),
+                          + ("" if as_of else " (as-of date: not stated in the run's output)"),
                 "takeaways": takeaways,
                 "filters": [f for f in filters if f["column"] in cols],
                 **self.top,
@@ -292,6 +314,7 @@ class Ctx:
             spec = {"title": spec.pop("title"), "subtitle": spec.pop("subtitle"), "as_of": str(as_of), **spec}
         if self.names:
             spec = self.show_names(spec)
+        spec = self.plain(spec)
         path = os.path.join(self.out, "dashboard.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(spec, fh, indent=2, ensure_ascii=False)
@@ -300,6 +323,15 @@ class Ctx:
     DISPLAY_KEYS = {"title", "subtitle", "claim", "text", "so_what", "note", "takeaways", "detail", "missing",
                     "highlight", "label", "target_label", "period_label", "x_label", "y_label", "diverging_labels",
                     "value_labels"}
+
+    def plain(self, x, show=False):
+        """reader_words on every text the reader sees; ids, paths, column names and the cells a chart looks up stay."""
+        if isinstance(x, dict):
+            return {k: self.plain(v, (show or k in self.DISPLAY_KEYS or k == "notes") and k not in (
+                "highlight", "field", "data", "where", "column", "format")) for k, v in x.items()}
+        if isinstance(x, list):
+            return [self.plain(v, show) for v in x]
+        return reader_words(x) if show and isinstance(x, str) else x
 
     def show_names(self, spec):
         """The user's names in every text the reader sees, and in the data cells the charts draw. Ids, file
@@ -324,7 +356,7 @@ class Ctx:
         return walk(spec, False)
 
 
-STALE_MSG = "The skill's output is older than its input; rerun the skill"
+STALE_MSG = "The figures are older than the files they were read from: refresh them before using this page"
 INPUT_EXT = (".csv", ".xlsx", ".json")
 STALE_SLACK = 2.0   # seconds: copies and checkouts can shift a file's time by a second [pack default]
 
@@ -399,7 +431,8 @@ def pipeline(c):
         # total is open pipeline / target (won is not in it). Past week 3 of a quarter the week-3 multiple no
         # longer applies (the pipeline skill says "past week 3: use the forecast"), so a late quarter gets no
         # "needed" tick; to_go (open / target still to close) is the number that still means something.
-        rows = [[p["period"], p.get("total"), None if p.get("late") else p.get("target_coverage"), p.get("to_go"),
+        # A quarter whose target is already met needs no coverage either.
+        rows = [[p["period"], p.get("total"), None if p.get("late") or p.get("target_met") else p.get("target_coverage"), p.get("to_go"),
                  p.get("open_pipeline"), p.get("won"), p.get("target"), p.get("won_plus_open")] for p in periods]
         data = c.write("coverage.csv", ["period", "total", "target_coverage", "to_go", "open_pipeline", "won", "target",
                                         "won_plus_open"], rows)
@@ -410,57 +443,74 @@ def pipeline(c):
         facts.update(cur=cur["period"], won=cur.get("won"), target=cur.get("target"), el=el if running else None,
                      pace=bool(pace_id))
         c.kpi("bookings", f"Bookings{c.cur_label}, {cur['period']}" + (" so far" if running else ""), cur.get("won"), cur.get("target"),
-              "[your targets] pipeline_targets file", c.mfmt, explains="where",
+              "[your targets] quarterly target", c.mfmt, explains="where",
               target_label="Quarter target", elapsed=round(el, 4) if running else None,
               period_label="quarter" if running else None, period=cur["period"],
               detail=None if pace_id else "No pacing chart: this dashboard was built without each won deal's close date")
         cp = cur if not cur.get("late") else (periods[1] if len(periods) > 1 else None)
         if cp:
-            c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), cp.get("target_coverage"),
-                  "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion"), "0.0x",
+            need_cp = None if cp.get("target_met") else cp.get("target_coverage")
+            c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), need_cp,
+                  "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion")
+                  if need_cp is not None else None, "0.0x",
                   explains="why" if pace_id else "where",
                   target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None,
                   missing=f"{cp['period']} has no target" if cp.get("target") is None else None,
-                  detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else None))
+                  detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else
+                          "Target already met: this pipeline comes on top" if cp.get("target_met") else None))
         else:
             c.kpi("coverage", "Pipeline coverage", cur.get("total"), None, None, "0.0x", explains="where",
                   period=cur["period"], detail="Past week 3: judge the quarter by the forecast")
-        x = lambda v: fmt.format_value(v or 0, "0.0x")
+        x = lambda v: "no figure" if v is None else fmt.format_value(v, "0.0x")
+        # with no multiple from their own history there is nothing to compare with: say why, never "0.0x"
+        no_need = (g(cov, "target_coverage_why_not") or "there is no week-3 conversion history").rstrip(".")
+        needs = lambda p: p.get("target_coverage") is not None and not p.get("target_met")
+        met = bool(cur.get("target_met"))
         nxt = periods[1] if len(periods) > 1 else None
         # no coverage figure (no target for the quarter) is not 0.0x
         nxt_none = bool(nxt) and nxt.get("total") is None
         why_none = lambda p: "has no target" if p.get("target") is None else "has no coverage figure"
         nxt_txt = ("" if not nxt else f"{nxt['period']} {why_none(nxt)}, so its coverage is not assessed" if nxt_none else
-                   f"{nxt['period']} has {x(nxt.get('total'))} against the {x(nxt.get('target_coverage'))} your week-3 "
-                   f"conversion history says is needed")
+                   f"{nxt['period']} has {x(nxt.get('total'))}" + (
+                       f" against the {x(nxt.get('target_coverage'))} your week-3 conversion history says is needed"
+                       if needs(nxt) else f"; how much it needs is not assessed ({no_need})"))
         cur_none = cur.get("total") is None
         cur_cov = (f"{cur['period']} {why_none(cur)}, so its coverage is not assessed" if cur_none else
                    f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target")
         if cur_none:
             cur_txt = cur_cov
+        elif met:
+            cur_txt = cur_cov = (f"{cur['period']}'s target is already met; open pipeline worth {x(cur.get('total'))} of "
+                                 "it comes on top")
         elif cur.get("late"):
             cur_txt = (cur_cov
                        + (f" and {x(cur.get('to_go'))} of what is left to close" if cur.get("to_go") is not None else "")
                        + "; past week 3 the week-3 multiple no longer applies, so judge the quarter by the forecast")
         else:
-            cur_txt = (cur_cov + f", against the {x(cur.get('target_coverage'))} your week-3 conversion history says "
-                       "is needed")
+            cur_txt = cur_cov + (f", against the {x(cur.get('target_coverage'))} your week-3 conversion history says "
+                                 "is needed" if needs(cur) else f"; how much it needs is not assessed ({no_need})")
         cov_title = (cur_cov + ("" if not nxt else f"; {nxt['period']} {why_none(nxt)}" if nxt_none else
                                 f"; {nxt['period']} has {x(nxt.get('total'))}"))
         cov_next = ("Check the forecast for the rest of the quarter." if not nxt else
                     f"{nxt['period']} {why_none(nxt)} yet, so its coverage can't be judged." if nxt_none else
+                    f"{nxt['period']}'s target is already met." if nxt.get("target_met") else
+                    f"How much {nxt['period']} needs is not assessed: {no_need}." if not needs(nxt) else
                     f"{nxt['period']} needs {x(nxt.get('target_coverage'))} by its week 3: build pipeline for it now.")
         wpo = "; ".join(f"{p['period']} {x(p['won_plus_open'])}" for p in periods if p.get("won_plus_open") is not None)
         facts["cov_txt"] = cov_title
-        c.add(type="bullet", id="coverage", title=cov_title, data=data, category="period",
-              value="total", value_label="Open coverage", target="target_coverage", format="0.0x",
-              target_label="Needed at week 3",
-              subtitle="Open pipeline ÷ target (x); the tick is the multiple your week-3 conversion history needs",
+        needs_any = any(needs(p) for p in periods)
+        bars = (dict(type="bullet", category="period", value="total", value_label="Open coverage", target="target_coverage",
+                     target_label="Needed at week 3") if needs_any else
+                dict(type="column", x="period", y="total", y_label="Open coverage", sort="none"))
+        c.add(id="coverage", title=cov_title, data=data, format="0.0x", **bars,
+              subtitle="Open pipeline ÷ target (x)" + ("; the tick is the multiple your week-3 conversion history needs"
+                                                       if needs_any else ""),
               so_what=(f"Past week 3 the week-3 multiple no longer applies, so {cur['period']} is judged by the forecast. "
                        if cur.get("late") else "") + cov_next, position={"sizeX": 6, "sizeY": 7},
               note=("Coverage is open pipeline divided by target; won deals are not counted in it."
                     + (f" Won + open coverage (won so far plus open pipeline, divided by target): {wpo}." if wpo else "")
-                    + (f" No 'needed' tick on {cur['period']}: the quarter is past week 3." if cur.get("late") else "")))
+                    + (f" No 'needed' tick on {cur['period']}: its target is already met." if met and needs_any else
+                       f" No 'needed' tick on {cur['period']}: the quarter is past week 3." if cur.get("late") else "")))
         take.append(cur_txt + (f"; {nxt_txt}." if nxt else "."))
     else:
         c.missing("Coverage: the summary has no coverage section (targets or snapshots were missing).")
@@ -475,14 +525,18 @@ def pipeline(c):
     fcur = g(s, "forecast", "current") or {}
     if fcur.get("point") is not None:
         c.kpi("forecast", f"Forecast{c.cur_label}, {fcur.get('period')}", fcur["point"], (periods[0].get("target") if periods else None),
-              "[your targets] pipeline_targets file", c.mfmt, explains="where", target_label="Target",
+              "[your targets] quarterly target", c.mfmt, explains="where", target_label="Target",
               period="model point estimate",
               detail=f"{nm('commit', 'Commit')} {c.money(fcur.get('low'))} · {nm('best case', 'best case')} {c.money(fcur.get('high'))}")
     else:
         c.kpi("forecast", "Forecast", None, missing="the pipeline run produced no forecast")
-    sl = g(s, "slippage", "flagged")
-    c.kpi("slipped", "Slipped deals", sl, 0, "[pack default] no deal pushed out of its quarter", "0,0",
+    # the target is about deals that left their quarter, so only those are counted; the other late dates go beside it
+    seen = g(s, "slippage", "basis") is not None
+    sl, every = (g(s, "slippage", k) if seen else None for k in ("out_of_quarter", "flagged"))
+    inside = (every or 0) - (sl or 0)
+    c.kpi("slipped", "Slipped deals (out of their quarter)", sl, 0, "[pack default] no deal pushed out of its quarter", "0,0",
           explains="act", delta_good="down", period="open deals",
+          detail=(f"{inside} more had the close date pushed inside the quarter" if sl is not None and inside > 0 else None),
           missing="no close-date history or snapshots to see pushes")
     fc = c.table("forecast.csv")
     if fc:
@@ -545,15 +599,34 @@ def pipeline(c):
             ra, rb = tables.to_num(a.get("reached")), tables.to_num(b.get("reached"))
             if ra and rb is not None:
                 drops.append((1 - rb / ra, a["stage"], b["stage"]))
-        worst = max(drops) if drops else None
-        c.add(type="funnel", id="stage-funnel",
-              title=(f"{pct(worst[0])} of deals stop between {worst[1]} and {worst[2]}" if worst
-                     else f"{tables.to_num(first.get('reached')) or 0:,.0f} deals reached {first.get('stage')}"),
-              data="data/stage_conversion.csv", step="stage", value="reached", format="0,0",
-              subtitle="Deals that reached each stage, from closed history",
-              so_what=(f"Look at what {worst[1]} asks of the buyer: that step loses the most deals." if worst
-                       else "Only one stage has history."),
-              position={"sizeX": 6, "sizeY": 7})
+        steps = funnel_steps(sc["rows"])
+        if steps:
+            data = c.write("stage_funnel.csv", ["stage", "deals"], [[st, n] for st, n, _ in steps["bars"]])
+            top = max(steps["lost"].values())
+            most = [st for st, n in steps["lost"].items() if n == top]
+            names = most[0] if len(most) == 1 else ", ".join(most[:-1]) + " and " + most[-1]
+            allost = sum(steps["lost"].values())
+            c.add(type="funnel", id="stage-funnel",
+                  title=(f"No closed deal was lost: all {steps['bars'][-1][1]:,.0f} were won" if not top else
+                         f"{names} loses the most deals: {top:,.0f} of the {allost:,.0f} that were not won" if len(most) == 1 else
+                         f"{names} tie for the most deals lost: {top:,.0f} each of the {allost:,.0f} that were not won"),
+                  data=data, step="stage", value="deals", format="0,0",
+                  subtitle="Closed deals that reached each stage or were won without it, down to the deals won",
+                  so_what=(f"Look at what {names} {'asks' if len(most) == 1 else 'ask'} of the buyer before adding "
+                           "pipeline." if top else "Nothing to fix here."),
+                  note=(f"{steps['skipped']:,.0f} of the won deals skipped one or more later stages; they are counted as passing "
+                        "them, so every drop is a deal that was not won." if steps["skipped"] else None),
+                  position={"sizeX": 6, "sizeY": 7})
+        else:   # a run without wins per stage: say what moved on, not what was lost
+            worst = max(drops) if drops else None
+            c.add(type="funnel", id="stage-funnel",
+                  title=(f"{pct(worst[0])} of deals that reached {worst[1]} closed before {worst[2]}, won or lost" if worst
+                         else f"{tables.to_num(first.get('reached')) or 0:,.0f} deals reached {first.get('stage')}"),
+                  data="data/stage_conversion.csv", step="stage", value="reached", format="0,0",
+                  subtitle="Deals that reached each stage, from closed history",
+                  so_what=(f"Check how many of the deals that end at {worst[1]} were won before changing that step." if worst
+                           else "Only one stage has history."),
+                  position={"sizeX": 6, "sizeY": 7})
     else:
         c.missing("Stage funnel: stage_conversion.csv is not in the folder.")
 
@@ -589,24 +662,41 @@ def pipeline(c):
     if reps:
         rows = [[r["owner"], round(r["bias"] * 100, 1), r.get("periods"), r.get("verdict", "")] for r in reps if r.get("bias") is not None]
         data = c.write("rep_bias.csv", ["owner", "bias_pct", "periods", "verdict"], rows)
-        off = sorted([r for r in rows if abs(r[1]) > flag], key=lambda r: -abs(r[1]))
+        # over_optimistic / under_calling are the run's own verdict; a summary without them falls back on the band
+        biased = {r["owner"] for r in reps if (r.get("over_optimistic") or r.get("under_calling") if "over_optimistic" in r
+                                              else abs(r.get("bias") or 0) * 100 > flag)}
+        off = sorted([r for r in rows if r[0] in biased], key=lambda r: -abs(r[1]))
         facts["off"] = [r[0] for r in off]
         facts["off_top"] = (off[0][0], off[0][1]) if off else None
+        wide = sorted([r for r in rows if abs(r[1]) > flag and r not in off], key=lambda r: -abs(r[1]))
+        all_in = not off and all(str(r[3] or "within").startswith("within") for r in rows)
+        band = f"±{fmt.format_value(flag, '0%')}"
+        quarters = lambda r: f" over {r[2]} quarter{'' if r[2] == 1 else 's'}" if r[2] else ""  # noqa: E731
+        # the run calls a rep biased only with enough quarters that point one way; a wide bar alone is not a bias
+        early = ("No rep has a clear bias yet" + (f": {wide[0][0]} has called {fmt.format_value(wide[0][1], '+0%')} against "
+                 f"actuals{quarters(wide[0])}, which is not enough to act on" if wide else f": all {len(rows)} call within {band} "
+                 "of actuals, over too few quarters to rely on"))
         facts["flag"] = flag
+        # a bar longer than the named rep's is in the chart: say why it isn't called a bias
+        longer = [r for r in wide if off and abs(r[1]) > abs(off[0][1])]
+        unsure = ("" if not longer else " " + ", ".join(f"{r[0]} ({fmt.format_value(r[1], '+0%')}{quarters(r)})" for r in longer)
+                  + (" shows a longer bar, but their" if len(longer) == 1 else " show longer bars, but their")
+                  + " quarters are too few or too mixed to call it a bias.")
         c.add(type="hbar", id="rep-bias",
               title=(f"{off[0][0]} calls {fmt.format_value(off[0][1], '+0%')} against actuals; {len(off)} of {len(rows)} reps "
-                     f"{'sits' if len(off) == 1 else 'sit'} outside ±{fmt.format_value(flag, '0%')}" if off else
-                     f"All {len(rows)} reps call within ±{fmt.format_value(flag, '0%')} of actuals"),
+                     f"{'has' if len(off) == 1 else 'have'} a clear bias, beyond {band}" if off else
+                     f"All {len(rows)} reps call within {band} of actuals" if all_in else early),
               data=data, x="owner", y="bias_pct", highlight=[r[0] for r in off] or None,
               diverging=True, band=[-flag, flag], diverging_labels=["Called under actual", "Called over actual"], format="+0.0%",
               y_label="Bias (% of actual)", subtitle=f"Each rep's forecast call against what closed, {_quarters_span(rows)} (%)",
-              so_what=(f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band." if off
-                       else "Rep calls can be taken at face value."),
+              so_what=((f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band."
+                        if off[0][1] > 0 else f"{off[0][0]} closes more than the call says: ask what is being held back.") + unsure if off
+                       else "Rep calls can be taken at face value." if all_in
+                       else "Take each call as given for now, and look again when more quarters have closed."),
               position={"sizeX": 6, "sizeY": 7})
         take.append(f"{off[0][0]} has called {fmt.format_value(off[0][1], '+0%')} against actuals"
-                    + (f" over {off[0][2]} quarter{'' if off[0][2] == 1 else 's'}" if off and off[0][2] else "") + ", "
-                    f"outside the ±{fmt.format_value(flag, '0%')} bias band." if off else
-                    f"All {len(rows)} reps call within ±{fmt.format_value(flag, '0%')} of actuals over their tracked quarters.")
+                    f"{quarters(off[0])}, outside the {band} bias band." if off else
+                    f"All {len(rows)} reps call within {band} of actuals over their tracked quarters." if all_in else early + ".")
     else:
         c.missing("Rep bias: no forecast calls with actuals to compare (pipeline_forecast_calls file missing or too short).")
 
@@ -623,7 +713,7 @@ def pipeline(c):
               subtitle="Open deals by time in their current stage, against that stage's median",
               so_what=f"{ag.get('flag') or 0} open deals have sat in their stage over "
                       f"{fmt.format_value(cfg.get('aging_flag', 2), '0.0[0]')}x the stage's usual (median) time: "
-                      "they lead the review list ↓",
+                      "ask each owner what it is waiting for. The review list ranks them with every other warning sign ↓",
               note=(ag.get("basis") or "")[:1].upper() + (ag.get("basis") or "")[1:] or None, position={"sizeX": 6, "sizeY": 7})
     else:
         c.missing("Aging: no stage history or stage-entered dates to measure time in stage.")
@@ -636,12 +726,14 @@ def pipeline(c):
                  ("Pushed out", -(wf.get("pushed_out") or 0)), ("End", wf.get("end"))]
         data = c.write("pipeline_waterfall.csv", ["step", "amount"], steps)
         facts["wf"] = wf
+        wq = wf.get("period") or g(s, "current_quarter") or (periods[0]["period"] if periods else "this quarter")
+        facts["wq"] = wq
         c.add(type="waterfall", id="pipeline-movement",
-              title=f"Open pipeline fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
+              title=f"Pipeline closing in {wq} fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
                     if (wf.get("end") or 0) < wf["start"] else
-                    f"Open pipeline grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
+                    f"Pipeline closing in {wq} grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
               data=data, x="step", y="amount", totals=["Start", "End"], format=c.mfmt,
-              subtitle=f"What added and took away open pipeline, {wf.get('from')} to {wf.get('to')} ({c.unit})",
+              subtitle=f"Open deals due to close in {wq}: what added and took away, {wf.get('from')} to {wf.get('to')} ({c.unit})",
               so_what=(f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(wf.get('new'))} added: "
                        "what is left has to cover the quarter →"
                        if (wf.get("lost") or 0) > (wf.get("new") or 0) else
@@ -663,12 +755,13 @@ def pipeline(c):
                       "date or stage moved and what the buyer agreed to next, then update the close date or the stage.",
               position={"sizeX": 12, "sizeY": 9})
     for t in g(s, "not_assessed") or []:
-        c.missing(f"{t} (reported by the pipeline skill)")
+        c.missing(t)
     while len(take) < 3:
         wr = g(s, "win_rate", "used_count")
         take.append(f"The win rate used is {pct(wr, '0.0%')} over {g(s, 'history', 'closed_in_window') or 'the'} closed deals."
                     if wr is not None and len(take) == 2 else f"{g(s, 'risks', 'count') or 0} open deals carry risk points.")
     _pipeline_story(c, facts)
+    pipeline_measures(c)
     return c.spec("pipeline", "Pipeline and forecast", take[:3],
                   [{"column": "owner", "label": "Rep"}, {"column": "group", "label": "Source"}],
                   question=f"Will {facts.get('cur') or 'this quarter'} reach its target, and which deals need a "
@@ -744,19 +837,38 @@ def pipeline_losses(c):
           position={"sizeX": 6, "sizeY": 7})
 
 
+def funnel_steps(rows):
+    """The stage funnel down to the win, from stage_conversion.csv: {"bars": [(stage, deals, won)], "lost": {stage:
+    deals not won whose furthest stage it was}, "skipped": wins that skipped a later stage}. A deal won straight from an earlier stage
+    counts as passing the ones it skipped, so each drop is a deal that was not won. Wins come from the won column, or
+    from the win probability (older runs); None without either."""
+    got = []
+    for r in rows:
+        n, w, p = (tables.to_num(r.get(k)) for k in ("reached", "won", "win_probability"))
+        if n is None or (w is None and p is None):
+            return None
+        got.append((r["stage"], n, w if w is not None else round(n * p)))
+    wins = got[0][2] if got else 0
+    if not got or not got[0][1]:
+        return None
+    left = [n - w for _, n, w in got] + [0]
+    return {"bars": [(st, n + wins - w, w) for st, n, w in got] + [("Won", wins, wins)],
+            "lost": {st: left[i] - left[i + 1] for i, (st, _, _) in enumerate(got)}, "skipped": wins - got[-1][2]}
+
+
 def upper1(text):
     """First letter upper case, the rest as the team wrote it."""
     return text[:1].upper() + text[1:]
 
 
 def win_window(s):
-    """The quarters the pipeline skill's win rate counts, as "2025-Q4 to 2026-Q3", or "in fiscal 2026-Q2 to
-    2027-Q1" when the fiscal year doesn't start in January (None when not stated)."""
+    """The quarters the pipeline skill's win rate counts, as "2025-Q4 to 2026-Q3", or "FY2026-Q2 to
+    FY2027-Q1" when the fiscal year doesn't start in January (None when not stated)."""
     w = g(s, "history", "window") or []
     if not w:
         return None
     span = w[0] if len(w) == 1 else f"{w[0]} to {w[-1]}"
-    return span if (g(s, "fiscal_year_start_month") or 1) == 1 else f"in fiscal {span}"
+    return span if (g(s, "fiscal_year_start_month") or 1) == 1 or span.startswith("FY") else f"in fiscal {span}"
 
 
 def pipeline_time_to_win(c):
@@ -842,7 +954,7 @@ def _pipeline_story(c, f):
     c.section("where", "Where we are", where,
               ["bookings-pace", "forecast-range"] if pace else ["coverage", "forecast-range"])
     wf = f.get("wf")
-    why = (f"Lost deals took {c.money(wf.get('lost'))} out of open pipeline since {wf.get('from')}, against "
+    why = (f"Lost deals took {c.money(wf.get('lost'))} out of the pipeline closing in {f['wq']} since {wf.get('from')}, against "
            f"{c.money(wf.get('new'))} added." if wf else
            f"{f['cov_txt']}." if f.get("cov_txt") else
            f"The model expects {c.money(f.get('point'))} for {cur}" + (f" against a {c.money(f['target'])} target." if f.get("target") else "."))
@@ -903,7 +1015,7 @@ def pipeline_pacing(c, cur):
     tdata = c.write("forecast_tiers.csv", ["quarter", "tier", "amount"], tiers)
     c.top["fiscal_year_start_month"] = int(c.s.get("fiscal_year_start_month") or 1)
     fy = c.top["fiscal_year_start_month"]
-    won_now = sum(v for d, v in by.items() if rt.quarter_label(dt.date.fromisoformat(d), fy) == cur["period"])
+    won_now = sum(v for d, v in by.items() if rt.same_period(rt.quarter_label(dt.date.fromisoformat(d), fy), cur["period"]))
     nm = cat_names(c.s)
     note = (f"{nm('commit', 'Commit')} is the reps' {nm('commit', 'commit')} roll-up (the forecast's range low), base is the model "
             f"point estimate and {nm('best case', 'best case')} the range high, from forecast.csv.") \
@@ -1080,7 +1192,7 @@ def deal_desk(c):
     with_reason = (sum(1 for r in need if str(r.get(rcol) or "").strip()) / len(need) * 100) if need and rcol else None
     flag = g(s, "policy", "missing_reason_flag")
     c.kpi("reason", "Discounts with a reason", with_reason, None if flag is None else round((1 - flag) * 100, 1),
-          f"[pack default] missing_reason_flag {fmt.format_value((flag or 0) * 100, '0%')} missing" if flag is not None else None,
+          f"[pack default] at most {fmt.format_value((flag or 0) * 100, '0%')} missing" if flag is not None else None,
           "0.0%", period=f"{len(need)} deals at {fmt.format_value(reason_from, '0')}%+ off" if need else None,
           source="deal_checks.csv", explains="act",
           missing="no discount reason column in deal_checks.csv")
@@ -1259,6 +1371,7 @@ def deal_desk(c):
               else "0 risks could be measured.", ["approval-gaps", "billing-exceptions"])
     c.section("act", "What to do", (f"Get retro sign-off on the {f['viol']} deals missing an approval, largest first."
                                     if f.get("viol") else "1 list to work: deals missing a required approval."), ["approvals-below"])
+    deal_desk_measures(c)
     return c.spec("deal_desk", "Deal desk: discounts, approvals and billing", take[:3],
                   [{"column": "rep", "label": "Rep"}, {"column": "close_date", "label": "Close date", "type": "date"}],
                   question="Are discounts within policy, signed at the right level and billed as booked?")
@@ -1402,13 +1515,16 @@ def territories(c):
     house = set(g(s, "balance", "house_owners") or []) | {r.get("rep") for r in (card or {}).get("rows", [])
                                                          if str(r.get("house_account") or "").strip()}
     house_out = house if g(s, "balance", "house_owners_excluded") is not False and house else set()
+    # leaders who own accounts without a quota (summary balance.left_out): out of the means, so not drawn either
+    leaders = {r.get("rep") for r in g(s, "balance", "left_out") or []} if g(s, "balance", "left_out_applied") else set()
+    out_names = house_out | leaders
     n_card = sum(1 for r in (card or {}).get("rows", []) if tables.to_num(r.get("potential_vs_peer_mean")) is not None)
     if card:
-        card = {**card, "rows": [r for r in card["rows"] if r.get("rep") not in house_out]}
+        card = {**card, "rows": [r for r in card["rows"] if r.get("rep") not in out_names]}
     pv = [tables.to_num(r.get("potential_vs_peer_mean")) for r in (card or {}).get("rows", [])]
     pv = [v for v in pv if v is not None]
     c.kpi("in_band", f"Reps inside the ±{band}% band", sum(1 for v in pv if abs(v) <= band) if pv else None,
-          len(pv) if pv else None, f"[pack default] band_pct ±{band}%: every rep", "0,0", explains="where",
+          len(pv) if pv else None, f"[pack default] every rep inside ±{band}%", "0,0", explains="where",
           target_label="All reps", period="potential vs peer-group mean", source="balance_scorecard.csv", missing="balance_scorecard.csv is not in the folder")
     before = g(s, "balance", "before") or {}
     cvs = {k: v.get("cv") for k, v in before.items() if v.get("cv") is not None}
@@ -1416,7 +1532,7 @@ def territories(c):
     after_cv = g(s, "balance", "after", wg, "cv") if wg else None
     cv_ok = g(s, "config", "cv_ok")
     c.kpi("spread", "Book spread (CV), widest group", cvs.get(wg) if wg else None, cv_ok,
-          f"[pack default] cv_ok {cv_ok}" if cv_ok is not None else None, "0.00", explains="fix",
+          f"[pack default] a spread of {cv_ok} or less" if cv_ok is not None else None, "0.00", explains="fix",
           target_label="Ceiling", delta_good="down", period=wg,
           detail=(f"{fmt.format_value(after_cv, '0.00')} after the proposed moves" if after_cv is not None else None),
           missing="no peer-group balance in the summary")
@@ -1454,7 +1570,9 @@ def territories(c):
               note=" ".join(x for x in (
                   (f"The {len(vals) - len(far)} reps closest to their peer mean are not drawn; the scorecard in More "
                    "detail lists everyone." if len(vals) > len(far) else None),
-                  house_note(house, house_out)) if x) or None,
+                  house_note(house, house_out),
+                  f"{', '.join(sorted(leaders))} {'is' if len(leaders) == 1 else 'are'} left out: accounts but no quota (the scorecard file gives the reason in not_a_seller)."
+                  if leaders else None) if x) or None,
               position={"sizeX": 12, "sizeY": 8})
         if vals:
             worst = max(vals, key=lambda v: abs(v[1]))
@@ -1482,7 +1600,7 @@ def territories(c):
         mv_reps = {r.get("rep") for r in moved}
         data = c.write("before_after_long.csv", ["rep", "peer_group", "when", "potential_vs_mean"],
                        [r for r in rows if r[0] in mv_reps])
-        after_out = sum(1 for r in ba["rows"] if r.get("rep") not in house_out
+        after_out = sum(1 for r in ba["rows"] if r.get("rep") not in out_names
                         and abs(tables.to_num(r.get("potential_vs_mean_after")) or 0) > band)
         facts.update(moved=len(moved), after_out=after_out)
         c.add(type="grouped_bar", id="before-after",
@@ -1597,6 +1715,9 @@ def capacity_detail(cap):
     if not hires:
         return None
     ok = [h for h in hires if not h.get("exceeds_team_multiple")]
+    if ok and ok[0].get("shows_gap_only"):
+        return (f"Closing it by hiring alone implies {ok[0]['hires_needed']} hires for a team of {cap.get('reps_active')}: "
+                "check the target, quotas and ramp first")
     if ok:
         return f"{ok[0]['hires_needed']} hire(s) close the gap"
     most = cap.get("max_plausible_hires")
@@ -1638,7 +1759,7 @@ def territories_win_rate(c):
                 f"(95% interval {fmt.format_value(top[2], '0')}–{fmt.format_value(top[3], '0%')}, n={top[4]})",
           data=data, x="group", y="win_rate_pct", low="low_pct", high="high_pct", n="n", format="0.0%",
           y_label="Win rate (%)", subtitle=f"Deals won by {label(prim).lower()} group; the whisker is the 95% interval",
-          so_what=f"The skill's verdict on win rate for this cut: {wr.get('verdict') or 'not stated'} (permutation "
+          so_what=f"The verdict on win rate for this cut: {wr.get('verdict') or 'not stated'} (permutation "
                   "test with a false-discovery control, not the intervals).",
           position={"sizeX": 6, "sizeY": 7})
 
@@ -1668,7 +1789,7 @@ def icp(c):
     total_p = sum(tiers.values()) if tiers else 0
     rng = cfg.get("tier_share_range") or [0.15, 0.35]
     c.kpi("tier12", "Tier 1-2 share", (tiers.get("Tier 1", 0) + tiers.get("Tier 2", 0)) / total_p * 100 if total_p else None,
-          None, "[pack default] tier_share_range", "0.0%", explains="where",
+          None, "[pack default] the usual range", "0.0%", explains="where",
           target_range=[round(rng[0] * 100, 1), round(rng[1] * 100, 1)], period=f"{total_p} prospects" if total_p else None,
           missing="no scored prospects")
     c.kpi("enrich", "Prospects needing enrichment", tiers.get("Enrich first") if tiers else None, fmt_="0,0",
@@ -1683,7 +1804,7 @@ def icp(c):
     cap = g(s, "backtest", "best_captured_tier12")
     flag = g(cfg, "backtest", "capture_flag")
     c.kpi("best12", "Best customers in Tier 1-2", None if cap is None else cap * 100,
-          None if flag is None else flag * 100, f"[pack default] capture_flag {fmt.format_value((flag or 0) * 100, '0%')}" if flag is not None else None,
+          None if flag is None else flag * 100, f"[pack default] at least {fmt.format_value((flag or 0) * 100, '0%')}" if flag is not None else None,
           "0%", explains="why", target_label="Floor", period="back-test",
           missing="too few customers or losses for a back-test")
     if tiers:
@@ -1772,10 +1893,10 @@ def icp(c):
         tied = [r[0] for r in rows if (tables.to_num(r[2]) or 0) == (tables.to_num(best[2]) or 0)]
         facts.update(enr_top=" and ".join(tied), enr_cov=best[1])
         c.add(type="hbar", id="enrichment-gap", title=f"{' and '.join(tied)} is known for only {fmt.format_value(best[1], '0%')} of prospects: fill it first",
-              subtitle="Share of prospects with each attribute filled; highlighted: the skill's top enrichment priority",
+              subtitle="Share of prospects with each attribute filled; highlighted: the one to fill first",
               data=data, x="attribute",
               y="prospect_coverage_pct", format="0%", sort="asc", y_label="Prospects with it filled (%)", highlight=tied,
-              so_what=f"{' and '.join(tied)} {'is' if len(tied) == 1 else 'are'} the skill's top enrichment priority "
+              so_what=f"{' and '.join(tied)} {'is' if len(tied) == 1 else 'are'} the top enrichment priority "
                       f"(filled for {fmt.format_value(best[1], '0%')} of prospects); filling it moves the most scores.",
               position={"sizeX": 12, "sizeY": 6})
     else:
@@ -1844,6 +1965,7 @@ def icp(c):
     c.section("act", "What to do", f"Work the {f.get('call', 0)} Tier 1 prospects this week." if f.get("verdict") in ("passed", None)
               else f"The back-test is {f['verdict']}: check the {f.get('call', 0)} Tier 1 prospects by hand before routing them.",
               ["prospects"])
+    icp_measures(c)
     return c.spec("icp", "Ideal customer profile and prospect tiers", take[:3], [{"column": "tier", "label": "Tier"}],
                   question="Which prospects look like your best customers, and what data is stopping the rest?")
 
@@ -1949,7 +2071,7 @@ def data_audit(c):
     lr = g(s, "loss_reasons") or {}
     ls = cfg.get("loss_reason_share")
     c.kpi("loss_reason", "Lost without a reason", None if lr.get("share") is None else lr["share"] * 100,
-          None if ls is None else ls * 100, f"[pack default] loss_reason_share {fmt.format_value((ls or 0) * 100, '0%')}"
+          None if ls is None else ls * 100, f"[pack default] at most {fmt.format_value((ls or 0) * 100, '0%')}"
           if ls is not None else None, "0.0%", explains="where", target_label="Ceiling", delta_good="down",
           period=f"{lr.get('lost')} lost deals" if lr.get("lost") else None, missing="no closed-lost deals")
     if dims:
@@ -2021,7 +2143,7 @@ def data_audit(c):
         c.add(type="table", id="fix-list", title=f"Fix these {min(ACTION_ROWS, len(fp['rows']))} issues in order",
               data="data/fix_plan.csv", limit=ACTION_ROWS,
               columns=table_cols(fp, cols, ("open_amount",), {"open_amount": "Open pipeline", "rank": "Order"}),
-              so_what="Each row names an owner and the effort (S, M, L); the success measure is in the skill's fix plan.",
+              so_what="Each row names an owner and the effort (S, M, L); the success measure is in the audit's fix plan.",
               position={"sizeX": 12, "sizeY": 8})
         fix = r1.get("fix", "").rstrip(".")
         take.append(f"Fix first: {fix[:1].lower() + fix[1:]} ({r1.get('records')} records, "
@@ -2167,8 +2289,8 @@ def call_notes(c):
               title=f"{top} pushback comes up most: {cats[top]} of {len(ob['rows'])} quoted objections",
               data=data, x="category", y="quotes", format="0,0", highlight=[top], y_label="Quoted objections",
               subtitle="What buyers pushed back on, one count per quoted sentence (not a CRM field)",
-              so_what=f"{len(accts)} account{'s' if len(accts) != 1 else ''} raised it; the sentences are in the skill's "
-                      "objections file, for the deal review.",
+              so_what=f"{len(accts)} account{'s' if len(accts) != 1 else ''} raised it; the sentences are in "
+                      "objections.csv, for the deal review.",
               position={"sizeX": 6, "sizeY": 7})
         take.append(f"{top} is the commonest objection: {cats[top]} of {len(ob['rows'])} quoted sentences, "
                     f"from {len(accts)} account{'s' if len(accts) != 1 else ''}.")
@@ -2194,7 +2316,7 @@ def call_notes(c):
               so_what="A call with no supported outcome had no sentence matching your outcome words.",
               position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Call outcomes: not configured (add call_outcomes to the call-notes config to read one per call).")
+        c.missing("Call outcomes: no outcome words were set, so no outcome is read per call.")
     held = [r for r in rrows if r.get("status") == "Held back"]
     if held:
         why = {}
@@ -2204,7 +2326,7 @@ def call_notes(c):
         data = c.write("held_back_reasons.csv", ["reason", "values"], sorted(why.items(), key=lambda kv: -kv[1]))
         c.add(type="hbar", id="held-back", title=f"{len(held)} values were held back, for {len(why)} reason{'s' if len(why) != 1 else ''}",
               data=data, x="reason", y="values", format="0,0", y_label="Values held back",
-              subtitle="Values the calls mention that the skill would not write, by its reason",
+              subtitle="Values the calls mention that were not proposed for the CRM, by reason",
               so_what="Nothing held back reaches the CRM import; read the quote before overriding one.",
               position={"sizeX": 12, "sizeY": 6})
     flagged = g(s, "flagged") or []
@@ -2226,7 +2348,7 @@ def call_notes(c):
               title=f"Check these {len(todo)} recommendations before writing: {n.get('check') or 0} change a field",
               data=data, limit=ACTION_ROWS,
               columns=table_cols({"columns": cols}, cols, labels={"current": "In the CRM", "recommended": "The call says"}),
-              so_what="Confirm each with the rep or the contract, then approve it in the skill's changes file; nothing "
+              so_what="Confirm each with the rep or the contract, then approve it in changes.proposed.json; nothing "
                       "is written until you do.",
               position={"sizeX": 12, "sizeY": 9})
     while len(take) < 3:
@@ -2257,6 +2379,62 @@ JOURNEY_LANES = ["Email", "Phone", "Meeting", "Event", "Note", "Product usage", 
 MILESTONE_WORDS = (("first_touch", "First touch"), ("first_reply", "First reply"), ("deal_created", "Deal opened"),
                    ("closed_won", "Closed won"), ("closed_lost", "Closed lost"), ("expansion", "Expansion"),
                    ("renewal", "Renewal"))
+
+
+def share_row(name, x):
+    """[measure, value, basis] for a share the skill reports as {share, k, n}, or None when it wasn't assessed."""
+    if not isinstance(x, dict) or x.get("share") is None or not x.get("n"):
+        return None
+    return [name, f"{x['share'] * 100:.1f}%", f"{x['k']} of {x['n']}" + (", small sample" if x.get("small_sample") else "")]
+
+
+def measures(c, rows):
+    """A small table under More detail for figures the skill reports and no tile shows. Only assessed figures
+    get a row; with none, no table."""
+    rows = [r for r in rows if r]
+    if rows:
+        c.add(type="table", id="more-measures", title=f"{rows[0][0]}: {rows[0][1]}", data=c.write("more_measures.csv", ["measure", "value", "basis"], rows),
+              columns=["measure", "value", "basis"], so_what="The last column says what each figure is measured on.",
+              position={"sizeX": 12, "sizeY": 3 + min(8, len(rows))})
+
+
+def deal_desk_measures(c):
+    s, rows = c.s, []
+    qt = g(s, "quote_turnaround", "all") or {}
+    if qt.get("n"):
+        rows.append(["Quote turnaround, created to ready to send", f"{qt['median']:g} business hours median, {qt['p90']:g} at the "
+                     "90th percentile", f"{qt['n']} sent quotes"])
+    rows += [share_row("Bookings right first time", g(s, "booking_accuracy", "all")),
+             share_row("Won deals with a non-standard element", g(s, "non_standard_share", "all")),
+             share_row("Non-standard deals fully approved before signature",
+                       g(s, "non_standard_share", "all", "approval_completeness"))]
+    q = g(s, "quote_data_integrity") or {}
+    rows += [share_row("Quotes with no deal", q.get("orphan_quotes")),
+             share_row("Won deals with no primary quote", g(q, "missing_quotes", "won")),
+             share_row("Open quote-stage deals with no primary quote", g(q, "missing_quotes", "open")),
+             share_row("Sent quotes with an incomplete line", q.get("incomplete_quotes")),
+             share_row("Deals that differ from their primary quote", g(q, "mismatches", "all"))]
+    measures(c, rows)
+
+
+def pipeline_measures(c):
+    pr, rows = g(c.s, "slippage", "push_rate") or {}, []
+    if pr.get("push_rate") is not None and pr.get("open_deals"):
+        rows.append(["Open deals pushed to a later period", f"{pr['push_rate'] * 100:.1f}%",
+                     f"{pr['pushed_later_period']} of {pr['open_deals']}"])
+    sc = g(c.s, "sales_cycle") or {}
+    if sc.get("won_median") is not None and sc.get("won_n"):
+        rows.append(["Sales cycle, won deals", f"{sc['won_median']:g} days median",
+                     f"{sc['won_n']} won deals, from {sc.get('start')}"])
+    measures(c, rows)
+
+
+def icp_measures(c):
+    f = g(c.s, "icp_fields", "prospects") or {}
+    measures(c, [
+        [f"Prospects with no {k.replace('domain measure: ', '')}", f"{x['blank_share'] * 100:.1f}%", f"{x['blank']} of {x['accounts']}"]
+        for k, x in sorted(f.items(), key=lambda kv: -((kv[1] or {}).get("blank_share") or 0))
+        if isinstance(x, dict) and x.get("blank_share") is not None and x.get("accounts")])
 
 
 def closed_window_words(s):
@@ -2328,8 +2506,8 @@ def deal_journeys(c):
         if td is not None:
             w["deals"] = "data/timeline_deals.csv"
         if f.get("trimmed"):
-            w["subtitle"] += (f" (the {f['trimmed'][0]} richest of {f['trimmed'][1]:,} accounts; every account is in the "
-                              "skill's touchpoint file)")
+            w["subtitle"] += (f" (the {f['trimmed'][0]} richest of {f['trimmed'][1]:,} accounts; every account is in "
+                              "the touchpoint file)")
         if sel:
             w["default_account"] = sel["account"]
             ms = sel.get("milestones") or []
@@ -2376,8 +2554,8 @@ def deal_journeys(c):
                   so_what="Usage counts one mark per account and week; deal updates count each stage move.",
                   position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Account timelines: timeline_touchpoints.csv is not in the folder (rerun revops-stage-conversion "
-                  "with an activities, stage history or usage file).")
+        c.missing("Account timelines: no touchpoints to draw (they need an activities, stage history or "
+                  "usage file).")
 
     # conversion differences by deal type
     diffs = (g(s, "conversion") or {}).get("differences") or []
@@ -2396,7 +2574,7 @@ def deal_journeys(c):
               highlight=[f"{d['group']} at {d['stage']}" for d in diffs if d["verdict"] == "higher than the rest"],
               y_label="Moved to the next stage (%)",
               subtitle="Stage conversion where a deal type differs clearly from the rest (closed deals in the window)",
-              so_what="Each bar passed the skill's test against the other types at the same stage; the full table is "
+              so_what="Each bar passed a significance test against the other types at the same stage; the full table is "
                       "in conversion_by_type.csv.", position={"sizeX": 6, "sizeY": 7})
         take.append(f"{best['group']} deals convert at {best['stage']} {round(best['conversion'] * 100)}% against "
                     f"{round(best['rest_conversion'] * 100)}% for the rest (n={best['n']}).")
@@ -2562,7 +2740,7 @@ def lead_lifecycle(c):
               title=f"{f_count} lead lifecycle findings to resolve",
               data="data/findings.csv", limit=ACTION_ROWS,
               columns=table_cols(ftbl, ["id", "check", "severity", "subject", "metric", "evidence"]),
-              so_what="Every row cites the source record and threshold from lead_lifecycle.py.",
+              so_what="Every row cites the source record and the threshold it broke.",
               position={"sizeX": 12, "sizeY": 8})
     else:
         c.missing("Lead lifecycle findings table: findings.csv is empty or missing.")
@@ -2748,7 +2926,7 @@ def billing_collections(c):
                   so_what="Focus collections on 61-90 and 91+ invoices with no owner or chase record.",
                   position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("AR ageing breakdown: no ageing buckets in billing_summary.json.")
+        c.missing("AR ageing breakdown: no ageing buckets were worked out.")
 
     dtbl = c.table("dso.csv")
     if dtbl and dtbl["rows"]:
@@ -2805,6 +2983,263 @@ def billing_collections(c):
                   question="Where is revenue leaking between contract, usage and invoice, and how fast is cash collected?")
 
 
+# ---------------------------------------------------------------- renewals
+RENEWAL_BUCKETS = ("Past renewal", "T-30", "T-60", "T-90", "Later")
+NEXT_90 = ("T-30", "T-60", "T-90")
+UPLIFT_FLAGS = ("Over cap", "Below escalator", "Uplift not applied", "Within cap")
+
+
+def month_span(days):
+    """Every month from the first date to the last, as 'YYYY-MM-01', so a month with nothing in it shows as 0."""
+    y, m, out = min(days).year, min(days).month, []
+    while (y, m) <= (max(days).year, max(days).month):
+        out.append(f"{y}-{m:02d}-01")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def plural(n, one, many=None):
+    return f"{n} {one if n == 1 else many or one + 's'}"
+
+
+def renewals(c):
+    s = c.s
+    stake = [r for r in s.get("arr_at_stake") or [] if isinstance(r, dict) and r.get("annual_value") is not None]
+    by_cur = {}
+    for r in stake:
+        by_cur[r.get("currency") or ""] = by_cur.get(r.get("currency") or "", 0) + r["annual_value"]
+    ccy = max(sorted(by_cur), key=lambda k: by_cur[k]) if by_cur else None
+    c.s = dict(s, currency=ccy)
+    c.set_currency()
+    others = sorted(k for k in by_cur if k != ccy)
+    if others:
+        c.top["notes"] = (f"Contracts in {len(by_cur)} currencies ({', '.join(k or 'not stated' for k in sorted(by_cur))}) "
+                          f"are never added: money charts show {ccy or 'the contracts with no currency'} only, counts cover "
+                          f"every contract. The tables and the CSV files have the rest.")
+    inputs = s.get("inputs") or {}
+    buckets = s.get("buckets") or {}
+    cal = c.table("renewal_calendar.csv")
+    open_rows = [r for r in (cal or {}).get("rows", []) if r.get("status") == "open"]
+
+    n90 = sum(buckets.get(b) or 0 for b in NEXT_90) if buckets else None
+    v90 = {}
+    for r in stake:
+        if r.get("bucket") in NEXT_90:
+            v90[r.get("currency") or ""] = v90.get(r.get("currency") or "", 0) + r["annual_value"]
+    known = g(s, "deadlines", "computed")
+    missed = s.get("missed_notice_windows")
+    if missed is not None and not known:
+        missed = None
+    bands = g(s, "health", "bands")       # accounts_scored can count accounts whose band is "not assessed"
+    scored = g(s, "health", "accounts_scored")
+    if bands and scored != 0:
+        scored = sum(n for b, n in bands.items() if b != "not assessed")
+    risk_seen = bool(scored or inputs.get("contacts") or s.get("at_risk"))
+    action = s.get("at_risk_action") if risk_seen else None
+    ret = s.get("retention") or {}
+    quarter = ret.get("latest_quarter") or {}
+    nrr, grr, per = quarter.get("nrr_pct"), quarter.get("grr_pct"), quarter.get("period")
+    no_ret = ("no ARR movements in the run" if not inputs.get("arr_movements") else
+              str(quarter.get("status")) if quarter.get("status") else "no complete quarter in the ARR movements")
+
+    c.kpi("due_90", "Renewals due in 90 days", n90, explains="calendar", missing="no renewal dates", neutral=True,
+          detail=(f"{c.money(v90[ccy])} of annual value" + (f" in {ccy}" if others else "")) if ccy in v90 else None)
+    c.kpi("missed", "Notice deadlines passed", len(missed) if missed is not None else None, delta_good="down",
+          explains="calendar", missing="no notice deadline could be computed",
+          detail=(plural(s["deadlines"]["not_found"], "contract has", "contracts have") + " no notice period on file")
+          if g(s, "deadlines", "not_found") else None)
+    c.kpi("at_risk", "At-risk accounts to act on", len(action) if action is not None else None, delta_good="down",
+          explains="risk", missing="no health signals or contacts in the run")
+    for key, name, v in (("nrr", "Net revenue retention", nrr), ("grr", "Gross revenue retention", grr)):
+        c.kpi(key, name, v, fmt_="0.0%", period=per if v is not None else None, window="quarter", explains="retention",
+              missing=no_ret)
+
+    if stake:
+        rows = [[b, round(sum(r["annual_value"] for r in stake if r["bucket"] == b and (r.get("currency") or "") == ccy), 2)]
+                for b in RENEWAL_BUCKETS if any(r["bucket"] == b for r in stake)]
+        near = [r for r in rows if r[0] in NEXT_90]
+        top = max(near or rows, key=lambda r: r[1])
+        c.add(type="column", id="value-by-bucket", data=c.write("renewal_value.csv", ["bucket", "annual_value"], rows),
+              title=f"{c.money(top[1])} of annual value renews in the {top[0]} window" if top[0] in NEXT_90
+              else f"{c.money(top[1])} of annual value sits in {top[0]}",
+              x="bucket", y="annual_value", format=c.mfmt, sort="none", highlight=[top[0]], x_label="Renewal window",
+              y_label=f"Annual value{c.cur_label}",
+              subtitle="Annual value of open contracts by days to renewal" + (f" ({ccy} contracts)" if others else ""),
+              so_what="Work the nearest window first; T-90 is where a plan still changes the outcome.",
+              position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Value by renewal window: no open contract has both a renewal date and an annual value.")
+
+    dated = []
+    for r in open_rows:
+        left = tables.to_num(r.get("days_to_deadline"))
+        day = tables.to_date(r.get("notice_deadline") or "", False)
+        if left is not None and day and left >= 0:
+            dated.append((day, left, r))
+    dated.sort(key=lambda x: (x[0], x[2].get("account") or ""))
+    if dated:
+        counts = {}
+        for day, _, _ in dated:
+            counts[f"{day.year}-{day.month:02d}-01"] = counts.get(f"{day.year}-{day.month:02d}-01", 0) + 1
+        rows = [[m, counts.get(m, 0)] for m in month_span([d for d, _, _ in dated])]
+        first = dated[0]
+        c.add(type="column", id="deadlines-by-month", data=c.write("notice_deadlines_by_month.csv", ["month", "contracts"], rows),
+              title=f"{plural(len(dated), 'notice deadline')} still ahead, the next on {first[0].isoformat()}",
+              x="month", y="contracts", format="0,0", y_label="Contracts",
+              subtitle="Open contracts by the month their notice deadline falls in",
+              so_what="After the deadline an auto-renewal can't be stopped and a no-renewal contract can lapse: "
+                      "decide before it.", position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Notice deadlines ahead: no open contract has a notice deadline still to come"
+                  + ("." if cal else " (renewal_calendar.csv is not in the folder)."))
+
+    if cal:
+        soon = [r for r in open_rows if tables.to_num(r.get("days_to_renewal")) is not None
+                and (r.get("bucket") in NEXT_90 or r.get("bucket") == "Past renewal")]
+        urgent = {id(r) for r in soon} | {id(r) for _, left, r in dated if left <= 90}
+        order = sorted((r for r in open_rows if id(r) in urgent),
+                       key=lambda r: (r.get("notice_deadline") or "9999", r.get("renewal_date") or "", r.get("account") or ""))
+        cols = [x for x in ("account", "owner", "notice_deadline", "days_to_deadline", "renewal_date", "auto_renew",
+                            "annual_value", "currency", "bucket", "contract_id") if x in cal["columns"]]
+        if order:
+            data = c.write("notice_calendar.csv", cols, [[r.get(x) for x in cols] for r in order])
+            passed = sum((tables.to_num(r.get("days_to_deadline")) or 0) < 0 for r in order)
+            latest = sum("latest possible" in (r.get("deadline_status") or "") for r in order)
+            c.add(type="table", id="notice-calendar", data=data,
+                  title=f"{plural(len(order), 'contract')} with a deadline or a renewal in the next 90 days",
+                  columns=table_cols({"columns": cols}, ["account", "owner", "notice_deadline", "days_to_deadline",
+                                                         "renewal_date", "annual_value", "currency"],
+                                     ("annual_value",), {"days_to_deadline": "Days to deadline"}, "0,0"),
+                  subtitle="Open contracts, earliest notice deadline first; a blank deadline has no notice period or is "
+                           "counted in business days"
+                           + (f"; {plural(latest, 'date is', 'dates are')} the latest possible, earlier if the contract "
+                              "counts business days" if latest else ""), limit=ACTION_ROWS,
+                  so_what=(f"{plural(passed, 'deadline')} already passed (negative days): check whether it renewed itself "
+                           "or needs a new paper." if passed else "Call the owners in this order."),
+                  position={"sizeX": 12, "sizeY": 8})
+    else:
+        c.missing("The notice calendar: renewal_calendar.csv is not in the folder.")
+
+    risk = c.table("at_risk.csv")
+    if risk and risk["rows"]:
+        rows = [[r["account"], v, r.get("reasons"), r.get("owner"), r.get("bucket")] for r in risk["rows"]
+                for v in [tables.to_num(r.get("annual_value"))]
+                if v is not None and (r.get("currency") or "") == (ccy or "") and r.get("tier") != "watch"]
+        merged = {}
+        for r in rows:
+            merged.setdefault(r[0], r)
+        rows = sorted(merged.values(), key=lambda r: (-r[1], r[0]))
+        out_n = len({r["account"] for r in risk["rows"] if r.get("tier") != "watch"}) - len(rows)
+        if rows:
+            c.add(type="hbar", id="at-risk-value", data=c.write("at_risk_value.csv", ["account", "annual_value", "reasons",
+                                                                                     "owner", "bucket"], rows),
+                  title=f"{rows[0][0]} is the largest account at risk: {c.money(rows[0][1])} a year",
+                  x="account", y="annual_value", format=c.mfmt, highlight=[rows[0][0]], limit=10,
+                  y_label=f"Annual value{c.cur_label}",
+                  subtitle="Annual value of the accounts to act on" + left_out(out_n, "another currency or no value"),
+                  so_what=upper1(str(rows[0][2] or "see the at-risk list")) + ".", position={"sizeX": 6, "sizeY": 7})
+        c.add(type="table", id="at-risk-list", data="data/at_risk.csv", limit=ACTION_ROWS,
+              title=f"{plural(len(risk['rows']), 'account')} on the at-risk and watch list",
+              columns=table_cols(risk, ["account", "reasons", "health_score", "renewal_date", "annual_value", "owner", "tier"],
+                                 ("annual_value",), None, "0,0"),
+              so_what="Each reason names the signal behind it; check it with the account owner.",
+              position={"sizeX": 12, "sizeY": 7})
+    elif not risk_seen:
+        c.missing("At-risk accounts: the run had no health signals and no contacts.")
+    elif not risk:
+        c.missing("At-risk accounts: at_risk.csv is not in the folder.")
+
+    up = c.table("uplift.csv")
+    if up and up["rows"]:
+        flags = [(f, sum(r.get("flag") == f for r in up["rows"])) for f in UPLIFT_FLAGS]
+        checked, unknown = sum(n for _, n in flags), len(up["rows"]) - sum(n for _, n in flags)
+        bad = checked - dict(flags)["Within cap"]
+        if checked:
+            c.add(type="hbar", id="uplift-check", data=c.write("uplift_flags.csv", ["flag", "contracts"],
+                                                              [list(x) for x in flags if x[1]]),
+                  title=f"{bad} of {plural(checked, 'planned uplift')} "
+                        + ("needs" if bad == 1 else "need") + " a new price"
+                  if bad else f"All {checked} planned uplifts are within the cap" if checked > 1
+                  else "The one planned uplift is within the cap",
+                  x="flag", y="contracts", format="0,0", sort="none", highlight=[f for f, n in flags[:3] if n] or None,
+                  y_label="Contracts", subtitle="Planned renewal price against the contract's cap and escalator"
+                  + left_out(unknown, "no planned price, or terms that can't be read"),
+                  so_what="Fix an over-cap price before the quote goes out; the other two ask for less than the contract allows.",
+                  position={"sizeX": 6, "sizeY": 7})
+        else:
+            c.missing(f"Uplift against the cap: none of the {len(up['rows'])} open contracts has both a planned renewal "
+                      "price and readable terms.")
+        hits = [r for r in up["rows"] if r.get("flag") in UPLIFT_FLAGS[:3]]
+        if hits:
+            cols = [x for x in ("account", "flag", "uplift_pct", "uplift_cap_pct", "escalator_pct", "annual_value",
+                                "renewal_price", "currency", "over_cap_amount", "allowed_uplift_amount",
+                                "short_of_escalator_amount", "owner", "contract_id") if x in up["columns"]]
+            # a cap the contract doesn't state carries the reason in words: the table shows a blank, uplift.csv the reason
+            blank = ("uplift_cap_pct", "escalator_pct")
+            c.add(type="table", id="uplift-list", data=c.write("uplift_to_fix.csv", cols, [
+                      [("" if x in blank and tables.to_num(r.get(x)) is None else r.get(x)) for x in cols] for r in hits]),
+                  title=f"{plural(len(hits), 'renewal price')} to fix",
+                  columns=table_cols({"columns": cols}, ["account", "flag", "uplift_pct", "uplift_cap_pct", "escalator_pct",
+                                                         "renewal_price", "currency"], ("renewal_price",),
+                                     {"uplift_pct": "Planned uplift (%)", "uplift_cap_pct": "Cap (%)",
+                                      "escalator_pct": "Escalator (%)"}, "0,0"),
+                  so_what="A blank cap or escalator is not in the contract data.", position={"sizeX": 12, "sizeY": 6})
+    else:
+        c.missing("Uplift against the cap: uplift.csv is " + ("empty." if up else "not in the folder."))
+
+    rt = c.table("retention.csv")
+    qs = [(r["period"], tables.to_num(r.get("nrr_pct")), tables.to_num(r.get("grr_pct")))
+          for r in (rt or {}).get("rows", []) if r.get("grain") == "quarter"
+          and (r.get("currency") or "") == (ret.get("currency") or "")]
+    shown = [q for q in qs if q[1] is not None and q[2] is not None]
+    if shown:
+        data = c.write("retention_quarters.csv", ["quarter", "measure", "retention_pct"],
+                       [[q[0], m, v] for q in shown for m, v in (("NRR", q[1]), ("GRR", q[2]))])
+        c.add(type="line", id="retention-trend", data=data, x="quarter", y="retention_pct", series="measure", format="0.0%",
+              title=f"NRR was {shown[-1][1]:.1f}% and GRR {shown[-1][2]:.1f}% in {shown[-1][0]}", y_label="Retention (%)",
+              subtitle="Net and gross revenue retention over one quarter, customers at the quarter's start"
+              + left_out(len(qs) - len(shown), "not assessed"),
+              so_what="These are single quarters, not trailing twelve months: don't set them beside an annual figure.",
+              position={"sizeX": 12, "sizeY": 7})
+    else:
+        c.missing(f"NRR and GRR: {no_ret}.")
+
+    burn = c.table("usage_burn.csv")
+    burn_hits = [r for r in (burn or {}).get("rows", []) if r.get("flag") in ("Used up", "Early renewal", "Slow burn")]
+    if burn_hits:
+        cols = [x for x in ("account", "flag", "consumed_pct", "term_elapsed_pct", "projected_run_out", "renewal_date",
+                            "owner") if x in burn["columns"]]
+        c.add(type="table", id="usage-burn", data=c.write("usage_to_check.csv", cols, [[r.get(x) for x in cols] for r in burn_hits]),
+              title=f"{plural(len(burn_hits), 'usage commitment')} off pace",
+              columns=table_cols({"columns": cols}, cols, (), {"consumed_pct": "Commitment used (%)",
+                                                               "term_elapsed_pct": "Term gone (%)"}),
+              so_what="Fast burn is an early renewal; slow burn is a renewal that may shrink.",
+              position={"sizeX": 12, "sizeY": 5})
+
+    have = {w["id"]: w for w in c.widgets}
+    due = (f"{plural(n90, 'open contract renews', 'open contracts renew')} in the next 90 days" if n90 is not None
+           else "0 contracts have a renewal date")
+    if ccy in v90:
+        due += f", worth {c.money(v90[ccy])} a year" + (f" in {ccy} alone" if others else "")
+    if missed is not None:
+        due += f"; {plural(len(missed), 'notice deadline has', 'notice deadlines have')} already passed"
+    risk_line = (f"{plural(len(action), 'account needs', 'accounts need')} action before renewal"
+                 + (f"; {have['at-risk-value']['title']}" if "at-risk-value" in have else "")) if action is not None else (
+        f"At-risk accounts are not assessed for the {s.get('open') or 0} open contracts: no health signals or contacts")
+    ret_line = (have["retention-trend"]["title"] if shown else
+                f"NRR and GRR are not assessed for the {s.get('open') or 0} open contracts: {no_ret}")
+    take = [x + "." for x in (due, risk_line, ret_line)]
+    c.section("calendar", "What renews and when", take[0], ["value-by-bucket", "deadlines-by-month"])
+    c.section("risk", "What is at risk", (have["uplift-check"]["title"] + "." if "at-risk-value" not in have
+                                          and "uplift-check" in have else take[1]), ["at-risk-value", "uplift-check"])
+    c.section("retention", "What we keep", take[2], ["retention-trend"])
+    if "notice-calendar" in have:
+        c.section("act", "Who to call first", have["notice-calendar"]["title"] + ".", ["notice-calendar"])
+    return c.spec("renewals", "Renewals, notice deadlines and retention", take,
+                  [{"column": "owner", "label": "Owner"}, {"column": "bucket", "label": "Renewal window"}],
+                  question="Which renewals need a decision now, which are at risk, and how much revenue do we keep?")
+
+
 # ---------------------------------------------------------------- onboarding-support
 def onboarding_support(c):
     s = c.s
@@ -2827,7 +3262,12 @@ def onboarding_support(c):
           fmt_="0.0%", missing="no onboarding plans checked", explains="handoff")
     c.kpi("unlinked", "Unlinked support tickets", round(unlinked * 100, 1) if unlinked is not None else None,
           fmt_="0.0%", delta_good="down", missing="no ticket account linkage checked", explains="support")
-    c.kpi("findings", "Delivery & support findings", len(f_list), fmt_="0,0", delta_good="down", explains="act")
+    # no finding in a run where nothing could be checked is not "0 findings"
+    checked = bool(f_list) or not all(str(x.get("status") or "").startswith("not assessed") for x in (prov, onb, hnd, sup))
+    c.kpi("findings", "Delivery & support findings", len(f_list) if checked else None, fmt_="0,0", delta_good="down",
+          missing="no section could be assessed", explains="act")
+    found = (f"{len(f_list)} delivery, handoff and support findings were flagged." if checked else
+             "Delivery, handoff and support are not assessed: 0 of 4 sections had the records they need.")
 
     take = []
     if wwp is not None:
@@ -2898,10 +3338,10 @@ def onboarding_support(c):
         if unlinked is not None and not any("unlinked" in t.lower() for t in take):
             take.append(f"{round(unlinked * 100, 1)}% of support tickets are not linked to an account.")
         else:
-            take.append(f"{len(f_list)} delivery, handoff and support findings were flagged.")
+            take.append(found)
     c.section("handoff", "Provisioning, handoff and onboarding", take[0], ["findings-by-check"])
     c.section("support", "Support SLA and load", take[1], ["support-by-tier", "support-trend"])
-    c.section("act", "Action queue", f"Resolve {len(f_list)} onboarding and support findings.", ["findings-table"])
+    c.section("act", "Action queue", f"Resolve {len(f_list)} onboarding and support findings." if checked else found, ["findings-table"])
     return c.spec("onboarding_support", "Onboarding, handoff and customer support", take[:3],
                   [{"column": "severity", "label": "Severity"}],
                   question="Do closed-won customers get provisioned, onboarded and supported on time?")
@@ -2947,7 +3387,7 @@ def marketing_performance(c):
               so_what="Keep sourced credit separate from influenced touches when setting targets.",
               position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Sourced pipeline breakdown: no by_source totals in marketing_summary.json.")
+        c.missing("Sourced pipeline breakdown: no totals by source were worked out.")
 
     ctbl = c.table("channels.csv")
     if ctbl and ctbl["rows"]:
@@ -3177,7 +3617,7 @@ def complete_audit(c):
               so_what="Unscored areas are omitted here; they are not assessed rather than level 0.",
               position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Maturity by area: no funnel areas were scored in report.json.")
+        c.missing("Maturity by area: no funnel areas were scored.")
 
     if stages:
         st_rows = [[f"{st.get('order')}. {st.get('title')}", st.get("findings") or 0, st.get("areas_scored") or 0]
@@ -3188,13 +3628,13 @@ def complete_audit(c):
               title=f"{top_st[0]} carries the most findings ({top_st[1]})",
               data=data, x="stage", y="findings", format="0,0", sort="none", highlight=[top_st[0]],
               y_label="Failure modes found", subtitle="Failure modes grouped by funnel stage",
-              so_what="Use this to target stage-specific deep-dive skills and executive sponsorship.",
+              so_what="Use this to choose which stage to look at more closely first, and who sponsors it.",
               position={"sizeX": 6, "sizeY": 7})
 
     if findings:
         f_rows = [[fd.get("rank"), fd.get("title"), fd.get("severity"), fd.get("effort"), fd.get("score"),
                    ", ".join(a.get("title", "") for a in (fd.get("areas") or [])),
-                   fd.get("owner") or ""] for fd in findings]
+                   reader_words(fd.get("owner") or "")] for fd in findings]
         data = c.write("audit_findings_ranked.csv",
                        ["rank", "title", "severity", "effort", "score", "area", "owner"], f_rows)
         c.add(type="table", id="findings-ranked",
@@ -3212,7 +3652,7 @@ def complete_audit(c):
             pr = ", ".join(f"#{x['rank']} {x['finding']}" for x in (st.get("prerequisites") or []))
             if st.get("deferred_for_prerequisite"):
                 pr += f" (deferred from {st.get('effort_window', 'earlier')})"
-            rm_rows.append([ph.get("window"), st.get("rank"), st.get("finding"), st.get("owner") or "",
+            rm_rows.append([ph.get("window"), st.get("rank"), st.get("finding"), reader_words(st.get("owner") or ""),
                             pr or "-", ", ".join(st.get("done_when") or [])])
     if rm_rows:
         data = c.write("audit_roadmap.csv", ["window", "rank", "finding", "owner", "prerequisites", "done_when"],
@@ -3238,6 +3678,7 @@ def complete_audit(c):
 BUILDERS = {"pipeline": pipeline, "deal_desk": deal_desk, "territories": territories, "icp": icp, "data_audit": data_audit,
             "call_notes": call_notes, "deal_journeys": deal_journeys,
             "lead_lifecycle": lead_lifecycle, "quota_capacity": quota_capacity,
-            "billing_collections": billing_collections, "onboarding_support": onboarding_support,
+            "billing_collections": billing_collections, "renewals": renewals,
+            "onboarding_support": onboarding_support,
             "marketing_performance": marketing_performance, "win_loss": win_loss,
             "complete_audit": complete_audit}

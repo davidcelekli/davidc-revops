@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fuxstack Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Geththou",
+      "email": "yara.geththou@fuxstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Stiashi",
+      "email": "amos.stiashi@helpdrona.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2c2ec54e309c969a97c94d015849afdeac9110f2f2d033e53a2731477bba7b3d",
+    "document.html": "c62c35541c8d4e4acd718e3613d0ae914d561b4778601a7aa9e3a989ccf20674",
+    "document.pdf": "f5290972c5cc2499446d1d4ab5c2e9dddf888324a714eb4943f74e86a78e4f17"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "116849455552c09e3bc8793a819ed72232d3fefd3fe1e5ae5b39e90dd4ed035d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

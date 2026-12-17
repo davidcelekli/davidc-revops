@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "support_cases_reopened": {
+   "direction": "lower",
+   "label": "support cases reopened",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

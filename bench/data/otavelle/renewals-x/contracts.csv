@@ -1,0 +1,9 @@
+account,contract_id,start,end_date,renewal_date,term_months,auto_renew,notice_days,notice_basis,annual_value,uplift_cap_pct,escalator_pct,renewal_quote,currency,owner,status,documents,renews_contract,product
+Saeridge Ltd,FAM01-order,2024-08-01,2028-07-31,2028-08-01,48,yes,60,calendar,412800,,,,EUR,Hale Breistu,Signed,OF-2024-0123,,Clinic care plan
+Hilex Pty Ltd,FAM02-order1,2023-07-01,2026-06-30,2026-07-01,36,yes,90,calendar,1260720,3,,,SEK,Noor Curkpo,Signed,OF-2023-0213,,Clinic care plan
+Hilex Pty Ltd,FAM02-order2,2025-01-01,2026-12-31,2027-01-01,24,no,,,3288000,,7,3288000,SEK,Dorin Helei,Signed,OF-2025-0223,FAM02-order1,Clinic care plan
+Veirkmere AG,FAM03-order1,2025-03-01,2027-02-28,2027-03-01,24,yes,3 months,calendar,34200,,,,EUR,Ilse Taelsirn,Signed,OF-2025-0313,,Clinic care plan
+Groustael,FAM04-order-A,2024-06-01,2025-05-31,2025-06-01,12,no,,,37800,,,,EUR,Edda Bresssturk,Signed,OF-2024-0413,,Clinic care plan
+Ciaridge,FAM04-order,2025-06-01,2027-05-31,2027-06-01,24,yes,30,calendar,37800,8,,40446,EUR,Edda Bresssturk,Signed,OF-2024-0413,FAM04-order-A,Clinic care plan
+Zylia,FAM05-order1,2025-11-01,2027-10-31,2027-11-01,24,yes,30,calendar,432000,,5,432000,DKK,Zara Quaenwond,Signed,OF-2025-0523,,Clinic care plan
+Zylia,FAM05-order2,2026-11-01,2027-10-31,2027-11-01,12,yes,30,calendar,115200,,,,DKK,Wren Teisqual,Signed,OF-2026-0533,,Retired charger

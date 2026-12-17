@@ -78,10 +78,10 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 
 ## Totals that should foot
 
-- claim seg_total: parts sum to 2.12e+06, total 2.13e+06, rounding allows ±20,000: foots
-- claim ytd_total: parts sum to 7.08e+06, total 7.48e+06, rounding allows ±25,000: **does not foot**
-- table 1, line 19 (Q4 bookings, row Total): parts sum to 2.12e+06, total 2.13e+06, rounding allows ±20,000: foots
-- table 2, line 27 (Bookings, row Total 2026 to date): parts sum to 7.08e+06, total 7.48e+06, rounding allows ±25,000: **does not foot**
+- claim seg_total: parts sum to 2,120,000, total 2,130,000, rounding allows ±20,000: foots
+- claim ytd_total: parts sum to 7,080,000, total 7,480,000, rounding allows ±25,000: **does not foot**
+- table 1, line 19 (Q4 bookings, row Total): parts sum to 2,120,000, total 2,130,000, rounding allows ±20,000: foots
+- table 2, line 27 (Bookings, row Total 2026 to date): parts sum to 7,080,000, total 7,480,000, rounding allows ±25,000: **does not foot**
 
 ## Same metric, different values
 

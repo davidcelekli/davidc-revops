@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SYNT-Q009",
+      "quote_sha256": "7992a1f9288866e234c2bafde7600408add066a0408fe45c3688ff817aef2395",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Ziado",
+          "email": "faro.ziado@shocraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Mael Quaejurk",
+          "email": "mael.quaejurk@synthellor.example"
+        }
+      ],
+      "document_sha256": "ad77fa967a74d5a85e84b8d7fb2c2f45471a64318da31d8a26fb798e6dae46c0",
+      "manifest_sha256": "cf9a6621d9230b61597135519e331327b255de0c696b5eb22c6962d29f70f2ec",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f24ed94a367a467c26dc71e8a8678136504734e8955ef2026399500b80378992"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Ziado",
+      "email": "faro.ziado@shocraft.example",
+      "signature_text": "Faro Ziado",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ad77fa967a74d5a85e84b8d7fb2c2f45471a64318da31d8a26fb798e6dae46c0",
+      "manifest_sha256": "cf9a6621d9230b61597135519e331327b255de0c696b5eb22c6962d29f70f2ec",
+      "prev_hash": "f24ed94a367a467c26dc71e8a8678136504734e8955ef2026399500b80378992",
+      "hash": "88e876698bc4b5b1d1fe33e0919a0819153721e3f29e077d9e18386bb384aa48"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Mael Quaejurk",
+      "email": "mael.quaejurk@synthellor.example",
+      "signature_text": "Mael Quaejurk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ad77fa967a74d5a85e84b8d7fb2c2f45471a64318da31d8a26fb798e6dae46c0",
+      "manifest_sha256": "cf9a6621d9230b61597135519e331327b255de0c696b5eb22c6962d29f70f2ec",
+      "prev_hash": "88e876698bc4b5b1d1fe33e0919a0819153721e3f29e077d9e18386bb384aa48",
+      "hash": "c0858f8e7378109c2f0d214b35ac863a91ab129e4013087881640ce6a7dbd516"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ad77fa967a74d5a85e84b8d7fb2c2f45471a64318da31d8a26fb798e6dae46c0",
+      "manifest_sha256": "cf9a6621d9230b61597135519e331327b255de0c696b5eb22c6962d29f70f2ec",
+      "prev_hash": "c0858f8e7378109c2f0d214b35ac863a91ab129e4013087881640ce6a7dbd516",
+      "hash": "1ffb8b8b181f1041a7ad884d5f17ffcf819223efa90b8f8ca7530c101c7f0a7f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1a90a11c57f56288a34a6e8c7f054246729146ddbe72f44d9187166e1923273a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ad77fa967a74d5a85e84b8d7fb2c2f45471a64318da31d8a26fb798e6dae46c0",
+      "manifest_sha256": "cf9a6621d9230b61597135519e331327b255de0c696b5eb22c6962d29f70f2ec",
+      "prev_hash": "1ffb8b8b181f1041a7ad884d5f17ffcf819223efa90b8f8ca7530c101c7f0a7f",
+      "hash": "d0cf7838a933b82c3236450aec58294ad8d85098c361c4b08cfd6c04457cbe8b"
+    }
+  ]
+}

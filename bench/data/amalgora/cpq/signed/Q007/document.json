@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grossvale",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ines Lorirk",
+      "email": "ines.lorirk@grossvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Pange",
+      "email": "keld.pange@amalgora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "62f9051c7d80f9e85160c2b472f974e1668863edc5093fef4df0515d4be2074a",
+    "document.html": "a0c5eb8790452c315e40a1b5ba40ee6286c88fd1e32a113b8b6dd7ad4e8377ce",
+    "document.pdf": "2e864a2d2a5af4bc595d14f6736fb7a18fab4bb637614b37ab405b1c434bc466"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "76d9380e9740fb3daf445e22ce8df3c51bf1bef470a2cd7adf11f1e6d61f0545",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

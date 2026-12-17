@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TOKE-Q001",
+      "quote_sha256": "ed10f1fd9be3ec5ad1f1d12fa4763b9fa33b0c2bce007fc602c5c0a377ce17f9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Téo Southdrass",
+          "email": "teo.southdrass@weivmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hale Doulttria",
+          "email": "hale.doulttria@tokenwharf.example"
+        }
+      ],
+      "document_sha256": "22fce726622efa0527b204b78c636185428f09d3cadc972c5d4697eb48808041",
+      "manifest_sha256": "da99859daa3d933d0840f38743918c1ae41c4d94b8028bf44372bf80e9458a82",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6f80bf8170253733ed783977202e63c0b4f0a254985e303f1c445dd751d6c992"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Téo Southdrass",
+      "email": "teo.southdrass@weivmere.example",
+      "signature_text": "Téo Southdrass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "22fce726622efa0527b204b78c636185428f09d3cadc972c5d4697eb48808041",
+      "manifest_sha256": "da99859daa3d933d0840f38743918c1ae41c4d94b8028bf44372bf80e9458a82",
+      "prev_hash": "6f80bf8170253733ed783977202e63c0b4f0a254985e303f1c445dd751d6c992",
+      "hash": "218cba3c3e871cf9a84bb9f1679b074c6094fbcff15f0977f6bb58cb24527df4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hale Doulttria",
+      "email": "hale.doulttria@tokenwharf.example",
+      "signature_text": "Hale Doulttria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "22fce726622efa0527b204b78c636185428f09d3cadc972c5d4697eb48808041",
+      "manifest_sha256": "da99859daa3d933d0840f38743918c1ae41c4d94b8028bf44372bf80e9458a82",
+      "prev_hash": "218cba3c3e871cf9a84bb9f1679b074c6094fbcff15f0977f6bb58cb24527df4",
+      "hash": "b59499ae0306c1b0383f6fcd16c58e1141097deb8b53c3d7002c6202aa7fa5f0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "22fce726622efa0527b204b78c636185428f09d3cadc972c5d4697eb48808041",
+      "manifest_sha256": "da99859daa3d933d0840f38743918c1ae41c4d94b8028bf44372bf80e9458a82",
+      "prev_hash": "b59499ae0306c1b0383f6fcd16c58e1141097deb8b53c3d7002c6202aa7fa5f0",
+      "hash": "8cec266b71e94aca7dc92644dfb8314bc01e728d60f3fdd24897da28531cd747"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "80dd3d5df2600bad8d36a49f9b66c4b1f490e6364edb7c9733af0787f0048083",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "22fce726622efa0527b204b78c636185428f09d3cadc972c5d4697eb48808041",
+      "manifest_sha256": "da99859daa3d933d0840f38743918c1ae41c4d94b8028bf44372bf80e9458a82",
+      "prev_hash": "8cec266b71e94aca7dc92644dfb8314bc01e728d60f3fdd24897da28531cd747",
+      "hash": "ad634d53689a3a456e89341fb6f6016a59e16afbb79229198b43eea3c7b43c31"
+    }
+  ]
+}

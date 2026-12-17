@@ -1,0 +1,358 @@
+{
+  "account": "Stamridge Pty Ltd",
+  "account_id": "A00018",
+  "arr": [
+    {
+      "arr": 12960,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 21600,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 34560,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        12960,
+        21600,
+        34560
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-20",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM03/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2024-0319",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 12960,
+          "end": "2025-01-31",
+          "fee": 12960,
+          "label": "Year 1",
+          "months": 12,
+          "price": 864,
+          "qty": 15,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 21600,
+          "end": "2026-01-31",
+          "fee": 21600,
+          "label": "Year 2",
+          "months": 12,
+          "price": 864,
+          "qty": 25,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 34560,
+          "end": "2027-01-31",
+          "fee": 34560,
+          "label": "Year 3",
+          "months": 12,
+          "price": 864,
+          "qty": 40,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Growth edition",
+      "quote_total": 71193,
+      "recurring": 69120,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Cass Wexshund",
+        "Mael Preixthum"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 350
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 69120,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Fempi",
+          "what": "party"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Zev Pilgaess",
+        "Zuri Drukix"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 3240,
+        "date": "2024-02-01",
+        "due": "2024-03-17",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 3240,
+        "date": "2024-05-01",
+        "due": "2024-06-15",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 3240,
+        "date": "2024-08-01",
+        "due": "2024-09-15",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 3240,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 8640,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 8640,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 8640,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 8640,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "moved_on": 20120,
+  "n": 3,
+  "new_party": "Fempi",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Business Continuity": "Section 8",
+    "Definitions and Interpretation": "Section 1",
+    "Events Beyond Control": "Section 11",
+    "Export Control": "Section 10",
+    "Fees": "Section 2",
+    "Indemnification": "Section 12",
+    "Liability": "Section 13",
+    "Non-Disclosure": "Section 9",
+    "Prevention of Bribery": "Section 7",
+    "Restrictions on Use": "Section 6",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 12960,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Growth edition",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 21600,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Growth edition",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 34560,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Growth edition",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "novation"
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grerloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Cifae",
+      "email": "jory.cifae@grerloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rhea Gissprialt",
+      "email": "rhea.gissprialt@shiftaloe.example",
+      "title": "Facility Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e769f172b7375672f625fc5f4954e58f43a5d832b2afc50c279d7b83fabad02c",
+    "document.html": "91d8d2ade69810278697de80c265293f76b47c0ecf56c50edd72d8f14f4b0c35",
+    "document.pdf": "0b710b8eb0790dead9bfbbe8c25e10d364e76e36094d1e5e81454c8e1087b988"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ae848c24e500ed934fa78be0055d283a7571888c0e68df974690030959ea5554",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

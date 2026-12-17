@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Haerstack GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 27,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Haerstack GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40247",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Wyn Wondrusk",
+  "billing_email": "ap@haerstack.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Hotelvyn",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-HOTE-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Haerstack GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Hotelvyn",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wyn Wondrusk",
+   "email": "wyn.wondrusk@haerstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Soren Cymkys",
+   "email": "soren.cymkys@hotelvyn.example",
+   "title": "Hotel Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "HTL-INN-EDITI"
+    },
+    {
+     "quantity": "33",
+     "sku": "HTL-ROOM-LICEN"
+    },
+    {
+     "quantity": "33",
+     "starts_on": "2028-05-31",
+     "sku": "HTL-ROOM-LICEN"
+    },
+    {
+     "quantity": "2",
+     "sku": "HTL-FRONT-DESK-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "HTL-INN-EDITI"
+    },
+    {
+     "quantity": "66",
+     "sku": "HTL-ROOM-LICEN"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "HTL-INN-EDITI"
+    },
+    {
+     "quantity": "66",
+     "sku": "HTL-ROOM-LICEN"
+    }
+   ]
+  }
+ ]
+}

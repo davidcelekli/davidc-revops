@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Every contract year begins with a fresh allowance and a clean slate.",
+      "value": false
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Usage above plan is billed at EUR 2,10 / seat.",
+      "value": "2.10"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The Buyer is in default if an invoice is still open when more than 45 days have gone by since the date it bears; until then no reminder will be sent.",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Date Signed: 26 March 2025",
+      "value": "2025-03-26"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "EUR 497.280,00 is what the Client will have paid by the time the term is complete, if all invoices under this order are settled and nothing further is ordered.",
+      "value": "497280.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: 1 April 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Every contract year begins with a fresh allowance and a clean slate.",
+      "value": true
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Usage above plan is billed at EUR 2,10 / seat.",
+      "value": "3.10"
+    },
+    {
+      "field": "overage_rate",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Usage above plan is billed at EUR 9,10 / seat.",
+      "value": "2.10"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

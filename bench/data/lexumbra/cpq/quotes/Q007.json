@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "54 Example Road",
+    "billing_contact": "Amos Prondmu",
+    "billing_email": "ap@jiavford.example",
+    "company_number": "CN-74030",
+    "name": "Jiavford GmbH",
+    "phone": "555-0187",
+    "po_number": "PO-2606",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-452119"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "LXM-REVIE-RETAI"
+    },
+    {
+      "quantity": "33",
+      "sku": "LXM-REVIE-DAY"
+    }
+  ],
+  "name": "Order form: Jiavford GmbH",
+  "signatories": [
+    {
+      "email": "amos.prondmu@jiavford.example",
+      "name": "Amos Prondmu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.quimquyn@lexumbra.example",
+      "name": "Ulla Quimquyn",
+      "role": "provider",
+      "title": "Client Partner"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Jiavford GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LEXU-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Lexumbra Inc.",
+    "seller_name": "Lexumbra",
+    "use_case": "Automation for Jiavford GmbH"
+  }
+}

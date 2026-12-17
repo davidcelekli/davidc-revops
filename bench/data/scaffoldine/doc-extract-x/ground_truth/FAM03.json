@@ -1,0 +1,466 @@
+{
+  "account": "Lanport",
+  "account_id": "A00050",
+  "arr": [
+    {
+      "arr": 107100,
+      "date": "2025-08-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        107100
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-09",
+      "discount": 0,
+      "distractors": [],
+      "end": null,
+      "escalator": null,
+      "evergreen": true,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 90,
+      "number": "OF-2025-0314",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 107100,
+          "end": null,
+          "fee": 357000,
+          "label": "Period 1",
+          "months": 40,
+          "price": 1020,
+          "qty": 105,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Project plan",
+      "quote_total": 107100,
+      "recurring": 107100,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "co40",
+      "signers": [
+        "Dace Sisjae",
+        "Moss Jeisstro"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-01-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 107100,
+      "tcv_stated": "no",
+      "term": null,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2028-11-30",
+      "escalator": null,
+      "evergreen": true,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 40
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 8925,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2025-10-01",
+        "due": "2025-12-30",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-01-01",
+        "due": "2026-04-01",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-04-01",
+        "due": "2027-06-30",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-07-01",
+        "due": "2027-09-29",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-10-01",
+        "due": "2027-12-30",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-11-01",
+        "due": "2028-01-30",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2027-12-01",
+        "due": "2028-02-29",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-01-01",
+        "due": "2028-03-31",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-02-01",
+        "due": "2028-05-01",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-03-01",
+        "due": "2028-05-30",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-04-01",
+        "due": "2028-06-30",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-05-01",
+        "due": "2028-07-30",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-06-01",
+        "due": "2028-08-30",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-07-01",
+        "due": "2028-09-29",
+        "end": "2028-06-30",
+        "start": "2028-06-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-08-01",
+        "due": "2028-10-30",
+        "end": "2028-07-31",
+        "start": "2028-07-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-09-01",
+        "due": "2028-11-30",
+        "end": "2028-08-31",
+        "start": "2028-08-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-10-01",
+        "due": "2028-12-30",
+        "end": "2028-09-30",
+        "start": "2028-09-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-11-01",
+        "due": "2029-01-30",
+        "end": "2028-10-31",
+        "start": "2028-10-01"
+      },
+      {
+        "amount": 8925,
+        "date": "2028-12-01",
+        "due": "2029-03-01",
+        "end": "2028-11-30",
+        "start": "2028-11-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Jombase Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 6",
+    "Audit Rights": "Section 7",
+    "Billing and Payment": "Section 4",
+    "Definitions": "Section 1",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 8",
+    "Intellectual Property": "Section 12",
+    "Law and Jurisdiction": "Section 9",
+    "Limitation of Liability": "Section 13",
+    "Maintenance and Support Services": "Section 16",
+    "Maintenance of Insurance": "Section 11",
+    "Severability": "Section 14",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 15",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 107100,
+      "doc": "order1",
+      "end": "2028-11-30",
+      "line": "Project plan",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "evergreen"
+}

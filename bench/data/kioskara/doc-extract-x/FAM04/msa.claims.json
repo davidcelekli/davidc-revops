@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Briagrove GmbH",
+      "value": "Briagrove GmbH"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: 12 January 2025",
+      "value": "2025-01-12"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Customer: Briagrove GmbH",
+      "value": "Briagrove GmbH Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Effective Date: 12 January 2025",
+      "value": "2025-02-12"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Effective Date: 12 January 2025",
+      "value": "2025-01-12"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 19 January 2025",
+      "value": "2025-01-12"
+    }
+  ]
+}

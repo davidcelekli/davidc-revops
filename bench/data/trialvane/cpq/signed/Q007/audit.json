@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRIA-Q007",
+      "quote_sha256": "989bffb39108fc1e6f845c311c44477cbc692b50329147935467b4fbef020baf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Zultvux",
+          "email": "hale.zultvux@bruvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vero Cyltnurn",
+          "email": "vero.cyltnurn@trialvane.example"
+        }
+      ],
+      "document_sha256": "da358eee7fa87673a715fa3fd07f8f2aada825825e455f0afcd92e1f98360b32",
+      "manifest_sha256": "f6297f4c1310f8f5acab3b8d0695b993789b2d497cb12a89186eb05e4ee19d92",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "414903f25c84b464c84f93a2715cf645bf5aef9b93ca53cdba5b918c18e60511"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Zultvux",
+      "email": "hale.zultvux@bruvale.example",
+      "signature_text": "Hale Zultvux",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "da358eee7fa87673a715fa3fd07f8f2aada825825e455f0afcd92e1f98360b32",
+      "manifest_sha256": "f6297f4c1310f8f5acab3b8d0695b993789b2d497cb12a89186eb05e4ee19d92",
+      "prev_hash": "414903f25c84b464c84f93a2715cf645bf5aef9b93ca53cdba5b918c18e60511",
+      "hash": "403053eb3d576d536ea83f16a164c5809b2e897eb235220efb04d585ee4703b5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vero Cyltnurn",
+      "email": "vero.cyltnurn@trialvane.example",
+      "signature_text": "Vero Cyltnurn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "da358eee7fa87673a715fa3fd07f8f2aada825825e455f0afcd92e1f98360b32",
+      "manifest_sha256": "f6297f4c1310f8f5acab3b8d0695b993789b2d497cb12a89186eb05e4ee19d92",
+      "prev_hash": "403053eb3d576d536ea83f16a164c5809b2e897eb235220efb04d585ee4703b5",
+      "hash": "6c507e4139cccb8d65ee9b1d3829ea6a0a3cd49ccfa67231a96791b296a21f85"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "da358eee7fa87673a715fa3fd07f8f2aada825825e455f0afcd92e1f98360b32",
+      "manifest_sha256": "f6297f4c1310f8f5acab3b8d0695b993789b2d497cb12a89186eb05e4ee19d92",
+      "prev_hash": "6c507e4139cccb8d65ee9b1d3829ea6a0a3cd49ccfa67231a96791b296a21f85",
+      "hash": "62700d5ba1d9dd4555fab62fb31007c8a1748b4333c47db49f36a862969629b8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a36d20ab4285f9e567cb45e924df6d59b134a4e747bf39ad619cd5c522f2dc82",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "da358eee7fa87673a715fa3fd07f8f2aada825825e455f0afcd92e1f98360b32",
+      "manifest_sha256": "f6297f4c1310f8f5acab3b8d0695b993789b2d497cb12a89186eb05e4ee19d92",
+      "prev_hash": "62700d5ba1d9dd4555fab62fb31007c8a1748b4333c47db49f36a862969629b8",
+      "hash": "a879c8e6ab367474b67423fac97c95156d67c4c543f90109ca7421ec932175c7"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HOTE-Q008",
+      "quote_sha256": "e6183b7a8484f69fd82ad6e19b3597ea1a498755315cc954bd5aae3fd0993e27",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Brombreil",
+          "email": "fenn.brombreil@riandworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Sheissgou",
+          "email": "rafe.sheissgou@hotelvyn.example"
+        }
+      ],
+      "document_sha256": "d83cb2c54659b92dfb33a93a98c5edb219ce2179655a5add2a66948229848f81",
+      "manifest_sha256": "f63cc67205f2efea7209cb0e5c097c4c633d8c4573013bfa64d636dd0e833bd6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ebdbd694aca962e68b4a0ee61dd7e0d8c348dcbde860deeb2537b58545d7de7a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Brombreil",
+      "email": "fenn.brombreil@riandworks.example",
+      "signature_text": "Fenn Brombreil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d83cb2c54659b92dfb33a93a98c5edb219ce2179655a5add2a66948229848f81",
+      "manifest_sha256": "f63cc67205f2efea7209cb0e5c097c4c633d8c4573013bfa64d636dd0e833bd6",
+      "prev_hash": "ebdbd694aca962e68b4a0ee61dd7e0d8c348dcbde860deeb2537b58545d7de7a",
+      "hash": "25b0c99946b4c615aa101796ef121145d6389a17cad8352fbdd6b2c421e81c61"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Sheissgou",
+      "email": "rafe.sheissgou@hotelvyn.example",
+      "signature_text": "Rafe Sheissgou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d83cb2c54659b92dfb33a93a98c5edb219ce2179655a5add2a66948229848f81",
+      "manifest_sha256": "f63cc67205f2efea7209cb0e5c097c4c633d8c4573013bfa64d636dd0e833bd6",
+      "prev_hash": "25b0c99946b4c615aa101796ef121145d6389a17cad8352fbdd6b2c421e81c61",
+      "hash": "b220de3faeb15b64e28e62828f7e250f96fd6181b011d5aab6dc963dbcf6323e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d83cb2c54659b92dfb33a93a98c5edb219ce2179655a5add2a66948229848f81",
+      "manifest_sha256": "f63cc67205f2efea7209cb0e5c097c4c633d8c4573013bfa64d636dd0e833bd6",
+      "prev_hash": "b220de3faeb15b64e28e62828f7e250f96fd6181b011d5aab6dc963dbcf6323e",
+      "hash": "418ed10f02e2a4faf3e0e5d2b8451df8c401794f6f676a1e73da8e0f497aa3a7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9d2c25d3444830dcfe9e683d4b9f7923fc67e9dd0c662792edcf08751e5debfa",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d83cb2c54659b92dfb33a93a98c5edb219ce2179655a5add2a66948229848f81",
+      "manifest_sha256": "f63cc67205f2efea7209cb0e5c097c4c633d8c4573013bfa64d636dd0e833bd6",
+      "prev_hash": "418ed10f02e2a4faf3e0e5d2b8451df8c401794f6f676a1e73da8e0f497aa3a7",
+      "hash": "c39f8182234e4fcbad380696998277a3c7c10c4e635b81f09b87eba7e77cd924"
+    }
+  ]
+}

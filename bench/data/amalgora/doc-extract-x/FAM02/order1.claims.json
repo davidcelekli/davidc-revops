@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 2,
+      "quote": "Total Contract Value: GBP 36,480.00",
+      "value": "36480.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 2,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 November 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 October 2027.",
+      "value": "2024-11-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: 15 October 2024",
+      "value": "2024-10-15"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 2,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 2,
+      "quote": "The Authority requires the Services for 36 months.",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 2,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 November 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 October 2027.",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "Total Contract Value: GBP 36,480.00",
+      "value": "40128.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 November 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 October 2027.",
+      "value": "2024-12-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 30 days after the date thereof.",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Total Contract Value: GBP 43,480.00",
+      "value": "36480.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 2,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

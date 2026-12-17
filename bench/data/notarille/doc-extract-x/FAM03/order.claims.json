@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 6,
+      "quote": "No quarter is served before it has been invoiced.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Dornwell SA",
+      "value": "Dornwell SA"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 6,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Expiry Date: 28 February 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 6,
+      "quote": "Total Contract Value: EUR 36,480.00",
+      "value": "36480.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 6,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "No quarter is served before it has been invoiced.",
+      "value": "m in o"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Client: Dornwell SA",
+      "value": "Dornwell SA Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 6,
+      "quote": "Due date: invoice date plus 37 days.",
+      "value": "Net 30"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is January 31, 2028, which makes 48 months in all.",
+      "value": 48
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Nialford",
+      "value": "Nialford"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is January 31, 2028, which makes 48 months in all.",
+      "value": "2028-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is January 31, 2028, which makes 48 months in all.",
+      "value": 60
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Nialford",
+      "value": "Nialford Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is January 38, 2028, which makes 48 months in all.",
+      "value": 48
+    }
+  ]
+}

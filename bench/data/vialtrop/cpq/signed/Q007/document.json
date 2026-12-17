@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pialgrove GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Loltquei",
+      "email": "dov.loltquei@pialgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Cypraeth",
+      "email": "zev.cypraeth@vialtrop.example",
+      "title": "Managing Director"
+    }
+  ],
+  "files": {
+    "document.md": "3fb11741b0643728f2daae1c228fc6440de2f6ac25b43a75afb57485fc1e6a80",
+    "document.html": "619131266425bb37f391887e27d0e181606725875dd54f3fbf9c16c9763ba9a7",
+    "document.pdf": "8909b52827509c279e4383bf384a303cdef4fdfb7e4470b30e896852dfab38f4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d5d870578868644857edda857237963b39a50235eb5fcaf8d55df406322b6289",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

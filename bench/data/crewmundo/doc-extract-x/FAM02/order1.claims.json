@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Fee Each Year: £10,260.00",
+      "value": "10260.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Dythpoint",
+      "value": "Dythpoint"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on 1 September 2022 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 36 months so as to expire on 31 August 2025.",
+      "value": "2025-08-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: 9 August 2022",
+      "value": "2022-08-09"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: £33,380.00",
+      "value": "33380.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Fee Each Year: £10,260.00",
+      "value": "11286.00"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Fee Each Year: £17,260.00",
+      "value": "10260.00"
+    }
+  ]
+}

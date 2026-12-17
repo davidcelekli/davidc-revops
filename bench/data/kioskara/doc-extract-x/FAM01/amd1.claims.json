@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Authority requires the Services for 48 months.",
+      "value": 48
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Thiarkford Oy",
+      "value": "Thiarkford Oy"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 March 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 29 February 2028.",
+      "value": "2028-02-29"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 9 percent for the same scope of Services.",
+      "value": 9
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "The Authority requires the Services for 48 months.",
+      "value": 60
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Thiarkford Oy",
+      "value": "Thiarkford Oy Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 9 percent for the same scope of Services.",
+      "value": 9
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "The Authority requires the Services for 55 months.",
+      "value": 48
+    }
+  ]
+}

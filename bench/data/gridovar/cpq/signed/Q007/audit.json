@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRID-Q007",
+      "quote_sha256": "afd1e1a26b8b98b79cf8a81e7939d120809177382e0b4412eeb32566f4258a9b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Grumpri",
+          "email": "ulla.grumpri@rethwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Juno Rivou",
+          "email": "juno.rivou@gridovar.example"
+        }
+      ],
+      "document_sha256": "bd5dc5b864afd196c79f78c11cb2e179d59af0b610deea9b554f185940502fe1",
+      "manifest_sha256": "68dda0b60a328f3555681daf0fda7b93fc232a1b65f6c4c38d4afe065662b414",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d1dc6dd465054c48611a82d4335906458089a02f65025d5752d3e4e4839a6b9b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Grumpri",
+      "email": "ulla.grumpri@rethwell.example",
+      "signature_text": "Ulla Grumpri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bd5dc5b864afd196c79f78c11cb2e179d59af0b610deea9b554f185940502fe1",
+      "manifest_sha256": "68dda0b60a328f3555681daf0fda7b93fc232a1b65f6c4c38d4afe065662b414",
+      "prev_hash": "d1dc6dd465054c48611a82d4335906458089a02f65025d5752d3e4e4839a6b9b",
+      "hash": "75d6328b94e947a20754d50e6567b68282bd50a5e96816af2be15f379d46b15e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Juno Rivou",
+      "email": "juno.rivou@gridovar.example",
+      "signature_text": "Juno Rivou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bd5dc5b864afd196c79f78c11cb2e179d59af0b610deea9b554f185940502fe1",
+      "manifest_sha256": "68dda0b60a328f3555681daf0fda7b93fc232a1b65f6c4c38d4afe065662b414",
+      "prev_hash": "75d6328b94e947a20754d50e6567b68282bd50a5e96816af2be15f379d46b15e",
+      "hash": "d0721c0680b76bfc73b227570a7d56906ab142e3b7e09debc1deabd73288e960"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bd5dc5b864afd196c79f78c11cb2e179d59af0b610deea9b554f185940502fe1",
+      "manifest_sha256": "68dda0b60a328f3555681daf0fda7b93fc232a1b65f6c4c38d4afe065662b414",
+      "prev_hash": "d0721c0680b76bfc73b227570a7d56906ab142e3b7e09debc1deabd73288e960",
+      "hash": "99f9c6eaba6f05fe75dd8eef9eaf0faa36cfd99230ac23682b087c5b74c37edb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "15457bdc34acdaa624ee6bdc6d1eb29bb5cb5ee093cb839ad1e149c5fb91d6e8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bd5dc5b864afd196c79f78c11cb2e179d59af0b610deea9b554f185940502fe1",
+      "manifest_sha256": "68dda0b60a328f3555681daf0fda7b93fc232a1b65f6c4c38d4afe065662b414",
+      "prev_hash": "99f9c6eaba6f05fe75dd8eef9eaf0faa36cfd99230ac23682b087c5b74c37edb",
+      "hash": "113f394cf503d16dec71e5065ff11449882ef2d08c174fc26d03c03392253a3d"
+    }
+  ]
+}

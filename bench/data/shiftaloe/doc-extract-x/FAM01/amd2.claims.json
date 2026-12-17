@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Ramou GmbH",
+      "value": "Ramou GmbH"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: March 1, 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer Name: Ramou GmbH",
+      "value": "Ramou GmbH Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Amendment Effective Date: March 1, 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: March 8, 2025",
+      "value": "2025-03-01"
+    }
+  ]
+}

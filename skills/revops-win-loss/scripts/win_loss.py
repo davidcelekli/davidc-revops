@@ -35,7 +35,9 @@ import revops_labels as rl  # noqa: E402
 
 # ---------------------------------------------------------------- config
 
+DETAIL_LINE_USD = 25000      # [company: GitLab requires written detail on losses above $25,000]
 DEFAULTS = {
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     # --- the win-rate definition: revops-pipeline-health-forecast's defaults, kept identical on purpose
     "fiscal_year_start_month": 1,
     "history_quarters": 4,            # [pack default, shared with revops-pipeline-health-forecast] the window
@@ -52,7 +54,7 @@ DEFAULTS = {
     "catch_all_flag": 0.20,           # [pack default] blank + catch-all share of losses
     "outcome_flag": 0.25,             # [pack default] outcome reasons as a share of recorded reasons (Clozd saw 44%)
     "concentration_flag": 0.70,       # [pack default] the two largest reasons' share of recorded reasons
-    "detail_required_above": 25000,   # [company: GitLab requires written detail on losses above $25,000]
+    "detail_required_above": None,    # None = DETAIL_LINE_USD on US dollar data, no line in another currency
     "detail_missing_flag": 0.20,      # [pack default] share of large losses with no detail
     "stage_fit": {"Price": "Proposal", "Terms and procurement": "Negotiation"},   # [pack default] earliest stage
     "stage_mismatch_flag": 0.10,      # [pack default] share of stage-checkable losses whose reason doesn't fit
@@ -78,6 +80,9 @@ DEFAULTS = {
     "battlecard_recent_quarters": 2,  # [wiki: compare battlecards with competitors on deals in the last two quarters]
     "battlecard_drop_points": 0.10,   # [pack default] fall in win rate (recent vs earlier quarters), and p < alpha
     "battlecard_min_deals": 5,        # [pack default] deals with a competitor before a missing card is a finding
+    # --- enablement content use
+    "enablement_people": [],          # names or emails whose opens never count (enablement staff not in the reps file)
+    "tenure_bands_months": [3, 12],   # [pack default] new hires apart: under 3 months, 3 to 12, 12 or more
     # --- interviews
     "interview_min": 25,              # [vendor: Clozd, 25-30 interviews per segment show the pattern]
     "truth_rate_flag": 0.50,          # [pack default] buyer-confirmed share under this is a finding
@@ -111,6 +116,8 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)}"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     for k in FRACTIONS:
         v = cfg[k]
         if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 < v < 1:
@@ -126,12 +133,20 @@ def check_config(cfg):
     if cfg["win_rate_basis"] not in ("narrow", "broad"):
         return "win_rate_basis must be 'narrow' or 'broad'"
     for k in ("competitor_fill_ratio", "detail_required_above"):
+        if k == "detail_required_above" and cfg[k] is None:
+            continue
         if not isinstance(cfg[k], (int, float)) or isinstance(cfg[k], bool) or cfg[k] <= 0:
             return f"{k} must be a positive number"
     for k in ("lost_stage_words", "excluded_stage_words", "unqualified_stage_words", "stage_order",
               "outcome_categories", "catch_all_categories", "no_competitor_words", "unnamed_competitor_words"):
         if not isinstance(cfg[k], list) or not all(isinstance(x, str) for x in cfg[k]):
             return f"{k} must be a list of text"
+    if not isinstance(cfg["enablement_people"], list) or not all(isinstance(x, str) for x in cfg["enablement_people"]):
+        return "enablement_people must be a list of text"
+    b = cfg["tenure_bands_months"]
+    if not isinstance(b, list) or not b or not all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in b) \
+            or b != sorted(set(b)):
+        return "tenure_bands_months must be a rising list of whole months"
     for k in ("stage_fit", "reason_map"):
         if not isinstance(cfg[k], dict) or not all(isinstance(a, str) and isinstance(b, str) and b.strip()
                                                     for a, b in cfg[k].items()):
@@ -195,11 +210,33 @@ ALIASES = {
         "owner": ["owner", "card_owner", "maintainer"],
         "next_review": ["next_review", "review_date", "next_review_date", "review_by"],
     },
+    "content": {
+        "content": ["content_id", "page_id", "asset_id", "content", "page", "id"],
+        "title": ["title", "content_title", "page_title", "name"],
+        "type": ["type", "content_type", "kind", "category"],
+        "competitor": ["competitor", "competitor_name"],
+        "owner": ["owner", "content_owner", "maintainer", "author"],
+        "status": ["status", "state"],
+        "published": ["published", "published_date", "created", "created_date"],
+    },
+    "content_opens": {
+        "content": ["content_id", "page_id", "asset_id", "content", "page"],
+        "person": ["person", "user", "rep", "opened_by", "viewer", "email", "name"],
+        "date": ["date", "opened_at", "open_date", "viewed_at", "timestamp"],
+        "deal": ["opportunity_id", "opp_id", "deal_id", "opportunity"],
+    },
+    "reps": {
+        "person": ["person", "rep", "name", "email", "user", "owner"],
+        "role": ["role", "title", "team", "function"],
+        "start": ["start_date", "start", "hire_date", "hired"],
+        "end": ["end_date", "end", "left", "leave_date", "termination_date"],
+    },
 }
 LABELS = {}
 NAMES = rl.Names({})
 REQUIRED = {"opportunities": ("id", "close_date"), "stage_history": ("id", "stage", "entered"),
-            "interviews": ("id",), "battlecards": ("competitor",)}
+            "interviews": ("id",), "battlecards": ("competitor",), "content": ("content",),
+            "content_opens": ("content", "person", "date"), "reps": ("person",)}
 
 
 ROW_KEYS = ('id', 'competitor', 'account')   # the field that orders a file's rows: the first one filled in
@@ -270,21 +307,191 @@ def read_table(path, kind):
 
 # ----- dates and amounts: revops-pipeline-health-forecast's parsers, so both skills read a file the same way
 
-NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})"
+                          r"(?:(?:,\s*|[T ]\s*)\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:[ap]\.?m\.?)?)?$", re.I)   # with or without a time
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y",
                 "%d-%b-%y", "%Y/%m/%d")
 
 
-def detect_date_order(values):
-    """(day_first, mixed) for dates like 03/04/2026: day-first if any first part is over 12 and no second part is."""
-    day_ev = month_ev = False
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
     for v in values:
-        mm = NUMERIC_DATE.match(str(v).strip())
-        if mm:
-            a, b = int(mm.group(1)), int(mm.group(2))
-            day_ev |= a > 12
-            month_ev |= b > 12
-    return (day_ev and not month_ev), (day_ev and month_ev)
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
+
+
+def day_first_for(values):
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
+    for v in values:
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def file_order(values, name, notes):
+    """day_first_for, telling the reader (once) when the file's order is in doubt."""
+    values = list(values)
+    note, order = order_note(values), day_first_for(values)
+    note = f"{name}: {note}" if note and name else note
+    if note and note not in notes:
+        notes.append(note)
+    return order
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
+
+
+def detect_date_order(values):
+    """(day_first, mixed) for the file; day_first is None when it is genuinely mixed."""
+    order = day_first_for(values)
+    return order, order is None
 
 
 def to_date(v, day_first=False):
@@ -302,13 +509,7 @@ def to_date(v, day_first=False):
             return None
     mm = NUMERIC_DATE.match(s)
     if mm:
-        a, b, y = int(mm.group(1)), int(mm.group(2)), int(mm.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return numeric_date(*(int(x) for x in mm.groups()[:3]), day_first)
     for fmt in TEXT_FORMATS:
         try:
             return dt.datetime.strptime(s, fmt).date()
@@ -366,6 +567,7 @@ def norm_currency(v):
 
 NO_DECISION = re.compile(r"no[\s_-]*decision", re.I)
 WON = re.compile(r"(?<!not )\bwon\b(?!['\u2019]t)")
+NOT_WON = re.compile(r"(?<![a-z])(not|never|non|no|didn't|won't)([\s_-]+(yet|been|closed|a))*[\s_-]+(won|win)\b")     # "never won", "not yet won"
 CORE_LOST = ["lost", "no decision"]
 
 
@@ -377,7 +579,7 @@ def _text(s):
 
 
 def is_won_text(s):
-    return bool(WON.search(_text(s)))
+    return bool(WON.search(_text(s))) and not NOT_WON.search(_text(s))
 
 
 def is_lost_text(s, cfg):
@@ -455,13 +657,14 @@ def add_months(d, n):
 
 
 def fiscal_quarter(day, fy_start):
-    """(label, start, end). The fiscal year is named for the calendar year in which it ends."""
+    """(label, start, end): 2026-Q1 for calendar quarters, FY2027-Q1 when the fiscal year starts in another month (named for
+    the calendar year in which it ends), as in revops-marketing-performance and revops-renewals."""
     start_year = day.year if day.month >= fy_start else day.year - 1
     fy = start_year if fy_start == 1 else start_year + 1
     q = (day.month - fy_start) % 12 // 3 + 1
     start = add_months(dt.date(start_year, fy_start, 1), 3 * (q - 1))
     end = add_months(start, 3) - dt.timedelta(days=1)
-    return f"{fy}-Q{q}", start, end
+    return f"{'' if fy_start == 1 else 'FY'}{fy}-Q{q}", start, end
 
 
 def quarters_before(as_of, n, fy_start):
@@ -543,6 +746,9 @@ def used_pair(closed, nd_known, cfg):
 
 CATCH_ALL = re.compile(r"^(other|others|misc|miscellaneous|unknown|n ?a|none|lost|closed lost|see notes|various|"
                        r"tbd|not specified|unspecified|\-+|\?+)$")
+# "Other - see notes": the category is the catch-all; read only after the words, so "Other - price" is Price
+CATCH_LEAD = re.compile(r"(others?( reasons?)?|misc\.?|miscellaneous|unknown|n/?a|none|tbd)\s*([-\u2013\u2014:(/,;.\[]|"
+                        r"(see|specify|specified|please|as per|per|in) )")
 CATEGORY_WORDS = (
     ("No decision", r"no[\s_-]*decision|status quo|\bdo(ing)? nothing\b|\bdid nothing\b|indecision|\bno action\b|"
                     r"stay(ed)? with (the )?current|kept (the )?current|stayed put"),
@@ -582,6 +788,8 @@ def categorise(text, cfg):
     for cat, rx in CATEGORY_RE:
         if rx.search(t):
             return cat, "words"
+    if CATCH_LEAD.match(t.lower()):
+        return "Catch-all", "words"
     return t, "own"
 
 
@@ -711,9 +919,7 @@ OPP_DATES = ("created", "close_date", "original_close_date", "next_step_date", "
 
 def load_deals(rows, cols, cfg, notes):
     vals = [r.get(f) for r in rows for f in OPP_DATES if r.get(f)]
-    day_first, mixed = detect_date_order(vals)
-    if mixed:
-        notes.append("opportunities: numeric dates show both day-first and month-first values; check the export.")
+    day_first = file_order(vals, "opportunities", notes)
     deals, unknown, bare_closed, bad_dates, bad_amounts = [], 0, 0, 0, 0
     default_kind = pricing_kind(cfg.get("pricing_model"))
     for r in rows:
@@ -754,9 +960,8 @@ def load_deals(rows, cols, cfg, notes):
     return deals
 
 
-def load_history(rows, cfg):
-    vals = [r.get("entered") for r in rows if r.get("entered")]
-    day_first, _ = detect_date_order(vals)
+def load_history(rows, cfg, notes):
+    day_first = file_order([r.get("entered") for r in rows if r.get("entered")], "stage history", notes)
     hist = defaultdict(list)
     for r in rows:
         d = to_date(r.get("entered"), day_first)
@@ -810,7 +1015,12 @@ def stage_at_loss(d, hist, cfg):
 
 
 def analyse(a, cfg, as_of_arg):
-    notes, not_assessed, inputs = [], [], {}
+    not_assessed, inputs = [], {}
+    notes = screen_dates(a, [
+        ("opportunities", "opportunities", ("created", "close_date"), True, OPP_DATES),
+        ("stage_history", "stage_history", ("entered",), False), ("battlecards", "battlecards", ("updated",), False, ("next_review",)),
+        ("content", "content", ("published",), False), ("content_opens", "content_opens", ("date",), False),
+        ("reps", "reps", ("start", "end"), False)])
     orows, ocols, ounmatched, oenc = read_table(a.opportunities, "opportunities")
     if not orows:
         raise InputError(f"{os.path.basename(a.opportunities)} has no rows")
@@ -841,7 +1051,7 @@ def analyse(a, cfg, as_of_arg):
     if a.stage_history:
         hrows, _, hun, _ = read_table(a.stage_history, "stage_history")
         inputs["stage_history"] = {"file": os.path.basename(a.stage_history), "rows": len(hrows), "not_matched": hun}
-    hist = load_history(hrows, cfg) if hrows else {}
+    hist = load_history(hrows, cfg, notes) if hrows else {}
 
     # ----- as-of: --as-of, else the latest date in the data (revops-pipeline-health-forecast's rule)
     if as_of_arg:
@@ -1009,10 +1219,20 @@ def analyse(a, cfg, as_of_arg):
     if a.battlecards:
         brows, _, bun, _ = read_table(a.battlecards, "battlecards")
         inputs["battlecards"] = {"file": os.path.basename(a.battlecards), "rows": len(brows), "not_matched": bun}
-        cards = battlecards(brows, comp, cfg, as_of, findings)
+        cards = battlecards(brows, comp, cfg, as_of, findings, notes)
     else:
-        not_assessed.append("Battlecard staleness: no --battlecards file (competitor, last_updated, owner). The "
+        not_assessed.append("Battlecard staleness: " + absent("--battlecards", "no --battlecards file (competitor, "
+                            "last_updated, owner)") + ". The "
                             "competitor win-rate trend is still shown.")
+    tables = {}
+    for kind, path in (("content", a.content), ("content_opens", a.content_opens), ("reps", a.reps)):
+        tables[kind] = None
+        if path:
+            tables[kind], _, un, _ = read_table(path, kind)
+            inputs[kind] = {"file": os.path.basename(path), "rows": len(tables[kind]), "not_matched": un}
+    usage = content_usage(tables["content"], tables["content_opens"], tables["reps"], closed, comp, quarters, as_of, cfg, notes, {d["id"] for d in deals})
+    if not usage["rows"]:
+        not_assessed.append("Enablement content use: " + usage["status"].replace("not assessed: ", "") + ".")
     inter = None
     irows = []
     if a.interviews:
@@ -1037,14 +1257,15 @@ def analyse(a, cfg, as_of_arg):
                      "reason_map): " + ", ".join(f"{k} ({v})" for k, v in sorted(own_values.items(),
                                                                                 key=lambda x: (-x[1], x[0]))[:12]))
     flagged = instruction_like([(inputs["opportunities"]["file"], orows)] +
-                               ([(inputs["interviews"]["file"], irows)] if a.interviews else []))
+                               ([(inputs["interviews"]["file"], irows)] if a.interviews else []) +
+                               [(inputs[k]["file"], v) for k, v in tables.items() if v])
     sev = {"high": 0, "medium": 1, "review": 2}
     findings.sort(key=lambda f: (sev[f["severity"]], f["id"], f["finding"]))
     return {"as_of": as_of, "window": (w0, w1), "quarters": quarters, "cur_label": cur_label, "ccy": ccy,
             "mixed": mixed, "value_ok": value_ok, "nd_known": nd_known, "wr": wr, "groups": groups,
             "rate_rows": rate_rows, "quality": quality, "reason_rows": reason_rows, "lost_rows": lost_rows,
             "stage_rows": stage_rows, "order": order, "order_src": order_src, "comp": comp, "trend": trend,
-            "wins": wins, "cards": cards, "inter": inter, "findings": findings, "notes": notes,
+            "wins": wins, "cards": cards, "usage": usage, "inter": inter, "findings": findings, "notes": assumed_first(notes),
             "not_assessed": not_assessed, "inputs": inputs, "instruction_like": flagged,
             "exclusions": dict(sorted(excl.items())), "duplicates": len(dupes), "no_id": no_id,
             "lenses": lenses(closed, deals, wr, cfg), "closed_n": len(closed)}
@@ -1129,8 +1350,15 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
             {"top_two": q["top_two"]}))
     # written detail on large losses (GitLab: above $25,000)
     if "loss_detail" in cols and "amount" in cols:
-        line = cfg["detail_required_above"]
-        if value_ok:
+        line = cfg["detail_required_above"] or (DETAIL_LINE_USD if ccy in (None, "USD") else None)
+        source = ("[set by you]" if cfg["detail_required_above"] else "[company: GitLab, USD 25,000]"
+                  + ("" if ccy else "; the data names no currency, read as US dollars"))
+        if value_ok and line is None:
+            q["detail_note"] = (f"not assessed: no line is set for amounts in {ccy}. GitLab's line is USD 25,000, a US figure, not "
+                                f"converted; set detail_required_above to your own amount in {ccy}")
+        elif value_ok:
+            q["detail_line"] = line
+            q["detail_line_text"] = at = amount_text(line, ccy or (None if cfg["detail_required_above"] else "USD"))
             large = [d for d in lost if (d["amount"] or 0) > line]
             no_detail = [d for d in large if not d["loss_detail"].strip()]
             q.update(large_losses=len(large), large_without_detail=len(no_detail),
@@ -1138,11 +1366,11 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
             if large and len(no_detail) / len(large) >= cfg["detail_missing_flag"]:
                 findings.append(finding(
                     "WL-LRQ-5", "loss reasons", "medium",
-                    f"{nofm(len(no_detail), len(large))} losses above {line:,.0f}{' ' + ccy if ccy else ''} have no "
+                    f"{nofm(len(no_detail), len(large))} losses above {at} have no "
                     "written detail.", "loss reason quality: required detail",
-                    f"losses above {line:,.0f} with a blank detail / losses above {line:,.0f}",
+                    f"losses above {at} with a blank detail / losses above {at}",
                     r4(len(no_detail) / len(large)), f"{pct(cfg['detail_missing_flag'])} [pack default]; the "
-                    f"line {line:,.0f} [company: GitLab, $25,000]", "wiki sources/gitlab-handbook-gtm-stages.md",
+                    f"line {at} {source}", "wiki sources/gitlab-handbook-gtm-stages.md",
                     {"deals": [d["id"] for d in no_detail][:15]}))
         else:
             q["detail_note"] = "not assessed: several currencies"
@@ -1329,6 +1557,12 @@ def competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, val
     return out
 
 
+def amount_text(x, ccy):
+    """One way to print an amount in the report: "$25,000", "SEK 25,000", or the bare number with no currency."""
+    sign = {"USD": "$", "EUR": "€", "GBP": "£"}.get(ccy or "")
+    return f"{sign}{x:,.0f}" if sign else f"{ccy + ' ' if ccy else ''}{x:,.0f}"
+
+
 def reason_trend(lost, quarters, cfg, findings):
     labels = [q[0] for q in quarters]
     per_q = {lab: [d for d in lost if d["quarter"] == lab] for lab in labels}
@@ -1353,7 +1587,7 @@ def reason_trend(lost, quarters, cfg, findings):
             diff = sb - sa
             if abs(diff) < cfg["shift_min_points"]:
                 continue
-            p = two_proportion_p(xb, nb, xa, na)
+            p = None if small else two_proportion_p(xb, nb, xa, na)   # not tested: no p-value to misread
             status = ("small sample: not tested" if small else
                       "shift" if p is not None and p < cfg["alpha"] else "no clear change")
             shifts.append({"from": a_lab, "to": b_lab, "category": cat, "from_share": r4(sa), "to_share": r4(sb),
@@ -1406,9 +1640,23 @@ def win_reasons(won, cols, cfg, findings):
     return out
 
 
-def battlecards(rows, comp, cfg, as_of, findings):
+def fall_words(row):
+    """What the two win rates allow saying: only a tested, steady rate is 'not falling'."""
+    n = f"earlier n={row.get('earlier_n', 0)}, recent n={row.get('recent_n', 0)}"
+    if str(row["trend"]).startswith("not tested"):
+        return f"too few deals to call it falling or steady ({n})"
+    if row["trend"] == "lower, not significant":
+        return f"rate lower, within chance ({n})"
+    return "rate not falling"
+
+
+def cards_why(out):
+    return ", ".join(f"{c} ({out['unowned_or_old_why'][c]})" for c in out["unowned_or_old"])
+
+
+def battlecards(rows, comp, cfg, as_of, findings, notes):
     vals = [r.get(f) for r in rows for f in ("updated", "next_review") if r.get(f)]
-    day_first, _ = detect_date_order(vals)
+    day_first = file_order(vals, "battlecards", notes)
     cards = {}
     for r in rows:
         key = comp_key(r.get("competitor"))
@@ -1417,11 +1665,16 @@ def battlecards(rows, comp, cfg, as_of, findings):
         upd = to_date(r.get("updated"), day_first)
         nxt = to_date(r.get("next_review"), day_first)
         age = (as_of - upd).days if upd else None
-        cards[key] = {"competitor": r.get("competitor"), "updated": upd.isoformat() if upd else "",
+        why = [x for x in (
+            "no update date" if age is None else f"updated {age} days ago, over the {cfg['battlecard_max_age_days']}-day limit"
+            if age > cfg["battlecard_max_age_days"] else "",
+            "" if r.get("owner", "").strip() else "no owner",
+            f"review was due {nxt.isoformat()}" if nxt and nxt < as_of else "") if x]
+        cards[key] = {"competitor": r.get("competitor"), "why": why, "updated": upd.isoformat() if upd else "",
                       "age_days": age, "owner": r.get("owner", ""), "next_review": nxt.isoformat() if nxt else "",
                       "old": age is None or age > cfg["battlecard_max_age_days"],
                       "review_overdue": bool(nxt and nxt < as_of)}
-    out = {"cards": cards, "stale_falling": [], "missing": [], "unowned_or_old": []}
+    out = {"cards": cards, "stale_falling": [], "missing": [], "unowned_or_old": [], "unowned_or_old_why": {}}
     comp_rows = {r["key"]: r for r in comp.get("rows", [])}
     for key, row in comp_rows.items():
         card = cards.get(key)
@@ -1459,13 +1712,17 @@ def battlecards(rows, comp, cfg, as_of, findings):
         elif row["trend"] == "fell":
             status = "rate fell; card recent"
         elif card["old"]:
-            status = "card old; rate not falling"
+            status = "card old; " + fall_words(row)
         else:
-            status = "current"
+            status = "card recent"
+        if card:
+            extra = [w for w in card["why"] if not w.startswith(("updated ", "no update date"))]
+            status = "; ".join([status] + extra) if extra else "current" if status == "card recent" else status
         row["battlecard_status"] = status
     for key, card in sorted(cards.items()):
         if card["old"] or not card["owner"].strip() or card["review_overdue"]:
             out["unowned_or_old"].append(card["competitor"])
+            out["unowned_or_old_why"][card["competitor"]] = "; ".join(card["why"])
         if key not in comp_rows:
             comp.setdefault("rows", []).append({
                 "competitor": card["competitor"], "key": key, "closed": 0, "won": 0, "lost": 0, "no_decision": 0,
@@ -1475,14 +1732,231 @@ def battlecards(rows, comp, cfg, as_of, findings):
     if out["unowned_or_old"]:
         findings.append(finding(
             "WL-BC-3", "battlecards", "review",
-            f"{len(out['unowned_or_old'])} battlecards are older than {cfg['battlecard_max_age_days']} days, have no "
-            f"owner or are past their review date: {', '.join(out['unowned_or_old'])}.",
+            f"{len(out['unowned_or_old'])} battlecard(s) need an update, an owner or a review: {cards_why(out)}.",
             "battlecard owner and review date", "cards with no owner, no update date, an update older than the age "
             "limit or a passed review date", len(out["unowned_or_old"]),
             f"{cfg['battlecard_max_age_days']} days [pack default]",
             "wiki failure-modes/stale-playbooks-and-battlecards.md (fix: an owner and a review date for every page)",
             {"cards": out["unowned_or_old"]}))
     return out
+
+
+# ---------------------------------------------------------------- enablement content use
+
+NOT_LIVE = re.compile(r"\b(retired|archived?|draft|deleted|deprecated|unpublished|inactive|offline|expired|withdrawn|obsolete|"
+                      r"(not|never|no longer)( yet)? (live|published|active|current|in use))\b")
+USAGE_COLS = ["measure", "group", "period", "used", "base", "share", "low", "high", "small_sample", "competitive_win_rate",
+              "competitive_win_rate_n", "status"]
+USAGE_LIMITS = ["pasted copies, content in other tools and answers from AI agents never register as opens, so this undercounts use",
+                "use beside a win rate is a question to ask, not proof that the content changed the rate",
+                "only a page's present status is known, so a page retired since then counts as never available"]
+
+
+def person_key(s):
+    return re.sub(r"\s+", " ", (s or "").strip().lower())
+
+
+def day_texts(rows, field):
+    """Cells of a date column with the clock dropped from numeric timestamps."""
+    return [re.split(r"[T ,]", r.get(field, ""))[0] if re.match(r"\d+[-/.]\d", r.get(field, "")) else r.get(field, "") for r in rows]
+
+
+JOIN_MIN = 0.9      # [pack default, as revops-pipeline-health-forecast] under this share matched, the files don't join
+
+
+def written_as(key):
+    """How a person is written: an email, an ID (digits, no space) or a name."""
+    return "email" if "@" in key else "ID" if re.search(r"\d", key) and " " not in key else "name"
+
+
+def same_record(ids):
+    """Reads an ID written the other way: Salesforce gives one record a 15-character ID (reports) and an 18-character one
+    (the same 15 plus a check suffix: API and data loaders). Nothing shorter is folded."""
+    short = defaultdict(set)
+    for i in ids:
+        if re.fullmatch(r"[A-Za-z0-9]{18}", i):
+            short[i[:15]].add(i)
+
+    def find(i):
+        if i in ids:
+            return i
+        if re.fullmatch(r"[A-Za-z0-9]{18}", i) and i[:15] in ids:
+            return i[:15]
+        return next(iter(short[i])) if len(i) == 15 and len(short.get(i, ())) == 1 else None
+    return find
+
+
+def content_usage(lib, opens, reps, deals, comp, quarters, as_of, cfg, notes, all_ids=()):
+    """Deal-level use, library coverage and rep reach [wiki: enablement-content-usage]."""
+    out = {"status": "", "rows": [], "excluded_opens": {}, "limits": USAGE_LIMITS}
+    if lib is None or opens is None:
+        return {**out, "status": "not assessed: " + absent("--content", absent(
+            "--content-opens", "needs --content (the live pages) and --content-opens (who opened what, when, on which "
+                               "opportunity)"))}
+    first = file_order(day_texts(lib, "published"), "content library", notes)
+    pages = {}
+    for x, text in zip(lib, day_texts(lib, "published")):
+        k = person_key(x.get("content"))
+        if k and k not in pages:
+            pages[k] = {"id": x["content"].strip(), "live": not NOT_LIVE.search(_text(x.get("status"))), "owner": person_key(x.get("owner")),
+                        "comps": {comp_key(n) for n in competitor_names(x.get("competitor"), cfg)[0]},
+                        "published": to_date(text, first)}
+    staff, people = {person_key(x) for x in cfg["enablement_people"]}, {}
+    if reps:
+        texts = day_texts(reps, "start"), day_texts(reps, "end")
+        first = file_order(texts[0] + texts[1], "reps", notes)
+        for x, s, e in zip(reps, *texts):
+            k = person_key(x.get("person"))
+            if re.search(r"\benablement\b", _text(x.get("role"))):
+                staff.add(k)
+            elif k and k not in people:
+                people[k] = {"start": to_date(s, first), "end": to_date(e, first), "left": bool(e)}
+        for k in staff:
+            people.pop(k, None)
+    first = file_order(day_texts(opens, "date"), "content opens", notes)
+    skip, good, seen = Counter(), [], set()
+    for x, text in zip(opens, day_texts(opens, "date")):
+        c, who, d = person_key(x.get("content")), person_key(x.get("person")), to_date(text, first)
+        deal = x.get("deal", "").strip()
+        if d is None or not who or d > as_of:
+            skip["no readable date or person, or after the as-of date"] += 1
+        elif c not in pages:
+            skip["page not in the library"] += 1
+        elif who in staff:
+            skip["by enablement staff"] += 1
+        elif who == pages[c]["owner"]:
+            skip["by the page's owner"] += 1
+        elif (c, who, d, deal) not in seen:
+            seen.add((c, who, d, deal))
+            good.append({"page": c, "who": who, "date": d, "deal": deal})
+    distinct = {(g["page"], g["who"], g["date"]) for g in good}
+    counted = sum(1 for x in opens) - sum(skip.values())
+    skip["repeat by one person in a day"] = counted - len(distinct)
+    out["excluded_opens"] = {k: v for k, v in sorted(skip.items()) if v}
+    out["opens_counted"] = len(distinct)
+    dates = [g["date"] for g in good]
+    if not dates:
+        return {**out, "status": "not assessed: no usable open in the opens file"}
+    log = min(d for d in (to_date(x, first) for x in day_texts(opens, "date")) if d)
+    out["log_starts"] = log.isoformat()
+    small = cfg["small_sample_n"]
+
+    def add(measure, group, period, used, base, why="", **kw):
+        w = wilson(used, base) if base else None
+        row = {"measure": measure, "group": group, "period": period, "used": "" if why else used, "base": "" if why else base,
+               "share": None if why or not base else r4(used / base), "low": r4(w[0]) if w and not why else None,
+               "high": r4(w[1]) if w and not why else None, "small_sample": "" if why or not base else base < small,
+               "status": f"not assessed: {why}" if why else "assessed" if base else "not assessed: nothing to count", **kw}
+        out["rows"].append(row)
+
+    # deal-level use: closed deals with a page for a recorded competitor available
+    used_by, find = defaultdict(set), same_record(set(all_ids) | {d["id"] for d in deals})
+    named = [(g, find(g["deal"])) for g in good if g["deal"]]
+    for g, i in named:
+        if i and (not people or g["who"] in people):
+            used_by[i].add((g["page"], g["date"]))
+    out["opens_matched"] = {"deals": nofm(sum(1 for _, i in named if i), len(named)),
+                            "reps": nofm(sum(1 for g in good if g["who"] in people), len(good)) if people else ""}
+    hit, forms = sum(1 for _, i in named if i), {written_as(k) for k in people}
+    strangers = [g for g in good if people and g["who"] not in people and written_as(g["who"]) not in forms]
+    unknown = (f"{len(strangers)} of {len(good)} opens are by a person written as an {written_as(strangers[0]['who'])}, which the reps "
+               "file doesn't use" if strangers and len(strangers) > (1 - JOIN_MIN) * len(good) else "").replace("an name", "a name")
+    if not named:
+        add("deal-level use", "all", "", 0, 0, "no open names an opportunity; page views alone can't show it")
+    elif not any(i for _, i in named):
+        add("deal-level use", "all", "", 0, 0, "no open names an opportunity in the deals file (IDs written another way?)")
+    elif hit < JOIN_MIN * len(named):
+        add("deal-level use", "all", "", 0, 0, f"only {hit} of {len(named)} opens that name an opportunity match one in the deals "
+            "file (IDs written another way?)")
+    elif people and not any(g["who"] in people for g in good):
+        add("deal-level use", "all", "", 0, 0, "no person in the opens file matches the reps file (names against emails?)")
+    elif unknown:
+        add("deal-level use", "all", "", 0, 0, unknown)
+    else:
+        base = []
+        for d in deals:
+            names = {comp_key(n): n for n in competitor_names(d["competitor"], cfg)[0]}
+            for k, n in names.items():
+                have = [c for c, pg in pages.items() if pg["live"] and k in pg["comps"]
+                        and (pg["published"] is None or pg["published"] <= d["close"])]
+                if have:
+                    base.append((d, k, n, any(c in have and day <= d["close"] for c, day in used_by.get(d["id"], ()))))
+        rate_of = {x["key"]: x for x in comp.get("rows", [])}
+        span = f"{quarters[0][0]} to {quarters[-1][0]}"
+        for label, a, b in [(span, quarters[0][1], quarters[-1][2])] + list(quarters):
+            whole = label == span
+            if log > a:
+                add("deal-level use", "all", label, 0, 0, f"the opens file starts on {log.isoformat()}, after this period")
+                continue
+            part = [x for x in base if a <= x[0]["close"] <= b]
+            ids = {x[0]["id"] for x in part}
+            add("deal-level use", "all", label, len({x[0]["id"] for x in part if x[3]}), len(ids))
+            for k in sorted({x[1] for x in part}) if whole else []:
+                mine = [x for x in part if x[1] == k]
+                c = rate_of.get(k) or {}
+                add("deal-level use", c.get("competitor") or mine[0][2], label, sum(x[3] for x in mine), len(mine),
+                    competitive_win_rate=c.get("win_rate"), competitive_win_rate_n=c.get("closed"))
+    # library coverage: the last two full quarters
+    two = quarters[-2:]
+    a, b, label = two[0][1], two[-1][2], f"{two[0][0]} to {two[-1][0]}"
+    lost = skip["page not in the library"]
+    astray = f"{lost} of {len(opens)} opens name a page that isn't in the library (IDs written another way?)" if 2 * lost > len(opens) else ""
+    live = {c for c, pg in pages.items() if pg["live"] and (pg["published"] is None or pg["published"] <= b)}
+    opened = {g["page"] for g in good if a <= g["date"] <= b}
+    add("library coverage", "all live pages", label, len(live & opened), len(live),
+        f"the opens file starts on {log.isoformat()}, after this period" if log > a else astray)
+    out["never_opened"] = [] if log > a or astray else sorted(pages[c]["id"] for c in live - opened)
+    # rep reach: the last full month
+    last = as_of.replace(day=1) - dt.timedelta(days=1)
+    a, label = last.replace(day=1), last.strftime("%Y-%m")
+    active = {k: v for k, v in people.items() if not (v["start"] and v["start"] > last)
+              and not (v["left"] and (v["end"] is None or v["end"] <= last))}
+    who = {g["who"] for g in good if a <= g["date"] <= last}
+    why = (absent("--reps", "needs --reps (person, start_date, end_date)") if not people else
+           f"the opens file starts on {log.isoformat()}, after this period" if log > a else
+           "no person in the opens file matches the reps file" if not {g["who"] for g in good} & set(people) else unknown)
+    add("rep reach", "all", label, len(who & set(active)), len(active), why)
+    if not why:
+        edges = cfg["tenure_bands_months"]
+        names = [f"under {edges[0]} months"] + [f"{x} to {y} months" for x, y in zip(edges, edges[1:])] + \
+                [f"{edges[-1]} months or more", "start date not given"]
+        band = defaultdict(set)
+        for k, v in active.items():
+            i = len(edges) + 1 if v["start"] is None else sum(add_months(v["start"], e) <= last for e in edges)
+            band[names[i]].add(k)
+        for n in names:
+            if band[n]:
+                add("rep reach", n, label, len(who & band[n]), len(band[n]))
+    out["status"] = "assessed" if any(x["status"] == "assessed" for x in out["rows"]) else out["rows"][0]["status"]
+    return out
+
+
+def content_usage_md(cu):
+    L = ["", "## Enablement content use", ""]
+    if not cu["rows"]:
+        return L + [cu["status"][0].upper() + cu["status"][1:] + "."]
+    L += ["Deal-level use = closed deals where a rep opened a page for the competitor on the deal, by the close date / closed "
+          "deals with such a page. Coverage = live pages opened in the last two full quarters. Reach = active reps who opened "
+          "anything in the last full month.", "",
+          "| Measure | Group | Period | Used | Share | Win rate vs them |", "|---|---|---|---|---|---|"]
+    for r in cu["rows"]:
+        share = r["status"] if r["share"] is None else \
+            f"{pct(r['share'])} ({ci_txt(r['low'], r['high'])}{'; small sample' if r['small_sample'] else ''})"
+        n, rate = r.get("competitive_win_rate_n"), r.get("competitive_win_rate")
+        beside = "-" if n is None else f"{pct(rate)} (n={n})" if rate is not None else f"too few (n={n})"
+        L.append(f"| {r['measure']} | {fmt_cell(r['group'])} | {r['period'] or '-'} | "
+                 f"{'-' if r['base'] == '' else nofm(r['used'], r['base'])} | {share} | {beside} |")
+    m = cu.get("opens_matched") or {}
+    if m:
+        L += ["", f"Opens that name a deal in the deals file: {m['deals']} of those naming a deal."
+              + (f" Opens by a person in the reps file: {m['reps']}; the rest don't count as use." if m["reps"] else "")]
+    if cu["excluded_opens"]:
+        L += ["", "Opens left out: " + ", ".join(f"{v} {k}" for k, v in cu["excluded_opens"].items()) + "."]
+    if cu.get("never_opened"):
+        x = cu["never_opened"]
+        L += ["", f"Live pages nobody opened in that time ({len(x)}): {', '.join(fmt_cell(y) for y in x[:15])}"
+              + (", ..." if len(x) > 15 else "") + "."]
+    return L + ["", "Limits: " + "; ".join(cu["limits"]) + "."]
 
 
 def interviews(rows, cols, closed_by_id, all_ids, cfg, findings, notes):
@@ -1595,7 +2069,7 @@ def lenses(closed, deals, wr, cfg):
     if any(re.search(r"enterprise|strategic|large", s, re.I) for s in segs):
         out.append(("Enterprise", "few large deals: interview most strategic losses; human interviews for "
                     "strategic deals, surveys or AI-led interviews for the rest (Klue, vendor)."))
-    if len([t for t in types if re.search(r"new", t)]) and len([t for t in types if re.search(r"expan|upsell|add",
+    if len([t for t in types if re.search(r"new", t)]) and len([t for t in types if re.search(r"expan|upsell|add|existing",
                                                                                               t)]):
         out.append(("New business and expansion", "rates differ widely (19% vs 45% in one vendor dataset): read "
                     "the by-type rows, not the blended headline."))
@@ -1642,8 +2116,10 @@ def report(R, cfg):
               f"- Two largest reasons: {', '.join(q['top_two'])} ({pct(q['top_two_share'])}).",
               f"- No-decision reasons: {q['no_decision_reason']}."]
         if "large_losses" in q:
-            L.append(f"- Losses above {cfg['detail_required_above']:,.0f} without written detail: "
+            L.append(f"- Losses above {q['detail_line_text']} without written detail: "
                      f"{nofm(q['large_without_detail'], q['large_losses'])}.")
+        elif q.get("detail_note"):
+            L.append(f"- Written detail on large losses: {q['detail_note']}.")
         if q.get("stage_checkable"):
             L.append(f"- Reasons that don't fit the stage lost at: {nofm(q['stage_mismatch'], q['stage_checkable'])} "
                      f"of losses with a stage rule ({json.dumps(cfg['stage_fit'])}). Rows in lost_deals.csv.")
@@ -1689,7 +2165,7 @@ def report(R, cfg):
         L += ["| From | To | Reason | Share then | Share now | p | Status |", "|---|---|---|---|---|---|---|"]
         for s in R["trend"]["shifts"]:
             L.append(f"| {s['from']} | {s['to']} | {s['category']} | {pct(s['from_share'])} ({s['from_losses']}) | "
-                     f"{pct(s['to_share'])} ({s['to_losses']}) | {'' if s['p'] is None else 'p' + p_fmt(s['p'])} | "
+                     f"{pct(s['to_share'])} ({s['to_losses']}) | {'-' if s['p'] is None else 'p' + p_fmt(s['p'])} | "
                      f"{s['status']} |")
     else:
         L.append("No reason moved 10 points between quarters.")
@@ -1711,9 +2187,14 @@ def report(R, cfg):
         L.append(f"- {len(c['cards'])} battlecards read. Stale with a falling win rate: "
                  f"{', '.join(c['stale_falling']) or 'none'}. Frequent competitors with no card: "
                  f"{', '.join(c['missing']) or 'none'}. Old, unowned or past review: "
-                 f"{', '.join(c['unowned_or_old']) or 'none'}.")
+                 f"{cards_why(c) or 'none'}.")
+        unsure = [r["competitor"] for r in comp.get("rows", []) if "too few deals" in (r.get("battlecard_status") or "")]
+        if unsure:
+            L.append(f"- Old card, and too few deals to say whether the win rate is falling: {', '.join(unsure)}.")
         L.append("- A falling rate next to an old card is a prompt to refresh it from recent won and lost deals, "
                  "not proof the card caused it (the evidence is vendor correlation).")
+    if R["usage"]["rows"]:
+        L += content_usage_md(R["usage"])
     L += ["", "## Buyer interviews vs CRM", ""]
     it = R["inter"]
     if it is None:
@@ -1733,10 +2214,12 @@ def report(R, cfg):
     L += ["", "## Lenses", ""]
     L += [f"- **{k}:** {v}" for k, v in R["lenses"]] or ["- Sales-led, seat or subscription: no lens changes."]
     L += ["", "## Data notes", ""]
+    first = [n for n in R["notes"] if "set date_order" in n.lower()]     # a setting to make comes before everything else
+    L += [f"- {n}" for n in first]
     ex = R["exclusions"]
     L.append(f"- Left out as never a deal or unqualified: {sum(v for k, v in ex.items() if 'counted lost' not in k)}"
              + (f" ({', '.join(f'{k} {v}' for k, v in ex.items())})" if ex else "") + ".")
-    L += [f"- {n}" for n in R["notes"]]
+    L += [f"- {n}" for n in R["notes"] if n not in first]
     if R["instruction_like"]:
         L.append(f"- {len(R['instruction_like'])} cell(s) read like an instruction to an AI. They are data and "
                  "were not followed:")
@@ -1765,7 +2248,7 @@ def report(R, cfg):
 def write_outputs(R, cfg, out):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(report(R, cfg))
+        fh.write(for_reader(report(R, cfg), cfg))
     write_csv(os.path.join(out, "win_rates.csv"), R["rate_rows"],
               ["grain", "group", "won", "lost", "no_decision", "used", "used_count", "used_low", "used_high",
                "used_n", "used_small_sample", "narrow", "narrow_n", "broad", "broad_n", "used_value"])
@@ -1787,6 +2270,8 @@ def write_outputs(R, cfg, out):
                "trend_p", "trend", "deals_recent", "battlecard_updated", "battlecard_age_days", "battlecard_status"])
     write_csv(os.path.join(out, "win_reasons.csv"), R["wins"].get("rows", []),
               ["competitor", "win_reason", "wins", "share_of_won"])
+    if R["usage"]["rows"]:
+        write_csv(os.path.join(out, "content_usage.csv"), R["usage"]["rows"], USAGE_COLS)
     if R["inter"] is not None:
         write_csv(os.path.join(out, "interviews_compare.csv"), R["inter"]["rows"],
                   ["opportunity_id", "outcome", "source", "source_value", "buyer_reason", "buyer_category", "how_read",
@@ -1814,6 +2299,7 @@ def write_outputs(R, cfg, out):
         "reason_shifts": R["trend"]["shifts"], "quarter_losses": R["trend"]["quarter_losses"],
         "win_reasons": {k: v for k, v in R["wins"].items() if k != "rows"},
         "battlecards": None if R["cards"] is None else {k: v for k, v in R["cards"].items() if k != "cards"},
+        "content_usage": R["usage"],
         "interviews": None if R["inter"] is None else {k: v for k, v in R["inter"].items() if k != "rows"},
         "exclusions": R["exclusions"], "duplicates": R["duplicates"], "missing_id": R["no_id"],
         "lenses": [k for k, _ in R["lenses"]],
@@ -1905,12 +2391,64 @@ def prep(a, cfg):
 
 # ---------------------------------------------------------------- main
 
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "opportunities": "opportunities file",
+    "stage-history": "stage history file",
+    "interviews": "buyer interviews file",
+    "battlecards": "battlecards file",
+    "content": "content library file",
+    "content-opens": "content opens file",
+    "reps": "reps file",
+}
+SETTING_WORDS = {"reason_map": "a reason map", "stage_order": "the stage order",
+                 "detail_required_above": "the amount above which written detail is required"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True, help="closed (and open) opportunities, one row per deal")
     ap.add_argument("--stage-history", help="opportunity_id, stage, entered_date: for the stage each loss happened at")
     ap.add_argument("--interviews", help="buyer interviews, surveys or call-note excerpts per opportunity")
     ap.add_argument("--battlecards", help="competitor, last_updated, owner")
+    ap.add_argument("--content", help="enablement pages: content_id, title, type, competitor, owner, status, published")
+    ap.add_argument("--content-opens", help="opens: content_id, person, date, opportunity_id")
+    ap.add_argument("--reps", help="reps: person, role, start_date, end_date (for reach by tenure)")
     ap.add_argument("--config")
     ap.add_argument("--as-of")
     ap.add_argument("--fiscal-year-start", type=int)
@@ -1957,6 +2495,7 @@ def run(a):
     msg = check_config(cfg)
     if msg:
         raise InputError(f"config: {msg}")
+    DATE_ORDER["set"] = cfg["date_order"]
     if a.prep:
         print(json.dumps(prep(a, cfg)))
         return 0

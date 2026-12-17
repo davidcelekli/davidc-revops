@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Vero Soskhelt",
+    "billing_email": "ap@camere.example",
+    "company_number": "CN-59681",
+    "name": "Camere BV",
+    "phone": "555-0120",
+    "po_number": "PO-5981",
+    "registered_address": "61 Example Road",
+    "tax_id": "EX-TAX-314918"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TVL-TILL-PLAN"
+    },
+    {
+      "quantity": "50",
+      "sku": "TVL-LEASE-TILL"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Camere BV",
+  "signatories": [
+    {
+      "email": "vero.soskhelt@camere.example",
+      "name": "Vero Soskhelt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.deisgriv@tavolzi.example",
+      "name": "Bram Deisgriv",
+      "role": "provider",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Camere BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVO-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavolzi Inc.",
+    "seller_name": "Tavolzi",
+    "use_case": "Reporting for Camere BV"
+  }
+}

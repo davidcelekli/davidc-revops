@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Riandwell LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wilf Wandvaern",
+      "email": "wilf.wandvaern@riandwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Theidith",
+      "email": "sian.theidith@byrovand.example",
+      "title": "Key Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "36c40ec0b6c43165bce9ad5a70cfd14a5c466c4602afc80ad31e515046ea5763",
+    "document.html": "a1770ee443f0f74947d0d6a2e516ba498ccb9f8831ba5abf61d10cd04677717b",
+    "document.pdf": "0214a83c813105a56ba274267e8d425b4d48b3618a2af3156d5bcf5c1137b6b8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "715311e252d4bb839286809b30053d3c087aa45998bed9e079a23db94eb01000",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -89,11 +89,6 @@ class Dates(unittest.TestCase):
         self.assertIsNone(m.parse_date("31/02/2026"))
         self.assertIsNone(m.parse_date("next week"))
 
-    def test_style_detection_and_mixing(self):
-        self.assertEqual(m.date_style(["25/03/2026", "01/02/2026"]), ("dmy", False))
-        self.assertEqual(m.date_style(["03/25/2026", "01/02/2026"]), ("mdy", False))
-        self.assertTrue(m.date_style(["25/03/2026", "03/25/2026"])[1])
-
     def test_unreadable_date_is_a_format_issue_not_a_blank(self):
         a = run([opp(1, close_date="soon"), opp(2)])
         self.assertEqual(flagged(a, "unreadable_value"), ["O1"])

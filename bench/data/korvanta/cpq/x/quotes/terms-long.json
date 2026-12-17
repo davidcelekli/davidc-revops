@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Vunhub Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Vunhub Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40543",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Rafe Lyvarn",
+  "billing_email": "ap@vunhub.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vunhub Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rafe Lyvarn",
+   "email": "rafe.lyvarn@vunhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KRV-SEASO-SUPPL-AGREE"
+  },
+  {
+   "quantity": "30",
+   "sku": "KRV-SEED-BAG"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "5",
+   "sku": "KRV-AGRON-ADVIC-PLAN"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 90
+ }
+}

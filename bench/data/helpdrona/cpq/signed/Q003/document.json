@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zeimere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Moss Peirkrusk",
+      "email": "moss.peirkrusk@zeimere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Jypia",
+      "email": "keld.jypia@helpdrona.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "dac3a744f03d711a3d74e8f1f7ef721c8408c5880c163f7f82455375c3fa3d90",
+    "document.html": "fcbc82f7ad1d7973e7678ae754889481a2d0162c914ba426250c960adb71aeab",
+    "document.pdf": "7c3e2970a3cd3af58c10ae8801e6563c51cbfaf335f4d25e03a980affa5bc2e8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9ed83d325f5ee50856e7ff5a6f7a98362a7a13305dc1383da136d95fa724cfe4",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

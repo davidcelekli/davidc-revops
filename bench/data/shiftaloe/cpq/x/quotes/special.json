@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Curport Inc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Curport Inc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40469",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Vero Fyrkme",
+  "billing_email": "ap@curport.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Curport Inc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vero Fyrkme",
+   "email": "vero.fyrkme@curport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SHF-FACIL-MEMBE"
+  },
+  {
+   "quantity": "35",
+   "sku": "SHF-POSTE-BED-UNIT"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "2040"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Service credit",
+   "text": "Each month under the agreed service level gives a credit of 5 percent of that month's fees."
+  }
+ ]
+}

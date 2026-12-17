@@ -1,0 +1,49 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "segments": {
+  "Mid-market": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "refund_share": {
+     "weight": 30
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "pricng": "seat",
+   "segment": "smb",
+   "weights": "recommended"
+  }
+ },
+ "signals": {
+  "refund_share": {
+   "direction": "lower",
+   "label": "refund share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

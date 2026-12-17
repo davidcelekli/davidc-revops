@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Vida Pryskshia",
+    "billing_email": "ap@sarfield.example",
+    "company_number": "CN-75674",
+    "name": "Sarfield Pty Ltd",
+    "phone": "555-0167",
+    "po_number": "PO-1747",
+    "registered_address": "40 Example Road",
+    "tax_id": "EX-TAX-337759"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+      "quantity": "43",
+      "sku": "KFF-OUTLE-EQUIP-LEASE"
+    }
+  ],
+  "name": "Order form: Sarfield Pty Ltd",
+  "signatories": [
+    {
+      "email": "vida.pryskshia@sarfield.example",
+      "name": "Vida Pryskshia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.thandkus@kafferino.example",
+      "name": "Wyn Thandkus",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Sarfield Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KAFF-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Kafferino Inc.",
+    "seller_name": "Kafferino",
+    "use_case": "Automation for Sarfield Pty Ltd"
+  }
+}

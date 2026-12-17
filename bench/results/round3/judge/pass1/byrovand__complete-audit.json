@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Counts of high/medium failure modes, scores (severity x effort), question coverage and stage means match report.json; the first five findings are scored consistently.",
+   "quote": "- 10 failure modes found: 6 high, 4 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts, so no wrong currency sign appears.",
+   "quote": "Pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage and area table headings describe their contents; Findings counts match the findings per stage in report.json.",
+   "quote": "| Stage | Areas scored | Mean level | Lowest | Findings | Not scored |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are deliberate citations; no agent instructions or placeholder text.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary, findings and plan agree on which three fixes lead the first 30 days and on counts.",
+   "quote": "- **#1 Context lost at the CS handoff.** A required handoff template"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three planned fixes each cite an interview answer (question id and quoted words) naming the mechanism; no conflicting evidence is present.",
+   "quote": "- Heard in **REN-Q05** (`references/wiki/areas/renewals-expansion.md`): \"Nothing. The renewal is created by hand when someone remembers.\" Evidence: interview, and the export it named."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Order follows only the formula severity x effort. Medium-severity #4 is in Days 1-30 while high-severity #3 (manual provisioning) and #5 wait for Days 31-60; no exposure or deadline reasoning is given.",
+   "quote": "- **#4 Stage requirements that aren't enforced.** Enforce the few fields"
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "#2 \"RevOps or the CRM administrator builds it; the renewal owner checks\", #4 \"RevOps, with the CRM administrator\" and #6 \"RevOps\" are disjunctive, shared or department-only; no first deliverable or due point is given.",
+   "quote": "- Owner: RevOps, with the CRM administrator."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "Proof is \"moves as the page says\" with no population, target or check date. #7 proof metric Lead stage conversion rate is missing from the Days 1-30 baseline list (only SDR meeting conversion rate is baselined).",
+   "quote": "Done when: Stage field completeness moves as the page says."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "fail",
+   "reason": "Coverage is stated (19 of 279) and unassessed areas are not called healthy, but nothing explains how one interview answer per finding limits action, and no finding carries a caveat or next check.",
+   "quote": "These areas are not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Profile is mid-market, professional-services, services-heavy; #3 gives data-product and API-product fixes (keys, rate limits, credits) with no caveat, nothing uses the buyer calendar or revenue unit, and external examples (Vercel six weeks, a 45% vendor survey, Ramp) have no scope or period.",
+   "quote": "- Fix: Capture delivery parameters on the quote, not after close: for a data product"
+  }
+ ]
+}

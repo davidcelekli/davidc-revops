@@ -1,0 +1,47 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "marketplace",
+ "segments": {
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 60,
+    "red": 60
+   },
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "signals": {
+    "buyer_no_reply_share": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  }
+ },
+ "signals": {
+  "buyer_no_reply_share": {
+   "direction": "lower",
+   "label": "buyer no reply share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

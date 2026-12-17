@@ -1,0 +1,23 @@
+{
+ "as_of": "2026-11-30",
+ "fiscal_year_start_month": 4,
+ "source": "finance export",
+ "title": "Portalune: board numbers",
+ "widgets": [
+  {
+   "data": "bridge.csv",
+   "finance": "finance.csv",
+   "format": "0,0",
+   "id": "ratios",
+   "title": "Efficiency",
+   "type": "board_metrics"
+  },
+  {
+   "data": "bridge_drawn.csv",
+   "format": "0,0",
+   "id": "bridge",
+   "title": "ARR bridge",
+   "type": "arr_bridge"
+  }
+ ]
+}

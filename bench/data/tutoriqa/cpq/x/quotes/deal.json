@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Maekeiss SA",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Maekeiss SA",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40543",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Edda Briapres",
+  "billing_email": "ap@maekeiss.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Tutoriqa",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-TUTO-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Maekeiss SA only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tutoriqa",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Edda Briapres",
+   "email": "edda.briapres@maekeiss.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Giaskdoss",
+   "email": "fia.giaskdoss@tutoriqa.example",
+   "title": "Campus Partnerships Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "TTR-CAMPU-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "TTR-FACUL-HELP-DESK"
+  },
+  {
+   "quantity": "60",
+   "sku": "TTR-STUDE-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "TTR-CAMPU-LAUNC"
+  }
+ ]
+}

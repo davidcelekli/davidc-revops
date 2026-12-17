@@ -1,0 +1,10 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Heiscraft,FAM01-order,2025-04-01,2028-03-31,36,6120,quarterly,advance,net 60,USD,no,subscription
+FAM02-order1-P1,Reiloft,FAM02-order1,2024-02-01,2025-01-31,12,8100,semiannual,advance,net 90,USD,no,subscription
+FAM02-order1-P2,Reiloft,FAM02-order1,2025-02-01,2025-07-31,6,12600,semiannual,advance,net 90,USD,no,subscription
+FAM02-order2-P1,Reiloft,FAM02-order2,2025-08-01,2026-07-31,12,21600,semiannual,advance,net 45,USD,no,subscription
+FAM02-order2-P2,Reiloft,FAM02-order2,2026-08-01,2027-07-31,12,24000,semiannual,advance,net 45,USD,no,subscription
+FAM03-order-P1,Tithford LLC,FAM03-order,2024-01-01,2024-12-31,12,24000000,quarterly,advance,net 45,KRW,no,subscription
+FAM03-order-P2,Tithford LLC,FAM03-order,2025-01-01,2026-12-31,24,19200000,quarterly,advance,net 45,KRW,no,subscription
+FAM04-order1-P1,Nistyl,FAM04-order1,2024-03-01,2026-02-28,24,7080000,annual,advance,net 30,KRW,no,subscription
+FAM04-renewal-P1,Nistyl,FAM04-renewal,2026-03-01,2027-02-28,12,7434000,quarterly,advance,net 90,KRW,no,subscription

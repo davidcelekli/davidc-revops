@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "signals": {
+  "lost_crate_dispute_share": {
+   "direction": "lower",
+   "label": "lost crate dispute share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

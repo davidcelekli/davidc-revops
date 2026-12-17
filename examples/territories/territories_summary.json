@@ -83,9 +83,11 @@
       3.5
     ],
     "small_sample": 30,
+    "date_order": "auto",
     "currency": null,
     "quota_cover_min": 0.8,
     "max_hire_multiple": 3,
+    "hire_team_multiple": 1.5,
     "exclude_house_owners": true
   },
   "segment_by": [
@@ -141,6 +143,7 @@
     },
     "parse_failures": {},
     "mixed_date_formats": [],
+    "date_check": [],
     "unknown_statuses_as_open": {},
     "history_rows_unmatched": 0,
     "closed_deals": 1517,
@@ -5415,7 +5418,11 @@
       "Startups": "thresholds met"
     },
     "house_owners": [],
-    "house_owners_excluded": false
+    "house_owners_excluded": false,
+    "left_out": [],
+    "left_out_applied": false,
+    "kept_owners": [],
+    "role_check": "assessed"
   },
   "moves": {
     "balance": 8,

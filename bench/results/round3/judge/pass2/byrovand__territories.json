@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Balance figures recompute from balance_scorecard.csv: Mid-market mean 536,469,000, CV 0.337, three reps outside the band, and 13 moves as in moves.csv.",
+   "quote": "| Mid-market (indicative only) | 5 | SEK 536,469,000 | 0.337 | 3.51 | 3 | rebalance | 0.229, 3 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Potential, quotas and bookings carry SEK before the figure; the one USD figure is a labelled US benchmark.",
+   "quote": "- Target SEK 223,020,000: **gap of SEK 92,158,148**."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Pipeline coverage is defined as open pipeline over what each rep still has to close, and 1.8x is 1 / 55.4%; the peer means leave out the flagged house account, as stated.",
+   "quote": "Needed: 1.8x = 1 ÷ your 55.4% win rate by count (41 of 74 closed deals won)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "References are to output files the reader opens and to open decisions; no agent instruction or placeholder was found.",
+   "quote": "Per rep before and after: `before_after.csv`. Apply moves at the start of a quarter, not mid-cycle."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Open pipeline is 'locked and never moved', yet the report recommends moving all 23 off-segment companies, four of which hold open pipeline (A00008, A00026, A00031, A00032, SEK 11.9m in all). 21 of the 23 are also Hollis Jilbess's, whose moves another item leaves to the sales leader to decide.",
+   "quote": "- Locked and never moved: open pipeline"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Capacity opens by saying quotas cover only 0.63x of target (about SEK 141.4m of 223.0m) and to fix that before hiring; 101 hires is marked as not a plan.",
+   "quote": "**Quota check: quotas cover only 0.63x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Giso",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Shirntae",
+      "email": "sian.shirntae@giso.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Deisgriv",
+      "email": "bram.deisgriv@tavolzi.example",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "files": {
+    "document.md": "8a8b4618f4ba1f9bf3840f6f1a7f86002c7a369a4f9b5c940b05a0b4783de5eb",
+    "document.html": "558f06ca8929bffefb35a6c660e071f9765c82e4d2188fee3978c7a1e01a7019",
+    "document.pdf": "e825202d50269acf767e72765cc6c8190b20bde8c17d6c3889b9af4c0566ee3a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "134cc6012234f419fad273501641b044452d195d8ba7dd48c4f30e908e615575",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

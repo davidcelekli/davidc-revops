@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Staeworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Weltques",
+      "email": "tamsin.weltques@staeworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Peltvouth",
+      "email": "wyn.peltvouth@lexumbra.example",
+      "title": "Client Partner"
+    }
+  ],
+  "files": {
+    "document.md": "805c54c8fc0ec0c157213376aab69e0328f6de116d7428a252d2b0b013f817ce",
+    "document.html": "b948d69a8478264df2f889dcaec3b014d1ba864bd4f7c01ce9fefd9d86e2290b",
+    "document.pdf": "62cede801abf93eb093161d60a82196e22388f7b71c9a58321bedb1984bf6d0f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "bd35d01883513264cae6966774ad026b324284c3a2078f65f47b8806189f4cbf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

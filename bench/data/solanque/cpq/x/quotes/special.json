@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Brofield GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Brofield GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40469",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Gale Zysheind",
+  "billing_email": "ap@brofield.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Solanque",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SOLA-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Brofield GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Solanque",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Gale Zysheind",
+   "email": "gale.zysheind@brofield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Odo Biàxstir",
+   "email": "odo.biaxstir@solanque.example",
+   "title": "Installer Channel Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SLN-ROOFT-LEASE"
+  },
+  {
+   "quantity": "35",
+   "sku": "SLN-LEASE-PANEL"
+  },
+  {
+   "sku": "CUSTOM-FEED",
+   "quantity": "1",
+   "description": "Custom data feed, nightly, agreed schema",
+   "unit_price": "5670"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Exit after the first year",
+   "text": "The customer may end this order at the end of year 1 with 60 days of written notice."
+  }
+ ]
+}

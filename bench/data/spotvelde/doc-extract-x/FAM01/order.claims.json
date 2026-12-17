@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Truxbri",
+      "value": "Truxbri"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: July 31, 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 5 percent for the same scope of Services.",
+      "value": 5
+    },
+    {
+      "field": "arr",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Annual Fee: CA$21,000.00",
+      "value": "21000.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: July 15, 2025",
+      "value": "2025-07-15"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Client: Truxbri",
+      "value": "Truxbri Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: July 31, 2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Total Contract Value: CA$36,750.00",
+      "value": "36750.00"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "End Date: July 38, 2027",
+      "value": "2027-07-31"
+    }
+  ]
+}

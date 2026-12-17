@@ -1,0 +1,20 @@
+{"name": "revops-bench data-audit numeric 07", "schema": "gradia.agent-eval.dataset.v1", "cases": [
+{"baseline": {"duration_ms": 1984.06, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 4.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xnew-stage-entry-stage-age-neither"},
+{"baseline": {"duration_ms": 1935.412, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 8.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xnew-stage-entry-stage-age-opportunity-row"},
+{"baseline": {"duration_ms": 1811.785, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 4.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xnew-stage-entry-stage-age-stage-history"},
+{"baseline": {"duration_ms": 1757.278, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 2.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xser-da-reviewed"},
+{"baseline": {"duration_ms": 1756.22, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xser-da-still-listed"},
+{"baseline": {"duration_ms": 1770.961, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.0545}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-automation-failure-crm-flow-0"},
+{"baseline": {"duration_ms": 1848.087, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-automation-failure-crm-flow-1"},
+{"baseline": {"duration_ms": 1629.074, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.1591}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-automation-failure-crm-flow-2"},
+{"baseline": {"duration_ms": 1728.863, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-automation-failure-crm-flow-3"},
+{"baseline": {"duration_ms": 1585.894, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.0549}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-automation-failure-crm-overall"},
+{"baseline": {"duration_ms": 1673.851, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 7.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-duplicate-rate-crm-account-surplus"},
+{"baseline": {"duration_ms": 1744.678, "output": {"hit": true, "ran": true, "rel_err": 0.000301000301, "value": 0.1429}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-duplicate-rate-crm-accounts"},
+{"baseline": {"duration_ms": 1953.368, "output": {"hit": true, "ran": true, "rel_err": 0.000224750056, "value": 0.1379}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-duplicate-rate-crm-contacts"},
+{"baseline": {"duration_ms": 1813.075, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.25}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-duplicate-rate-crm-new-contacts"},
+{"baseline": {"duration_ms": 1852.521, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.8}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-stage-completeness-crm-contract"},
+{"baseline": {"duration_ms": 1870.123, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.8}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-stage-completeness-crm-demo"},
+{"baseline": {"duration_ms": 1944.461, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.9}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-stage-completeness-crm-discovery"},
+{"baseline": {"duration_ms": 1907.834, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 0.7}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "voxumi-Xwik-stage-completeness-crm-evaluation"}
+]}

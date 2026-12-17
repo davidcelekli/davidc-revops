@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q01": {
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
+  },
+  "CAD-Q05": {
+   "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "CSM-Q01": {
+   "answer": "Logins and a gut feel. We never checked it against who left.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "health-score-not-validated"
+   ]
+  },
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q08": {
+   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undocumented-crm-fields"
+   ]
+  },
+  "FCS-Q01": {
+   "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "FIN-Q07": {
+   "answer": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "comp-pays-wrong-behaviour"
+   ]
+  },
+  "HND-Q09": {
+   "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sla-breaches-not-tracked"
+   ]
+  },
+  "ICP-Q04": {
+   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q05": {
+   "answer": "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q01": {
+   "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undefined-lifecycle-stages"
+   ]
+  },
+  "MKT-Q01": {
+   "answer": "We count leads, but the target and the bonus are on pipeline that sales accepted.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q10": {
+   "answer": "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
+  },
+  "PIP-Q03": {
+   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q03": {
+   "answer": "Both the rep and the CSM think they do, and nobody wrote it down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-expansion-ownership"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q02": {
+   "answer": "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  }
+ }
+}

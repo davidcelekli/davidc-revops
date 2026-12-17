@@ -18,6 +18,7 @@ import json
 import math
 import os
 import re
+import statistics
 import sys
 from collections import Counter, defaultdict
 
@@ -29,6 +30,7 @@ import revops_labels as rl  # noqa: E402
 # ---------------------------------------------------------------- config
 
 DEFAULTS = {
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     "buckets": [30, 60, 90],            # [pack default] T-30 / T-60 / T-90 days before renewal
     "trap_window_days": 30,             # [pack default] notice deadline within this many days is a trap
     "notice_soon_days": 14,             # [pack default] "Notices due soon": deadlines within this many days
@@ -57,6 +59,16 @@ DEFAULTS = {
     "burn_slow": 0.8,                   # [pack default] burn ratio under which the renewal is at risk of shrinking
     "burn_window_months": 3,            # [filing: MongoDB annualises 90 days for direct customers] run-out rate window
     "burn_runout_margin_days": 30,      # [pack default] a run-out this many days or fewer before renewal is on pace
+    "fiscal_year_start_month": 1,       # [setting] 1 = calendar quarters; 2 = the fiscal year starts in February, ...
+    "adoption_window_days": 30,         # [wiki: a rolling 30 or 90 days] the window "in active use" is counted over
+    "adoption_min_activity": 1,         # [pack default] qualifying actions in the window that make a unit active
+    "adoption_onboarding_days": 90,     # [pack default] accounts this new are judged on onboarding, not on depth
+    "contact_quiet_days": 60,           # [wiki: no logged meeting in the last 60-90 days] the lower bound
+    "contact_gap_days": 90,             # [wiki: the same] the upper bound: the account counts as not in contact
+    "meeting_types": ["meeting", "call", "qbr", "ebr", "business review", "check in", "kickoff", "onsite", "demo",
+                      "workshop", "training", "zoom", "google meet", "teams", "webex", "event", "video", "1:1",
+                      "one on one", "sync", "site visit"],   # [pack default] activity types that are a conversation, not an email
+    "segment_rank_min_accounts": 10,    # [pack default] a segment with fewer accounts is ranked against the whole company
     "small_sample": 30,                 # [pack default] rates under this n are marked "small sample"
 }
 STANDARD_NAMES = ("T-30", "T-60", "T-90", "Later", "Past renewal", "Missed window", "Deadline close", "At risk if business days", "Over cap",
@@ -87,6 +99,8 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS) - set(RETIRED))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     b = cfg["buckets"]
     if not (isinstance(b, list) and b and all(isinstance(x, int) and x > 0 for x in b) and b == sorted(set(b))):
         return "buckets must be a rising list of whole days, such as [30, 60, 90]"
@@ -102,6 +116,21 @@ def check_config(cfg):
         return "health_weights must be numbers of 0 or more, not all 0"
     if not isinstance(cfg["champion_roles"], list) or not all(isinstance(x, str) for x in cfg["champion_roles"]):
         return "champion_roles must be a list of role names"
+    fy = cfg["fiscal_year_start_month"]
+    if isinstance(fy, bool) or not isinstance(fy, int) or not 1 <= fy <= 12:
+        return "fiscal_year_start_month must be a month number from 1 to 12"
+    if cfg["adoption_window_days"] not in (30, 90) or isinstance(cfg["adoption_window_days"], bool):
+        return "adoption_window_days must be 30 or 90"
+    if not isinstance(cfg["adoption_min_activity"], (int, float)) or isinstance(cfg["adoption_min_activity"], bool) \
+            or cfg["adoption_min_activity"] <= 0:
+        return "adoption_min_activity must be a number above 0"
+    for k in ("adoption_onboarding_days", "segment_rank_min_accounts", "contact_quiet_days", "contact_gap_days"):
+        if isinstance(cfg[k], bool) or not isinstance(cfg[k], int) or cfg[k] < 0:
+            return f"{k} must be a whole number of 0 or more"
+    if cfg["contact_quiet_days"] > cfg["contact_gap_days"]:
+        return "contact_quiet_days must not exceed contact_gap_days"
+    if not isinstance(cfg["meeting_types"], list) or not all(isinstance(x, str) and x.strip() for x in cfg["meeting_types"]):
+        return "meeting_types must be a list of activity types"
     if cfg["burn_window_months"] < 1:
         return "burn_window_months must be 1 or more"
     for k in ("health_green", "health_red", "health_min_coverage", "uplift_tolerance_pct", "backtest_auc_bar",
@@ -194,14 +223,36 @@ ALIASES = {
     "opportunities": {
         "opportunity_id": ["opportunity_id", "opp_id", "opportunity", "deal_id", "id"],
         "account": ["account", "account_name", "customer", "account_id"],
-        "type": ["type", "opportunity_type", "deal_type"],
-        "stage": ["stage", "deal_stage", "status"],
-        "created_date": ["created_date", "created", "create_date", "created_at"],
-        "close_date": ["close_date", "closed_date", "close", "due_date"],
+        "type": ["type", "opportunity_type", "deal_type", "dealtype"],
+        "stage": ["stage", "deal_stage", "dealstage", "status"],
+        "created_date": ["created_date", "created", "create_date", "created_at", "createdate"],
+        "close_date": ["close_date", "closed_date", "closedate", "close", "due_date"],
         "owner": ["owner", "opportunity_owner", "deal_owner"],
         "owner_role": ["owner_role", "role", "owner_team", "team"],
         "segment": ["segment", "customer_segment", "tier"],
         "contract_id": ["contract_id", "contract", "renews_contract"],
+        "churn_reason": ["churn_reason", "loss_reason", "lost_reason", "closed_lost_reason", "reason"],
+        "churn_outcome": ["churn_outcome", "renewal_outcome", "outcome"],
+        "churn_flag": ["avoidable", "avoidable_or_unavoidable", "churn_flag", "churn_type"],
+        "churn_explanation": ["churn_explanation", "explanation", "churn_detail", "loss_detail", "churn_notes"],
+    },
+    "adoption": {
+        "account": ["account", "account_name", "customer", "account_id"],
+        "date": ["date", "as_of", "snapshot_date", "period_end", "window_end"],
+        "unit": ["unit", "unit_type", "measure"],
+        "item": ["item", "product", "use_case", "integration", "module", "key_name"],
+        "bought": ["bought", "units_bought", "licensed", "licensed_seats", "seats_purchased", "entitled"],
+        "active": ["active", "units_active", "active_units", "active_seats", "in_use"],
+        "activity": ["activity", "qualifying_actions", "actions", "events"],
+        "window_days": ["window_days", "window"],
+        "environment": ["environment", "env"],
+        "onboarding": ["onboarding", "in_onboarding"],
+    },
+    "activity": {
+        "account": ["account", "account_name", "customer", "account_id"],
+        "date": ["date", "activity_date", "meeting_date", "held_at", "occurred_at", "start_time"],
+        "type": ["type", "activity_type", "channel", "kind"],
+        "status": ["status", "outcome", "result"],
     },
     "contacts": {
         "account": ["account", "account_name", "customer", "account_id"],
@@ -265,18 +316,180 @@ def read_table(path, kind):
     return rows, set(chosen), [h for h in head if h not in used]
 
 
-NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})"
+                          r"(?:(?:,\s*|[T ]\s*)\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:[ap]\.?m\.?)?)?$", re.I)   # with or without a time
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
 
 
-def day_first_for(values):
-    day_ev = month_ev = False
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
     for v in values:
-        m = NUMERIC_DATE.match(str(v).strip())
-        if m:
-            day_ev |= int(m.group(1)) > 12
-            month_ev |= int(m.group(2)) > 12
-    return day_ev and not month_ev
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
+
+
+def day_first_for(values):
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
+    for v in values:
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def date_note(values):
+    """{"date_note": ...} for a file's info when its day/month order is in doubt, else {}."""
+    note = order_note(values)
+    return {"date_note": note} if note else {}
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
 
 
 def to_date(v, day_first=False):
@@ -292,13 +505,7 @@ def to_date(v, day_first=False):
         return dt.date(int(s[:4]), int(s[5:]), 1) if 1 <= int(s[5:]) <= 12 else None
     m = NUMERIC_DATE.match(s)
     if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return numeric_date(*(int(x) for x in m.groups()[:3]), day_first)
     for fmt in TEXT_FORMATS:
         try:
             return dt.datetime.strptime(s, fmt).date()
@@ -484,7 +691,30 @@ NUM_FIELDS = ("term_months", "notice_days", "annual_value", "uplift_cap_pct", "r
               "commitment")
 RENEWED = {"renewed", "renewal signed", "renewal closed", "renewal won", "auto renewed", "renewed early"}
 ENDED = {"cancelled", "canceled", "terminated", "churned", "non renewed", "not renewing", "lost", "closed lost",
-         "ended", "expired"}
+         "ended", "expired", "nonrenewed", "not renewed", "did not renew", "will not renew", "won t renew", "non renewal"}
+# a renewal's outcome, as CRMs write it: the negated forms are read first, so "Closed - Not Won" is lost
+NOT_RENEWED = re.compile(r"\b(lost|lose|closedlost|churn(ed|ing)?|cancell?(ed|ing|ation)?|terminated|declined|withdrawn|lapsed)\b|"
+                         r"\b(not|non|never|no|un|didn t|did not|won t|will not|doesn t|isn t)( be| been| to| closed)? ?"
+                         r"(won|renew(ed|al|ing)?)\b|\bwon t\b")
+IS_RENEWED = re.compile(r"\b(won|closedwon|renewed|signed|booked)\b")
+STILL_OPEN = re.compile(r"\b(yet|to be|awaiting|pending|expected|due|not signed|unsigned|not booked|decision|risk)\b")
+
+
+AFTER_WON = re.compile(r"(\b(?:won|closedwon|renewed|signed|booked)\b.*?) (?:awaiting|pending) (?!.*\b(?:sign\w*|approval|decision|"
+                       r"contract|confirmation|legal|review)\b)\w.*")      # "Closed Won - awaiting PO" is won
+
+
+def renewal_outcome(stage):
+    """"won", "lost" or "" (open, or a stage not known) for an opportunity's stage."""
+    k = norm_key(stage)
+    if k in ("closed", "complete", "completed", "closed completed"):
+        return "won"
+    if re.search(r"\b(not|never) yet\b|\bnot (been )?\w+ yet\b", k):
+        return ""
+    if NOT_RENEWED.search(k) and not re.search(r"\brisk\b", k):
+        return "lost"
+    k = AFTER_WON.sub(r"\1", k)
+    return "won" if IS_RENEWED.search(k) and not STILL_OPEN.search(k) else ""
 
 
 def basis_of(text):
@@ -502,7 +732,8 @@ def load_contracts(path, labels=None):
     name = os.path.basename(path)
     if rows and "account" not in cols:
         raise InputError(f"{name}: no account column (looked for: {', '.join(ALIASES['contracts']['account'])})")
-    day_first = day_first_for([r.get(f, "") for r in rows for f in DATE_FIELDS])
+    dates = [r.get(f, "") for r in rows for f in DATE_FIELDS]
+    day_first = day_first_for(dates)
     out = []
     for r in rows:
         src = f"{name} row {r['_row']}"
@@ -543,9 +774,10 @@ def load_contracts(path, labels=None):
         c["renews"] = r.get("renews_contract", "")
         c["product"] = r.get("product", "")
         c["pricing_model"] = r.get("pricing_model", "")
+        c["_raw"] = r["_raw"]
         out.append(c)
     return out, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched,
-                 "raw": rows}
+                 "raw": rows, **date_note(dates)}
 
 
 def duration_value(field, text):
@@ -1244,15 +1476,18 @@ def load_usage(path):
     if rows and not ({"account", "contract_id"} & cols):
         raise InputError(f"{name}: no account or contract_id column")
     out, bad = defaultdict(float), 0
+    dates = [r.get("month", "") for r in rows]
+    day_first = day_first_for(dates)
     for r in rows:
-        m, v = to_date(r.get("month", "")), to_num(r.get("consumed", ""))
+        m, v = to_date(r.get("month", ""), day_first), to_num(r.get("consumed", ""))
         if m is None or v is None or v < 0:
             bad += 1
             continue
         key = ("contract", r["contract_id"]) if r.get("contract_id") else ("account", norm_key(r.get("account", "")))
         out[(key, dt.date(m.year, m.month, 1))] += v
     return out, {"file": name, "rows": len(rows), "unreadable_rows": bad, "columns": sorted(cols),
-                 "not_matched": unmatched, "raw": rows}
+                 "not_matched": unmatched, "raw": rows,
+                  **date_note(dates)}
 
 
 USAGE_COLS = ["contract_id", "account", "owner", "renewal_date", "currency", "pricing", "commitment", "consumed",
@@ -1264,7 +1499,7 @@ def usage_burn(rows, usage, as_of, cfg):
     projected from the last burn_window_months of usage. Fast burn or a run-out before the renewal opens an early
     renewal; slow burn puts the renewal's size at risk; pay-as-you-go has no commitment to burn."""
     if usage is None:
-        return {"status": "not assessed: no usage file (give --usage to check commitment burn)", "rows": []}
+        return {"status": "not assessed: " + absent("--usage", "no usage file (give --usage to check commitment burn)"), "rows": []}
     out = []
     win = cfg["burn_window_months"]
     for r in rows:
@@ -1376,11 +1611,13 @@ def load_contacts(path):
     name = os.path.basename(path)
     if rows and "account" not in cols:
         raise InputError(f"{name}: no account column")
-    day_first = day_first_for([r.get("last_activity", "") for r in rows])
+    dates = [r.get("last_activity", "") for r in rows]
+    day_first = day_first_for(dates)
     for r in rows:
         r["_last"] = to_date(r.get("last_activity", ""), day_first)
         r["_left"] = norm_key(r.get("left", "")) in LEFT_WORDS
-    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows}
+    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows,
+                  **date_note(dates)}
 
 
 def is_champion_role(role, cfg):
@@ -1426,13 +1663,15 @@ def load_signals(path):
     name = os.path.basename(path)
     if rows and "account" not in cols:
         raise InputError(f"{name}: no account column")
-    day_first = day_first_for([r.get("date", "") for r in rows])
+    dates = [r.get("date", "") for r in rows]
+    day_first = day_first_for(dates)
     for r in rows:
         r["_date"] = to_date(r.get("date", ""), day_first)
         for k in SIGNAL_NUMS:
             r["_" + k] = to_num(r.get(k, ""))
     return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched,
-                  "dated": "date" in cols, "raw": rows}
+                  "dated": "date" in cols, "raw": rows,
+                  **date_note(dates)}
 
 
 def signal_scores(r, cfg):
@@ -1500,7 +1739,39 @@ def latest_signals(rows, as_of):
     return best
 
 
-def health(signal_rows, champ, as_of, cfg):
+NEW_BAND = "not scored: new account"
+
+
+def new_accounts(rows, signal_dates, moves, as_of, cfg):
+    """(accounts that have paid for fewer than backtest_min_tenure_months by their first ARR month in the movements, which
+    get no score or band; {account: start} where only a recent first contract suggests it). The second keep their score:
+    the contract may be a renewal of one the file doesn't show, and a hidden Red is worse than one to check."""
+    def young(d):
+        return add_months(d, cfg["backtest_min_tenure_months"]) > as_of
+    first = {}
+    for m in moves or []:
+        if (m["starting"] or 0) > 0 or m["new"] > 0:
+            d = (m["month"], (m["starting"] or 0) > 0)
+            if m["key"] not in first or d[0] < first[m["key"]][0] or (d[0] == first[m["key"]][0] and d[1]):
+                first[m["key"]] = d
+    starts, renewed, maybe = defaultdict(list), set(), {}
+    for r in rows:
+        st = r["_c"]["fields"].get("start_date")
+        k = norm_key(r["account"])
+        starts[k].append(st["value"] if usable(st) else None)
+        if r["_c"].get("renews"):
+            renewed.add(k)
+    # an upsell booked as "new" opens the movements of an old customer: an older contract or signal says so
+    out = {k for k, (month, held) in first.items() if not held and young(month) and not any(
+        d is not None and not young(d) for d in list(starts.get(k, ())) + list(signal_dates.get(k, ())))}
+    for k, ds in starts.items():
+        if k not in first and k not in renewed and None not in ds and young(min(ds)) and not any(
+                not young(d) for d in signal_dates.get(k, ())):
+            maybe[k] = min(ds)
+    return out, maybe
+
+
+def health(signal_rows, champ, as_of, cfg, new=()):
     """{account: {score, band, coverage, signals}} from each account's latest snapshot."""
     out = {}
     by_acct = (champ or {}).get("by_account", {})
@@ -1511,6 +1782,8 @@ def health(signal_rows, champ, as_of, cfg):
         sc = signal_scores(r, cfg) if r else {}
         sc["champion"] = champion_score(by_acct.get(k))
         score, cov, band = combine(sc, cfg)
+        if k in new:
+            score, band = None, NEW_BAND
         name = r.get("account") if r else by_acct[k]["account"]
         out[name] = {"score": score, "coverage": cov, "band": band, "as_of": r["_date"].isoformat()
                      if r and r["_date"] else "", "signals": {s: (round(sc[s], 1) if sc.get(s) is not None else None)
@@ -1518,7 +1791,7 @@ def health(signal_rows, champ, as_of, cfg):
     return out
 
 
-def at_risk(rows, hl, champ, cfg):
+def at_risk(rows, hl, champ, cfg, reds=None, maybe_new=None, trust_bands=True):
     """Accounts that are red, or whose champion or sponsor left or went quiet; with the soonest open renewal."""
     by_acct = (champ or {}).get("by_account", {})
     soon = {}
@@ -1532,7 +1805,10 @@ def at_risk(rows, hl, champ, cfg):
         st = by_acct.get(k) or {"left": [], "inactive": []}
         reasons = []
         if h and h["band"] == "Red":
-            reasons.append(f"health {h['score']} (red)")
+            since = (maybe_new or {}).get(k)
+            reasons.append(f"health {h['score']} (red)" + (
+                f"; first contract on file started {since.isoformat()}: if it is a new customer, the score means little yet"
+                if since else ""))
         if st["left"] and cfg["champion_left_is_risk"]:
             reasons.append("champion left: " + ", ".join(st["left"]))
         if st["inactive"]:
@@ -1545,16 +1821,22 @@ def at_risk(rows, hl, champ, cfg):
         for r in rs:
             if isinstance(r["annual_value"], (int, float)):
                 vals[r["currency"]] += r["annual_value"]
+        then = [r["annual_value"] for r in rs if first and r["renewal_date"] == first["renewal_date"]
+                and r["currency"] == first["currency"] and isinstance(r["annual_value"], (int, float))]
         acct = names.get(k) or st.get("account") or (first["account"] if first else k)
         band = h["band"] if h else "not assessed: no signals"
         # a single signal scoring under the red line (the champion's own score aside) counts as a kind of signal
         weak = [f"{s} {fmt_value(v)}" for s, v in ((h or {}).get("signals") or {}).items()
-                if s != "champion" and v is not None and v < cfg["health_red"]] if band != "Red" else []
+                if s != "champion" and v is not None and v < (reds or {}).get(k, cfg["health_red"])] \
+            if band != "Red" or not trust_bands else []
         if weak:
             reasons.append("weak signal: " + ", ".join(weak))
-        signals = bool(h and h["band"] == "Red") + bool(st["left"] and cfg["champion_left_is_risk"]) + \
+        signals = bool(trust_bands and h and h["band"] == "Red") + bool(st["left"] and cfg["champion_left_is_risk"]) + \
             bool(st["inactive"]) + bool(weak)   # kinds of signal, not contacts: two quiet champions are one
-        act = band in ("Red", "Yellow") or bool(st["left"] and cfg["champion_left_is_risk"]) or signals >= 2
+        # a band the back-test says not to act on yet puts no account in "action" by itself; the low signals under it can
+        if not trust_bands:
+            signals += max(0, len(weak) - 1)
+        act = (trust_bands and band in ("Red", "Yellow")) or bool(st["left"] and cfg["champion_left_is_risk"]) or signals >= 2
         out.append({"account": acct, "tier": "action" if act else "watch",
                     "health_score": h["score"] if h and h["score"] is not None else "",
                     "band": band, "coverage": h["coverage"] if h else "",
@@ -1568,6 +1850,8 @@ def at_risk(rows, hl, champ, cfg):
                     "signals": "; ".join(f"{s} {v}" for s, v in (h["signals"].items() if h else []) if v is not None),
                     "signals_date": h["as_of"] if h else "",
                     "notice_window": notice_window(first)})
+        if len(vals) == 1 and then and abs(sum(then) - sum(vals.values())) >= 0.01:
+            out[-1]["renewing_then"] = round(sum(then), 2)   # only part of the account's value renews on that date
     out.sort(key=lambda x: (x["tier"] != "action", x["days_to_renewal"] == "",
                             x["days_to_renewal"] if x["days_to_renewal"] != "" else 0, x["account"]))
     return out
@@ -1575,6 +1859,12 @@ def at_risk(rows, hl, champ, cfg):
 
 AT_RISK_COLS = ["account", "health_score", "band", "coverage", "reasons", "renewal_date", "days_to_renewal", "bucket",
                 "owner", "annual_value", "currency", "signals", "signals_date", "tier", "notice_window"]
+
+
+def risk_value(r):
+    """The account's annual value over all its open contracts, and how much of it renews on the date shown."""
+    t, part = money(r["annual_value"], r["currency"]), r.get("renewing_then")
+    return t if part is None else f"{t} ({money(part, r['currency'])} renews then)"
 
 
 def notice_window(r):
@@ -1622,8 +1912,10 @@ def load_movements(path):
         if rows and need not in cols:
             raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['movements'][need])})")
     out, bad, negative, signs = Moves(), 0, [], {"contraction": set(), "churn": set()}
+    dates = [r.get("month", "") for r in rows]
+    day_first = day_first_for(dates)
     for r in rows:
-        m = to_date(r.get("month", ""))
+        m = to_date(r.get("month", ""), day_first)
         amounts = {k: to_num(r.get(k, "")) for k in ("new", "expansion", "contraction", "churn")}
         start = to_num(r.get("starting", "")) if r.get("starting", "") != "" else None
         if m is None or any(r.get(k, "") != "" and v is None for k, v in amounts.items()):
@@ -1648,7 +1940,7 @@ def load_movements(path):
         if len(seen) > 1:
             out.notes.append(f"{k} is written with both signs in {name}; every value is read as a decrease of its size")
     return out, {"file": name, "rows": len(rows), "unreadable_rows": bad, "columns": sorted(cols),
-                 "not_matched": unmatched, "has_starting": "starting" in cols, "raw": rows}
+                 "not_matched": unmatched, "has_starting": "starting" in cols, "raw": rows, **date_note(dates)}
 
 
 SHARED_SIGNS = {"$": {"USD", "CAD", "AUD", "NZD", "HKD", "SGD", "MXN", "BRL"}, "¥": {"JPY", "CNY"}}
@@ -1734,8 +2026,12 @@ def month_label(d):
     return f"{d.year}-{d.month:02d}"
 
 
-def quarter_label(d):
-    return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
+def quarter_label(d, fs=1):
+    """2026-Q1 for calendar quarters; FY2027-Q1 when the fiscal year starts in another month (named by the calendar
+    year it ends in, as in revops-marketing-performance)."""
+    if fs == 1:
+        return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
+    return f"FY{d.year + (1 if d.month >= fs else 0)}-Q{(d.month - fs) % 12 // 3 + 1}"
 
 
 def month_range(a, b):
@@ -1750,7 +2046,7 @@ def ratios(st, exp, con, chu):
     """NRR and GRR in percent, rounded as revops-dashboards' revenue_types.py rounds them."""
     if not st:
         return "", ""
-    return round((st + exp - con - chu) / st * 100, 1), round((st - con - chu) / st * 100, 1)
+    return round((st + exp - con - chu) / st * 100, 1) + 0.0, round((st - con - chu) / st * 100, 1) + 0.0   # never -0.0
 
 
 def balances(moves):
@@ -1856,12 +2152,12 @@ def retention(moves, cfg):
         return {"rows": [], "notes": ["no readable movement rows"], "months": []}
     months, table, names, notes = balances(moves)
     notes = list(getattr(moves, "notes", [])) + notes
-    small = cfg["small_sample"]
+    small, fs = cfg["small_sample"], cfg["fiscal_year_start_month"]
     keys = sorted(table)
     rows = [period_row("month", month_label(m), "", keys, table, [m], small) for m in months]
     quarters = defaultdict(list)
     for m in months:
-        quarters[quarter_label(m)].append(m)
+        quarters[quarter_label(m, fs)].append(m)
     for q, ms in quarters.items():
         if len(ms) == 3:
             rows.append(period_row("quarter", q, "", keys, table, ms, small))
@@ -1881,7 +2177,7 @@ def retention(moves, cfg):
             continue
         m_new = next((m for m in months if table[k][m][0] is not None and table[k][m][0] <= 0.005
                       and table[k][m][1]["new"] > 0), None)
-        cohorts[quarter_label(m_new) if m_new else "start not found"].append(k)
+        cohorts[quarter_label(m_new, fs) if m_new else "start not found"].append(k)
     qlist = list(quarters)
     whole = [q for q in qlist if len(quarters[q]) == 3]
     for c in sorted(cohorts, key=lambda c: (c == "start not found", not c.startswith("before"), c)):
@@ -1945,7 +2241,8 @@ def backtest(signal_rows, signal_info, moves, cfg, as_of):
     result: separates, does not separate, or small sample. Champion status is current only, so it is left out."""
     no = "not tested on your data: "
     if not moves:
-        return {"status": no + "no arr_movements file, so there is no churn history to test against"}
+        return {"status": no + absent("--arr-movements", "no arr_movements file") + ", so there is no churn history to test "
+                                                                                   "against"}
     if not signal_info.get("dated"):
         return {"status": no + "the signals have no dates, so no score can be placed before a churn"}
     months, table, names, _ = balances(moves)
@@ -2110,7 +2407,9 @@ PROFILE_DIMS = {"pricing": ("seat", "usage", "hybrid", "services-heavy", "market
                 "segment": ("smb", "mid-market", "enterprise"),
                 "product": ("application", "api", "data", "infrastructure")}
 PROFILE_KEYS = set(PROFILE_DIMS) | {"key_integrations", "success_milestones", "signals", "weights",
-                                    "contraction_share", "expansion_owner"}
+                                    "contraction_share", "expansion_owner", "segments"}
+SEGMENT_KEYS = (PROFILE_KEYS - {"expansion_owner", "segments"}) | {"labels", "bands"}   # what one segment may set
+SEGMENT_COLUMN = {"segment": ["segment", "customer_segment", "account_segment", "company_segment", "market_segment"]}
 SCALES = ("share", "trend", "percentile", "score")
 MATRIX_DEFAULTS = {
     "custom_weight": 10,         # [pack default] start weight of a signal the catalogue doesn't know
@@ -2206,40 +2505,66 @@ def load_profile(path):
         raise InputError(f"profile: {e}")
     if not isinstance(p, dict):
         raise InputError("profile: must be a JSON object")
-    bad = sorted(set(p) - PROFILE_KEYS)
+    check_profile(p, PROFILE_KEYS, "profile")
+    segs = p.get("segments", {})
+    if not isinstance(segs, dict) or not all(k.strip() and isinstance(v, dict) for k, v in segs.items()):
+        raise InputError("profile: segments must be an object of {name: {the keys this segment overrides}}")
+    taken = {}
+    for name, b in segs.items():
+        at = f"profile: segments.{name}"
+        check_profile(b, SEGMENT_KEYS, at)
+        labels = b.get("labels", [])
+        if not (isinstance(labels, list) and all(isinstance(x, str) and seg_key(x) for x in labels)):
+            raise InputError(f"{at}: labels must be a list of the names your files use for this segment")
+        for x in [name] + labels:
+            if taken.setdefault(seg_key(x), name) != name:
+                raise InputError(f"{at}: '{x}' is already used by segments.{taken[seg_key(x)]}")
+        bands = b.get("bands", {})
+        odd = sorted(set(bands) - {"green", "red"}) if isinstance(bands, dict) else []
+        if odd or not isinstance(bands, dict) or not all(
+                isinstance(x, (int, float)) and not isinstance(x, bool) and 0 < x <= 100 for x in bands.values()):
+            raise InputError(f"{at}: " + (f"unknown key(s) in bands: {', '.join(odd)}; " if odd else "") +
+                             "bands takes green and red, each above 0 and up to 100")
+    return p
+
+
+def check_profile(p, keys, at):
+    """The checks shared by the profile and each segment's block; `at` starts every message."""
+    bad = sorted(set(p) - keys)
     if bad:
-        raise InputError(f"profile: unknown key(s) {', '.join(bad)} (keys: {', '.join(sorted(PROFILE_KEYS))})")
+        raise InputError(f"{at}: unknown key(s) {', '.join(bad)} (keys: {', '.join(sorted(keys))})")
     for k, allowed in PROFILE_DIMS.items():
         if k in p and norm_key(str(p[k])).replace(" ", "-") not in allowed:
-            raise InputError(f"profile: {k} must be one of {', '.join(allowed)}")
+            raise InputError(f"{at}: {k} must be one of {', '.join(allowed)}")
         if k in p:
             p[k] = norm_key(str(p[k])).replace(" ", "-")
     for k in ("key_integrations", "success_milestones"):
         if k in p and not (isinstance(p[k], list) and all(isinstance(x, str) for x in p[k])):
-            raise InputError(f"profile: {k} must be a list of names")
+            raise InputError(f"{at}: {k} must be a list of names")
     if "weights" in p and p["weights"] not in ("start", "recommended"):
-        raise InputError("profile: weights must be \"start\" or \"recommended\"")
+        raise InputError(f"{at}: weights must be \"start\" or \"recommended\"")
     v = p.get("contraction_share", MATRIX_DEFAULTS["contraction_share"])
     if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v <= 1:
-        raise InputError("profile: contraction_share must be a share above 0, up to 1")
+        raise InputError(f"{at}: contraction_share must be a share above 0, up to 1")
     sigs = p.get("signals", {})
     if not isinstance(sigs, dict):
-        raise InputError("profile: signals must be an object of {signal: {weight, direction, scale, label}}")
+        raise InputError(f"{at}: signals must be an object of {{signal: {{weight, direction, scale, label}}}}")
     for name, spec in sigs.items():
-        if not isinstance(spec, dict) or set(spec) - {"weight", "direction", "scale", "label"}:
-            raise InputError(f"profile: signals.{name} takes weight, direction, scale, label")
+        odd = sorted(set(spec) - {"weight", "direction", "scale", "label"}) if isinstance(spec, dict) else []
+        if odd or not isinstance(spec, dict):
+            raise InputError(f"{at}: signals.{name}" + (f": unknown key(s) {', '.join(odd)}; it" if odd else "") +
+                             " takes weight, direction, scale, label")
         w = spec.get("weight", 0)
         if isinstance(w, bool) or not isinstance(w, (int, float)) or w < 0:
-            raise InputError(f"profile: signals.{name}.weight must be a number of 0 or more")
+            raise InputError(f"{at}: signals.{name}.weight must be a number of 0 or more")
         if spec.get("direction", "higher") not in ("higher", "lower"):
-            raise InputError(f"profile: signals.{name}.direction must be higher or lower (which is healthier)")
+            raise InputError(f"{at}: signals.{name}.direction must be higher or lower (which is healthier)")
         if spec.get("scale", "percentile") not in SCALES:
-            raise InputError(f"profile: signals.{name}.scale must be one of {', '.join(SCALES)}")
+            raise InputError(f"{at}: signals.{name}.scale must be one of {', '.join(SCALES)}")
     eo = p.get("expansion_owner")
     if eo is not None and not (isinstance(eo, str) or (isinstance(eo, dict) and all(
             isinstance(x, str) for x in eo.values()))):
-        raise InputError("profile: expansion_owner is a role, or {segment: role}")
-    return p
+        raise InputError(f"{at}: expansion_owner is a role, or {{segment: role}}")
 
 
 def fits_profile(signal, dims):
@@ -2335,11 +2660,13 @@ def load_signals_long(path):
     for need in ("account", "signal", "value"):
         if rows and need not in cols:
             raise InputError(f"{name}: no {need} column (a long signals file has account, date, signal, value)")
-    day_first = day_first_for([r.get("date", "") for r in rows])
+    dates = [r.get("date", "") for r in rows]
+    day_first = day_first_for(dates)
     for r in rows:
         r["_date"] = to_date(r.get("date", ""), day_first)
     return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched,
-                  "dated": "date" in cols, "raw": rows}
+                  "dated": "date" in cols, "raw": rows,
+                  **date_note(dates)}
 
 
 def is_long_file(path):
@@ -2411,11 +2738,33 @@ def value_tiers(rows):
     return {k: ("low", "middle", "top")[min(2, 3 * i // n)] for i, k in enumerate(order)}
 
 
-def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None):
+COMPANY_RANK = "percentile, ranked company-wide (few accounts in this segment)"
+
+
+def pct_rank(n, vals):
+    """Where n stands among vals (n is one of them), 0 to 100; 50 when it stands alone."""
+    return 50.0 if len(vals) == 1 else 100.0 * (sum(x < n for x in vals) + 0.5 * (sum(x == n for x in vals) - 1)) / \
+        (len(vals) - 1)
+
+
+def long_values(long_rows):
+    """{signal id: {date: {account key: number}}} of the long file."""
+    out = defaultdict(lambda: defaultdict(dict))
+    for r in long_rows:
+        s, n = norm_key(r.get("signal", "")), to_num(r.get("value", ""))
+        if s:
+            out[LONG_NAME.get(s, s.replace(" ", "_"))][r["_date"]][norm_key(r.get("account", ""))] = n
+    return {s: {d: [v for v in kv.values() if v is not None] for d, kv in by.items()} for s, by in out.items()}
+
+
+def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None, wide=None):
     """{account key: {date or None: {signal: 0-100}}} from the wide signals, the long file (scaled per signal) and the
-    burn series; plus {signal: spec} for each long signal and the display names."""
+    burn series; plus {signal: spec} for each long signal and the display names. `wide` = (all signal rows, all long
+    rows, all tiers): a segment with few accounts is ranked against the whole company, since the lower of two accounts
+    is at 0 by construction."""
+    few, all_long = cfg["segment_rank_min_accounts"], long_values(wide[1]) if wide else {}
     snaps = defaultdict(lambda: defaultdict(dict))
-    names = {}
+    names, specs = {}, {}
     for r in sig_rows:
         k = norm_key(r.get("account", ""))
         names.setdefault(k, r.get("account", ""))
@@ -2426,20 +2775,27 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None):
             k = norm_key(r.get("account", ""))
             if r.get("_open_tickets") is not None and k in tiers:
                 by[(r["_date"], tiers[k])].append((k, r["_open_tickets"]))
+        size = defaultdict(int)
+        for (d, _t), kv in by.items():
+            size[d] += len(kv)
+        pool = defaultdict(list)
+        if wide and size and max(size.values()) < few:
+            for r in wide[0]:
+                k = norm_key(r.get("account", ""))
+                if r.get("_open_tickets") is not None and k in wide[2]:
+                    pool[(r["_date"], wide[2][k])].append(r["_open_tickets"])
+            specs["support_by_tier"] = {"scale": COMPANY_RANK, "direction": "lower"}
         for (d, _t), kv in by.items():
             vals = [v for _, v in kv]
             for k, v in kv:
-                pr = 50.0 if len(vals) == 1 else 100.0 * (sum(x < v for x in vals) + 0.5 * (
-                    sum(x == v for x in vals) - 1)) / (len(vals) - 1)
-                snaps[k][d]["support_by_tier"] = round(100 - pr, 1)
+                snaps[k][d]["support_by_tier"] = round(100 - pct_rank(v, pool.get((d, wide[2][k])) if pool else vals), 6)
     for k, series in burn.items():
         for d, ratio in series:
-            snaps[k][d]["commitment_burn"] = round(min(1.0, max(0.0, ratio)) * 100, 1)
+            snaps[k][d]["commitment_burn"] = round(min(1.0, max(0.0, ratio)) * 100, 6)
     user = (profile or {}).get("signals", {})
     integ = {norm_key(x) for x in dims["key_integrations"]["value"]}
     miles = {norm_key(x) for x in dims["success_milestones"]["value"]}
     raw = defaultdict(lambda: defaultdict(dict))       # signal -> account -> date -> value text
-    specs = {}
     groups = defaultdict(lambda: defaultdict(dict))    # composite -> (account, date) -> {member: done}
     for r in long_rows:
         k = norm_key(r.get("account", ""))
@@ -2457,7 +2813,7 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None):
         raw[sid][k][r["_date"]] = r.get("value", "")
     for sid, members in (("integrations_live", integ), ("milestone_progress", miles)):
         for (k, d), done in groups[sid].items():
-            snaps[k][d][sid] = round(100.0 * sum(done.get(m, False) for m in members) / len(members), 1)
+            snaps[k][d][sid] = round(100.0 * sum(done.get(m, False) for m in members) / len(members), 6)
         if groups[sid]:
             specs[sid] = {"scale": "share", "direction": "higher", "from": sorted(members)}
     for sid, per in raw.items():
@@ -2475,15 +2831,14 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None):
                     n = to_num(v)
                     if n is not None:
                         by_date[d].append((k, n))
+            pool = all_long.get(sid) if wide and by_date and max(len(kv) for kv in by_date.values()) < few else None
+            if pool:
+                specs[sid]["scale"] = COMPANY_RANK
             for d, kv in by_date.items():
-                vals = [n for _, n in kv]
+                vals = pool[d] if pool else [n for _, n in kv]
                 for k, n in kv:
-                    if len(vals) == 1:
-                        pr = 50.0
-                    else:
-                        pr = 100.0 * (sum(x < n for x in vals) + 0.5 * (sum(x == n for x in vals) - 1)) / \
-                            (len(vals) - 1)
-                    snaps[k][d][sid] = round(100 - pr if flip else pr, 1)
+                    pr = pct_rank(n, vals)
+                    snaps[k][d][sid] = round(100 - pr if flip else pr, 6)
         else:
             for k, dv in per.items():
                 dated = sorted((d for d in dv if d is not None))
@@ -2506,7 +2861,7 @@ def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None):
                     if sc is not None:
                         if flip and scale in ("score", "share"):
                             sc = 100 - sc
-                        snaps[k][d][sid] = round(sc, 1)
+                        snaps[k][d][sid] = round(sc, 6)
     return snaps, specs, names
 
 
@@ -2555,7 +2910,7 @@ def latest_matrix(snaps, as_of):
     return out
 
 
-def matrix_health(snaps, names, champ, weights, as_of, cfg):
+def matrix_health(snaps, names, champ, weights, as_of, cfg, new=()):
     """The health() shape, scored with the matrix weights."""
     wcfg = dict(cfg, health_weights={w["signal"]: w["weight"] for w in weights})
     order = [w["signal"] for w in weights if w["weight"] > 0]
@@ -2568,13 +2923,15 @@ def matrix_health(snaps, names, champ, weights, as_of, cfg):
         sc["champion"] = champion_score(by_acct.get(k))
         score, cov, band = combine({s: v for s, v in sc.items() if s in order}, wcfg) if order else \
             (None, 0.0, "not assessed: no signals")
-        name = names.get(k) or by_acct[k]["account"]
+        if k in new:
+            score, band = None, NEW_BAND
+        name = names[k] if k in names else by_acct[k]["account"]
         out[name] = {"score": score, "coverage": cov, "band": band, "as_of": when.isoformat() if when else "",
                      "signals": {s: (round(sc[s], 1) if sc.get(s) is not None else None) for s in order}}
     return out
 
 
-def calib_outcomes(moves, share):
+def calib_outcomes(moves, share, only=None):
     """Outcomes for the calibration: avoidable churn, a month's contraction of at least `share` of the account's ARR,
     and accounts still holding ARR at the end of the file with neither (stayed). One outcome per account (the first
     event), as the back-test counts one per churn."""
@@ -2586,6 +2943,8 @@ def calib_outcomes(moves, share):
     last_end = add_months(months[-1], 1) - dt.timedelta(days=1)
     first_arr, outcomes, unavoidable = {}, [], 0
     for k, row in table.items():
+        if only is not None and k not in only:     # one segment's accounts, over the whole file's months
+            continue
         for m in months:
             b, mv, e = row[m]
             if (b or 0) > 0.005 or (e or 0) > 0.005:
@@ -2618,8 +2977,15 @@ def lowest_third_lift(pairs):
     if not pairs:
         return None
     base = sum(p for _, p in pairs) / len(pairs)
-    low = sorted(pairs, key=lambda x: x[0])[:max(1, math.ceil(len(pairs) / 3))]
-    return round((sum(p for _, p in low) / len(low)) / base, 2) if base else None
+    size = left = max(1, math.ceil(len(pairs) / 3))
+    groups, events = defaultdict(list), 0.0
+    for v, p in pairs:
+        groups[v].append(p)
+    for v in sorted(groups):      # accounts tied at the cut share the places left, so row order can't decide
+        take = min(left, len(groups[v]))
+        events += take * sum(groups[v]) / len(groups[v])
+        left -= take
+    return round(events / size / base, 2) if base else None
 
 
 def coin_toss_se(n_pos, n_neg):
@@ -2663,7 +3029,7 @@ def score_at_lead(points, wmap, cfg):
     return out
 
 
-def calibrate(snaps, weights, moves, cfg, profile, excluded=()):
+def calibrate(snaps, weights, moves, cfg, profile, excluded=(), only=None):
     """Each signal's and the whole score's AUC and lift against churn or contraction, read a fixed lead before each
     outcome, with the small-sample guards of the back-test; recommended weights from the excess AUC of the signals
     that predict, withheld when the history is too small."""
@@ -2673,16 +3039,16 @@ def calibrate(snaps, weights, moves, cfg, profile, excluded=()):
             "the account's ARR", "contraction_share": share, "rows": [], "score": None,
             "recommended_weights": None, "small_sample": True}
     if not moves:
-        return {**base, "status": "not tested on your data: no arr_movements file",
+        return {**base, "status": "not tested on your data: " + absent("--arr-movements", "no arr_movements file"),
                 "recommendation_note": "no history: keep the start weights"}
-    months, names, first_arr, outcomes, unavoidable = calib_outcomes(moves, share)
+    months, names, first_arr, outcomes, unavoidable = calib_outcomes(moves, share, only)
     if not any(o[2] for o in outcomes):
         return {**base, "status": "not tested on your data: no churn or contraction in arr_movements",
                 "recommendation_note": "no outcomes to test against: keep the start weights"}
     wmap = {w["signal"]: w["weight"] for w in weights}
     per_signal, points, too_new = defaultdict(list), [], 0
-    events = Counter(o[3] for o in outcomes if o[2])
-    for k, when, pos, _kind in outcomes:
+    events, unscored = Counter(), 0
+    for k, when, pos, kind in outcomes:
         point = when - dt.timedelta(days=lead)
         start = first_arr.get(k)
         if start is not None and add_months(start, cfg["backtest_min_tenure_months"]) > point:
@@ -2694,6 +3060,10 @@ def calibrate(snaps, weights, moves, cfg, profile, excluded=()):
         for s, v in near.items():
             per_signal[s].append((v, pos))
         points.append((near, pos))
+        if pos and score_at_lead([(near, pos)], wmap, cfg):
+            events[kind] += 1
+        elif pos:
+            unscored += 1
     small_n, min_ev = cfg["small_sample"], cfg["backtest_min_churns"]
     row = lambda signal, pairs: calib_row(signal, pairs, cfg)  # noqa: E731
     score_pairs = score_at_lead(points, wmap, cfg)
@@ -2709,7 +3079,7 @@ def calibrate(snaps, weights, moves, cfg, profile, excluded=()):
     score = row("whole score", score_pairs)
     small = score["verdict"] in ("small sample", "not tested")
     out = {**base, "status": "tested", "events": dict(events), "excluded_unavoidable": unavoidable,
-           "excluded_new": too_new, "rows": rows, "score": score, "small_sample": small, "_points": points,
+           "excluded_new": too_new, "events_without_score": unscored, "rows": rows, "score": score, "small_sample": small, "_points": points,
            "file_months": [months[0].strftime("%Y-%m"), months[-1].strftime("%Y-%m")]}
     tested = [r for r in rows if r["verdict"] not in ("not tested",)]
     best = max((r for r in tested if r["auc"] is not None), key=lambda r: r["auc"], default=None)
@@ -2763,14 +3133,16 @@ SEGMENT_ACTIONS = {
 }
 
 
-def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profile, moves, as_of, cfg, legacy_hl):
-    """The health matrix document, the health scores the at-risk list uses, and whether the matrix is fitted."""
+def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profile, moves, as_of, cfg, legacy_hl,
+                 only=None, company=None, new=(), wide=None):
+    """The health matrix document, the health scores the at-risk list uses, and whether the matrix is fitted. For one
+    segment: `only` is its account keys and `company` the company-wide document to fall back on."""
     fitted = bool(profile) or bool(long_rows)
     long_names = sorted({r.get("signal", "") for r in long_rows if r.get("signal")})
     dims = detect_profile(profile, rows, sig_info, long_names, usage)
     burn = burn_history(rows, usage)
-    snaps, specs, names = matrix_snapshots(sig, long_rows, burn, dims, profile, cfg, value_tiers(rows))
-    if any("support_by_tier" in v for by_date in snaps.values() for v in by_date.values()):
+    snaps, specs, names = matrix_snapshots(sig, long_rows, burn, dims, profile, cfg, value_tiers(rows), wide)
+    if "support_by_tier" not in specs and any("support_by_tier" in v for by_date in snaps.values() for v in by_date.values()):
         specs["support_by_tier"] = {"scale": "percentile within tier (annual value thirds)", "direction": "lower"}
     present = {s for by_date in snaps.values() for v in by_date.values() for s in v}
     weights = matrix_weights(present, dims, profile, cfg, fitted, champ)
@@ -2786,11 +3158,21 @@ def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profil
     user = (profile or {}).get("signals", {})
     excluded = {w["signal"] for w in weights if ruled_out_by_stated(w["signal"], dims) and
                 "weight" not in user.get(w["signal"], {})}
-    cal = calibrate(snaps, weights, moves, cfg, profile, excluded)
+    cal = calibrate(snaps, weights, moves, cfg, profile, excluded, only)
     flags = []
+    ranked = [w["label"] for w in weights if w["scale"] == COMPANY_RANK]
+    if ranked:
+        flags.append({"kind": "note", "signal": "", "text": f"{', '.join(ranked)}: fewer than {cfg['segment_rank_min_accounts']} "
+                      "accounts in this segment, so the percentile is the account's place in the whole company, not in the "
+                      "segment (segment_rank_min_accounts)"})
     used = "start"
     points = cal.pop("_points", [])
-    if (profile or {}).get("weights") == "recommended":
+    asked = (profile or {}).get("weights") == "recommended"
+    if company is not None and cal["small_sample"]:
+        borrowed = fall_back(cal, company, weights, excluded, profile, asked)
+        if borrowed:
+            used, asked = "recommended, company-wide", False
+    if asked:
         if cal.get("recommended_weights"):
             used = "recommended"
             for w in weights:
@@ -2807,7 +3189,7 @@ def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profil
             flags.append({"kind": "note", "signal": "", "text": "recommended weights were asked for, but "
                           + why[:1].lower() + why[1:] + "; the start weights are used"})
     if fitted:
-        hl = matrix_health(snaps, names, champ, weights, as_of, cfg)
+        hl = matrix_health(snaps, names, champ, weights, as_of, cfg, new)
     else:
         hl = legacy_hl
     for w in weights:
@@ -2831,9 +3213,9 @@ def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profil
             continue
         how = "stated" if any(dims[k]["how"] == "stated" for alt in c["applies"] for k in alt if k in PROFILE_DIMS) \
             or any("given" in alt for alt in c["applies"]) else "detected"
-        name = c["names"][0] if c["names"] else c["id"]
         add = ("give --usage with a commitment on each contract, or " if c["id"] == "commitment_burn" else "") + \
-            f"add it as a long-format signal ({name})"
+            f"add it as a long-format signal ({c['id']})" if c["names"] else \
+            "add seats_used and seats_purchased to the health signals"
         flags.append({"kind": "missing", "signal": c["id"], "text": f"{c['label']} fits this business ({how} "
                       f"profile) but is not in your data: {add}"})
     if "commitment_burn" in present and not any(w["signal"] == "commitment_burn" and w["in_score"] for w in weights):
@@ -2883,6 +3265,299 @@ def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profil
     return doc, hl, fitted
 
 
+def fall_back(cal, company, weights, excluded, profile, asked):
+    """A segment whose own history is too small: the company-wide calibration, labelled as such, and its recommended
+    weights when the profile asks for recommended ones. True when the weights were borrowed."""
+    cc = company["calibration"]
+    ok = not cc["small_sample"]
+    rec = cc.get("recommended_weights") if ok else None
+    own = (profile or {}).get("_own_weights", set())        # weights the segment's own block states win
+    new = {w["signal"]: 0 if w["signal"] in excluded else rec[w["signal"]] for w in weights
+           if w["signal"] in rec and w["signal"] not in own} if rec else {}
+    after = {w["signal"]: new.get(w["signal"], w["weight"]) for w in weights}
+    use = bool(asked and new and any(after.values()))
+    if use:
+        for w in weights:
+            w["weight"] = after[w["signal"]]
+            w["in_score"] = w["weight"] > 0
+    text = ("This segment's own history is too small to calibrate, so no weights are recommended for it. " +
+            (f"Company-wide, all segments together, the score has AUC {cc['score']['auc']:.2f} ({cc['score']['verdict']}); "
+             "that is not evidence about this segment" if ok else
+             "The company-wide history is too small as well") +
+            ("; the company-wide recommended weights are in use" if use else "; the start weights are in use"))
+    if use:
+        cal["recommendation_note"] = cal["recommendation_note"].replace("keep the start weights and review",
+                                                                        "review")
+    cal["fallback"] = {"source": "company-wide calibration" if ok else "none: company-wide history too small as well",
+                       "score": cc["score"] if ok else None, "recommended_weights": rec, "weights_applied": use,
+                       "text": text}
+    return use
+
+
+def seg_key(s):
+    """A segment label for matching: case, spaces and punctuation don't count; letters of any script do."""
+    return re.sub(r"[\W_]+", " ", str(s or "").casefold()).strip()
+
+
+def segment_labels(rows, sig, long_rows, contacts, as_of):
+    """({account key: {source: labels}}, {source: column}). Contracts: the open ones, else the latest that has a label.
+    Signals: the latest date that has one (a customer that moved segment is not a conflict). Contacts: all."""
+    out, cols = defaultdict(dict), {}
+    for source, items in (("contracts", [(r["_c"].get("_raw") or {}, r["account"], r) for r in rows]),
+                          ("signals", [(r["_raw"], r.get("account", ""), r) for r in sig]),
+                          ("long signals", [(r["_raw"], r.get("account", ""), r) for r in long_rows]),
+                          ("contacts", [(r["_raw"], r.get("account", ""), r) for r in contacts])):
+        col = rl.pick_columns(sorted({h for raw, _, _ in items for h in raw}), SEGMENT_COLUMN, LABELS).get("segment")
+        if not col:
+            continue
+        cols[source] = col
+        per = defaultdict(list)
+        for raw, account, r in items:
+            label = str(raw.get(col) or "").strip()
+            if not seg_key(label) or not norm_key(account):
+                continue
+            if source == "contracts":
+                st = r["_c"]["fields"].get("start_date")
+                when = (is_open(r), dt.date.min if is_open(r) or not usable(st) else st["value"])
+            elif source == "contacts":
+                when = 0
+            else:
+                if r["_date"] and r["_date"] > as_of:
+                    continue
+                when = r["_date"] or dt.date.min
+            per[norm_key(account)].append((when, label))
+        for k, xs in per.items():
+            last = max(w for w, _ in xs)
+            out[k][source] = sorted({x for w, x in xs if w == last})
+    return out, cols
+
+
+def assign_segments(keys, labels, blocks):
+    """{account key: (block or None, label text, reason it uses the company-wide matrix, conflict)}."""
+    to = {seg_key(x): name for name, b in blocks.items() for x in [name] + b.get("labels", [])}
+    out = {}
+    for k in keys:
+        found_in = labels.get(k, {})
+        seen = {}
+        for xs in found_in.values():
+            for x in xs:
+                seen.setdefault(seg_key(x), x)
+        names = sorted(seen.values())
+        hit = {to.get(x) for x in seen}
+        text = "; ".join(names)
+        if not seen:
+            out[k] = (None, "", "no segment", "")
+        elif len(hit) == 1 and None not in hit:
+            out[k] = (hit.pop(), text, "", "")
+        elif len(seen) > 1:
+            where = "; ".join(f"{src}: {', '.join(xs)}" for src, xs in found_in.items())
+            out[k] = (None, text, "conflicting segments", where)
+        else:
+            out[k] = (None, text, "segment not in the profile", "")
+    return out
+
+
+def segment_profile(profile, block):
+    """The company's profile with what the block names on top; signals are merged signal by signal, key by key."""
+    p = {k: v for k, v in profile.items() if k not in ("segments", "signals")}
+    p.update({k: v for k, v in block.items() if k not in ("labels", "bands", "signals")})
+    sigs = {k: dict(v) for k, v in profile.get("signals", {}).items()}
+    for k, v in block.get("signals", {}).items():
+        sigs[k] = {**sigs.get(k, {}), **v}
+    p["signals"] = sigs
+    p["_own_weights"] = {k for k, v in block.get("signals", {}).items() if "weight" in v}
+    return p
+
+
+SEGMENT_CAUTION = ("Each segment has its own weights, percentiles and bands, so a score of 70 in one does not mean the "
+                   "same risk as 70 in another. Compare bands across segments, not scores: the at-risk list is ranked "
+                   "by band, then annual value")
+
+
+def segment_differences(docs):
+    """Signals that behave differently in two segments, when neither sample is small: one predicts and the other points
+    the wrong way; or one predicts, the other shows nothing, and the gap between the two AUCs is itself beyond noise."""
+    out, names = [], list(docs)
+    tested = {n: {r["signal"]: r for r in d["calibration"]["rows"] if r["verdict"] in (
+        "predicts", "predicts nothing", "points the wrong way")} for n, d in docs.items()}
+    way = {n: {w["signal"]: w["direction"] for w in d["inputs"]} for n, d in docs.items()}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            for s in [x for x in tested[a] if x in tested[b] and way[a][x] == way[b][x]]:
+                hi, lo = sorted((a, b), key=lambda n: -tested[n][s]["auc"])
+                x, y = tested[hi][s], tested[lo][s]
+                if x["verdict"] != "predicts" or y["verdict"] == "predicts":
+                    continue
+                se = math.sqrt(sum(coin_toss_se(r["events"], r["accounts"] - r["events"]) ** 2 for r in (x, y)))
+                wrong = y["verdict"] == "points the wrong way"
+                if not wrong and x["auc"] - y["auc"] <= MATRIX_DEFAULTS["auc_z"] * se:
+                    continue
+                out.append({"signal": s, "kind": "opposite directions" if wrong else "predicts in one only",
+                            "predicts_in": hi, "auc_predicts": x["auc"], "other": lo, "auc_other": y["auc"],
+                            "text": f"{s} predicts in {hi} (AUC {x['auc']:.2f}, {x['events']} events in {x['accounts']} "
+                                    f"accounts) but " + ("points the wrong way" if wrong else "predicts nothing") +
+                                    f" in {lo} (AUC {y['auc']:.2f}, {y['events']} events in {y['accounts']} accounts): "
+                                    "weight it by segment, not company-wide"})
+    return out
+
+
+ACCOUNT_COLS = ["account", "segment_label", "segment", "matrix_used", "why_company_wide", "score", "band", "coverage",
+                "signals_date", "weights_used", "company_wide_score", "company_wide_band", "annual_value", "currency"]
+
+
+def open_value(rows):
+    """{account key: {currency: annual value of open and past-renewal contracts}}."""
+    out = defaultdict(lambda: defaultdict(float))
+    for r in rows:
+        if (is_open(r) or r["status"].startswith("past renewal")) and isinstance(r["annual_value"], (int, float)):
+            out[norm_key(r["account"])][r["currency"]] += r["annual_value"]
+    return out
+
+
+def build_segments(rows, sig, sig_info, long_rows, long_info, usage, champ, contacts, profile, moves, as_of, cfg,
+                   company, hl, new=()):
+    """One health matrix per segment beside the company-wide one: (the document, the scores with each account on its
+    own matrix, {account key: row for health_accounts.csv}, {account key: red line})."""
+    blocks = profile["segments"]
+    labels, cols = segment_labels(rows, sig, long_rows, contacts, as_of)
+    names = {}
+    for a in [r["account"] for r in rows] + list(hl) + [m["account"] for m in moves or []]:
+        names.setdefault(norm_key(a), a)
+    seg = assign_segments(names, labels, blocks)
+    by_key = {norm_key(a): (a, h) for a, h in hl.items()}
+    docs, scores, reds = {}, dict(by_key), {}
+    for name, block in blocks.items():
+        only = {k for k, x in seg.items() if x[0] == name}
+        mine = lambda xs: [r for r in xs if norm_key(r.get("account", "")) in only]  # noqa: E731
+        bands = block.get("bands", {})
+        c = dict(cfg, health_green=bands.get("green", cfg["health_green"]), health_red=bands.get("red",
+                                                                                                cfg["health_red"]))
+        if c["health_red"] >= c["health_green"]:
+            raise InputError(f"profile: segments.{name}: the red band's line must be below the green one")
+        r_, s_, l_ = mine(rows), mine(sig), mine(long_rows)
+        info = dict(sig_info, columns=[x for x in sig_info.get("columns", []) if any(r.get(x) for r in s_)])
+        ch = dict(champ, by_account={k: v for k, v in champ["by_account"].items() if k in only}) if champ else None
+        doc, h, _ = build_matrix(r_, s_, info, l_, long_info, usage if burn_history(r_, usage) else None, ch,
+                                 segment_profile(profile, block), moves, as_of, c, {}, only, company, new,
+                                 (sig, long_rows, value_tiers(rows)))
+        doc = {"segment": name, "labels": [name] + block.get("labels", []), "accounts_in_segment": len(only),
+               **{k: v for k, v in doc.items() if k not in ("skill", "as_of", "inputs_read")}}
+        doc["mode"] = "fitted to this segment"
+        docs[name] = doc
+        for a, x in h.items():
+            scores[norm_key(a)] = (by_key.get(norm_key(a), (a,))[0], x)
+            reds[norm_key(a)] = c["health_red"]
+    value = open_value(rows)
+    live = {k for k in by_key if k} | {norm_key(r["account"]) for r in rows if is_open(r) or r["status"].startswith("past renewal")}
+    accounts = {}
+    for k in sorted(live, key=lambda k: (names[k], k)):
+        if not k:     # rows with no account name: nobody to act on
+            continue
+        block, label, why, _ = seg[k]
+        h, co, v = scores.get(k, (None, None))[1], by_key.get(k, (None, None))[1], value.get(k, {})
+        none = {"score": None, "band": "not assessed: no signals", "coverage": "", "as_of": ""}
+        h, co = h or none, co or none
+        accounts[k] = {
+            "account": by_key.get(k, (names[k],))[0], "segment_label": label, "segment": block or "",
+            "matrix_used": block or "company-wide", "why_company_wide": why,
+            "score": "" if h["score"] is None else h["score"], "band": h["band"], "coverage": h["coverage"],
+            "signals_date": h["as_of"], "weights_used": (docs[block] if block else company)["weights_used"],
+            "company_wide_score": "" if co["score"] is None else co["score"], "company_wide_band": co["band"],
+            "annual_value": round(next(iter(v.values())), 2) if len(v) == 1 else
+            "; ".join(f"{round(x, 2)} {c}" for c, x in sorted(v.items())),
+            "currency": next(iter(v)) if len(v) == 1 else ""}
+    on_company = [{"account": x["account"], "label": x["segment_label"], "reason": x["why_company_wide"]}
+                  for x in accounts.values() if not x["segment"]]
+    unseen = sorted({m["key"] for m in moves or [] if not seg[m["key"]][0]})
+    out = {"caution": SEGMENT_CAUTION, "columns_read": cols, "matrices": docs, "differences": segment_differences(docs),
+           "company_wide_accounts": on_company,
+           "company_wide_by_reason": dict(sorted(Counter(x["reason"] for x in on_company).items())),
+           "unmapped_labels": dict(sorted(Counter(x["label"] for x in on_company if x["reason"] ==
+                                                  "segment not in the profile").items())),
+           "conflicts": [{"account": names[k], "found": x[3]} for k, x in sorted(seg.items()) if x[3]],
+           "movement_accounts_without_segment": len(unseen),
+           "limits": ["an account's segment today is applied to its whole history",
+                      "segments are read from your files, never worked out from size",
+                      "customers in arr_movements with no segment are in the company-wide calibration only; if they "
+                      "are mostly churned ones, the segments' own history looks better than it was"]}
+    return out, {a: h for a, h in scores.values()}, accounts, reds
+
+
+def rank_by_band(risk, accounts):
+    """At-risk accounts across segments: tier, then band, then one currency at a time, largest annual value first.
+    Never by score: scores under different weights don't compare."""
+    band = lambda r: next((i for i, b in enumerate(("Red", "Yellow", "not ")) if r["band"].startswith(b)),  # noqa: E731
+                          3)
+    risk.sort(key=lambda r: (r["tier"] != "action", band(r), not r["currency"], r["currency"],
+                             -r["annual_value"] if isinstance(r["annual_value"], (int, float)) else 0, r["account"]))
+    for i, r in enumerate(risk, 1):
+        a = accounts.get(norm_key(r["account"]), {})
+        r.update(risk_rank=i, segment=a.get("segment", ""), matrix_used=a.get("matrix_used", "company-wide"))
+
+
+def segment_table(sg, company):
+    """One line per matrix: the company-wide one first."""
+    def line(name, d, n):
+        cal, b = d["calibration"], d["definition"]["bands"]
+        sc = cal.get("score") or {}
+        own = (f"AUC {sc['auc']:.2f}, {sc['verdict']}" if cal["status"] == "tested" and sc.get("auc") is not None else
+               cal["status"])
+        fb = cal.get("fallback")
+        return [name, str(n), ", ".join(f"{k} {v['value']}" for k, v in d["profile"].items() if v["value"]) or "-",
+                ", ".join(f"{w['signal']} {w['share_pct']}%" for w in d["inputs"] if w["in_score"]) or "-",
+                d["weights_used"], f"Green {b['Green']}, Red {b['Red']}",
+                own + (f"; falls back to: {fb['source']}" if fb else "")]
+    return table(["Matrix", "Accounts", "Profile", "Weights in the score", "Weights used", "Bands", "Calibration"],
+                 [line("company-wide", company, len(company["accounts"]))] +
+                 [line(n, d, d["accounts_in_segment"]) for n, d in sg["matrices"].items()])
+
+
+def segment_notes(sg):
+    """What differs between segments, who uses the company-wide matrix, and conflicts."""
+    L = [f"- **behaves differently by segment**: {x['text']}" for x in sg["differences"]]
+    for n, d in sg["matrices"].items():
+        if not d["accounts_in_segment"]:
+            L.append(f"- no account carries the segment {n} (labels read: {', '.join(d['labels'])})")
+        elif d["calibration"].get("fallback"):
+            L.append(f"- {n}: {d['calibration']['fallback']['text']}")
+    if not sg["columns_read"]:
+        L.append("- no segment column was found on contracts, signals or contacts, so every account uses the "
+                 "company-wide matrix")
+    by = sg["company_wide_by_reason"]
+    if by:
+        who = [x["account"] for x in sg["company_wide_accounts"]]
+        L.append(f"- on the company-wide matrix: {plural(len(who), 'account')} (" + ", ".join(
+            f"{k} {n}" for k, n in by.items()) + f"): {', '.join(who[:8])}{', ...' if len(who) > 8 else ''}")
+    if sg["unmapped_labels"]:
+        L.append("- labels to add to a segment's `labels` in the profile: " + ", ".join(
+            f"{md_cell(k)} ({n})" for k, n in sg["unmapped_labels"].items()))
+    L += [f"- conflicting segments for {x['account']} ({md_cell(x['found'])}): fix the records"
+          for x in sg["conflicts"][:20]]
+    if sg["movement_accounts_without_segment"]:
+        L.append(f"- {plural(sg['movement_accounts_without_segment'], 'customer')} in arr_movements with no usable segment: "
+                 "in the company-wide calibration only")
+    return L
+
+
+def segments_md(doc, accounts):
+    sg = doc["segments"]
+    L = ["", "## Segments", "", "Everything above is the company-wide matrix, over all accounts. " + sg["caution"] + ".",
+         ""] + segment_table(sg, doc) + [""] + segment_notes(sg)
+    L += ["", "### Every account and the matrix it uses", ""]
+    L += table(["Account", "Segment label", "Matrix used", "Why company-wide", "Score", "Band", "Company-wide score"],
+               [[x["account"], x["segment_label"], x["matrix_used"], x["why_company_wide"], fmt_value(x["score"]) if
+                 x["score"] != "" else "", x["band"], fmt_value(x["company_wide_score"]) if
+                 x["company_wide_score"] != "" else ""] for x in accounts.values()])
+    for name, d in sg["matrices"].items():
+        L += ["", f"## Segment: {name}", ""]
+        if not d["accounts_in_segment"]:
+            L.append("No account carries this segment.")
+            continue
+        body = matrix_md({**d, "as_of": doc["as_of"]})[2:]
+        L += ["#" + x if x.startswith("## ") else x for x in body]
+    return L
+
+
 def matrix_md(doc):
     """health_matrix.md in the order of the wiki's customer health score spec."""
     L = ["# Customer health matrix", "",
@@ -2927,7 +3602,9 @@ def matrix_md(doc):
         L += [f"Each account's signals {cal['lead_days']} days before its outcome ({cal['outcome']}), movements "
               f"{cal['file_months'][0]} to {cal['file_months'][1]}: {ev.get('churn', 0)} churns and "
               f"{ev.get('contraction', 0)} contractions. Left out: {cal['excluded_unavoidable']} unavoidable churns, "
-              f"{cal['excluded_new']} outcomes on accounts too new. AUC is the chance an account that churned or "
+              f"{cal['excluded_new']} outcomes on accounts too new" +
+              (f", {cal['events_without_score']} churns or contractions with too few signals at that date to score"
+               if cal.get("events_without_score") else "") + ". AUC is the chance an account that churned or "
               "shrank scored below one that stayed (0.5 is a coin toss; about 0.7 or more is useful, a practitioner "
               "bar from simulated data). A signal predicts only when its AUC is outside the coin-toss band (0.5 plus "
               "or minus 1.96 no-signal standard errors for its sample). Lift is the event rate of the lowest-scoring "
@@ -2940,6 +3617,8 @@ def matrix_md(doc):
                      str(rec[r["signal"]]) if r["signal"] in rec else ""]
                     for r in cal["rows"] + [cal["score"]] + ([cal["score_in_use"]] if cal.get("score_in_use") else [])])
         L += ["", f"Recommendation: {cal['recommendation_note']}."]
+    if cal.get("fallback"):
+        L += ["", cal["fallback"]["text"] + "."]
     L += ["", "## Accounts", ""]
     L += ["Every account with a signal, lowest score first. Snapshot is the latest signal date used: an old one "
           "usually means the account has already left (the at-risk list keeps only accounts with an open contract).",
@@ -2982,6 +3661,12 @@ def matrix_report(doc):
         L += ["", matrix_calibration_line(doc)]
     else:
         L += ["", f"Calibration: {cal['status']}."]
+    sg = doc.get("segments")
+    if sg:
+        L[2] = L[2].replace("The at-risk list above uses this score. ",
+                            "This is the company-wide matrix; accounts in a segment below use their own. ")
+        L += ["", "### By segment", "", sg["caution"] + ". Every account and its matrix: health_accounts.csv.", ""]
+        L += segment_table(sg, doc) + [""] + segment_notes(sg)
     return L + [""]
 
 
@@ -2995,7 +3680,8 @@ OPP_DEFAULTS = {"renewal_opp_lead_days": 120,    # [operator via the wiki: renew
                 "close_lookback_months": 12}      # [wiki how-to-check: deals won in the last four quarters]
 RENEWAL_TYPES = ("renewal",)
 NEW_TYPES = ("new", "new business", "new logo", "net new")
-EXPANSION_TYPES = ("expansion", "upsell", "up sell", "cross sell", "crosssell", "add on", "addon", "upgrade")
+EXPANSION_TYPES = ("expansion", "upsell", "up sell", "cross sell", "crosssell", "add on", "addon", "upgrade",
+                   "existing business", "existingbusiness")   # the last is HubSpot's stored value
 ROLE_WORDS = (("customer success", "CSM"), ("csm", "CSM"), ("account manag", "AM"), ("am", "AM"),
               ("account exec", "AE"), ("ae", "AE"), ("sales", "AE"), ("renewal", "Renewals"))
 
@@ -3010,13 +3696,19 @@ def norm_role(text):
     return text.strip()
 
 
+GREW = re.compile(r"\b(existing( ?business)?|expansion|upsell|up sell|cross ?sell|add ?on|upgrade|installed base)\b|"
+                  r"\bcurrent (customer|client|account)s?\b")
+NEGATED_TYPE = re.compile(r"\b(not|non|no)( an?)? (existing|renewals?|expansions?|upsells?)( (customer|client|account|"
+                          r"business)s?)?\b")
+
+
 def opp_kind(t):
-    k = norm_key(t)
-    if any(k.startswith(x) for x in RENEWAL_TYPES):
+    k = NEGATED_TYPE.sub("", norm_key(t)).strip()
+    if any(k.startswith(x) for x in RENEWAL_TYPES) or re.fullmatch(r"existing ?business .*renewals?", k):
         return "renewal"
-    if any(k == x or k.startswith(x) for x in NEW_TYPES):
+    if any(k.startswith(x) for x in NEW_TYPES) and not GREW.search(k):
         return "new"
-    if any(x in k for x in EXPANSION_TYPES):
+    if GREW.search(k) or any(x in k for x in EXPANSION_TYPES):
         return "expansion"
     return ""
 
@@ -3027,13 +3719,16 @@ def load_opportunities(path):
     for need in ("account", "type"):
         if rows and need not in cols:
             raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['opportunities'][need])})")
-    df = day_first_for([r.get("created_date", "") for r in rows] + [r.get("close_date", "") for r in rows])
+    dates = [r.get(f, "") for r in rows for f in ("created_date", "close_date")]
+    df = day_first_for(dates)
     for r in rows:
         r["_created"] = to_date(r.get("created_date", ""), df)
         r["_close"] = to_date(r.get("close_date", ""), df)
         r["_kind"] = opp_kind(r.get("type", ""))
-        r["_won"] = "won" in norm_key(r.get("stage", "")) or norm_key(r.get("stage", "")) in ("closed", "booked")
-    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows}
+        r["_outcome"] = renewal_outcome(r.get("stage", ""))
+        r["_won"] = r["_outcome"] == "won"
+    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows,
+                  **date_note(dates)}
 
 
 def opportunity_checks(rows, opps, as_of, profile):
@@ -3041,7 +3736,16 @@ def opportunity_checks(rows, opps, as_of, profile):
     expansion ownership (unclear-expansion-ownership)."""
     c = OPP_DEFAULTS
     ren_opps = [o for o in opps if o["_kind"] == "renewal"]
+    starts = {r["contract_id"]: r["_c"]["fields"].get("start_date") for r in rows}
+
+    def earlier_contract(cid, close):
+        """The renewal names a contract that was already running well before this deal closed: it isn't this deal's."""
+        st = starts.get(cid) if cid else None
+        return usable(st) and st["value"] < add_months(close, -3)
     renew_rows = []
+    here = {r["contract_id"] for r in rows if r["contract_id"]}, {norm_key(r["account"]) for r in rows}
+    joined = sum(1 for o in ren_opps if (o.get("contract_id") in here[0] if o.get("contract_id") else norm_key(o["account"])
+                                         in here[1]))
     for r in rows:
         model = norm_key(r["_c"].get("pricing_model", ""))
         if not is_open(r) or not r["renewal_date"] or "pay" in model or "self serve" in model or \
@@ -3054,7 +3758,9 @@ def opportunity_checks(rows, opps, as_of, profile):
         row = {"contract_id": r["contract_id"], "account": r["account"], "renewal_date": r["renewal_date"],
                "days_to_renewal": r["days_to_renewal"], "opportunity_id": "", "created_date": "", "lead_days": "",
                "flag": "", "what": ""}
-        if not match:
+        if not match and ren_opps and not joined:
+            row["flag"] = "not assessed: no renewal opportunity names a contract or account in the contracts file"
+        elif not match:
             row["flag"] = "No renewal opportunity"
             row["what"] = (f"renews in {r['days_to_renewal']} days with no renewal opportunity: create it, linked to "
                            "the contract, with the due date and renewable amount")
@@ -3080,7 +3786,8 @@ def opportunity_checks(rows, opps, as_of, profile):
         if o["_kind"] != "new" or not o["_won"] or o["_close"] is None or o["_close"] < since or o["_close"] > as_of:
             continue
         linked = [x for x in ren_opps if (o.get("contract_id") and x.get("contract_id") == o.get("contract_id"))
-                  or (not o.get("contract_id") and norm_key(x["account"]) == norm_key(o["account"]))]
+                  or (not o.get("contract_id") and norm_key(x["account"]) == norm_key(o["account"]) and not
+                      earlier_contract(x.get("contract_id"), o["_close"]))]
         ok = [x for x in linked if x["_created"] and (x["_created"] - o["_close"]).days <= c["created_at_close_days"]]
         if not ok:
             first = min((x["_created"] for x in linked if x["_created"]), default=None)
@@ -3089,8 +3796,7 @@ def opportunity_checks(rows, opps, as_of, profile):
                              "renewal_created": first.isoformat() if first else "",
                              "what": ("renewal opportunity created " + (f"{(first - o['_close']).days} days after "
                                       "close" if first else "nowhere") + ": create it automatically at close")})
-    exp = [o for o in opps if o["_kind"] == "expansion" and not o["_won"] and
-           "lost" not in norm_key(o.get("stage", ""))]
+    exp = [o for o in opps if o["_kind"] == "expansion" and not o["_outcome"]]
     rule = (profile or {}).get("expansion_owner")
     out_exp = []
     by_seg = defaultdict(Counter)
@@ -3122,7 +3828,7 @@ def opportunity_checks(rows, opps, as_of, profile):
         if base["flag"]:
             out_exp.append(base)
     return {"renewals": renew_rows, "at_close": at_close, "expansion": out_exp, "expansion_count": len(exp),
-            "rule": rule}
+            "rule": rule, "matched": rate(joined, len(ren_opps), 30)}
 
 
 RENEWAL_OPP_COLS = ["contract_id", "account", "renewal_date", "days_to_renewal", "opportunity_id", "created_date",
@@ -3133,6 +3839,7 @@ EXPANSION_COLS = ["opportunity_id", "account", "segment", "owner", "owner_role",
 def opportunity_summary(oc):
     return {"renewal_lead_days": OPP_DEFAULTS["renewal_opp_lead_days"],
             "renewal_horizon_days": OPP_DEFAULTS["renewal_opp_horizon_days"],
+            "renewal_opportunities_matched": oc["matched"],
             "renewal_missing": ids([r for r in oc["renewals"] if r["flag"] == "No renewal opportunity"]),
             "renewal_late": ids([r for r in oc["renewals"] if r["flag"] == "Created late"]),
             "renewal_on_time": ids([r for r in oc["renewals"] if r["flag"] == "On time"]),
@@ -3151,6 +3858,9 @@ def opportunity_md(oc):
          f"Renewals due in the next {s['renewal_horizon_days']} days need a renewal opportunity created at least "
          f"{s['renewal_lead_days']} days before the renewal date [pack default from the operator's T-120; no "
          "benchmark exists]; self-serve and pay-as-you-go contracts renew in billing and are not checked.", ""]
+    if s["renewal_opportunities_matched"]["x"] < s["renewal_opportunities_matched"]["n"]:
+        L += ["Renewal opportunities that name a contract or account in the contracts file: "
+              + rate_text(s["renewal_opportunities_matched"]) + ".", ""]
     flagged = [r for r in oc["renewals"] if r["flag"] not in ("On time",)]
     if flagged:
         L += table(["Contract", "Account", "Renewal", "Days", "Opportunity", "Lead days", "Flag"],
@@ -3170,6 +3880,402 @@ def opportunity_md(oc):
                      x["what"]] for x in oc["expansion"]])
     else:
         L += ["No ownership gaps found."]
+    return L + [""]
+
+
+# ---------------------------------------------------------------- adoption depth, contact gaps, churn reasons
+
+TEST_KEY = re.compile(r"\b(sandbox|test|testing|staging|dev|development|demo)\b")
+UNITS = {"seat": "seats", "license": "seats", "licence": "seats", "user": "seats", "product": "products",
+         "module": "products", "use case": "use cases", "usecase": "use cases", "integration": "integrations",
+         "api key": "api keys", "key": "api keys", "client": "clients"}
+
+
+def unit_name(text):
+    k = norm_key(text)
+    return UNITS.get(re.sub(r"s$", "", k), k) or "seats"
+
+
+def load_adoption(path):
+    rows, cols, unmatched = read_table(path, "adoption")
+    name = os.path.basename(path)
+    for need in ("account", "bought"):
+        if rows and need not in cols:
+            raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['adoption'][need])})")
+    if rows and not {"active", "activity"} & cols:
+        raise InputError(f"{name}: needs an active column (units in active use) or an activity column (qualifying actions)")
+    dates = [r.get("date", "") for r in rows]
+    day_first = day_first_for(dates)
+    for r in rows:
+        r["_date"] = to_date(r.get("date", ""), day_first)
+    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows,
+                  **date_note(dates)}
+
+
+def load_activity(path):
+    rows, cols, unmatched = read_table(path, "activity")
+    name = os.path.basename(path)
+    for need in ("account", "date"):
+        if rows and need not in cols:
+            raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['activity'][need])})")
+    dates = [r.get("date", "") for r in rows]
+    day_first = day_first_for(dates)
+    for r, text in zip(rows, dates):
+        r["_date"] = to_date(text, day_first)
+    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows,
+                  **date_note(dates)}
+
+
+def customers_of(contract_rows, as_of):
+    """{account key: name, owner, first contract start, next renewal} for accounts with an open contract that has
+    started. The first start is over all their contracts, so a renewed customer is not a new one."""
+    out, starts = {}, {}
+    for r in contract_rows:
+        f = r["_c"]["fields"].get("start_date") or {}
+        s = f.get("value") if usable(f) else None
+        k = norm_key(r["account"])
+        if isinstance(s, dt.date):
+            starts[k] = min(s, starts.get(k, s))
+            if s > as_of:
+                continue
+        if not is_open(r):
+            continue
+        ren = r["renewal_date"] or ""
+        ren = ren if re.fullmatch(r"\d{4}-\d{2}-\d{2}", ren) else ""   # else the text saying why there is none
+        c = out.setdefault(k, {"account": r["account"], "owner": r["owner"], "renewal_date": ren})
+        if ren and (not c["renewal_date"] or ren < c["renewal_date"]):
+            c.update(renewal_date=ren, owner=r["owner"])
+    for k, c in out.items():
+        c["start"] = starts.get(k)
+    return out
+
+
+ADOPTION_COLS = ["account", "unit", "date", "window_days", "bought", "active", "depth_pct", "previous_date",
+                 "previous_depth_pct", "change_points", "contract_start", "renewal_date", "status", "source"]
+ADOPTION_DEF = ("units in active use in the window / units bought, per account and unit (wiki working definition): licences "
+                "with a qualifying action / licensed seats, products above a minimum use / products on the contract")
+
+
+def adoption_depth(adoption, signals, contract_rows, as_of, cfg):
+    """Product adoption depth [wiki: product-adoption-depth]. From --adoption; with none, from seats_used and
+    seats_purchased in the signals file. Accounts still onboarding and test or sandbox rows are left out."""
+    win, cust = cfg["adoption_window_days"], customers_of(contract_rows, as_of)
+    src, rows, sandbox = "", [], 0
+    if adoption is not None:
+        src = "adoption file"
+        for r in adoption:
+            if TEST_KEY.search(norm_key(r.get("environment", ""))) or \
+                    (unit_name(r.get("unit", "")) == "api keys" and TEST_KEY.search(norm_key(r.get("item", "")))):
+                sandbox += 1
+                continue
+            rows.append({"account": r.get("account", ""), "unit": unit_name(r.get("unit", "")), "date": r["_date"],
+                         "bad_date": bool(r.get("date")) and r["_date"] is None, "item": r.get("item", ""),
+                         "bought": to_num(r.get("bought", "")), "active": to_num(r.get("active", "")),
+                         "activity": to_num(r.get("activity", "")), "window": to_num(r.get("window_days", "")),
+                         "onboarding": to_bool(r.get("onboarding", "")) is True})
+    elif any(r.get("_seats_purchased") is not None for r in signals or []):
+        src = "seats_used / seats_purchased in the signals file"
+        rows = [{"account": r.get("account", ""), "unit": "seats", "date": r["_date"], "item": "", "activity": None,
+                 "bad_date": bool(r.get("date")) and r["_date"] is None, "bought": r["_seats_purchased"],
+                 "active": r["_seats_used"], "window": None, "onboarding": False}
+                for r in signals if r["_seats_purchased"] is not None or r["_seats_used"] is not None]
+    if not rows:
+        return {"status": "not assessed: " + absent("--adoption", absent(
+            "--signals", "needs --adoption (units bought and in active use per account), or seats_used and "
+                         "seats_purchased in --signals")), "rows": [], "by_unit": {}}
+    groups = defaultdict(lambda: defaultdict(list))
+    unread = 0
+    for r in rows:
+        if r["bad_date"]:
+            unread += 1
+        elif r["date"] is None or r["date"] <= as_of:
+            groups[(norm_key(r["account"]), r["unit"])][r["date"]].append(r)
+
+    def depth(rs):
+        """(bought, active, why not). Active never exceeds bought, row by row."""
+        if any(x["window"] is not None and x["window"] != win for x in rs):
+            return None, None, f"counted over another window than {win} days"
+        b = a = 0.0
+        for x in rs:
+            act = x["active"]
+            if act is None and x["activity"] is not None and x["bought"] is not None:
+                act = x["bought"] if x["activity"] >= cfg["adoption_min_activity"] else 0
+            if x["bought"] is None or act is None or x["bought"] < 0 or act < 0:
+                return None, None, "units bought or in use not readable"
+            b, a = b + x["bought"], a + min(act, x["bought"])
+        return (b, a, "") if b > 0 else (None, None, "no units bought")
+
+    out = []
+    for (k, unit), by_date in sorted(groups.items()):
+        days = sorted(by_date, key=lambda d: d or as_of)
+        last = days[-1]
+        rs = by_date[last]
+        c = cust.get(k)
+        row = {"account": rs[0]["account"], "unit": unit, "date": last.isoformat() if last else "", "window_days": win,
+               "bought": "", "active": "", "depth_pct": "", "previous_date": "", "previous_depth_pct": "",
+               "change_points": "", "contract_start": c["start"].isoformat() if c and c["start"] else "",
+               "renewal_date": c["renewal_date"] if c else "", "status": "", "source": src}
+        b, a, why = depth(rs)
+        if c is None:
+            row["status"] = "left out: no open contract"
+        elif any(x["onboarding"] for x in rs) or (c["start"] and (as_of - c["start"]).days < cfg["adoption_onboarding_days"]):
+            row["status"] = "left out: still onboarding"
+        elif last and (as_of - last).days > win:
+            row["status"] = f"not assessed: the latest figure is older than {win} days"
+        elif why:
+            row["status"] = f"not assessed: {why}"
+        else:
+            row.update(status="assessed", bought=round(b, 2), active=round(a, 2), depth_pct=round(100 * a / b, 1))
+            prev = [d for d in days[:-1] if d]
+            if prev and last:
+                pb, pa, pwhy = depth(by_date[prev[-1]])
+                if not pwhy:
+                    row.update(previous_date=prev[-1].isoformat(), previous_depth_pct=round(100 * pa / pb, 1),
+                               change_points=round(100 * a / b - 100 * pa / pb, 1))
+        out.append(row)
+    by_unit = {}
+    for unit in sorted({x["unit"] for x in out}):
+        ok = [x for x in out if x["unit"] == unit and x["status"] == "assessed"]
+        b, a = sum(x["bought"] for x in ok), sum(x["active"] for x in ok)
+        by_unit[unit] = {"accounts": len(ok), "bought": round(b, 2), "active": round(a, 2),
+                         "depth_pct": round(100 * a / b, 1) if b else None,
+                         "median_depth_pct": round(statistics.median(x["depth_pct"] for x in ok), 1) if ok else None}
+        if unit == "products" and ok:
+            by_unit[unit]["accounts_using"] = {f"{n}+": rate(sum(1 for x in ok if x["active"] >= n), len(ok),
+                                                             cfg["small_sample"]) for n in (2, 4, 6)}
+    n_ok = sum(1 for x in out if x["status"] == "assessed")
+    known = {norm_key(x["account"]) for x in out}
+    hit = len(known & set(cust))
+    return {"status": "assessed" if n_ok else "not assessed: no account in the file matches a customer in the contracts (names "
+            "or IDs written another way?)" if known and cust and not hit else
+            "not assessed: no account has a current, readable figure",
+            "accounts_matched": rate(hit, len(known), cfg["small_sample"]), "definition":
+            ADOPTION_DEF, "source": src, "window_days": win, "by_unit": by_unit, "rows": out,
+            "left_out": {"onboarding": sum(1 for x in out if x["status"] == "left out: still onboarding"),
+                         "no_open_contract": sum(1 for x in out if x["status"] == "left out: no open contract"),
+                         "test_or_sandbox_rows": sandbox, "unreadable_date_rows": unread,
+                         "not_assessed": sum(1 for x in out if x["status"].startswith("not assessed"))},
+            "limits": ["a login is not adoption: depth is only as good as the action that counts as active in your data"]
+            + (["the signals file doesn't say over how many days a seat counts as used"] if adoption is None else [])}
+
+
+CONTACT_COLS = ["account", "owner", "contract_start", "renewal_date", "days_to_renewal", "last_meeting",
+                "days_since_meeting", "flag"]
+NOT_HELD = re.compile(r"\b(no shows?|no showed|noshow|cancell?ed|declined|rescheduled|missed|planned|scheduled|tentative|pending|"
+                      r"unattended|not started|in progress|waiting|deferred|postponed|on hold|busy|bounced|wrong number|gatekeeper|attempt(ed)?|unanswered|unreachable|voice ?mails?|vm|"
+                      r"no (answer|response|reply|contact)|(not|never|didn t|did not|wasn t|was not) ?(yet )?(held|attend(ed)?|happen(ed)?|"
+                      r"complete(d)?|answer(ed)?|connect(ed)?|reach(ed)?|take place|occur(red)?|show( up)?|pick(ed)? up))\b")
+NOT_DONE = {"open", "new", "to do", "todo", "draft", "next"}        # a task's state, only as the whole status
+HELD_WORDS = re.compile(r"^$|\b(held|completed?|done|attended|connected|took place|occurred|finished|closed|logged|happened|success(ful)?|"
+                        r"show(ed)?( up)?|met|answered|reached|yes)\b")
+NO_CONTACT = re.compile(r"\b(no answer|no shows?|noshow|voice ?mails?|unanswered|cancell?ed|not held)\b")   # also inside a type
+WRITTEN = re.compile(r"\b(e ?mail|message|chat|invite|invitation)\b")     # "Teams message" is not a meeting
+WAS_HELD = re.compile(r"\b(held|completed|attended|connected|took place|occurred)\b")
+
+
+def was_held(status, kind=""):
+    """False when the status says the conversation didn't happen. "Completed (rescheduled from 3 May)" did."""
+    k = norm_key(status)
+    if k in NOT_DONE:
+        return False
+    rest = NOT_HELD.sub(" ", k)
+    if NOT_HELD.search(k) and not WAS_HELD.search(rest):
+        return False
+    return not NO_CONTACT.search(norm_key(kind)) or bool(WAS_HELD.search(rest))
+
+
+def contact_gaps(activity, cols, contract_rows, as_of, cfg):
+    """Customer accounts with no logged meeting in the last 60 and 90 days [wiki: contact-only-at-renewal]."""
+    lo, hi = cfg["contact_quiet_days"], cfg["contact_gap_days"]
+    if activity is None:
+        return {"status": "not assessed: " + absent("--activity", "needs --activity (customer meetings: account, date, "
+                                                                  "type)"), "rows": []}
+    dated = [r for r in activity if r["_date"] and r["_date"] <= as_of]
+    if not dated:
+        return {"status": "not assessed: the activity file has no readable past date", "rows": []}
+    first = min(r["_date"] for r in dated)
+    if (as_of - first).days < hi:
+        return {"status": f"not assessed: the activity file starts on {first.isoformat()}, under {hi} days before the as-of "
+                          "date", "rows": []}
+    words = [norm_key(w) for w in cfg["meeting_types"]]
+    last, skipped, odd = {}, Counter(), Counter()
+    cust = customers_of(contract_rows, as_of)
+    mine = [r for r in dated if norm_key(r.get("account", "")) in cust]
+    if cust and not mine:
+        return {"status": "not assessed: no account in the activity file matches a customer in the contracts (names or IDs "
+                          "written another way?)", "rows": []}
+    for r in dated:
+        k = norm_key(r.get("type", ""))
+        if "type" in cols and (WRITTEN.search(k) or not any(re.search(rf"\b{re.escape(w)}s?\b", k) for w in words)):
+            skipped[r.get("type", "").strip() or "blank"] += 1
+            continue
+        if not was_held(r.get("status", ""), r.get("type", "")):
+            continue
+        if not HELD_WORDS.search(norm_key(r.get("status", ""))):
+            odd[r["status"].strip()] += 1
+        a = norm_key(r.get("account", ""))
+        last[a] = max(r["_date"], last.get(a, r["_date"]))
+    out = []
+    for k, c in sorted(cust.items()):
+        m = last.get(k)
+        days = (as_of - m).days if m else None
+        new = c["start"] is not None and (as_of - c["start"]).days <= hi and (days is None or days > lo)
+        flag = ("new customer: not judged" if new else f"no meeting in {hi} days" if days is None or days > hi else
+                f"no meeting in {lo} days" if days > lo else "in contact")
+        out.append({"account": c["account"], "owner": c["owner"], "renewal_date": c["renewal_date"],
+                    "contract_start": c["start"].isoformat() if c["start"] else "",
+                    "days_to_renewal": (dt.date.fromisoformat(c["renewal_date"]) - as_of).days if c["renewal_date"] else "",
+                    "last_meeting": m.isoformat() if m else "", "days_since_meeting": "" if days is None else days,
+                    "flag": flag})
+    judged = [x for x in out if not x["flag"].startswith("new")]
+    gap = [x for x in judged if x["flag"] == f"no meeting in {hi} days"]
+    quiet = [x for x in judged if x["flag"] != "in contact"]
+    out.sort(key=lambda x: (x["flag"] not in (f"no meeting in {hi} days",), x["flag"] == "in contact",
+                            x["renewal_date"] or "9", x["account"]))
+    return {"status": "assessed" if judged else "not assessed: no customer account old enough", "accounts": len(judged),
+            "new_customers_left_out": len(out) - len(judged), "log_starts": first.isoformat(),
+            f"no_meeting_{lo}_days": rate(len(quiet), len(judged), cfg["small_sample"]),
+            f"no_meeting_{hi}_days": rate(len(gap), len(judged), cfg["small_sample"]),
+            "accounts_without_contact": [x["account"] for x in out if x in gap],
+            "meetings_by_type": "type" in cols, "activity_rows_matched": rate(len(mine), len(dated), cfg["small_sample"]),
+            "types_not_counted": dict(skipped.most_common()), "statuses_not_known": dict(odd.most_common()), "rows": out,
+            "limits": ["meetings that were held but not logged look like no contact: sync calendars first",
+                       "pooled or in-product contact for small accounts is not a meeting"]}
+
+
+CATCH_ALL = re.compile(r"(others?( reason)?|misc(ellaneous)?|unknown|not (known|stated|specified|given|sure)|n ?a|none|"
+                       r"no reason( given)?|tbd|tbc|lost|closed lost|churn(ed)?|cancell?ed|did not renew|non renewal)")
+# "Other - see notes", "Misc: budget": the category is the catch-all. "Other vendor chosen" names a reason.
+CATCH_LEAD = re.compile(r"(others?( reasons?)?|misc\.?|miscellaneous|unknown|n/?a|none|tbd|tbc)\s*([-\u2013\u2014:(/,;.\[]|"
+                        r"(see|specify|specified|please|as per|per|in) )")
+CHURN_COLS = ["id", "account", "date", "reason", "reason_status", "outcome", "flag", "explanation", "complete", "source"]
+
+
+def churn_classified(opps, opp_cols, moves, move_cols, as_of, cfg):
+    """Lost renewals of the last four quarters (12 months to the as-of date) with a blank or catch-all reason
+    [wiki: churn-not-classified]. From the renewal opportunities; with no lost renewal there, from churned rows of the
+    movements file that have a churn_reason column."""
+    since = add_months(as_of, -12)
+    rows, src, left_open, open_as = [], "", 0, Counter()
+    has = {k: k in (opp_cols or set()) for k in ("churn_reason", "churn_outcome", "churn_flag", "churn_explanation")}
+    if opps is not None and has["churn_reason"]:
+        src, seen = "renewal opportunities", set()
+        for o in opps:
+            if o["_kind"] != "renewal" or o["_close"] is None:
+                continue
+            oid = o.get("opportunity_id") or f"row {o['_row']}"
+            if oid in seen:
+                continue
+            seen.add(oid)
+            if not o["_outcome"]:
+                if o["_close"] < as_of:
+                    left_open += 1
+                    open_as[o.get("stage", "").strip() or "blank"] += 1
+                continue
+            if o["_outcome"] != "lost" or not since < o["_close"] <= as_of:
+                continue
+            rows.append({"id": oid, "account": o.get("account", ""), "date": o["_close"].isoformat(),
+                         "reason": o.get("churn_reason", ""), "outcome": o.get("churn_outcome", ""),
+                         "flag": o.get("churn_flag", ""), "explanation": o.get("churn_explanation", "")})
+    if not rows and moves and "churn_reason" in (move_cols or set()):
+        src, has = "churn rows of the ARR movements", {"churn_reason": True}
+        for m in moves:
+            if m["churn"] > 0.005 and since < add_months(m["month"], 1) - dt.timedelta(days=1) <= as_of:
+                rows.append({"id": f"row {m['_row']}", "account": m["account"], "date": month_label(m["month"]),
+                             "reason": m["churn_reason"], "outcome": "", "flag": "", "explanation": ""})
+    if not src:
+        return {"status": "not assessed: needs a churn or loss reason column on the renewal opportunities (--opportunities) "
+                          "or on the ARR movements", "rows": []}
+    need = [k for k in ("churn_outcome", "churn_flag", "churn_explanation") if has.get(k)]
+    for x in rows:
+        k = norm_key(x["reason"])
+        x["reason_status"] = "blank" if not k else "catch-all" if CATCH_ALL.fullmatch(k) or CATCH_LEAD.match(
+            x["reason"].strip().lower()) else "classified"
+        filled = [x[{"churn_outcome": "outcome", "churn_flag": "flag", "churn_explanation": "explanation"}[f]] for f in need]
+        x["complete"] = "" if len(need) < 3 else "yes" if x["reason_status"] == "classified" and all(
+            norm_key(v) for v in filled) else "no"
+        x["source"] = src
+    rows.sort(key=lambda x: (x["date"], x["account"], x["id"]))
+    n, small = len(rows), cfg["small_sample"]
+    count = lambda f: sum(1 for x in rows if f(x))  # noqa: E731
+    na = "not assessed: no such column"
+    return {"status": "assessed" if rows else "no lost renewal in the last 12 months", "source": src,
+            "period": [(since + dt.timedelta(days=1)).isoformat(), as_of.isoformat()], "lost_renewals": n,
+            "reason_blank": count(lambda x: x["reason_status"] == "blank"),
+            "reason_catch_all": count(lambda x: x["reason_status"] == "catch-all"),
+            "not_classified": rate(count(lambda x: x["reason_status"] != "classified"), n, small),
+            "with_outcome": rate(count(lambda x: norm_key(x["outcome"])), n, small) if has.get("churn_outcome") else na,
+            "with_avoidable_flag": rate(count(lambda x: norm_key(x["flag"])), n, small) if has.get("churn_flag") else na,
+            "with_explanation": rate(count(lambda x: norm_key(x["explanation"])), n, small)
+            if has.get("churn_explanation") else na,
+            "open_past_close_date": left_open if src == "renewal opportunities" else
+            "not assessed: needs renewal opportunities",
+            "stages_read_as_open": dict(open_as.most_common()), "rows": rows}
+
+
+def customer_checks_md(ad, cg, cc, cfg):
+    """One section, so the report's other sections stay as they were."""
+    say = lambda s: s[0].upper() + s[1:]  # noqa: E731
+    L = ["## Adoption depth, contact and churn reasons", "", "### Product adoption depth", ""]
+    if ad["by_unit"]:
+        L += [say(ad["definition"]) + f". Source: {ad['source']}; "
+              + (f"it doesn't state a window, so each figure is taken as covering {ad['window_days']} days"
+                 if ad["source"].startswith("seats_used") else f"window {ad['window_days']} days") + ". Left out: "
+              f"{ad['left_out']['onboarding']} still onboarding (under {cfg['adoption_onboarding_days']} days [pack default] "
+              f"or marked so), {ad['left_out']['test_or_sandbox_rows']} test or sandbox rows.", ""]
+        L += table(["Unit", "Accounts", "Bought", "In active use", "Depth", "Median account"],
+                   [[u, x["accounts"], fmt_value(x["bought"]), fmt_value(x["active"]), pct(x["depth_pct"]),
+                     pct(x["median_depth_pct"])] for u, x in ad["by_unit"].items()])
+        low = sorted((x for x in ad["rows"] if x["status"] == "assessed"), key=lambda x: (x["depth_pct"], x["account"]))[:10]
+        if low:
+            L += ["", "Lowest depth:", ""]
+            L += table(["Account", "Unit", "Depth", "Bought", "In use", "Change (points)", "Renewal"],
+                       [[x["account"], x["unit"], pct(x["depth_pct"]), fmt_value(x["bought"]), fmt_value(x["active"]),
+                         x["change_points"] if x["change_points"] != "" else "-", x["renewal_date"] or "-"] for x in low])
+        L += ["", "Limits: " + "; ".join(ad["limits"]) + ". No benchmark across companies exists."]
+    else:
+        L.append(say(ad["status"]) + ".")
+    L += ["", "### Contact only at renewal", ""]
+    if cg.get("accounts"):
+        lo, hi = cfg["contact_quiet_days"], cfg["contact_gap_days"]
+        L += [f"Customer accounts with no logged meeting: {rate_text(cg[f'no_meeting_{hi}_days'])} in the last {hi} days, "
+              f"{rate_text(cg[f'no_meeting_{lo}_days'])} in the last {lo} days. New customers (contract started in the last "
+              f"{hi} days) left out: {cg['new_customers_left_out']}.", ""]
+        bad = [x for x in cg["rows"] if x["flag"].startswith("no meeting")]
+        if bad:
+            L += table(["Account", "Owner", "Last meeting", "Days since", "Renewal", "Flag"],
+                       [[x["account"], x["owner"] or "-", x["last_meeting"] or "none logged",
+                         x["days_since_meeting"] if x["days_since_meeting"] != "" else "-", x["renewal_date"] or "-",
+                         x["flag"]] for x in bad[:25]])
+            L.append("")
+        if cg["activity_rows_matched"]["x"] < cg["activity_rows_matched"]["n"]:
+            L += [f"Activity rows that name a customer in the contracts: {rate_text(cg['activity_rows_matched'])}.", ""]
+        if cg["statuses_not_known"]:
+            few = list(cg["statuses_not_known"].items())
+            L += ["Statuses not known, counted as held: " + ", ".join(f"{k} ({v})" for k, v in few[:10])
+                  + (f" and {len(few) - 10} more" if len(few) > 10 else "") + ". If one means it never happened, leave those rows "
+                  "out.", ""]
+        if cg["types_not_counted"]:
+            few = list(cg["types_not_counted"].items())
+            L += ["Activity types not read as a meeting: " + ", ".join(f"{k} ({v})" for k, v in few[:10])
+                  + (f" and {len(few) - 10} more" if len(few) > 10 else "") + ". Add any that are to meeting_types.", ""]
+        L.append("Limits: " + "; ".join(cg["limits"]) + ".")
+    else:
+        L.append(say(cg["status"]) + ".")
+    L += ["", "### Churn reasons", ""]
+    if cc["rows"]:
+        L.append(f"Lost renewals {cc['period'][0]} to {cc['period'][1]} ({cc['source']}): {cc['lost_renewals']}. Blank or "
+                 f"catch-all reason: {rate_text(cc['not_classified'])} ({cc['reason_blank']} blank, "
+                 f"{cc['reason_catch_all']} catch-all).")
+        for name, key in (("Churn outcome", "with_outcome"), ("Avoidable or unavoidable flag", "with_avoidable_flag"),
+                          ("Written explanation", "with_explanation")):
+            v = cc[key]
+            L.append(f"- {name} filled: {v if isinstance(v, str) else rate_text(v)}")
+    else:
+        L.append(say(cc["status"]) + ".")
+    if isinstance(cc.get("open_past_close_date"), int) and cc["open_past_close_date"]:
+        L.append(f"- {cc['open_past_close_date']} open renewal(s) are past their close date: close them won or lost. Stages "
+                 "read as open: " + ", ".join(f"{k} ({v})" for k, v in list(cc["stages_read_as_open"].items())[:10]) + ".")
     return L + [""]
 
 
@@ -3294,6 +4400,57 @@ def prep(a, cfg):
     return rl.write_prep(a.out, "revops-renewals", prof, proposal, confirm, [("Your values", lines)] if lines else ())
 
 
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "contracts": "contracts file",
+    "doc-extract": "contract terms file",
+    "arr-movements": "ARR movements file",
+    "signals": "signals file",
+    "contacts": "contacts file",
+    "usage": "usage file",
+    "signals-long": "long-format signals file",
+    "profile": "company profile",
+    "opportunities": "opportunities file",
+    "adoption": "product adoption file",
+    "activity": "customer activity file",
+}
+SETTING_WORDS = {}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--contracts", help="contracts CSV/XLSX")
@@ -3305,6 +4462,8 @@ def main(argv=None):
     ap.add_argument("--signals-long", help="any signal in long format: account, date, signal, value")
     ap.add_argument("--profile", help="the business profile JSON: pricing, motion, segment, product, specifics")
     ap.add_argument("--opportunities", help="opportunities: renewal lead time and expansion ownership checks")
+    ap.add_argument("--adoption", help="units bought and in active use per account (seats, products, use cases, keys)")
+    ap.add_argument("--activity", help="logged customer meetings: account, date, type, status")
     ap.add_argument("--as-of")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
@@ -3346,8 +4505,10 @@ def run(a):
     problem = check_config(cfg)
     if problem:
         raise InputError(f"config: {problem}")
+    DATE_ORDER["set"] = cfg["date_order"]
     for p in (a.contracts, a.arr_movements, a.signals, a.contacts, getattr(a, "usage", None),
-              getattr(a, "signals_long", None), getattr(a, "profile", None), getattr(a, "opportunities", None)):
+              getattr(a, "signals_long", None), getattr(a, "profile", None), getattr(a, "opportunities", None),
+              getattr(a, "adoption", None), getattr(a, "activity", None)):
         if p and not os.path.isfile(p):
             raise InputError(f"{os.path.basename(p)}: file not found")
     if a.prep:
@@ -3361,6 +4522,14 @@ def run(a):
         if as_of is None:
             raise InputError(f"--as-of: '{a.as_of}' is not a date (YYYY-MM-DD)")
     inputs, raw = {}, []
+    long_in_signals = bool(a.signals and is_long_file(a.signals))
+    left_out = screen_dates(a, [
+        ("contracts", "contracts", ("start_date", "end_date", "renewal_date"), True),
+        ("usage", "usage", ("month",), False), ("signals", "signals_long" if long_in_signals else "signals", ("date",), False),
+        ("signals_long", "signals_long", ("date",), False), ("arr_movements", "movements", ("month",), False),
+        ("opportunities", "opportunities", ("created_date", "close_date"), False),
+        ("contacts", "contacts", ("last_activity",), False),
+        ("adoption", "adoption", ("date",), False), ("activity", "activity", ("date",), False)])
     contracts = []
     if a.contracts:
         contracts, info = load_contracts(a.contracts)
@@ -3381,7 +4550,7 @@ def run(a):
     rows = calendar(contracts, as_of, cfg)
     tr = traps(rows, cfg)
     up = uplift(rows, cfg)
-    champ = None
+    champ, contacts = None, []
     if a.contacts:
         contacts, info = load_contacts(a.contacts)
         inputs["contacts"] = {k: v for k, v in info.items() if k != "raw"}
@@ -3403,15 +4572,29 @@ def run(a):
     usage = usage_info = None
     if getattr(a, "usage", None):
         usage, usage_info = load_usage(a.usage)
-    hl = health(sig, champ, as_of, cfg) if (sig or champ) else {}
     moves = load_movements(a.arr_movements) if a.arr_movements else (None, None)
+    dates = defaultdict(list)
+    for r in sig + long_rows:
+        if r["_date"]:
+            dates[norm_key(r.get("account", ""))].append(r["_date"])
+    new, maybe_new = new_accounts(rows, dates, moves[0], as_of, cfg)
+    hl = health(sig, champ, as_of, cfg, new) if (sig or champ) else {}
     matrix = None
     if sig or champ or long_rows:
         matrix, hl, fitted = build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profile,
-                                          moves[0], as_of, cfg, hl)
+                                          moves[0], as_of, cfg, hl, new=new)
         if not fitted:
             matrix["_legacy"] = True
-    risk = at_risk(rows, hl, champ, cfg)
+    seg_accounts, reds = None, None
+    if matrix is not None and (profile or {}).get("segments"):
+        matrix["segments"], hl, seg_accounts, reds = build_segments(
+            rows, sig, sig_info, long_rows, long_info, usage, champ, contacts, profile, moves[0], as_of, cfg, matrix, hl,
+            new)
+        for source, key in (("contracts", "contracts"), ("signals", "signals"), ("long signals", "signals_long"),
+                            ("contacts", "contacts")):
+            col = matrix["segments"]["columns_read"].get(source)
+            if col and key in inputs:
+                inputs[key]["not_matched"] = [h for h in inputs[key]["not_matched"] if h != col]
     moves, info = moves
     ret = {"rows": [], "notes": [], "months": []}
     if a.arr_movements:
@@ -3431,37 +4614,59 @@ def run(a):
             ret["notes"].append(f"{info['unreadable_rows']} movement rows had an unreadable month or amount and were "
                                 "left out")
         inside = {norm_key(x) for x in ret.get("accounts", set())}
-        absent = sorted({r["account"] for r in rows if is_open(r) and norm_key(r["account"]) not in inside})
-        if absent and inside:
-            ret["notes"].append(f"{len(absent)} account(s) with an open contract never appear in arr_movements "
-                                f"({', '.join(absent[:5])}{', ...' if len(absent) > 5 else ''}); if they hold ARR, "
+        no_moves = sorted({r["account"] for r in rows if is_open(r) and norm_key(r["account"]) not in inside})
+        if no_moves and inside:
+            ret["notes"].append(f"{len(no_moves)} account(s) with an open contract never appear in arr_movements "
+                                f"({', '.join(no_moves[:5])}{', ...' if len(no_moves) > 5 else ''}); if they hold ARR, "
                                 "the retention figures leave them out")
     if a.signals:   # the pack's back-test reads the wide signals only; the matrix calibration reads every signal
         bt = backtest(sig, sig_info, moves, cfg, as_of)
     else:
-        bt = {"status": "not tested on your data: no signals file, so there is no score to test"}
+        bt = {"status": "not tested on your data: " + absent("--signals", "no signals file") + ", so there is no score to "
+                                                                                         "test"}
+    # the pack's back-test speaks for the pack's bands; a fitted matrix has its own calibration
+    trust = (matrix is not None and not matrix.get("_legacy")) or bt.get("verdict") != "does not separate"
+    risk = at_risk(rows, hl, champ, cfg, reds, maybe_new, trust)
+    if seg_accounts is not None:
+        rank_by_band(risk, seg_accounts)
     if usage_info is not None:
         inputs["usage"] = {k: v for k, v in usage_info.items() if k != "raw"}
         raw.append((usage_info["file"], usage_info["raw"]))
-    oc = None
+    oc, opps, opp_cols = None, None, set()
     if getattr(a, "opportunities", None):
         opps, info = load_opportunities(a.opportunities)
         inputs["opportunities"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
-        oc = opportunity_checks(rows, opps, as_of, profile)
+        oc, opp_cols = opportunity_checks(rows, opps, as_of, profile), set(info["columns"])
+    extra_in = {}
+    for kind, path, load in (("adoption", getattr(a, "adoption", None), load_adoption),
+                             ("activity", getattr(a, "activity", None), load_activity)):
+        if path:
+            extra_in[kind], info = load(path)
+            inputs[kind] = {k: v for k, v in info.items() if k != "raw"}
+            raw.append((info["file"], info["raw"]))
+    ad = adoption_depth(extra_in.get("adoption"), sig, rows, as_of, cfg)
+    cg = contact_gaps(extra_in.get("activity"), set(inputs.get("activity", {}).get("columns", [])), rows, as_of, cfg)
+    cc = churn_classified(opps, opp_cols, moves, set(inputs.get("arr_movements", {}).get("columns", [])), as_of, cfg)
     ub = usage_burn(rows, usage, as_of, cfg)
     if usage is None and any(usable(r["_c"]["fields"].get("commitment")) for r in rows if is_open(r)):
-        ub["status"] = "not assessed: contracts carry a commitment but no usage file was given (--usage)"
+        ub["status"] = "not assessed: " + absent("--usage", "contracts carry a commitment but no usage file was "
+                                                           "given (--usage)")
     conf = conflicts(contracts)
     flagged = instruction_like(raw, docs)
     os.makedirs(a.out, exist_ok=True)
     write_csv(os.path.join(a.out, "renewal_calendar.csv"), rows, CALENDAR_COLS)
-    write_csv(os.path.join(a.out, "at_risk.csv"), risk, AT_RISK_COLS)
+    write_csv(os.path.join(a.out, "at_risk.csv"), risk, AT_RISK_COLS + (
+        ["risk_rank", "segment", "matrix_used"] if seg_accounts is not None else []))
+    if seg_accounts is not None:
+        write_csv(os.path.join(a.out, "health_accounts.csv"), list(seg_accounts.values()), ACCOUNT_COLS)
     write_csv(os.path.join(a.out, "uplift.csv"), up["rows"], UPLIFT_COLS)
     write_csv(os.path.join(a.out, "retention.csv"), ret["rows"], RETENTION_COLS)
     if ub["rows"]:
         write_csv(os.path.join(a.out, "usage_burn.csv"), ub["rows"], USAGE_COLS)
     summary = build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, cfg)
+    if left_out:
+        summary["files_left_out"] = list(left_out)
     summary["usage"] = {"status": ub["status"],
                         **{k: ids([x for x in ub["rows"] if x["flag"] == f]) for k, f in (
                             ("used_up", "Commitment used up"), ("early_renewal", "Early renewal"),
@@ -3473,7 +4678,8 @@ def run(a):
         with open(os.path.join(a.out, "health_matrix.json"), "w", encoding="utf-8") as fh:
             json.dump(matrix, fh, indent=1, default=str)
         with open(os.path.join(a.out, "health_matrix.md"), "w", encoding="utf-8") as fh:
-            fh.write("\n".join(matrix_md(matrix)) + "\n")
+            fh.write(for_reader("\n".join(matrix_md(matrix) + (segments_md(matrix, seg_accounts) if seg_accounts is not None
+                                                                else [])), cfg) + "\n")
         if not legacy:     # pack default mode keeps the summary and report as they were
             cal = matrix["calibration"]
             summary["health_matrix"] = {
@@ -3485,25 +4691,46 @@ def run(a):
                 "calibration": {"status": cal["status"], "small_sample": cal["small_sample"],
                                 "score_auc": (cal["score"] or {}).get("auc"),
                                 "recommended_weights": cal["recommended_weights"]}}
+            if seg_accounts is not None:
+                sg = matrix["segments"]
+                summary["health_matrix"]["segments"] = {
+                    "caution": sg["caution"], "company_wide_by_reason": sg["company_wide_by_reason"],
+                    "unmapped_labels": sg["unmapped_labels"], "conflicts": [x["account"] for x in sg["conflicts"]],
+                    "differences": [{k: x[k] for k in ("signal", "kind", "predicts_in", "other")}
+                                    for x in sg["differences"]],
+                    "matrices": {n: {"accounts": d["accounts_in_segment"], "weights_used": d["weights_used"],
+                                     "weights": {w["signal"]: w["weight"] for w in d["inputs"]},
+                                     "score_auc": (d["calibration"]["score"] or {}).get("auc"),
+                                     "small_sample": d["calibration"]["small_sample"],
+                                     "recommended_weights": d["calibration"]["recommended_weights"],
+                                     "fallback": (d["calibration"].get("fallback") or {}).get("source", "")}
+                                 for n, d in sg["matrices"].items()}}
     if oc is not None:
         write_csv(os.path.join(a.out, "renewal_opportunities.csv"), oc["renewals"], RENEWAL_OPP_COLS)
         write_csv(os.path.join(a.out, "expansion_ownership.csv"), oc["expansion"], EXPANSION_COLS)
         summary["opportunities"] = opportunity_summary(oc)
+    for x, name, cols in ((ad, "adoption_depth.csv", ADOPTION_COLS), (cg, "contact_gaps.csv", CONTACT_COLS),
+                          (cc, "churn_reasons.csv", CHURN_COLS)):
+        if x["rows"]:
+            write_csv(os.path.join(a.out, name), x["rows"], cols)
+    for key, x in (("adoption_depth", ad), ("contact_only_at_renewal", cg), ("churn_not_classified", cc)):
+        summary[key] = {k: v for k, v in x.items() if k != "rows"}
     with open(os.path.join(a.out, "renewals_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=1, default=str)
     text = report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub,
-                  matrix if "health_matrix" in summary else None)
+                  matrix if "health_matrix" in summary else None, left_out)
     extra = []
     if "health_matrix" in summary:
         extra += matrix_report(matrix)
     if oc is not None:
         extra += opportunity_md(oc)
+    extra += customer_checks_md(ad, cg, cc, cfg)
     if extra:
         at = next((i for i, x in enumerate(text) if x.startswith("## Data notes")), len(text))
         text = text[:at] + extra + text[at:]
     keep = {x for r in rows for x in (r["account"], r["contract_id"], r["owner"]) if x}
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text) + "\n")
+        fh.write(for_reader("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text), cfg) + "\n")
     print(json.dumps({"ok": True, "out": a.out, "as_of": as_of.isoformat(), "contracts": len(rows),
                       "traps": len(tr["traps"]), "over_cap": summary["uplift"]["over_cap"],
                       "missed_notice_windows": len(summary["missed_notice_windows"]),
@@ -3522,6 +4749,7 @@ def weight_sum(cfg):
 
 
 def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, cfg):
+    fresh = sorted(a for a, h in hl.items() if h["band"] == NEW_BAND)
     by_flag = defaultdict(list)
     for u in up["rows"]:
         by_flag[u["flag"]].append(u["contract_id"])
@@ -3559,9 +4787,12 @@ def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, f
         "health": {"accounts_scored": sum(1 for h in hl.values() if h["score"] is not None),
                    "bands": dict(Counter(h["band"] if h["band"] in ("Green", "Yellow", "Red") else "not assessed"
                                          for h in hl.values())),
-                   "weights": cfg["health_weights"], "weights_sum": weight_sum(cfg), "backtest": bt},
+                   "weights": cfg["health_weights"], "weights_sum": weight_sum(cfg), "backtest": bt,
+                   **({"not_scored_new": fresh} if fresh else {})},
         "retention": {"currency": ret.get("currency"), "latest_month": m[-1] if m else None,
-                      "latest_quarter": q[-1] if q else None, "notes": ret["notes"]},
+                      "latest_quarter": q[-1] if q else None, "notes": ret["notes"],
+                      **({"quarters": f"fiscal, year starting in month {cfg['fiscal_year_start_month']}, named by the "
+                                      "calendar year it ends in"} if cfg["fiscal_year_start_month"] != 1 else {})},
         "conflicts": conf, "instruction_like": flagged,
     }
 
@@ -3575,7 +4806,7 @@ def plural(n, word, many=None):
 
 
 def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub=None,
-           matrix=None):
+           matrix=None, unread_files=()):
     L = ["# Renewals", "",
          f"As of {as_of.isoformat()}. Read-only: nothing was changed in any system and no one was contacted.", ""]
     srcs = ", ".join(f"{k} ({v.get('file') or v.get('folder')}, {v.get('rows', v.get('documents'))} "
@@ -3663,34 +4894,56 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
             f"Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went quiet for more "
             f"than {cfg['champion_inactive_days']} days [pack default].", "",
             matrix_calibration_line(matrix) + " The pack's back-test of the built-in signals alone: " +
-            (bt.get("status") or "") + " (renewals_summary.json, health.backtest)."]
+            (bt.get("status") or "") + "."]
+        if matrix.get("segments"):
+            L[-4:-4] = ["Accounts in a segment are scored with that segment's own matrix and bands (By segment, below); the "
+                        "weights here are the company-wide ones, for accounts with no usable segment. " +
+                        matrix["segments"]["caution"] + " (one currency at a time).", ""]
+    trust = matrix is not None or bt.get("verdict") != "does not separate"
+    if not trust:
+        L += ["Because the back-test finds that the bands don't tell churn from renewal here, a red or yellow band alone puts "
+              "no account in the action list, only the signals behind it do; the band is shown for information.", ""]
     if action:
-        L.append(f"Needing action ({len(action)}): of the listed accounts, those that are red or yellow, lost a champion "
-                 "or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under "
-                 f"{fmt_value(cfg['health_red'])}); soonest renewal first. Notice window, read as the vendor: while it "
+        L.append(f"Needing action ({len(action)}): of the listed accounts, those that "
+                 + ("are red or yellow, lost a champion or sponsor, or " if trust else "lost a champion or sponsor, or ") +
+                 "show two kinds of signal (a quiet champion plus a single signal scoring under "
+                 f"{fmt_value(cfg['health_red'])}" + ("" if trust else ", or two single signals under it") + "); " + ("red first, then the largest annual value" if matrix is not None and
+                                                         matrix.get("segments") else "soonest renewal first") +
+                 ". Notice window, read as the vendor: while it "
                  "is open the customer can still give notice, so the save work is most urgent there; once it has "
-                 "passed, an auto-renewing contract renews unless its own terms say otherwise.")
+                 "passed, an auto-renewing contract renews unless its own terms say otherwise. Annual value adds up all the "
+                 "account's open contracts; Renewal is the first of them.")
         L.append("")
-        L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Notice window", "Annual value"],
-                   [[r["account"], r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
+        by_seg = matrix is not None and matrix.get("segments")
+        L += table(["Account"] + (["Matrix"] if by_seg else []) +
+                   ["Score", "Band", "Reasons", "Renewal", "Bucket", "Notice window", "Annual value"],
+                   [[r["account"]] + ([r["matrix_used"]] if by_seg else []) +
+                    [r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
                      r["renewal_date"] or "-", r["bucket"] or "-", r["notice_window"],
-                     money(r["annual_value"], r["currency"])]
+                     risk_value(r)]
                     for r in action])
     elif watch:
         L.append("No account needs action now.")
     elif not hl and not champ:
-        L.append("Not assessed: no signals or contacts file.")
+        L.append("Not assessed: " + absent("--contacts", absent("--signals", "no signals or contacts file")) + ".")
     else:
         L.append("No account is red or has a champion flag.")
     if watch:
-        L += ["", f"Watch list: {plural(len(watch), 'more account')}, green or unscored, whose only signal is a "
-                  f"champion or sponsor quiet for more than {cfg['champion_inactive_days']} days. They are under Watch "
-                  "list below and in at_risk.csv (tier watch)."]
+        L += ["", f"Watch list: {plural(len(watch), 'more account')}, " + (
+                  f"green or unscored, whose only signal is a champion or sponsor quiet for more than {cfg['champion_inactive_days']} days"
+                  if trust else f"with one kind of signal only: a champion or sponsor quiet for more than "
+                  f"{cfg['champion_inactive_days']} days, or a low health score") +
+              ". They are under Watch list below and in at_risk.csv (tier watch)."]
     open_keys = {norm_key(r["account"]) for r in rows if is_open(r) or r["status"].startswith("past renewal")}
     left_out = sorted(a for a in hl if norm_key(a) not in open_keys)
     if left_out:
         L += ["", f"{len(left_out)} scored account(s) have no open contract, so they are left out of this list: "
               f"{', '.join(left_out[:8])}{', ...' if len(left_out) > 8 else ''}."]
+    fresh = sorted(a for a, h in hl.items() if h["band"] == NEW_BAND)
+    if fresh:
+        L += ["", f"Not scored: {plural(len(fresh), 'account')} paying for fewer than {cfg['backtest_min_tenure_months']} "
+              f"months ({', '.join(fresh[:8])}{', ...' if len(fresh) > 8 else ''}): too new for a health score to mean "
+              "anything; follow the onboarding plan instead."]
     if champ and champ["not_assessed"]:
         L += ["", "Champions not assessed (no activity date): " +
               ", ".join(f"{x['contact']} ({x['account']})" for x in champ["not_assessed"]) + "."]
@@ -3799,18 +5052,20 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     # 7. watch list
     if watch:
         L += ["## Watch list", "",
-              "Green or unscored accounts whose only signal is a quiet champion or sponsor. Worth a check-in before the "
-              "renewal; not urgent on this evidence.", ""]
+              ("Green or unscored accounts whose only signal is a quiet champion or sponsor." if trust else
+               "Accounts with one kind of signal only: a quiet champion or sponsor, or a low health score.") +
+              " Worth a check-in before the renewal; not urgent on this evidence.", ""]
         L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Annual value"],
                    [[r["account"], r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
-                     r["renewal_date"] or "-", r["bucket"] or "-", money(r["annual_value"], r["currency"])]
+                     r["renewal_date"] or "-", r["bucket"] or "-", risk_value(r)]
                     for r in watch])
         L.append("")
     # 8. retention
     L += ["## Retention", ""]
     ccy = ret.get("currency") or ""
     if not ret["rows"]:
-        L.append("Not assessed: no arr_movements file." if not ret["notes"] else "Not assessed.")
+        L.append("Not assessed: " + absent("--arr-movements", "no arr_movements file") + "." if not ret["notes"] else
+                 "Not assessed.")
     else:
         L.append("GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - "
                  "churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period "
@@ -3832,8 +5087,11 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
         for r in coh:
             latest[r["cohort"]] = r
         if latest:
-            L += ["", "By start cohort (latest quarter each):", ""]
-            L += table(["Cohort", "Quarter", "Starting", "NRR", "GRR", "Logos left", "Status"],
+            L += ["", "By start cohort, the quarter in which an account's first ARR was added. These rates run from the cohort's start "
+                  "to the end of the quarter shown, not over one quarter like the table above. ARR at start is what the cohort "
+                  "held at the end of its first quarter or, for accounts already there when the file begins, at the "
+                  "beginning of the file.", ""]
+            L += table(["Cohort", "Up to the end of", "ARR at start", "NRR since start", "GRR since start", "Logos lost since start", "Status"],
                        [[r["cohort"], r["period"] or "-", money(r["start"], ccy), pct(r["nrr_pct"]), pct(r["grr_pct"]),
                          f"{r['logos_churned']} of {r['logos_start']}" if r["logos_churned"] != "" else "-",
                          r["status"]] for r in latest.values()])
@@ -3851,6 +5109,10 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     # data notes
     L += ["## Data notes", ""]
     blocks = []
+    orders = assumed_first(list(unread_files) + [f"{v['file']}: {v['date_note']}" for v in inputs.values()
+                                               if isinstance(v, dict) and v.get("date_note")])
+    if orders:
+        blocks.append(["Day/month order of the dates:", ""] + [f"- {x}." for x in orders])
     if conf:
         blocks.append(["Conflicting values, listed and not resolved (settle each against the signed papers):", ""] +
                       [f"- {c['account']} ({c['contract_id']}) {c['field']}: {c['values']}" for c in conf])
@@ -3876,7 +5138,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
 
 
 def pct(v):
-    return "-" if v in ("", None) else f"{v}%"
+    return "-" if v in ("", None) else f"{v if v else abs(v)}%"   # never "-0.0%"
 
 
 if __name__ == "__main__":

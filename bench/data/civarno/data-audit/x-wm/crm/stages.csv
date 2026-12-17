@@ -1,0 +1,8 @@
+stage,order,probability,is_closed,is_won,required_fields
+Discovery,1,10,false,false,close_date
+Demo Scheduled,2,25,false,false,close_date;competitor
+On Hold,3,30,false,false,
+Evaluation,4,55,false,false,close_date;competitor
+Contract,5,80,false,false,close_date;competitor
+Closed Won,6,100,true,true,
+Closed Lost,7,0,true,false,

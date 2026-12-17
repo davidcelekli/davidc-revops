@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Start Date: 01/01/2026",
+      "value": "2026-01-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Vendor shall invoice Customer at the end of each calendar month for Services provided during that month.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Shaerhelt",
+      "value": "Shaerhelt"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: 15/12/2025",
+      "value": "2025-12-15"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Each month that the service is on costs you NOK 8.100,00, before tax.",
+      "value": "8100.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Start Date: 01/01/2026",
+      "value": "2026-02-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Vendor shall invoice Customer at the end of each calendar month for Services provided during that month.",
+      "value": "m in o"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Start Date: 08/01/2026",
+      "value": "2026-01-01"
+    }
+  ]
+}

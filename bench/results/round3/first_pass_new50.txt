@@ -1,0 +1,80 @@
+billing-collections      8999/9049
+call-notes               1676/1676
+claim-check              3371/3371
+complete-audit           9844/9844
+cpq                      15973/16252
+dashboards               4159/4159
+data-audit               2859/2895
+deal-desk                5076/5128
+deal-journeys            6858/7008
+doc-extract              23160/24493   stretch 1491/3101
+icp-scoring              629/647
+lead-lifecycle           7533/7629
+marketing-performance    7943/7982
+onboarding-support       7198/7198
+pipeline-forecast        5228/5338
+quota-capacity           4984/5003
+renewals                 13280/13415   stretch 50/50
+territories              1699/1721
+win-loss                 5452/5533
+TOTAL                    135921/138341
+    284 doc-extract x_contract_special_term
+    150 deal-journeys wm_single_threaded_outbound
+    147 doc-extract round_trip_customer_name
+    108 doc-extract x_contract_no_wrong_value
+    100 doc-extract signed_order_differs_markdown
+    100 doc-extract signed_order_difference_markdown
+     95 cpq invoice_cut_from_year_total
+     90 doc-extract x_contract_claim_true
+     85 doc-extract x_contract_miss_surfaced
+     77 doc-extract x_contract_relation_kind
+     76 lead-lifecycle average_value_by_currency
+     74 cpq hostile_input
+     60 win-loss win_rate
+     50 cpq total_on_order_form
+     50 doc-extract round_trip_match_multi_year
+     50 cpq catalogue_zero_price
+     50 billing-collections one_payment_for_two_invoices
+     50 pipeline-forecast wm_required_coverage
+     50 pipeline-forecast wm_sales_cycle_from_acceptance
+     50 renewals hm_outcomes_by_kind
+     50 renewals hm_new_account_not_scored
+     41 doc-extract x_contract_ramp_rows
+     41 doc-extract x_contract_ramp_total
+     41 doc-extract x_contract_relation_surfaced
+     38 doc-extract x_contract_no_false_replacement
+     34 doc-extract x_contract_not_invented
+     34 marketing-performance history_field_label
+     25 doc-extract x_contract_combine
+     23 renewals hm_constant_signal_no_lift
+     21 win-loss WL-LRQ-1
+     19 quota-capacity booking_type_internal_value
+     18 data-audit ho_aged_from_history
+     18 icp-scoring ho_prep_asks
+     18 data-audit ho_prep_asks
+     18 territories ho_prep_asks
+     17 deal-desk x_deal_order_one_year_net
+     15 doc-extract x_contract_combine_start_kept
+     15 deal-desk x_deal_prepaid_uneven_term
+     14 deal-desk ho_prep_asks
+     12 doc-extract round_trip_billing_frequency_upfront
+     12 lead-lifecycle touch_clock
+     10 doc-extract x_contract_labelled_value
+     10 pipeline-forecast cutoff_changed_after
+     10 renewals hm_bad_profile_refused
+      8 lead-lifecycle slow_first_touch
+      7 doc-extract x_contract_ramp_pages
+      6 deal-desk x_deal_evergreen_billed_right
+      5 doc-extract x_contract_struck_value
+      4 cpq invoice_date
+      4 cpq invoice_last_amount
+      4 doc-extract x_contract_claim_false
+      3 marketing-performance channel_quality
+      3 doc-extract x_contract_rate_tiers
+      3 territories overloaded_book
+      3 doc-extract x_contract_order_total_not_invented
+      3 doc-extract x_contract_distractor
+      2 doc-extract x_contract_search
+      2 doc-extract x_contract_combine_no_false_change
+      2 doc-extract round_trip_currency
+      2 cpq discount_approval_from_price

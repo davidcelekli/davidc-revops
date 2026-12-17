@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRIA-Q008",
+      "quote_sha256": "d95d1e2cc2ad9471c50a7e0b45bce0e0ede81a737ba0d9cb389b26443ed925cf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Elin Cafith",
+          "email": "elin.cafith@thourpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Noor Liarbriath",
+          "email": "noor.liarbriath@trialvane.example"
+        }
+      ],
+      "document_sha256": "4475d147a98083edfd8e3a2472bdca107fc245c1caf7c06746dd2a08ac8c8ed8",
+      "manifest_sha256": "6961745e85a027a25ade21a36c1e6fe90e093bdc49b33c33a200a4203cddd009",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "31ffd0a633c03e073a4b34d673d4f5f8e49f5ad5911b456113655215510d9e76"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Elin Cafith",
+      "email": "elin.cafith@thourpoint.example",
+      "signature_text": "Elin Cafith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4475d147a98083edfd8e3a2472bdca107fc245c1caf7c06746dd2a08ac8c8ed8",
+      "manifest_sha256": "6961745e85a027a25ade21a36c1e6fe90e093bdc49b33c33a200a4203cddd009",
+      "prev_hash": "31ffd0a633c03e073a4b34d673d4f5f8e49f5ad5911b456113655215510d9e76",
+      "hash": "1a05eb70e9942df1962f56726715b482b166b354a1ad742f915e2ec1f6539e07"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Noor Liarbriath",
+      "email": "noor.liarbriath@trialvane.example",
+      "signature_text": "Noor Liarbriath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4475d147a98083edfd8e3a2472bdca107fc245c1caf7c06746dd2a08ac8c8ed8",
+      "manifest_sha256": "6961745e85a027a25ade21a36c1e6fe90e093bdc49b33c33a200a4203cddd009",
+      "prev_hash": "1a05eb70e9942df1962f56726715b482b166b354a1ad742f915e2ec1f6539e07",
+      "hash": "1e2f7503fdc23ca590b4e196f31705c9521349f8a08b39a97a04c9ba50e8f718"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4475d147a98083edfd8e3a2472bdca107fc245c1caf7c06746dd2a08ac8c8ed8",
+      "manifest_sha256": "6961745e85a027a25ade21a36c1e6fe90e093bdc49b33c33a200a4203cddd009",
+      "prev_hash": "1e2f7503fdc23ca590b4e196f31705c9521349f8a08b39a97a04c9ba50e8f718",
+      "hash": "031dc91c071209dcbb37da22984c20d2c17697029fff10b68143997d271643db"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "fc4634dc2fd55493c9a0cdf3644951fe0e6b52b41d657371965ea32cf51a420d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4475d147a98083edfd8e3a2472bdca107fc245c1caf7c06746dd2a08ac8c8ed8",
+      "manifest_sha256": "6961745e85a027a25ade21a36c1e6fe90e093bdc49b33c33a200a4203cddd009",
+      "prev_hash": "031dc91c071209dcbb37da22984c20d2c17697029fff10b68143997d271643db",
+      "hash": "7a1324b97c9179c93b532359323391951a090707704a0782b794f7989234a791"
+    }
+  ]
+}

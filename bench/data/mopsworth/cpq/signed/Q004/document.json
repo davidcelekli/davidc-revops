@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Terridge plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Brydrix",
+      "email": "ada.brydrix@terridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Kuthwev",
+      "email": "faro.kuthwev@mopsworth.example",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "328d9f97709bc6c3a6d7481488d94fd18d3a2312bdaf89830fb443c162acd845",
+    "document.html": "361ccd03082017dcee54438add38b1bd9625418557bab37e6e090894060c98f6",
+    "document.pdf": "33a46e4d2ca9cf3870ab7204a113c49b871c84437cce5a99e704db17059900c8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "727589fa02cf2302d08faf8d676b5acd04565f86cee0cb3a0c76888d9c34d661",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

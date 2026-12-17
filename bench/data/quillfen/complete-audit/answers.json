@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q04": {
+   "answer": "Nothing changed. The same forty deals with last quarter's dates are on the list again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-pipeline"
+   ]
+  },
+  "CSM-Q01": {
+   "answer": "Logins and a gut feel. We never checked it against who left.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "health-score-not-validated"
+   ]
+  },
+  "CSM-Q03": {
+   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DDK-Q01": {
+   "answer": "It depends who you ask. Approvals are in chat.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-discount-authority"
+   ]
+  },
+  "ENB-Q02": {
+   "answer": "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FIN-Q06": {
+   "answer": "It is everything signed, so the board uses it as next year's revenue.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "rpo-read-as-forecast"
+   ]
+  },
+  "ICP-Q05": {
+   "answer": "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q06": {
+   "answer": "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q11": {
+   "answer": "Somewhere in three tools. The person who built it left, and nobody dares touch it.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "opaque-routing-rules"
+   ]
+  },
+  "PIP-Q01": {
+   "answer": "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q03": {
+   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q01": {
+   "answer": "About two weeks before, when the invoice is due. The same for every account.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewals-worked-late"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "An analyst, from eight exports, for four days. The two decks had different churn last time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "decks-built-by-hand"
+   ]
+  },
+  "RTD-Q01": {
+   "answer": "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SAL-Q01": {
+   "answer": "One contact each, in all six. We met the person who signs on the last call, if at all.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "single-threaded-deals"
+   ]
+  },
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SYS-Q02": {
+   "answer": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "manual-provisioning-after-close"
+   ]
+  },
+  "SYS-Q03": {
+   "answer": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "booked-deal-differs-from-contract"
+   ]
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  }
+ }
+}

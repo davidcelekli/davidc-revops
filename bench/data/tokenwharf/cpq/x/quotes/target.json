@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Grehub Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Grehub Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40358",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Yuki Travia",
+  "billing_email": "ap@grehub.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Grehub Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Travia",
+   "email": "yuki.travia@grehub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TKN-GATEW-PLATF-FEE"
+  },
+  {
+   "quantity": "76",
+   "total": "4400",
+   "sku": "TKN-DEVEL-SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

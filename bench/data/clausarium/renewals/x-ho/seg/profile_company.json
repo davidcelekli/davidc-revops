@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "signals": {
+  "clauses_saved": {
+   "direction": "higher",
+   "label": "clauses saved",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

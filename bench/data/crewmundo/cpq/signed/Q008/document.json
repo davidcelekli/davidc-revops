@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tialpoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Dreindzeis",
+      "email": "rhea.dreindzeis@tialpoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bryn Zoufaend",
+      "email": "bryn.zoufaend@crewmundo.example",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "f23a7f9d9f44a7811440dcab1b8b112c03b37e33cbfb273ca3f729fd2b2033f9",
+    "document.html": "bf54981e6d96f355f579c8068f4d268d77f317dee9febebe1584bd3fcd23d3b9",
+    "document.pdf": "2978e98cfc47036a8fddc8c4c229ef0a8859d06abde2027bef47a19489787dca"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9913c2b3dd09793d2f67570d3d73f93c5a6c63279fd7052bd0b5be515c890b49",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "22 Example Road",
+    "billing_contact": "Mael Guxlys",
+    "billing_email": "ap@cessvaess.example",
+    "company_number": "CN-22881",
+    "name": "Cessvaess",
+    "phone": "555-0194",
+    "po_number": "PO-2862",
+    "registered_address": "50 Example Road",
+    "tax_id": "EX-TAX-330190"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "HTL-HOUSE-EDITI"
+    },
+    {
+      "quantity": "51",
+      "sku": "HTL-ROOM-LICEN"
+    }
+  ],
+  "name": "Order form: Cessvaess",
+  "signatories": [
+    {
+      "email": "mael.guxlys@cessvaess.example",
+      "name": "Mael Guxlys",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dace.shyrktrou@hotelvyn.example",
+      "name": "Dace Shyrktrou",
+      "role": "provider",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Cessvaess only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HOTE-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Hotelvyn Ltd",
+    "seller_name": "Hotelvyn",
+    "use_case": "Compliance for Cessvaess"
+  }
+}

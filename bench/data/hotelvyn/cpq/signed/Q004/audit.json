@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HOTE-Q004",
+      "quote_sha256": "b3d1b9c01a39c622b667f485e5904798be2a12688fca785a73423b6671b74f18",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Guxlys",
+          "email": "mael.guxlys@cessvaess.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dace Shyrktrou",
+          "email": "dace.shyrktrou@hotelvyn.example"
+        }
+      ],
+      "document_sha256": "01ec57cde76842d5d71925ee22396ff1d0c6a902bf793e2815aade44b2fe9133",
+      "manifest_sha256": "7c4e38be69598098d143301fa0cc2c54ec677e0115243ef3c21444b639992f24",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6ab61012d274042984d11004514425cb5530166456ce69d508a530702ee70918"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Guxlys",
+      "email": "mael.guxlys@cessvaess.example",
+      "signature_text": "Mael Guxlys",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "01ec57cde76842d5d71925ee22396ff1d0c6a902bf793e2815aade44b2fe9133",
+      "manifest_sha256": "7c4e38be69598098d143301fa0cc2c54ec677e0115243ef3c21444b639992f24",
+      "prev_hash": "6ab61012d274042984d11004514425cb5530166456ce69d508a530702ee70918",
+      "hash": "5db7823f41d13c8a3d35cf71e768430d3b15afd4869f8f190b81efab4b72562a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dace Shyrktrou",
+      "email": "dace.shyrktrou@hotelvyn.example",
+      "signature_text": "Dace Shyrktrou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "01ec57cde76842d5d71925ee22396ff1d0c6a902bf793e2815aade44b2fe9133",
+      "manifest_sha256": "7c4e38be69598098d143301fa0cc2c54ec677e0115243ef3c21444b639992f24",
+      "prev_hash": "5db7823f41d13c8a3d35cf71e768430d3b15afd4869f8f190b81efab4b72562a",
+      "hash": "c7c87f9fb0edf597f8909d71706f241d3638f3c96b194ce6630ef7f856ef1ae4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "01ec57cde76842d5d71925ee22396ff1d0c6a902bf793e2815aade44b2fe9133",
+      "manifest_sha256": "7c4e38be69598098d143301fa0cc2c54ec677e0115243ef3c21444b639992f24",
+      "prev_hash": "c7c87f9fb0edf597f8909d71706f241d3638f3c96b194ce6630ef7f856ef1ae4",
+      "hash": "75eeba28d0acbd59435957f8d7b44ade8bc2e022d9cbd960399b94942c691cb8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7ac9e923b06448e3b7e0bc5dabfd507ffcc9427c12bbe2ee12b2b88771ae11ce",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "01ec57cde76842d5d71925ee22396ff1d0c6a902bf793e2815aade44b2fe9133",
+      "manifest_sha256": "7c4e38be69598098d143301fa0cc2c54ec677e0115243ef3c21444b639992f24",
+      "prev_hash": "75eeba28d0acbd59435957f8d7b44ade8bc2e022d9cbd960399b94942c691cb8",
+      "hash": "a742738d1987cd9d5f7127bce84a5796bfaa797be2baeb7d3e6a473d735d63b2"
+    }
+  ]
+}

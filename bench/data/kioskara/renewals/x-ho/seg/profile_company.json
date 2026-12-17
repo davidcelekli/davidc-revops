@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "infrastructure",
+ "signals": {
+  "sensor_faults": {
+   "direction": "lower",
+   "label": "sensor faults",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRAD-Q004",
+      "quote_sha256": "fe2af65e4cb7ca7137f1d74e066bc61a7ffba42df655193b29a2e9f2fe1fdc2d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Keld Greigrir",
+          "email": "keld.greigrir@stougate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Theithquos",
+          "email": "ivo.theithquos@tradozzle.example"
+        }
+      ],
+      "document_sha256": "6f5b003799ee57da53dabc54d23735ad5795369741ae09813182bac83ad723f9",
+      "manifest_sha256": "d7706b147ba5b3ba2fe9eb1415cfb975103808a72864acf3b52f426112af18d9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d2226616838ab1ab85f6c4014df237db38d6f85936f1cf5e4a37670980f455f3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Keld Greigrir",
+      "email": "keld.greigrir@stougate.example",
+      "signature_text": "Keld Greigrir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6f5b003799ee57da53dabc54d23735ad5795369741ae09813182bac83ad723f9",
+      "manifest_sha256": "d7706b147ba5b3ba2fe9eb1415cfb975103808a72864acf3b52f426112af18d9",
+      "prev_hash": "d2226616838ab1ab85f6c4014df237db38d6f85936f1cf5e4a37670980f455f3",
+      "hash": "541b4e72728b269cfc5292aff646f0bb9274990e33007e1a8435ff9b19e80c37"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Theithquos",
+      "email": "ivo.theithquos@tradozzle.example",
+      "signature_text": "Ivo Theithquos",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f5b003799ee57da53dabc54d23735ad5795369741ae09813182bac83ad723f9",
+      "manifest_sha256": "d7706b147ba5b3ba2fe9eb1415cfb975103808a72864acf3b52f426112af18d9",
+      "prev_hash": "541b4e72728b269cfc5292aff646f0bb9274990e33007e1a8435ff9b19e80c37",
+      "hash": "9183e63690c3174bc2f8969905ad902e621b01ccd496e4e349f3b09992bde12f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f5b003799ee57da53dabc54d23735ad5795369741ae09813182bac83ad723f9",
+      "manifest_sha256": "d7706b147ba5b3ba2fe9eb1415cfb975103808a72864acf3b52f426112af18d9",
+      "prev_hash": "9183e63690c3174bc2f8969905ad902e621b01ccd496e4e349f3b09992bde12f",
+      "hash": "483dfd88cbdbda77f2fa40c3fdc78993ebf44c7db6847b34fcf7e74801b85496"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2b6fa9ce37b4508a74970e2a3318c6232eae0e4d3faddbc35a8a02873865070a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f5b003799ee57da53dabc54d23735ad5795369741ae09813182bac83ad723f9",
+      "manifest_sha256": "d7706b147ba5b3ba2fe9eb1415cfb975103808a72864acf3b52f426112af18d9",
+      "prev_hash": "483dfd88cbdbda77f2fa40c3fdc78993ebf44c7db6847b34fcf7e74801b85496",
+      "hash": "e72e1b0d991317f538cfcda9fa336a1d625dce0c48e6b5bacb44c6e6501a8829"
+    }
+  ]
+}

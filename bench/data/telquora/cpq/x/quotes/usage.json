@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Shidra GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 24,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Shidra GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40543",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Una Treinwy",
+  "billing_email": "ap@shidra.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shidra GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Una Treinwy",
+   "email": "una.treinwy@shidra.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TLQ-NETWO-ACCES-PLAN"
+  },
+  {
+   "quantity": "60000",
+   "overage_unit_price": "1.9",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "TLQ-DATA-TRAFF-MEGAB"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

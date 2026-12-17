@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": "2024-01-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Vexmere LLC",
+      "value": "Vexmere LLC"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Non-renewal must be notified in writing 45 business days or more ahead of term end (working days only; weekends and bank holidays are not counted).",
+      "value": "45 business days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": 48
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "For every year that you are with us you pay JPY 1,710,000.",
+      "value": "1710000"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Service period 8 January 2024 through 31 December 2026 (36 months).",
+      "value": 36
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KAFF-Q003",
+      "quote_sha256": "c0effaf3d1d34a4ebdb788d9d8907c5c891ed4c8ea82390b8c58acb41bf8fce6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nell Javtou",
+          "email": "nell.javtou@hama.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pell Woskso",
+          "email": "pell.woskso@kafferino.example"
+        }
+      ],
+      "document_sha256": "6b014c99bacecf6153b1023a1fcbe7430069bfab7785641039577c040813b964",
+      "manifest_sha256": "4394a4b550dd35205584712df7dc0420674f39664e434de213ad9f7ee0cda74a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "06c7ecf736e776f9006e6834aa450d1c857a94fda20bfa773f9103287fc05788"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nell Javtou",
+      "email": "nell.javtou@hama.example",
+      "signature_text": "Nell Javtou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6b014c99bacecf6153b1023a1fcbe7430069bfab7785641039577c040813b964",
+      "manifest_sha256": "4394a4b550dd35205584712df7dc0420674f39664e434de213ad9f7ee0cda74a",
+      "prev_hash": "06c7ecf736e776f9006e6834aa450d1c857a94fda20bfa773f9103287fc05788",
+      "hash": "ea4a89a3c903c88de72ac6a6d8014ffea52d1414eb47cc54793ce487a0b04424"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pell Woskso",
+      "email": "pell.woskso@kafferino.example",
+      "signature_text": "Pell Woskso",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6b014c99bacecf6153b1023a1fcbe7430069bfab7785641039577c040813b964",
+      "manifest_sha256": "4394a4b550dd35205584712df7dc0420674f39664e434de213ad9f7ee0cda74a",
+      "prev_hash": "ea4a89a3c903c88de72ac6a6d8014ffea52d1414eb47cc54793ce487a0b04424",
+      "hash": "3e0ca511c4a8df1e08de6fbc0de9c280dd15143a03e007a4c7b5e224697fea32"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6b014c99bacecf6153b1023a1fcbe7430069bfab7785641039577c040813b964",
+      "manifest_sha256": "4394a4b550dd35205584712df7dc0420674f39664e434de213ad9f7ee0cda74a",
+      "prev_hash": "3e0ca511c4a8df1e08de6fbc0de9c280dd15143a03e007a4c7b5e224697fea32",
+      "hash": "fadde95660d2319f005125cd95808bce5757913843199ceafaacd1c70117d633"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a62d847986692522467f35a754d2de85ebbe154b762406cf894ea50bf9b6f698",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6b014c99bacecf6153b1023a1fcbe7430069bfab7785641039577c040813b964",
+      "manifest_sha256": "4394a4b550dd35205584712df7dc0420674f39664e434de213ad9f7ee0cda74a",
+      "prev_hash": "fadde95660d2319f005125cd95808bce5757913843199ceafaacd1c70117d633",
+      "hash": "d6f28d606e290ea760131da52fa021b1aab5f4b16815bb994d487175e0c99c2b"
+    }
+  ]
+}

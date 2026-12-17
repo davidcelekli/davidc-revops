@@ -1,0 +1,16 @@
+{
+ "amount_is": "yearly",
+ "crm": "csv",
+ "stage_values": {
+  "Closed Lost": "lost",
+  "Closed Won": "won",
+  "Discovery": "open",
+  "Negotiation": "open",
+  "Proposal": "open"
+ },
+ "stages": [
+  "Discovery",
+  "Proposal",
+  "Negotiation"
+ ]
+}

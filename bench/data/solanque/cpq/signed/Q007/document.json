@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cosswell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wyn Cilwan",
+      "email": "wyn.cilwan@cosswell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Mythquess",
+      "email": "dov.mythquess@solanque.example",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "files": {
+    "document.md": "57fdbad612dd0d7ad2fb995e3923f467fdbbebb1bf461d463e8ccf696e53f5b4",
+    "document.html": "dfee411f6d90c0712b554e9534c7258d8beaf8afbccc5b62f3af00ef7cf064b1",
+    "document.pdf": "413dba518bb3fd2567bf05fbd9ca2dca3139bbc0d77373240bb4eadef736e2d5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7730a5dc1f9f6b0ad8fe2af7389dfa964cc28b7d5363483b3b6bcde0e01abcef",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

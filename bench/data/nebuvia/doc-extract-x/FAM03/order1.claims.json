@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 3,
+      "quote": "It stands at EUR 16.800,00, and wherever this order speaks of the Annual Fee it is that sum which is meant.",
+      "value": "16800.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Gaeltworks BV",
+      "value": "Gaeltworks BV"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service End Date: 31/05/2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Billing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: 09/05/2025",
+      "value": "2025-05-09"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Non-renewal notice: 90 days prior to expiry, in writing, by either party",
+      "value": "90 days"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "It stands at EUR 16.800,00, and wherever this order speaks of the Annual Fee it is that sum which is meant.",
+      "value": "18480.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Gaeltworks BV",
+      "value": "Gaeltworks BV Holdings"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 33.600,00",
+      "value": "33600.00"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "It stands at EUR 23.800,00, and wherever this order speaks of the Annual Fee it is that sum which is meant.",
+      "value": "16800.00"
+    }
+  ]
+}

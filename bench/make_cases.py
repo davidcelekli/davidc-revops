@@ -150,6 +150,22 @@ def build(run_dir, keys_dir=None, data_dir=None):
     return shards, index
 
 
+def write_check_index(run_dir, keys_dir=None):
+    """Split each verified key into small buckets under <run_dir>/check_index for the adapter."""
+    run_root = adapter.resolve(run_dir)
+    manifest = adapter.load_json(os.path.join(run_root, "manifest.json"))
+    keys_dir = adapter.resolve(keys_dir or manifest["keys_dir"])
+    for slug in sorted(manifest["companies"]):
+        key = adapter.load_key(adapter.find_key(keys_dir, slug), manifest["companies"][slug].get("key_sha256"))
+        buckets = {}
+        for c in key["checks"]:
+            buckets.setdefault(adapter.bucket_path(run_root, slug, c["id"]), {})[c["id"]] = c
+        for path, part in buckets.items():
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(part, fh, ensure_ascii=False)
+
+
 def write(shards, index, out_dir):
     if os.path.isdir(out_dir) and os.listdir(out_dir):
         raise Refused(f"{rel(out_dir)} is not empty; use a fresh folder")
@@ -172,6 +188,7 @@ def main(argv=None):
     try:
         shards, index = build(a.run_dir, a.keys, a.data)
         write(shards, index, out)
+        write_check_index(a.run_dir, a.keys)
     except Refused as e:
         print(json.dumps({"error": str(e)}))
         return 2

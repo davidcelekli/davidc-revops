@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "accounting_package",
+  "payroll_export"
+ ],
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "drawings_opened_on_site": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  },
+  "plans_out_of_date": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "best"
+}

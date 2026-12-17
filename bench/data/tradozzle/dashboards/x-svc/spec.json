@@ -1,0 +1,57 @@
+{
+ "alerts": [
+  {
+   "column": "bookings",
+   "name": "best month",
+   "op": ">=",
+   "selector": "max",
+   "value": 13225295.0,
+   "widget": "won"
+  },
+  {
+   "column": "bookings",
+   "name": "floor",
+   "op": "<",
+   "selector": "min",
+   "value": 4430909.0,
+   "widget": "won"
+  },
+  {
+   "column": "bookings",
+   "name": "undated",
+   "op": ">",
+   "value": 0,
+   "widget": "none"
+  }
+ ],
+ "as_of": "2026-11-30",
+ "source": "CRM export",
+ "subtitle": "Is the trend holding?",
+ "takeaways": [
+  "The best month closed 13,225,295."
+ ],
+ "title": "Won bookings, six months",
+ "widgets": [
+  {
+   "data": "data/bookings.csv",
+   "format": "0,0",
+   "id": "won",
+   "so_what": "Look at the weakest month.",
+   "subtitle": "Closed won, JPY",
+   "title": "Won bookings by month",
+   "type": "line",
+   "x": "month",
+   "y": "bookings"
+  },
+  {
+   "columns": [
+    "month",
+    "bookings"
+   ],
+   "data": "data/empty.csv",
+   "id": "none",
+   "title": "Deals without a date",
+   "type": "table"
+  }
+ ]
+}

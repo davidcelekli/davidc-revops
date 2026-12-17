@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "14 Example Road",
+    "billing_contact": "Ulla Hunce",
+    "billing_email": "ap@trugate.example",
+    "company_number": "CN-74879",
+    "name": "Trugate",
+    "phone": "555-0104",
+    "po_number": "PO-4857",
+    "registered_address": "82 Example Road",
+    "tax_id": "EX-TAX-558678"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "31",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Trugate",
+  "signatories": [
+    {
+      "email": "ulla.hunce@trugate.example",
+      "name": "Ulla Hunce",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ilse.dreigryrn@fraxolog.example",
+      "name": "Ilse Dreigryrn",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Trugate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Analytics for Trugate"
+  }
+}

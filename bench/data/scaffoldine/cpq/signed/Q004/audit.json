@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SCAF-Q004",
+      "quote_sha256": "cb281c46948224df7ab4ab85094b42d358314c1acddda2b54f30794910d334a8",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rook Gaela",
+          "email": "rook.gaela@quondpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Melhym",
+          "email": "faro.melhym@scaffoldine.example"
+        }
+      ],
+      "document_sha256": "de782123d1dd888e880da58e07c48add164236dda31da44057d12770fb40fec5",
+      "manifest_sha256": "683ac8e89d43e1ad4ea5fc23775c49a769a0bd1ec2a472a7f8cb87d164a21c01",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bcdcfac94dd61869ac47735f12ba6aa358cb9ed2440449cb2f63d4e8d1ea2c04"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rook Gaela",
+      "email": "rook.gaela@quondpoint.example",
+      "signature_text": "Rook Gaela",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "de782123d1dd888e880da58e07c48add164236dda31da44057d12770fb40fec5",
+      "manifest_sha256": "683ac8e89d43e1ad4ea5fc23775c49a769a0bd1ec2a472a7f8cb87d164a21c01",
+      "prev_hash": "bcdcfac94dd61869ac47735f12ba6aa358cb9ed2440449cb2f63d4e8d1ea2c04",
+      "hash": "6041625c09b028e23afb245dff0f82bcbe571718c16beee4b5c891e1e6cdf44a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Melhym",
+      "email": "faro.melhym@scaffoldine.example",
+      "signature_text": "Faro Melhym",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de782123d1dd888e880da58e07c48add164236dda31da44057d12770fb40fec5",
+      "manifest_sha256": "683ac8e89d43e1ad4ea5fc23775c49a769a0bd1ec2a472a7f8cb87d164a21c01",
+      "prev_hash": "6041625c09b028e23afb245dff0f82bcbe571718c16beee4b5c891e1e6cdf44a",
+      "hash": "3d67be2accb2270c60a4298eb55c905669b39b5792462dc79d5fa0d30321d3e1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de782123d1dd888e880da58e07c48add164236dda31da44057d12770fb40fec5",
+      "manifest_sha256": "683ac8e89d43e1ad4ea5fc23775c49a769a0bd1ec2a472a7f8cb87d164a21c01",
+      "prev_hash": "3d67be2accb2270c60a4298eb55c905669b39b5792462dc79d5fa0d30321d3e1",
+      "hash": "560820fb4c4f79406dc152920f1178a287676ed228494500169c27d85fc0a768"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e78ef4ab2fb7ae5a509db536fddd0c09dec8abd53eb605024f360c52f219f920",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de782123d1dd888e880da58e07c48add164236dda31da44057d12770fb40fec5",
+      "manifest_sha256": "683ac8e89d43e1ad4ea5fc23775c49a769a0bd1ec2a472a7f8cb87d164a21c01",
+      "prev_hash": "560820fb4c4f79406dc152920f1178a287676ed228494500169c27d85fc0a768",
+      "hash": "95beb1ff7ff95b2e8106288571e76612433e49473ad3787bf282d9e79ae3d5af"
+    }
+  ]
+}

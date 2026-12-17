@@ -33,6 +33,9 @@ REL_ERR_CAP = 1e9
 # Wording aliases: (skill, column/key) -> {value the key names: [other spellings a skill version may emit]}.
 # Start empty; add an entry only with the skill release that changed the wording, never to make a case pass.
 ALIASES = {}
+# Round 3 release: every skill labels a fiscal quarter FY2026-Q4 when the year doesn't start in January (some wrote
+# 2026-Q4). The keys name the bare label and either spelling is the same quarter; a different quarter never matches.
+BARE_QUARTER = re.compile(r"20\d\d-Q[1-4]")
 
 _MISSING = object()
 
@@ -66,7 +69,18 @@ def load_key(path, expected_sha=None):
     return json.loads(raw.decode("utf-8-sig"))
 
 
+def bucket_path(run_root, slug, check_id):
+    """Where make_cases.py leaves this check, split small: a grade reads one check, not a 2 MB key and the manifest."""
+    return os.path.join(run_root, "check_index", slug, hashlib.sha256(check_id.encode("utf-8")).hexdigest()[:2] + ".json")
+
+
 def load_check(run_root, slug, check_id):
+    bucket = bucket_path(run_root, slug, check_id)
+    if os.path.isfile(bucket):  # written only from a key whose bytes matched the run's
+        check = load_json(bucket).get(check_id)
+        if check is None:
+            raise LookupError("check not in key")
+        return check
     manifest = load_json(os.path.join(run_root, "manifest.json"))
     kp = find_key(resolve(manifest.get("keys_dir", "bench/keys")), slug)
     if kp is None:
@@ -136,6 +150,8 @@ def same(cell, want, skill, column, ci=False):
     if isinstance(cell, bool):
         got = "true" if cell else "false"
     options = [want] + list(ALIASES.get((skill, column), {}).get(want, []))
+    if BARE_QUARTER.fullmatch(str(want)):
+        options.append("FY" + str(want))
     got = got.strip()
     for o in options:
         o = str(o).strip()
@@ -151,6 +167,8 @@ def pointer_get(doc, pointer):
     for tok in pointer[1:].split("/"):
         tok = tok.replace("~1", "/").replace("~0", "~")
         if isinstance(cur, dict):
+            if tok not in cur and BARE_QUARTER.fullmatch(tok):
+                tok = "FY" + tok
             cur = cur.get(tok, _MISSING)
         elif isinstance(cur, list) and re.fullmatch(r"0|[1-9][0-9]*", tok):
             i = int(tok)
@@ -230,6 +248,9 @@ def locate(loc, run_folder, output_file, record, skill):
                     logs += read_text(p) + "\n"
             hit = re.search(loc["stdout_regex"], logs) is not None
         return hit, code
+    if kind in ("any_of", "all_of"):  # combined conditions on one file, e.g. "the right value, or not found, or weak"
+        hits = [locate(sub, run_folder, output_file, record, skill)[0] for sub in loc["of"]]
+        return bool(hits) and (any(hits) if kind == "any_of" else all(hits)), _MISSING
     path = os.path.join(run_folder, output_file)
     if kind == "file_exists":
         ok = os.path.isfile(path) and os.path.getsize(path) > 0

@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Zymwell Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Zymwell Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Faro Brewux",
+  "billing_email": "ap@zymwell.example",
+  "po_number": "PO-7309",
+  "segment": "Enterprise"
+ },
+ "values": {
+  "seller_name": "Grantolio",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-GRAN-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zymwell Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Grantolio",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Faro Brewux",
+   "email": "faro.brewux@zymwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Geizo",
+   "email": "dorin.geizo@grantolio.example",
+   "title": "First Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "12",
+   "sku": "GRN-GRANT-WRITE-SEAT"
+  },
+  {
+   "quantity": "25",
+   "sku": "SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -300,7 +300,7 @@ export function writeOutputs(outDir: string, doc: DocumentJson, built: Built): s
   writeFileSync(join(outDir, "chunks.jsonl"), built.chunks.map((c) => JSON.stringify(c)).join("\n") + (built.chunks.length > 0 ? "\n" : ""));
   writeFileSync(join(outDir, "index.json"), `${JSON.stringify(built.index)}\n`);
   writeFileSync(join(outDir, "fields.json"), json(built.fields));
-  writeFileSync(join(outDir, "report.md"), renderReport(doc, built.tree, built.chunks, built.fields));
+  writeFileSync(join(outDir, "report.md"), renderReport(doc, built.tree, built.fields));
   writeFileSync(join(outDir, "reading_order.md"), renderReadingOrder(doc));
   return [...OUTPUT_FILES];
 }

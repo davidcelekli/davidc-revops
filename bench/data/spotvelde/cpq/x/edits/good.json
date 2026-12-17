@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "1780",
+    "billing": "recurring",
+    "currency": "CAD"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "SPT-STAND-SPOT",
+   "currency": "CAD",
+   "set": {
+    "list_price": "504"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price CAD",
+   "set": {
+    "config": {
+     "currency": "CAD",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "504"
+      },
+      {
+       "from": "20",
+       "unit_price": "453.6"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

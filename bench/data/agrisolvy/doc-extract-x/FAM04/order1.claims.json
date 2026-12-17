@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Subscription End Date: 31 August 2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment terms: net 90 days from invoice date (extended terms approved for this order).",
+      "value": "Net 90"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 3% on top of whatever you paid in the year before.",
+      "value": 3
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Noford",
+      "value": "Noford"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Date Signed: 23 August 2024",
+      "value": "2024-08-23"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Subscription End Date: 31 August 2027",
+      "value": "2027-09-30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 19 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    }
+  ]
+}

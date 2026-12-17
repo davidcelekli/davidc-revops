@@ -1,0 +1,441 @@
+{
+  "account": "Brornja Oy",
+  "account_id": "A00173",
+  "arr": [
+    {
+      "arr": 8640,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 12960,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 14400,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        8640
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-20",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 2,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2024-0212",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 8640,
+          "end": "2027-01-31",
+          "fee": 25920,
+          "label": "Period 1",
+          "months": 36,
+          "price": 432,
+          "qty": 20,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Company records licence",
+      "quote_total": 23500,
+      "recurring": 24480,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Nell Fywyv",
+        "Yves Gousam"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 4350
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 24480,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": {
+        "commitment": 8640,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        12960,
+        14400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-23",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2025-0222",
+      "one_time": 1300,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 12960,
+          "end": "2026-01-31",
+          "fee": 12960,
+          "label": "Year 1",
+          "months": 12,
+          "price": 432,
+          "qty": 30,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 14400,
+          "end": "2027-01-31",
+          "fee": 14400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 480,
+          "qty": 30,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Company records licence",
+      "quote_total": 27513,
+      "recurring": 27360,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "first2",
+      "signers": [
+        "Wyn Sitralt",
+        "Jory Jultpeirk"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 6550
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 28660,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 12960,
+        "kind": "commitment",
+        "overage": 2.1,
+        "rollover": null
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": "2025-02-01",
+      "start": "2024-02-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 720,
+        "date": "2024-02-01",
+        "due": "2024-03-02",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2024-05-01",
+        "due": "2024-05-31",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2024-08-01",
+        "due": "2024-08-31",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2024-11-01",
+        "due": "2024-12-01",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 3240,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 3240,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 3240,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3240,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Nyvale",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 8",
+    "Anti-Corruption": "Section 9",
+    "Audit Rights": "Section 10",
+    "Billing and Payment": "Section 4",
+    "Confidentiality": "Section 11",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 6",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 12",
+    "Law and Jurisdiction": "Section 13",
+    "Limitation of Liability": "Section 15",
+    "Maintenance and Support Services": "Section 18",
+    "Notices": "Section 16",
+    "Severability": "Section 17",
+    "Special Terms": "Section 7",
+    "Surviving Provisions": "Section 11",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 14",
+    "Transfer of Rights": "Section 6",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 8640,
+      "doc": "order1",
+      "end": "2025-01-31",
+      "line": "Company records licence",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 12960,
+      "doc": "order2",
+      "end": "2026-01-31",
+      "line": "Company records licence",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 14400,
+      "doc": "order2",
+      "end": "2027-01-31",
+      "line": "Company records licence",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "replace"
+}

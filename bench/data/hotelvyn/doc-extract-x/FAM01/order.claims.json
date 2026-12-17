@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 April 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "discount",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Discount: 30%",
+      "value": 30
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: 26 March 2025",
+      "value": "2025-03-26"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Subscription End Date: 31 March 2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Grand total, all line items, full term: EUR 13,440.00.",
+      "value": "13440.00"
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 3,
+      "quote": "It stands at EUR 6,720.00, and wherever this order speaks of the Annual Fee it is that sum which is meant.",
+      "value": "6720.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 April 2025",
+      "value": "2025-05-01"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Discount: 30%",
+      "value": 31
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription Start Date: 8 April 2025",
+      "value": "2025-04-01"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Pia Kiamfo",
+    "billing_email": "ap@gysscraft.example",
+    "company_number": "CN-93748",
+    "name": "Gysscraft",
+    "phone": "555-0176",
+    "po_number": "PO-2514",
+    "registered_address": "65 Example Road",
+    "tax_id": "EX-TAX-117952"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MNF-MONIT-BASE-LICEN"
+    },
+    {
+      "quantity": "18",
+      "sku": "MNF-MONIT-PARTI"
+    }
+  ],
+  "name": "Order form: Gysscraft",
+  "signatories": [
+    {
+      "email": "pia.kiamfo@gysscraft.example",
+      "name": "Pia Kiamfo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.zousri@mainfrost.example",
+      "name": "Ulla Zousri",
+      "role": "provider",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gysscraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MAIN-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mainfrost Inc.",
+    "seller_name": "Mainfrost",
+    "use_case": "Automation for Gysscraft"
+  }
+}

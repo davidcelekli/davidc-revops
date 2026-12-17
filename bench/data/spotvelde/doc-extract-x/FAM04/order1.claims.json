@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Start Date: December 1, 2024",
+      "value": "2024-12-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 5,
+      "quote": "An invoice is payable when 90 days have elapsed since the invoice date, and not earlier.",
+      "value": "Net 90"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: November 19, 2024",
+      "value": "2024-11-19"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 5,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Maworks",
+      "value": "Maworks"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "End Date: November 30, 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Start Date: December 1, 2024",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "An invoice is payable when 90 days have elapsed since the invoice date, and not earlier.",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "End Date: November 30, 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Start Date: December 8, 2024",
+      "value": "2024-12-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 5,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

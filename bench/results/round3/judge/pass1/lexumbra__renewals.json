@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Summary counts (open contracts, missed notices, notices due, action and watch accounts, over-cap quotes), calendar buckets, uplift maths and back-test rates match renewals_summary.json, renewal_calendar.csv, at_risk.csv, uplift.csv and retention.csv.",
+   "quote": "Summary: 12 open contracts; 1 missed notice window (1 auto-renewing); 2 notices due in the next 14 days; 2 accounts needing action and 9 on the watch list; 1 renewal quote over its uplift cap."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money uses the contract currency of each row and the retention currency note; no foreign sign appears.",
+   "quote": "Amounts in INR."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings such as Days since deadline, Cap allows, Over cap by and NRR/GRR describe what the figures are; checked cap and over-cap amounts and GRR/NRR against the CSVs.",
+   "quote": "| Quarter | Starting | NRR | GRR | Logo churn | Revenue churn | Status |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders in the report.",
+   "quote": "As of 2026-11-30. Read-only: nothing was changed in any system and no one was co"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Bucket counts, missed-notice list, needing-action and watch-list counts and ARR table agree with each other and the summary.",
+   "quote": "Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal recorded)"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "The \"Missed notice windows\" section, listing open contracts whose notice deadline has passed, comes before the renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

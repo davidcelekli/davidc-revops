@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+KSK-CLEAN-KIT,Cleaning kit,consumables,"Cleaning kit (consumables, per kit)",35000,kit,recurring,true,JPY
+KSK-FREEZ-FLEET-PLAN,Freezer fleet plan,platform,"Freezer fleet plan (platform, per year)",5840000,year,recurring,true,JPY
+KSK-LEASE-FREEZ,Leased freezer,seats,"Leased freezer (seats, per freezer)",66740,freezer,recurring,true,JPY
+KSK-RESTO-TRAIN,Restocking training,services,"Restocking training (services, per day)",580000,day,one_time,true,JPY
+KSK-RETIR-COIN-SLOT,Retired coin slot,addons,"Retired coin slot (addons, per year)",700000,year,recurring,false,JPY
+KSK-SALE-FEE,Sale fee,usage,"Sale fee (usage, per sale)",300,sale,usage,true,JPY
+KSK-SAME-DAY-REPAI,Same-day repair,support,"Same-day repair (support, per year)",2000000,year,recurring,true,JPY
+KSK-SHELF-SENSO-SET,Shelf sensor set,consumables,"Shelf sensor set (consumables, per set)",120000,set,recurring,true,JPY
+KSK-SITE-FITTI,Site fitting,services,"Site fitting (services, per project)",1500000,project,one_time,true,JPY
+KSK-YEARL-COOLI-SERVI,Yearly cooling service,service,"Yearly cooling service (service, per freezer)",180000,freezer,recurring,true,JPY

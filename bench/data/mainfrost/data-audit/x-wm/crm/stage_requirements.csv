@@ -1,0 +1,6 @@
+stage,required_fields,exit_criteria,control
+Discovery,close_date,Buyer confirmed in writing,hard block
+Demo Scheduled,close_date;competitor,Buyer confirmed in writing,hard block
+On Hold,,,
+Evaluation,close_date;competitor,Buyer confirmed in writing,hard block
+Contract,close_date;competitor,Buyer confirmed in writing,guidance

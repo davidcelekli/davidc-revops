@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Annual Subscription Fee: CA$198,240.00",
+      "value": "198240.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Bruvess AG",
+      "value": "Bruvess AG"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Effective Date: March 1, 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Annual Subscription Fee: CA$198,240.00",
+      "value": "218064.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Client: Bruvess AG",
+      "value": "Bruvess AG Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Effective Date: March 1, 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Annual Subscription Fee: CA$205,240.00",
+      "value": "198240.00"
+    }
+  ]
+}

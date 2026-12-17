@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Ada Brydrix",
+    "billing_email": "ap@terridge.example",
+    "company_number": "CN-66487",
+    "name": "Terridge plc",
+    "phone": "555-0131",
+    "po_number": "PO-5896",
+    "registered_address": "65 Example Road",
+    "tax_id": "EX-TAX-726032"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MPS-TERRI-LICEN"
+    },
+    {
+      "quantity": "21",
+      "sku": "MPS-VAN-BRAND"
+    }
+  ],
+  "name": "Order form: Terridge plc",
+  "signatories": [
+    {
+      "email": "ada.brydrix@terridge.example",
+      "name": "Ada Brydrix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.kuthwev@mopsworth.example",
+      "name": "Faro Kuthwev",
+      "role": "provider",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Terridge plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MOPS-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mopsworth Inc.",
+    "seller_name": "Mopsworth",
+    "use_case": "Operations for Terridge plc"
+  }
+}

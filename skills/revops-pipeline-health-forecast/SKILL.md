@@ -47,7 +47,7 @@ cite the primary source when available, and separate public findings from client
 | Forecast-call calendar | Optional | `call_date` and optional `cutoff` per weekly forecast call (`--call-calendar`). With field history, or a `last_modified_date` column in the opportunities file, enables CRM update cutoff compliance. |
 | Field history | Optional | Opportunity ID, field, changed at (`--field-history`; Salesforce's opportunity field history works as exported). Only close date, amount, stage, forecast category, next step and a "last reviewed" field count as updates. |
 | Actions log | Optional | Call date, action, owner, due, done (a date, or yes) per action agreed in a forecast call (`--actions-log`). |
-| Config (JSON) | Optional | Thresholds, stage order, win-rate basis, `acceptance_stage`, `pricing_model`. See `references/method.md`. |
+| Config (JSON) | Optional | Thresholds, stage order, win-rate basis, `acceptance_stage`, `pricing_model`, `date_order` (`"dmy"` or `"mdy"`, when the report says the order was assumed or can't be decided). See `references/method.md`. |
 
 Header-only templates for every input are in `templates/`. Column names are matched loosely
 (`opp_id`, `deal_id`, `Opportunity ID` all work); unmatched headers are listed in the report. If a required
@@ -145,7 +145,9 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
    - Stage conversion: stages under 30 closed deals are indicative only. Check the inferred stage
      order with the user; a wrong order corrupts every stage number.
    - Coverage: open coverage is open pipeline / target and leaves out what has closed won; won + open
-     coverage adds it back. Target coverage is 1 / the company's own week-3 conversion (days 14-20). Without
+     coverage adds it back. Target coverage is 1 / the company's own week-3 conversion: the share
+     of the pipeline open at week 3 (days 14-20) that closed won in the quarter. Deals created later, or
+     pulled in, are shown apart, because pipeline held at week 3 did not produce them. Without
      snapshots it falls back to 1 / win rate, which counts the whole deal life, not the quarter.
      Say which one was used. The next-quarter need is a week-3 target, not a "this week" task.
    - Stated coverage rule (optional): ask "what coverage do you target, and where did that number come
@@ -176,6 +178,11 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      lost ones, so the report gives won, lost and pushed. Best case and pipeline get the same treatment, and
      these rates weight the category forecast. Without snapshots it uses the category each closed deal
      still carries. That never sees a pushed deal, so it runs high and the report says so.
+   - Close-date push rate: the share of open deals now due in a later month or quarter than first set, and
+     the share past due, by rep and stage (`close_date_push_rate.csv`). "At least" means some deals have no
+     first close date on file.
+   - Sales cycle: with `acceptance_stage` and stage history it runs from acceptance to close, as the wiki
+     defines it; otherwise from the created date, which includes time before qualification. Say which.
    - Pushes: a close date moved 30+ days, into a later month or out of the quarter. A commit deal pushed
      twice or out of the quarter is its own risk: reconfirm the date with the buyer or move it down a category.
    - Stale deals: any open deal with no activity in 30 days is a risk, and coverage is also shown without
@@ -190,8 +197,8 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      quarters of calls; a flagged rep inside the bias limit gets the verdict "calls run persistently
      low/high", a small but steady drift.
    - Forecast-call discipline (only with a call calendar, field history or actions log): the share of Commit and
-     Best case deals updated between the previous cutoff and each call's cutoff, and how many changed only after
-     it; category conversion per quarter from the week-3 snapshot (Commit should convert above Best case); open
+     Best case deals updated between the previous cutoff and each call's cutoff, and how many changed after
+     it, up to the call; category conversion per quarter from the week-3 snapshot (Commit should convert above Best case); open
      Commit deals with no next step or a past close date; actions carried forward with no owner or past due.
      No benchmark exists for any of them: compare reps and the trend, never a pass mark. A last-modified basis
      runs high (automations touch records) and covers only the latest call; say so.

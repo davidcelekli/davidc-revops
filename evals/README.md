@@ -10,8 +10,8 @@ deal has the same ID, account, owner, amount and dates in the pipeline export, t
 deal desk lines. Known problems are planted in each company, and each plant is written to that company's
 answer key as it is planted, before any skill runs.
 
-This is the pack's first test set, from before [`bench/`](../bench/README.md). The bench is larger (50
-companies, the first twelve skills, frozen baselines and LLM-judge review), but grading it needs an outside
+This is the pack's first test set, from before [`bench/`](../bench/README.md). The bench is larger (100
+companies, all 19 skills, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
 The six companies cover the first twelve skills; the five added later are tested by their own suites and by

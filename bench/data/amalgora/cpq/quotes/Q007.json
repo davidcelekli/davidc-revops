@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Ines Lorirk",
+    "billing_email": "ap@grossvale.example",
+    "company_number": "CN-34989",
+    "name": "Grossvale",
+    "phone": "555-0180",
+    "po_number": "PO-3300",
+    "registered_address": "57 Example Road",
+    "tax_id": "EX-TAX-939112"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "36",
+      "sku": "MLG-OFFIC-USER"
+    }
+  ],
+  "name": "Order form: Grossvale",
+  "signatories": [
+    {
+      "email": "ines.lorirk@grossvale.example",
+      "name": "Ines Lorirk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.pange@amalgora.example",
+      "name": "Keld Pange",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Grossvale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Compliance for Grossvale"
+  }
+}

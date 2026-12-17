@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "usage_commitment",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Credit pool CA$9,900.00, usable across all products; consumption reduces the pool.",
+      "value": "9900.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Brouvwol",
+      "value": "Brouvwol"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 4,
+      "quote": "If Customer's usage exceeds the volume included in the subscription, Customer shall pay CA$2.10 for each additional seat.",
+      "value": "2.10"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-4",
+      "page": 4,
+      "quote": "The balance at year end does not go back to nil, except for the part of it that is larger than 10% of the annual allotment.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: October 23, 2024",
+      "value": "2024-10-23"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 3,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": false
+    },
+    {
+      "field": "usage_commitment",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Credit pool CA$9,900.00, usable across all products; consumption reduces the pool.",
+      "value": "10890.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Brouvwol",
+      "value": "Brouvwol Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Invoices fall due for payment upon expiry of 45 days, the period beginning on the date of the invoice.",
+      "value": "Net 45"
+    },
+    {
+      "field": "usage_commitment",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Credit pool CA$16,900.00, usable across all products; consumption reduces the pool.",
+      "value": "9900.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

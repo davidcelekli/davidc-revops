@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "25 Example Road",
+    "billing_contact": "Ugo Stymhu",
+    "billing_email": "ap@gimstack.example",
+    "company_number": "CN-58216",
+    "name": "Gimstack GmbH",
+    "phone": "555-0134",
+    "po_number": "PO-8769",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-467526"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "MNF-MONIT-BASE-LICEN"
+    },
+    {
+      "quantity": "38",
+      "sku": "MNF-MONIT-PARTI"
+    }
+  ],
+  "name": "Order form: Gimstack GmbH",
+  "signatories": [
+    {
+      "email": "ugo.stymhu@gimstack.example",
+      "name": "Ugo Stymhu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.tymtha@mainfrost.example",
+      "name": "Zara Tymtha",
+      "role": "provider",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Gimstack GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MAIN-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mainfrost Inc.",
+    "seller_name": "Mainfrost",
+    "use_case": "Analytics for Gimstack GmbH"
+  }
+}

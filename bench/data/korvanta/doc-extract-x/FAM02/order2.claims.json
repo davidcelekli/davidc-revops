@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Fees are billed once per Contract Year at the start of that year.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Start date: 1 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Wyrncraft LLC",
+      "value": "Wyrncraft LLC"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "End date: 31 May 2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Fees are billed once per Contract Year at the start of that year.",
+      "value": "m in o"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Start date: 1 June 2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Start date: 8 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

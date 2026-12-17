@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Hobase GmbH",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 27,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Hobase GmbH",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40247",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Zuri Maeltprox",
+  "billing_email": "ap@hobase.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Tutoriqa",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-TUTO-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hobase GmbH only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tutoriqa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zuri Maeltprox",
+   "email": "zuri.maeltprox@hobase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Giaskdoss",
+   "email": "fia.giaskdoss@tutoriqa.example",
+   "title": "Campus Partnerships Manager"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+     "quantity": "33",
+     "sku": "TTR-STUDE-SEAT"
+    },
+    {
+     "quantity": "32",
+     "starts_on": "2027-10-01",
+     "sku": "TTR-STUDE-SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "TTR-FACUL-WORKS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+     "quantity": "65",
+     "sku": "TTR-STUDE-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+     "quantity": "65",
+     "sku": "TTR-STUDE-SEAT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BETO-Q009",
+      "quote_sha256": "113cacac6d95dc7055ef5fc1384616e1acb5ed09566e50cf462bde4c9d7b62aa",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Hojarn",
+          "email": "fia.hojarn@curnza.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Kaethtrath",
+          "email": "amos.kaethtrath@betonrix.example"
+        }
+      ],
+      "document_sha256": "eed4f41cf92936dd6a9ef37e8d552faf92f3867848cf54e76da50ee54e2f64e6",
+      "manifest_sha256": "a0f06de138cfad2d7dec634b99adb48eb121077951bf9367ef628716c7977c9a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1c317783dd1f57c63bd764b632e3919cf14efafa6737c626b94d4e378d1b5e6a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Hojarn",
+      "email": "fia.hojarn@curnza.example",
+      "signature_text": "Fia Hojarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "eed4f41cf92936dd6a9ef37e8d552faf92f3867848cf54e76da50ee54e2f64e6",
+      "manifest_sha256": "a0f06de138cfad2d7dec634b99adb48eb121077951bf9367ef628716c7977c9a",
+      "prev_hash": "1c317783dd1f57c63bd764b632e3919cf14efafa6737c626b94d4e378d1b5e6a",
+      "hash": "dd76fed91b3b9935660a58abb4dc95196b401ec624f0e4a5388cacee8148c8e8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Kaethtrath",
+      "email": "amos.kaethtrath@betonrix.example",
+      "signature_text": "Amos Kaethtrath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eed4f41cf92936dd6a9ef37e8d552faf92f3867848cf54e76da50ee54e2f64e6",
+      "manifest_sha256": "a0f06de138cfad2d7dec634b99adb48eb121077951bf9367ef628716c7977c9a",
+      "prev_hash": "dd76fed91b3b9935660a58abb4dc95196b401ec624f0e4a5388cacee8148c8e8",
+      "hash": "60dbfde9c359642dce94f87484771be61ae42b9a7e1b8214a949a4a9ad711f3b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eed4f41cf92936dd6a9ef37e8d552faf92f3867848cf54e76da50ee54e2f64e6",
+      "manifest_sha256": "a0f06de138cfad2d7dec634b99adb48eb121077951bf9367ef628716c7977c9a",
+      "prev_hash": "60dbfde9c359642dce94f87484771be61ae42b9a7e1b8214a949a4a9ad711f3b",
+      "hash": "2a82155fbfa73d4de00635189b61b1ba8b3f042f1799598b446439c75aef0522"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1cb21cb667f820f6e3715c5590137144e3daceae0dcfa6dfb59cde9374b90ec8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eed4f41cf92936dd6a9ef37e8d552faf92f3867848cf54e76da50ee54e2f64e6",
+      "manifest_sha256": "a0f06de138cfad2d7dec634b99adb48eb121077951bf9367ef628716c7977c9a",
+      "prev_hash": "2a82155fbfa73d4de00635189b61b1ba8b3f042f1799598b446439c75aef0522",
+      "hash": "27beb7ddd43b3520881c2309b3bfc95352f0b630307a45c4bca9d53d91d8b58d"
+    }
+  ]
+}

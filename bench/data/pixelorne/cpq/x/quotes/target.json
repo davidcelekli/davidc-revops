@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Grandfousk Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Grandfousk Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40358",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Una Fiarnryrn",
+  "billing_email": "ap@grandfousk.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Pixelorne",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PIXE-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Grandfousk Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pixelorne",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Una Fiarnryrn",
+   "email": "una.fiarnryrn@grandfousk.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Nehex",
+   "email": "amos.nehex@pixelorne.example",
+   "title": "Studio Sales Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PXL-STUDI-PLAN"
+  },
+  {
+   "quantity": "179",
+   "total": "889",
+   "sku": "PXL-EDITO-SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

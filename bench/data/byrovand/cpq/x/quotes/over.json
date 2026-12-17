@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Traestack GmbH",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Traestack GmbH",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40321",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Zara Nulte",
+  "billing_email": "ap@traestack.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Traestack GmbH only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zara Nulte",
+   "email": "zara.nulte@traestack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "BYR-FRAME-RETAI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "BYR-COURI-SECUR-STORA"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "9080.1",
+   "sku": "BYR-ARCHI-DAY"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "BYR-PILOT-DIGIT-PROJE"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "BYR-RECOR-WORKS"
+  }
+ ]
+}

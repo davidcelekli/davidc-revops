@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "50 Example Road",
+    "billing_contact": "Soren Wouny",
+    "billing_email": "ap@tysdi.example",
+    "company_number": "CN-55539",
+    "name": "Tysdi",
+    "phone": "555-0138",
+    "po_number": "PO-2560",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-407986"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "30",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Tysdi",
+  "signatories": [
+    {
+      "email": "soren.wouny@tysdi.example",
+      "name": "Soren Wouny",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.rynpu@tokenwharf.example",
+      "name": "Zev Rynpu",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Tysdi only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Compliance for Tysdi"
+  }
+}

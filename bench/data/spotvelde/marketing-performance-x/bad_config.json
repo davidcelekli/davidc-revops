@@ -1,0 +1,23 @@
+{
+ "columns": {
+  "Brought By": "sourced_by",
+  "Brought By At Start": "original_sourced_by",
+  "Ccy": "currency",
+  "Client No": "account",
+  "Closed On": "close_date",
+  "Deal Kind": "type",
+  "Deal No": "opportunity_id",
+  "Opened": "created_date",
+  "Outcome": "status",
+  "Route In": "channel",
+  "Tier": "segment",
+  "Yearly Value": "amount"
+ },
+ "currency": "CAD",
+ "fiscal_year_start_month": 10,
+ "gross_margins": 0.8,
+ "sourced_by_map": {
+  "Account executive": "ae",
+  "Sales development": "sdr"
+ }
+}

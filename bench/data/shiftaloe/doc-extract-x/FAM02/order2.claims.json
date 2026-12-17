@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Meiskhub BV",
+      "value": "Meiskhub BV"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Subscription End Date: 03/31/2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Date Signed: 03/23/2025",
+      "value": "2025-03-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 1,
+      "quote": "You pay for a month only once you have had it.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Meiskhub BV",
+      "value": "Meiskhub BV Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Subscription End Date: 03/31/2027",
+      "value": "2027-04-30"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Subscription End Date: 10/31/2027",
+      "value": "2027-03-31"
+    }
+  ]
+}

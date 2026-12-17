@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Hiascraft Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Hiascraft Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Pell Griasspra",
+  "billing_email": "ap@hiascraft.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hiascraft Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Pell Griasspra",
+   "email": "pell.griasspra@hiascraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "HLP-AGENT-PLATF-FEE"
+  },
+  {
+   "quantity": "60000",
+   "overage_unit_price": "2",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "HLP-RESOL-TICKE"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

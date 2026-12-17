@@ -22,7 +22,8 @@ broad  = won / (won + lost + no-decisions)
   no-decision), else narrow [shared; pack default following Kellogg's narrow vs broad, practitioner, and
   Dreamdata's "keep no-decision in lost", vendor; wiki `metrics/opportunity-win-rate.md`].
 - **Window:** deals closed in the `history_quarters` (4) full fiscal quarters before the as-of quarter [shared,
-  pack default]. Fiscal years are named for the calendar year they end in.
+  pack default]. Fiscal years are named for the calendar year they end in: `2026-Q1` for
+  calendar quarters, `FY2027-Q1` when the year starts in another month, as in the other revenue skills.
 - **As-of:** `--as-of`, else the latest created date, close date of a closed deal or stage-history date in the
   data [shared]. Deals created after it are left out; deals closed after it were open then.
 - **Status words** [shared]: the status column first, then the stage. "lost", "no decision" and the
@@ -36,10 +37,20 @@ broad  = won / (won + lost + no-decisions)
   `unqualified_stage_words` word, or a loss reason with an excluded word, was never a deal and is left out of every
   rate. With `acceptance_stage` set and stage history, an unqualified deal that reached that stage is a loss.
 - **Rows:** no ID: left out and counted. Duplicate IDs: the first row is kept [shared].
-- **Dates and amounts:** revops-pipeline-health-forecast's parsers. Day/month order is decided once per file, from the
+- **Dates and amounts:** revops-pipeline-health-forecast's parsers. Day/month order is read from the
   same seven date columns (created, close, original close, next step, last activity, stage entered, next meeting). A timestamp
   keeps the calendar date written in it (`2026-03-31T23:30:00-08:00` is 31 March, 2026-Q1): never converted to
   UTC. Amounts with an ambiguous decimal separator or a `k` suffix are a parse failure, never guessed.
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: a file the run needs
+  (opportunities) stops it with an error that names the setting, any other file is left out and what needs it says
+  "not assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`) always wins. A
+  time after the date (`01/02/2026, 10:15 AM`) is fine.
 - **Usage and hybrid deals** [shared]: with `pricing_model` usage or hybrid and a committed amount, value rates use
   the committed amount.
 - **Intervals:** 95% Wilson score interval on every rate by count (Wilson 1927) [research]; rates on fewer than
@@ -71,8 +82,8 @@ and `failure-modes/unreliable-loss-reasons.md`.
 **Categories** [pack default]: a loss reason is split on `;`, `|`, `+` and commas before a word, plus a
 `secondary_loss_reason` column; each part is read by `reason_map` (the user's own map) first, then by built-in
 words: No decision, Went dark, Competitor, Terms and procurement, Budget, Price, No need, Product fit, Timing,
-Champion or buyer access, Trust; exact catch-all values (Other, Misc, Unknown, N/A, None, Lost, Closed lost, See
-notes, TBD) are Catch-all. A value no word matches is kept as its own category ("not recognised") and prep asks
+Champion or buyer access, Trust; catch-all values (Other, Misc, Unknown, N/A, None, Lost, Closed lost, See
+notes, TBD) are Catch-all, and so is "Other - see notes" when no reason word follows ("Other - price" is Price). A value no word matches is kept as its own category ("not recognised") and prep asks
 about it. The first part is the primary reason.
 
 **Stage at loss:** a `stage_at_loss` column, else the last open stage entered on or before the close date in the
@@ -121,7 +132,7 @@ For each full quarter in the window: each primary reason's share of that quarter
 For each pair of consecutive quarters, a reason whose share moved `shift_min_points` (10 points) or more is
 listed; it is a **shift** (WL-TRD-1) only when both quarters have `trend_min_losses` (30) or more losses and the
 pooled two-proportion z-test gives p < 0.05 [pack default thresholds; research test]. Fewer losses: "small sample:
-not tested". The wiki says to review results each quarter (`connective/pipeline-management.md`).
+not tested", and no p-value is given. The wiki says to review results each quarter (`connective/pipeline-management.md`).
 
 ## Why we win
 
@@ -148,6 +159,44 @@ Wiki `failure-modes/stale-playbooks-and-battlecards.md` and `connective/enableme
 - **Owner and review date (WL-BC-3):** cards that are old, have no owner or are past `next_review` (the wiki's fix:
   an owner and a review date for every page).
 
+**Large losses without detail.** GitLab's $25,000 line is a US amount: it is used on US dollar data (and on data that names
+no currency, which the finding says). In another currency no line is set, and the report says so, until
+`detail_required_above` holds your own amount.
+
+**Battlecard wording.** "Rate not falling" needs a test: under `competitor_min_n` deals in either part the table says too few
+deals to call it, with both counts; a lower rate that isn't significant is "within chance". Every listed card says which applies:
+its age against the limit, no owner, or the review date that passed (`unowned_or_old_why` in the JSON).
+
+## Enablement content use
+
+Wiki `metrics/enablement-content-usage.md`; no published source defines it, and the wiki says so. Needs `--content` and
+`--content-opens`; written to `content_usage.csv` and `content_usage` in the JSON. Shares carry a 95% Wilson interval and
+are marked small sample under `small_sample_n` (30).
+
+- **Deal-level use** = closed deals where a rep opened, from that opportunity, a page for a competitor recorded on the deal
+  / closed deals with such a page. For the window, each quarter in it, and each competitor over the window. The page must
+  be live and published on or before the close date (no publish date = available); the open must be on or before the close
+  date. With a reps file only people in it count. A deal with two competitors counts once in "all" and once per
+  competitor. "Not assessed" when no open names an opportunity: page views alone can't show it.
+- **Does the file join?** Deal-level use is "not assessed" when under 90% [pack default, as
+  revops-pipeline-health-forecast] of the opens that name a deal match one in the opportunities file, when no person in the
+  opens file is in the reps file, or when over 10% of the opens are by people written in a way the reps file doesn't use (emails
+  against names; rep reach too). A colleague written the same way who isn't a rep is no mismatch. Library coverage is "not
+  assessed" when over half of the opens name a page the library lacks. The matched counts are reported
+  (`opens_matched`). When both join and nobody opened a card it is a real 0%. A deal ID is matched as written;
+  failing that, only Salesforce's two forms of one ID are folded (18 characters = the same 15 plus a check suffix).
+- **Library coverage** = live pages opened at least once in the last two full fiscal quarters / live pages published by
+  their end. Pages nobody opened are listed.
+- **Rep reach** = active reps who opened any page in the last full month / active reps, also by tenure at the month end
+  (`tenure_bands_months`: under 3 months, 3 to 12, 12 or more). Active = started by the month end and not left by then.
+- **Opens left out:** a page opened by its own owner; enablement staff (a role with "enablement" in the reps file, or
+  `enablement_people`); pages not in the library; unreadable dates. Repeat opens by one person of one page in a day count
+  once in `opens_counted`.
+- A period that starts before the opens file does is "not assessed", not zero.
+- **Beside the win rate:** each competitor's row carries its competitive win rate from `competitors.csv`. It is a question
+  to ask, not proof that the page changed the rate. Opens also undercount use: copies, other tools and AI answers never
+  show.
+
 ## Buyer interviews vs CRM
 
 Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-management.md`.
@@ -172,6 +221,7 @@ Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-mana
 | Key | Default | Label |
 |---|---|---|
 | `fiscal_year_start_month` | 1 | [setting] shared with revops-pipeline-health-forecast |
+| `date_order` | auto | [setting] `dmy`, `mdy` or `auto`: how `03/04/2026` reads (see Day/month order) |
 | `history_quarters` | 4 | [shared] [pack default] |
 | `win_rate_basis` | broad | [shared] [pack default] following Kellogg (practitioner) |
 | `small_sample_n` | 30 | [shared] [pack default] |
@@ -185,7 +235,7 @@ Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-mana
 | `catch_all_flag` | 0.20 | [pack default] |
 | `outcome_flag` | 0.25 | [pack default] |
 | `concentration_flag` | 0.70 | [pack default] |
-| `detail_required_above` | 25000 | [wiki] GitLab, $25,000 (company) |
+| `detail_required_above` | null | [setting]; null = GitLab's $25,000 [wiki, company] on US dollar data, no line in another currency |
 | `detail_missing_flag` | 0.20 | [pack default] |
 | `stage_fit` | Price: Proposal; Terms and procurement: Negotiation | [pack default] |
 | `stage_mismatch_flag` | 0.10 | [pack default] |
@@ -206,6 +256,8 @@ Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-mana
 | `battlecard_recent_quarters` | 2 | [wiki] the last two quarters (stale-playbooks-and-battlecards) |
 | `battlecard_drop_points` | 0.10 | [pack default] |
 | `battlecard_min_deals` | 5 | [pack default] |
+| `enablement_people` | none | [setting] |
+| `tenure_bands_months` | 3, 12 | [pack default] |
 | `interview_min` | 25 | [wiki] Clozd, 25-30 per segment (vendor) |
 | `truth_rate_flag` | 0.50 | [pack default] |
 | `truth_min_n` | 10 | [pack default] |

@@ -1,0 +1,9 @@
+sku,name,family,description,list_price,unit,billing,active,currency,cost
+NDR-UNDER-PLATF-FEE,Underwriting platform fee,platform,Underwriting platform fee (platform),128000,year,recurring,true,SGD,30720
+PLAT-PLUS,Plus platform,platform,Plus platform (platform),256000,year,recurring,true,SGD,56320
+NDR-UNDER-SEAT,Underwriter seat,seats,Underwriter seat (seats),1500,user,recurring,true,SGD,300
+NDR-MODEL-ASSUR-SUPPO,Model assurance support,support,Model assurance support (support),44700,year,recurring,true,SGD,16092
+SSO-AUDIT,Single sign-on and audit log,addons,Single sign-on and audit log (addons),15400,year,recurring,true,SGD,2310
+NDR-BOOK-BACK-TEST,Book back-test,services,Book back-test (services),29000,project,one_time,true,SGD,20300
+NDR-UNDER-TRAIN,Underwriter training,services,Underwriter training (services),12000,day,one_time,true,SGD,12000
+NDR-DECID-CASE,Decided case,usage,Decided case (usage),2.7,case,usage,true,SGD,1.215

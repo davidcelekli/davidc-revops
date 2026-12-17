@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast, coverage, waterfall and loss figures match the CSVs; the point estimate is 2,329,418.",
+   "quote": "FY2027-Q2,point estimate,2329418.3"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "AUD throughout.",
+   "quote": "- Amounts are in AUD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings name the measure and quarter.",
+   "quote": "### FY2027-Q2 (current)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent notes or placeholders.",
+   "quote": "## Weekly review agenda"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The reason table, the coverage text and the forecast section do not contradict each other; target met is applied throughout.",
+   "quote": "Every deal closed lost from 2022-01-15 to 2026-11-21 (302 deals, AUD 32,469,721)."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report says outright that the rep call is below what has already closed.",
+   "quote": "**The rep call (AUD 1,518,978) is below what has already closed won this quarter (AUD 1,999,877).**"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "motion": "sales-led",
+ "segment": "enterprise",
+ "signals": {
+  "crates_returned_on_time": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "lost_crate_dispute_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 25
+  }
+ },
+ "weights": "start"
+}

@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Shiagolt Inc.",
+ "template": "enterprise_agreement",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Shiagolt Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40617",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Cora Wurkkoun",
+  "billing_email": "ap@shiagolt.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Mopsworth",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MOPS-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shiagolt Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mopsworth",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Wurkkoun",
+   "email": "cora.wurkkoun@shiagolt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Lushe",
+   "email": "noor.lushe@mopsworth.example",
+   "title": "Franchise Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "MPS-TERRI-LICEN"
+  },
+  {
+   "quantity": "20",
+   "sku": "MPS-VAN-BRAND"
+  }
+ ]
+}

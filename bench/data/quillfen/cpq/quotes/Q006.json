@@ -1,0 +1,58 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "90 Example Road",
+    "billing_contact": "Amos Siandpria",
+    "billing_email": "ap@bypoint.example",
+    "company_number": "CN-54384",
+    "name": "Bypoint",
+    "phone": "555-0198",
+    "po_number": "PO-2903",
+    "registered_address": "19 Example Road",
+    "tax_id": "EX-TAX-550301"
+  },
+  "lines": [
+    {
+      "quantity": "10",
+      "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Bypoint",
+  "signatories": [
+    {
+      "email": "amos.siandpria@bypoint.example",
+      "name": "Amos Siandpria",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wilf.giaxjo@quillfen.example",
+      "name": "Wilf Giaxjo",
+      "role": "provider",
+      "title": "Sales and Service Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Bypoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUIL-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Quillfen Ltd",
+    "seller_name": "Quillfen",
+    "use_case": "Operations for Bypoint"
+  }
+}

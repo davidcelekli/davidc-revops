@@ -1,0 +1,23 @@
+{
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "segment": "smb",
+ "signals": {
+  "devices_returned": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 10
+  },
+  "remote_tuning_sessions": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "first_fitting_done",
+  "tuning_training_done",
+  "reorder_set_up"
+ ],
+ "weights": "start"
+}

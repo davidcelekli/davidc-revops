@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Proustack SA",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Proustack SA",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40395",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Wren Bethound",
+  "billing_email": "ap@proustack.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Proustack SA only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wren Bethound",
+   "email": "wren.bethound@proustack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "111",
+     "discount_percent": "3.35",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TKN-PRIOR-ROUTI-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

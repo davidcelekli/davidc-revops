@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Jaendworn Oy",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 15,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Jaendworn Oy",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40247",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Quin Mouwyrk",
+  "billing_email": "ap@jaendworn.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jaendworn Oy only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Quin Mouwyrk",
+   "email": "quin.mouwyrk@jaendworn.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+     "quantity": "39",
+     "sku": "KRV-SEED-BAG"
+    },
+    {
+     "quantity": "27",
+     "starts_on": "2027-11-30",
+     "sku": "KRV-SEED-BAG"
+    },
+    {
+     "quantity": "2",
+     "sku": "KRV-SPRAY-SAFET-DAY"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+     "quantity": "66",
+     "sku": "KRV-SEED-BAG"
+    }
+   ]
+  }
+ ]
+}

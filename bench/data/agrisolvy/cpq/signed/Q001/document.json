@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Baemloft LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Stytror",
+      "email": "otto.stytror@baemloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Biakiav",
+      "email": "greer.biakiav@agrisolvy.example",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f838c4ac77e3e477b7a2b74bbbae6e07dd0eb2795e78370ceef5b0c41bc29b66",
+    "document.html": "1c06f4dd5ca57fbb988cc3610d674ae9b8ef7367924a7f87124b231dd0f7bf5a",
+    "document.pdf": "bf1f3b2bcba10dc24d96623fb1fb45572b38139f431993bc57afeefa2cea67fe"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0433825fec933f78e26d1ed8fa54a063aa0040b53e8c651fa668d48e3f14d6ac",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

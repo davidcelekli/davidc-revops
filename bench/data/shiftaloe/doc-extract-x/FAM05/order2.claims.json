@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Annual Subscription Fee: $32,400.00",
+      "value": "32400.00"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 4,
+      "quote": "It ends on July 31, 2026 without any declaration being necessary, the 12-month period having been calculated from August 1, 2025 irrespective of the date on which the last party signs.",
+      "value": 12
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 5,
+      "quote": "Invoicing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Total Contract Value: $35,600.00",
+      "value": "35600.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 5,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 4,
+      "quote": "It ends on July 31, 2026 without any declaration being necessary, the 12-month period having been calculated from August 1, 2025 irrespective of the date on which the last party signs.",
+      "value": "2026-07-31"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Annual Subscription Fee: $32,400.00",
+      "value": "35640.00"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "It ends on July 31, 2026 without any declaration being necessary, the 12-month period having been calculated from August 1, 2025 irrespective of the date on which the last party signs.",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 6,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Annual Subscription Fee: $39,400.00",
+      "value": "32400.00"
+    }
+  ]
+}

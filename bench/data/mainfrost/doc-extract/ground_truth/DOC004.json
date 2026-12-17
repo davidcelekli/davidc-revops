@@ -1,0 +1,71 @@
+{
+  "account_id": "A00113",
+  "contract_id": "K000234",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 311957.9
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Hyrmark Inc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 11.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 351700.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 311957.9
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-03-30"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 935873.7
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Hyrmark Inc"
+}

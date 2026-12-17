@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Zev Mundprond",
+    "billing_email": "ap@meiste.example",
+    "company_number": "CN-82420",
+    "name": "Meiste plc",
+    "phone": "555-0177",
+    "po_number": "PO-8655",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-596344"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+      "quantity": "60",
+      "sku": "VLT-CONNE-CONTR"
+    }
+  ],
+  "name": "Order form: Meiste plc",
+  "signatories": [
+    {
+      "email": "zev.mundprond@meiste.example",
+      "name": "Zev Mundprond",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nell.grouzy@voltumi.example",
+      "name": "Nell Grouzy",
+      "role": "provider",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Meiste plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOLT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Voltumi Inc.",
+    "seller_name": "Voltumi",
+    "use_case": "Compliance for Meiste plc"
+  }
+}

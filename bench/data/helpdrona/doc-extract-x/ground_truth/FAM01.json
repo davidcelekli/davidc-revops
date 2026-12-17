@@ -1,0 +1,397 @@
+{
+  "account": "Misstack GmbH",
+  "account_id": "A00162",
+  "arr": [
+    {
+      "arr": 57600,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 75600,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-09-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-016",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Ilse Mepu",
+        "Joss Pobrar"
+      ],
+      "specials": [
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        }
+      ],
+      "start": "2025-09-29"
+    },
+    {
+      "annuals": [
+        57600
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-15",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 2,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2025-0126",
+      "one_time": 8600,
+      "one_time_name": "Onboarding Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 57600,
+          "end": "2027-10-31",
+          "fee": 115200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 720,
+          "qty": 80,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Agent platform fee",
+      "quote_total": 114200,
+      "recurring": 105600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Teo Stiamkiss",
+        "Ugo Griarcae"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 28850
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 114200,
+      "tcv_stated": "plain",
+      "term": 24,
+      "usage": {
+        "commitment": 57600,
+        "kind": "commitment",
+        "overage": 3.2,
+        "rollover": 25
+      }
+    },
+    {
+      "add": {
+        "annual": 18000,
+        "end": "2027-10-31",
+        "fee": 25500,
+        "months": 17,
+        "price": 720,
+        "qty": 25,
+        "start": "2026-06-01"
+      },
+      "changes": [
+        {
+          "value": 9,
+          "what": "cap"
+        },
+        {
+          "value": 18000,
+          "what": "add"
+        }
+      ],
+      "date": "2026-05-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.html",
+      "format": "html",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Amos Stiashi",
+        "Pia Neiceiss"
+      ],
+      "specials": [],
+      "start": "2026-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "date": "2026-11-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Nell Beimfox",
+        "Fenn Ziassgiax"
+      ],
+      "specials": [],
+      "start": "2026-12-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 10,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-09-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 4800,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 4500,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 4500,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 4500,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 4500,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 4500,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-08-31",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 14400,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2027-09-01",
+        "due": "2027-10-01",
+        "end": "2027-10-31",
+        "start": "2027-09-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Baskmere",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 21",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 8",
+    "Claims by Third Parties": "Section 13",
+    "Fault Clearance on Equipment": "Section 20",
+    "Fees": "Section 2",
+    "Getting in touch": "Section 16",
+    "If something goes wrong": "Section 15",
+    "Keeping things private": "Section 10",
+    "People who help us": "Section 19",
+    "Ranking of the Tender Documents": "Section 17",
+    "Security of Supply": "Section 9",
+    "Special Terms": "Section 6",
+    "Talking about each other in public": "Section 18",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 12",
+    "Training Data and Privacy": "Section 11",
+    "Transferability": "Section 7",
+    "Transport and Liability Cover": "Section 14",
+    "Usage": "Section 5",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 57600,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Agent platform fee",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 18000,
+      "doc": "amd1",
+      "end": "2027-10-31",
+      "line": "added",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "amend"
+}

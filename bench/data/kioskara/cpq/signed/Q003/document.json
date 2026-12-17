@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Raefield BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rafe Quandque",
+      "email": "rafe.quandque@raefield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Karnpirk",
+      "email": "dov.karnpirk@kioskara.example",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "87337c8894c08bc7c3f398e2b0ac55e9a6c2a5402e52d3aa1e27da7af688fbf6",
+    "document.html": "083db344fb39c5cc39799ace3f82d25aa6f30202850475defba2cf5684d89915",
+    "document.pdf": "083d7c87771e98e3c0a798217070b62f5fd9bdf7540504614ef891f0ea98b4b1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "18d9e9b1ea1ce5d162997c2d0b8cc143b018fcea804c2df6dd81cdc5f0db355a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

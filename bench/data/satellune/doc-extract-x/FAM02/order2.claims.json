@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 6,
+      "quote": "Total Contract Value: EUR 11,340,000.00",
+      "value": "11340000.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 6,
+      "quote": "At the beginning of every new contract year it is raised by 4 per cent, measured against the remuneration of the year just ended, without the need for a declaration by the Provider or the consent of the Customer.",
+      "value": 4
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 6,
+      "quote": "The Buyer is in default if an invoice is still open when more than 30 days have gone by since the date it bears; until then no reminder will be sent.",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 6,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 6,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Client: Faemridge",
+      "value": "Faemridge"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "Total Contract Value: EUR 11,340,000.00",
+      "value": "12474000.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 6,
+      "quote": "At the beginning of every new contract year it is raised by 4 per cent, measured against the remuneration of the year just ended, without the need for a declaration by the Provider or the consent of the Customer.",
+      "value": 5
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongpage-9",
+      "page": 7,
+      "quote": "The annual fee shall be invoiced in two equal installments, the first at the start of each Contract Year and the second at the midpoint of that Contract Year.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 6,
+      "quote": "Total Contract Value: EUR 18,340,000.00",
+      "value": "11340000.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 6,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

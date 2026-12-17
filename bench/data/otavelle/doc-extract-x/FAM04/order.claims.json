@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Annual Fee: EUR 37.800,00",
+      "value": "37800.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Billing: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 30 days.",
+      "value": "30 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Initial Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 113.400,00",
+      "value": "113400.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 3,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Annual Fee: EUR 37.800,00",
+      "value": "41580.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Billing: Annually in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Expiry Date: 31/05/2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Annual Fee: EUR 44.800,00",
+      "value": "37800.00"
+    }
+  ]
+}

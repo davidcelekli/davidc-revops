@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Houltcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Gatro",
+      "email": "bram.gatro@houltcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Fibryrn",
+      "email": "calla.fibryrn@clausarium.example",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "93fbcebb9b5567e390d09ea3755e750939261753ef398b41d44f3b75b0696d28",
+    "document.html": "88e566108572fd5de99c4f12141212976ad8349be0c7c0e132755f2308e98ae9",
+    "document.pdf": "1895397abc68c8f7c51ab89d2a8ef1628ecbd171557f5e9319972c9839ef959a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "48b171e5f28e9de6fa47c62ce8641429fefe8427a4cc3c580e6a004b5974947e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

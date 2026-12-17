@@ -13,7 +13,7 @@
           "sku": "PLAT-PRO",
           "quantity": "1",
           "unit_price": "32000",
-          "description": "Pro platform, 8 months prorated",
+          "description": "Pro platform, prorated to the end of the term",
           "upgrade_from": {
             "sku": "PLAT-CORE",
             "remaining_months": 8
@@ -45,10 +45,6 @@
     {
       "kind": "title",
       "text": "Amendment"
-    },
-    {
-      "kind": "text",
-      "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
     },
     {
       "kind": "details",

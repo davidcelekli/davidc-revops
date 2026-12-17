@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Saemstack LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Heisksaeth",
+      "email": "quin.heisksaeth@saemstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tove Burnfylt",
+      "email": "tove.burnfylt@korvanta.example",
+      "title": "Field Agronomist"
+    }
+  ],
+  "files": {
+    "document.md": "c388741e237e8df5aca4e4714599cfc1721f3936eef762e61d00e141b0f75f07",
+    "document.html": "3cad4be6add4cf83a971606efade4834d29bbc2a57f60f5f6d378065433d658c",
+    "document.pdf": "d8227b674245a49e098818ac4dc98cb7172e20f3accfbea97059dddea81b0ddb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "40cb36aec0c4ae20cbe0b67a02d9facf4056e8aee35aaa92e1fa35f05711d832",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: 12/07/2025",
+      "value": "2025-07-12"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Miwell Pty Ltd",
+      "value": "Miwell Pty Ltd"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: 12/07/2025",
+      "value": "2025-08-12"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Client: Miwell Pty Ltd",
+      "value": "Miwell Pty Ltd Holdings"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Client: Miwell Pty Ltd",
+      "value": "Miwell Pty Ltd"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 19/07/2025",
+      "value": "2025-07-12"
+    }
+  ]
+}

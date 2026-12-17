@@ -1,0 +1,27 @@
+{
+ "columns": {
+  "Amount": "amount",
+  "Associated Company": "account",
+  "Close Date": "close_date",
+  "Closed Lost Notes": "loss_detail",
+  "Closed Lost Reason": "loss_reason",
+  "Closed Won Reason": "win_reason",
+  "Create Date": "created",
+  "Deal Owner": "owner",
+  "Deal Stage": "stage",
+  "Deal Status": "status",
+  "Primary Competitor": "competitor",
+  "Record ID": "id"
+ },
+ "detail_required_above": 25000,
+ "fiscal_year_start_month": 7,
+ "history_quarters": 8,
+ "stage_order": [
+  "Discovery",
+  "Qualified",
+  "Solution",
+  "Proposal",
+  "Negotiation"
+ ],
+ "win_rate_basis": "narrow"
+}

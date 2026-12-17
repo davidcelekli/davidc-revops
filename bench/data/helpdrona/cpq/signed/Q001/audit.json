@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HELP-Q001",
+      "quote_sha256": "69b627c307952e07aeafc857b566954ab0d6cf0e902f6b7009802a6d4551a1be",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cora Seivaesk",
+          "email": "cora.seivaesk@cyxpry.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Shondheind",
+          "email": "lene.shondheind@helpdrona.example"
+        }
+      ],
+      "document_sha256": "7647f488c50b6331156dd786116bf1bf2069cade765a1a8603140a3b3aff9794",
+      "manifest_sha256": "bf05813ecf6491273358c966daf9178ca1dc91f51d405224d7d9e8409f95903a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3e42327b6aab131b3fdfe02e48fcba73c95c5bd9881b1f49e4d2d61a1449d97f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cora Seivaesk",
+      "email": "cora.seivaesk@cyxpry.example",
+      "signature_text": "Cora Seivaesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7647f488c50b6331156dd786116bf1bf2069cade765a1a8603140a3b3aff9794",
+      "manifest_sha256": "bf05813ecf6491273358c966daf9178ca1dc91f51d405224d7d9e8409f95903a",
+      "prev_hash": "3e42327b6aab131b3fdfe02e48fcba73c95c5bd9881b1f49e4d2d61a1449d97f",
+      "hash": "c381db7fd1cfb4f79dc7fb2c189128ef7bd660b93389d15aeb3733985564ffef"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Shondheind",
+      "email": "lene.shondheind@helpdrona.example",
+      "signature_text": "Lene Shondheind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7647f488c50b6331156dd786116bf1bf2069cade765a1a8603140a3b3aff9794",
+      "manifest_sha256": "bf05813ecf6491273358c966daf9178ca1dc91f51d405224d7d9e8409f95903a",
+      "prev_hash": "c381db7fd1cfb4f79dc7fb2c189128ef7bd660b93389d15aeb3733985564ffef",
+      "hash": "0f9a760a82d79fc067d23cdf5b0a51462f0f471c9ea53b01b872dec032c9ff71"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7647f488c50b6331156dd786116bf1bf2069cade765a1a8603140a3b3aff9794",
+      "manifest_sha256": "bf05813ecf6491273358c966daf9178ca1dc91f51d405224d7d9e8409f95903a",
+      "prev_hash": "0f9a760a82d79fc067d23cdf5b0a51462f0f471c9ea53b01b872dec032c9ff71",
+      "hash": "502bdc47498c788646ff7f8661b2bb5ccfcecb43555eebbd33fd7a05a4f1664b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "14807b6bfd7fbbc0be5a6ac01fc39f4780ea4a993389ab3a62a92289242e464b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7647f488c50b6331156dd786116bf1bf2069cade765a1a8603140a3b3aff9794",
+      "manifest_sha256": "bf05813ecf6491273358c966daf9178ca1dc91f51d405224d7d9e8409f95903a",
+      "prev_hash": "502bdc47498c788646ff7f8661b2bb5ccfcecb43555eebbd33fd7a05a4f1664b",
+      "hash": "bb14dee7e4428f9631f6449144f3f17a1e7b895be4fabd05992c85a4d2b3e958"
+    }
+  ]
+}

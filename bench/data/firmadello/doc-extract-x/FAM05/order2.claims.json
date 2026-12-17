@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Order Date: 12/23/2025",
+      "value": "2025-12-23"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Quyskmere GmbH",
+      "value": "Quyskmere GmbH"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Commencement Date: 01/01/2026",
+      "value": "2026-01-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Initial Term: 12 months",
+      "value": 12
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: $27,300.00",
+      "value": "27300.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-6",
+      "page": 2,
+      "quote": "An adjustment by more than 7 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 7
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Order Date: 12/23/2025",
+      "value": "2026-01-23"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer Name: Quyskmere GmbH",
+      "value": "Quyskmere GmbH Holdings"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "If Customer's usage exceeds the volume included in the subscription, Customer shall pay $2.10 for each additional thousand events.",
+      "value": "2.10"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Order Date: 19/23/2025",
+      "value": "2025-12-23"
+    }
+  ]
+}

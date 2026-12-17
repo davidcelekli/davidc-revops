@@ -1,0 +1,62 @@
+{
+ "name": "Order form: Vymark Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Vymark Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40802",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Tove Shyrkae",
+  "billing_email": "ap@vymark.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vymark Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tove Shyrkae",
+   "email": "tove.shyrkae@vymark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "20",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "net_days": 400
+ }
+}

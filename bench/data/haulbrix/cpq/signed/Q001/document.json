@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hurline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Teo Nothji",
+      "email": "teo.nothji@hurline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Breiwiass",
+      "email": "faro.breiwiass@haulbrix.example",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "64b7bc4376f158f44802bfe5d1d4fd2ccde1028bee2fda2bfb44ff863a07a844",
+    "document.html": "eb15a81b06e9204e64d8e48c692eaad3549450929cadb92b7239114af13a075e",
+    "document.pdf": "9110af04708b8eff8fa017a14ece8db3a6728f37e6102c6656f6b6e7f4bde9fc"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "37befa155c6f15ea54cb7055f887a5581ba80dde382b583ad5f7105c3bf5f6c4",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

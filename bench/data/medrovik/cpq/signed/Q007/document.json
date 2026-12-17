@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kubase Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zuri Quoltbrind",
+      "email": "zuri.quoltbrind@kubase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Teo Jeirkhou",
+      "email": "teo.jeirkhou@medrovik.example",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "files": {
+    "document.md": "c8393de56f2c96e7b381ec4bad7ff13f450a2d50a56f7fdf5b895074e04e17b7",
+    "document.html": "a9d0c2a97e2a29291ace915a9c4cc11b276b2a40da944d5fd2e3b874115ca1c1",
+    "document.pdf": "d498ce265b5bee1346f8cac14dfaf40d4d55c30685864f98a02d7580acf99092"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "577285a4dea5d77aef0730013bee0ffe7d6c3758bc05816478b6bef7f4ce79e1",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

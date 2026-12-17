@@ -1,0 +1,54 @@
+{
+ "name": "Order form: Gemark Pvt Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Gemark Pvt Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40802",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Hollis Kundae",
+  "billing_email": "ap@gemark.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Tutoriqa",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-TUTO-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Gemark Pvt Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tutoriqa",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Kundae",
+   "email": "hollis.kundae@gemark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Giaskdoss",
+   "email": "fia.giaskdoss@tutoriqa.example",
+   "title": "Campus Partnerships Manager"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "TTR-STUDE-SEAT",
+   "quantity": "-5"
+  }
+ ]
+}

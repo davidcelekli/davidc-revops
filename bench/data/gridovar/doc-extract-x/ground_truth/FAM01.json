@@ -1,0 +1,371 @@
+{
+  "account": "Troufield",
+  "account_id": "A00012",
+  "arr": [
+    {
+      "arr": 4032000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-11-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-012",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Kit Meinjork",
+        "Kit Gesem"
+      ],
+      "specials": [
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2023-11-29"
+    },
+    {
+      "annuals": [
+        4032000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-15",
+      "discount": 20,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 30,
+      "number": "OF-2024-0122",
+      "one_time": 403200,
+      "one_time_name": "Installation Fee",
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 4032000,
+          "end": "2026-12-31",
+          "fee": 12096000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 38400,
+          "qty": 105,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 12499200,
+      "recurring": 12096000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Greer Diasslour",
+        "Mael Dryndzond"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 40350
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 161350
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 12499200,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": 9,
+          "what": "cap"
+        }
+      ],
+      "date": "2024-07-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.md",
+      "format": "md",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Greer Diasslour",
+        "Vero Kisnei"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        }
+      ],
+      "start": "2024-08-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-08-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.docx",
+      "format": "docx",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Hollis Stirnshys",
+        "Yves Dryrnshy"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        }
+      ],
+      "start": "2025-09-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 9,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1008000,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Jouvbo LLC",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Audit Rights": "Section 3",
+    "Billing and Payment": "Section 16",
+    "Compliance with Export Laws": "Section 5",
+    "Construction of Contract Documents": "Section 10",
+    "Execution in Counterparts": "Section 4",
+    "Fees": "Section 14",
+    "Force Majeure": "Section 6",
+    "Law and Jurisdiction": "Section 7",
+    "Limited Warranty": "Section 13",
+    "Maintenance of Insurance": "Section 9",
+    "Publicity": "Section 11",
+    "Special Terms": "Section 1",
+    "Subcontractors": "Section 12",
+    "Term and Renewal": "Section 15",
+    "Third-Party Claims": "Section 8"
+  },
+  "segments": [
+    {
+      "annual": 4032000,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "Plant service agreement",
+      "start": "2024-01-01"
+    }
+  ],
+  "story": "amend"
+}

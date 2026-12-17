@@ -1,6 +1,6 @@
 {
  "schema": "revops-bench.archetypes.v1",
- "$comment": "Realism bands bench/audit_world.py checks (warn inside 10% of an edge, fail outside). win_rate_pct = won/(won+lost) over closed deals; median_cycle_days = created to close of won deals; median_discount_pct over won deals; gross_churn_annual_pct = churned ARR / starting ARR per year; attainment_p90_p10 = ratio of the 90th to 10th percentile rep attainment (full-year, ramped reps); q4_bookings_share_pct = share of fiscal-year bookings in fiscal Q4. generator holds phase-2 starting parameters (not audited).",
+ "$comment": "Realism bands bench/audit_world.py checks (warn inside 10% of an edge, fail outside). win_rate_pct = won/(won+lost) over closed deals; median_cycle_days = created to close of won deals; median_discount_pct over won deals; gross_churn_annual_pct = churned ARR / starting ARR per year; attainment_p90_p10 = ratio of the 90th to 10th percentile rep attainment (full-year, ramped reps); q4_bookings_share_pct = share of fiscal-year bookings in fiscal Q4. generator holds phase-2 starting parameters (not audited). acv_unit_scale: the acv bands are in dollar-sized units; for a cohort 3 company whose home currency is listed, the audit multiplies the acv band by this number. generator.season_months weights deal creation per calendar month, January first.",
  "archetypes": {
   "plg_usage": {
    "description": "Self-serve signup, usage (tokens/calls) billing, sales assist on large accounts",
@@ -757,6 +757,339 @@
     "push_rate": 0.25,
     "no_decision_share": 0.2
    }
+  },
+  "long_cycle_public": {
+   "description": "Tenders and framework contracts with public bodies: a year or more from first meeting to award",
+   "seasonality": "budget year-end",
+   "bands": {
+    "win_rate_pct": [
+     15,
+     32
+    ],
+    "median_cycle_days": [
+     240,
+     540
+    ],
+    "median_discount_pct": [
+     2,
+     15
+    ],
+    "gross_churn_annual_pct": [
+     0,
+     10
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     4.5
+    ],
+    "q4_bookings_share_pct": [
+     27,
+     42
+    ],
+    "acv": [
+     80000,
+     3000000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.24,
+    "cycle_median": 400,
+    "discount_mean": 7,
+    "churn_annual": 0.05,
+    "push_rate": 0.5,
+    "no_decision_share": 0.35
+   }
+  },
+  "capital_projects": {
+   "description": "Very large one-site or fleet projects with long engineering work before signature, then yearly service",
+   "seasonality": "lumpy; fiscal year-end",
+   "bands": {
+    "win_rate_pct": [
+     18,
+     35
+    ],
+    "median_cycle_days": [
+     150,
+     400
+    ],
+    "median_discount_pct": [
+     3,
+     15
+    ],
+    "gross_churn_annual_pct": [
+     2,
+     10
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     4.5
+    ],
+    "q4_bookings_share_pct": [
+     25,
+     40
+    ],
+    "acv": [
+     1000000,
+     50000000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.26,
+    "cycle_median": 240,
+    "discount_mean": 8,
+    "churn_annual": 0.05,
+    "push_rate": 0.45,
+    "no_decision_share": 0.3
+   }
+  },
+  "micro_ticket": {
+   "description": "Self-serve plans of a few hundred a year, one buyer, card payment, almost no selling",
+   "seasonality": "flat",
+   "bands": {
+    "win_rate_pct": [
+     30,
+     55
+    ],
+    "median_cycle_days": [
+     5,
+     20
+    ],
+    "median_discount_pct": [
+     0,
+     12
+    ],
+    "gross_churn_annual_pct": [
+     20,
+     45
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     4.5
+    ],
+    "q4_bookings_share_pct": [
+     22,
+     32
+    ],
+    "acv": [
+     100,
+     3000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.4,
+    "cycle_median": 11,
+    "discount_mean": 5,
+    "churn_annual": 0.32,
+    "push_rate": 0.2,
+    "no_decision_share": 0.15
+   }
+  },
+  "seasonal_inputs": {
+   "description": "Farm inputs ordered in the months before southern-hemisphere planting; the fiscal year ends in the off-season",
+   "seasonality": "May to August order peak",
+   "bands": {
+    "win_rate_pct": [
+     28,
+     48
+    ],
+    "median_cycle_days": [
+     25,
+     80
+    ],
+    "median_discount_pct": [
+     3,
+     15
+    ],
+    "gross_churn_annual_pct": [
+     6,
+     18
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.2
+    ],
+    "q4_bookings_share_pct": [
+     6,
+     20
+    ],
+    "acv": [
+     8000,
+     300000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.38,
+    "cycle_median": 45,
+    "discount_mean": 8,
+    "churn_annual": 0.11,
+    "push_rate": 0.25,
+    "no_decision_share": 0.15,
+    "season_months": [
+     0.4,
+     0.4,
+     0.6,
+     0.9,
+     1.7,
+     2.2,
+     2.2,
+     1.6,
+     0.9,
+     0.5,
+     0.3,
+     0.3
+    ]
+   }
+  },
+  "seasonal_hospitality": {
+   "description": "Hotel and resort software bought in the winter months before the season opens",
+   "seasonality": "November to February buying, quiet summer",
+   "bands": {
+    "win_rate_pct": [
+     24,
+     42
+    ],
+    "median_cycle_days": [
+     20,
+     75
+    ],
+    "median_discount_pct": [
+     3,
+     16
+    ],
+    "gross_churn_annual_pct": [
+     10,
+     24
+    ],
+    "attainment_p90_p10": [
+     1.6,
+     3.2
+    ],
+    "q4_bookings_share_pct": [
+     30,
+     52
+    ],
+    "acv": [
+     4000,
+     120000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.32,
+    "cycle_median": 40,
+    "discount_mean": 8,
+    "churn_annual": 0.16,
+    "push_rate": 0.28,
+    "no_decision_share": 0.2,
+    "season_months": [
+     1.9,
+     1.4,
+     0.9,
+     0.7,
+     0.4,
+     0.4,
+     0.4,
+     0.6,
+     0.8,
+     1.2,
+     1.7,
+     1.9
+    ]
+   }
+  },
+  "data_licence": {
+   "description": "Datasets and feeds sold on yearly licences, some by volume; a sample file decides the deal",
+   "seasonality": "Q4 heavier",
+   "bands": {
+    "win_rate_pct": [
+     20,
+     35
+    ],
+    "median_cycle_days": [
+     40,
+     110
+    ],
+    "median_discount_pct": [
+     5,
+     20
+    ],
+    "gross_churn_annual_pct": [
+     8,
+     18
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     3.6
+    ],
+    "q4_bookings_share_pct": [
+     26,
+     36
+    ],
+    "acv": [
+     8000,
+     200000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.26,
+    "cycle_median": 65,
+    "discount_mean": 11,
+    "churn_annual": 0.12,
+    "push_rate": 0.33,
+    "no_decision_share": 0.25
+   }
+  },
+  "franchise": {
+   "description": "Franchise agreements: an entry fee, then yearly brand, training and supply charges per outlet",
+   "seasonality": "flat; spring openings",
+   "bands": {
+    "win_rate_pct": [
+     12,
+     30
+    ],
+    "median_cycle_days": [
+     60,
+     190
+    ],
+    "median_discount_pct": [
+     0,
+     10
+    ],
+    "gross_churn_annual_pct": [
+     4,
+     14
+    ],
+    "attainment_p90_p10": [
+     1.6,
+     3.6
+    ],
+    "q4_bookings_share_pct": [
+     23,
+     34
+    ],
+    "acv": [
+     15000,
+     200000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.2,
+    "cycle_median": 115,
+    "discount_mean": 4,
+    "churn_annual": 0.08,
+    "push_rate": 0.4,
+    "no_decision_share": 0.3
+   }
   }
+ },
+ "acv_unit_scale": {
+  "JPY": 150,
+  "KRW": 1400,
+  "INR": 85,
+  "SEK": 10,
+  "NOK": 10,
+  "DKK": 7,
+  "MXN": 18,
+  "BRL": 5.5,
+  "PLN": 4
  }
 }

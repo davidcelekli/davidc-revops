@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HOTE-Q003",
+      "quote_sha256": "c14eba6da62433d0a880fb07b9baf01beb0ee2021ede5035cbb2f0e72465f440",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Edda Pebirk",
+          "email": "edda.pebirk@lavgend.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zuri Quagra",
+          "email": "zuri.quagra@hotelvyn.example"
+        }
+      ],
+      "document_sha256": "bc28d0a7e56df53d22ca7ac3865a329952cf3126c6f64c5ec12cf34a43e5853d",
+      "manifest_sha256": "0030f71b3f3248b2eae078691fab91876d4c57a6d43b07947b14f53333933e2c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "45b9342d4644ed136bfce47ff0eeffc28f8a2f20ecf8614fea69fae2a54d4dc5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Edda Pebirk",
+      "email": "edda.pebirk@lavgend.example",
+      "signature_text": "Edda Pebirk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bc28d0a7e56df53d22ca7ac3865a329952cf3126c6f64c5ec12cf34a43e5853d",
+      "manifest_sha256": "0030f71b3f3248b2eae078691fab91876d4c57a6d43b07947b14f53333933e2c",
+      "prev_hash": "45b9342d4644ed136bfce47ff0eeffc28f8a2f20ecf8614fea69fae2a54d4dc5",
+      "hash": "a848abb0caf60fc723b03366173b856ff9d7b7301acf5f3412e37caae52d7d1d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zuri Quagra",
+      "email": "zuri.quagra@hotelvyn.example",
+      "signature_text": "Zuri Quagra",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bc28d0a7e56df53d22ca7ac3865a329952cf3126c6f64c5ec12cf34a43e5853d",
+      "manifest_sha256": "0030f71b3f3248b2eae078691fab91876d4c57a6d43b07947b14f53333933e2c",
+      "prev_hash": "a848abb0caf60fc723b03366173b856ff9d7b7301acf5f3412e37caae52d7d1d",
+      "hash": "62786bb0e890af7773e4c32c4f3b4ae37798118a86328410f11f79fd4b994005"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bc28d0a7e56df53d22ca7ac3865a329952cf3126c6f64c5ec12cf34a43e5853d",
+      "manifest_sha256": "0030f71b3f3248b2eae078691fab91876d4c57a6d43b07947b14f53333933e2c",
+      "prev_hash": "62786bb0e890af7773e4c32c4f3b4ae37798118a86328410f11f79fd4b994005",
+      "hash": "586f453c13bacf01c3a41b7adfe1f48fc7878461bc619e7212fa0d2508e29bea"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bd884a4f4c3a66964082cb1de7e31c112ec8703dc7e3c935d91626dc452c82f6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bc28d0a7e56df53d22ca7ac3865a329952cf3126c6f64c5ec12cf34a43e5853d",
+      "manifest_sha256": "0030f71b3f3248b2eae078691fab91876d4c57a6d43b07947b14f53333933e2c",
+      "prev_hash": "586f453c13bacf01c3a41b7adfe1f48fc7878461bc619e7212fa0d2508e29bea",
+      "hash": "1188a1c651aa3e5f2ec0b038e668ce701d8bebcd14608733fe3dbc76e4e7364a"
+    }
+  ]
+}

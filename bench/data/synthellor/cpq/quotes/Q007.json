@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Juno Shaevgrind",
+    "billing_email": "ap@draextrurn.example",
+    "company_number": "CN-64211",
+    "name": "Draextrurn",
+    "phone": "555-0149",
+    "po_number": "PO-7144",
+    "registered_address": "14 Example Road",
+    "tax_id": "EX-TAX-654049"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SYN-STAND-DATAS-LICEN"
+    },
+    {
+      "quantity": "60",
+      "sku": "SYN-NAMED-DATA-SCIEN"
+    }
+  ],
+  "name": "Order form: Draextrurn",
+  "signatories": [
+    {
+      "email": "juno.shaevgrind@draextrurn.example",
+      "name": "Juno Shaevgrind",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gale.treiga@synthellor.example",
+      "name": "Gale Treiga",
+      "role": "provider",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Draextrurn only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SYNT-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Synthellor Ltd",
+    "seller_name": "Synthellor",
+    "use_case": "Automation for Draextrurn"
+  }
+}

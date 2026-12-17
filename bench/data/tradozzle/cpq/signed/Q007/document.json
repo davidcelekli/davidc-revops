@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Boxfe",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Quahux",
+      "email": "fenn.quahux@boxfe.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Moss Zovshae",
+      "email": "moss.zovshae@tradozzle.example",
+      "title": "Machine Broker"
+    }
+  ],
+  "files": {
+    "document.md": "1088467bdefa7db43a6e5ff1051da2491260449f7f4313860cc311d68cd45aa8",
+    "document.html": "69295816d2a51de7e8f0d0c1ba54bdf1807b4487f5b1e4c5e69a9eb5d8904a68",
+    "document.pdf": "c65f3e75cce1d258d0c23c5131e6780583b36472b80d28d7f2b4acdf86c8fb05"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9df1d89cf8fd1d5537b0c45deb244a4e6ac07fc10cb6f77048fc440d4aee6cf9",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

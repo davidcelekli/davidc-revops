@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "71 Example Road",
+    "billing_contact": "Ulla Wuskbraen",
+    "billing_email": "ap@stouhub.example",
+    "company_number": "CN-71219",
+    "name": "Stouhub",
+    "phone": "555-0145",
+    "po_number": "PO-7413",
+    "registered_address": "71 Example Road",
+    "tax_id": "EX-TAX-945551"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MPS-TERRI-LICEN"
+    },
+    {
+      "quantity": "49",
+      "sku": "MPS-VAN-BRAND"
+    }
+  ],
+  "name": "Order form: Stouhub",
+  "signatories": [
+    {
+      "email": "ulla.wuskbraen@stouhub.example",
+      "name": "Ulla Wuskbraen",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.kuthwev@mopsworth.example",
+      "name": "Faro Kuthwev",
+      "role": "provider",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Stouhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MOPS-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mopsworth Inc.",
+    "seller_name": "Mopsworth",
+    "use_case": "Operations for Stouhub"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thuskloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hale Manou",
+      "email": "hale.manou@thuskloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Liv Priasstiv",
+      "email": "liv.priasstiv@vialtrop.example",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "dcaabf9f706ff519d3a35ed142bab6e53b57f5e38080ec9bd45b992301bb2b04",
+    "document.html": "8525c8e02d4e151bb0c40b49dae4443cbf0d0182e209ee49e7332f7714c1055f",
+    "document.pdf": "41103abbd7e8333a38ceaa829a250b2ad1676a47f3ee1a78b7a22ffcbad8fd9a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "46f3aa8461e051eda8a8252112679a5058647107b4b72cceae9b78e676e6539b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Styrkgate Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pia Thernquy",
+      "email": "pia.thernquy@styrkgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Quoskdaern",
+      "email": "faro.quoskdaern@podrelle.example",
+      "title": "Studio Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "5b6a14abb73406624a6fdcb64120a2c1bdae40b6d96a2b0e39fe35cc8bdab2b6",
+    "document.html": "bb20fafdafe8d50dbd9f99edf20c9851e370244e743e3000d0335954d0cfa4ae",
+    "document.pdf": "794066100b2f006a272a5e58d2417d17724bff216bac73b811c0f69edc809434"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d488f5012fb7f42170de19f83c6e50fc21af7fe8ed91e513debc165765edb008",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

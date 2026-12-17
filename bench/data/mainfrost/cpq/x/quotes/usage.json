@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Quiathcaelt Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Quiathcaelt Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Sian Thinir",
+  "billing_email": "ap@quiathcaelt.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Mainfrost",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MAIN-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quiathcaelt Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mainfrost",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sian Thinir",
+   "email": "sian.thinir@quiathcaelt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Thialttaern",
+   "email": "dorin.thialttaern@mainfrost.example",
+   "title": "Strategic Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "MNF-MONIT-BASE-LICEN"
+  },
+  {
+   "quantity": "250000",
+   "overage_unit_price": "2",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "MNF-PROCE-CAPAC-MSU"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Dorin Hibial",
+    "billing_email": "ap@deipoint.example",
+    "company_number": "CN-52529",
+    "name": "Deipoint",
+    "phone": "555-0188",
+    "po_number": "PO-9211",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-766059"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SLN-ROOFT-LEASE"
+    },
+    {
+      "quantity": "49",
+      "sku": "SLN-LEASE-PANEL"
+    }
+  ],
+  "name": "Order form: Deipoint",
+  "signatories": [
+    {
+      "email": "dorin.hibial@deipoint.example",
+      "name": "Dorin Hibial",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fenn.drymmyth@solanque.example",
+      "name": "Fenn Drymmyth",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "ES",
+    "entities_covered": "Deipoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SOLA-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, ES",
+    "seller_legal_name": "Solanque Ltd",
+    "seller_name": "Solanque",
+    "use_case": "Compliance for Deipoint"
+  }
+}

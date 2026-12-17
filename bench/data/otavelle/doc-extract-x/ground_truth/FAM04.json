@@ -1,0 +1,263 @@
+{
+  "account": "Groustael",
+  "account_id": "A00038",
+  "arr": [
+    {
+      "arr": 37800,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        37800
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 30,
+      "number": "OF-2024-0413",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 37800,
+          "end": "2027-05-31",
+          "fee": 113400,
+          "label": "Period 1",
+          "months": 36,
+          "price": 1080,
+          "qty": 35,
+          "start": "2024-06-01"
+        }
+      ],
+      "product": "Clinic care plan",
+      "quote_total": 122472,
+      "recurring": 113400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Cass Thaedem",
+        "Gale Noultrarn"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-11-15",
+            "feature": "the audit log export"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 113400,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Ciaridge",
+          "what": "party"
+        }
+      ],
+      "date": "2025-05-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.html",
+      "format": "html",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Rafe Hunpylt",
+        "Amos Toltdra"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        }
+      ],
+      "start": "2025-06-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-05-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 37800,
+        "date": "2024-06-01",
+        "due": "2024-07-01",
+        "end": "2025-05-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 37800,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 37800,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "moved_on": 20240,
+  "n": 4,
+  "new_party": "Ciaridge",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 13",
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 11",
+    "Declarations and Contact Persons": "Section 16",
+    "Extent of Liability": "Section 15",
+    "Fees": "Section 1",
+    "If we cannot agree": "Section 12",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 5",
+    "Rights in Work Results": "Section 14",
+    "Rights of the Court of Auditors": "Section 6",
+    "Safeguarding Clause": "Section 18",
+    "Secrecy": "Section 8",
+    "Signing": "Section 9",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Use of Third Parties in Performance": "Section 19",
+    "What you can expect from us": "Section 20",
+    "When the worst happens": "Section 7",
+    "Which page to follow": "Section 17"
+  },
+  "segments": [
+    {
+      "annual": 37800,
+      "doc": "order",
+      "end": "2027-05-31",
+      "line": "Clinic care plan",
+      "start": "2024-06-01"
+    }
+  ],
+  "story": "novation"
+}

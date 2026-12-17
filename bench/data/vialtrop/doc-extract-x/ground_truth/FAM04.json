@@ -1,0 +1,339 @@
+{
+  "account": "Dreloft",
+  "account_id": "A00141",
+  "arr": [
+    {
+      "arr": 120000,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 105600,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        120000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM04/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 45,
+      "number": "OF-2024-0416",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 120000,
+          "end": "2027-10-31",
+          "fee": 360000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 4800,
+          "qty": 25,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Cold-chain service agreement",
+      "quote_total": 360000,
+      "recurring": 360000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dov Quiaxcerk",
+        "Bram Quaerthein"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 9650,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 360000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 105600,
+            "price": 4224,
+            "qty": 25
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-10-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/reprice.pdf",
+      "format": "pdf",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0416-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Ulla Vente",
+        "Moss Cipei"
+      ],
+      "specials": [],
+      "start": "2025-11-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 30000,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 30000,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 30000,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 30000,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Stimcraft",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 8",
+    "Claims by Third Parties": "Section 12",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 11",
+    "Form of Conclusion": "Section 10",
+    "Getting in touch": "Section 13",
+    "If part of this does not hold up": "Section 15",
+    "Keeping things private": "Section 9",
+    "No favours": "Section 6",
+    "People who help us": "Section 16",
+    "Special Terms": "Section 5",
+    "Talking about each other in public": "Section 14",
+    "Term and Renewal": "Section 3",
+    "Transferability": "Section 7",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 120000,
+      "doc": "order",
+      "end": "2025-10-31",
+      "line": "Cold-chain service agreement",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 105600,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Cold-chain service agreement",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "reprice"
+}

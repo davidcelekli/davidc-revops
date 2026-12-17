@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "2 Example Road",
+    "billing_contact": "Liv Triatriass",
+    "billing_email": "ap@dasark.example",
+    "company_number": "CN-19678",
+    "name": "Dasark plc",
+    "phone": "555-0115",
+    "po_number": "PO-1188",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-265960"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+      "quantity": "24",
+      "sku": "STL-ANTEN-SERVI"
+    }
+  ],
+  "name": "Order form: Dasark plc",
+  "signatories": [
+    {
+      "email": "liv.triatriass@dasark.example",
+      "name": "Liv Triatriass",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fenn.gethhel@satellune.example",
+      "name": "Fenn Gethhel",
+      "role": "provider",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Dasark plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SATE-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Satellune Ltd",
+    "seller_name": "Satellune",
+    "use_case": "Analytics for Dasark plc"
+  }
+}

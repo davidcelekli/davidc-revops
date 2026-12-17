@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Goskmark Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 27,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Goskmark Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40247",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Orin Gryketh",
+  "billing_email": "ap@goskmark.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Grantolio",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-GRAN-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Goskmark Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Grantolio",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Orin Gryketh",
+   "email": "orin.gryketh@goskmark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Geizo",
+   "email": "dorin.geizo@grantolio.example",
+   "title": "First Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "GRN-GRANT-WRITE-SEAT"
+    },
+    {
+     "quantity": "41",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "31",
+     "starts_on": "2027-06-15",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "GRN-GRANT-WRITE-SEAT"
+    },
+    {
+     "quantity": "72",
+     "sku": "SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "GRN-GRANT-WRITE-SEAT"
+    },
+    {
+     "quantity": "72",
+     "sku": "SEAT"
+    }
+   ]
+  }
+ ]
+}

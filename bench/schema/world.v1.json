@@ -611,6 +611,62 @@
       "additionalProperties": false
      },
      "description": "4-6 messy kinds this company's exports carry (DESIGN \u00a73 messy axis)."
+    },
+    "revops_maturity": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5,
+     "description": "Cohort 3: 1 ad hoc to 5 optimised; drives how complete the CRM is (gen/cohort3.py LEVELS)."
+    },
+    "org_shape": {
+     "enum": [
+      "channel_led",
+      "field_branch",
+      "founder_led",
+      "franchise_development",
+      "hunter_farmer",
+      "inside_pods",
+      "marketplace_two_sided",
+      "matrix",
+      "merged_duplicate",
+      "named_accounts",
+      "overlay_specialists",
+      "player_coach",
+      "product_line",
+      "public_bid_team",
+      "regional_gm",
+      "self_serve_growth",
+      "services_delivery",
+      "solo_rep"
+     ],
+     "description": "Cohort 3: how the sales organisation is built."
+    },
+    "catalogue_kind": {
+     "enum": [
+      "bundles",
+      "commission",
+      "data_licences",
+      "franchise_fees",
+      "hardware_consumables_service",
+      "large_price_list",
+      "prepaid_credits",
+      "project_day_rates",
+      "single_sku",
+      "tiered_editions",
+      "usage_meters"
+     ],
+     "description": "Cohort 3: what kind of price list the company sells from."
+    },
+    "customer_base": {
+     "enum": [
+      "consumer_like_smb",
+      "enterprise",
+      "government",
+      "mid_market",
+       "smb",
+      "vendors"
+     ],
+     "description": "Cohort 3: who mostly buys."
     }
    },
    "required": [

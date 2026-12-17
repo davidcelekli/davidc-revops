@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "76 Example Road",
+    "billing_contact": "Kit Trouthdu",
+    "billing_email": "ap@brufield.example",
+    "company_number": "CN-22675",
+    "name": "Brufield Ltd",
+    "phone": "555-0144",
+    "po_number": "PO-8122",
+    "registered_address": "77 Example Road",
+    "tax_id": "EX-TAX-815452"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "36",
+      "sku": "TLQ-ACTIV-DEVIC"
+    }
+  ],
+  "name": "Order form: Brufield Ltd",
+  "signatories": [
+    {
+      "email": "kit.trouthdu@brufield.example",
+      "name": "Kit Trouthdu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.tapre@telquora.example",
+      "name": "Rafe Tapre",
+      "role": "provider",
+      "title": "Group CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Brufield Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Analytics for Brufield Ltd"
+  }
+}

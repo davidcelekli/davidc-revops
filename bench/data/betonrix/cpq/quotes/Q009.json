@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "7 Example Road",
+    "billing_contact": "Fia Hojarn",
+    "billing_email": "ap@curnza.example",
+    "company_number": "CN-18004",
+    "name": "Curnza",
+    "phone": "555-0121",
+    "po_number": "PO-9123",
+    "registered_address": "64 Example Road",
+    "tax_id": "EX-TAX-305025"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "13",
+      "sku": "BTN-STAND-SLAB"
+    }
+  ],
+  "name": "Order form: Curnza",
+  "signatories": [
+    {
+      "email": "fia.hojarn@curnza.example",
+      "name": "Fia Hojarn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.kaethtrath@betonrix.example",
+      "name": "Amos Kaethtrath",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Curnza only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Compliance for Curnza"
+  }
+}

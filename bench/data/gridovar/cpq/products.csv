@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,KRW
+GRD-BATTE-CONTA-SERVI,Battery container under service,seats,"Battery container under service (seats, per container)",196774000,container,recurring,true,KRW
+GRD-COOLA-REFIL,Coolant refill,consumables,"Coolant refill (consumables, per refill)",34000000,refill,recurring,true,KRW
+GRD-FILTE-SET,Filter set,consumables,"Filter set (consumables, per set)",28000000,set,recurring,true,KRW
+GRD-OPERA-CERTI,Operator certification,services,"Operator certification (services, per day)",340000000,day,one_time,true,KRW
+GRD-PLANT-SERVI-AGREE,Plant service agreement,platform,"Plant service agreement (platform, per year)",3443545000,year,recurring,true,KRW
+GRD-RETIR-INVER-CABIN,Retired inverter cabinet,addons,"Retired inverter cabinet (addons, per year)",410000000,year,recurring,false,KRW
+GRD-ROUND-CLOCK-CONTR,Round-the-clock control room,support,"Round-the-clock control room (support, per year)",1200000000,year,recurring,true,KRW
+GRD-SITE-ENGIN-STUDY,Site engineering study,services,"Site engineering study (services, per project)",860000000,project,one_time,true,KRW
+GRD-SPARE-MODUL-STOCK,Spare module stock,spares,"Spare module stock (spares, per module)",140000000,module,recurring,true,KRW
+GRD-YEARL-CAPAC-TEST,Yearly capacity test,service,"Yearly capacity test (service, per year)",210000000,year,recurring,true,KRW

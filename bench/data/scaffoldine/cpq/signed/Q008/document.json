@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Drowell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Lyquoun",
+      "email": "sian.lyquoun@drowell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lark Stystol",
+      "email": "lark.stystol@scaffoldine.example",
+      "title": "Partner Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "c6dd6a22ee25fb7028045878d818f2cc3e69ba6ef0a443b53dc5c768b81061e3",
+    "document.html": "9a8ff73de7d384c7889d74cd1d18bc4925d57ebfedd7a741db2e394bef4499c7",
+    "document.pdf": "94f5aa5fb9c2c415c7481907f899f71b27eb6b14e0fa013d6ddbf66e4e79607b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "b9ba69ccdbefcb97cee83275f7d83a388adbf80c46ec27aca0a1b86d00e26eca",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

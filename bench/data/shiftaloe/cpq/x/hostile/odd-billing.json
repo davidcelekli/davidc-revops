@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Keisna Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Keisna Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40802",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Sable Prarnstolt",
+  "billing_email": "ap@keisna.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Keisna Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sable Prarnstolt",
+   "email": "sable.prarnstolt@keisna.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SHF-FACIL-MEMBE"
+  },
+  {
+   "quantity": "20",
+   "sku": "SHF-POSTE-BED-UNIT"
+  }
+ ],
+ "billing": {
+  "frequency": "fortnightly"
+ }
+}

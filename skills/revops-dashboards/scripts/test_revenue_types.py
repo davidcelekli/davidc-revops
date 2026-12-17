@@ -552,7 +552,7 @@ class BoardMetrics(Base):
         # the label names the revenue term: wiki metrics/cac-payback-period.md lists versions on new MRR,
         # new-customer ARR (revops-marketing-performance's) and net new ARR, and says to state which is used
         self.assertIn("net new ARR", r["CAC payback (net new ARR)"]["formula"])
-        self.assertIn("cac-payback-period", r["CAC payback (net new ARR)"]["formula"])
+        self.assertIn("the RevOps wiki also lists a new-customer", r["CAC payback (net new ARR)"]["formula"])
         # burn multiple = 300 / 90 = 3.33x
         self.assertEqual(r["Burn multiple"]["value"], "3.33x")
         # Rule of 40 = ARR growth 1340/1000 - 1 = 34% + FCF margin -960/1160 = -82.8% -> -48.8%

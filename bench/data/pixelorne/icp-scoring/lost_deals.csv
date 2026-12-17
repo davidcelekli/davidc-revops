@@ -1,0 +1,163 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000001,Purnworks,purnworks.example,Craft sellers,,,3,US,,Series A,private,automation,payments-p,16.52,Price,,237.94
+O000003,Thisklo Pty Ltd,thisklo.example,Online shops,,,56,IN,,Series C,private,compliance,billing-q,25.69,Timing,,320.1
+O000004,Gabriask Ltd,gabriask.example,Photo studios,,,21,US,,Series B,private,analytics,bi-k;crm-y;ticketing-t,11.39,Timing,,935
+O000006,Nepror,nepror.example,Photo studios,,,2,BR,,Series C,private,compliance,bi-k;billing-q,7.24,Timing,,237.4
+O000009,Keihub Inc,keihub.example,Online shops,,,121,US,,Series A,private,reporting,hris-h,6.13,,,840.13
+O000010,Deirnford,deirnford.example,Craft sellers,,,4,US,,Seed,private,automation,bi-k;hris-h;payments-p,17.41,Champion left,Quessant,273.84
+O000014,Trouxgate LLC,trouxgate.example,Photo studios,,,92,BR,,Series B,private,reporting,billing-q;hris-h;warehouse-x,6.45,No decision,,579.25
+O000016,Koumstack SA,koumstack.example,Craft sellers,,,53,IN,,Series B,private,automation,billing-q,12.15,No decision,,1249.81
+O000021,Queithruth GmbH,queithruth.example,Craft sellers,,,2,US,,Private,private,operations,crm-y;payments-p;ticketing-t,4.45,Timing,,246.56
+O000022,Lathwell,lathwell.example,Craft sellers,,,1,GB,,Public,private,operations,billing-q;warehouse-x,9.01,,,434.14
+O000023,Viathdross,viathdross.example,Photo studios,,,1,BR,,Seed,private,compliance,warehouse-x,4.53,Missing feature,,340.88
+O000025,Hialtridge Oy,hialtridge.example,Online shops,,,2,IN,,Series C,private,operations,erp-z;ticketing-t;warehouse-x,15.29,Price,,281.59
+O000026,Kysridge LLC,kysridge.example,Online shops,,,24,US,,Seed,private,automation,bi-k;warehouse-x,19.83,Timing,,518.76
+O000030,Truford,truford.example,Online shops,,,3,US,,Series C,private,analytics,erp-z,25.93,Competitor,Orrimoor,443.29
+O000040,Hurkmere,hurkmere.example,Online shops,,,1,US,,Series B,private,operations,crm-y;erp-z;payments-p,9.5,,Brightwold,237.94
+O000042,Grandfousk,grandfousk.example,Craft sellers,,,97,IN,,Series A,private,operations,billing-q;hris-h,4.26,,,557.17
+O000043,Faerport,faerport.example,Online shops,,,2,BR,,Series A,private,reporting,erp-z;hris-h;payments-p,9.48,Price,,340.3
+O000045,Pryline,pryline.example,Online shops,,,33,US,,Private,private,analytics,crm-y,15.35,No decision,,789.72
+O000046,Pethfield SA,pethfield.example,Online shops,,,60,US,,Series A,private,reporting,bi-k;erp-z,13.67,Price,,294.5
+O000048,Boxnaesk LLC,boxnaesk.example,Online shops,,,4,BR,,Seed,private,analytics,hris-h;payments-p;ticketing-t,9.46,Competitor,Vantleigh,255
+O000051,Kuhub plc,kuhub.example,Photo studios,,,53,BR,,Public,private,compliance,bi-k;ticketing-t,23.21,Timing,,812.04
+O000052,Dromzi SA,dromzi.example,Photo studios,,,5,US,,Public,private,compliance,payments-p,10.67,Timing,,245.39
+O000053,Nournfae,nournfae.example,Photo studios,,,61,US,,Public,private,compliance,erp-z;hris-h,21.99,Competitor,Orrimoor,768.2
+O000055,Jyvmere,jyvmere.example,Photo studios,,,1,US,,Seed,private,automation,billing-q;payments-p;warehouse-x,3.75,,Tamberlyn,300.74
+O000057,Talloft Ltd,talloft.example,Photo studios,,,4,IN,,Series B,private,automation,erp-z;hris-h;ticketing-t,29.7,No decision,,251.72
+O000058,Copra plc,copra.example,Online shops,,,4,GB,,Seed,private,compliance,erp-z,19.97,Price,,255
+O000062,Saeskcraft Inc,saeskcraft.example,Photo studios,,,104,US,,Series C,private,analytics,crm-y;hris-h;ticketing-t,14.22,Timing,Orrimoor,512.86
+O000063,Troubresk Inc,troubresk.example,Craft sellers,,,8,BR,,Public,private,reporting,hris-h;ticketing-t,8.46,Missing feature,,250.93
+O000065,Wovstack,wovstack.example,Photo studios,,,76,US,,Series C,private,compliance,erp-z;hris-h,7.06,Timing,,615
+O000066,Prostack LLC,prostack.example,Online shops,,,1,GB,,Public,private,analytics,bi-k;billing-q,27.19,No budget,,242.02
+O000068,Filix GmbH,filix.example,Online shops,,,11,BR,,Private,private,automation,billing-q;warehouse-x,12.52,Timing,,459.42
+O000069,Bawell BV,bawell.example,Craft sellers,,,18,US,,Series B,private,reporting,erp-z;payments-p,9.53,Competitor,Orrimoor,938.93
+O000076,Numark,numark.example,Craft sellers,,,43,IN,,Series C,private,operations,crm-y;hris-h,21.93,,,966
+O000077,Driford LLC,driford.example,Photo studios,,,24,US,,Series A,private,automation,billing-q;erp-z;warehouse-x,12.79,Champion left,,947.9
+O000078,Tasline,tasline.example,Online shops,,,97,US,,Series C,private,analytics,bi-k,28.25,Price,,720
+O000080,Praegae,praegae.example,Online shops,,,8,GB,,Series C,private,automation,crm-y,21.49,No decision,,255
+O000084,Ziampoint plc,ziampoint.example,Photo studios,,,9,US,,Series A,private,automation,billing-q;erp-z;payments-p,5.38,No decision,,236.36
+O000085,Wethtial Pty Ltd,wethtial.example,Photo studios,,,1,US,,Series A,private,compliance,bi-k;crm-y,5.89,Missing feature,Quessant,300
+O000092,Grinfield,grinfield.example,Online shops,,,6,GB,,Series A,private,analytics,bi-k;billing-q;erp-z,13.54,Champion left,,310
+O000100,Gregrove,gregrove.example,Craft sellers,,,103,US,,Seed,private,operations,bi-k;hris-h,10.81,Champion left,,883.5
+O000103,Liskgrove BV,liskgrove.example,Online shops,,,10,GB,,Series A,private,automation,billing-q;payments-p,15.53,No budget,,244.29
+O000105,Traltlaerk plc,traltlaerk.example,Craft sellers,,,26,US,,Private,private,reporting,ticketing-t;warehouse-x,15.44,Missing feature,Quessant,855.14
+O000114,Kaford,kaford.example,Online shops,,,2,IN,,Series B,private,operations,bi-k;crm-y;hris-h,16.13,Competitor,Tamberlyn,300
+O000116,Vyrmark,vyrmark.example,Photo studios,,,12,GB,,Private,private,automation,billing-q,14.2,Missing feature,Vantleigh,260.28
+O000117,Siquous,siquous.example,Online shops,,,1,IN,,Series A,private,reporting,erp-z;hris-h;payments-p,22.58,Champion left,,427.02
+O000123,Cegrove BV,cegrove.example,Online shops,,,7,GB,,Series C,private,analytics,payments-p,29,Price,,445
+O000125,Jahub SA,jahub.example,Craft sellers,,,11,IN,,Series A,private,reporting,bi-k;crm-y,16.29,No decision,,243.52
+O000131,Priavgrove,priavgrove.example,Craft sellers,,,1,BR,,Seed,private,analytics,billing-q;crm-y;erp-z,24.1,Price,,483.11
+O000136,Drusnalt AG,drusnalt.example,Craft sellers,,,2,US,,Seed,private,reporting,crm-y;payments-p,19.64,Competitor,Brightwold,234.88
+O000137,Pyxmere,pyxmere.example,Online shops,,,3,US,,Public,private,compliance,billing-q;erp-z;payments-p,26.38,Price,Orrimoor,381.8
+O000140,Serhub Ltd,serhub.example,Online shops,,,8,US,,Series C,private,compliance,payments-p;warehouse-x,29.02,No budget,,295
+O000141,Rissbase,rissbase.example,Online shops,,,3,IN,,Series C,private,analytics,billing-q,19.05,Competitor,Fernbrook,260
+O000143,Niscraft plc,niscraft.example,Craft sellers,,,2,US,,Series B,private,operations,erp-z;hris-h,20.4,Price,,278.16
+O000144,Baestack AG,baestack.example,Online shops,,,10,IN,,Private,private,compliance,bi-k,5.13,No budget,,293.1
+O000145,Braemworks,braemworks.example,Craft sellers,,,7,GB,,Seed,private,operations,billing-q,7.81,Price,,249.39
+O000149,Vouridge,vouridge.example,Online shops,,,3,IN,,Series A,private,analytics,hris-h;payments-p,5.55,Champion left,,432.96
+O000151,Mialoft Inc,mialoft.example,Photo studios,,,12,BR,,Series A,private,automation,billing-q;erp-z;ticketing-t,19.9,Price,,481.42
+O000152,Pryrpoint,pryrpoint.example,Online shops,,,3,IN,,Series B,private,reporting,ticketing-t,27.56,Price,,243.52
+O000161,Wustack,wustack.example,Online shops,,,7,BR,,Seed,private,reporting,billing-q,13.96,Competitor,Quessant,450.13
+O000163,Geinmark BV,geinmark.example,Online shops,,,3,IN,,Series B,private,reporting,crm-y;payments-p,8,No decision,,255
+O000167,Maehub,maehub.example,Craft sellers,,,5,US,,Private,private,reporting,ticketing-t,26.17,No budget,,244.29
+O000169,Hougru LLC,hougru.example,Craft sellers,,,38,US,,Seed,private,compliance,crm-y;ticketing-t;warehouse-x,7.25,Competitor,Vantleigh,779.47
+O000170,Geicraft,geicraft.example,Online shops,,,98,IN,,Public,private,compliance,payments-p,11.43,,,744.77
+O000173,Drernpoint BV,drernpoint.example,Photo studios,,,3,BR,,Series C,private,analytics,bi-k,5.59,Champion left,,238.18
+O000174,Miadran,miadran.example,Online shops,,,2,BR,,Private,private,compliance,bi-k;hris-h,23.88,Missing feature,Tamberlyn,248.37
+O000175,Surnfield AG,surnfield.example,Online shops,,,140,BR,,Series C,private,analytics,crm-y;payments-p,22.87,Timing,,875.68
+O000191,Rehub SA,rehub.example,Online shops,,,141,GB,,Seed,private,operations,bi-k;erp-z,26.34,Price,,617.4
+O000192,Hacraft,hacraft.example,Online shops,,,2,GB,,Series C,private,analytics,payments-p;warehouse-x,17.31,Champion left,,475.09
+O000193,Naskford Ltd,naskford.example,Craft sellers,,,25,GB,,Seed,private,compliance,erp-z;payments-p;ticketing-t,13.38,No budget,,694.72
+O000194,Nypoint,nypoint.example,Photo studios,,,12,IN,,Series C,private,reporting,billing-q,25.12,Competitor,Brightwold,238.94
+O000195,Thaebiarn,thaebiarn.example,Craft sellers,,,43,BR,,Series C,private,operations,erp-z;payments-p,6.48,No decision,,648.49
+O000196,Fubase BV,fubase.example,Photo studios,,,3,BR,,Series B,private,automation,bi-k;erp-z,7.89,No decision,,378.01
+O000197,Hynshux Inc,hynshux.example,Online shops,,,13,BR,,Public,private,automation,bi-k,19.43,No budget,,567.46
+O000198,Cuwell GmbH,cuwell.example,Craft sellers,,,1,US,,Seed,private,compliance,billing-q,25.22,Price,,240.95
+O000199,Shaessbrex,shaessbrex.example,Photo studios,,,5,GB,,Private,private,reporting,billing-q,25.39,,,243.05
+O000201,Breilgate LLC,breilgate.example,Craft sellers,,,47,US,,Series C,private,automation,payments-p,25.14,Missing feature,,789
+O000204,Vundline,vundline.example,Online shops,,,4,US,,Series C,private,reporting,bi-k;ticketing-t,17.58,Price,,401.72
+O000205,Trorworks,trorworks.example,Craft sellers,,,1,US,,Series B,private,operations,billing-q;erp-z;hris-h,19.26,Missing feature,,368
+O000206,Riacraft GmbH,riacraft.example,Craft sellers,,,9,US,,Private,private,compliance,bi-k;billing-q,20.54,Missing feature,,255
+O000207,Rianhub Oy,rianhub.example,Online shops,,,6,GB,,Public,private,operations,billing-q,10.67,Missing feature,,385.79
+O000214,Gesworks Inc,gesworks.example,Craft sellers,,,108,GB,,Private,private,reporting,crm-y;ticketing-t,4.82,Price,,576
+O000216,Souxmere LLC,souxmere.example,Photo studios,,,3,BR,,Private,private,compliance,erp-z,6.52,Champion left,Vantleigh,371.31
+O000221,Bousport,bousport.example,Photo studios,,,73,US,,Series B,private,analytics,bi-k;crm-y;warehouse-x,2.68,No budget,,712.95
+O000226,Pigax,pigax.example,Photo studios,,,74,US,,Series C,private,analytics,erp-z;ticketing-t,28.53,,,590.2
+O000227,Qualoft,qualoft.example,Photo studios,,,38,US,,Private,private,operations,billing-q;crm-y;erp-z,29.8,Missing feature,,656
+O000229,Draefield GmbH,draefield.example,Online shops,,,122,US,,Series C,private,automation,bi-k;billing-q,6.57,Missing feature,,607.59
+O000230,Brynport SA,brynport.example,Online shops,,,5,IN,,Series A,private,reporting,erp-z,14.06,,,246.74
+O000231,Thouvhub,thouvhub.example,Online shops,,,81,IN,,Seed,private,analytics,crm-y;payments-p,8.31,Timing,,483.64
+O000236,Gruxthor plc,gruxthor.example,Craft sellers,,,6,US,,Public,private,automation,hris-h,15.63,Champion left,,254.1
+O000237,Drihub,drihub.example,Online shops,,,117,US,,Series B,private,automation,bi-k;crm-y,29.95,,,536.2
+O000244,Trutro AG,trutro.example,Photo studios,,,27,US,,Seed,private,compliance,bi-k,29.79,No budget,,585
+O000248,Higate SA,higate.example,Craft sellers,,,104,IN,,Series A,private,reporting,bi-k;hris-h;payments-p,6.98,Competitor,Quessant,584.38
+O000256,Draecraft Pty Ltd,draecraft.example,Online shops,,,7,GB,,Series A,private,reporting,bi-k;erp-z;hris-h,22.14,Timing,Brightwold,420
+O000265,Droulfield,droulfield.example,Online shops,,,51,BR,,Seed,private,compliance,billing-q;hris-h;payments-p,6.4,Champion left,,482.46
+O000267,Biarngand LLC,biarngand.example,Craft sellers,,,4,IN,,Private,private,automation,crm-y;hris-h;payments-p,10.59,Champion left,,408.53
+O000273,Zaquiax AG,zaquiax.example,Online shops,,,19,BR,,Private,private,automation,warehouse-x,11.07,Competitor,Orrimoor,785.16
+O000274,Briafield,briafield.example,Online shops,,,4,US,,Seed,private,reporting,crm-y;payments-p,4.32,Timing,,267.27
+O000275,Shamdrae GmbH,shamdrae.example,Craft sellers,,,1,US,,Private,private,operations,payments-p,25.88,,Fernbrook,343.8
+O000276,Tiasdy,tiasdy.example,Photo studios,,,22,US,,Public,private,compliance,crm-y,14.9,Timing,,360
+O000277,Wemworks,wemworks.example,Online shops,,,6,US,,Private,private,reporting,erp-z;hris-h,13.16,No decision,,288
+O000282,Fiavmere,fiavmere.example,Online shops,,,1,BR,,Series A,private,operations,billing-q;crm-y;hris-h,21.02,,Quessant,521.36
+O000285,Reigrove,reigrove.example,Online shops,,,27,US,,Public,private,reporting,billing-q;crm-y;hris-h,16.4,Price,,759.87
+O000287,Cobase GmbH,cobase.example,Craft sellers,,,3,IN,,Seed,private,analytics,hris-h,24.44,Timing,,305.53
+O000288,Paessfein,paessfein.example,Craft sellers,,,2,BR,,Series B,private,reporting,hris-h;payments-p,3.52,No decision,,279.07
+O000289,Faewell,faewell.example,Online shops,,,34,BR,,Series A,private,automation,bi-k;erp-z,26.67,,,649.08
+O000290,Prouskgro plc,prouskgro.example,Online shops,,,20,GB,,Seed,private,reporting,bi-k;billing-q,29.61,,,763.31
+O000294,Briahub,briahub.example,Online shops,,,3,GB,,Public,private,analytics,hris-h;warehouse-x,13.03,Timing,,546.05
+O000296,Thyloft BV,thyloft.example,Photo studios,,,2,US,,Series A,private,analytics,bi-k;erp-z,3.9,,,268.97
+O000297,Priamridge,priamridge.example,Online shops,,,10,US,,Series C,private,operations,ticketing-t,5.61,Timing,Vantleigh,279.93
+O000308,Gagate Inc,gagate.example,Online shops,,,20,US,,Series A,private,analytics,hris-h,14.58,Missing feature,,743.07
+O000309,Peworks Pty Ltd,peworks.example,Online shops,,,1,BR,,Series B,private,automation,billing-q,26.89,,Brightwold,495.3
+O000310,Tragate,tragate.example,Online shops,,,4,US,,Private,private,analytics,payments-p;ticketing-t;warehouse-x,8.28,Price,,305.25
+O000311,Biafa,biafa.example,Online shops,,,4,GB,,Public,private,operations,bi-k;crm-y,23.85,Missing feature,,450
+O000313,Quucraft plc,quucraft.example,Craft sellers,,,4,US,,Series A,private,automation,ticketing-t,28.7,,,279.36
+O000314,Tostack,tostack.example,Online shops,,,4,IN,,Series B,private,compliance,billing-q;erp-z;payments-p,5.48,,,287.83
+O000316,Praedrur Pty Ltd,praedrur.example,Photo studios,,,63,IN,,Private,private,operations,billing-q;erp-z,13.65,,Tamberlyn,391.07
+O000317,Naexhub,naexhub.example,Craft sellers,,,2,BR,,Public,private,analytics,erp-z,18.83,Timing,,361.28
+O000319,Gaeworks Ltd,gaeworks.example,Online shops,,,6,US,,Private,private,reporting,billing-q;erp-z;payments-p,15.91,Competitor,Quessant,300
+O000320,Prixbase AG,prixbase.example,Online shops,,,6,US,,Series A,private,reporting,bi-k,26.09,,Orrimoor,370.09
+O000324,Neindfield,neindfield.example,Online shops,,,3,US,,Series B,private,reporting,warehouse-x,9.47,Competitor,Brightwold,274.47
+O000337,Grawell Ltd,grawell.example,Photo studios,,,30,US,,Public,private,automation,bi-k;payments-p,22.19,,,391.23
+O000340,Preissstack,preissstack.example,Online shops,,,57,BR,,Series A,private,operations,payments-p;ticketing-t,18.18,Price,Vantleigh,670.15
+O000343,Kozia,kozia.example,Online shops,,,55,IN,,Series A,private,analytics,bi-k;warehouse-x,3.9,Price,,518.7
+O000344,Queltmere LLC,queltmere.example,Online shops,,,19,US,,Series B,private,reporting,bi-k;payments-p;ticketing-t,12.16,,,768.05
+O000345,Neltworks,neltworks.example,Online shops,,,11,IN,,Seed,private,automation,hris-h;payments-p;warehouse-x,10.61,Price,,256.9
+O000350,Trivbase,trivbase.example,Photo studios,,,5,GB,,Series A,private,operations,crm-y,20.52,No budget,,277.05
+O000357,Tencraft,tencraft.example,Photo studios,,,4,US,,Public,private,analytics,crm-y;hris-h,16.23,Champion left,Vantleigh,673.61
+O000369,Saernpran,saernpran.example,Online shops,,,2,IN,,Seed,private,operations,crm-y,28.49,,,370.56
+O000370,Briassfu Oy,briassfu.example,Online shops,,,129,GB,,Public,private,automation,erp-z,19.62,Missing feature,,732.41
+O000371,Nyrkridge,nyrkridge.example,Craft sellers,,,2,US,,Series A,private,analytics,bi-k;hris-h,26.73,,Vantleigh,420.97
+O000374,Quakuv SA,quakuv.example,Online shops,,,7,IN,,Private,private,analytics,crm-y;warehouse-x,5.64,Missing feature,Fernbrook,278.21
+O000376,Kuworks Inc,kuworks.example,Online shops,,,1,BR,,Series C,private,reporting,bi-k,19.14,Timing,,279.59
+O000377,Driathfu,driathfu.example,Craft sellers,,,27,GB,,Private,private,compliance,bi-k,9.58,Timing,Quessant,776.16
+O000378,Wypoint,wypoint.example,Online shops,,,101,GB,,Series C,private,reporting,crm-y;hris-h,15.77,Competitor,Fernbrook,594
+O000388,Wassridge LLC,wassridge.example,Photo studios,,,5,US,,Series B,private,operations,bi-k,10.79,,Quessant,275.61
+O000396,Stusjern,stusjern.example,Photo studios,,,42,US,,Series C,private,compliance,billing-q;hris-h,28.06,Competitor,Brightwold,385.42
+O000397,Treimtreilt Oy,treimtreilt.example,Craft sellers,,,1,BR,,Series C,private,automation,hris-h,10.85,Competitor,Quessant,354.41
+O000400,Ceidiam,ceidiam.example,Online shops,,,49,US,,Series A,private,analytics,billing-q;ticketing-t,16.48,No budget,,591.36
+O000408,Triridge SA,triridge.example,Craft sellers,,,75,US,,Seed,private,operations,ticketing-t,28.16,No budget,,273.03
+O000414,Shialtridge,shialtridge.example,Online shops,,,6,GB,,Public,private,reporting,bi-k;billing-q;payments-p,18.51,No decision,,288
+O000418,Wanstack Inc,wanstack.example,Craft sellers,,,2,US,,Series C,private,analytics,payments-p;ticketing-t,19.46,Competitor,Vantleigh,256.01
+O000420,Tarryrk,tarryrk.example,Craft sellers,,,2,US,,Series C,private,reporting,bi-k;erp-z,21.86,Price,,288.76
+O000422,Gyndbase BV,gyndbase.example,Photo studios,,,1,US,,Series B,private,operations,bi-k;hris-h;warehouse-x,1.21,Missing feature,,253.44
+O000426,Weimmark Inc,weimmark.example,Photo studios,,,2,IN,,Private,private,compliance,ticketing-t,25.76,No decision,,396.61
+O000427,Gubase Ltd,gubase.example,Craft sellers,,,5,US,,Seed,private,automation,hris-h;payments-p,3.4,,Orrimoor,506
+O000430,Navvu,navvu.example,Photo studios,,,2,US,,Series B,private,operations,ticketing-t,23.83,,Orrimoor,390.45
+O000432,Raernworks,raernworks.example,Photo studios,,,1,IN,,Seed,private,analytics,bi-k;payments-p,6.93,Missing feature,,467.71
+O000435,Brialyv Inc,brialyv.example,Online shops,,,136,IN,,Public,private,analytics,erp-z;hris-h,5.59,No budget,Brightwold,762
+O000438,Sheingate SA,sheingate.example,Photo studios,,,43,BR,,Series B,private,analytics,hris-h,16.09,Timing,,975.91
+O000439,Pyquial,pyquial.example,Online shops,,,135,IN,,Public,private,compliance,billing-q;warehouse-x,18.49,Price,,699.12
+O000441,Feikei,feikei.example,Photo studios,,,2,US,,Seed,private,operations,crm-y;erp-z;hris-h,7.46,Timing,,522.75
+O000461,Griltline GmbH,griltline.example,Craft sellers,,,73,GB,,Series A,private,reporting,bi-k;billing-q;crm-y,5.42,Timing,,747.84
+O000462,Stornhub AG,stornhub.example,Online shops,,,144,BR,,Series B,private,reporting,bi-k,16.96,Price,,665.05
+O000465,Mebase SA,mebase.example,Craft sellers,,,101,US,,Seed,private,analytics,bi-k;erp-z,27.75,Price,,754.05
+O000466,Trovstack,trovstack.example,Online shops,,,8,US,,Seed,private,operations,payments-p,12.99,Missing feature,,288
+O000467,Ruskport Ltd,ruskport.example,Online shops,,,3,GB,,Private,private,reporting,ticketing-t,24.06,No budget,,278.49
+O000472,Stibaex,stibaex.example,Craft sellers,,,10,IN,,Series C,private,analytics,warehouse-x,4.67,Champion left,,316.69
+O000474,Jeirkmark,jeirkmark.example,Online shops,,,125,BR,,Series B,private,analytics,erp-z;warehouse-x,24.18,Timing,,465.53
+O000477,Piavkou GmbH,piavkou.example,Photo studios,,,1,US,,Series B,private,automation,payments-p;ticketing-t,5.91,No budget,,301.48
+O000486,Syndas,syndas.example,Craft sellers,,,1,IN,,Series C,private,automation,erp-z,4.01,Price,,288
+O000487,Quoungrove,quoungrove.example,Photo studios,,,7,IN,,Seed,private,reporting,billing-q,8.56,Timing,,428.27
+O000489,Miabrix,miabrix.example,Online shops,,,149,US,,Private,private,automation,erp-z;hris-h;warehouse-x,4.82,No decision,,956.51

@@ -1,0 +1,440 @@
+{
+  "account": "Waskvan",
+  "account_id": "A00086",
+  "arr": [
+    {
+      "arr": 6000,
+      "date": "2024-05-01"
+    },
+    {
+      "arr": 5760,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 7200,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        6000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-04-08",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-04-30",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2024-0219",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 6000,
+          "end": "2027-04-30",
+          "fee": 18000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 240,
+          "qty": 25,
+          "start": "2024-05-01"
+        }
+      ],
+      "product": "Studio plan",
+      "quote_total": 16020,
+      "recurring": 18000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Tove Drique",
+        "Bram Lorncoth"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 9050
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2024-05-01",
+      "start_event": null,
+      "tcv": 18000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        5760,
+        7200
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-15",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2025-0229",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 5760,
+          "end": "2026-01-31",
+          "fee": 5760,
+          "label": "Year 1",
+          "months": 12,
+          "price": 384,
+          "qty": 15,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 7200,
+          "end": "2027-01-31",
+          "fee": 7200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 480,
+          "qty": 15,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Studio plan",
+      "quote_total": 12441,
+      "recurring": 12960,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "first2",
+      "signers": [
+        "Hale Braequy",
+        "Alder Dedrern"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 12960,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-04-30",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2025-02-01",
+      "start": "2024-05-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-01-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1500,
+        "date": "2024-05-01",
+        "due": "2024-05-31",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2024-08-01",
+        "due": "2024-08-31",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2024-11-01",
+        "due": "2024-12-01",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 2880,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 2880,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Talloft Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 13",
+    "Billing and Payment": "Section 4",
+    "Disruption of Deliveries": "Section 11",
+    "Earlier Agreements": "Section 5",
+    "Extent of Liability": "Section 15",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 14",
+    "If someone sues you because of us": "Section 12",
+    "Integrity Clause": "Section 7",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 6",
+    "Rights in Work Results": "Section 14",
+    "Rights of the Court of Auditors": "Section 8",
+    "Safeguarding Clause": "Section 16",
+    "Secrecy": "Section 9",
+    "Signing": "Section 10",
+    "Special Terms": "Section 6",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 17",
+    "What you can expect from us": "Section 16",
+    "When you need help": "Section 15"
+  },
+  "segments": [
+    {
+      "annual": 6000,
+      "doc": "order1",
+      "end": "2025-01-31",
+      "line": "Studio plan",
+      "start": "2024-05-01"
+    },
+    {
+      "annual": 5760,
+      "doc": "order2",
+      "end": "2026-01-31",
+      "line": "Studio plan",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 7200,
+      "doc": "order2",
+      "end": "2027-01-31",
+      "line": "Studio plan",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "replace"
+}

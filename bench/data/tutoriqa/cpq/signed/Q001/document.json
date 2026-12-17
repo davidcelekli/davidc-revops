@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grathweim GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Kethdrusk",
+      "email": "ada.kethdrusk@grathweim.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rook Theiskju",
+      "email": "rook.theiskju@tutoriqa.example",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a6ce823cfe710b80876c09b69c5aafce5bd8538c69882fda4f8d4a2ce3d1071b",
+    "document.html": "989e5cb485422fb7088e0bd2207ec854a2b2f129f98eb49958326f4378dde2e1",
+    "document.pdf": "5923e4a4ab5b8b78a9b47fba2990cd1513a1d96e533404f2d11acdb8b3bb7e1c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d9fb6349211504861149b24711965e5f8a3f4e28a6e5ede98a5f54c9f927abcf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

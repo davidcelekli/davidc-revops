@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PODR-Q008",
+      "quote_sha256": "96666a8e551565ce55c76bc89289daacc963923f7d3a7ef4a7eb0816dd70572d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Gernthil",
+          "email": "dace.gernthil@vathpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Mudeix",
+          "email": "amos.mudeix@podrelle.example"
+        }
+      ],
+      "document_sha256": "c7d48e06ab1724789da18295c51b93f73e2c67fba70138ee4246db8af34c1957",
+      "manifest_sha256": "36c7b85fd43f6f698af919f615a78c60a210ee3d7d8fc53a66d187ccf5c33827",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "98018b673db5bdf9e9992c6f89945fe7c8c95af9f3711f8e9e5b087394af3211"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Gernthil",
+      "email": "dace.gernthil@vathpoint.example",
+      "signature_text": "Dace Gernthil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c7d48e06ab1724789da18295c51b93f73e2c67fba70138ee4246db8af34c1957",
+      "manifest_sha256": "36c7b85fd43f6f698af919f615a78c60a210ee3d7d8fc53a66d187ccf5c33827",
+      "prev_hash": "98018b673db5bdf9e9992c6f89945fe7c8c95af9f3711f8e9e5b087394af3211",
+      "hash": "704908fbc97628a1ea32d4ea27998fcd8d8f29343991f4eb70785d0423fd2fd8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Mudeix",
+      "email": "amos.mudeix@podrelle.example",
+      "signature_text": "Amos Mudeix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7d48e06ab1724789da18295c51b93f73e2c67fba70138ee4246db8af34c1957",
+      "manifest_sha256": "36c7b85fd43f6f698af919f615a78c60a210ee3d7d8fc53a66d187ccf5c33827",
+      "prev_hash": "704908fbc97628a1ea32d4ea27998fcd8d8f29343991f4eb70785d0423fd2fd8",
+      "hash": "ce98b1485d05c9857c932b76405e029eda994d6eb8a1b206c7c9e31d204fab04"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7d48e06ab1724789da18295c51b93f73e2c67fba70138ee4246db8af34c1957",
+      "manifest_sha256": "36c7b85fd43f6f698af919f615a78c60a210ee3d7d8fc53a66d187ccf5c33827",
+      "prev_hash": "ce98b1485d05c9857c932b76405e029eda994d6eb8a1b206c7c9e31d204fab04",
+      "hash": "98a0495d846603aff7a41812593dd49b8bb290e94d08481860a5380d3daa3747"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d3e3935cceb4ddc33a79ca0c88c8b4eedf46edb3af90ba9c39d3c0068c82390f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7d48e06ab1724789da18295c51b93f73e2c67fba70138ee4246db8af34c1957",
+      "manifest_sha256": "36c7b85fd43f6f698af919f615a78c60a210ee3d7d8fc53a66d187ccf5c33827",
+      "prev_hash": "98a0495d846603aff7a41812593dd49b8bb290e94d08481860a5380d3daa3747",
+      "hash": "f7b9a1e065b11d6f77496da874a5125f785f9d1eb8ead862ca24881e1e8b4966"
+    }
+  ]
+}

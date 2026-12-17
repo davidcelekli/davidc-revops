@@ -1,0 +1,60 @@
+{
+ "counts": {
+  "accounts": 363,
+  "activities": 1422,
+  "amendments": 63,
+  "approvals": 72,
+  "arr_movements": 1278,
+  "calls": 4,
+  "close_date_changes": 449,
+  "contact_roles": 986,
+  "contacts": 1054,
+  "contracts": 170,
+  "crm_fields": 12,
+  "departments": 5,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 8,
+  "events": 2,
+  "forecast_calls": 59,
+  "health_signals": 666,
+  "invoices": 402,
+  "opportunities": 493,
+  "opportunity_changes": 1140,
+  "plants": 135,
+  "price_changes": 6,
+  "price_rules": 8,
+  "products": 10,
+  "prospects": 96,
+  "quotes": 9,
+  "snapshot_dates": 67,
+  "snapshots": 691,
+  "stage_events": 1971,
+  "stages": 6,
+  "targets": 33,
+  "territories": 5,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 17,
+   "finding_type": "true_fit_attributes",
+   "n": 0,
+   "reason": "no fit attribute reaches IV 0.13 in the top 3: industry 0.033, size_band 0.002, tool:ticketing-t 0.001",
+   "skill": "icp-scoring"
+  },
+  {
+   "entry": 38,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "finding_type": "overloaded_book",
+   "reason": "pixelorne-TR-overloaded_book-01 margin lost after later plants; dropped",
+   "skill": "territories"
+  }
+ ],
+ "slug": "pixelorne"
+}

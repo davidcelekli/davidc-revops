@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Drouncraft",
+      "value": "Drouncraft"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Renewal uplift not to exceed 5%.",
+      "value": 5
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 60 days or more before the period we are in runs out.",
+      "value": "60 days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End Date: 31 January 2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 8,640,000",
+      "value": "8640000"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Drouncraft",
+      "value": "Drouncraft Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Renewal uplift not to exceed 5%.",
+      "value": 6
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Order Date: 15 January 2024",
+      "value": "2024-01-15"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Renewal uplift not to exceed 12%.",
+      "value": 5
+    }
+  ]
+}

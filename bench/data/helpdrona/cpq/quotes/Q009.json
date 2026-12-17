@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "14 Example Road",
+    "billing_contact": "Ada Peithru",
+    "billing_email": "ap@haerkford.example",
+    "company_number": "CN-89991",
+    "name": "Haerkford Pty Ltd",
+    "phone": "555-0126",
+    "po_number": "PO-6785",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-617760"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+      "quantity": "32",
+      "sku": "HLP-CONNE-INBOX"
+    }
+  ],
+  "name": "Order form: Haerkford Pty Ltd",
+  "signatories": [
+    {
+      "email": "ada.peithru@haerkford.example",
+      "name": "Ada Peithru",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.zaemei@helpdrona.example",
+      "name": "Gil Zaemei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Haerkford Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HELP-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Helpdrona Inc.",
+    "seller_name": "Helpdrona",
+    "use_case": "Automation for Haerkford Pty Ltd"
+  }
+}

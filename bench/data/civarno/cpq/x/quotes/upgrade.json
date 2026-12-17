@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Ceigrove Inc.",
+ "template": "amendment",
+ "currency": "USD",
+ "term_months": 8,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Ceigrove Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Hollis Lanmass",
+  "billing_email": "ap@ceigrove.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Civarno",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-CIVA-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Ceigrove Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Civarno",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Lanmass",
+   "email": "hollis.lanmass@ceigrove.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ilse Quourngrénd",
+   "email": "ilse.quourngrend@civarno.example",
+   "title": "Public Sector Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Rest of term",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "72000",
+     "description": "Upgrade, rest of term",
+     "upgrade_from": {
+      "sku": "CVR-TOWN-EDITI",
+      "quantity": "1",
+      "remaining_months": 8
+     },
+     "sku": "CVR-COUNT-EDITI"
+    }
+   ]
+  }
+ ]
+}

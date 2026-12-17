@@ -177,6 +177,42 @@ class AgedAgainstWonDeals(unittest.TestCase):
         young = opp(1, created_date="2026-10-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-20")
         self.assertEqual(flagged(run(self.WON + [young], stage=STAGES, stage_history=hist), "stale_deal"), [])
 
+    WON_VISITS = tuple({"opportunity_id": f"O{10 + i}", "stage": "Proposal", "entered_date": "2026-01-10",
+                        "exited_date": f"2026-01-{10 + d:02d}"} for i, d in enumerate((5, 8, 10, 12, 15, 18)))   # P75 14.25
+
+    def aged(self, *visits, **kw):
+        o = opp(1, created_date="2026-10-01", last_activity_date="2026-11-20", **kw)
+        hist = rows("stage_history", *self.WON_VISITS, *({"opportunity_id": "O1", **v} for v in visits))
+        return run(self.WON + [o], stage=STAGES, stage_history=hist)
+
+    def test_stage_history_supplies_the_current_stages_entry_date(self):
+        a = self.aged({"stage": "Discovery", "entered_date": "2026-10-01", "exited_date": "2026-11-01"},
+                      {"stage": "Proposal", "entered_date": "2026-11-01", "exited_date": ""})                   # 29 days
+        self.assertEqual(flagged(a, "stale_deal"), ["O1"])
+        self.assertIn("aged: 29 days in stage", self.detail(a, "O1"))
+        self.assertIn("entry date from the stage history", self.detail(a, "O1"))
+        self.assertEqual(a.won_age["stage_entry_from"], {"opportunity row": 0, "stage history": 1, "neither": 0})
+        self.assertTrue(any("from the stage history for 1" in n for n in a.notes))
+
+    def test_the_opportunity_rows_own_date_comes_first(self):
+        a = self.aged({"stage": "Proposal", "entered_date": "2026-10-05", "exited_date": ""}, stage_entered_date="2026-11-25")
+        self.assertEqual(flagged(a, "stale_deal"), [])
+        self.assertEqual(a.won_age["stage_entry_from"]["opportunity row"], 1)
+
+    def test_history_that_disagrees_or_has_no_row_is_not_used_and_said(self):
+        for visits in ((), ({"stage": "Discovery", "entered_date": "2026-10-01", "exited_date": ""},),            # another stage
+                       ({"stage": "Proposal", "entered_date": "2026-10-01", "exited_date": "2026-10-20"},),       # left it
+                       ({"stage": "Proposal", "entered_date": "2026-10-01", "exited_date": "2026-10-20"},
+                        {"stage": "Discovery", "entered_date": "2026-10-20", "exited_date": ""})):
+            a = self.aged(*visits)
+            self.assertEqual(flagged(a, "stale_deal"), [], visits)
+            self.assertTrue(any("1 have no entry date in either file" in n for n in a.notes))
+
+    def test_a_deal_back_in_its_stage_counts_from_the_last_entry(self):
+        a = self.aged({"stage": "Proposal", "entered_date": "2026-10-01", "exited_date": "2026-10-20"},
+                      {"stage": "Proposal", "entered_date": "2026-11-24", "exited_date": ""})                   # 6 days
+        self.assertEqual(flagged(a, "stale_deal"), [])
+
     def test_stage_history_open_deals_rows_do_not_count_as_won(self):
         o = opp(1, created_date="2026-10-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-10")
         hist = rows("stage_history", *({"opportunity_id": "O1", "stage": "Proposal", "entered_date": "2026-01-10",
@@ -255,7 +291,7 @@ class ProductLedSignupsAreABacklog(unittest.TestCase):
         self.assertEqual(flagged(run([opp(1)], account=self.ACCS, contact=cons), "orphan"), ["K1"])   # sales-led
         a = run([opp(1)], cfg(motion="plg"), account=self.ACCS, contact=cons)
         self.assertEqual(flagged(a, "orphan"), [])
-        self.assertEqual(a.motion, ("plg", "set in the config"))
+        self.assertEqual(a.motion, ("plg", "as you set it"))
 
     def test_sales_led_contact_without_account_is_still_an_orphan(self):
         cons = rows("contact", *self.signups(1),

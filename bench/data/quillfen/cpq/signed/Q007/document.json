@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kouvdrun",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Cevsou",
+      "email": "joss.cevsou@kouvdrun.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Diaxpria",
+      "email": "dov.diaxpria@quillfen.example",
+      "title": "Managing Partner"
+    }
+  ],
+  "files": {
+    "document.md": "a411df26c3015b741cd99beec4b174ab643f292b440d8b1b68cc9446a44bbd66",
+    "document.html": "e1ac5366a6f299cbe4f4b1d39b69ecd4fad18bc39499cd5cda4adb1e3ef49ded",
+    "document.pdf": "fb0ce8f16a0d9ffebc860c8aef2e8ecd48707c524fc1e7397f568cc7ffd6468b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5c25842b49028a84c27a5fd98b34803dc3672644b0925d1877113ea48e885c0e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

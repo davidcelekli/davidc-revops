@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Coulfield Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Coulfield Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Bea Thastoux",
+  "billing_email": "ap@coulfield.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Semvektra",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SEMV-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Coulfield Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Semvektra",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bea Thastoux",
+   "email": "bea.thastoux@coulfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Shovcia",
+   "email": "bram.shovcia@semvektra.example",
+   "title": "Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+     "quantity": "64",
+     "sku": "SMV-DEDIC-ENDPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "SMV-RELEV-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "SMV-INDEX-MIGRA"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+     "quantity": "64",
+     "sku": "SMV-DEDIC-ENDPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "SMV-RELEV-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

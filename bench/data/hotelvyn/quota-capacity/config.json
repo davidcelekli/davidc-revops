@@ -1,0 +1,28 @@
+{
+ "columns": {
+  "Annual Quota": "quota",
+  "Close Date": "close_date",
+  "Full Name": "rep",
+  "Hire Date": "start_date",
+  "Opportunity ID": "deal_id",
+  "Title": "role"
+ },
+ "currency": "EUR",
+ "plan_start": "2026-12-01",
+ "planned_hires": [
+  {
+   "approved": "2027-08-01",
+   "count": 2,
+   "role": "AE",
+   "segment": "SMB"
+  }
+ ],
+ "quota_quarter_split": [
+  25,
+  25,
+  25,
+  25
+ ],
+ "target": 945000.0,
+ "win_rate": 0.25
+}

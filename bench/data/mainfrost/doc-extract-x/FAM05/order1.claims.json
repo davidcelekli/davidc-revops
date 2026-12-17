@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: January 15, 2025",
+      "value": "2025-01-15"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 5,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 5% of it.",
+      "value": 5
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 5,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer: Binmi LLC",
+      "value": "Binmi LLC"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-6",
+      "page": 5,
+      "quote": "You simply pay for the extra, and the extra costs $1.40 for every thousand events.",
+      "value": "1.40"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: January 15, 2025",
+      "value": "2025-02-15"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 5% of it.",
+      "value": 6
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongpage-9",
+      "page": 6,
+      "quote": "Unused volume rollover: up to 25% of the annual commitment carries into the next Contract Year.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: January 22, 2025",
+      "value": "2025-01-15"
+    }
+  ]
+}

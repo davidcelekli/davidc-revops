@@ -1,0 +1,49 @@
+measure,basis,scope,period,customers,numerator,denominator,value,small_sample,status
+gross margin,subscription,2025-Q4,2025-10-01 to 2025-12-31,,21150.0,27500.0,0.7691,,ok
+gross margin,subscription,2026-Q1,2026-01-01 to 2026-03-31,,24465.0,31750.0,0.7706,,ok
+gross margin,subscription,2026-Q2,2026-04-01 to 2026-06-30,,26610.0,34500.0,0.7713,,ok
+gross margin,subscription,2026-Q3,2026-07-01 to 2026-09-30,,30705.0,39750.0,0.7725,,ok
+gross margin,subscription,trailing 4 quarters,2025-10-01 to 2026-09-30,,102930.0,133500.0,0.771,,ok
+gross margin,services,2025-Q4,2025-10-01 to 2025-12-31,,480.0,2400.0,0.2,,ok
+gross margin,services,2026-Q1,2026-01-01 to 2026-03-31,,480.0,2400.0,0.2,,ok
+gross margin,services,2026-Q2,2026-04-01 to 2026-06-30,,480.0,2400.0,0.2,,ok
+gross margin,services,2026-Q3,2026-07-01 to 2026-09-30,,480.0,2400.0,0.2,,ok
+gross margin,services,trailing 4 quarters,2025-10-01 to 2026-09-30,,1920.0,9600.0,0.2,,ok
+gross margin,total,2025-Q4,2025-10-01 to 2025-12-31,,21630.0,29900.0,0.7234,,ok
+gross margin,total,2026-Q1,2026-01-01 to 2026-03-31,,24945.0,34150.0,0.7305,,ok
+gross margin,total,2026-Q2,2026-04-01 to 2026-06-30,,27090.0,36900.0,0.7341,,ok
+gross margin,total,2026-Q3,2026-07-01 to 2026-09-30,,31185.0,42150.0,0.7399,,ok
+gross margin,total,trailing 4 quarters,2025-10-01 to 2026-09-30,,104850.0,143100.0,0.7327,,ok
+lifetime value,12-month cohort,2024-Q4,2024-10-01 to 2024-12-31,2,14803.42,2,7401.71,True,ok
+lifetime value net of CAC,12-month cohort,2024-Q4,2024-10-01 to 2024-12-31,2,7401.71,9750.0,-2348.29,True,ok
+LTV:CAC,12-month cohort,2024-Q4,2024-10-01 to 2024-12-31,2,7401.71,9750.0,0.76,True,ok
+lifetime value,24-month cohort,2024-Q4,2024-10-01 to 2024-12-31,2,24055.55,2,12027.78,True,ok
+lifetime value net of CAC,24-month cohort,2024-Q4,2024-10-01 to 2024-12-31,2,12027.78,9750.0,2277.78,True,ok
+LTV:CAC,24-month cohort,2024-Q4,2024-10-01 to 2024-12-31,2,12027.78,9750.0,1.23,True,ok
+lifetime value,12-month cohort,2025-Q1,2025-01-01 to 2025-03-31,2,32382.47,2,16191.24,True,ok
+lifetime value net of CAC,12-month cohort,2025-Q1,2025-01-01 to 2025-03-31,2,16191.24,9750.0,6441.24,True,ok
+LTV:CAC,12-month cohort,2025-Q1,2025-01-01 to 2025-03-31,2,16191.24,9750.0,1.66,True,ok
+lifetime value,24-month cohort,2025-Q1,2025-01-01 to 2025-03-31,2,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,12-month cohort,2025-Q2,2025-04-01 to 2025-06-30,1,8481.12,1,8481.12,True,ok
+lifetime value net of CAC,12-month cohort,2025-Q2,2025-04-01 to 2025-06-30,1,8481.12,19500.0,-11018.88,True,ok
+LTV:CAC,12-month cohort,2025-Q2,2025-04-01 to 2025-06-30,1,8481.12,19500.0,0.43,True,ok
+lifetime value,24-month cohort,2025-Q2,2025-04-01 to 2025-06-30,1,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,12-month cohort,2025-Q3,2025-07-01 to 2025-09-30,1,23130.34,1,23130.34,True,ok
+lifetime value net of CAC,12-month cohort,2025-Q3,2025-07-01 to 2025-09-30,1,23130.34,19500.0,3630.34,True,ok
+LTV:CAC,12-month cohort,2025-Q3,2025-07-01 to 2025-09-30,1,23130.34,19500.0,1.19,True,ok
+lifetime value,24-month cohort,2025-Q3,2025-07-01 to 2025-09-30,1,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,12-month cohort,2025-Q4,2025-10-01 to 2025-12-31,1,16191.24,1,16191.24,True,ok
+lifetime value net of CAC,12-month cohort,2025-Q4,2025-10-01 to 2025-12-31,1,16191.24,19500.0,-3308.76,True,ok
+LTV:CAC,12-month cohort,2025-Q4,2025-10-01 to 2025-12-31,1,16191.24,19500.0,0.83,True,ok
+lifetime value,24-month cohort,2025-Q4,2025-10-01 to 2025-12-31,1,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,12-month cohort,2026-Q1,2026-01-01 to 2026-03-31,1,,,,,not assessed: under 12 months of revenue for some of the cohort
+lifetime value,24-month cohort,2026-Q1,2026-01-01 to 2026-03-31,1,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,12-month cohort,2026-Q2,2026-04-01 to 2026-06-30,1,,,,,not assessed: under 12 months of revenue for some of the cohort
+lifetime value,24-month cohort,2026-Q2,2026-04-01 to 2026-06-30,1,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,12-month cohort,2026-Q3,2026-07-01 to 2026-09-30,1,,,,,not assessed: under 12 months of revenue for some of the cohort
+lifetime value,24-month cohort,2026-Q3,2026-07-01 to 2026-09-30,1,,,,,not assessed: under 24 months of revenue for some of the cohort
+lifetime value,lifespan = 1 / yearly customer churn,all customers,2025-12-01 to 2026-11-30,6,,,,,"not assessed: 1 of 6 customers churned, under the 5 a lifespan needs; use the measured cohorts"
+magic number,net new ARR,2025-Q4,2025-10-01 to 2025-12-31,,21000.0,19500.0,1.08,,ok
+magic number,net new ARR,2026-Q1,2026-01-01 to 2026-03-31,,15000.0,19500.0,0.77,,ok
+magic number,net new ARR,2026-Q2,2026-04-01 to 2026-06-30,,15000.0,19500.0,0.77,,ok
+magic number,net new ARR,2026-Q3,2026-07-01 to 2026-09-30,,18000.0,19500.0,0.92,,ok

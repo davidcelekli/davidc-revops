@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service End Date: 10/31/2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 5% of the fees in effect during the immediately preceding term.",
+      "value": 5
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 3,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: 10/15/2025",
+      "value": "2025-10-15"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Total Contract Value: GBP 114,200.00",
+      "value": "114200.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service End Date: 10/31/2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 5% of the fees in effect during the immediately preceding term.",
+      "value": 6
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Such part of the annual entitlement as remains unconsumed at the close of a Contract Year, not exceeding 25 percent of that entitlement, shall be added to the entitlement for the next succeeding Contract Year.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Service End Date: 17/31/2027",
+      "value": "2027-10-31"
+    }
+  ]
+}

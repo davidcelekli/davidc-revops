@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Prerktouth Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Prerktouth Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40691",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Fenn Grouskgysk",
+  "billing_email": "ap@prerktouth.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Prerktouth Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Fenn Grouskgysk",
+   "email": "fenn.grouskgysk@prerktouth.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "15",
+   "sku": "RBS-FINAN-SUITE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "RBS-MISSI-CRITI-SUPPO"
+  },
+  {
+   "quantity": "30",
+   "sku": "RBS-SUITE-USER"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

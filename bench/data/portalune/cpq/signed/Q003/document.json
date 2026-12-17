@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tyrcraft SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Elin Quegiam",
+      "email": "elin.quegiam@tyrcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Sysnaev",
+      "email": "ulla.sysnaev@portalune.example",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "032498f6123107d2f3b51df58320f9fcb1b4b83d75e5cd6465277a889b05cae1",
+    "document.html": "cc097a8fb875c3bd65d1dbff22157a1040b4bc4eae98aaf5a9f11e96b462732a",
+    "document.pdf": "ccfc8e5ef0dd38b08983dded2f4f2e10792bc7c502dccacb9bf97617ed4856e7"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "aaf6b039a2dc792fa6608d90bca5f3ccb386ab79028d14ca4a2bcb89db33376a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

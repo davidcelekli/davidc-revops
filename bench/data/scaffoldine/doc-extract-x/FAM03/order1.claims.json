@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Lanport",
+      "value": "Lanport"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Managed service retainer: NZ$8,925.00 / month, plus applicable taxes.",
+      "value": "8925.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 3,
+      "quote": "You pay for a month only once you have had it.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: 9 July 2025",
+      "value": "2025-07-09"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Customer: Lanport",
+      "value": "Lanport Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "Order Date: 9 July 2025",
+      "value": "2025-07-09"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 3,
+      "quote": "Exception to standard terms: invoices are due 97 days after invoice date.",
+      "value": "Net 90"
+    }
+  ]
+}

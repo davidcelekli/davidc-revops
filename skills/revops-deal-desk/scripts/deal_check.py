@@ -36,6 +36,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
 import revops_labels as rl  # noqa: E402
 import deal_process as dp  # noqa: E402
+import date_order as dates_rule  # noqa: E402
 
 ALIASES = {
     "deals": {
@@ -63,14 +64,20 @@ ALIASES = {
         "discount_expiry": ["discount_expiry", "discount_end_date", "promo_end_date"],
         "charge_type": ["charge_type", "billing_type", "charge_model", "recurrence", "revenue_type"],
         "unit": ["unit", "billing_unit"],
+        "currency": ["currency", "currency_code", "currency_iso_code", "currencyisocode", "deal_currency", "deal_currency_code",
+                     "amount_currency", "invoice_currency"],
     },
     "book": {
+        "currency": ["currency", "currency_code", "currency_iso_code", "currencyisocode", "deal_currency", "deal_currency_code",
+                     "amount_currency", "invoice_currency"],
         "product": ["product", "product_name", "sku"],
         "unit": ["unit", "billing_unit"],
         "list_price": ["list_price", "unit_list_price", "list", "price"],
         "charge_type": ["charge_type", "billing_type", "charge_model", "recurrence", "revenue_type"],
     },
     "invoices": {
+        "currency": ["currency", "currency_code", "currency_iso_code", "currencyisocode", "deal_currency", "deal_currency_code",
+                     "amount_currency", "invoice_currency"],
         "invoice_id": ["invoice_id", "invoice_number", "id"],
         "deal_id": ["deal_id", "opportunity_id", "quote_id", "contract_id", "subscription_id"],
         "invoice_date": ["invoice_date", "date", "issued_at"],
@@ -82,6 +89,8 @@ ALIASES = {
         "invoice_type": ["type", "invoice_type", "document_type", "doc_type", "transaction_type"],
     },
     "amendments": {
+        "currency": ["currency", "currency_code", "currency_iso_code", "currencyisocode", "deal_currency", "deal_currency_code",
+                     "amount_currency", "invoice_currency"],
         "deal_id": ["deal_id", "opportunity_id", "quote_id", "contract_id"],
         "effective_date": ["effective_date", "amendment_date", "start_date"],
         "annual_change": ["annual_change", "arr_change", "change_amount", "amount"],
@@ -331,6 +340,24 @@ def money_value(body, conv):
         return None
 
 
+def row_currency(row):
+    """The code in a row's currency column (EUR, "eur", "€"), "" when blank, None when it isn't a currency."""
+    s = str(row.get("currency") or "").strip().upper()
+    if not s or s in ("N/A", "NA", "-", "NONE"):
+        return ""
+    by_symbol = dict(CURRENCY_SYMBOLS).get(s)
+    return by_symbol or (s if re.fullmatch(r"[A-Z]{3}", s) and s not in NOT_CURRENCY else None)
+
+
+def cell_currency(row, written, text, stated=None):
+    """The currency of one amount: the one written in the cell, else the row's currency column. A bare $ or ¥ is only a
+    default (USD, JPY), so the column decides which dollar it is."""
+    col = row_currency(row) if stated is None else stated
+    bare = written in ("USD", "JPY") and not re.search(r"USD|US\$|JPY|JP¥", str(text).upper())
+    dollars = {"USD": ("AUD", "CAD", "HKD", "MXN", "NZD", "SGD"), "JPY": ("CNY",)}.get(written, ())
+    return col if col and (not written or (bare and col in dollars)) else written
+
+
 def convert_money(rows, label, cols, notes, fx=None):
     """Parse amount columns in place: the value replaces the text, its currency goes to row["_cur"][col]. The
     thousands/decimal convention is decided per column from values that read one way only, else from the file's
@@ -340,6 +367,9 @@ def convert_money(rows, label, cols, notes, fx=None):
         return {e for e in (separator_evidence(x[1]) for x in (split_money(r.get(col)) for r in rows
                                                                if r.get(col) not in (None, "")) if x) if e}
     file_ev = set().union(*[evidence(c) for c in cols]) if cols else set()
+    odd = Counter(str(r["currency"]).strip() for r in rows if row_currency(r) is None)
+    if odd:
+        notes.setdefault("currency_not_read", {})[label] = dict(sorted(odd.items()))
     for col in cols:
         ev = evidence(col) or (file_ev if len(file_ev) == 1 else set())
         conv = next(iter(ev)) if len(ev) == 1 else "mixed" if ev else None
@@ -360,9 +390,12 @@ def convert_money(rows, label, cols, notes, fx=None):
                 r[col] = None
                 continue
             r[col] = got[0] * val
-            r["_cur"][col] = got[2]
+            written = cell_currency(r, got[2], v)
+            if row_currency(r) and written != row_currency(r):
+                notes.setdefault("currency_conflicts", {})[label] = notes.get("currency_conflicts", {}).get(label, 0) + 1
+            r["_cur"][col] = written
             if fx:
-                src = got[2] or fx["base"]
+                src = written or fx["base"]
                 r[col] *= fx["rates"][src]
                 r.setdefault("_src", {})[col] = src
                 r["_cur"][col] = fx["base"]
@@ -419,8 +452,8 @@ def fx_setup(policy, tables):
         for r in rows:
             for c in cols:
                 got = split_money(r.get(c)) if r.get(c) not in (None, "") else None
-                if got and got[2]:
-                    seen.add(got[2])
+                if got and cell_currency(r, got[2], r.get(c)):
+                    seen.add(cell_currency(r, got[2], r.get(c)))
     missing = sorted(seen - set(rates))
     if missing:
         raise InputError(f"fx_rates has no rate for {', '.join(missing)}; add one, or remove fx_rates to keep each "
@@ -444,21 +477,21 @@ NUMERIC_DATE = re.compile(r"^(\d{1,2})([/.\-])(\d{1,2})\2(\d{2,4})(?:[T ,].*)?$"
 
 
 def detect_date_order(values):
-    """Day-first ("dmy") or month-first ("mdy") for a column of numeric dates, from values above 12."""
-    first_big = second_big = dots = 0
-    for v in values:
-        mm = NUMERIC_DATE.match(str(v).strip())
-        if not mm:
-            continue
-        a, sep, b = int(mm.group(1)), mm.group(2), int(mm.group(3))
-        first_big += a > 12
-        second_big += b > 12
-        dots += sep in ".-"
-    if first_big and not second_big:
-        return "dmy"
-    if second_big and not first_big:
-        return "mdy"
-    return "dmy" if dots else "mdy"
+    """Day-first ("dmy") or month-first ("mdy") for a column of numeric dates: what most of the dates that are real
+    one way only show. Impossible dates (31/02) don't vote."""
+    votes = Counter(date_vote(v) for v in values)
+    if votes["dmy"] != votes["mdy"]:
+        return "dmy" if votes["dmy"] > votes["mdy"] else "mdy"
+    return "dmy" if any(sep_class(v) == "." for v in values) else "mdy"
+
+
+def date_vote(v):
+    """"dmy" or "mdy" when a numeric date is a real date that way only, else None."""
+    mm = NUMERIC_DATE.match(str(v).strip())
+    if not mm:
+        return None
+    d, md = parse_date(v, "dmy"), parse_date(v, "mdy")
+    return None if bool(d) == bool(md) else "dmy" if d else "mdy"
 
 
 def sep_class(s):
@@ -495,8 +528,7 @@ def parse_date(v, order="mdy"):
             if isinstance(order, dict):
                 cls = "/" if mm.group(2) == "/" else "."
                 order = order.get(cls, "mdy" if cls == "/" else "dmy")
-            day, month = (a, b) if order == "dmy" else (b, a)
-            return dt.date(y, month, day)
+            return dates_rule.reading(f"{a}/{b}/{y}", "dmy" if order == "dmy" else "mdy")
         mm = re.match(r"^([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})", s)
         if mm and mm.group(1).lower() in MONTHS:
             return dt.date(int(mm.group(3)), MONTHS[mm.group(1).lower()], int(mm.group(2)))
@@ -514,50 +546,100 @@ date = parse_date
 DATE_EVIDENCE = {"deals": ["requested_at", "approved_at", "discount_expiry"]}   # read for the order only
 
 
-def file_date_order(rows, label, cols):
-    """Day-first or month-first for one file, from the numeric dates in all its date columns that can only be read
-    one way (25/03/2026). Returns (order or None, evidence column). A file showing both orders is refused: none of
-    its other dates could be trusted."""
-    seen = {"dmy": {}, "mdy": {}}
-    for col in cols:
-        for r in rows:
-            mm = NUMERIC_DATE.match(str(r.get(col) or "").strip())
-            if not mm:
-                continue
-            a, b = int(mm.group(1)), int(mm.group(3))
-            if a > 12 and b <= 12:
-                seen["dmy"].setdefault(col, r[col])
-            elif b > 12 and a <= 12:
-                seen["mdy"].setdefault(col, r[col])
-    if seen["dmy"] and seen["mdy"]:
-        def show(k):
-            return ", ".join(f"{c} ({v})" for c, v in seen[k].items())
-        raise InputError(f"{label}: dates are written both day-first ({show('dmy')}) and month-first ({show('mdy')}); "
-                         "export the dates as YYYY-MM-DD, or fix the columns that disagree")
-    for k in ("dmy", "mdy"):
-        if seen[k]:
-            col, v = next(iter(seen[k].items()))
-            return k, f"{col} {v}"
-    return None, None
+RUN = {"others": None, "checks": {}, "failures": {}}      # this run: what the files agree on, what was read, per file
+FILE_NAMES = {"deal_extra": "deals", "quote_extra": "quotes", "booking_checks": "booking checks", "quote_lines": "quote lines",
+              "approvals": "approval requests", "events": "deal events", "orders": "signed orders"}
+
+
+def start_run(a):
+    """Forget the last run; learn which day/month order the input files agree on, for a file that can't tell."""
+    files = {}
+    for key in ("deals", "invoices", "amendments", "deal_events", "quotes", "booking_checks", "approval_requests"):
+        path = getattr(a, key, None)
+        if path and os.path.isfile(path):
+            try:
+                files[key.replace("_", " ")] = rl.read_raw(path, limit=10 ** 7)[1]
+            except rl.PrepError:
+                continue                    # the check that needs the file reports it
+    RUN.update(others=dates_rule.agreed(files), checks={}, failures={})
+
+
+def date_notes(notes):
+    """The run's date checks, guesses first, written to the summary's notes: each file once."""
+    seen = {}
+    for c in [x["check"] for x in RUN["checks"].values()]:
+        seen[c["file"]] = c
+    told = dates_rule.first(seen.values())
+    if told:
+        notes["date_check"] = [{**dates_rule.public(c), "note": c["note"]} for c in told]
+    for label, x in RUN["checks"].items():
+        if x["text"] and label not in ("deal_extra", "quote_extra"):
+            notes.setdefault("date_order", {}).setdefault(FILE_NAMES.get(label, label), x["text"])
+    for key, n in RUN["failures"].items():
+        notes.setdefault("parse_failures", {}).setdefault(key, n)
+
+
+def withheld(label):
+    """Why a file's dates are not used, or None."""
+    return next((x["check"]["note"] for k, x in RUN["checks"].items()
+                 if FILE_NAMES.get(k, k) == FILE_NAMES.get(label, label) and x["check"]["withhold"]), None)
+
+
+def file_date_order(rows, label, cols, forced="auto"):
+    """Day-first or month-first for one file, from the numeric dates in all its date columns, else from the run's other
+    files, else slash dates month first and dot or dash dates day first (date_order.py). Returns (order, evidence,
+    check) and writes the few dates that follow another order as ISO. When nothing settles it and more than 5% of the
+    rows have a date with two readings, the deals file stops the run; another file's dates are not used (withheld())."""
+    check = dates_rule.check(rows, cols, FILE_NAMES.get(label, label), forced, others=RUN["others"], dotted="dmy",
+                             needed=[c for c in cols if c not in DATE_EVIDENCE.get(label, [])])
+    if check["withhold"] and check["basis"] == "undecided" and label == "deals":
+        raise InputError(check["note"])
+    if check["withhold"] and label != "deals":
+        check["note"] += f" Until then the dates of the {check['file']} file are not used, and what needs them is not assessed."
+    order = check["order"]
+    why = next((f"{c} {r[c]}" for c in cols for r in rows if date_vote(r.get(c) or "") == order), None) \
+        if check["basis"] == "majority" else None
+    way = "day first" if order == "dmy" else "month first"
+    text = {"stated": way + " (set by date_order)", "majority": way, "other files": f"{way} (as in {', '.join(check['from_files'])})",
+            "columns": "each column its own way: " + ", ".join(f"{c} {dates_rule.NAMES[o]}" for c, o in check["column_orders"].items()),
+            "undecided": "can't be decided: " + ("not used" if check["withhold"] else "dates with two readings assumed month "
+                                                 "first with /, day first with . or -"),
+            "assumed": "assumed: slash dates month first, dot or dash dates day first (no date shows the order)",
+            "none": ""}[check["basis"]]
+    old = RUN["checks"].get(label)
+    if not old or sum(old["check"][k] for k in ("day_votes", "month_votes")) <= check["day_votes"] + check["month_votes"]:
+        RUN["checks"][label] = {"check": check, "text": text}
+    if not check["withhold"] or label == "deals":
+        dates_rule.drop(rows, dates_rule.settle(rows, check))
+    return order, why, check
 
 
 def convert_file_dates(rows, label, cols, notes, forced="auto"):
-    """Decide the day/month order once for the file (or take date_order), then parse its date columns."""
-    numeric = any(NUMERIC_DATE.match(str(r.get(c) or "").strip()) for c in cols for r in rows)
-    order, why = file_date_order(rows, label, cols + DATE_EVIDENCE.get(label, []))
-    if forced in ("dmy", "mdy"):
-        order, text = forced, ("day first" if forced == "dmy" else "month first") + " (set by date_order)"
-    elif order:
-        text = "day first" if order == "dmy" else "month first"
-    else:
-        text = "assumed: slash dates month first, dot or dash dates day first (no date shows the order)"
-    if not numeric and any(r.get(c) not in (None, "") for c in cols for r in rows):
-        notes.setdefault("date_order", {})[label] = "no day/month dates (ISO or month names), nothing to decide"
-    if numeric:
-        notes.setdefault("date_order", {})[label] = text
-        if why and forced not in ("dmy", "mdy"):
+    """Decide the day/month order once for the file (or take date_order), then parse its date columns. Returns the
+    order, for a column kept as text because it carries a time."""
+    classes = [(c, k) for c in cols for k in ("/", ".") if any(sep_class(r.get(c) or "") == k for r in rows)]
+    order, why, check = file_date_order(rows, label, cols + DATE_EVIDENCE.get(label, []), forced)
+    for c, k in classes:
+        way = check["column_orders"].get(c, "dmy" if k == "." and check["basis"] in ("undecided", "assumed") else order)
+        notes.setdefault("date_orders", {})[f"{label}.{c} ({'with /' if k == '/' else 'with . or -'})"] = \
+            "undecided" if check["withhold"] else "day first" if way == "dmy" else "month first"
+    if classes:
+        notes.setdefault("date_order", {})[label] = RUN["checks"][label]["text"]
+        if why:
             notes.setdefault("date_order_evidence", {})[label] = why
+    elif any(r.get(c) not in (None, "") for c in cols for r in rows):
+        notes.setdefault("date_order", {})[label] = "no day/month dates (ISO or month names), nothing to decide"
+    if check["withhold"] and label != "deals":
+        for r in rows:
+            r.update({c: None for c in cols if NUMERIC_DATE.match(str(r.get(c) or "").strip())})
     convert_dates(rows, label, cols, notes, order)
+    if label == "deals":      # approved_at stays text (it can carry a time) but follows the file's order
+        for r in rows:
+            v = str(r.get("approved_at") or "").strip()
+            if NUMERIC_DATE.match(v):
+                d = parse_date(v, order)
+                r["approved_at"] = d.isoformat() if d else v
+    return order
 
 
 def convert_dates(rows, label, cols, notes, file_order=None):
@@ -567,8 +649,8 @@ def convert_dates(rows, label, cols, notes, file_order=None):
         vals = [r[col] for r in rows if r.get(col) not in (None, "")]
         if not vals:
             continue
-        order = {cls: file_order for cls in detect_orders(vals)} if file_order else detect_orders(vals)
-        for cls, o in order.items():
+        order = {cls: file_order for cls in "/."} if file_order else detect_orders(vals)
+        for cls, o in ({} if file_order else order).items():
             name = {"/": "with /", ".": "with . or -"}[cls]
             notes.setdefault("date_orders", {})[f"{label}.{col} ({name})"] = "day first" if o == "dmy" else "month first"
         for r in rows:
@@ -576,8 +658,10 @@ def convert_dates(rows, label, cols, notes, file_order=None):
                 continue
             d = parse_date(r[col], order)
             if d is None:
-                key = f"{label}.{col}"
-                notes.setdefault("parse_failures", {})[key] = notes["parse_failures"].get(key, 0) + 1
+                key, fails = f"{label}.{col}", notes.setdefault("parse_failures", {})
+                fails[key] = fails.get(key, 0) + 1
+                if label != "deal_extra":           # the deals file's dates are counted as deals.<column>
+                    RUN["failures"][f"{FILE_NAMES.get(label, label)}.{col}"] = fails[key]
             r[col] = d
 
 
@@ -591,11 +675,16 @@ def parse_term(v):
     return n * 12 if (mm.group(2) or "").startswith("y") else n
 
 
+NOT_WON = re.compile(r"\b(?:not|never|un|didn.?t (?:get|be))[\s_-]*won\b|closednotwon|\bunwon\b")
+
+
 def normalise_status(s):
     mine = STATUS_VALUES.get(str(s or "").strip().lower())
     if mine:
         return mine
     words = set(re.findall(r"[a-z]+", str(s or "").lower()))
+    if NOT_WON.search(str(s or "").lower()):
+        return "lost"
     if "won" in words or "closedwon" in words:
         return "won"
     if "lost" in words or "closedlost" in words:
@@ -716,10 +805,9 @@ def money_any(x, cur=None):
     return money(x, cur)
 
 
-def money(x, cur=None, currencies_in_run=False):
-    """Whole units with the currency: $ for USD, or when no file writes a currency (as before); no symbol for an
-    amount whose currency is unknown in a run that does write currencies; else the code."""
-    if cur == "USD" or (not cur and not currencies_in_run):
+def money(x, cur=None):
+    """Whole units with the currency the files state: $ for USD, else the code; a plain number when none is stated."""
+    if cur == "USD":
         return f"${x:,.0f}"
     return f"{x:,.0f}" if cur in (None, "", "unstated") else f"{cur} {x:,.0f}"
 
@@ -772,8 +860,11 @@ def load_policy(path):
 
 # ---------- deals ----------
 
-def build_deals(lines, book, policy, notes=None, has_status=True):
+def build_deals(lines, book, policy, notes=None, has_status=True, currencies=()):
+    """currencies: every currency the run's files state. With two or more, a deal that states none is "unstated": the
+    price book's currency isn't evidence for it."""
     notes = notes if notes is not None else {}
+    many = len(set(currencies)) > 1
     deals = {}
     book_price = {b["product"].strip().lower(): num(b.get("list_price")) for b in book if b.get("product")}
     book_cur = {b["product"].strip().lower(): money_of(b, "list_price")[1] for b in book if b.get("product")}
@@ -802,6 +893,7 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
         lt = nt = ot = lot = 0.0
         d["line_info"] = []
         d["currency"], d["source_currency"] = None, None
+        d["_many_currencies"] = many
         for ln in d["lines"]:
             q = num(ln.get("quantity"), 1.0)
             lp, lcur, lbad = money_of(ln, "list_price")
@@ -834,7 +926,7 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
                       "(non-catalogue) line needs a recorded approval and a product or engineering feasibility "
                       "check; if it is a price book gap, add the product")
             elif bp is not None:
-                cur = cur or bcur
+                cur = cur or (None if many else bcur)
             for bad, field in ((lbad, "list price"), (nbad, "net price")):
                 if bad:
                     issue(d, "medium", "amount_unreadable", f"{name}: {field} could not be read (see the Data check)")
@@ -1162,7 +1254,7 @@ def currency_of(items, cur=lambda x: x.get("currency")):
     """{item id: currency group}. Items with no currency written join the only stated one; with two or more
     stated currencies they form their own "unstated" group, since they can't be added to either."""
     stated = sorted({cur(x) for x in items if cur(x)})
-    return lambda x: cur(x) or (stated[0] if len(stated) == 1 else "unstated" if stated else "")
+    return lambda x: cur(x) or ("unstated" if len(stated) > 1 or x.get("_many_currencies") else stated[0] if stated else "")
 
 
 def realization(won, policy):
@@ -1391,6 +1483,39 @@ def contract_years(d, anchor, uplift, amends, fmt=money):
     return years
 
 
+def prepaid_split(ps, pe, amt, years, invs, fee, tol, as_of, snap):
+    """One invoice for several whole contract years priced differently (a ramp, an uplift, an amendment): {year: amount}.
+    A split by days would call the cheap year overbilled and the dear one underbilled although the total is right. So
+    each year gets its own price, and any difference in the total falls on the latest year begun. None (split by days)
+    unless the invoice covers whole years on its own (or with amendments prepaid to the same end) and a split by days would
+    show one year over and another under."""
+    hit = [y for y in years if ps < y["ye"] and pe > y["ys"]]
+    if len(hit) < 2 or abs((ps - hit[0]["ys"]).days) > snap or abs((pe - hit[-1]["ye"]).days) > snap:
+        return None
+    due = {y["k"]: y["exp"] + (fee if y["k"] == 0 else 0.0) for y in hit}
+    others = [x for x in invs if x[0] < pe and (x[1] or x[0] + dt.timedelta(days=1)) > ps and (x[0], x[1], x[2]) != (ps, pe, amt)]
+    if others:
+        # what an amendment added, prepaid on its own invoice to the same end: right when everything billed is everything due.
+        # This invoice then carries each year's price less the days the others put there
+        total = sum(due.values())
+        if any(not x[1] or x[0] <= ps or abs((x[1] - pe).days) > snap for x in others) \
+                or abs(amt + sum(x[2] for x in others) - total) > tol * total:
+            return None
+        for x in others:
+            for y in hit:
+                due[y["k"]] -= x[2] * overlap(x[0], x[1], y["ys"], y["ye"]) / max(1, (x[1] - x[0]).days)
+        return due
+    by_day = {y["k"]: amt * (y["ye"] - y["ys"]).days / (hit[-1]["ye"] - hit[0]["ys"]).days for y in hit}
+    off = [by_day[k] - due[k] for k in due]
+    if not (any(o > 0 for o in off) and any(o < 0 for o in off)):
+        return None
+    begun = [y["k"] for y in hit if y["ys"] <= as_of] or [hit[0]["k"]]
+    gap = amt - sum(due.values())
+    if abs(gap) > tol * sum(due.values()):
+        due[begun[-1]] += gap
+    return due
+
+
 NOT_BILLED = {"void", "voided", "failed", "draft", "uncollectible", "cancelled", "canceled", "deleted", "written_off"}
 BILLED = {"paid", "open", "sent", "issued", "posted", "due", "overdue", "past_due", "unpaid", "partially_paid",
           "pending", "finalized", "finalised", "outstanding", "settled", "closed"}
@@ -1530,7 +1655,7 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
     run_cur = sorted(run_currencies)
 
     def mo(x):
-        return money(x, dcur, bool(run_cur))
+        return money(x, dcur)
 
     def add(d, kind, label, amount, detail):
         ex.append({"deal_id": d["deal_id"], "account": d.get("account", ""), "check": kind, "label": label,
@@ -1679,6 +1804,14 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
             if all(any(abs((ps - g).days) <= snap for g in grid) for ps in starts):
                 anchor, shifted = first, True
         years = contract_years(d, anchor, uplift, amends.get(d["deal_id"], []), mo)
+        if not d["term_known"]:
+            # no term on file (evergreen or left blank): the contract runs as long as it is invoiced, so later
+            # invoices are later contract years, not a first year billed twice
+            last = max(x[1] or add_months(x[0], L) for x in invs)
+            ran = math.ceil(round(month_span(anchor, last), 2) - 0.05)
+            if ran > term:
+                term = ran
+                years = contract_years({**d, "term": ran}, anchor, uplift, amends.get(d["deal_id"], []), mo)
         end = add_months(anchor, term)
         for x in invs:
             for ys in [y["ys"] for y in years] + [end]:
@@ -1699,10 +1832,11 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
         # a credit with no period end nets on its own date; credits never count as days invoiced
         for ps, pe, amt, iid in invs + [[c[0], c[1] or c[0] + dt.timedelta(days=1), c[2], None] for c in credits]:
             days = max(1, (pe - ps).days)
+            whole = prepaid_split(ps, pe, amt, years, invs, fee_off, tol, as_of, snap) if iid is not None else None
             for y in years:
                 lo = dt.date.min if y["k"] == 0 else y["ys"]
                 hi = dt.date.max if y["k"] == len(years) - 1 else y["ye"]
-                alloc[y["k"]] += amt * overlap(ps, pe, lo, hi) / days
+                alloc[y["k"]] += whole.get(y["k"], 0.0) if whole else amt * overlap(ps, pe, lo, hi) / days
                 if iid is not None and overlap(ps, pe, y["ys"], y["ye"]):
                     spans[y["k"]].append((max(ps, y["ys"]), min(pe, y["ye"])))
         covered_spans = [merge_spans(sp) for sp in spans]   # days invoiced, counted once however many invoices
@@ -1883,8 +2017,11 @@ def run(a):
     forced = getattr(a, "date_order", None) or policy["date_order"]
     if forced not in ("dmy", "mdy", "auto"):
         raise InputError(f"date_order must be dmy, mdy or auto, not '{forced}'")
+    start_run(a)
     for label, rows in (("deals", lines), ("invoices", invoices), ("amendments", amendments)):
         convert_file_dates(rows, label, DATE_COLUMNS[label], notes, forced)
+    undated = RUN["checks"]["deals"]["check"]["columns_withheld"] if "deals" in RUN["checks"] else []
+    dcols = dcols - set(undated)           # the order set in the config doesn't fit these columns
     if a.as_of:
         as_of = parse_date(a.as_of, forced if forced != "auto" else detect_orders([a.as_of]))
         if not as_of:
@@ -1896,7 +2033,9 @@ def run(a):
         as_of = max(all_dates) if all_dates else None
 
     has_status = "status" in dcols
-    deals = build_deals(lines, book, policy, notes, has_status=has_status)
+    if not run_currencies:
+        notes["no_currency_stated"] = True
+    deals = build_deals(lines, book, policy, notes, has_status=has_status, currencies=run_currencies)
     won = [d for d in deals.values() if d["outcome"] == "won"]
     lost = [d for d in deals.values() if d["outcome"] == "lost"]
     opened = [d for d in deals.values() if d["outcome"] == "open"]
@@ -1922,6 +2061,10 @@ def run(a):
                         "contract_id, subscription_id)")
     elif as_of is None:
         recon_reason = "no dates found to set the as-of date; give one for the run"
+    elif withheld("invoices") or withheld("amendments"):
+        recon_reason = (withheld("invoices") or withheld("amendments")).rstrip(".")
+    elif set(undated) & {"close_date", "contract_start", "billing_start"}:
+        recon_reason = withheld("deals").rstrip(".")
     else:
         if a.amendments and "deal_id" not in acols:
             notes["amendments_not_used"] = "the amendments file has no deal ID column"
@@ -1967,7 +2110,7 @@ def run(a):
               "no_discount_expiry": len(having("no_expiry")) if has_expiry else None,
               "nonstandard_unapproved": len(having("nonstandard_unapproved")) if has_approver else None,
               "custom_lines": len(having("custom_line")),
-              "approved_after_close": len(having("approved_after_close")),
+              "approved_after_close": None if set(undated) & {"approved_at", "close_date"} else len(having("approved_after_close")),
               "uplift_below_standard": len(having("uplift_below_standard"))
               if policy.get("standard_uplift_pct") is not None else None}
     # totals never add two currencies: with more than one, each total is a {currency: amount} instead
@@ -2002,7 +2145,7 @@ def run(a):
     fee_by_cur = defaultdict(float)
     for d in won:
         if d.get("one_time"):
-            fee_by_cur[d.get("currency") or ""] += d["one_time"]
+            fee_by_cur[d.get("currency") or ("unstated" if len(run_currencies) > 1 else "")] += d["one_time"]
     one_time_fees = {"deals": sum(1 for d in won if d.get("one_time")),
                      "total": round(sum(fee_by_cur.values()), 2) if len(fee_by_cur) <= 1 else None,
                      "note": "one-time fees (implementation, setup) are left out of net_annual, the annual recurring value"}
@@ -2028,14 +2171,15 @@ def run(a):
                                **({"by_currency": {r["currency"]: r["realization_pct"] for r in alls}}
                                   if len(alls) > 1 else {})}}
     # optional deal-process inputs: new keys, files and report sections only when given (deal_process.py)
-    extra_keys, extra_lines = dp.run_extras(sys.modules[__name__], a, policy, deals, won, forced, a.out)
+    extra_keys, extra_lines = dp.run_extras(sys.modules[__name__], a, policy, deals, won, forced, a.out, as_of, dcols)
     summary.update(extra_keys)
+    date_notes(notes)
     with open(os.path.join(a.out, "deal_desk_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts,
-                               my_base, analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats,
-                               small, recs, a, repeats, real)
+        fh.write(plain_dates(render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes,
+                                           counts, my_base, analysis, recon_reason, exceptions, leak, timing, over,
+                                           unmatched, rstats, small, recs, a, repeats, real))
                  + ("\n".join(extra_lines) + "\n" if extra_lines else ""))
     return {"out": os.path.abspath(a.out), "won": len(won), "lost": len(lost), "open": len(opened),
             "rule_counts": counts, "reconciliation": summary["reconciliation"]}
@@ -2049,7 +2193,7 @@ def recommendations(policy, won, counts, under, exceptions, leak, analysis, smal
                      "measure": "share of deals approved at the right level", "owner": "RevOps", "effort": "M"})
     if counts["approver_unrecognised"]:
         recs.append({"when": "this week", "what": "Give every approver value a level in your approval ranks (or make the approver field a picklist of roles)",
-                     "why": f"{counts['approver_unrecognised']} deals have an approver the script can't rank, so their approval wasn't checked",
+                     "why": f"{counts['approver_unrecognised']} deals have an approver whose level isn't known, so their approval wasn't checked",
                      "measure": "deals with an unrecognised approver", "owner": "RevOps", "effort": "S"})
     late = counts.get("nonstandard_unapproved") or 0
     after = counts.get("approved_after_close") or 0
@@ -2140,6 +2284,20 @@ def pct_or_dash(v):
     return "-" if v is None else f"{v}%"
 
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts, my_base,
                   analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats, small, recs, a, repeats=None,
                   real=None):
@@ -2155,6 +2313,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L += [f"**Indicative only:** {len(won)} won deals, under the {policy['min_won_deals']} {LABEL} needed to read the "
               "discount patterns with confidence.", ""]
     L += ["## Data check", "",
+          *[f"- **Dates:** {c['note']}" for c in notes.get("date_check") or []],
           f"- Deals file: {len(lines)} rows, {len(deals)} deals"
           + (f", closed {min(dates)} to {max(dates)}" if dates else ", no readable close dates") + ".",
           f"- Expected columns missing: {', '.join(missing) or 'none'}."
@@ -2173,7 +2332,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         part = any(one_counts.get(p, {}).get("one_time", 0) < one_counts.get(p, {}).get("lines", 0)
                    for p in notes["one_time_products"])
         L.append("- Lines read as one-time (unit, charge type or product name; billed once, so reconciliation keeps them out of the "
-                 "contract years, and they are left out of net_annual, the annual recurring value; see one_time_fees): "
+                 "contract years and the annual recurring value): "
                  + ", ".join(share(p) for p in notes["one_time_products"]) + "."
                  + (" Their other lines are recurring and stay in the contract years." if part else ""))
     if notes.get("assumed_recurring"):
@@ -2204,6 +2363,14 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                  + (". With more than one, value-weighted figures and totals are given per currency, and checks that "
                     "compare deal, price book and invoice amounts in different currencies are \"not assessed: currency "
                     "mismatch\"." if len(dc) > 1 and not notes.get("fx_rates") else "."))
+    if notes.get("no_currency_stated"):
+        L.append("- The export states no currency, so amounts are plain numbers.")
+    for f, odd in (notes.get("currency_not_read") or {}).items():
+        L.append(f"- **Currencies not read** in the {f} file: " + ", ".join(f"{k} ({n} rows)" for k, n in list(odd.items())[:10])
+                 + ". Those amounts count as having no currency stated; write a three-letter code such as EUR.")
+    for f, n in (notes.get("currency_conflicts") or {}).items():
+        L.append(f"- {n} amount{'s' * (n != 1)} in the {f} file name another currency than the row's currency column; the one "
+                 "written with the amount was used. Check them.")
     if notes.get("fx_rates"):
         fx = notes["fx_rates"]
         L.append(f"- Amounts converted to {fx['report_currency']} with your exchange rates (value of one unit in "
@@ -2214,7 +2381,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     tl = ", ".join(f"{t['approver']} up to {t['max_discount']}%" for t in policy["tiers"][:-1])
     L += ["", "## Rule checks", "",
           f"Approval tiers: {tl}, {policy['tiers'][-1]['approver']} above; a discount exactly at a limit stays in "
-          f"the lower tier (\"reps up to 20%\", Larkin [research]; the same rule as revops-cpq). Bands {LABEL}, "
+          f"the lower tier (\"reps up to 20%\", Larkin [research]). Bands {LABEL}, "
           f"shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner]."
           + (f" Segments with their own tiers: {', '.join(sorted(policy['tiers_by_segment']))}."
              if policy.get("tiers_by_segment") else "")]
@@ -2234,10 +2401,11 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
           f"reason on every discount): **{counts['no_reason_code']}**",
           f"- List price more than {policy['price_tolerance_pct']}% {LABEL} off the price book, or net more than "
           f"{policy['net_math_tolerance_pct']}% {LABEL} off list x (1 - discount): **{counts['price_errors']}**",
-          f"- Non-standard terms needing review: **{counts['non_standard_terms']}**",
+          f"- Special terms needing review (free months, opt-outs and the like; payment terms and lengths are counted below): **{counts['non_standard_terms']}**",
           f"- Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and "
           f"a feasibility check: **{counts['custom_lines']}**",
-          f"- Approved after the deal closed (`approved_at` later than the close date): **{counts['approved_after_close']}**",
+          f"- Approved after the deal closed (`approved_at` later than the close date): "
+          + ("not assessed (see the note on dates)" if counts["approved_after_close"] is None else f"**{counts['approved_after_close']}**"),
           f"- A line discounted into a higher approval tier than the deal (lines of {policy['line_share_floor_pct']}% "
           f"{LABEL} or more of deal value set the level): **{counts['line_discounts']}**",
           f"- Payment terms other than {' or '.join(policy['standard_payment_terms'])} {LABEL}: **{counts['payment_terms']}**; "
@@ -2271,7 +2439,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                                                           analysis["weighted_discount_by_currency"].items()))
            + f"; median {analysis['median_discount']}%; {analysis['share_discounted']:.0%} of deals discounted."),
           "- By band: " + ", ".join(f"{b} {analysis['bands'].get(b, 0)}" for b in ("0%", "0-10%", "10-20%", "20-30%", "30%+")) + ".",
-          "- By segment: " + ", ".join(f"{s} {v}%" for s, v in sorted(analysis["by_segment"].items())) + ".",
+          "- By segment (each deal counted once, not by value): " + ", ".join(f"{s} {v}%" for s, v in sorted(analysis["by_segment"].items())) + ".",
           "- By product (weighted): " + ", ".join(f"{p} {v['weighted_discount']}% ({v['deals']} deals)"
                                                  if v["weighted_discount"] is not None else
                                                  f"{p} not assessed: currency mismatch ({v['deals']} deals)"
@@ -2428,7 +2596,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
             L.append(f"- {rstats['credits_without_invoice']} credit notes belong to deals with no invoice and were not used.")
         L.append("")
         for e in exceptions[:10]:
-            L.append(f"- {e['deal_id']} ({e['account']}): {e['check']}, {e['label']}, {money(e['amount_at_stake'], e.get('currency'), bool(rstats.get('currencies_in_run')))}. {e['detail']}.")
+            L.append(f"- {e['deal_id']} ({e['account']}): {e['check']}, {e['label']}, {money(e['amount_at_stake'], e.get('currency'))}. {e['detail']}.")
     L += ["", "## Recommendation candidates", ""]
     for r in recs:
         dec = " **(decision for you)**" if r.get("decision") else ""
@@ -2439,6 +2607,12 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
 CLOSED_WORDS = re.compile(r"\b(closed|signed|booked|cancel+ed|dead|churned|disqualified|rejected|executed|done)\b")
 RANK_WORDS = [(3, r"\b(cfo|ceo|chief|president|board)\b"), (2, r"\b(vp|vice|head|cro|svp|evp|avp|rvp|gvp)\b"),
               (1, r"\b(manager|director|lead|mgr|dir|rsd)\b")]
+
+
+# Usual words for a deal still being worked. Any other word that reads as open is put to the person in --prep.
+OPEN_WORDS = re.compile(r"(?<![a-z])(?:open|active|progress|pipeline|\bnew\b|lead|prospect|qualif|discover|demo|meeting|contact|need|scop|"
+                        r"evaluat|trial|pilot|\bpoc\b|proof|propos|quot|present|negotiat|commit|contract|legal|procure|review|"
+                        r"verbal|decision|solution|validat|best case|upside|develop|appointment|stage ?\d)", re.I)
 
 
 def prep(a):
@@ -2468,6 +2642,9 @@ def prep(a):
             if how == "open" and CLOSED_WORDS.search(v.lower()):
                 mine[v] = "lost" if re.search(r"cancel|dead|churn|disqual|reject|lost", v.lower()) else "won"
                 confirm.append(f"stage '{v}' reads as open; proposed {mine[v]}")
+            elif how == "open" and v.lower() not in STATUS_VALUES and not OPEN_WORDS.search(v):
+                confirm.append(f"stage '{v}' ({n} lines) is not a word this check knows and is read as open, so those deals are not "
+                               "checked against the policy: is it open, won or lost? (stage_values)")
         if mine or STATUS_VALUES:
             proposal["stage_values"] = {**{k: v for k, v in STATUS_VALUES.items()}, **mine}
         sections.append(("Stages", ["Only won deals are checked against the policy; lost and open deals are counted.",
@@ -2525,6 +2702,9 @@ def main(argv=None):
                     "security review and redlines")
     ap.add_argument("--quotes", help="CSV/XLSX quote history: quote_id, deal_id, stage, created, discount_pct, "
                     "quote_total, currency, primary")
+    ap.add_argument("--quote-lines", help="CSV/XLSX with quote_id, product, quantity, net_price (optional approved_free)")
+    ap.add_argument("--booking-checks", help="CSV/XLSX log of order management's checks of won deals: deal_id, "
+                    "submitted_at, result, reason, corrected_fields")
     ap.add_argument("--orders", help="signed order totals: deal_id, order_total, currency (revops-contract-extract "
                     "order_row.ts writes this file)")
     ap.add_argument("--approval-requests", help="CSV/XLSX with request_id, deal_id, level, requested_at, decided_at")

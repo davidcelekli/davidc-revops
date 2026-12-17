@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q01": {
+   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CPQ-Q07": {
+   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "product-launched-before-quoting-ready"
+   ]
+  },
+  "CPQ-Q09": {
+   "answer": "We don't know. Billing finds them one by one and changes the invoice by hand.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quote-order-mismatch"
+   ]
+  },
+  "CSM-Q03": {
+   "answer": "When the renewal comes up. There is no date of last contact anywhere.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "contact-only-at-renewal"
+   ]
+  },
+  "DDK-Q01": {
+   "answer": "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q01": {
+   "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "FCS-Q04": {
+   "answer": "Two managers are always 30% high. We take it off in our heads.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "FIN-Q01": {
+   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "conflicting-metric-definitions"
+   ]
+  },
+  "HND-Q09": {
+   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q11": {
+   "answer": "Somewhere in three tools. The person who built it left, and nobody dares touch it.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "opaque-routing-rules"
+   ]
+  },
+  "PIP-Q01": {
+   "answer": "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q01": {
+   "answer": "120 days, or 180 for anything marked at risk. One started at two weeks last quarter: the customer had signed a 60-day pilot.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q11": {
+   "answer": "We put the commitment in the month it was signed, like any booking, and call that the revenue.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "usage-forecast-as-bookings"
+   ]
+  },
+  "RTD-Q01": {
+   "answer": "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RTD-Q07": {
+   "answer": "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SAL-Q04": {
+   "answer": "A third of open deals have a close date in the past. We tidy up at quarter end.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-pipeline"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "Straight in production on a Friday. We found out on Monday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untested-automation-changes"
+   ]
+  }
+ },
+ "maturity": {
+  "cpq-quoting": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

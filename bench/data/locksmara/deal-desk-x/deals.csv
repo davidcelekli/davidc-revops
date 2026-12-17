@@ -1,0 +1,9 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Zuxford Ltd,Gale Wopria,Enterprise,won,2024-01-09,Building access plan FAM01r,770,480,480,0.00%,36,net 30,2024-02-01,2024-02-01,ramp;swap_rights;termination_for_convenience,Manager,,2024-01-07,DKK
+FAM02-order1,Tirpron,Dace Prathshurn,Enterprise,won,2024-03-09,Building access plan FAM021,85,1440,1008,30.00%,36,net 120,2024-04-01,2024-04-01,exclusivity;ramp;swap_rights,,competitive,,EUR
+FAM02-order2,Tirpron,Tamsin Drissym,Enterprise,won,2025-03-26,Building access plan FAM022,370,960,672,30.00%,24,net 45,2025-04-01,2025-04-01,swap_rights,Manager,competitive,2025-03-24,EUR
+FAM03-order1,Leido AG,Noor Riaste,Enterprise,won,2025-07-23,Building access plan FAM031,180,9600,7680,20.00%,24,net 30,2025-08-01,2025-08-01,liquidated_damages;swap_rights,Manager,competitive,2025-07-21,SEK
+FAM04-order,Jossfield,Cora Brilji,Enterprise,won,2023-12-09,Building access plan FAM04r,350,4800,3600,25.00%,36,net 30,2024-01-01,2024-01-01,opt_out;roadmap;swap_rights,,competitive,,SEK
+FAM05-order1,Drego,Nell Dussdriar,Enterprise,won,2025-02-20,Building access plan FAM051,530,480,408,15.00%,24,net 45,2025-03-01,2025-03-01,liquidated_damages;ramp,VP Sales,competitive,2025-02-18,EUR
+FAM05-order2,Drego,Nell Voutrerk,Enterprise,won,2026-02-23,Retired key fob FAM052,225,480,480,0.00%,12,net 45,2026-03-01,2026-03-01,,,,,EUR
+CONTROL-1,Control account,Gale Wopria,Enterprise,won,2026-06-26,Building access plan FAM01r,770,480,480,0%,12,net 30,2026-07-01,2026-07-01,,,,,DKK

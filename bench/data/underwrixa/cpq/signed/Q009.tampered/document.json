@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cianline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Faro Surei",
+      "email": "faro.surei@cianline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Breinriss",
+      "email": "nyla.breinriss@underwrixa.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bb1e95ef7078c3f4534cae0ade809a9a1fc12e6ec67a336de5ac404404c87e04",
+    "document.html": "dbb970e337cd5d3c52d5da2721b4e876c86ed9db41171ca1123ddee46bb2b315",
+    "document.pdf": "2c73fd653841dcbe674c8ad578848d73ad83774360f6fc353689149053de9d9c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c5194a5bfda80ad487ef54e9dfe5188d55f699d717c0910eb4578b0713f2c842",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

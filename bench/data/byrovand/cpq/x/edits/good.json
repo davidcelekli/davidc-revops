@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "108000",
+    "billing": "recurring",
+    "currency": "SEK"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "BYR-ARCHI-DAY",
+   "currency": "SEK",
+   "set": {
+    "list_price": "30780"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price SEK",
+   "set": {
+    "config": {
+     "currency": "SEK",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "30780"
+      },
+      {
+       "from": "20",
+       "unit_price": "27702"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

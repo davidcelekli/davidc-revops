@@ -1,0 +1,20 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": "billing",
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "audio_hours": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 15
+  },
+  "word_error_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

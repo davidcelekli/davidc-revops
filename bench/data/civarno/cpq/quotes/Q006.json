@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "33 Example Road",
+    "billing_contact": "Lene Giltbreilt",
+    "billing_email": "ap@hivgate.example",
+    "company_number": "CN-65033",
+    "name": "Hivgate",
+    "phone": "555-0184",
+    "po_number": "PO-5342",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-655648"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "CVR-COUNT-EDITI"
+    },
+    {
+      "quantity": "10",
+      "sku": "CVR-INSPE-LICEN"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Hivgate",
+  "signatories": [
+    {
+      "email": "lene.giltbreilt@hivgate.example",
+      "name": "Lene Giltbreilt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "kit.daervei@civarno.example",
+      "name": "Kit Daervei",
+      "role": "provider",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hivgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIVA-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Civarno Inc.",
+    "seller_name": "Civarno",
+    "use_case": "Operations for Hivgate"
+  }
+}

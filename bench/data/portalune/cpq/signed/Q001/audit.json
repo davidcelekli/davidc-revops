@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PORT-Q001",
+      "quote_sha256": "fd712b0fcccab8ad27399bb2bcdb24c55049378eaf53b530d7774bc0e51e98ec",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ilse Waeheilt",
+          "email": "ilse.waeheilt@tegrourn.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Alder Tyzorn",
+          "email": "alder.tyzorn@portalune.example"
+        }
+      ],
+      "document_sha256": "7c1b24f3536b1a95809456ca6e81f8fd352e4c5c734212105020895e0ce906d7",
+      "manifest_sha256": "cf64e05cd83fe291f80930cebc15683b3657318b852bffe7576530c527020d7e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "374e927f6cab2e0051b9b967e6e24a3fae219aa472c6ed06a15d717ab4c1cbf0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ilse Waeheilt",
+      "email": "ilse.waeheilt@tegrourn.example",
+      "signature_text": "Ilse Waeheilt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7c1b24f3536b1a95809456ca6e81f8fd352e4c5c734212105020895e0ce906d7",
+      "manifest_sha256": "cf64e05cd83fe291f80930cebc15683b3657318b852bffe7576530c527020d7e",
+      "prev_hash": "374e927f6cab2e0051b9b967e6e24a3fae219aa472c6ed06a15d717ab4c1cbf0",
+      "hash": "cb29836b16986450acd0e1408d8e06ae93ec01f19f5fe20496acfd0d709f0409"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Alder Tyzorn",
+      "email": "alder.tyzorn@portalune.example",
+      "signature_text": "Alder Tyzorn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c1b24f3536b1a95809456ca6e81f8fd352e4c5c734212105020895e0ce906d7",
+      "manifest_sha256": "cf64e05cd83fe291f80930cebc15683b3657318b852bffe7576530c527020d7e",
+      "prev_hash": "cb29836b16986450acd0e1408d8e06ae93ec01f19f5fe20496acfd0d709f0409",
+      "hash": "7afdd4ab96100dbaa292d0061780946d352f6b1c5be2a2d28ca18b5556c33bb7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c1b24f3536b1a95809456ca6e81f8fd352e4c5c734212105020895e0ce906d7",
+      "manifest_sha256": "cf64e05cd83fe291f80930cebc15683b3657318b852bffe7576530c527020d7e",
+      "prev_hash": "7afdd4ab96100dbaa292d0061780946d352f6b1c5be2a2d28ca18b5556c33bb7",
+      "hash": "53d1b76f7d7032a2a8eac688cf8eb419c3e53fe3cc83530e04c93b5d5419a195"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "da362bb61d580643787340983648166c166d2b3d9d7405baeb9c2bcd96dc7cf9",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c1b24f3536b1a95809456ca6e81f8fd352e4c5c734212105020895e0ce906d7",
+      "manifest_sha256": "cf64e05cd83fe291f80930cebc15683b3657318b852bffe7576530c527020d7e",
+      "prev_hash": "53d1b76f7d7032a2a8eac688cf8eb419c3e53fe3cc83530e04c93b5d5419a195",
+      "hash": "d263ecfc615815eef85c17d439bcd4da200ebf015972df395111b11b2d5b7d0e"
+    }
+  ]
+}

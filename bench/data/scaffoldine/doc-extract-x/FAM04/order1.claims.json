@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 December 2024 and remains in force for a period of 36 months, expiring at the end of the day on 30 November 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The notice by which a party declines to renew is measured in working days and not in calendar days: 45 of them must lie between receipt of the notice and the end of the running term, or the notice does not prevent the renewal.",
+      "value": "45 business days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 December 2024 and remains in force for a period of 36 months, expiring at the end of the day on 30 November 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 36
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Theivale",
+      "value": "Theivale"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 December 2024 and remains in force for a period of 36 months, expiring at the end of the day on 30 November 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2024-12-01"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 December 2024 and remains in force for a period of 36 months, expiring at the end of the day on 30 November 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-12-30"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The notice by which a party declines to renew is measured in working days and not in calendar days: 45 of them must lie between receipt of the notice and the end of the running term, or the notice does not prevent the renewal.",
+      "value": "60 business days"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "This Order Form takes effect on 8 December 2024 and remains in force for a period of 36 months, expiring at the end of the day on 30 November 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-11-30"
+    }
+  ]
+}

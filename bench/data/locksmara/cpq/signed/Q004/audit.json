@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LOCK-Q004",
+      "quote_sha256": "6f1714d986e9c76eeb06093f6c932ceca7e8e2ebabb544334a33e59506e60765",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Brystousk",
+          "email": "milo.brystousk@joussgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Siteix",
+          "email": "dov.siteix@locksmara.example"
+        }
+      ],
+      "document_sha256": "0a23ee5b07b088495b29c24e6f2723e79715ff27c4e7725fd39279eba31f3b03",
+      "manifest_sha256": "c18e4a9b133fed94fa74df9b711c23f69485746ea50102be1c778118d864e004",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "83301b2367de199313b80262d301a99d16f299479a906e9277cdbf27d7716f23"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Brystousk",
+      "email": "milo.brystousk@joussgate.example",
+      "signature_text": "Milo Brystousk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0a23ee5b07b088495b29c24e6f2723e79715ff27c4e7725fd39279eba31f3b03",
+      "manifest_sha256": "c18e4a9b133fed94fa74df9b711c23f69485746ea50102be1c778118d864e004",
+      "prev_hash": "83301b2367de199313b80262d301a99d16f299479a906e9277cdbf27d7716f23",
+      "hash": "ccc93ad68ff548bd890385852a3d211bc1e161900a0b129ad505847917313206"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Siteix",
+      "email": "dov.siteix@locksmara.example",
+      "signature_text": "Dov Siteix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0a23ee5b07b088495b29c24e6f2723e79715ff27c4e7725fd39279eba31f3b03",
+      "manifest_sha256": "c18e4a9b133fed94fa74df9b711c23f69485746ea50102be1c778118d864e004",
+      "prev_hash": "ccc93ad68ff548bd890385852a3d211bc1e161900a0b129ad505847917313206",
+      "hash": "bb7c47fe9d1853876fe8bc15bf029dc4f4a3594dd972796e546ea73f5ab89485"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0a23ee5b07b088495b29c24e6f2723e79715ff27c4e7725fd39279eba31f3b03",
+      "manifest_sha256": "c18e4a9b133fed94fa74df9b711c23f69485746ea50102be1c778118d864e004",
+      "prev_hash": "bb7c47fe9d1853876fe8bc15bf029dc4f4a3594dd972796e546ea73f5ab89485",
+      "hash": "dc8f6a880869e4c79c90a6d3fbcbc0f1010ebfad7b427745cf48520f38eb254e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1033ebd269f798fa18f93d57f3d9defd045878c73526dc1a1c2208ef7d5c9e14",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0a23ee5b07b088495b29c24e6f2723e79715ff27c4e7725fd39279eba31f3b03",
+      "manifest_sha256": "c18e4a9b133fed94fa74df9b711c23f69485746ea50102be1c778118d864e004",
+      "prev_hash": "dc8f6a880869e4c79c90a6d3fbcbc0f1010ebfad7b427745cf48520f38eb254e",
+      "hash": "ffe6a88d90d71584b7b1ade4e743c034e3b00bfaa095d5abda3e59bbbb94b748"
+    }
+  ]
+}

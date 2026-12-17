@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TEND-Q009",
+      "quote_sha256": "7638c903c72d98d8ebb56b152ff92506c4b7a15292c6bbe836f67bfcc8f49396",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Daeboth",
+          "email": "sian.daeboth@wouloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zuri Triavcém",
+          "email": "zuri.triavcem@tenderlox.example"
+        }
+      ],
+      "document_sha256": "9afd4a0cb9f022c15dd4ebe3b0ca6cef2fc81739522244491b3a7fff9ac50b51",
+      "manifest_sha256": "b9d87030704e7be11e6615cb78b858829c654a3d103faa1e8340d86c217fbcc6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8d1e18de6f146a0470841d76683efb0cfe543eb4c4dc0ec8ca9cb813ebae7dd1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Daeboth",
+      "email": "sian.daeboth@wouloft.example",
+      "signature_text": "Sian Daeboth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9afd4a0cb9f022c15dd4ebe3b0ca6cef2fc81739522244491b3a7fff9ac50b51",
+      "manifest_sha256": "b9d87030704e7be11e6615cb78b858829c654a3d103faa1e8340d86c217fbcc6",
+      "prev_hash": "8d1e18de6f146a0470841d76683efb0cfe543eb4c4dc0ec8ca9cb813ebae7dd1",
+      "hash": "d07398e8552b080787380f080b9ebdfd4ecbdafd2bbc824988197d3e0462936e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zuri Triavcém",
+      "email": "zuri.triavcem@tenderlox.example",
+      "signature_text": "Zuri Triavcém",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9afd4a0cb9f022c15dd4ebe3b0ca6cef2fc81739522244491b3a7fff9ac50b51",
+      "manifest_sha256": "b9d87030704e7be11e6615cb78b858829c654a3d103faa1e8340d86c217fbcc6",
+      "prev_hash": "d07398e8552b080787380f080b9ebdfd4ecbdafd2bbc824988197d3e0462936e",
+      "hash": "5c22fdc4979343aa5d4078eee6b2c87b1c502f6e43669e5045a0a1661ee37359"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9afd4a0cb9f022c15dd4ebe3b0ca6cef2fc81739522244491b3a7fff9ac50b51",
+      "manifest_sha256": "b9d87030704e7be11e6615cb78b858829c654a3d103faa1e8340d86c217fbcc6",
+      "prev_hash": "5c22fdc4979343aa5d4078eee6b2c87b1c502f6e43669e5045a0a1661ee37359",
+      "hash": "f103ac97f3869530ebf34dfcf126aef4efb677b5cb72bee66ba6a8e4ddc7491a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "eb9a94a53e7519a382c3095255c79580b45901a511c40230a03fa13f88e0feb3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9afd4a0cb9f022c15dd4ebe3b0ca6cef2fc81739522244491b3a7fff9ac50b51",
+      "manifest_sha256": "b9d87030704e7be11e6615cb78b858829c654a3d103faa1e8340d86c217fbcc6",
+      "prev_hash": "f103ac97f3869530ebf34dfcf126aef4efb677b5cb72bee66ba6a8e4ddc7491a",
+      "hash": "98cc5d1b4e21393f7227bce36b0360be13af405b2cad819ed7158c932e504b10"
+    }
+  ]
+}

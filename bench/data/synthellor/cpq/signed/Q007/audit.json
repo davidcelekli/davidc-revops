@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SYNT-Q007",
+      "quote_sha256": "6a4affc4c437c6fa299e382b57251c83730b9b67622b25772d4af82103c63743",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Juno Shaevgrind",
+          "email": "juno.shaevgrind@draextrurn.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gale Treiga",
+          "email": "gale.treiga@synthellor.example"
+        }
+      ],
+      "document_sha256": "fcc68a618e1cdbc2c9c69d9bad947a3ef7501384b4a427ff14331094307d8b3e",
+      "manifest_sha256": "55a611ab27270c8a1388801e2e422f94d49fbf0c83e4a549dd7bc8b5dc202b7a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8f2684cfe20f238f92074b492a15aba5eae767bca4fdd085d103d450b1274878"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Juno Shaevgrind",
+      "email": "juno.shaevgrind@draextrurn.example",
+      "signature_text": "Juno Shaevgrind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fcc68a618e1cdbc2c9c69d9bad947a3ef7501384b4a427ff14331094307d8b3e",
+      "manifest_sha256": "55a611ab27270c8a1388801e2e422f94d49fbf0c83e4a549dd7bc8b5dc202b7a",
+      "prev_hash": "8f2684cfe20f238f92074b492a15aba5eae767bca4fdd085d103d450b1274878",
+      "hash": "c18b80ee247b27b69c1effe16fa031ec7afa4d87423f6e0cae28893b2c839c4e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gale Treiga",
+      "email": "gale.treiga@synthellor.example",
+      "signature_text": "Gale Treiga",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fcc68a618e1cdbc2c9c69d9bad947a3ef7501384b4a427ff14331094307d8b3e",
+      "manifest_sha256": "55a611ab27270c8a1388801e2e422f94d49fbf0c83e4a549dd7bc8b5dc202b7a",
+      "prev_hash": "c18b80ee247b27b69c1effe16fa031ec7afa4d87423f6e0cae28893b2c839c4e",
+      "hash": "3258fe071c77a9475da0c9ce970122d54f5336d357ce340ed26df4bce8225a6d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fcc68a618e1cdbc2c9c69d9bad947a3ef7501384b4a427ff14331094307d8b3e",
+      "manifest_sha256": "55a611ab27270c8a1388801e2e422f94d49fbf0c83e4a549dd7bc8b5dc202b7a",
+      "prev_hash": "3258fe071c77a9475da0c9ce970122d54f5336d357ce340ed26df4bce8225a6d",
+      "hash": "5ae7a05766dbbeb726fd41a2b940534b1450e93003a697aaa57aad690ccd7082"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "868e8926fc881bd0837709a08fb82c68b4612b59b0014dffe6dd9e3b1daa1fc5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fcc68a618e1cdbc2c9c69d9bad947a3ef7501384b4a427ff14331094307d8b3e",
+      "manifest_sha256": "55a611ab27270c8a1388801e2e422f94d49fbf0c83e4a549dd7bc8b5dc202b7a",
+      "prev_hash": "5ae7a05766dbbeb726fd41a2b940534b1450e93003a697aaa57aad690ccd7082",
+      "hash": "63e6a10a4212175830774bf818b704633dc4a669338cded4006c72303db4abdc"
+    }
+  ]
+}

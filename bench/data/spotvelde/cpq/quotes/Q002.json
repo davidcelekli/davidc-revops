@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "20 Example Road",
+    "billing_contact": "Amos Lultbriam",
+    "billing_email": "ap@grothbilt.example",
+    "company_number": "CN-55782",
+    "name": "Grothbilt Pty Ltd",
+    "phone": "555-0136",
+    "po_number": "PO-7961",
+    "registered_address": "73 Example Road",
+    "tax_id": "EX-TAX-318411"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "21",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Grothbilt Pty Ltd",
+  "signatories": [
+    {
+      "email": "amos.lultbriam@grothbilt.example",
+      "name": "Amos Lultbriam",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.piasshas@spotvelde.example",
+      "name": "Bram Piasshas",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Grothbilt Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Compliance for Grothbilt Pty Ltd"
+  }
+}

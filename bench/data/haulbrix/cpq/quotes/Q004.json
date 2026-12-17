@@ -1,0 +1,59 @@
+{
+  "currency": "MXN",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Yuki Prirkwou",
+    "billing_email": "ap@priloft.example",
+    "company_number": "CN-77342",
+    "name": "Priloft",
+    "phone": "555-0149",
+    "po_number": "PO-4712",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-272120"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+      "quantity": "59",
+      "sku": "HLB-PALLE-SLOT"
+    }
+  ],
+  "name": "Order form: Priloft",
+  "signatories": [
+    {
+      "email": "yuki.prirkwou@priloft.example",
+      "name": "Yuki Prirkwou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.stesskiar@haulbrix.example",
+      "name": "Ivo Stesskiar",
+      "role": "provider",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "MX",
+    "entities_covered": "Priloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HAUL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, MX",
+    "seller_legal_name": "Haulbrix Inc.",
+    "seller_name": "Haulbrix",
+    "use_case": "Analytics for Priloft"
+  }
+}

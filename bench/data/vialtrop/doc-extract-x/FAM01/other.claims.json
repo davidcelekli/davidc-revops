@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/09/2025",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Invoices fall due for payment upon expiry of 75 days, the period beginning on the date of the invoice.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Shouthridge GmbH",
+      "value": "Shouthridge GmbH"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/09/2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Invoices fall due for payment upon expiry of 75 days, the period beginning on the date of the invoice.",
+      "value": "Net 90"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: 08/09/2025",
+      "value": "2025-09-01"
+    }
+  ]
+}

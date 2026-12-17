@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Billing Frequency: Semi-annually in advance",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at KRW 918,000,000.",
+      "value": "918000000"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer shall pay Vendor a subscription fee of KRW 408,000,000 for each Contract Year of the Term.",
+      "value": "408000000"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Stawell LLC",
+      "value": "Stawell LLC"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Service End Date: 31/03/2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Billing Frequency: Semi-annually in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at KRW 918,000,000.",
+      "value": "1009800000"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at KRW 925,000,000.",
+      "value": "918000000"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

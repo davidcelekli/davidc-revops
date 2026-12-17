@@ -119,6 +119,7 @@
       "deals": "no day/month dates (ISO or month names), nothing to decide",
       "invoices": "no day/month dates (ISO or month names), nothing to decide"
     },
+    "no_currency_stated": true,
     "one_time_products": [],
     "assumed_recurring": [],
     "discount_as_fraction": false,
@@ -471,7 +472,7 @@
     {
       "when": "this week",
       "what": "Finance to review the reconciliation exceptions, largest first",
-      "why": "$468,270 of possible leakage across 9 exceptions",
+      "why": "468,270 of possible leakage across 9 exceptions",
       "measure": "amount confirmed and invoiced; exceptions closed",
       "owner": "finance",
       "effort": "M",
@@ -612,5 +613,203 @@
       "2026-Q3": 85.8,
       "2026-Q4": 69.9
     }
+  },
+  "non_standard_share": {
+    "period": {
+      "from": null,
+      "to": null,
+      "as_of": "2026-11-30"
+    },
+    "all": {
+      "k": 100,
+      "share": 0.9091,
+      "n": 110,
+      "ci_low": 0.841,
+      "ci_high": 0.95,
+      "small_sample": false,
+      "value": {
+        "unstated": {
+          "non_standard": 9891124.24,
+          "won": 10994180.24,
+          "share": 0.8997
+        }
+      },
+      "approval_completeness": {
+        "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+      }
+    },
+    "redlined_not_read": {},
+    "by_quarter": {
+      "2025-Q1": {
+        "k": 17,
+        "share": 1.0,
+        "n": 17,
+        "ci_low": 0.816,
+        "ci_high": 1.0,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 1644711.2,
+            "won": 1644711.2,
+            "share": 1.0
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2025-Q2": {
+        "k": 19,
+        "share": 0.95,
+        "n": 20,
+        "ci_low": 0.764,
+        "ci_high": 0.991,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 1652259.04,
+            "won": 1715859.04,
+            "share": 0.9629
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2025-Q3": {
+        "k": 15,
+        "share": 0.8333,
+        "n": 18,
+        "ci_low": 0.608,
+        "ci_high": 0.942,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 1817060.8,
+            "won": 2231460.8,
+            "share": 0.8143
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2025-Q4": {
+        "k": 10,
+        "share": 0.9091,
+        "n": 11,
+        "ci_low": 0.623,
+        "ci_high": 0.984,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 819699.92,
+            "won": 939699.92,
+            "share": 0.8723
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2026-Q1": {
+        "k": 16,
+        "share": 0.9412,
+        "n": 17,
+        "ci_low": 0.73,
+        "ci_high": 0.99,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 1774290.9,
+            "won": 1943706.9,
+            "share": 0.9128
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2026-Q2": {
+        "k": 12,
+        "share": 0.9231,
+        "n": 13,
+        "ci_low": 0.667,
+        "ci_high": 0.986,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 1094595.5,
+            "won": 1192875.5,
+            "share": 0.9176
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2026-Q3": {
+        "k": 10,
+        "share": 0.7692,
+        "n": 13,
+        "ci_low": 0.497,
+        "ci_high": 0.918,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 941933.6,
+            "won": 1179293.6,
+            "share": 0.7987
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      },
+      "2026-Q4": {
+        "k": 1,
+        "share": 1.0,
+        "n": 1,
+        "ci_low": 0.207,
+        "ci_high": 1.0,
+        "small_sample": true,
+        "value": {
+          "unstated": {
+            "non_standard": 146573.28,
+            "won": 146573.28,
+            "share": 1.0
+          }
+        },
+        "approval_completeness": {
+          "not_assessed": "needs each deal's approver and approval date, or the approval requests log"
+        }
+      }
+    },
+    "by_type": {
+      "discount_above_band": 77,
+      "payment_terms": 44,
+      "billing_frequency": null,
+      "term_length_or_ramp": 13,
+      "renewal_or_uplift": 0,
+      "redlines": 0,
+      "custom_product": 0,
+      "roadmap_dependency": 0,
+      "other_term": 32
+    },
+    "types_not_assessed": {
+      "billing_frequency": "needs each deal's billing frequency and the list of approved ones"
+    },
+    "auto_renewed_left_out": [],
+    "auto_renewals": "can't be told apart in this export, so any are still in the base",
+    "value_basis": "net contract value of the deal's lines: one year of recurring value plus one-time fees"
+  },
+  "quote_turnaround": {
+    "not_assessed": "needs --quotes"
+  },
+  "quote_data_integrity": {
+    "not_assessed": "needs --quotes"
+  },
+  "booking_accuracy": {
+    "not_assessed": "needs --booking-checks, order management's log of booking checks"
   }
 }

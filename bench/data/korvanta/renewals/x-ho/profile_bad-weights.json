@@ -1,0 +1,17 @@
+{
+ "motion": "sales-led",
+ "segment": "smb",
+ "signals": {
+  "credit_line_used": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "season_order_vs_plan": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  }
+ },
+ "weights": "best"
+}

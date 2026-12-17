@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service Start Date: August 1, 2026",
+      "value": "2026-08-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 3,
+      "quote": "$1,098,240.00 is the charge.",
+      "value": "1098240.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: July 23, 2026",
+      "value": "2026-07-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Vendor shall invoice Customer annually in advance, with the first invoice issued on the Start Date and each subsequent invoice issued on the anniversary of that date.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Invoices fall due for payment upon expiry of 30 days, the period beginning on the date of the invoice.",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Total Contract Value: $1,098,240.00",
+      "value": "1098240.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service Start Date: August 1, 2026",
+      "value": "2026-09-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "$1,098,240.00 is the charge.",
+      "value": "1208064.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Client: Nesvale",
+      "value": "Nesvale"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Service Start Date: August 8, 2026",
+      "value": "2026-08-01"
+    }
+  ]
+}

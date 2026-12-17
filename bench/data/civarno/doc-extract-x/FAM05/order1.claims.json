@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "You will have access from January 1, 2025.",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Charges shall accrue from day to day and shall be invoiced monthly in arrear, each invoice relating to the calendar month last ended.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is December 31, 2026, which makes 24 months in all.",
+      "value": 24
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Client: Thimere LLC",
+      "value": "Thimere LLC"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "You will have access from January 1, 2025.",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Charges shall accrue from day to day and shall be invoiced monthly in arrear, each invoice relating to the calendar month last ended.",
+      "value": "m in o"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "You will have access from January 8, 2025.",
+      "value": "2025-01-01"
+    }
+  ]
+}

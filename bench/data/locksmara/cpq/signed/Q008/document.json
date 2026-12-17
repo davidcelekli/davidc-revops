@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Prerford BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ines Dreirkhae",
+      "email": "ines.dreirkhae@prerford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Brilji",
+      "email": "cora.brilji@locksmara.example",
+      "title": "Property Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c963f1e496b28be171e1d6220e27a911a0370e33420ee2519d45cdcbb41355b2",
+    "document.html": "3f23207e20eaeb850a206a279179a59024c4dae98639449fec6caef29c02073f",
+    "document.pdf": "e2fdec7169d9a442d99b1618631e2a0bc2d961396b8fea36cd8879eb32c26396"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "2702e227441951744d9478c783767caf6cbf1ae40f046e89df1a60266df61c15",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

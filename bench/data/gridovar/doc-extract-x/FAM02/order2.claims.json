@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 2,110,080,000",
+      "value": "2110080000"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The annual fees shall increase by 7% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 7
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 90 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription End Date: 28/02/2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer: Biapev",
+      "value": "Biapev"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 2,110,080,000",
+      "value": "2321088000"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The annual fees shall increase by 7% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 8
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 9,110,080,000",
+      "value": "2110080000"
+    }
+  ]
+}

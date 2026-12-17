@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CREW-Q003",
+      "quote_sha256": "a8d1eed66469e17df63c8f932965031a61b6613068ab2f3de7ac14366de1651f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ivo Shynddae",
+          "email": "ivo.shynddae@shypoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vero Rurza",
+          "email": "vero.rurza@crewmundo.example"
+        }
+      ],
+      "document_sha256": "8759927f49be40bd0276bcb6c91dddf30f1bcf6b77fbe95df15dcb781721f0b0",
+      "manifest_sha256": "04b509672655f091ec76585c65445044d89b13442a93f5af52a8012508c13c6e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3bfc5000b2ad2f79c4071ef99675208d4bc9deb8bc4f9880161bc54b16f43813"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ivo Shynddae",
+      "email": "ivo.shynddae@shypoint.example",
+      "signature_text": "Ivo Shynddae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8759927f49be40bd0276bcb6c91dddf30f1bcf6b77fbe95df15dcb781721f0b0",
+      "manifest_sha256": "04b509672655f091ec76585c65445044d89b13442a93f5af52a8012508c13c6e",
+      "prev_hash": "3bfc5000b2ad2f79c4071ef99675208d4bc9deb8bc4f9880161bc54b16f43813",
+      "hash": "8eb1898bc3405909541d3fa63e3666d9dd30b2c1b795454633a833a0797b1b62"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vero Rurza",
+      "email": "vero.rurza@crewmundo.example",
+      "signature_text": "Vero Rurza",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8759927f49be40bd0276bcb6c91dddf30f1bcf6b77fbe95df15dcb781721f0b0",
+      "manifest_sha256": "04b509672655f091ec76585c65445044d89b13442a93f5af52a8012508c13c6e",
+      "prev_hash": "8eb1898bc3405909541d3fa63e3666d9dd30b2c1b795454633a833a0797b1b62",
+      "hash": "8b1dc1ae64d4c5665f882c9057f8d73f9cb0aa720e9794c115685431cabbc09d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8759927f49be40bd0276bcb6c91dddf30f1bcf6b77fbe95df15dcb781721f0b0",
+      "manifest_sha256": "04b509672655f091ec76585c65445044d89b13442a93f5af52a8012508c13c6e",
+      "prev_hash": "8b1dc1ae64d4c5665f882c9057f8d73f9cb0aa720e9794c115685431cabbc09d",
+      "hash": "8e7b022049a3d8712967005cfb45b37a290a95f8b6f785b62b2ca9723dc17a06"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "632ed15cf5c5a1128b527d83a1a1cd7e264339b5b796738912ca1d4afef96448",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8759927f49be40bd0276bcb6c91dddf30f1bcf6b77fbe95df15dcb781721f0b0",
+      "manifest_sha256": "04b509672655f091ec76585c65445044d89b13442a93f5af52a8012508c13c6e",
+      "prev_hash": "8e7b022049a3d8712967005cfb45b37a290a95f8b6f785b62b2ca9723dc17a06",
+      "hash": "af78ed780dbbd5f6fd9c19137ccf7e9cbce5a167a5b0d7361c2e934d0af9d1c9"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ test("tree nodes sit on the matched heading's page and carry the printed page", 
 });
 
 test("report shows printed and PDF pages", () => {
-  const report = renderReport(doc, built.tree, built.chunks, built.fields);
+  const report = renderReport(doc, built.tree, built.fields);
   assert.match(report, /printed table of contents/);
   assert.match(report, /printed p\.1, PDF p\.3/);
 });

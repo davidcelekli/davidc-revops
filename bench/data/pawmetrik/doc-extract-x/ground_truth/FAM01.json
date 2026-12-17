@@ -1,0 +1,359 @@
+{
+  "account": "Pypoint Ltd",
+  "account_id": "A00191",
+  "arr": [
+    {
+      "arr": 18000,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-06-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-05-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-014",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Soren Vusspind",
+        "Ulla Mirkthith"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2024-05-12"
+    },
+    {
+      "annuals": [
+        18000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 2,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 30,
+      "number": "OF-2024-0124",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 18000,
+          "end": "2027-05-31",
+          "fee": 54000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 1200,
+          "qty": 15,
+          "start": "2024-06-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 51000,
+      "recurring": 51000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Zuri Teinisk",
+        "Nyla Lothtrym"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 51000,
+      "tcv_stated": "plain",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": {
+            "end": "2028-05-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-12-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Faro Joshaerk",
+        "Orin Liagrern"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        }
+      ],
+      "start": "2025-01-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "customer": "Shaevfield BV",
+      "date": "2026-01-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.pdf",
+      "format": "pdf",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "prev_number": "OF-2024-9014",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Juno Corkleir",
+        "Lark Vadourn"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2026-02-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-05-31",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2028-04-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 6000,
+        "date": "2024-06-01",
+        "due": "2024-09-29",
+        "end": "2024-11-30",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2024-12-01",
+        "due": "2025-03-31",
+        "end": "2025-05-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2025-06-01",
+        "due": "2025-09-29",
+        "end": "2025-11-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2025-12-01",
+        "due": "2026-03-31",
+        "end": "2026-05-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-06-01",
+        "due": "2026-09-29",
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-12-01",
+        "due": "2027-03-31",
+        "end": "2027-05-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2027-06-01",
+        "due": "2027-09-29",
+        "end": "2027-11-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2027-12-01",
+        "due": "2028-03-30",
+        "end": "2028-05-31",
+        "start": "2027-12-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Shaevfield BV",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 5",
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "Intellectual Property": "Section 10",
+    "Law and Jurisdiction": "Section 7",
+    "Limitation of Liability": "Section 11",
+    "Limited Warranty": "Section 16",
+    "Maintenance and Support Services": "Section 14",
+    "Maintenance of Insurance": "Section 9",
+    "Notices": "Section 12",
+    "Processing of Personal Data": "Section 6",
+    "Special Terms": "Section 4",
+    "Subcontractors": "Section 13",
+    "Surviving Provisions": "Section 15",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 8"
+  },
+  "segments": [
+    {
+      "annual": 18000,
+      "doc": "order",
+      "end": "2028-05-31",
+      "line": "Practice edition",
+      "start": "2024-06-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TUTO-Q004",
+      "quote_sha256": "59600fcc04896325e78735f90172996f0a7254af13c3249919575855ecba61a2",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Mouwo",
+          "email": "bea.mouwo@bouport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Jelly",
+          "email": "wilf.jelly@tutoriqa.example"
+        }
+      ],
+      "document_sha256": "2752f3057d4ecf453783cb2d824507d7104ff75a7cb99bd08d7d91805594ff64",
+      "manifest_sha256": "99e68188aea9332a5a80a45c2adfb60f92aff3dcef5fa83de9bb2d6ffee7a7c6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "983c9939b719678a1f193c92329d4fcbdd52392ac5a33a8f14194460eac68333"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Mouwo",
+      "email": "bea.mouwo@bouport.example",
+      "signature_text": "Bea Mouwo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2752f3057d4ecf453783cb2d824507d7104ff75a7cb99bd08d7d91805594ff64",
+      "manifest_sha256": "99e68188aea9332a5a80a45c2adfb60f92aff3dcef5fa83de9bb2d6ffee7a7c6",
+      "prev_hash": "983c9939b719678a1f193c92329d4fcbdd52392ac5a33a8f14194460eac68333",
+      "hash": "ceba1144f28ae96673b3b9633259113cec6e6f8d366ced4e845c53ed37c7f285"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Jelly",
+      "email": "wilf.jelly@tutoriqa.example",
+      "signature_text": "Wilf Jelly",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2752f3057d4ecf453783cb2d824507d7104ff75a7cb99bd08d7d91805594ff64",
+      "manifest_sha256": "99e68188aea9332a5a80a45c2adfb60f92aff3dcef5fa83de9bb2d6ffee7a7c6",
+      "prev_hash": "ceba1144f28ae96673b3b9633259113cec6e6f8d366ced4e845c53ed37c7f285",
+      "hash": "aa0ae1c9fdad50a3659407f050f69b9e5419302a8424eb80c9fbb8fc1153ee16"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2752f3057d4ecf453783cb2d824507d7104ff75a7cb99bd08d7d91805594ff64",
+      "manifest_sha256": "99e68188aea9332a5a80a45c2adfb60f92aff3dcef5fa83de9bb2d6ffee7a7c6",
+      "prev_hash": "aa0ae1c9fdad50a3659407f050f69b9e5419302a8424eb80c9fbb8fc1153ee16",
+      "hash": "1402df826c8fd4ddb6c48181831a56d1569387833af9ccd80ed1216c5085666e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0285bd338a6f2571cc10ad53888a5645d6c4e658dfbc79cbb234e6390c238eb7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2752f3057d4ecf453783cb2d824507d7104ff75a7cb99bd08d7d91805594ff64",
+      "manifest_sha256": "99e68188aea9332a5a80a45c2adfb60f92aff3dcef5fa83de9bb2d6ffee7a7c6",
+      "prev_hash": "1402df826c8fd4ddb6c48181831a56d1569387833af9ccd80ed1216c5085666e",
+      "hash": "66a21b1b90dea2e2648e8542610a813eba6ccff76c83da18528d08163ac6f6b1"
+    }
+  ]
+}

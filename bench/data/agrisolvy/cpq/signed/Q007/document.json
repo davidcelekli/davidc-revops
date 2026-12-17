@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Houford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gil Heijurk",
+      "email": "gil.heijurk@houford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gil Courpuv",
+      "email": "gil.courpuv@agrisolvy.example",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "efa0ab8a75aeb84129f50f056357d996e96d707338b447d738e519bed9a5f62a",
+    "document.html": "3da260059fc2006975a2cdc1abc6df0ddac67bd54eb0ddc798ab9e8e0606b21a",
+    "document.pdf": "ae0c43489b6965e2cda8f2af84cc025863ee677fe1ae98f4868f3d6050ee0aa8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0182acb13c73312fc9cf256778b7ec2c6322c04c6e312ff8532735dfe2c93386",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRID-Q009",
+      "quote_sha256": "1b2cca8da0eea20bf53171ed51d33914d35eb527bc1932c14f361ac4edd3a65b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Odo Pushias",
+          "email": "odo.pushias@hirnwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Pöuquyrk",
+          "email": "zev.pouquyrk@gridovar.example"
+        }
+      ],
+      "document_sha256": "d2c6b094480552aea551e888499a6663c6bc07ede7d92cd28c9b43c0ece6457d",
+      "manifest_sha256": "956e43179d8113650437008f2ccd29357e914a75fee88c34d93bc146edebce59",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dd177c275e93739f9f34f7d2a8585b402f826aac258cad14dc73b0ba943d5430"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Odo Pushias",
+      "email": "odo.pushias@hirnwell.example",
+      "signature_text": "Odo Pushias",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d2c6b094480552aea551e888499a6663c6bc07ede7d92cd28c9b43c0ece6457d",
+      "manifest_sha256": "956e43179d8113650437008f2ccd29357e914a75fee88c34d93bc146edebce59",
+      "prev_hash": "dd177c275e93739f9f34f7d2a8585b402f826aac258cad14dc73b0ba943d5430",
+      "hash": "f5af508ff010a6897a8936d303b014410c5324e2e3c2b05274d325a8f091e685"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Pöuquyrk",
+      "email": "zev.pouquyrk@gridovar.example",
+      "signature_text": "Zev Pöuquyrk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2c6b094480552aea551e888499a6663c6bc07ede7d92cd28c9b43c0ece6457d",
+      "manifest_sha256": "956e43179d8113650437008f2ccd29357e914a75fee88c34d93bc146edebce59",
+      "prev_hash": "f5af508ff010a6897a8936d303b014410c5324e2e3c2b05274d325a8f091e685",
+      "hash": "66d1a959ae4dddd3b3686c7e48d776e6b707d8b528571f9a00b94caa2793677a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2c6b094480552aea551e888499a6663c6bc07ede7d92cd28c9b43c0ece6457d",
+      "manifest_sha256": "956e43179d8113650437008f2ccd29357e914a75fee88c34d93bc146edebce59",
+      "prev_hash": "66d1a959ae4dddd3b3686c7e48d776e6b707d8b528571f9a00b94caa2793677a",
+      "hash": "47823ba648423d1684fc410d75bd5c8ad90f040710e8be5a30dbc2523bc42c3f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "34fc2d2142de574e0d6793673902298db25f629705333f330e68ef689d5e7672",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2c6b094480552aea551e888499a6663c6bc07ede7d92cd28c9b43c0ece6457d",
+      "manifest_sha256": "956e43179d8113650437008f2ccd29357e914a75fee88c34d93bc146edebce59",
+      "prev_hash": "47823ba648423d1684fc410d75bd5c8ad90f040710e8be5a30dbc2523bc42c3f",
+      "hash": "f901d3d1c6058e70c7ecd3abc75f2af00ebd695fb02149214f3953229c9d8824"
+    }
+  ]
+}

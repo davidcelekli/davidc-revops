@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Quywell LLC",
+      "value": "Quywell LLC"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signature Date: May 9, 2025",
+      "value": "2025-05-09"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at $2,162,400.00.",
+      "value": "2162400.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Expiry Date: May 31, 2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Exception to standard terms: invoices are due 97 days after invoice date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

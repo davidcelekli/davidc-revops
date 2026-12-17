@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Either party may prevent renewal by giving the other written notice at least 45 Business Days prior to the last day of the then-current term.",
+      "value": "45 business days"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Billing: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at €1,428,000.00.",
+      "value": "1428000.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is March 31, 2027, which makes 24 months in all.",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Quypoint Inc",
+      "value": "Quypoint Inc"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Either party may prevent renewal by giving the other written notice at least 45 Business Days prior to the last day of the then-current term.",
+      "value": "60 business days"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Either party may prevent renewal by giving the other written notice at least 52 Business Days prior to the last day of the then-current term.",
+      "value": "45 business days"
+    }
+  ]
+}

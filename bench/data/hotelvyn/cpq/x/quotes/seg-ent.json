@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Coulvale GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Coulvale GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40580",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Cass Wulgux",
+  "billing_email": "ap@coulvale.example",
+  "po_number": "PO-7310",
+  "segment": "Enterprise"
+ },
+ "values": {
+  "seller_name": "Hotelvyn",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-HOTE-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Coulvale GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Hotelvyn",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cass Wulgux",
+   "email": "cass.wulgux@coulvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Soren Cymkys",
+   "email": "soren.cymkys@hotelvyn.example",
+   "title": "Hotel Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "12",
+   "sku": "HTL-INN-EDITI"
+  },
+  {
+   "quantity": "25",
+   "sku": "HTL-ROOM-LICEN"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

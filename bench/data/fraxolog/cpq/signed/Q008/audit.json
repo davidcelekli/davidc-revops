@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FRAX-Q008",
+      "quote_sha256": "7745a2b5e09946989f56aaff64bc13ec7b9b6cb45ebc54f609463847729ecb56",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Joss Stuxque",
+          "email": "joss.stuxque@wecraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Povgro",
+          "email": "lene.povgro@fraxolog.example"
+        }
+      ],
+      "document_sha256": "a88d43361499af499bd7bb7b4a700dfaf3ef11077a7fb54fb9fbc611723ebd51",
+      "manifest_sha256": "06b782dc464f2b61d69b2d9e955cd77881a756f6f6388965b659a7e2a3b33e70",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7d7461eda7299c67d3b64ee1feb90c9b0e4feb94aa3d2cb5f96c206982668178"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Joss Stuxque",
+      "email": "joss.stuxque@wecraft.example",
+      "signature_text": "Joss Stuxque",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a88d43361499af499bd7bb7b4a700dfaf3ef11077a7fb54fb9fbc611723ebd51",
+      "manifest_sha256": "06b782dc464f2b61d69b2d9e955cd77881a756f6f6388965b659a7e2a3b33e70",
+      "prev_hash": "7d7461eda7299c67d3b64ee1feb90c9b0e4feb94aa3d2cb5f96c206982668178",
+      "hash": "c43db32581029ad402c5e379e66c825e8be970a91c79eaae90edb2696fa84aa5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Povgro",
+      "email": "lene.povgro@fraxolog.example",
+      "signature_text": "Lene Povgro",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a88d43361499af499bd7bb7b4a700dfaf3ef11077a7fb54fb9fbc611723ebd51",
+      "manifest_sha256": "06b782dc464f2b61d69b2d9e955cd77881a756f6f6388965b659a7e2a3b33e70",
+      "prev_hash": "c43db32581029ad402c5e379e66c825e8be970a91c79eaae90edb2696fa84aa5",
+      "hash": "cbc55aa09f31131383a17b4115b2d0679b1fc169a00cf755731f8e21a72831d5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a88d43361499af499bd7bb7b4a700dfaf3ef11077a7fb54fb9fbc611723ebd51",
+      "manifest_sha256": "06b782dc464f2b61d69b2d9e955cd77881a756f6f6388965b659a7e2a3b33e70",
+      "prev_hash": "cbc55aa09f31131383a17b4115b2d0679b1fc169a00cf755731f8e21a72831d5",
+      "hash": "d18c5e056b4c8515e2431a235e251203999e4a9867643e8ba9ba3ec1d42db29c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f5a676d1e474bea6453ffbf569e97668d65ff446b61ea9c18be970700919d74e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a88d43361499af499bd7bb7b4a700dfaf3ef11077a7fb54fb9fbc611723ebd51",
+      "manifest_sha256": "06b782dc464f2b61d69b2d9e955cd77881a756f6f6388965b659a7e2a3b33e70",
+      "prev_hash": "d18c5e056b4c8515e2431a235e251203999e4a9867643e8ba9ba3ec1d42db29c",
+      "hash": "e86564e2441b4cb489eacec62d030acfd4ad8c9f1fc628a7647cffcc0d984aa7"
+    }
+  ]
+}

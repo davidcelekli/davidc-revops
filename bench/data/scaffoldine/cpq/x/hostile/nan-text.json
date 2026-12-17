@@ -1,0 +1,54 @@
+{
+ "name": "Order form: Thaeshu Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Thaeshu Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40802",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Amos Steve",
+  "billing_email": "ap@thaeshu.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thaeshu Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Amos Steve",
+   "email": "amos.steve@thaeshu.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "SCF-SITE-USER",
+   "quantity": "NaN"
+  }
+ ]
+}

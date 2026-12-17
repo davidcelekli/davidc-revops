@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "2310",
+    "billing": "recurring",
+    "currency": "USD"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "SMV-DEDIC-ENDPO",
+   "currency": "USD",
+   "set": {
+    "list_price": "660"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price USD",
+   "set": {
+    "config": {
+     "currency": "USD",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "660"
+      },
+      {
+       "from": "20",
+       "unit_price": "594"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

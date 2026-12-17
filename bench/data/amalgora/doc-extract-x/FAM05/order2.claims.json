@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Pamark BV",
+      "value": "Pamark BV"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": "60 days"
+    },
+    {
+      "field": "arr",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Fee Each Year: £5,400.00",
+      "value": "5400.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The fact that the fee is quoted by the month in the price table does not mean it is invoiced by the month.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Subscription Term: 12 months",
+      "value": 12
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Pamark BV",
+      "value": "Pamark BV Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 19 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    }
+  ]
+}

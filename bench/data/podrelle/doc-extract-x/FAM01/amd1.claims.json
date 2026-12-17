@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 06/01/2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Renewal price increase cap: 6% over the fees for the preceding term.",
+      "value": 6
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 30 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 90 days from the date thereof.",
+      "value": "Net 90"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 30 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "30 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Rasbraesk SA",
+      "value": "Rasbraesk SA"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 06/01/2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Renewal price increase cap: 6% over the fees for the preceding term.",
+      "value": 7
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Rasbraesk SA",
+      "value": "Rasbraesk SA"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Amendment Effective Date: 13/01/2025",
+      "value": "2025-06-01"
+    }
+  ]
+}

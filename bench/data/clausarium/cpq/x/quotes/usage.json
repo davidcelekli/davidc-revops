@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Tovvale GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 24,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Tovvale GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40543",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Dorin Shiahul",
+  "billing_email": "ap@tovvale.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Clausarium",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-CLAU-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tovvale GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Clausarium",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dorin Shiahul",
+   "email": "dorin.shiahul@tovvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Drupry",
+   "email": "yara.drupry@clausarium.example",
+   "title": "Legal Solutions Advisor"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "CLS-LEGAL-TEAM-PLAN"
+  },
+  {
+   "quantity": "120000",
+   "overage_unit_price": "1.9",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "CLS-EXTRA-REVIE-CREDI"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

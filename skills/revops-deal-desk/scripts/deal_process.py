@@ -9,15 +9,18 @@
   --approval-requests  deal desk turnaround in business hours, by approval level, against a service level
   --discount-bands     average discount by deal size, segment, approval level and week of quarter
 
-Without these inputs deal_check.py writes exactly what it wrote before: no new keys, files or report sections,
-and none of the defaults below enter the policy it reports. Thresholds and their sources: references/method.md
+Without these inputs none of the checks above add a key, a file or a report section, and none of the defaults
+below enter the policy deal_check.py reports. The wiki's quote and booking metrics are in deal_metrics.py. Thresholds and their sources: references/method.md
 ("Deal process") and references/sources.md.
 """
 
 import datetime as dt
 import re
 import statistics
+import sys
 from collections import Counter, defaultdict
+
+import deal_metrics as dm
 
 # Defaults for the optional checks. They are read with policy.get(key, EXT_DEFAULTS[key]), so they never appear in
 # the policy that deal_desk_summary.json reports unless the user's policy sets them.
@@ -45,6 +48,7 @@ EXT_DEFAULTS = {
     "redline_floor": None,
     # Deal-size band edges on annual list value [pack default; PostHog's discount ladder starts at $25k a year].
     "size_bands": [25000, 100000],
+    **dm.DEFAULTS,
 }
 
 ALIASES = {
@@ -84,6 +88,7 @@ ALIASES = {
         "decision": ["decision", "status", "outcome"],
         "request_type": ["request_type", "type", "category"],
     },
+    **dm.ALIASES,
 }
 
 LATE_STAGE_WORDS = ("commit", "contract", "legal", "closing", "closed", "won", "signature", "procure")
@@ -91,6 +96,8 @@ NEGOTIATION_WORDS = ("negotiat", "commit", "contract", "legal", "closing", "clos
                      "verbal")
 EARLY_STAGE_WORDS = ("discover", "qualif", "demo", "prospect", "lead", "intro", "evaluat", "solution", "scop",
                      "technical", "poc", "pilot", "proof", "validat", "proposal", "meeting", "needs", "research")
+# an order value its extractor marked as a price per year, not the contract's total
+ONE_YEAR = re.compile(r"\b(per|a|each) (year|annum)\b|\byearly\b|\bannual (price|amount|fee|net)\b", re.I)
 CAVEAT = ("A correlation, not a cause: deals that are hard from the start may draw both an early discount and a "
           "loss (Ebsta and Pavilion's 2024 figure, 39% lower win rates, is correlational too).")
 TRUE_WORDS = {"yes", "y", "true", "1", "primary", "x", "synced"}
@@ -104,6 +111,10 @@ def check_policy(policy, error):
             raise error(f"policy: {k} is a list of your stage names, e.g. [\"Commit\", \"Contract\"]")
     stages("late_stages")
     stages("early_stages")
+    stages("quote_stages")
+    v = policy.get("standard_billing_frequencies")
+    if v is not None and (not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v)):
+        raise error('policy: standard_billing_frequencies is a list of billing frequencies, e.g. ["annual"]')
     for k in ("security_review_late_days", "quote_order_tolerance_pct", "redline_floor"):
         v = policy.get(k)
         if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0):
@@ -139,11 +150,18 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", "_", str(s or "").strip().lower()).strip("_")
 
 
+NOT_DONE = re.compile(r"(^|_)(not|never|un|didn_t|did_not|isn_t|pending|awaiting|waiting)(_|$)|incomplete|unapproved|"
+                      r"disapproved|unsigned|rejected|declined|refused|failed")
+SIGN_ASKED = re.compile(r"(sent|out|ready|request\w*|waiting|need\w*)_(for_)?(e_?)?(sign|signature)|signature_(request|need|require|pending)")
+
+
 def event_kind(name):
     n = norm(name)
     if not n:
         return None
     if "security" in n or "questionnaire" in n or "vendor_risk" in n or "infosec" in n or "trust" in n:
+        if NOT_DONE.search(n):      # "not approved", "incomplete", "pending approval": it isn't finished
+            return None
         if any(w in n for w in ("complete", "approved", "done", "passed", "closed", "finished", "cleared")):
             return "sr_completed"
         if any(w in n for w in ("request", "received", "start", "open", "asked", "sent")):
@@ -155,7 +173,7 @@ def event_kind(name):
     if "return" in n and ("legal" in n or "contract" in n or "paper" in n):
         return "returned"
     if tokens & {"signed", "signature", "executed", "countersigned", "sign", "esigned"}:
-        return "signed"
+        return None if NOT_DONE.search(n) or SIGN_ASKED.search(n) else "signed"
     if ("legal" in n or "contract" in n or "order_form" in n or "paper" in n) and "sent" in n:
         return "legal_sent"
     return None
@@ -567,6 +585,19 @@ def quote_integrity(m, rows, qcols, order_path, policy, deals, won, forced):
             if abs(oc - qc) * 100 <= abs(qc) * tol + 1e-6:
                 matched += 1
                 continue
+            term = deals[did]["term"] if did in deals and deals[did]["term_known"] else None
+            if ONE_YEAR.search(flags) and (term is None or term > 12):
+                # one year's price against a quote for the whole term: different things, not a mismatch
+                na[did] = (f"not comparable: the order gives a yearly price ({o['order_total']:,.2f}) and no total, the quote "
+                           f"a total ({q['quote_total']:,.2f})" + (f" for {term:g} months" if term else "; the deal has no term"))
+                continue
+            if o.get("source_field") == "net_price" and diff < 0 and (term is None or term > 12):
+                # no total contract value on the paper: its net price can be one year, or a ramp table's total without the
+                # one-time fees that the quote counts. Above the quote it can't be either, so that stays a mismatch
+                na[did] = (f"not comparable: the order states a net price ({o['order_total']:,.2f}) and no total contract value, "
+                           f"the quote {q['quote_total']:,.2f}. The {abs(diff):,.2f} between them may be later years or one-time fees: "
+                           "read the order" + (f" ({o['document']} p.{o.get('page') or '?'})" if o.get("document") else ""))
+                continue
             pct = abs(oc - qc) / abs(qc) * 100 if qc else 100.0
             x = {"deal_id": did, "quote_id": q.get("quote_id"), "quote_total": round(q["quote_total"], 2),
                  "order_total": round(o["order_total"], 2), "difference": round(diff, 2),
@@ -617,6 +648,36 @@ def quote_report(qi, money):
 
 # ---------- deal desk turnaround ----------
 
+CLOCK = re.compile(r"^(?P<day>.*?\d)[T ,]\s*(?P<h>\d{1,2}):(?P<m>\d{2})(?::(?P<s>\d{2}))?(?:\.\d+)?\s*(?P<half>[AaPp]\.?[Mm]\.?)?$")
+
+
+def iso_time(m, v, order):
+    """A local date with a time ("3/2/2026 9:30 AM", "02.03.2026 14:30", "Mar 2, 2026 9:30 AM") as ISO text, read in the
+    file's day/month order; anything else (ISO with a zone, a bare date, nonsense) as written."""
+    s = str(v or "").strip()
+    x = CLOCK.match(s)
+    if not x or (re.match(r"\d{4}-\d{2}-\d{2}", s) and not x.group("half")):
+        return v
+    day, h = m.parse_date(x.group("day").strip(" ,"), {} if order is None else order), int(x.group("h"))
+    if x.group("half"):
+        if not 1 <= h <= 12:
+            return v
+        h = h % 12 + (12 if x.group("half").lower().startswith("p") else 0)
+    if day is None or h > 23 or int(x.group("m")) > 59:
+        return v
+    return f"{day.isoformat()}T{h:02d}:{x.group('m')}:{x.group('s') or '00'}"
+
+
+def local_times(m, rows, cols, label, forced):
+    """Rewrite the date-and-time columns of one file as ISO text, in the file's one day/month order."""
+    cols = [c for c in cols if any(r.get(c) for r in rows)]
+    order, _why, check = m.file_date_order(rows, label, cols, forced)
+    for r in rows if not check["withhold"] else []:
+        for c in cols:
+            r[c] = iso_time(m, r.get(c), order)
+    return check
+
+
 def parse_dt(v):
     s = str(v or "").strip()
     if not s:
@@ -652,11 +713,12 @@ def sla_for(m, level, policy):
     return table.get(str(rank)) if rank else None
 
 
-def turnaround(m, path, policy):
+def turnaround(m, path, policy, forced="auto"):
     rows, cols = m.read_table(path, "approvals")
     for r in rows:
         for k in list(r):
             r[k] = unguard(r[k])
+    local_times(m, rows, ("requested_at", "decided_at"), "approvals", forced)
     for need in ("requested_at", "level"):
         if need not in cols:
             raise m.InputError(f"approval requests: no {need} column (looked for {', '.join(ALIASES['approvals'][need])})")
@@ -823,24 +885,30 @@ def band_report(b):
 
 # ---------- entry from deal_check.run ----------
 
-def run_extras(m, a, policy, deals, won, forced, out_dir):
+def run_extras(m, a, policy, deals, won, forced, out_dir, as_of=None, main_cols=frozenset()):
     """New summary keys and report lines for whichever optional inputs were given; writes their CSVs."""
     import os
     keys, lines = {}, []
     by_id = {d["deal_id"]: d for d in deals.values()}
     if getattr(a, "deal_events", None):
         p, rows = procurement(m, a.deal_events, policy, by_id, forced)
+        why = m.withheld("events")
+        if why:
+            p, rows = {"not_assessed": why}, []
         keys["procurement"] = p
         m.write_rows(os.path.join(out_dir, "procurement_deals.csv"), list(rows[0]) if rows else ["deal_id"], rows)
-        lines += procurement_report(p, m.money)
+        lines += ["", "## Procurement and security review", "", f"- Not assessed: {why}"] if why else procurement_report(p, m.money)
     qrows, qcols = None, set()
     if getattr(a, "quotes", None):
         qrows, qcols, qnotes = quote_rows(m, a.quotes, forced)
         e, rows = early_discounting(m, qrows, policy, by_id)
         e["data_notes"] = qnotes
+        why = m.withheld("quotes")          # which quote came first can't be told
+        if why:
+            e, rows = {"not_assessed": why, "data_notes": qnotes}, []
         keys["early_discounting"] = e
         m.write_rows(os.path.join(out_dir, "early_discounts.csv"), list(rows[0]) if rows else ["deal_id"], rows)
-        lines += early_report(e)
+        lines += ["", "## Early discounting", "", f"- Not assessed: {why}"] if why else early_report(e)
     if getattr(a, "quotes", None) or getattr(a, "orders", None):
         qi, checks = quote_integrity(m, qrows, qcols, getattr(a, "orders", None), policy, by_id, won, forced)
         keys["quote_integrity"] = qi
@@ -850,7 +918,7 @@ def run_extras(m, a, policy, deals, won, forced, out_dir):
                                                                       "currency"], checks)
         lines += quote_report(qi, m.money)
     if getattr(a, "approval_requests", None):
-        t, rows = turnaround(m, a.approval_requests, policy)
+        t, rows = turnaround(m, a.approval_requests, policy, forced)
         keys["approval_turnaround"] = t
         m.write_rows(os.path.join(out_dir, "approval_turnaround.csv"), list(rows[0]) if rows else ["request_id"], rows)
         lines += turnaround_report(t)
@@ -860,4 +928,9 @@ def run_extras(m, a, policy, deals, won, forced, out_dir):
         m.write_rows(os.path.join(out_dir, "discount_by_band.csv"),
                      ["dimension", "band", "deals", "weighted_discount", "median_discount", "currency"], rows)
         lines += band_report(b)
+    k, ln, out_files = dm.run(m, sys.modules[__name__], a, policy, by_id, won, forced, as_of, main_cols)
+    keys.update(k)
+    lines += ln
+    for name, cols, rows in out_files:
+        m.write_rows(os.path.join(out_dir, name), cols, rows)
     return keys, lines

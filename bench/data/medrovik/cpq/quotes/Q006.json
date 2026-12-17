@@ -1,0 +1,62 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Greer Drussju",
+    "billing_email": "ap@duport.example",
+    "company_number": "CN-30008",
+    "name": "Duport Inc",
+    "phone": "555-0189",
+    "po_number": "PO-5526",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-684314"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "23",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Duport Inc",
+  "signatories": [
+    {
+      "email": "greer.drussju@duport.example",
+      "name": "Greer Drussju",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ugo.tosklel@medrovik.example",
+      "name": "Ugo Tosklel",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Duport Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Reporting for Duport Inc"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "23 Example Road",
+    "billing_contact": "Yuki Meistult",
+    "billing_email": "ap@tryvgate.example",
+    "company_number": "CN-78466",
+    "name": "Tryvgate",
+    "phone": "555-0153",
+    "po_number": "PO-7147",
+    "registered_address": "7 Example Road",
+    "tax_id": "EX-TAX-478254"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SYN-STAND-DATAS-LICEN"
+    },
+    {
+      "quantity": "60",
+      "sku": "SYN-NAMED-DATA-SCIEN"
+    }
+  ],
+  "name": "Order form: Tryvgate",
+  "signatories": [
+    {
+      "email": "yuki.meistult@tryvgate.example",
+      "name": "Yuki Meistult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "teo.quilquev@synthellor.example",
+      "name": "Teo Quilquev",
+      "role": "provider",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Tryvgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SYNT-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Synthellor Ltd",
+    "seller_name": "Synthellor",
+    "use_case": "Analytics for Tryvgate"
+  }
+}

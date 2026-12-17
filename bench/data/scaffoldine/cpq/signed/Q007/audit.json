@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SCAF-Q007",
+      "quote_sha256": "7151d6e5de9492f6bc8adf39115e987501f9cf809a1e5f5a77ae9bc8b9b11926",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ugo Cimia",
+          "email": "ugo.cimia@wiasmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lark Stystol",
+          "email": "lark.stystol@scaffoldine.example"
+        }
+      ],
+      "document_sha256": "8dfb50130c68fcdf6aae1c67ebed621fc6645c7b0e1bfd1b195b57127cf6626a",
+      "manifest_sha256": "d162f271818e17ce11fc5651da05c70bef933010d4d8c75910078a3964e5d0d6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9a820360384560096d9501e60ae940652ac2e8595f0167c00d561708dfacc1f8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ugo Cimia",
+      "email": "ugo.cimia@wiasmark.example",
+      "signature_text": "Ugo Cimia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8dfb50130c68fcdf6aae1c67ebed621fc6645c7b0e1bfd1b195b57127cf6626a",
+      "manifest_sha256": "d162f271818e17ce11fc5651da05c70bef933010d4d8c75910078a3964e5d0d6",
+      "prev_hash": "9a820360384560096d9501e60ae940652ac2e8595f0167c00d561708dfacc1f8",
+      "hash": "b5b1cdd532abda6d531f5e25fde58fc62344fc8ff93b6cf7e73cc6668bb9b1a5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lark Stystol",
+      "email": "lark.stystol@scaffoldine.example",
+      "signature_text": "Lark Stystol",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8dfb50130c68fcdf6aae1c67ebed621fc6645c7b0e1bfd1b195b57127cf6626a",
+      "manifest_sha256": "d162f271818e17ce11fc5651da05c70bef933010d4d8c75910078a3964e5d0d6",
+      "prev_hash": "b5b1cdd532abda6d531f5e25fde58fc62344fc8ff93b6cf7e73cc6668bb9b1a5",
+      "hash": "d4d315071f9d2c9c2f0934020cf910f57fe8ecf8858ea3231ab0a972794b61db"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8dfb50130c68fcdf6aae1c67ebed621fc6645c7b0e1bfd1b195b57127cf6626a",
+      "manifest_sha256": "d162f271818e17ce11fc5651da05c70bef933010d4d8c75910078a3964e5d0d6",
+      "prev_hash": "d4d315071f9d2c9c2f0934020cf910f57fe8ecf8858ea3231ab0a972794b61db",
+      "hash": "3a02b48a5acb96adcc80c639bc9d1a157d8cb02435857227bfac8010f26a1523"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b6c09fd5788f087ee0770f0f6127e66c56b79be785e6084f12c78fbb10c6ae7f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8dfb50130c68fcdf6aae1c67ebed621fc6645c7b0e1bfd1b195b57127cf6626a",
+      "manifest_sha256": "d162f271818e17ce11fc5651da05c70bef933010d4d8c75910078a3964e5d0d6",
+      "prev_hash": "3a02b48a5acb96adcc80c639bc9d1a157d8cb02435857227bfac8010f26a1523",
+      "hash": "4658b3bebff59e857dc6d9446424b00cc528d15b07293680a47de6e1d088e5cc"
+    }
+  ]
+}

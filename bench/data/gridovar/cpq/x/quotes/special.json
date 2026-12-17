@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Shymhub GmbH",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Shymhub GmbH",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40469",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Dov Fotraex",
+  "billing_email": "ap@shymhub.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Gridovar",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-GRID-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shymhub GmbH only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Gridovar",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dov Fotraex",
+   "email": "dov.fotraex@shymhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ugo Gathdresk",
+   "email": "ugo.gathdresk@gridovar.example",
+   "title": "Project Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "GRD-PLANT-SERVI-AGREE"
+  },
+  {
+   "quantity": "35",
+   "sku": "GRD-BATTE-CONTA-SERVI"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "1030000000"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Exit after the first year",
+   "text": "The customer may end this order at the end of year 1 with 60 days of written notice."
+  }
+ ]
+}

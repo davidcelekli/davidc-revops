@@ -156,7 +156,7 @@ class Sample(unittest.TestCase):
     def test_competitor_decoys(self):
         self.assertFalse(self.by["Brightlark"]["below_overall"])
         self.assertEqual(self.by["Tessaro"]["battlecard_status"], "rate fell; card recent")
-        self.assertEqual(self.by["Quillon"]["battlecard_status"], "card old; rate not falling")
+        self.assertEqual(self.by["Quillon"]["battlecard_status"], "card old; rate lower, within chance (earlier n=15, recent n=15)")
         self.assertTrue(self.by["Pellwick"]["shown"].startswith("too few"))
         self.assertEqual(len(self.finding("WL-CMP-3")), 1)
 
@@ -212,6 +212,19 @@ class Sample(unittest.TestCase):
         subprocess.run([sys.executable, "-B", GENERATOR, "--out", out], check=True, capture_output=True)
         cmp = filecmp.dircmp(SAMPLE, out)
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(EXAMPLES, "enablement")), "sample data not alongside")
+class EnablementSample(unittest.TestCase):
+    def test_the_kept_run_matches_a_fresh_one(self):
+        data = os.path.join(EXAMPLES, "enablement", "data")
+        with tempfile.TemporaryDirectory() as out:
+            code, res = run(*ARGS, "--content", os.path.join(data, "content.csv"), "--content-opens",
+                            os.path.join(data, "content_opens.csv"), "--reps", os.path.join(data, "reps.csv"), "--out", out)
+            self.assertEqual(code, 0, res)
+            self.assertTrue(filecmp.cmp(os.path.join(EXAMPLES, "enablement", "content_usage.csv"),
+                                        os.path.join(out, "content_usage.csv"), shallow=False),
+                            "examples/enablement/content_usage.csv is stale: regenerate it (see SKILL.md)")
 
 
 if __name__ == "__main__":

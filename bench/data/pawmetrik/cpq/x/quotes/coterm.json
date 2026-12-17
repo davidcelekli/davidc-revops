@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Syshun GmbH",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 30,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Syshun GmbH",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40247",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Hollis Bebraern",
+  "billing_email": "ap@syshun.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Pawmetrik",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-PAWM-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Syshun GmbH only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pawmetrik",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Bebraern",
+   "email": "hollis.bebraern@syshun.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Quossshess",
+   "email": "hollis.quossshess@pawmetrik.example",
+   "title": "Clinic Sales Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "PWM-SOLO-EDITI"
+    },
+    {
+     "quantity": "95",
+     "sku": "PWM-VET-LICEN"
+    },
+    {
+     "quantity": "20",
+     "starts_on": "2027-06-15",
+     "sku": "PWM-VET-LICEN"
+    },
+    {
+     "quantity": "2",
+     "sku": "PWM-RECEP-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "PWM-SOLO-EDITI"
+    },
+    {
+     "quantity": "115",
+     "sku": "PWM-VET-LICEN"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "PWM-SOLO-EDITI"
+    },
+    {
+     "quantity": "115",
+     "sku": "PWM-VET-LICEN"
+    }
+   ]
+  }
+ ]
+}

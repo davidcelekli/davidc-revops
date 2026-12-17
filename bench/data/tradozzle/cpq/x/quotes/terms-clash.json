@@ -1,0 +1,62 @@
+{
+ "name": "Order form: Zavbase AG",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Zavbase AG",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40617",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Alder Theithrun",
+  "billing_email": "ap@zavbase.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Tradozzle",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-TRAD-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zavbase AG only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tradozzle",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 75"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Theithrun",
+   "email": "alder.theithrun@zavbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Moss Zovshae",
+   "email": "moss.zovshae@tradozzle.example",
+   "title": "Machine Broker"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TRD-DEALE-MEMBE"
+  },
+  {
+   "quantity": "30",
+   "sku": "TRD-LISTE-MACHI"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

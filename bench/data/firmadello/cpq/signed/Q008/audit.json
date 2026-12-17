@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FIRM-Q008",
+      "quote_sha256": "f3715d750e29ee50e0cd3aeb303507fae1af7245d9961e0cd479ecbe20f72789",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hana Joumstei",
+          "email": "hana.joumstei@jaevale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Lothqui",
+          "email": "sable.lothqui@firmadello.example"
+        }
+      ],
+      "document_sha256": "049076fa7ffbe832d1cee18dc8c09f053173d3756e2b0681de7f7cc17012b13e",
+      "manifest_sha256": "c33c31c7053021ceb86b1e8099823adf39d60c5b414e976cb1eddc390da7ec1d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7db8831bbd322c5eb506f77051730f913649894a3b7e96deed491bdd275aedc2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hana Joumstei",
+      "email": "hana.joumstei@jaevale.example",
+      "signature_text": "Hana Joumstei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "049076fa7ffbe832d1cee18dc8c09f053173d3756e2b0681de7f7cc17012b13e",
+      "manifest_sha256": "c33c31c7053021ceb86b1e8099823adf39d60c5b414e976cb1eddc390da7ec1d",
+      "prev_hash": "7db8831bbd322c5eb506f77051730f913649894a3b7e96deed491bdd275aedc2",
+      "hash": "5431fe2cb8fd24ae3d4fdd9d7d346ef56e2610420a5332870264497b1a9e2f07"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Lothqui",
+      "email": "sable.lothqui@firmadello.example",
+      "signature_text": "Sable Lothqui",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "049076fa7ffbe832d1cee18dc8c09f053173d3756e2b0681de7f7cc17012b13e",
+      "manifest_sha256": "c33c31c7053021ceb86b1e8099823adf39d60c5b414e976cb1eddc390da7ec1d",
+      "prev_hash": "5431fe2cb8fd24ae3d4fdd9d7d346ef56e2610420a5332870264497b1a9e2f07",
+      "hash": "0c4e86829eca98161f3e491a7e8d4c3592ecdc0aa88f37f3eb76ef89302131e0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "049076fa7ffbe832d1cee18dc8c09f053173d3756e2b0681de7f7cc17012b13e",
+      "manifest_sha256": "c33c31c7053021ceb86b1e8099823adf39d60c5b414e976cb1eddc390da7ec1d",
+      "prev_hash": "0c4e86829eca98161f3e491a7e8d4c3592ecdc0aa88f37f3eb76ef89302131e0",
+      "hash": "b255771f0c520069a9264bdbc54c9c58de2c3cc0289a03c8d3b1a34f2cff44d8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2e6d251b5ca2733c233d7b4c6e09ff5ce614e49a7e5132aebe8fc98d47841d5e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "049076fa7ffbe832d1cee18dc8c09f053173d3756e2b0681de7f7cc17012b13e",
+      "manifest_sha256": "c33c31c7053021ceb86b1e8099823adf39d60c5b414e976cb1eddc390da7ec1d",
+      "prev_hash": "b255771f0c520069a9264bdbc54c9c58de2c3cc0289a03c8d3b1a34f2cff44d8",
+      "hash": "b7bad292076f6896483d847188f99d5fb39d6b4e6107f9199cc5712a624949ac"
+    }
+  ]
+}

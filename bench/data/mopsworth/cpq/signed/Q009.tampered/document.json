@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jibase GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Teo Vaerndra",
+      "email": "teo.vaerndra@jibase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Shaerntheiv",
+      "email": "odo.shaerntheiv@mopsworth.example",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "e67652da2732a6a0ca10d5e390b5f242808f86785e89bed1fa45d09461098947",
+    "document.html": "666128dc1721563aefffd04041ebfdaec6eba6a7b8d1fdd8441d89849f43c3cb",
+    "document.pdf": "531551ff11c9476adad5283a3869620def6415d01c8509eb4474df2b89a959b5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "66b0b80f532f11952ead0d33fd1c043e8f78d290e58cd7e1b7e2e12de75d0274",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

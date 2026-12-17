@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Drialkon Ltd",
+ "template": "dpa",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Drialkon Ltd",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40654",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Noor Quyceiss",
+  "billing_email": "ap@drialkon.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Fraxolog",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-FRAX-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Drialkon Ltd only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Fraxolog",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Noor Quyceiss",
+   "email": "noor.quyceiss@drialkon.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Jyndgaess",
+   "email": "noor.jyndgaess@fraxolog.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "FRX-START-EDITI"
+  },
+  {
+   "quantity": "20",
+   "sku": "FRX-DISPA-SEAT"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Siaxridge Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Siaxridge Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40469",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Zara Drindgiav",
+  "billing_email": "ap@siaxridge.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Tenderlox",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TEND-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Siaxridge Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tenderlox",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zara Drindgiav",
+   "email": "zara.drindgiav@siaxridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zuri Triavcém",
+   "email": "zuri.triavcem@tenderlox.example",
+   "title": "Defence Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TND-NETWO-LICEN-SPARE"
+  },
+  {
+   "quantity": "35",
+   "sku": "TND-ENCRY-FIELD-RADIO"
+  },
+  {
+   "sku": "CUSTOM-CONNECT",
+   "quantity": "1",
+   "description": "Connector to the customer's own order system",
+   "unit_price": "63000"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Roadmap commitment",
+   "text": "The provider delivers the regional export module before the end of the second quarter."
+  }
+ ]
+}

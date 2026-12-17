@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "accounts": 571,
+  "activities": 1405,
+  "amendments": 25,
+  "approvals": 54,
+  "arr_movements": 583,
+  "calls": 4,
+  "close_date_changes": 425,
+  "contact_roles": 892,
+  "contacts": 1664,
+  "contracts": 73,
+  "crm_fields": 12,
+  "departments": 5,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 16,
+  "events": 1,
+  "forecast_calls": 125,
+  "health_signals": 370,
+  "invoices": 236,
+  "opportunities": 447,
+  "opportunity_changes": 1033,
+  "plants": 138,
+  "price_changes": 0,
+  "price_rules": 8,
+  "products": 10,
+  "prospects": 128,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 621,
+  "stage_events": 1739,
+  "stages": 6,
+  "targets": 67,
+  "territories": 11,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 3,
+   "finding_type": "aged_stage_decoy",
+   "n": 0,
+   "reason": "no fitting deal",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 47,
+   "finding_type": "stage_stall",
+   "n": 0,
+   "reason": "no stage with 10 won visits in the closed window",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 48,
+   "finding_type": "long_silence",
+   "n": 0,
+   "reason": "no open deal old enough",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 49,
+   "finding_type": "quiet_decoy",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 49,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "tradozzle"
+}

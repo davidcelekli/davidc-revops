@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "6 Example Road",
+    "billing_contact": "Bram Therksta",
+    "billing_email": "ap@grohy.example",
+    "company_number": "CN-41188",
+    "name": "Grohy",
+    "phone": "555-0157",
+    "po_number": "PO-7591",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-194724"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "60",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Grohy",
+  "signatories": [
+    {
+      "email": "bram.therksta@grohy.example",
+      "name": "Bram Therksta",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "teo.trixstath@underwrixa.example",
+      "name": "Teo Trixstath",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Grohy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Reporting for Grohy"
+  }
+}

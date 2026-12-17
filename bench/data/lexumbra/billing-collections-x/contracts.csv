@@ -1,0 +1,11 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Jythport LLC,FAM01-order,2024-03-01,2024-08-31,6,12960,monthly,arrears,net 30,USD,no,subscription
+FAM01-order-P2,Jythport LLC,FAM01-order,2024-09-01,2025-08-31,12,17280,monthly,arrears,net 30,USD,no,subscription
+FAM01-order-P3,Jythport LLC,FAM01-order,2025-09-01,2026-08-31,12,25920,monthly,arrears,net 30,USD,no,subscription
+FAM01-order-P4,Jythport LLC,FAM01-order,2026-09-01,2028-02-29,18,30240,monthly,arrears,net 30,USD,no,subscription
+FAM02-order1-P1,Fiajys,FAM02-order1,2024-06-01,2025-05-31,12,14400,annual,advance,net 45,USD,no,subscription
+FAM02-order2-P1,Fiajys,FAM02-order2,2025-06-01,2026-05-31,12,33600,quarterly,advance,net 60,USD,no,subscription
+FAM02-order2-P2,Fiajys,FAM02-order2,2026-06-01,2027-05-31,12,50400,quarterly,advance,net 60,USD,no,subscription
+FAM03-order-P1,Meiwell,FAM03-order,2024-11-01,2027-10-31,36,50400,annual,advance,net 45,GBP,no,subscription
+FAM04-renewal-P1,Messridge,FAM04-renewal,2026-02-01,2027-01-31,12,119040,annual,advance,net 120,GBP,no,subscription
+FAM05-order1-P1,Nida,FAM05-order1,2025-04-01,2027-03-31,24,3993600,semiannual,advance,net 45,INR,no,subscription

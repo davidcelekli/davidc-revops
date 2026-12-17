@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on 1 November 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 October 2027.",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on 1 November 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 October 2027.",
+      "value": 24
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": "30 days"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Overage rate: DKK 1,75 per seat above the included volume.",
+      "value": "1.75"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Your finance team told us that they need longer, so for this order you have 120 days, starting on the invoice date, before an invoice is due.",
+      "value": "Net 120"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on 1 November 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 October 2027.",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 19 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    }
+  ]
+}

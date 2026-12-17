@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Start date: 1 October 2023",
+      "value": "2023-10-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Initial Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signature Date: 25 September 2023",
+      "value": "2023-09-25"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 3,
+      "quote": "End date: 30 September 2026",
+      "value": "2026-09-30"
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Annual Subscription Fee: EUR 5,760.00",
+      "value": "5760.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Start date: 1 October 2023",
+      "value": "2023-11-01"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Initial Term: 36 months",
+      "value": 48
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 17,280.00",
+      "value": "17280.00"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Start date: 8 October 2023",
+      "value": "2023-10-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

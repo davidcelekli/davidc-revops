@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Drugrove AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Drugrove AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40580",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Dace Brotym",
+  "billing_email": "ap@drugrove.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Drugrove AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dace Brotym",
+   "email": "dace.brotym@drugrove.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TKN-GATEW-PLATF-FEE"
+  },
+  {
+   "quantity": "250000",
+   "overage_unit_price": "2",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "TKN-INPUT-TOKEN-MILLI"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

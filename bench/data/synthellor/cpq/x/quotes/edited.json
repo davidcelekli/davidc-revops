@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Voummark Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Voummark Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40728",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Vida Lisshaem",
+  "billing_email": "ap@voummark.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Voummark Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vida Lisshaem",
+   "email": "vida.lisshaem@voummark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  },
+  {
+   "quantity": "1",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  }
+ ]
+}

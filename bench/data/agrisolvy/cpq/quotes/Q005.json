@@ -1,0 +1,57 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Pell Bathhix",
+    "billing_email": "ap@mebase.example",
+    "company_number": "CN-33181",
+    "name": "Mebase",
+    "phone": "555-0164",
+    "po_number": "PO-3549",
+    "registered_address": "35 Example Road",
+    "tax_id": "EX-TAX-941599"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "GRS-SCOUT-PLAN"
+    },
+    {
+      "quantity": "13",
+      "sku": "GRS-DRONE-LEASE"
+    }
+  ],
+  "name": "Order form: Mebase",
+  "signatories": [
+    {
+      "email": "pell.bathhix@mebase.example",
+      "name": "Pell Bathhix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.courpuv@agrisolvy.example",
+      "name": "Gil Courpuv",
+      "role": "provider",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Mebase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AGRI-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Agrisolvy Inc.",
+    "seller_name": "Agrisolvy",
+    "use_case": "Analytics for Mebase"
+  }
+}

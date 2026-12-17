@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Soren Dryskrern",
+    "billing_email": "ap@prismere.example",
+    "company_number": "CN-30719",
+    "name": "Prismere",
+    "phone": "555-0182",
+    "po_number": "PO-2181",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-957042"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SCF-PROJE-PLAN"
+    },
+    {
+      "quantity": "30",
+      "sku": "SCF-SITE-USER"
+    }
+  ],
+  "name": "Order form: Prismere",
+  "signatories": [
+    {
+      "email": "soren.dryskrern@prismere.example",
+      "name": "Soren Dryskrern",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.quismuth@scaffoldine.example",
+      "name": "Cora Qüismuth",
+      "role": "provider",
+      "title": "Partner Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Prismere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SCAF-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Scaffoldine Inc.",
+    "seller_name": "Scaffoldine",
+    "use_case": "Automation for Prismere"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on 1 August 2025 and are used up on 31 July 2027.",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Thaetu",
+      "value": "Thaetu"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: 23/07/2025",
+      "value": "2025-07-23"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on 1 August 2025 and are used up on 31 July 2027.",
+      "value": 24
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on 1 August 2025 and are used up on 31 July 2027.",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Client: Thaetu",
+      "value": "Thaetu Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 3%.",
+      "value": 3
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 31 months begin on 1 August 2025 and are used up on 31 July 2027.",
+      "value": "2025-08-01"
+    }
+  ]
+}

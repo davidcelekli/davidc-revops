@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Hale Zultvux",
+    "billing_email": "ap@bruvale.example",
+    "company_number": "CN-66665",
+    "name": "Bruvale plc",
+    "phone": "555-0165",
+    "po_number": "PO-5369",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-113570"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+      "quantity": "22",
+      "sku": "TRL-NURSE-VISIT"
+    }
+  ],
+  "name": "Order form: Bruvale plc",
+  "signatories": [
+    {
+      "email": "hale.zultvux@bruvale.example",
+      "name": "Hale Zultvux",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vero.cyltnurn@trialvane.example",
+      "name": "Vero Cyltnurn",
+      "role": "provider",
+      "title": "Account Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Bruvale plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRIA-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Trialvane Inc.",
+    "seller_name": "Trialvane",
+    "use_case": "Operations for Bruvale plc"
+  }
+}

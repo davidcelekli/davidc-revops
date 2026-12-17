@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "drafts_abandoned": {
+   "direction": "lower",
+   "label": "drafts abandoned",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

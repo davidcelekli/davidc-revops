@@ -1,0 +1,17 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "payroll_link",
+  "bank_feed"
+ ],
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "mid-market",
+ "signals": {
+  "site_visits": {
+   "scale": "stars"
+  }
+ },
+ "weights": "start"
+}

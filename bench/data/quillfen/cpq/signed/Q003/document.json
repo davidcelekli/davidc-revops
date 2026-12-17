@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briajael",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Ziakund",
+      "email": "bram.ziakund@briajael.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Diaxpria",
+      "email": "dov.diaxpria@quillfen.example",
+      "title": "Managing Partner"
+    }
+  ],
+  "files": {
+    "document.md": "583f6c4f3f8f219c85f42fe345afd4ce2ecdcae3cd90a938db8622f623c0a5c7",
+    "document.html": "78a1ab3db241fea3d937b69be23c4e978c3553bf45dfc4f476630dc8882d5289",
+    "document.pdf": "23f24ec6ddc21c95b70fc8d995fb0bb4bc72f7881a25fd7f9612721811a981b9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f4a3616aa6f3fb4602e7fb21a86731db4ab0c69dbb28bd8286b35ae72d313e30",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

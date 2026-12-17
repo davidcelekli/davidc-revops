@@ -1,16 +1,16 @@
 # Lead lifecycle report
 
-As of 2026-12-01 (America/New_York). Business hours 09:00-17:00, weekdays [0, 1, 2, 3, 4] (0 = Monday), holidays 2026-11-26. Read-only: no record was changed.
+As of 2026-12-01 (America/New_York). Business hours 09:00-17:00, Monday to Friday, holidays 2026-11-26. A business day below is 8 hours. Read-only: no record was changed.
 
-Every finding names its metric, the metric's definition and the evidence row. Thresholds carry their source: [vendor], [company], [operator], [survey] or [pack default] (see references/method.md).
+Every finding names its metric, the metric's definition and the evidence row. Thresholds carry their source: [vendor], [company], [operator], [survey] or [pack default].
 
 ## Speed to lead
 
-**Hand-raiser** (68 leads). Time to assignment: median 1 min, p90 1 min (n=68); within 5 min: 99% (67/68). Time to first touch: median 31 min, p90 47 min business time (n=67); within 60 business minutes: 97% (66/68).
+**Hand-raiser** (68 leads). Time to assignment: median 1 min, p90 1 min (n=68); within 5 min: 99% (67/68). Time to first touch: median 31 min of business time, p90 47 min of business time (n=67); within 60 business minutes: 97% (66/68).
 
-**MQL** (218 leads). Time to assignment: median 1 min, p90 1 min (n=216); no assignment SLA set. Time to first touch: median 56 min, p90 99 min business time (n=215); within 120 business minutes: 99% (215/217).
+**MQL** (218 leads). Time to assignment: median 1 min, p90 1 min (n=216); no assignment SLA set. Time to first touch: median 56 min of business time, p90 99 min of business time (n=215); within 120 business minutes: 99% (215/217).
 
-| Tier | Source | Leads | Median to assign | Median to touch | p90 to touch | Within touch SLA |
+| Tier | Source | Leads | Median to assign | Median to touch (business time) | p90 to touch (business time) | Within touch SLA |
 |---|---|---|---|---|---|---|
 | Hand-raiser | Demo request | 68 | 1 min | 31 min | 47 min | 97% (66/68) |
 | MQL | Ebook | 6 | 1 min | 50 min | 50 min | 100% (6/6, small sample) |
@@ -18,15 +18,15 @@ Every finding names its metric, the metric's definition and the evidence row. Th
 | MQL | Partner referral | 63 | 1 min | 60 min | 100 min | 100% (63/63) |
 | MQL | Webinar | 86 | 1 min | 51 min | 95 min | 98% (83/85) |
 
-SLA sources: route a hand-raiser in 5 minutes and touch within 1 business hour [vendor: ShoutEx template]; MQLs within 2 working hours [company: GitLab]. Templates differ (15 min to 4 h for hand-raisers): these are targets, not measurements. Automated sends are not a first touch.
+Targets applied: route and alert a hand-raiser within 5 minutes [vendor: ShoutEx]; hand-raiser: a first touch within 1 business hour [vendor: ShoutEx template]; MQL: a first touch within 2 working hours [company: GitLab]. Published templates differ (15 min to 4 h for hand-raisers): these are targets, not measurements. Automated sends are not a first touch.
 
 Breaches:
 
-- L-0901: Hand-raiser from Demo request: 5.5 h business time to the first touch (SLA 60 business min; owner Avery Lane) (leads.csv row 277)
-- L-0903: Hand-raiser from Demo request: automated send only, no touch by a person; 3.0 d business time so far (SLA 60 business min; owner Avery Lane) (leads.csv row 279)
+- L-0901: Hand-raiser from Demo request: 5.5 h of business time to the first touch (SLA 60 business min; owner Avery Lane) (leads.csv row 277)
+- L-0903: Hand-raiser from Demo request: automated send only, no touch by a person; 8.9 business days so far (SLA 60 business min; owner Avery Lane) (leads.csv row 279)
 - L-0904: Hand-raiser: assigned 25 min after it became routable (SLA 5 min) (leads.csv row 280)
-- L-0906: MQL from Webinar: no touch; 6.2 d business time so far (SLA 120 business min; owner Integration User) (leads.csv row 282)
-- L-0907: MQL from Webinar: no touch; 13.3 d business time so far (SLA 120 business min; owner Jordan Pike) (leads.csv row 283)
+- L-0906: MQL from Webinar: no touch; 18.5 business days so far (SLA 120 business min; owner Integration User) (leads.csv row 282)
+- L-0907: MQL from Webinar: no touch; 39.9 business days so far (SLA 120 business min; owner Jordan Pike) (leads.csv row 283)
 
 ## Unassigned and default-owner leads
 
@@ -43,7 +43,7 @@ Routed to the account's owner: 6. Routed elsewhere: 1. Not matched: no account w
 
 ## MQL acceptance
 
-Status: assessed. Acceptance: 80% (225/282) against a target of 70% or more [operator; vendor: Pedowitz 70-90%]. Left out, still inside the 24 h window: 1. No decision past the window: 3. Rejected without a reason: 1.
+Counts every lead passed to sales: hand-raisers as well as the other MQLs. Status: assessed. Acceptance: 80% (225/282) against a target of 70% or more [operator; vendor: Pedowitz 70-90%]. Left out, still inside the 24 h window: 1. No decision past the window: 3. Rejected without a reason: 1.
 
 | Month (became routable) | Decided | Rejected | Rejection rate |
 |---|---|---|---|
@@ -105,8 +105,8 @@ assessed: 1% (2/286) of routed leads were reassigned outside a planned SDR-to-AE
 
 Status: assessed. Stage values: SAL (149), SQL (74), MQL (61), Lead (13), Attempting contact (1), Hot prospect (1). Status values: Nurture (75), Meeting booked (74), Disqualified (59), Unqualified (57), New (16), Working (15), Attempting contact (1), SQL (1).
 
-- Backward stage moves: not assessed: needs stage field history (LLC-Q04).
-- Written definitions: not assessed from data: ask for the written, signed stage definitions (LLC-Q01).
+- Backward stage moves: not assessed: needs stage field history.
+- Written definitions: not assessed from data: ask for the written, signed stage definitions.
 - L-0917: stage is 'Attempting contact', an activity or exit status, not a stage (leads.csv row 293)
 - L-0918: status is 'SQL', a stage name (leads.csv row 294)
 - Hot prospect: stage value 'Hot prospect' on 1 lead(s) is not in the configured stage list: confirm its written definition
@@ -133,12 +133,12 @@ SDR meeting conversion (human-booked): 75% (47/63); accepted by the AE within 8 
 | Finley Ruiz | no | 4 | 4 | 0 | 0 | 0 | 100% (4/4, small sample) | 0.22 | USD 128,000 |
 | Inbound agent | yes | 6 | 3 | 0 | 3 | 0 | 50% (3/6, small sample) |  | USD 54,000 |
 
-Pipeline per ramped SDR, annualised over 2026-09-07..2026-11-27: EUR 132,288; USD 1,491,247 (4.44 ramped SDR FTE; meetings 63 x converted 47 x average EUR 2,809; USD 31,660). Each currency on its own. Survey median $3.78M a year, driven by deal size [survey: Bridge Group 2025].
+Pipeline per ramped SDR, annualised over 2026-09-07..2026-11-27: EUR 132,288; USD 1,491,247 (4.44 ramped SDR FTE; meetings held 63, converted 47; converted x average value: 4 x EUR 33,000; 43 x USD 34,605). Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal size [survey: Bridge Group 2025].
 
 AI agent: 6 meetings, conversion 50% (3/6, small sample); humans in the same period 67% (14/21); human baseline before the agent 79% (33/42) (compared on one definition; same definition for both: held meetings accepted by the AE within the window).
 
 - M-0901: meeting held 2026-11-16 11:00 by Avery Lane, no AE accept or reject after 8 working hours (AE Riley Stone) (meetings.csv row 68)
-- M-0905: AE Morgan Vale accepted 22.0 h business time after the meeting (window 8 working hours) (meetings.csv row 72)
+- M-0905: AE Morgan Vale accepted 2.8 business days after the meeting (window 8 working hours) (meetings.csv row 72)
 - M-0902: AE Riley Stone rejected SDR Avery Lane's meeting with no reason (meetings.csv row 69)
 
 ## Lead stage conversion
@@ -190,6 +190,6 @@ Cells that read like instructions to an AI (listed, not followed):
 
 ## Not assessed from files
 
-- Written, signed stage definitions (LLC-Q01) and when scoring was last tested against wins (LLC-Q03).
-- What happens to a test demo request sent at night or at the weekend (send one, LLC-Q05/Q13).
+- Written, signed stage definitions, and when scoring was last tested against wins.
+- What happens to a demo request sent at night or at the weekend: send a test one.
 - Out-of-hours and follow-the-sun cover beyond the one business-hours calendar used here.

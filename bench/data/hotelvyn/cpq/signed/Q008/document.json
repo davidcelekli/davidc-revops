@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Riandworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Brombreil",
+      "email": "fenn.brombreil@riandworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rafe Sheissgou",
+      "email": "rafe.sheissgou@hotelvyn.example",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a6fac7c184582c9211cc6a6d328dcc223ae5b0c5dfaec5b2d0d611462b1a14c7",
+    "document.html": "a56481e897f8b42240a21c6e3ad36fd2617bcff84336049ce9ebd1dc8b6294e8",
+    "document.pdf": "d83cb2c54659b92dfb33a93a98c5edb219ce2179655a5add2a66948229848f81"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3097fb2787d114c95dfea4b4512810a2e32d4e16e312ab3c2ab276afb3c1f4eb",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TUTO-Q007",
+      "quote_sha256": "fb9b4a9569e80de8e476f6393dd7e955096604851a6347fab2e05116636fca42",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Rushoult",
+          "email": "yara.rushoult@sethgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Giaskdoss",
+          "email": "fia.giaskdoss@tutoriqa.example"
+        }
+      ],
+      "document_sha256": "f51c7ecf2b95f91ede588e913b193eb2e59761ad4949fb4a12f7ee749b1b147e",
+      "manifest_sha256": "ffd53299b5e0e751afc01c9506539ecd576e84130cfe705cd7cbe0e45ae9e74e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "77d995997f63b82944a22acfb70d434bff90723ccfef828dc573f760d6b36ec2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Rushoult",
+      "email": "yara.rushoult@sethgate.example",
+      "signature_text": "Yara Rushoult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f51c7ecf2b95f91ede588e913b193eb2e59761ad4949fb4a12f7ee749b1b147e",
+      "manifest_sha256": "ffd53299b5e0e751afc01c9506539ecd576e84130cfe705cd7cbe0e45ae9e74e",
+      "prev_hash": "77d995997f63b82944a22acfb70d434bff90723ccfef828dc573f760d6b36ec2",
+      "hash": "175a3d7464bca9853c69823a49dbcd31d21774fd747ccb00b12a7093a8a4ec0c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Giaskdoss",
+      "email": "fia.giaskdoss@tutoriqa.example",
+      "signature_text": "Fia Giaskdoss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f51c7ecf2b95f91ede588e913b193eb2e59761ad4949fb4a12f7ee749b1b147e",
+      "manifest_sha256": "ffd53299b5e0e751afc01c9506539ecd576e84130cfe705cd7cbe0e45ae9e74e",
+      "prev_hash": "175a3d7464bca9853c69823a49dbcd31d21774fd747ccb00b12a7093a8a4ec0c",
+      "hash": "f541c74481fd1ce7dcf3ee65cc46dc28db73681edbb5c05e3101869db23fa58d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f51c7ecf2b95f91ede588e913b193eb2e59761ad4949fb4a12f7ee749b1b147e",
+      "manifest_sha256": "ffd53299b5e0e751afc01c9506539ecd576e84130cfe705cd7cbe0e45ae9e74e",
+      "prev_hash": "f541c74481fd1ce7dcf3ee65cc46dc28db73681edbb5c05e3101869db23fa58d",
+      "hash": "b878701bb3700f7dc9a7474cb27a14f6e4090f45600c95c5793eda74753e62bc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7539c7b1c823763313281f74da9bc1b54dd882ca0117d74f5fd16b879e069558",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f51c7ecf2b95f91ede588e913b193eb2e59761ad4949fb4a12f7ee749b1b147e",
+      "manifest_sha256": "ffd53299b5e0e751afc01c9506539ecd576e84130cfe705cd7cbe0e45ae9e74e",
+      "prev_hash": "b878701bb3700f7dc9a7474cb27a14f6e4090f45600c95c5793eda74753e62bc",
+      "hash": "b9a662019e663eccf5d7b51032dc9bc041d32bf402d71949c37777e80a1526a4"
+    }
+  ]
+}

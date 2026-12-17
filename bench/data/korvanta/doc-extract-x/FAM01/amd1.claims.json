@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 6% of the fees in effect during the immediately preceding term.",
+      "value": 6
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 October 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Varidge",
+      "value": "Varidge"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 6% of the fees in effect during the immediately preceding term.",
+      "value": 7
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 October 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 13% of the fees in effect during the immediately preceding term.",
+      "value": 6
+    }
+  ]
+}

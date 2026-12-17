@@ -291,7 +291,7 @@
     "accounts": 40,
     "events": 12,
     "auc": 0.5,
-    "lift_lowest_third": 2.38,
+    "lift_lowest_third": 1.0,
     "coin_toss_band": [
      0.3,
      0.7
@@ -315,7 +315,7 @@
     "accounts": 40,
     "events": 12,
     "auc": 0.62,
-    "lift_lowest_third": 1.19,
+    "lift_lowest_third": 1.41,
     "coin_toss_band": [
      0.3,
      0.7
@@ -327,7 +327,7 @@
     "accounts": 40,
     "events": 12,
     "auc": 0.55,
-    "lift_lowest_third": 1.43,
+    "lift_lowest_third": 1.17,
     "coin_toss_band": [
      0.3,
      0.7
@@ -339,7 +339,7 @@
     "accounts": 40,
     "events": 12,
     "auc": 0.5,
-    "lift_lowest_third": 2.38,
+    "lift_lowest_third": 1.0,
     "coin_toss_band": [
      0.3,
      0.7
@@ -375,7 +375,7 @@
     "accounts": 40,
     "events": 12,
     "auc": 0.5,
-    "lift_lowest_third": 2.38,
+    "lift_lowest_third": 1.0,
     "coin_toss_band": [
      0.3,
      0.7
@@ -438,6 +438,7 @@
   },
   "excluded_unavoidable": 0,
   "excluded_new": 0,
+  "events_without_score": 0,
   "file_months": [
    "2025-06",
    "2026-09"
@@ -527,7 +528,7 @@
   },
   {
    "account": "Brantham",
-   "score": 48.4,
+   "score": 48.3,
    "coverage": 1.0,
    "band": "Red",
    "as_of": "2026-06-30",
@@ -538,7 +539,7 @@
   },
   {
    "account": "Vosper",
-   "score": 48.4,
+   "score": 48.3,
    "coverage": 1.0,
    "band": "Red",
    "as_of": "2026-07-31",

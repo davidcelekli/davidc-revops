@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Jendwell Ltd",
+ "template": "order_form",
+ "currency": "CAD",
+ "term_months": 18,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Jendwell Ltd",
+  "billing_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "company_number": "REG-40691",
+  "registered_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Yuki Tyrnstaex",
+  "billing_email": "ap@jendwell.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Spotvelde Media",
+  "seller_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "order_number": "X-SPOT-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jendwell Ltd only",
+  "data_region": "CA",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Spotvelde Media",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Tyrnstaex",
+   "email": "yuki.tyrnstaex@jendwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Pruvur",
+   "email": "wren.pruvur@spotvelde.example",
+   "title": "Media Sales Consultant"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+     "quantity": "20",
+     "sku": "SPT-STAND-SPOT"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-09-19",
+     "sku": "SPT-STAND-SPOT"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+     "quantity": "45",
+     "sku": "SPT-STAND-SPOT"
+    }
+   ]
+  }
+ ]
+}

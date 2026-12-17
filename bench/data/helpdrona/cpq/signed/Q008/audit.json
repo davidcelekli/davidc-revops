@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HELP-Q008",
+      "quote_sha256": "2d429313465462c005e8d878f14be79dc44b586783f79874f3830d4c91aab28b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Prafu",
+          "email": "fenn.prafu@toulford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Brouhe",
+          "email": "sian.brouhe@helpdrona.example"
+        }
+      ],
+      "document_sha256": "ae2210eb13f3cca63d386f1fe34aa4d050de846e8fed31571b21733276fdb672",
+      "manifest_sha256": "912a95e75ee1237f60953a11272d0f07185f5d73355a04c227d98dc65680c9e9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "75750b0957f827635a2e7cf70bf76b89a9489d2e2fa9e6663994b1116abaf960"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Prafu",
+      "email": "fenn.prafu@toulford.example",
+      "signature_text": "Fenn Prafu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ae2210eb13f3cca63d386f1fe34aa4d050de846e8fed31571b21733276fdb672",
+      "manifest_sha256": "912a95e75ee1237f60953a11272d0f07185f5d73355a04c227d98dc65680c9e9",
+      "prev_hash": "75750b0957f827635a2e7cf70bf76b89a9489d2e2fa9e6663994b1116abaf960",
+      "hash": "d3249fdca8572c0d19236c7b8496909a1269ef8492946e1cd16670fcca93d6b5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Brouhe",
+      "email": "sian.brouhe@helpdrona.example",
+      "signature_text": "Sian Brouhe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae2210eb13f3cca63d386f1fe34aa4d050de846e8fed31571b21733276fdb672",
+      "manifest_sha256": "912a95e75ee1237f60953a11272d0f07185f5d73355a04c227d98dc65680c9e9",
+      "prev_hash": "d3249fdca8572c0d19236c7b8496909a1269ef8492946e1cd16670fcca93d6b5",
+      "hash": "8d94a41630db85b639842e3ea421ca80e758f4ed8c0c2012ee33a22885d86e1d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae2210eb13f3cca63d386f1fe34aa4d050de846e8fed31571b21733276fdb672",
+      "manifest_sha256": "912a95e75ee1237f60953a11272d0f07185f5d73355a04c227d98dc65680c9e9",
+      "prev_hash": "8d94a41630db85b639842e3ea421ca80e758f4ed8c0c2012ee33a22885d86e1d",
+      "hash": "9e9077b551b37c7e5d378278a0d81af1a384470b582a02917e47e03aefb54088"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6431acf066ecfcc3aa071f78aca977e3ce44f8256750ed91817c466ef35c6012",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae2210eb13f3cca63d386f1fe34aa4d050de846e8fed31571b21733276fdb672",
+      "manifest_sha256": "912a95e75ee1237f60953a11272d0f07185f5d73355a04c227d98dc65680c9e9",
+      "prev_hash": "9e9077b551b37c7e5d378278a0d81af1a384470b582a02917e47e03aefb54088",
+      "hash": "b0612e3f7b490d92aff04b755780e82ac6634bb8a491c546c7681ed590e073db"
+    }
+  ]
+}

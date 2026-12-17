@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "discount",
+      "id": "true-1",
+      "page": 3,
+      "quote": "For each product ordered the Reseller is charged what remains of the list price once 30% of it has been taken away.",
+      "value": 30
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Annual Recurring Fee: EUR 5.880,00",
+      "value": "5880.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Billing Frequency: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signature Date: 15/01/2026",
+      "value": "2026-01-15"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Ceworks",
+      "value": "Ceworks"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "For each product ordered the Reseller is charged what remains of the list price once 30% of it has been taken away.",
+      "value": 31
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Annual Recurring Fee: EUR 5.880,00",
+      "value": "6468.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 6.780,00",
+      "value": "6780.00"
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "For each product ordered the Reseller is charged what remains of the list price once 37% of it has been taken away.",
+      "value": 30
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

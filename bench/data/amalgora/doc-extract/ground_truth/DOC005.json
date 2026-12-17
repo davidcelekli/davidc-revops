@@ -1,0 +1,79 @@
+{
+  "account_id": "A00295",
+  "contract_id": "K000470",
+  "date_style": "long_eu",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 5
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 33585.2
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Serfield Ltd"
+    },
+    "discount": {
+      "page": 1,
+      "value": 10.2
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 37400.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 33585.2
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-07-17"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 67170.4
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Serfield Ltd"
+}

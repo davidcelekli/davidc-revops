@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Yara Griamte",
+    "billing_email": "ap@shothgate.example",
+    "company_number": "CN-76234",
+    "name": "Shothgate",
+    "phone": "555-0186",
+    "po_number": "PO-2545",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-364139"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PRT-GLOBA-MOVEM-LICEN"
+    },
+    {
+      "quantity": "5",
+      "sku": "PRT-NAMED-ANALY"
+    }
+  ],
+  "name": "Order form: Shothgate",
+  "signatories": [
+    {
+      "email": "yara.griamte@shothgate.example",
+      "name": "Yara Griamte",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yara.soju@portalune.example",
+      "name": "Yara Soju",
+      "role": "provider",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Shothgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PORT-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Portalune Inc.",
+    "seller_name": "Portalune",
+    "use_case": "Automation for Shothgate"
+  }
+}

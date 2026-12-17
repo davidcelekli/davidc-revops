@@ -1,0 +1,474 @@
+{
+  "account": "Naprour",
+  "account_id": "A00244",
+  "arr": [
+    {
+      "arr": 5760,
+      "date": "2023-10-01"
+    },
+    {
+      "arr": 6000,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 8400,
+      "date": "2025-07-01"
+    },
+    {
+      "arr": 12000,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        5760
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2023-09-25",
+      "discount": 20,
+      "distractors": [],
+      "end": "2026-09-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2023-0218",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 5760,
+          "end": "2026-09-30",
+          "fee": 17280,
+          "label": "Period 1",
+          "months": 36,
+          "price": 192,
+          "qty": 30,
+          "start": "2023-10-01"
+        }
+      ],
+      "product": "Signature plan",
+      "quote_total": 17280,
+      "recurring": 17280,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Orin Feima",
+        "Ada Truco"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        }
+      ],
+      "start": "2023-10-01",
+      "start_event": null,
+      "tcv": 17280,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        6000,
+        8400,
+        12000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 120,
+      "number": "OF-2025-0228",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 6000,
+          "end": "2025-06-30",
+          "fee": 3000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 240,
+          "qty": 25,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 8400,
+          "end": "2025-12-31",
+          "fee": 4200,
+          "label": "Period 2",
+          "months": 6,
+          "price": 240,
+          "qty": 35,
+          "start": "2025-07-01"
+        },
+        {
+          "annual": 12000,
+          "end": "2026-12-31",
+          "fee": 12000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 240,
+          "qty": 50,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Signature plan",
+      "quote_total": 17088,
+      "recurring": 19200,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Nyla Prazand",
+        "Elin Joulttres"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 19200,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-09-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": "2025-01-01",
+      "start": "2023-10-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1440,
+        "date": "2023-10-01",
+        "due": "2023-10-31",
+        "end": "2023-12-31",
+        "start": "2023-10-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 1500,
+        "date": "2025-01-01",
+        "due": "2025-05-01",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2025-04-01",
+        "due": "2025-07-30",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 2100,
+        "date": "2025-07-01",
+        "due": "2025-10-29",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 2100,
+        "date": "2025-10-01",
+        "due": "2026-01-29",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2026-01-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2026-04-01",
+        "due": "2026-07-30",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2026-07-01",
+        "due": "2026-10-29",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2026-10-01",
+        "due": "2027-01-29",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Pramere plc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 6",
+    "Claims by Third Parties": "Section 13",
+    "Earlier Agreements": "Section 5",
+    "Fault Clearance on Equipment": "Section 15",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 11",
+    "Form of Conclusion": "Section 9",
+    "Getting in touch": "Section 15",
+    "House rules": "Section 7",
+    "If part of this does not hold up": "Section 17",
+    "If something goes wrong": "Section 12",
+    "Keeping things private": "Section 8",
+    "Nature of Generated Output": "Section 16",
+    "No favours": "Section 8",
+    "People who help us": "Section 14",
+    "Ranking of the Tender Documents": "Section 13",
+    "Security of Supply": "Section 9",
+    "Special Terms": "Section 6",
+    "Talking about each other in public": "Section 16",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 12",
+    "Training Data and Privacy": "Section 10",
+    "Who owns what": "Section 14",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 5760,
+      "doc": "order1",
+      "end": "2024-12-31",
+      "line": "Signature plan",
+      "start": "2023-10-01"
+    },
+    {
+      "annual": 6000,
+      "doc": "order2",
+      "end": "2025-06-30",
+      "line": "Signature plan",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 8400,
+      "doc": "order2",
+      "end": "2025-12-31",
+      "line": "Signature plan",
+      "start": "2025-07-01"
+    },
+    {
+      "annual": 12000,
+      "doc": "order2",
+      "end": "2026-12-31",
+      "line": "Signature plan",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "replace"
+}

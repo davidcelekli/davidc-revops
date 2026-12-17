@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OTAV-Q009",
+      "quote_sha256": "90bd86709699f057efce04165b2437d4546e373d9fba13e741101527dff6fa78",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Zaergriath",
+          "email": "bea.zaergriath@parkport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Nygrael",
+          "email": "cass.nygrael@otavelle.example"
+        }
+      ],
+      "document_sha256": "d2a1d4e5590302e3d8ac10e2adec3f13f3a38570a6748bbac1048317facefe1e",
+      "manifest_sha256": "28342f785f376b80f6969d553d21f743a4dc36d9396b3c98835b1fe1e20be709",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "45a8796b1eb69a6c8dd081933a136da6659865e95a392e67e77679e91159a5f3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Zaergriath",
+      "email": "bea.zaergriath@parkport.example",
+      "signature_text": "Bea Zaergriath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d2a1d4e5590302e3d8ac10e2adec3f13f3a38570a6748bbac1048317facefe1e",
+      "manifest_sha256": "28342f785f376b80f6969d553d21f743a4dc36d9396b3c98835b1fe1e20be709",
+      "prev_hash": "45a8796b1eb69a6c8dd081933a136da6659865e95a392e67e77679e91159a5f3",
+      "hash": "0e1d91ad469cbe3403c44fa5041417b45f451a224f91442c70d0d70445acdb5c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Nygrael",
+      "email": "cass.nygrael@otavelle.example",
+      "signature_text": "Cass Nygrael",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2a1d4e5590302e3d8ac10e2adec3f13f3a38570a6748bbac1048317facefe1e",
+      "manifest_sha256": "28342f785f376b80f6969d553d21f743a4dc36d9396b3c98835b1fe1e20be709",
+      "prev_hash": "0e1d91ad469cbe3403c44fa5041417b45f451a224f91442c70d0d70445acdb5c",
+      "hash": "2d023f97325c8bcb01892e303c0da331dc03d047f077ef889dc5c99d7dfecde7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2a1d4e5590302e3d8ac10e2adec3f13f3a38570a6748bbac1048317facefe1e",
+      "manifest_sha256": "28342f785f376b80f6969d553d21f743a4dc36d9396b3c98835b1fe1e20be709",
+      "prev_hash": "2d023f97325c8bcb01892e303c0da331dc03d047f077ef889dc5c99d7dfecde7",
+      "hash": "5162a66e4f16bfe432329df3326932016f83ba410b1dadbd0da8c6ae894942ef"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d569863d3991906768df96b1f5414a9e1cf056756c5ab9defe0bb386543169a3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2a1d4e5590302e3d8ac10e2adec3f13f3a38570a6748bbac1048317facefe1e",
+      "manifest_sha256": "28342f785f376b80f6969d553d21f743a4dc36d9396b3c98835b1fe1e20be709",
+      "prev_hash": "5162a66e4f16bfe432329df3326932016f83ba410b1dadbd0da8c6ae894942ef",
+      "hash": "10789f2c94f1ff6550cb9c11d2207b50b324311e0d4f23a1599e1c308c7f2d06"
+    }
+  ]
+}

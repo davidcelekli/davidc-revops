@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Zuvwell Ltd",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Zuvwell Ltd",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40395",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Tove Sheidu",
+  "billing_email": "ap@zuvwell.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zuvwell Ltd only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tove Sheidu",
+   "email": "tove.sheidu@zuvwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "167",
+     "discount_percent": "3.35",
+     "sku": "BTN-STAND-SLAB"
+    },
+    {
+     "quantity": "1",
+     "sku": "BTN-SITE-CRANE-COVER"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

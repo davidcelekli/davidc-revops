@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Quin Jothvae",
+    "billing_email": "ap@braekynd.example",
+    "company_number": "CN-68309",
+    "name": "Braekynd",
+    "phone": "555-0193",
+    "po_number": "PO-1216",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-707487"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PRT-GLOBA-MOVEM-LICEN"
+    },
+    {
+      "quantity": "15",
+      "sku": "PRT-NAMED-ANALY"
+    }
+  ],
+  "name": "Order form: Braekynd",
+  "signatories": [
+    {
+      "email": "quin.jothvae@braekynd.example",
+      "name": "Quin Jothvae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.heisza@portalune.example",
+      "name": "Esme Heisza",
+      "role": "provider",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Braekynd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PORT-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Portalune Inc.",
+    "seller_name": "Portalune",
+    "use_case": "Operations for Braekynd"
+  }
+}

@@ -27,9 +27,9 @@ WIKI = {
     "free_to_paid_months": (6, "areas/marketing.md: 'free-to-paid within six months' (Growth Unhinged 2026)"),
 }
 PACK = {"fiscal_year_start_month", "utc_offset_hours", "currency", "marketing_sources", "set_at_creation_grace_days",
-        "influence_lookback_days", "influence_channels", "min_closed_to_rank", "small_sample", "segment_untagged_max",
-        "pqa_window_days"}
-SETTINGS = {"fx", "sourced_by_map", "channel_map", "gross_margin", "spend_includes_sbc", "entry_model", "motion", "stage"}
+        "influence_lookback_days", "influence_channels", "min_closed_to_rank", "small_sample", "segment_untagged_max", "ltv_match_min",
+        "pqa_window_days", "ltv_min_churned"}
+SETTINGS = {"date_order", "fx", "sourced_by_map", "channel_map", "gross_margin", "spend_includes_sbc", "entry_model", "motion", "stage"}
 
 
 def method_rows():

@@ -1,0 +1,333 @@
+{
+  "account": "Tithford LLC",
+  "account_id": "A00022",
+  "arr": [
+    {
+      "arr": 24000000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 19200000,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "KR",
+  "currency": "KRW",
+  "docs": [
+    {
+      "annuals": [
+        24000000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM03/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480000,
+      "net_days": 45,
+      "number": "OF-2024-0319",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 24000000,
+          "end": "2026-12-31",
+          "fee": 72000000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 480000,
+          "qty": 50,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Speech platform fee",
+      "quote_total": 72000000,
+      "recurring": 72000000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Odo Stilei",
+        "Yara Thilliax"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 485000
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "volume_discount_tiers",
+          "vals": {
+            "t1_pct": 6,
+            "t1_qty": "100",
+            "t2_pct": 14,
+            "t2_qty": "200"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 72000000,
+      "tcv_stated": "plain",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 19200000,
+            "price": 384000,
+            "qty": 50
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2024-12-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.pdf",
+      "format": "pdf",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0319-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Moss Grourho",
+        "Hale Kaxwialt"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 15000
+          }
+        }
+      ],
+      "start": "2025-01-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 6000000,
+        "date": "2024-01-01",
+        "due": "2024-02-15",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 6000000,
+        "date": "2024-04-01",
+        "due": "2024-05-16",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 6000000,
+        "date": "2024-07-01",
+        "due": "2024-08-15",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 6000000,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 4800000,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Brastack Oy",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Definitions and Interpretation": "Section 1",
+    "Export Control": "Section 7",
+    "Fees": "Section 2",
+    "Invalidity of Provisions": "Section 9",
+    "Non-Disclosure": "Section 6",
+    "Other Provisions": "Section 11",
+    "Proprietary Rights": "Section 8",
+    "Special Terms": "Section 5",
+    "Survival": "Section 10",
+    "Term and Renewal": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 24000000,
+      "doc": "order",
+      "end": "2024-12-31",
+      "line": "Speech platform fee",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 19200000,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "Speech platform fee",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "reprice"
+}

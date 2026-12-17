@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Miltpruss",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Wanste",
+      "email": "amos.wanste@miltpruss.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Tipiss",
+      "email": "fia.tipiss@lexumbra.example",
+      "title": "Client Partner"
+    }
+  ],
+  "files": {
+    "document.md": "485fda9e210d57b5a33926f42a30c0b33062099a239a64556bd83c6da6c952a8",
+    "document.html": "34b2cfea26405bbc5f92a0295fde3d84c5c7882154b5ceb3ad9c6da2089409a8",
+    "document.pdf": "a1806c5364bf5942b24b82851238f9a6083810667d4be6d5732a5553cbd85a6f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4a13ff96d34dcf04b08a44cb07f660e80f5cb5bb02e72e1e195a205e1b4c7c6c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "account": "Stawell LLC",
+  "account_id": "A00082",
+  "arr": [
+    {
+      "arr": 408000000,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "KR",
+  "currency": "KRW",
+  "docs": [
+    {
+      "annuals": [
+        408000000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM06/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 30,
+      "number": "OF-2025-0612",
+      "one_time": 102000000,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 408000000,
+          "end": "2027-03-31",
+          "fee": 816000000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 4080000,
+          "qty": 100,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 918000000,
+      "recurring": 816000000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Kit Meinjork",
+        "Jory Jiaxlou"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 4085000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 816005000
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 918000000,
+      "tcv_stated": "unusual",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-05-22",
+      "distractors": [],
+      "end": "2026-02-28",
+      "fee": 300000000,
+      "file": "doc-extract-x/FAM06/sow.docx",
+      "format": "docx",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 120000000,
+          "due": "2025-06-30",
+          "name": "Signature of this order",
+          "pct": 40
+        },
+        {
+          "amount": 120000000,
+          "due": "2025-11-30",
+          "name": "Delivery",
+          "pct": 40
+        },
+        {
+          "amount": 60000000,
+          "due": "2026-02-28",
+          "name": "Final acceptance",
+          "pct": 20
+        }
+      ],
+      "net_days": 90,
+      "number": "SOW-2025-602",
+      "one_time": 300000000,
+      "pages": 5,
+      "periods": [],
+      "product": "Plant service agreement",
+      "quote_total": 300000000,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Nell Prorkquour",
+        "Rhea Quapreim"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1505000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "split": null,
+      "start": "2025-06-01",
+      "tcv": 300000000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM06",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 204000000,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-09-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 204000000,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2026-03-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 204000000,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-09-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 204000000,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2027-03-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 6,
+  "other": "Lesdiand",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Confidentiality": "Section 3",
+    "Execution in Counterparts": "Section 4",
+    "Fees": "Section 8",
+    "Law and Jurisdiction": "Section 5",
+    "Maintenance and Support Services": "Section 7",
+    "Maintenance of Insurance": "Section 6",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "Transfer of Rights": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 408000000,
+      "doc": "order1",
+      "end": "2027-03-31",
+      "line": "Plant service agreement",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "sow"
+}

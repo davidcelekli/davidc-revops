@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Geridge AS",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Geridge AS",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40506",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Teo Zeltstou",
+  "billing_email": "ap@geridge.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Skolvente",
+  "seller_address": "Eksempelveien 8, 7011 Trondheim",
+  "order_number": "X-SKOL-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Geridge AS only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Skolvente",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Teo Zeltstou",
+   "email": "teo.zeltstou@geridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Quin Bessgae",
+   "email": "quin.bessgae@skolvente.example",
+   "title": "Municipal Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SKL-CLASS-EDITI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SKL-TERM-START-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "SKL-PUPIL-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SKL-TIMET-IMPOR"
+  }
+ ]
+}

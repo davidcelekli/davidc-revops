@@ -1,0 +1,57 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Wyn Dirzy",
+    "billing_email": "ap@roustack.example",
+    "company_number": "CN-13719",
+    "name": "Roustack AG",
+    "phone": "555-0146",
+    "po_number": "PO-3445",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-121530"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "26",
+      "sku": "TRD-LISTE-MACHI"
+    }
+  ],
+  "name": "Order form: Roustack AG",
+  "signatories": [
+    {
+      "email": "wyn.dirzy@roustack.example",
+      "name": "Wyn Dirzy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.nuboun@tradozzle.example",
+      "name": "Mael Nuboun",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Roustack AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Analytics for Roustack AG"
+  }
+}

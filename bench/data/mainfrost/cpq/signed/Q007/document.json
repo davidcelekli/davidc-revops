@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Steiline BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Fidusk",
+      "email": "bram.fidusk@steiline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Shousgrou",
+      "email": "pia.shousgrou@mainfrost.example",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4b810f3b3f0593dd64f12c6ae9fb69f8d3bb9a219215a3d33512e1ae72b8024c",
+    "document.html": "c2a2c87c4227bdea3b7b711bff314857548e025504fc8796d2076f475f8982ef",
+    "document.pdf": "0dfc662e6f38da6222d708d22917b6caf676ef0bef3531fe5a71d60f3a160e70"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "12f3f501316d756681240e3b06bb1951381d8588da2f4ca9474630970d7ddae9",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Thiasspeiss",
+      "value": "Thiasspeiss"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Fees are billed once per Contract Year at the start of that year.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Invoices fall due for payment upon expiry of 30 days, the period beginning on the date of the invoice.",
+      "value": "Net 30"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 90 days before the current term ends.",
+      "value": "90 days"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 15.600,00",
+      "value": "15600.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Thiasspeiss",
+      "value": "Thiasspeiss Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Initial Term: 31 months",
+      "value": 24
+    }
+  ]
+}

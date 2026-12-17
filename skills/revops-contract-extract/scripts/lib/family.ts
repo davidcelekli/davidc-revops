@@ -5,10 +5,14 @@
  */
 import type { Amended, Section } from "./amendments.ts";
 import { effectiveOfText } from "./amendments.ts";
+import { blankSignature, withhold } from "./paper_status.ts";
 import type { Candidate, Derived, FieldResult, FieldsJson, Schema } from "./fields.ts";
-import { extractFields } from "./fields.ts";
+import { deletedValues, extractFields } from "./fields.ts";
+import { isNewParty } from "./relations.ts";
+import { sentencesOf } from "./terms.ts";
 import type { DocumentJson, Page } from "./model.ts";
 import type { DateOrder } from "./values.ts";
+import { endOfText } from "./values.ts";
 
 export interface Member { doc: DocumentJson; kind: Section["kind"] }
 export interface Place { document: string; page: number }
@@ -22,15 +26,18 @@ export interface FamilyField {
   others?: FamilyValue[];
   flags?: string[];
 }
+export interface StruckValue { field: string; value: string | number | boolean; display: string; document: string; page: number; author: string; date: string; deleted_text: string }
 export interface FamilyJson {
   schema_version: number;
   documents: { role: Section["kind"]; name: string; sha256: string; pages: number; title: string; effective?: string }[];
   fields: FamilyField[];
   derived: Derived[];
+  /** Word redlines in any of the files: values a tracked deletion struck. */
+  deleted_values: StruckValue[];
   checks: string[];
 }
 
-const norm = (name: string): string => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\b(?:inc|ltd|limited|llc|corp|corporation|gmbh|plc|co|company|sa|ag|bv)\b/g, "").replace(/\s+/g, " ").trim();
+const norm = (name: string): string => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\b(?:inc|ltd|ltda|limited|llc|corp|corporation|gmbh|plc|co|company|sa|ag|bv)\b/g, "").replace(/\s+/g, " ").trim();
 const ORDER_NO = /\border(?:\s+form)?\s+(?:no\.?\s*|number\s*|#\s*)?([A-Z]{0,6}-?\d[\w-]*)/gi;
 
 export function readFamily(members: readonly Member[], schema: Schema): FamilyJson {
@@ -61,6 +68,12 @@ export function readFamily(members: readonly Member[], schema: Schema): FamilyJs
     }
   }
   const base = ordered[0] as Member;
+  withhold(sections, ordered.map(textOf), ordered.map((m) => m.doc.source.name));
+  ordered.forEach((m, i) => {
+    const foreign = i === 0 || m.kind === "original" ? undefined : otherPaper(base, m, schema);
+    const section = sections[i];
+    if (foreign !== undefined && section !== undefined) section.withheld ??= foreign;
+  });
   const merged: DocumentJson = { ...base.doc, pages, text_length: offset, status: ordered.every((m) => m.doc.status === "ok") ? "ok" : "partial", suspicious: [], revisions: [] };
   delete merged.printed_toc;
   if (order === undefined) delete merged.date_order;
@@ -80,6 +93,16 @@ export function readFamily(members: readonly Member[], schema: Schema): FamilyJs
   const fields = out.fields.map((f): FamilyField => {
     if (f.status !== "found") return { name: f.name, status: f.status };
     if (f.matches !== undefined) return { name: f.name, status: f.status, others: f.matches.map(value) };
+    // Read only in an amendment: it stands as the amended value, and the original's place stays empty.
+    if ((f.flags ?? []).some((x) => x.startsWith("only_in_amendment"))) {
+      const from = sections.findLast((s) => s.page < (f.page ?? 1) || (s.page === f.page && s.start <= (f.start ?? 0)));
+      return {
+        name: f.name, status: f.status,
+        amended: f.amended === undefined ? { ...value(f), amendment: from?.title ?? "", ...(from?.effective === undefined ? {} : { effective: from.effective }) } : { ...value(f.amended), amendment: f.amended.amendment, ...(f.amended.effective === undefined ? {} : { effective: f.amended.effective }) },
+        ...(f.conflicts === undefined ? {} : { others: f.conflicts.map(value) }),
+        flags: (f.flags ?? []).map(own),
+      };
+    }
     return {
       name: f.name, status: f.status, original: value(f),
       ...(f.amended === undefined ? {} : { amended: { ...value(f.amended), amendment: f.amended.amendment, ...(f.amended.effective === undefined ? {} : { effective: f.amended.effective }) } }),
@@ -87,18 +110,73 @@ export function readFamily(members: readonly Member[], schema: Schema): FamilyJs
       ...(f.flags === undefined ? {} : { flags: f.flags.map(own) }),
     };
   });
+  newCustomer(ordered, sections, fields);
   return {
     schema_version: 1,
     documents: ordered.map((m, i) => ({ role: m.kind, name: m.doc.source.name, sha256: m.doc.source.sha256, pages: m.doc.pages.length, title: m.doc.title, ...(sections[i]?.effective === undefined ? {} : { effective: sections[i].effective }) })),
-    fields, derived: out.derived, checks: checksOf(ordered, sections, schema),
+    fields, derived: out.derived,
+    deleted_values: ordered.flatMap((m) => deletedValues(m.doc, schema, m.doc.date_order ?? order).map(({ text: _text, ...d }) => ({ ...d, document: m.doc.source.name }))),
+    checks: checksOf(ordered, sections, schema),
   };
+}
+
+const textOf = (m: Member): string => m.doc.pages.map((p) => p.text).join("\n");
+const partyOf = (m: Member, schema: Schema): string => String(extractFields(m.doc, schema, "family").fields.find((f) => f.name === "customer_name" && f.status === "found")?.value ?? "");
+const numbersOf = (m: Member): Set<string> => new Set([...`${m.doc.title}\n${textOf(m)}`.matchAll(ORDER_NO)].map((hit) => (hit[1] ?? "").toLowerCase()));
+
+/** Another customer and another order number: this amendment belongs to somebody else. One of the two alone is only a check. */
+function otherPaper(base: Member, one: Member, schema: Schema): string | undefined {
+  const [name, other] = [partyOf(base, schema), partyOf(one, schema)];
+  if (name === "" || other === "" || norm(name) === norm(other)) return undefined;
+  const [ours, theirs] = [numbersOf(base), numbersOf(one)];
+  if (ours.size === 0 || theirs.size === 0 || [...theirs].some((n) => ours.has(n))) return undefined;
+  if (sentencesOf(one.doc.pages).some((s) => isNewParty(s.text.replace(/\s+/g, " ")))) return undefined;
+  return `it names another customer ("${other}") and another order (${[...theirs].slice(0, 3).join(", ").toUpperCase()})`;
+}
+
+const NAME = String.raw`([\p{Lu}\d][\p{L}\p{N}.&'’-]*(?:,?\s+(?:&\s+|of\s+|and\s+)?[\p{Lu}\d][\p{L}\p{N}.&'’-]*){0,6})`;
+const STEPS_IN = [
+  new RegExp(String.raw`\b[Nn]ew\s+(?:[Cc]ustomer|[Pp]arty|[Cc]lient|[Bb]uyer)(?:\s+of\s+record)?\s*:\s*${NAME}`, "u"),
+  new RegExp(String.raw`${NAME}\s+(?:shall\s+be|is|are|will\s+be)\s+(?:hereby\s+)?substituted\s+for\b`, "u"),
+  new RegExp(String.raw`${NAME}\s+(?:shall\s+|will\s+)?(?:takes?|steps?)\s+(?:over|into|the\s+place\s+of)\b`, "u"),
+  new RegExp(String.raw`\b(?:transfers?|assigns?|transferred|assigned|novated?|novates)\b[^.;]{0,160}?\bto\s+${NAME}`, "u"),
+];
+const NOT_A_NAME = /^(?:the|this|that|its|such|customer|client|vendor|provider|supplier|buyer|agreement|order|contract|order form|new|as|with|from|all)\b(?:\s+\S+)?$/i;
+
+/** A novation puts another customer in the old one's place: its name goes beside the original's, or its sentence does. */
+function newCustomer(members: readonly Member[], sections: readonly Section[], fields: FamilyField[]): void {
+  const field = fields.find((f) => f.name === "customer_name");
+  if (field === undefined) return;
+  members.forEach((m, i) => {
+    if (m.kind !== "amendment") return;
+    const says = [...sentencesOf(m.doc.pages)].map((s) => ({ ...s, text: s.text.replace(/\s+/g, " ") })).filter((s) => isNewParty(s.text)).map((s) => ({
+      ...s, name: STEPS_IN.map((re) => re.exec(s.text)?.[1]).map((n) => (n === undefined ? undefined : endOfText(n.replace(/^\d+(?:\.\d+)+\s+/, "")))).find((n) => n !== undefined && !NOT_A_NAME.test(n)),
+    }));
+    // The sentence that names the newcomer, else the fullest one: a title says only that there is a novation.
+    const best = says.find((s) => s.name !== undefined) ?? says.sort((a, b) => b.text.length - a.text.length)[0];
+    if (best !== undefined) {
+      const { name, text, ...s } = best;
+      const title = sections[i]?.title ?? m.doc.title;
+      const effective = sections[i]?.effective;
+      if (name !== undefined && norm(name) !== norm(String(field.original?.value ?? ""))) {
+        field.status = "found";
+        field.amended = { document: m.doc.source.name, page: s.page, value: name, display: name, quote: text.slice(0, 300), confidence: "pattern", amendment: title, ...(effective === undefined ? {} : { effective }) };
+      }
+      field.flags = [...(field.flags ?? []), `party_changed: ${title} puts another party in the customer's place: "${text.slice(0, 220)}"`];
+    }
+  });
 }
 
 function checksOf(members: readonly Member[], sections: readonly Section[], schema: Schema): string[] {
   const out: string[] = [];
   const amendments = members.filter((m) => m.kind === "amendment");
   out.push(`Confirm each amendment is signed: ${amendments.map((m) => m.doc.source.name).join(", ")}. Nothing here checks signatures.`);
-  const party = (m: Member): string => String(extractFields(m.doc, schema, "family").fields.find((f) => f.name === "customer_name" && f.status === "found")?.value ?? "");
+  members.forEach((m, i) => {
+    const why = sections[i]?.withheld;
+    if (why !== undefined) out.push(`${m.doc.source.name} is not used for any "as amended" value: ${why}. If that is wrong, read its terms yourself.`);
+  });
+  for (const m of amendments) if (blankSignature(textOf(m))) out.push(`${m.doc.source.name} has a blank signature line: it may never have been signed.`);
+  const party = (m: Member): string => partyOf(m, schema);
   const base = members[0] as Member;
   const name = party(base);
   const text = (m: Member): string => m.doc.pages.map((p) => p.text).join("\n");
@@ -131,6 +209,7 @@ export function renderFamily(family: FamilyJson): string {
   }
   const missing = family.fields.filter((f) => f.status !== "found");
   if (missing.length > 0) L.push("", "## Not found or not assessed", "", missing.map((f) => `${f.name} (${f.status})`).join(", ") + ".");
+  if (family.deleted_values.length > 0) L.push("", "## Struck by a tracked deletion", "", ...family.deleted_values.map((d) => `- ${d.field}: ${cell(d.display, 60)} (${cell(d.document, 60)} p.${d.page}, by ${cell(d.author || "unknown", 60)}), in "${cell(d.deleted_text, 200)}"`));
   if (family.derived.length > 0) L.push("", "## Derived (computed, not stated)", "", ...family.derived.map((d) => `- ${d.name}: ${d.value}, ${cell(d.method, 300)}`));
   L.push("");
   return L.join("\n");

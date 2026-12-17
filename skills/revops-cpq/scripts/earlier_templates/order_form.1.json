@@ -1,0 +1,41 @@
+{
+  "slug": "order_form",
+  "name": "Order form",
+  "note": "Example terms, not legal advice. Have your own lawyer review any template before you send it.",
+  "roles": [
+    { "slug": "client", "name": "Customer", "kind": "signer", "step": 1 },
+    { "slug": "provider", "name": "Provider", "kind": "signer", "step": 2 }
+  ],
+  "sections": [
+    { "kind": "header", "name": "{{seller_name}}", "lines": ["{{seller_address}}"], "reference": "Order {{order_number}}" },
+    { "kind": "title", "text": "Order Form" },
+    { "kind": "text", "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use." },
+    { "kind": "details", "title": "Customer", "rows": [
+      { "label": "Customer", "value": "{{customer.name}}" },
+      { "label": "Billing address", "value": "{{customer.billing_address}}" },
+      { "label": "Contact", "value": "{{client.name}}" },
+      { "label": "Contact email", "value": "{{client.email}}" },
+      { "label": "Order number", "value": "{{order_number}}" },
+      { "label": "Offer valid until", "value": "{{offer_expires}}" }
+    ] },
+    { "kind": "details", "title": "Subscription", "rows": [
+      { "label": "Start date", "value": "{{start_on}}" },
+      { "label": "End date", "value": "{{end_on}}" },
+      { "label": "Term", "value": "{{term}}" },
+      { "label": "Currency", "value": "{{currency}}" },
+      { "label": "Billing", "value": "{{billing_frequency}}" },
+      { "label": "Payment terms", "value": "{{payment_terms}}" }
+    ] },
+    { "kind": "pricing", "key": "year_1", "title": "Pricing", "period": "Year 1" },
+    { "kind": "terms", "title": "Commercial terms", "clauses": [
+      { "heading": "Fees", "text": "The customer pays the net total of each year shown above, invoiced as set out under Billing and due within the payment terms. Taxes are added where they apply." },
+      { "heading": "Term and renewal", "text": "The subscription runs from the start date to the end date. Any renewal is agreed in a new order form." },
+      { "heading": "More units", "text": "Units added during the term are priced at the unit prices above, for the rest of the term, on a further order form." },
+      { "heading": "Governing agreement", "text": "This order form is made under the agreement between the parties dated {{agreement_date}}. Where the two differ, this order form decides for the items listed above." }
+    ] },
+    { "kind": "signatures", "title": "Signatures", "intro": "Each party signs to accept this order form.", "parties": [
+      { "role": "client", "label": "{{customer.name}}", "lines": ["name", "title", "signature", "date"] },
+      { "role": "provider", "label": "{{seller_name}}", "lines": ["name", "title", "signature", "date"] }
+    ] }
+  ]
+}

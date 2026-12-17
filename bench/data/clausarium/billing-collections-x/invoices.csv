@@ -1,0 +1,54 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Brivfield,FAM01-order-P1,2024-04-01,2024-05-31,2024-04-01,2024-06-30,2025,EUR,invoice,recurring,paid,2024-05-31,Cora Bumpan
+B-FAM01-order-P1-002,Brivfield,FAM01-order-P1,2024-07-01,2024-08-30,2024-07-01,2024-09-30,2025,EUR,invoice,recurring,paid,2024-08-30,Cora Bumpan
+B-FAM01-order-P1-003,Brivfield,FAM01-order-P1,2024-10-01,2024-11-30,2024-10-01,2024-12-31,2025,EUR,invoice,recurring,paid,2024-11-30,Cora Bumpan
+B-FAM01-order-P1-004,Brivfield,FAM01-order-P1,2025-01-01,2025-03-02,2025-01-01,2025-03-31,2025,EUR,invoice,recurring,paid,2025-03-02,Cora Bumpan
+B-FAM01-order-P3-001,Brivfield,FAM01-order-P3,2025-04-01,2025-05-31,2025-04-01,2025-06-30,3375,EUR,invoice,recurring,paid,2025-05-31,Cora Bumpan
+B-FAM01-order-P3-002,Brivfield,FAM01-order-P3,2025-07-01,2025-08-30,2025-07-01,2025-09-30,3375,EUR,invoice,recurring,paid,2025-08-30,Cora Bumpan
+B-FAM01-order-P3-003,Brivfield,FAM01-order-P3,2025-10-01,2025-11-30,2025-10-01,2025-12-31,3375,EUR,invoice,recurring,paid,2025-11-30,Cora Bumpan
+B-FAM01-order-P3-004,Brivfield,FAM01-order-P3,2026-01-01,2026-03-02,2026-01-01,2026-03-31,3375,EUR,invoice,recurring,paid,2026-03-02,Cora Bumpan
+B-FAM01-order-P4-001,Brivfield,FAM01-order-P4,2026-04-01,2026-05-31,2026-04-01,2026-06-30,3375,EUR,invoice,recurring,paid,2026-05-31,Cora Bumpan
+B-FAM01-order-P4-002,Brivfield,FAM01-order-P4,2026-07-01,2026-08-30,2026-07-01,2026-09-30,3375,EUR,invoice,recurring,paid,2026-08-30,Cora Bumpan
+B-FAM01-order-P4-003,Brivfield,FAM01-order-P4,2026-10-01,2026-11-30,2026-10-01,2026-12-31,3375,EUR,invoice,recurring,open,,Cora Bumpan
+B-FAM02-order1-P1-001,Myskrou,FAM02-order1-P1,2024-08-01,2024-10-30,2024-08-01,2024-10-31,2700,EUR,invoice,recurring,paid,2024-10-30,Cora Bumpan
+B-FAM02-order1-P1-002,Myskrou,FAM02-order1-P1,2024-11-01,2025-01-30,2024-11-01,2025-01-31,2700,EUR,invoice,recurring,paid,2025-01-30,Cora Bumpan
+B-FAM02-order1-P1-003,Myskrou,FAM02-order1-P1,2025-02-01,2025-05-02,2025-02-01,2025-04-30,2700,EUR,invoice,recurring,paid,2025-05-02,Cora Bumpan
+B-FAM02-order1-P1-004,Myskrou,FAM02-order1-P1,2025-05-01,2025-07-30,2025-05-01,2025-07-31,2700,EUR,invoice,recurring,paid,2025-07-30,Cora Bumpan
+B-FAM02-order1-P1-005,Myskrou,FAM02-order1-P1,2025-08-01,2025-10-30,2025-08-01,2025-10-31,2700,EUR,invoice,recurring,paid,2025-10-30,Cora Bumpan
+B-FAM02-order1-P1-006,Myskrou,FAM02-order1-P1,2025-11-01,2026-01-30,2025-11-01,2026-01-31,2700,EUR,invoice,recurring,paid,2026-01-30,Cora Bumpan
+B-FAM02-order2-P1-001,Myskrou,FAM02-order2-P1,2025-08-01,2025-10-30,2025-08-01,2027-07-31,53040,EUR,invoice,recurring,paid,2025-10-30,Cora Bumpan
+B-FAM03-order1-P1-001,Humere SA,FAM03-order1-P1,2025-01-01,2025-02-15,2025-01-01,2025-03-31,2700,GBP,invoice,recurring,paid,2025-02-15,Cora Bumpan
+B-FAM03-order1-P1-002,Humere SA,FAM03-order1-P1,2025-04-01,2025-05-16,2025-04-01,2025-06-30,2700,GBP,invoice,recurring,paid,2025-05-16,Cora Bumpan
+B-FAM03-order1-P1-003,Humere SA,FAM03-order1-P1,2025-07-01,2025-08-15,2025-07-01,2025-09-30,2700,GBP,invoice,recurring,paid,2025-08-15,Cora Bumpan
+B-FAM03-order1-P1-004,Humere SA,FAM03-order1-P1,2025-10-01,2025-11-15,2025-10-01,2025-12-31,2700,GBP,invoice,recurring,paid,2025-11-15,Cora Bumpan
+B-FAM03-order1-P1-005,Humere SA,FAM03-order1-P1,2026-01-01,2026-02-15,2026-01-01,2026-03-31,2700,GBP,invoice,recurring,paid,2026-02-15,Cora Bumpan
+B-FAM03-order1-P1-006,Humere SA,FAM03-order1-P1,2026-04-01,2026-05-16,2026-04-01,2026-06-30,2700,GBP,invoice,recurring,paid,2026-05-16,Cora Bumpan
+B-FAM03-order1-P1-007,Humere SA,FAM03-order1-P1,2026-07-01,2026-08-15,2026-07-01,2026-09-30,2700,GBP,invoice,recurring,paid,2026-08-15,Cora Bumpan
+B-FAM03-order1-P1-008,Humere SA,FAM03-order1-P1,2026-10-01,2026-11-15,2026-10-01,2026-12-31,2700,GBP,invoice,recurring,paid,2026-11-15,Cora Bumpan
+BV-FAM03-order1-P1-001,Humere SA,FAM03-order1-P1,2025-02-01,2025-03-18,2025-01-01,2025-01-31,585,GBP,invoice,usage,paid,2025-03-18,Cora Bumpan
+BV-FAM03-order1-P1-002,Humere SA,FAM03-order1-P1,2025-03-01,2025-04-15,2025-02-01,2025-02-28,484,GBP,invoice,usage,paid,2025-04-15,Cora Bumpan
+BV-FAM03-order1-P1-003,Humere SA,FAM03-order1-P1,2025-04-01,2025-05-16,2025-03-01,2025-03-31,412,GBP,invoice,usage,paid,2025-05-16,Cora Bumpan
+BV-FAM03-order1-P1-004,Humere SA,FAM03-order1-P1,2025-05-01,2025-06-15,2025-04-01,2025-04-30,339,GBP,invoice,usage,paid,2025-06-15,Cora Bumpan
+BV-FAM03-order1-P1-005,Humere SA,FAM03-order1-P1,2025-06-01,2025-07-16,2025-05-01,2025-05-31,480,GBP,invoice,usage,paid,2025-07-16,Cora Bumpan
+BV-FAM03-order1-P1-006,Humere SA,FAM03-order1-P1,2025-07-01,2025-08-15,2025-06-01,2025-06-30,389,GBP,invoice,usage,paid,2025-08-15,Cora Bumpan
+BV-FAM03-order1-P1-007,Humere SA,FAM03-order1-P1,2025-08-01,2025-09-15,2025-07-01,2025-07-31,278,GBP,invoice,usage,paid,2025-09-15,Cora Bumpan
+BV-FAM03-order1-P1-008,Humere SA,FAM03-order1-P1,2025-09-01,2025-10-16,2025-08-01,2025-08-31,386,GBP,invoice,usage,paid,2025-10-16,Cora Bumpan
+BV-FAM03-order1-P1-009,Humere SA,FAM03-order1-P1,2025-10-01,2025-11-15,2025-09-01,2025-09-30,307,GBP,invoice,usage,paid,2025-11-15,Cora Bumpan
+BV-FAM03-order1-P1-010,Humere SA,FAM03-order1-P1,2025-11-01,2025-12-16,2025-10-01,2025-10-31,516,GBP,invoice,usage,paid,2025-12-16,Cora Bumpan
+BV-FAM03-order1-P1-011,Humere SA,FAM03-order1-P1,2025-12-01,2026-01-15,2025-11-01,2025-11-30,275,GBP,invoice,usage,paid,2026-01-15,Cora Bumpan
+BV-FAM03-order1-P1-012,Humere SA,FAM03-order1-P1,2026-01-01,2026-02-15,2025-12-01,2025-12-31,279,GBP,invoice,usage,paid,2026-02-15,Cora Bumpan
+BV-FAM03-order1-P1-013,Humere SA,FAM03-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,221,GBP,invoice,usage,paid,2026-03-18,Cora Bumpan
+BV-FAM03-order1-P1-014,Humere SA,FAM03-order1-P1,2026-03-01,2026-04-15,2026-02-01,2026-02-28,548,GBP,invoice,usage,paid,2026-04-15,Cora Bumpan
+BV-FAM03-order1-P1-015,Humere SA,FAM03-order1-P1,2026-04-01,2026-05-16,2026-03-01,2026-03-31,448,GBP,invoice,usage,paid,2026-05-16,Cora Bumpan
+BV-FAM03-order1-P1-016,Humere SA,FAM03-order1-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,472,GBP,invoice,usage,paid,2026-06-15,Cora Bumpan
+BV-FAM03-order1-P1-017,Humere SA,FAM03-order1-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,231,GBP,invoice,usage,paid,2026-07-16,Cora Bumpan
+BV-FAM03-order1-P1-018,Humere SA,FAM03-order1-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,489,GBP,invoice,usage,paid,2026-08-15,Cora Bumpan
+BV-FAM03-order1-P1-019,Humere SA,FAM03-order1-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,532,GBP,invoice,usage,paid,2026-09-15,Cora Bumpan
+BV-FAM03-order1-P1-020,Humere SA,FAM03-order1-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,584,GBP,invoice,usage,paid,2026-10-16,Cora Bumpan
+BV-FAM03-order1-P1-021,Humere SA,FAM03-order1-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,306,GBP,invoice,usage,paid,2026-11-15,Cora Bumpan
+BV-FAM03-order1-P1-022,Humere SA,FAM03-order1-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,579,GBP,invoice,usage,open,,Cora Bumpan
+B-FAM04-order1-P1-001,Stoskvult Pty Ltd,FAM04-order1-P1,2025-03-01,2025-03-31,2025-03-01,2026-02-28,18000,EUR,invoice,recurring,paid,2025-03-31,Cora Bumpan
+B-FAM04-order1-P2-001,Stoskvult Pty Ltd,FAM04-order1-P2,2026-03-01,2026-03-31,2026-03-01,2027-02-28,26400,EUR,invoice,recurring,paid,2026-03-31,Cora Bumpan
+B-FAM04-order2-P1-001,Stoskvult Pty Ltd,FAM04-order2-P1,2025-08-01,2025-08-31,2025-08-01,2026-01-31,5760,EUR,invoice,recurring,paid,2025-08-31,Cora Bumpan
+B-FAM04-order2-P1-002,Stoskvult Pty Ltd,FAM04-order2-P1,2026-02-01,2026-03-03,2026-02-01,2026-07-31,5760,EUR,invoice,recurring,paid,2026-03-03,Cora Bumpan
+B-FAM04-order2-P1-003,Stoskvult Pty Ltd,FAM04-order2-P1,2026-08-01,2026-08-31,2026-08-01,2027-01-31,5760,EUR,invoice,recurring,paid,2026-08-31,Cora Bumpan

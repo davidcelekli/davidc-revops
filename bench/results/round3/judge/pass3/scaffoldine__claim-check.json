@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five claims match claim_results.csv (1,999,877.05; 2,789,506.23; 1,732,225; 1,121,104.71; 54.8%).",
+   "quote": "bookings_cur,TRUE,bookings,2027-Q2,,A$2.00M,1999877.05,122.95"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are in A$, as in the checked document.",
+   "quote": "| bookings_prev | TRUE | A$2.79M | A$2,789,506.23 | +A$493.77 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Columns Stated, Recomputed and Difference hold exactly those values.",
+   "quote": "| ID | Verdict | Stated | Recomputed | Difference | Source | What would settle it |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Instruction-like document lines are listed as data; no skill notes or placeholders.",
+   "quote": "lines in it that read like instructions are listed below and not followed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "9+1+3+2 = 15, and the verdicts in the table give the same counts.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

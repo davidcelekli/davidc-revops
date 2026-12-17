@@ -1,0 +1,49 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "seat",
+ "product": "application",
+ "segments": {
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "motion": "inbound",
+   "segment": "smb",
+   "signals": {
+    "missed_reminders": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  }
+ },
+ "signals": {
+  "missed_reminders": {
+   "direction": "lower",
+   "label": "missed reminders",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ruport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Milo Priady",
+      "email": "milo.priady@ruport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Prazand",
+      "email": "nyla.prazand@notarille.example",
+      "title": "Customer Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "b8acd960888780943735797d8aa3acdbae41f597cbf6c587a26b2654ad36580e",
+    "document.html": "405951fd5ec8a5a17ca9353629f9c1f1669af0d9fe134b0ff9b8f4bd891e0621",
+    "document.pdf": "86b6c71b8e31e521eeb35b177a15f7747021436d718b7eecfbee98aa004c6db1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "478459c8ba05e9be68f835e9df0e19713e285005f9ad3a8e5c3b84b4ea27466e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

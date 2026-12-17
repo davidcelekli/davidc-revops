@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Counts of high/medium failure modes, scores (severity x effort), question coverage and stage means match report.json; the first five findings are scored consistently.",
+   "quote": "- 10 failure modes found: 6 high, 4 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts, so no wrong currency sign appears.",
+   "quote": "Pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage and area table headings describe their contents; Findings counts match the findings per stage in report.json.",
+   "quote": "| Stage | Areas scored | Mean level | Lowest | Findings | Not scored |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are deliberate citations; no agent instructions or placeholder text.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary, findings and plan agree on which three fixes lead the first 30 days and on counts.",
+   "quote": "- **#1 Context lost at the CS handoff.** A required handoff template"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three planned fixes each cite an interview answer (question id and quoted words) naming the mechanism; no conflicting evidence is present.",
+   "quote": "- Heard in **REN-Q05** (`references/wiki/areas/renewals-expansion.md`): \"Nothing. The renewal is created by hand when someone remembers.\" Evidence: interview, and the export it named."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Order follows only the formula severity x effort. Medium-severity #5 is in Days 1-30 while high-severity #3, #4 and #6 wait for Days 31-60; no business exposure or deadline reasoning is given.",
+   "quote": "- **#5 Discounting before value is agreed.** Lock discount fields"
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "#2 \"RevOps or the CRM administrator builds it; the renewal owner checks\" is disjunctive and #5 \"sales leadership with the Deal desk; RevOps sets the field rules\" is shared. For an early-stage SMB company a \"head of customer success\" or \"Deal desk\" may not exist, and no first deliverable or due point is given.",
+   "quote": "Owner: RevOps or the CRM administrator builds it; the renewal owner checks each new record."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "Proof is \"moves as the page says\" with no population, target or check date. #5 locks discount fields but is proved by win rate rather than the discount metric. #9 proof metric Competitive win rate is missing from the baseline list.",
+   "quote": "Done when: Opportunity win rate moves as the page says."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives coverage (19 answered of 280), says unassessed areas are not healthy, and flags #4 as out of scope with a \"confirm it applies here\" check.",
+   "quote": "- Note: the wiki scopes this failure to Complex deals, Enterprise, Mid-market; confirm it applies here"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Profile is early-stage, PLG, SMB, usage-based, yet #4 (an Enterprise/Mid-market failure) is scheduled in Days 31-60 with the caveat only in the finding, and nothing addresses usage-based revenue, PLG motion or the buyer calendar; external examples (GitLab, OpenAI) lack scope and period.",
+   "quote": "- Note: the wiki scopes this failure to Complex deals, Enterprise, Mid-market; confirm it applies here"
+  }
+ ]
+}

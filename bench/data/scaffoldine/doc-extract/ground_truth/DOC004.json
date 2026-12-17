@@ -1,0 +1,74 @@
+{
+  "account_id": "A00021",
+  "contract_id": "K000089",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 67790.05
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Feltpoint plc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 7.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2023-08-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 73525.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 67790.05
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-08-20"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-09-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 67790.05
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Feltpoint plc"
+}

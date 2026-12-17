@@ -1,0 +1,357 @@
+{
+  "account": "Drurnkath Pty Ltd",
+  "account_id": "A00285",
+  "arr": [
+    {
+      "arr": 960000,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 1560000,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 2400000,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "annuals": [
+        960000,
+        1560000,
+        2400000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM03/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 30,
+      "number": "OF-2024-0317",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 960000,
+          "end": "2025-07-31",
+          "fee": 960000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 24000,
+          "qty": 40,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 1560000,
+          "end": "2026-07-31",
+          "fee": 1560000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 24000,
+          "qty": 65,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 2400000,
+          "end": "2027-07-31",
+          "fee": 2400000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 24000,
+          "qty": 100,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Dealer membership",
+      "quote_total": 5313600,
+      "recurring": 4920000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Kaia Bathge",
+        "Kit Thanberk"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 1925000
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 4920000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Hypoint AG",
+          "what": "party"
+        }
+      ],
+      "date": "2026-07-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Mael Nuboun",
+        "Rhea Sicoult"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 95000
+          }
+        }
+      ],
+      "start": "2026-08-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 240000,
+        "date": "2024-08-01",
+        "due": "2024-08-31",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2024-11-01",
+        "due": "2024-12-01",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 240000,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 390000,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 390000,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 390000,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 390000,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "moved_on": 20666,
+  "n": 3,
+  "new_party": "Hypoint AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 7",
+    "Billing and Payment": "Section 3",
+    "Extent of Liability": "Section 8",
+    "Fees": "Section 1",
+    "Passing this on to somebody else": "Section 5",
+    "Secrecy": "Section 6",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Use of Third Parties in Performance": "Section 9",
+    "When you need help": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 960000,
+      "doc": "order",
+      "end": "2025-07-31",
+      "line": "Dealer membership",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 1560000,
+      "doc": "order",
+      "end": "2026-07-31",
+      "line": "Dealer membership",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 2400000,
+      "doc": "order",
+      "end": "2027-07-31",
+      "line": "Dealer membership",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "novation"
+}

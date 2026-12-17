@@ -34,10 +34,21 @@ prints how it read `expected_attainment`.
 - **Parsing:** numbers accept `$` (and the prefixed dollars A$, AU$, C$, CA$, US$, NZ$, HK$, S$,
   SG$, MX$, R$; other letters before `$`, such as `ZZ$5`, are unreadable), commas, `K`/`M`/`B` (`$2.5B`) and bands (`51-200` becomes
   125.5, the midpoint). Dates accept ISO, slash dates and text such as `Mar 10, 2026`.
-  - Day/month order is decided once per file and date column, before any row is read. A day above
-    12 means day-first; a month above 12 means month-first. If no value settles it, the column is
-    read month-first and the report asks the user to confirm.
-  - A column holding both orders is flagged.
+  - Day/month order is decided once per file, before any row is read (`scripts/date_order.py`, the same rule in
+    every skill). `date_order` in the config (`dmy`, `mdy`) always wins. Otherwise each date that is real one way only
+    (25/03, 03/25) votes, and at least two thirds of the votes decide; an impossible date (31/02) and an ISO date don't
+    vote, and each date that isn't real in the chosen order is listed and left blank.
+  - Under two thirds the file is undecided (a date with one possible reading is read that way). It, and a file with no
+    vote, follow the order the other files (accounts, reps, history) agree on. When none tells, or they disagree, the file
+    is read month-first. The data notes name the files followed or the assumption first, with the number of dates it
+    affects and the config key.
+  - Only when an undecided file is settled by no other file and more than 5% of its rows have a two-way date [pack
+    default] are none of its dates used, and what rests on them (ramp and capacity, attainment and win rate, idle
+    accounts) is "not assessed". `data.date_check` has the votes.
+  - An order set in the config is followed, not judged, but when it makes more than 5% of a
+    column's dates impossible, what rests on that column is not assessed. The note gives the number of dates and
+    says that the columns may be written in different orders ("auto" reads each its own way). At 5% or under the figures
+    stand and the dates are listed. `date_order` takes one value for all columns, not one per column.
   - Anything unreadable is counted per field and left blank.
 - **Countries and ZIPs:** country names are normalised (`USA`, `United States` → `US`). Numeric US
   ZIPs are left-padded to 5 digits (`2134` → `02134`), which spreadsheets often strip.
@@ -205,9 +216,31 @@ With `exclude_house_owners` true (the default), flagged owners are left out of t
 CV, verdict, fair share, the off-segment suggested rep and balance moves (as donor and recipient).
 Their own `potential_vs_peer_mean` and `in_band` are read against the other reps' mean, so a
 catch-all book shows how far it sits from a real rep's book. Roll-ups and off-segment `review`
-rows still apply to their companies. Ordinary reps keep the same `in_band` rule; only the mean they
+rows still apply to their companies, but those rows wait for the decision on that owner: they are not in
+the off-segment recommendation. Ordinary reps keep the same `in_band` rule; only the mean they
 are compared with no longer includes the house book. Set `exclude_house_owners` to false to
 balance flagged owners like any rep (they stay flagged).
+
+**Leaders who own a few accounts** [pack default]. The wiki's [territory potential balance](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/territory-potential-balance.md)
+compares territories of one team, so a CEO with a handful of accounts isn't in the average, however small the book.
+Role and quota in the roster decide, for active owners with no quota:
+
+| Role | Left out when |
+|---|---|
+| company leader (CEO and other C-level, chief ... officer, founder, president, managing director, chair, owner) | someone else has a quota; or, when the files have no quotas at all, the roster gives them no segment and they own fewer than half as many companies as the median of the other owners [pack default] |
+| sales leader (VP, head of, sales director or manager, team lead), or a title from another function (finance, operations, engineering, IT, marketing, HR, legal, support, admin ...) | others have a quota, nobody with the same title has one, and the roster gives them no segment |
+
+- Anyone with a quota stays, whatever the title: a player-coach or a founder who carries a number is a rep. So
+  does a seller with a blank quota, anyone whose quota can't be read, and a known role such as AE, AM, SDR or CSM.
+- A title on neither list ("BDM", "Hunter", "Vendedor") with a blank quota is a question, not an answer: the owner is
+  counted and named under "to confirm". So is a leader in files with no quotas whose book is like the others'.
+- If only leaders own accounts (company or sales leaders, whatever the titles) they are the sales team, and nobody is
+  left out.
+- With no role in the files nobody can be left out this way, and the report says so. The house-owner rule above
+  still applies, because it goes by the size of the book.
+- Output: `balance.left_out` (rep, role, reason, companies, potential), `balance.kept_owners` (unclear cases that
+  were counted, and why), `balance.role_check`, the `not_a_seller` column in the scorecard, and one line in the report.
+  They are left out of the same figures as house owners; `exclude_house_owners` false counts them as reps.
 
 **Currency.** Amounts are summed as written, never converted. The run's currency comes from, in
 order: `--currency` (or config `currency`), else the one currency that a `currency` column or the
@@ -327,6 +360,11 @@ capacity-coverage page. Set it to 0 to read the lines as start dates.
   (`exceeds_team_multiple` on that line, `capacity.max_plausible_hires`) and marked "not a plan":
   no team absorbs that many hires in a year. Such counts stay in `capacity.hires` for the
   arithmetic but are never put forward as a recommendation.
+- Two or more hires that take the team past `hire_team_multiple` (1.5, [pack default]) × today's active
+  team (`shows_gap_only` and `team_after` on that line) are shown as the size of the gap, not as a hiring
+  recommendation. The first step becomes: check the target, the quotas, the ramp and the attainment; the gap that
+  is left is then the hiring plan, or the target comes down (wiki capacity-coverage).
+- A target below what the same reps booked in the last 12 months is named, so it can be confirmed first.
 
 Bridge Group's 48% of reps at quota is shown as a reference, never used as a default.
 
@@ -396,11 +434,12 @@ needed    = 1 ÷ the team's win rate on deals closed in the last 12 months
 | Specialise within a group | a secondary dimension was found (section 3) |
 | Named tier | top 5% hold 25%+ of potential |
 | Hire | capacity gap above zero and quotas cover at least `quota_cover_min` of target (hiring lines include backfills; options above `max_hire_multiple` × the team are not proposed) |
+| Check target, quotas and ramp first (decision) | as Hire, but the hires would take the team past `hire_team_multiple` × today's |
 | Set or raise quotas first | capacity gap above zero and quotas cover under `quota_cover_min` of target |
 | Confirm a house owner (decision) | an owner flagged as a likely house or catch-all owner (section 4) |
 | Plan backfills | attrition input above 0 and the target is covered |
 | Named-account owner or co-owner | a book where one company holds more than 40% of its potential |
-| Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep |
+| Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep. Left out: companies of a house owner or non-seller (they wait for that decision). Locked companies are counted apart and stay until the lock ends |
 | Infer company type / use case | coverage under 80% |
 | Pipeline generation | coverage assessed (section 6b) and active reps below the multiple their own win rate needs |
 | Stay on round robin (decision) | `round_robin_max_reps` or fewer quota-carrying reps |
@@ -419,7 +458,7 @@ At most 3 are "this week"; the rest move to "this quarter" [pack rule from the s
 `ramp_months`, `ramp_months_by_role`, `quota_roles`, `hire_lead_months`, `backfill_lead_months`, `idle_days`,
 `round_robin_max_reps`, `pricing_model`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
 `quota_ote_range`, `quota_ote_range_smb`, `small_sample`, `currency` (ISO code; `--currency` wins), `quota_cover_min`,
-`max_hire_multiple`, `exclude_house_owners`.
+`max_hire_multiple`, `hire_team_multiple`, `exclude_house_owners`, `date_order`.
 
 ## CSV formula safety
 

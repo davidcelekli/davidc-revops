@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIVA-Q007",
+      "quote_sha256": "e0b91dc65673dc31c7204484f755512d56bb367aef1c4d6859f27e5d17fd3c10",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rafe Waerkwou",
+          "email": "rafe.waerkwou@methstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Riskmor",
+          "email": "cass.riskmor@civarno.example"
+        }
+      ],
+      "document_sha256": "be86e3a44beffc925993cd43603b25303e2b9260a93ed01e75b8db893cf21860",
+      "manifest_sha256": "b20f04bb376e4d0246aac67a5f78ce353576a4102d11c7fc55b7f9d170f3eb96",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "11fd71234fcce2c85b9635e5c34669197a18c5e29d97e211cc5a27410fcb88d1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rafe Waerkwou",
+      "email": "rafe.waerkwou@methstack.example",
+      "signature_text": "Rafe Waerkwou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "be86e3a44beffc925993cd43603b25303e2b9260a93ed01e75b8db893cf21860",
+      "manifest_sha256": "b20f04bb376e4d0246aac67a5f78ce353576a4102d11c7fc55b7f9d170f3eb96",
+      "prev_hash": "11fd71234fcce2c85b9635e5c34669197a18c5e29d97e211cc5a27410fcb88d1",
+      "hash": "6963d66f63aac235557791a925ef293ed8a65765da769c72b413a8d760a72280"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Riskmor",
+      "email": "cass.riskmor@civarno.example",
+      "signature_text": "Cass Riskmor",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "be86e3a44beffc925993cd43603b25303e2b9260a93ed01e75b8db893cf21860",
+      "manifest_sha256": "b20f04bb376e4d0246aac67a5f78ce353576a4102d11c7fc55b7f9d170f3eb96",
+      "prev_hash": "6963d66f63aac235557791a925ef293ed8a65765da769c72b413a8d760a72280",
+      "hash": "dcf85dca7199daf3d200caac074f60e059aed4aa5c7e2808ef5b5337f9ed8b44"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "be86e3a44beffc925993cd43603b25303e2b9260a93ed01e75b8db893cf21860",
+      "manifest_sha256": "b20f04bb376e4d0246aac67a5f78ce353576a4102d11c7fc55b7f9d170f3eb96",
+      "prev_hash": "dcf85dca7199daf3d200caac074f60e059aed4aa5c7e2808ef5b5337f9ed8b44",
+      "hash": "efcce0b7b338fe7d96cba9079041f98ed797bffc39e6efc8db3cfeaa3ef32cb1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "71704f0823d77a72c38a858b33ba882ccd2706d0e45fa5f527569160e565a88d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "be86e3a44beffc925993cd43603b25303e2b9260a93ed01e75b8db893cf21860",
+      "manifest_sha256": "b20f04bb376e4d0246aac67a5f78ce353576a4102d11c7fc55b7f9d170f3eb96",
+      "prev_hash": "efcce0b7b338fe7d96cba9079041f98ed797bffc39e6efc8db3cfeaa3ef32cb1",
+      "hash": "d7ec55e90f9e3a38d79ba2feb98f0ad2f66136e47762b3855de178fe1268dacd"
+    }
+  ]
+}

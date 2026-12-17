@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Temark BV",
+ "template": "order_form",
+ "currency": "MXN",
+ "term_months": 27,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Temark BV",
+  "billing_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "company_number": "REG-40247",
+  "registered_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Jory Kassnae",
+  "billing_email": "ap@temark.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Haulbrix",
+  "seller_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "order_number": "X-HAUL-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Temark BV only",
+  "data_region": "MX",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Haulbrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Jory Kassnae",
+   "email": "jory.kassnae@temark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Grenelt",
+   "email": "xan.grenelt@haulbrix.example",
+   "title": "Route Sales Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+     "quantity": "44",
+     "sku": "HLB-PALLE-SLOT"
+    },
+    {
+     "quantity": "26",
+     "starts_on": "2027-04-01",
+     "sku": "HLB-PALLE-SLOT"
+    },
+    {
+     "quantity": "2",
+     "sku": "HLB-HANDL-COURS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+     "quantity": "70",
+     "sku": "HLB-PALLE-SLOT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+     "quantity": "70",
+     "sku": "HLB-PALLE-SLOT"
+    }
+   ]
+  }
+ ]
+}

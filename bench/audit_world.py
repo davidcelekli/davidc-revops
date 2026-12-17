@@ -1237,6 +1237,9 @@ def check_realism(a, world, archetypes):
     rows = []
     for name, band in sorted(spec["bands"].items()):
         value, n = metrics.get(name, (None, 0))
+        if name == "acv":   # the band is in dollar-sized units; a yen or a rupee is not one
+            unit = (archetypes.get("acv_unit_scale") or {}).get(world["company"].get("home_currency"), 1)
+            band = [band[0] * unit, band[1] * unit]
         lo, hi = band
         if value is None or n < MIN_SAMPLE.get(name, 10):
             status = "small sample"
@@ -1347,7 +1350,9 @@ class PrivacyScanner:
                 local = addr.split("@")[0].lower()
                 own = person is not None and any(n.lower() in local for n in person if n)
                 # outside addresses (spoofed display names) must still be built from a world person's name
-                if not own and not any(n in local for n in self.names if len(n) > 2):
+                # extension leads are people outside the world, named by the same generator of made-up names
+                made_up = where.startswith("data/") and ext_owned(where[5:].split(":")[0])
+                if not own and not made_up and not any(n in local for n in self.names if len(n) > 2):
                     a.fail("privacy", "free_mail_not_fictional", f"{where}: free-mail address not tied to a "
                            f"generated contact ({_mask(addr)})")
             else:
@@ -1472,6 +1477,19 @@ def world_tokens(world):
     return {t.strip() for t in toks if isinstance(t, str) and t.strip()}
 
 
+# The extension layer (bench/gen/ext) writes self-contained inputs: contract families, CPQ requests, full-size lead,
+# marketing, billing and support exports, hostile files. Their records are not world records, so tracing does not apply;
+# privacy, parsing and fingerprints still do, and bench/ext_jobs.py and the adapter check that every key is gradable.
+EXT_FOLDERS = {"billing-collections", "complete-audit", "lead-lifecycle", "marketing-performance", "onboarding-support",
+               "quota-capacity", "win-loss"}
+
+
+def ext_owned(rel):
+    parts = rel.split("/")
+    return (parts[0] in EXT_FOLDERS or rel == "ext_jobs.json"
+            or any(p == "x" or p.startswith("x-") or p.endswith("-x") for p in parts[:-1]))
+
+
 def _row_traces(cells, toks):
     for v in cells:
         if isinstance(v, str):
@@ -1555,6 +1573,8 @@ def scan_exports(a, world, data_dir):
                 found.update(c.strip() for c in row if c.strip())
             body = [(i, r) for i, r in enumerate(rows[1:], start=2) if any(c.strip() for c in r)]
             rows_total += len(body)
+            if ext_owned(rel):
+                continue
             if declared and (trace is None or trace.get("column") is None):
                 continue
             if not declared and os.path.basename(rel) in aggregates:
@@ -1581,11 +1601,12 @@ def scan_exports(a, world, data_dir):
             try:
                 obj = json.loads(text)
             except ValueError as e:
-                a.fail("exports", "json_parse", f"{rel}: {e}")
+                if not (ext_owned(rel) and "hostile" in parts):  # broken on purpose
+                    a.fail("exports", "json_parse", f"{rel}: {e}")
                 continue
             for _, s in walk_strings(obj):
                 found.add(s.strip())
-            if declared:
+            if declared or ext_owned(rel):
                 continue
             for p, elems in _object_lists(obj):
                 bad = 0
@@ -1599,7 +1620,7 @@ def scan_exports(a, world, data_dir):
                     a.fail("exports", "row_untraced", f"{rel}{p}: {bad} of {len(elems)} objects name no world entity")
         elif ext in (".txt", ".eml", ".md", ".html", ".htm", ".pdf", ".docx"):
             names = set(parts) | {os.path.splitext(p)[0] for p in parts}
-            if not (names & toks) and not (names & KNOWN_DOC_STEMS):
+            if not ext_owned(rel) and not (names & toks) and not (names & KNOWN_DOC_STEMS):
                 a.warn("exports", "file_untraced", f"{rel}: no path part names a world call, thread, quote or document")
     a.metrics["export_files"] = len(files)
     a.metrics["export_rows"] = rows_total
@@ -1663,7 +1684,7 @@ def check_key(a, world, key, key_schema_path, world_path, export_tokens):
             a.fail("keys", "plant_missing", f"{chk['id']} grades plant {pid} which is not in the world")
         elif pid is not None and plants[pid]["skill"] != chk["skill"]:
             a.fail("keys", "plant_skill", f"{chk['id']} skill {chk['skill']} != plant skill {plants[pid]['skill']}")
-        if export_tokens is not None:
+        if export_tokens is not None and not chk["id"].startswith(world["company"]["slug"] + "-X"):
             for rid in key_record_ids(chk):
                 if rid not in export_tokens:
                     a.fail("keys", "record_not_in_exports", f"{chk['id']} names {rid!r}, which no export contains")
@@ -1680,7 +1701,7 @@ def check_ground_truth_exports(a, world, data_dir):
     docs = by_id(world.get("documents"))
     seen = set()
     for rel, path in list_export_files(data_dir):
-        if "/ground_truth/" not in "/" + rel or not rel.endswith(".json"):
+        if "/ground_truth/" not in "/" + rel or not rel.endswith(".json") or ext_owned(rel):
             continue
         try:
             obj = read_json(path)
@@ -1727,6 +1748,21 @@ def run_generator(cmd_tpl, slug, out_dir, timeout):
     return sha256_file(match[0]), ""
 
 
+# Six skills were renamed on 11 December 2026. Worlds written before that name the old folders in their plants'
+# source notes; nothing else in them changed, so their files (and the keys' fingerprints) were left as they were.
+RENAMED = {"revops-pipeline-forecast/": "revops-pipeline-health-forecast/", "revops-data-audit/": "revops-crm-data-audit/",
+           "revops-deal-journeys/": "revops-stage-conversion/", "revops-doc-extract/": "revops-contract-extract/",
+           "revops-claim-check/": "revops-board-deck-check/", "revops-call-notes/": "revops-call-notes-to-crm/"}
+
+
+def renamed_sha(path):
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    for old, new in RENAMED.items():
+        text = text.replace(old, new)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def check_determinism(a, slug, committed_path, cmd_tpl, timeout, tmp_root):
     fps = []
     for i in (1, 2):
@@ -1746,7 +1782,7 @@ def check_determinism(a, slug, committed_path, cmd_tpl, timeout, tmp_root):
     if committed_path and os.path.exists(committed_path):
         cf = sha256_file(committed_path)
         a.metrics["determinism"]["committed"] = cf
-        if cf != fps[0]:
+        if cf != fps[0] and renamed_sha(committed_path) != fps[0]:
             a.fail("determinism", "committed_stale", f"committed world.json {cf[:12]} != regenerated {fps[0][:12]}")
     a.mark("determinism")
 

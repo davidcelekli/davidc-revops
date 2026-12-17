@@ -1,0 +1,68 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Veisshub LLC,FAM01-order-P1,2024-02-01,2024-03-17,2024-02-01,2024-04-30,67200,USD,invoice,recurring,paid,2024-03-17,Dov Lawei
+B-FAM01-order-P1-002,Veisshub LLC,FAM01-order-P1,2024-05-01,2024-06-15,2024-05-01,2024-07-31,67200,USD,invoice,recurring,paid,2024-06-15,Dov Lawei
+B-FAM01-order-P1-003,Veisshub LLC,FAM01-order-P1,2024-08-01,2024-09-15,2024-08-01,2024-10-31,67200,USD,invoice,recurring,paid,2024-09-15,Dov Lawei
+B-FAM01-order-P1-004,Veisshub LLC,FAM01-order-P1,2024-11-01,2024-12-16,2024-11-01,2025-01-31,67200,USD,invoice,recurring,paid,2024-12-16,Dov Lawei
+B-FAM01-order-P2-001,Veisshub LLC,FAM01-order-P2,2025-02-01,2025-03-18,2025-02-01,2025-04-30,67200,USD,invoice,recurring,paid,2025-03-18,Dov Lawei
+B-FAM01-order-P2-002,Veisshub LLC,FAM01-order-P2,2025-05-01,2025-06-15,2025-05-01,2025-07-31,67200,USD,invoice,recurring,paid,2025-06-15,Dov Lawei
+B-FAM01-order-P2-003,Veisshub LLC,FAM01-order-P2,2025-08-01,2025-09-15,2025-08-01,2025-10-31,67200,USD,invoice,recurring,paid,2025-09-15,Dov Lawei
+B-FAM01-order-P2-004,Veisshub LLC,FAM01-order-P2,2025-11-01,2025-12-16,2025-11-01,2026-01-31,67200,USD,invoice,recurring,paid,2025-12-16,Dov Lawei
+B-FAM01-order-P3-001,Veisshub LLC,FAM01-order-P3,2026-02-01,2026-03-18,2026-02-01,2026-04-30,86400,USD,invoice,recurring,paid,2026-03-18,Dov Lawei
+B-FAM01-order-P3-002,Veisshub LLC,FAM01-order-P3,2026-05-01,2026-06-15,2026-05-01,2026-07-31,86400,USD,invoice,recurring,paid,2026-06-15,Dov Lawei
+B-FAM01-order-P3-003,Veisshub LLC,FAM01-order-P3,2026-08-01,2026-09-15,2026-08-01,2026-10-31,86400,USD,invoice,recurring,paid,2026-09-15,Dov Lawei
+B-FAM01-order-P3-004,Veisshub LLC,FAM01-order-P3,2026-11-01,2026-12-16,2026-11-01,2027-01-31,86400,USD,invoice,recurring,open,,Dov Lawei
+B-FAM02-order1-P1-001,Quypoint Inc,FAM02-order1-P1,2024-01-01,2024-02-15,2024-01-01,2024-03-31,68850,EUR,invoice,recurring,paid,2024-02-15,Dov Lawei
+B-FAM02-order1-P1-002,Quypoint Inc,FAM02-order1-P1,2024-04-01,2024-05-16,2024-04-01,2024-06-30,68850,EUR,invoice,recurring,paid,2024-05-16,Dov Lawei
+B-FAM02-order1-P1-003,Quypoint Inc,FAM02-order1-P1,2024-07-01,2024-08-15,2024-07-01,2024-09-30,68850,EUR,invoice,recurring,paid,2024-08-15,Dov Lawei
+B-FAM02-order1-P1-004,Quypoint Inc,FAM02-order1-P1,2024-10-01,2024-11-15,2024-10-01,2024-12-31,68850,EUR,invoice,recurring,paid,2024-11-15,Dov Lawei
+B-FAM02-order1-P2-001,Quypoint Inc,FAM02-order1-P2,2025-01-01,2025-02-15,2025-01-01,2025-03-31,68850,EUR,invoice,recurring,paid,2025-02-15,Dov Lawei
+B-FAM02-order2-P1-001,Quypoint Inc,FAM02-order2-P1,2025-04-01,2025-07-30,2025-04-01,2026-03-31,612000,EUR,invoice,recurring,paid,2025-07-30,Dov Lawei
+B-FAM02-order2-P2-001,Quypoint Inc,FAM02-order2-P2,2026-04-01,2026-07-30,2026-04-01,2027-03-31,612000,EUR,invoice,recurring,paid,2026-07-30,Dov Lawei
+B-FAM03-order1-P1-001,Ziasthis,FAM03-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,4950,USD,invoice,recurring,paid,2026-03-18,Dov Lawei
+B-FAM03-order1-P1-002,Ziasthis,FAM03-order1-P1,2026-03-01,2026-04-15,2026-02-01,2026-02-28,4950,USD,invoice,recurring,paid,2026-04-15,Dov Lawei
+B-FAM03-order1-P1-003,Ziasthis,FAM03-order1-P1,2026-04-01,2026-05-16,2026-03-01,2026-03-31,4950,USD,invoice,recurring,paid,2026-05-16,Dov Lawei
+B-FAM03-order1-P1-004,Ziasthis,FAM03-order1-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,4950,USD,invoice,recurring,paid,2026-06-15,Dov Lawei
+B-FAM03-order1-P1-005,Ziasthis,FAM03-order1-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,4950,USD,invoice,recurring,paid,2026-07-16,Dov Lawei
+B-FAM03-order1-P1-006,Ziasthis,FAM03-order1-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,4950,USD,invoice,recurring,paid,2026-08-15,Dov Lawei
+B-FAM03-order1-P1-007,Ziasthis,FAM03-order1-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,4950,USD,invoice,recurring,paid,2026-09-15,Dov Lawei
+B-FAM03-order1-P1-008,Ziasthis,FAM03-order1-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,4950,USD,invoice,recurring,paid,2026-10-16,Dov Lawei
+B-FAM03-order1-P1-009,Ziasthis,FAM03-order1-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,4950,USD,invoice,recurring,paid,2026-11-15,Dov Lawei
+B-FAM03-order1-P1-010,Ziasthis,FAM03-order1-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,4950,USD,invoice,recurring,open,,Dov Lawei
+B-FAM04-order-P1-001,Priassdroul AG,FAM04-order-P1,2024-01-01,2024-02-15,2024-01-01,2024-12-31,115200,USD,invoice,recurring,paid,2024-02-15,Dov Lawei
+B-FAM04-order-P1-002,Priassdroul AG,FAM04-order-P1,2025-01-01,2025-02-15,2025-01-01,2025-12-31,115200,USD,invoice,recurring,paid,2025-02-15,Dov Lawei
+B-FAM04-order-P1-003,Nymere Ltd,FAM04-order-P1,2026-01-01,2026-02-15,2026-01-01,2026-12-31,115200,USD,invoice,recurring,paid,2026-02-15,Dov Lawei
+B-FAM05-order1-P1-001,Corncraft,FAM05-order1-P1,2024-10-01,2024-11-15,2024-09-01,2024-09-30,6480,USD,invoice,recurring,paid,2024-11-15,Dov Lawei
+B-FAM05-order1-P1-002,Corncraft,FAM05-order1-P1,2024-11-01,2024-12-16,2024-10-01,2024-10-31,6480,USD,invoice,recurring,paid,2024-12-16,Dov Lawei
+B-FAM05-order1-P1-003,Corncraft,FAM05-order1-P1,2024-12-01,2025-01-15,2024-11-01,2024-11-30,6480,USD,invoice,recurring,paid,2025-01-15,Dov Lawei
+B-FAM05-order1-P1-004,Corncraft,FAM05-order1-P1,2025-01-01,2025-02-15,2024-12-01,2024-12-31,6480,USD,invoice,recurring,paid,2025-02-15,Dov Lawei
+B-FAM05-order1-P1-005,Corncraft,FAM05-order1-P1,2025-02-01,2025-03-18,2025-01-01,2025-01-31,6480,USD,invoice,recurring,paid,2025-03-18,Dov Lawei
+B-FAM05-order1-P1-006,Corncraft,FAM05-order1-P1,2025-03-01,2025-04-15,2025-02-01,2025-02-28,6480,USD,invoice,recurring,paid,2025-04-15,Dov Lawei
+B-FAM05-order1-P1-007,Corncraft,FAM05-order1-P1,2025-04-01,2025-05-16,2025-03-01,2025-03-31,6480,USD,invoice,recurring,paid,2025-05-16,Dov Lawei
+B-FAM05-order1-P1-008,Corncraft,FAM05-order1-P1,2025-05-01,2025-06-15,2025-04-01,2025-04-30,6480,USD,invoice,recurring,paid,2025-06-15,Dov Lawei
+B-FAM05-order1-P1-009,Corncraft,FAM05-order1-P1,2025-06-01,2025-07-16,2025-05-01,2025-05-31,6480,USD,invoice,recurring,paid,2025-07-16,Dov Lawei
+B-FAM05-order1-P1-010,Corncraft,FAM05-order1-P1,2025-07-01,2025-08-15,2025-06-01,2025-06-30,6480,USD,invoice,recurring,paid,2025-08-15,Dov Lawei
+B-FAM05-order1-P1-011,Corncraft,FAM05-order1-P1,2025-08-01,2025-09-15,2025-07-01,2025-07-31,6480,USD,invoice,recurring,paid,2025-09-15,Dov Lawei
+B-FAM05-order1-P1-012,Corncraft,FAM05-order1-P1,2025-09-01,2025-10-16,2025-08-01,2025-08-31,6480,USD,invoice,recurring,paid,2025-10-16,Dov Lawei
+B-FAM05-order1-P1-013,Corncraft,FAM05-order1-P1,2025-10-01,2025-11-15,2025-09-01,2025-09-30,6480,USD,invoice,recurring,paid,2025-11-15,Dov Lawei
+B-FAM05-order1-P1-014,Corncraft,FAM05-order1-P1,2025-11-01,2025-12-16,2025-10-01,2025-10-31,6480,USD,invoice,recurring,paid,2025-12-16,Dov Lawei
+B-FAM05-order1-P1-015,Corncraft,FAM05-order1-P1,2025-12-01,2026-01-15,2025-11-01,2025-11-30,6480,USD,invoice,recurring,paid,2026-01-15,Dov Lawei
+B-FAM05-order1-P1-016,Corncraft,FAM05-order1-P1,2026-01-01,2026-02-15,2025-12-01,2025-12-31,6480,USD,invoice,recurring,paid,2026-02-15,Dov Lawei
+B-FAM05-order1-P1-017,Corncraft,FAM05-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,6480,USD,invoice,recurring,paid,2026-03-18,Dov Lawei
+B-FAM05-order1-P1-018,Corncraft,FAM05-order1-P1,2026-03-01,2026-04-15,2026-02-01,2026-02-28,6480,USD,invoice,recurring,paid,2026-04-15,Dov Lawei
+B-FAM05-order1-P1-019,Corncraft,FAM05-order1-P1,2026-04-01,2026-05-16,2026-03-01,2026-03-31,6480,USD,invoice,recurring,paid,2026-05-16,Dov Lawei
+B-FAM05-order1-P1-020,Corncraft,FAM05-order1-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,6480,USD,invoice,recurring,paid,2026-06-15,Dov Lawei
+B-FAM05-order1-P1-021,Corncraft,FAM05-order1-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,6480,USD,invoice,recurring,paid,2026-07-16,Dov Lawei
+B-FAM05-order1-P1-022,Corncraft,FAM05-order1-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,6480,USD,invoice,recurring,paid,2026-08-15,Dov Lawei
+B-FAM05-order1-P1-023,Corncraft,FAM05-order1-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,6480,USD,invoice,recurring,paid,2026-09-15,Dov Lawei
+B-FAM05-order1-P1-024,Corncraft,FAM05-order1-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,6480,USD,invoice,recurring,paid,2026-10-16,Dov Lawei
+B-FAM05-order1-P1-025,Corncraft,FAM05-order1-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,6480,USD,invoice,recurring,paid,2026-11-15,Dov Lawei
+B-FAM05-order1-P1-026,Corncraft,FAM05-order1-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,6480,USD,invoice,recurring,open,,Dov Lawei
+B-FAM05-order1-P2-001,Corncraft,FAM05-order1-P2,2024-10-01,2024-11-15,2024-09-01,2024-09-30,2160,USD,invoice,recurring,paid,2024-11-15,Dov Lawei
+B-FAM05-order1-P2-002,Corncraft,FAM05-order1-P2,2024-11-01,2024-12-16,2024-10-01,2024-10-31,2160,USD,invoice,recurring,paid,2024-12-16,Dov Lawei
+B-FAM05-order1-P2-003,Corncraft,FAM05-order1-P2,2024-12-01,2025-01-15,2024-11-01,2024-11-30,2160,USD,invoice,recurring,paid,2025-01-15,Dov Lawei
+B-FAM05-order1-P2-004,Corncraft,FAM05-order1-P2,2025-01-01,2025-02-15,2024-12-01,2024-12-31,2160,USD,invoice,recurring,paid,2025-02-15,Dov Lawei
+B-FAM05-order1-P2-005,Corncraft,FAM05-order1-P2,2025-02-01,2025-03-18,2025-01-01,2025-01-31,2160,USD,invoice,recurring,paid,2025-03-18,Dov Lawei
+B-FAM05-order1-P2-006,Corncraft,FAM05-order1-P2,2025-03-01,2025-04-15,2025-02-01,2025-02-28,2160,USD,invoice,recurring,paid,2025-04-15,Dov Lawei
+B-FAM06-order1-P1-001,Quywell LLC,FAM06-order1-P1,2025-06-01,2025-08-30,2025-06-01,2026-05-31,816000,USD,invoice,recurring,paid,2025-08-30,Dov Lawei
+B-FAM06-order1-P2-001,Quywell LLC,FAM06-order1-P2,2026-06-01,2026-08-30,2026-06-01,2027-05-31,816000,USD,invoice,recurring,paid,2026-08-30,Dov Lawei
+B-FAM06-order2-P1-001,Quywell LLC,FAM06-order2-P1,2026-03-01,2026-05-30,2026-03-01,2027-02-28,331200,USD,invoice,recurring,paid,2026-05-30,Dov Lawei

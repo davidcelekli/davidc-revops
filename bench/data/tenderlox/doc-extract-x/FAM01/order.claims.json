@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Expiry Date: January 31, 2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 2,
+      "quote": "The remuneration is calculated for whole contract years and is charged beforehand, that is to say, the Provider issues its invoice for a contract year when that year begins.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 2,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: $5,054,400.00",
+      "value": "5054400.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signature Date: January 15, 2024",
+      "value": "2024-01-15"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-6",
+      "page": 2,
+      "quote": "The annual fees shall increase by 6% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 6
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Expiry Date: January 31, 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "The remuneration is calculated for whole contract years and is charged beforehand, that is to say, the Provider issues its invoice for a contract year when that year begins.",
+      "value": "m in o"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "60 days"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Expiry Date: January 38, 2027",
+      "value": "2027-01-31"
+    }
+  ]
+}

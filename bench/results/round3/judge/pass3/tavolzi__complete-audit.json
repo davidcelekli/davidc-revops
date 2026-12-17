@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, question id, quoted answer and proof metric of findings 1-5 all match report.json; 285 planned, 19 answered, 266 unanswered and 4 high / 6 medium recount correctly.",
+   "quote": "285 questions planned for this profile, 19 answered, 266 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount or currency sign appears anywhere; the report says no answer gave a money figure.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (3.8 from levels 4, 4, 4 and 3; 4.0) and finding counts recompute from the area table; 9 proof metrics count correctly.",
+   "quote": "| 2. Sales and deal execution | 4 | 3.8 | 3 | 2 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki page and template paths are citations or reader resources; sourcing caveats are addressed to the reader. No agent instruction, SKILL.md note or unfilled text found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The level 4 scores for closed-won handoff, CPQ and deal desk sit against findings #1 and #4, and the report lists all three clashes with a test to settle them. Counts, owners and dates agree between summary, table and plan.",
+   "quote": "Against it: #4 Unclear discount authority (heard: \"It depends who you ask. Approvals are in chat.\")."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 each state a mechanism and cite question id and answer: CSM gets a name and a start date (ONB-Q01), ninety ownerless leads (LLC-Q13), attendance counts as qualified (SDR-Q02). The conflict over #1 is named with the last-10-records test.",
+   "quote": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown and said to be; step one sizes every finding by value, customers and next deadline by day 7 and re-orders. Why medium #3 goes before high #4 and #5 is explained, and #5 waits for #1.",
+   "quote": "Why #3 starts before #4, #5 (high): #4, #5 take longer (effort M)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing and baseline: RevOps leader, day 7. #1 head of customer success, #2 RevOps leader, #3 SDR leader, each with a concrete deliverable due day 30; RevOps is named to build the fields.",
+   "quote": "Answers for it: the SDR leader (the wiki's split: the SDR and sales leaders, with RevOps building the fields and reports). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase action #3 is proved on SDR opportunities 'accepted by an AE', but the finding says there is no acceptance step, and the day-30 action only writes the definition; the acceptance step is a separate fix left out of the plan. So neither the day-7 baseline nor the day-60 check has that population. Action #1 also relies on time to value although #5 says no first-value milestone exists.",
+   "quote": "Proof: Pipeline per SDR measured on SDR-sourced opportunities accepted by an AE, per ramped SDR, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 285 answered, says all 10 findings rest on one answer, asks for a second source before spending, questions its own high maturity levels, and says unassessed areas are not healthy.",
+   "quote": "19 of 285 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Says the fiscal year and revenue unit are unknown, plans in days and leaves the unit to step one; findings cover SDR, inside-sales routing and usage revenue. The discount ladder is dated 2013 and the ramp survey 2025, and the discount figures are called examples, not benchmarks.",
+   "quote": "These are examples, not benchmarks."
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+  "account": "Waendlis Pty Ltd",
+  "account_id": "A00085",
+  "arr": [
+    {
+      "arr": 5760,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 9600,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 15360,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-08-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-07-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-018",
+      "pages": 19,
+      "relation": null,
+      "signers": [
+        "Fia Treimbreix",
+        "Dov Liaxquaern"
+      ],
+      "specials": [
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        }
+      ],
+      "start": "2024-07-12"
+    },
+    {
+      "annuals": [
+        5760,
+        9600,
+        15360
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2024-0128",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 5760,
+          "end": "2025-07-31",
+          "fee": 5760,
+          "label": "Year 1",
+          "months": 12,
+          "price": 384,
+          "qty": 15,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 9600,
+          "end": "2026-07-31",
+          "fee": 9600,
+          "label": "Year 2",
+          "months": 12,
+          "price": 384,
+          "qty": 25,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 15360,
+          "end": "2027-07-31",
+          "fee": 15360,
+          "label": "Year 3",
+          "months": 12,
+          "price": 384,
+          "qty": 40,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Signature plan",
+      "quote_total": 30720,
+      "recurring": 30720,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Pell Jecis",
+        "Rafe Grougraen"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 10,
+            "threshold": 8650
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 30720,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            30,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 90,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-02-15",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Perrin Jeiltnu",
+        "Sable Dobrem"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        }
+      ],
+      "start": "2025-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "end": "2028-07-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2025-08-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.md",
+      "format": "md",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Mael Byndzei",
+        "Alder Quojaesk"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        }
+      ],
+      "start": "2025-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "customer": "Poumworks GmbH",
+      "date": "2026-03-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.docx",
+      "format": "docx",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "prev_number": "OF-2024-9018",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Pell Jecis",
+        "Yves Dourtuss"
+      ],
+      "specials": [],
+      "start": "2026-04-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2028-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2028-07-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 5760,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2025-07-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 9600,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 15360,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 15360,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2028-07-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Poumworks GmbH",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 9",
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "Foreign Trade Reservation": "Section 5",
+    "Getting in touch": "Section 6",
+    "If part of this does not hold up": "Section 7",
+    "Nature of Generated Output": "Section 10",
+    "People who help us": "Section 8",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 5760,
+      "doc": "order",
+      "end": "2025-07-31",
+      "line": "Signature plan",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 9600,
+      "doc": "order",
+      "end": "2026-07-31",
+      "line": "Signature plan",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 15360,
+      "doc": "order",
+      "end": "2028-07-31",
+      "line": "Signature plan",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "amend"
+}

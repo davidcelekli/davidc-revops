@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Kirkport Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Kirkport Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40506",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Wyn Trouxbrou",
+  "billing_email": "ap@kirkport.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Voltumi",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-VOLT-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kirkport Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voltumi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wyn Trouxbrou",
+   "email": "wyn.trouxbrou@kirkport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Damjoum",
+   "email": "amos.damjoum@voltumi.example",
+   "title": "Energy Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "VLT-SITE-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "VLT-ENGIN-ON-CALL"
+  },
+  {
+   "quantity": "60",
+   "sku": "VLT-CONNE-CONTR"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "VLT-SITE-CONNE"
+  }
+ ]
+}

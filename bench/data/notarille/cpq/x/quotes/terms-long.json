@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Brouxvale GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Brouxvale GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40543",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Greer Vazou",
+  "billing_email": "ap@brouxvale.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Notarille",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NOTA-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Brouxvale GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Notarille",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Greer Vazou",
+   "email": "greer.vazou@brouxvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Basfuth",
+   "email": "hollis.basfuth@notarille.example",
+   "title": "Customer Advisor"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "NTR-SIGNA-PLAN"
+  },
+  {
+   "quantity": "30",
+   "sku": "SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "5",
+   "sku": "SUP-PREM"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 90
+ }
+}

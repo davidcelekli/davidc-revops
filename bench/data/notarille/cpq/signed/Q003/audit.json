@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NOTA-Q003",
+      "quote_sha256": "8cec7896ca4c3d2955d7c28aa9fd2ed306f79e9f6126a819a4059b23ab87e506",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bram Wythzei",
+          "email": "bram.wythzei@woultford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esme Leingreim",
+          "email": "esme.leingreim@notarille.example"
+        }
+      ],
+      "document_sha256": "2057ab9f3ae4945742eb77332780d097f69dd9ebe537f90d0671be6e4d1b8dfb",
+      "manifest_sha256": "ce15fbe37132a5cb2367ff80636870d206c7d889c74e283c4503d15814d83931",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5c51e2158c23e1a06240b90c5ab3746c2f2cae1fd140910771d60a270334ee72"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bram Wythzei",
+      "email": "bram.wythzei@woultford.example",
+      "signature_text": "Bram Wythzei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2057ab9f3ae4945742eb77332780d097f69dd9ebe537f90d0671be6e4d1b8dfb",
+      "manifest_sha256": "ce15fbe37132a5cb2367ff80636870d206c7d889c74e283c4503d15814d83931",
+      "prev_hash": "5c51e2158c23e1a06240b90c5ab3746c2f2cae1fd140910771d60a270334ee72",
+      "hash": "8cb620c376ac3569253053b6cfaa2a5d6048fc98f2ff09de331df28ca1adce44"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esme Leingreim",
+      "email": "esme.leingreim@notarille.example",
+      "signature_text": "Esme Leingreim",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2057ab9f3ae4945742eb77332780d097f69dd9ebe537f90d0671be6e4d1b8dfb",
+      "manifest_sha256": "ce15fbe37132a5cb2367ff80636870d206c7d889c74e283c4503d15814d83931",
+      "prev_hash": "8cb620c376ac3569253053b6cfaa2a5d6048fc98f2ff09de331df28ca1adce44",
+      "hash": "c28e0f2b0bb551a9662877bcd653963c9abc044d4404931e5b48d240507b66d0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2057ab9f3ae4945742eb77332780d097f69dd9ebe537f90d0671be6e4d1b8dfb",
+      "manifest_sha256": "ce15fbe37132a5cb2367ff80636870d206c7d889c74e283c4503d15814d83931",
+      "prev_hash": "c28e0f2b0bb551a9662877bcd653963c9abc044d4404931e5b48d240507b66d0",
+      "hash": "378ad30ca1f2aba352688e80388c669f966cb1ed2507b91067b62b4f809ad8fb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2073fd528a9a07134df2552d1078dc3985bc72ba478d83ea32ed94b8bb835381",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2057ab9f3ae4945742eb77332780d097f69dd9ebe537f90d0671be6e4d1b8dfb",
+      "manifest_sha256": "ce15fbe37132a5cb2367ff80636870d206c7d889c74e283c4503d15814d83931",
+      "prev_hash": "378ad30ca1f2aba352688e80388c669f966cb1ed2507b91067b62b4f809ad8fb",
+      "hash": "b94ae92358aef90ce0d405fb04fc1a682ce40e510dce536e070d3abf73cb8688"
+    }
+  ]
+}

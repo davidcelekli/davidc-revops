@@ -1,0 +1,59 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "4 Example Road",
+    "billing_contact": "Moss Neijyrk",
+    "billing_email": "ap@multgrove.example",
+    "company_number": "CN-91458",
+    "name": "Multgrove Ltd",
+    "phone": "555-0148",
+    "po_number": "PO-9767",
+    "registered_address": "49 Example Road",
+    "tax_id": "EX-TAX-850420"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "5",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Multgrove Ltd",
+  "signatories": [
+    {
+      "email": "moss.neijyrk@multgrove.example",
+      "name": "Moss Neijyrk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.thaedem@otavelle.example",
+      "name": "Cass Thaedem",
+      "role": "provider",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Multgrove Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Operations for Multgrove Ltd"
+  }
+}

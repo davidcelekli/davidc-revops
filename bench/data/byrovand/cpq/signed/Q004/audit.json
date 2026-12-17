@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BYRO-Q004",
+      "quote_sha256": "c6013f48e4102566cea2aad3d79d8b0e9e13aecf79674621be0eb1e362cd614a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zuri Stiltcael",
+          "email": "zuri.stiltcael@shysford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Grivwo",
+          "email": "cora.grivwo@byrovand.example"
+        }
+      ],
+      "document_sha256": "d4bd02cf4c00022627835269e4e15b770d59b8c68c381788be4f791ccfd9f126",
+      "manifest_sha256": "b7f6a94729b33cadd2d269f772db0cd19b8225e703fc33e42b126802521a5075",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "390aa7775b0fa9872109550d2adfaac8fe990d210d35509f1e048dbfe552e3fb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zuri Stiltcael",
+      "email": "zuri.stiltcael@shysford.example",
+      "signature_text": "Zuri Stiltcael",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d4bd02cf4c00022627835269e4e15b770d59b8c68c381788be4f791ccfd9f126",
+      "manifest_sha256": "b7f6a94729b33cadd2d269f772db0cd19b8225e703fc33e42b126802521a5075",
+      "prev_hash": "390aa7775b0fa9872109550d2adfaac8fe990d210d35509f1e048dbfe552e3fb",
+      "hash": "f1348d5ecf2fb105d6c4c007e5f5d4a093d43a12475a70898c4f88dcc390a35b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Grivwo",
+      "email": "cora.grivwo@byrovand.example",
+      "signature_text": "Cora Grivwo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d4bd02cf4c00022627835269e4e15b770d59b8c68c381788be4f791ccfd9f126",
+      "manifest_sha256": "b7f6a94729b33cadd2d269f772db0cd19b8225e703fc33e42b126802521a5075",
+      "prev_hash": "f1348d5ecf2fb105d6c4c007e5f5d4a093d43a12475a70898c4f88dcc390a35b",
+      "hash": "cd3d469da8da6991541df34659242755768c2df30c77ee6d575f4c4f059eb501"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d4bd02cf4c00022627835269e4e15b770d59b8c68c381788be4f791ccfd9f126",
+      "manifest_sha256": "b7f6a94729b33cadd2d269f772db0cd19b8225e703fc33e42b126802521a5075",
+      "prev_hash": "cd3d469da8da6991541df34659242755768c2df30c77ee6d575f4c4f059eb501",
+      "hash": "c8ad5d1664777029fa5e4da6d917c40b765d64f38b9ae4cde3a903996e62184b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "081128835fc07140b5d9be7ee39d3935b8eaf3750e9e53cc91478d21b493433e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d4bd02cf4c00022627835269e4e15b770d59b8c68c381788be4f791ccfd9f126",
+      "manifest_sha256": "b7f6a94729b33cadd2d269f772db0cd19b8225e703fc33e42b126802521a5075",
+      "prev_hash": "c8ad5d1664777029fa5e4da6d917c40b765d64f38b9ae4cde3a903996e62184b",
+      "hash": "b2c798b984d9b0cd624c4285f9122ddb9ab9c2515e2d03e514b656af68f87b33"
+    }
+  ]
+}

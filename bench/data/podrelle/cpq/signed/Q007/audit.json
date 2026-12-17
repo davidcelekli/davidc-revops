@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PODR-Q007",
+      "quote_sha256": "7d0ae6a2fad531c254c6fcb118d136a31e3032a9a0c48d5dd9a18d53c5ec8e72",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Nafa",
+          "email": "yves.nafa@zuvpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Pialto",
+          "email": "sian.pialto@podrelle.example"
+        }
+      ],
+      "document_sha256": "c528dddccf297f292e2a64e9dfafbbdea1b56b21dacf8ba48a9031a685f9d5fb",
+      "manifest_sha256": "b1d3474a6fe4c226cf4ed5788ca613e26f1aabf8b7648ce9f8d5b37cae2d8bc8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bc0ec924c21d6f656e6c3ff731f92b36e2f34d9fb752c41960e98211149b57b0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Nafa",
+      "email": "yves.nafa@zuvpoint.example",
+      "signature_text": "Yves Nafa",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c528dddccf297f292e2a64e9dfafbbdea1b56b21dacf8ba48a9031a685f9d5fb",
+      "manifest_sha256": "b1d3474a6fe4c226cf4ed5788ca613e26f1aabf8b7648ce9f8d5b37cae2d8bc8",
+      "prev_hash": "bc0ec924c21d6f656e6c3ff731f92b36e2f34d9fb752c41960e98211149b57b0",
+      "hash": "79ec7aac3fc10a6fe4a3802fb8687250fa48b602a060736517bee7a7eb6b4752"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Pialto",
+      "email": "sian.pialto@podrelle.example",
+      "signature_text": "Sian Pialto",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c528dddccf297f292e2a64e9dfafbbdea1b56b21dacf8ba48a9031a685f9d5fb",
+      "manifest_sha256": "b1d3474a6fe4c226cf4ed5788ca613e26f1aabf8b7648ce9f8d5b37cae2d8bc8",
+      "prev_hash": "79ec7aac3fc10a6fe4a3802fb8687250fa48b602a060736517bee7a7eb6b4752",
+      "hash": "3807ac4b1a127db81a55103df781dd674da52355832c8377cf3c2381e4e6450e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c528dddccf297f292e2a64e9dfafbbdea1b56b21dacf8ba48a9031a685f9d5fb",
+      "manifest_sha256": "b1d3474a6fe4c226cf4ed5788ca613e26f1aabf8b7648ce9f8d5b37cae2d8bc8",
+      "prev_hash": "3807ac4b1a127db81a55103df781dd674da52355832c8377cf3c2381e4e6450e",
+      "hash": "eea7ae89421f967417e6de3685a50ec0b8dfd01f94ade52faed0378494dbe231"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e14609f23a7d1988502e82a14df85a08bd9654e622c224ea6b0d24219b8e3637",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c528dddccf297f292e2a64e9dfafbbdea1b56b21dacf8ba48a9031a685f9d5fb",
+      "manifest_sha256": "b1d3474a6fe4c226cf4ed5788ca613e26f1aabf8b7648ce9f8d5b37cae2d8bc8",
+      "prev_hash": "eea7ae89421f967417e6de3685a50ec0b8dfd01f94ade52faed0378494dbe231",
+      "hash": "3f4512e77f962aa50e397a1248213631e6190baf70d9919c8d6b1395b09d7a5e"
+    }
+  ]
+}

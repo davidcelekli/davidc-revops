@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Sian Steithpyth",
+    "billing_email": "ap@grorbase.example",
+    "company_number": "CN-16009",
+    "name": "Grorbase",
+    "phone": "555-0100",
+    "po_number": "PO-2274",
+    "registered_address": "27 Example Road",
+    "tax_id": "EX-TAX-231521"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MNF-MONIT-BASE-LICEN"
+    },
+    {
+      "quantity": "36",
+      "sku": "MNF-MONIT-PARTI"
+    }
+  ],
+  "name": "Order form: Grorbase",
+  "signatories": [
+    {
+      "email": "sian.steithpyth@grorbase.example",
+      "name": "Sian Steithpyth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.wudrun@mainfrost.example",
+      "name": "Cora Wudrun",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Grorbase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MAIN-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mainfrost Inc.",
+    "seller_name": "Mainfrost",
+    "use_case": "Compliance for Grorbase"
+  }
+}

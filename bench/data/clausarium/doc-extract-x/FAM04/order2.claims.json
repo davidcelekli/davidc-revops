@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "End Date: 31 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Stoskvult Pty Ltd",
+      "value": "Stoskvult Pty Ltd"
+    },
+    {
+      "field": "usage_commitment",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer commits to purchase Services with a value of at least €11,520.00 in each contract year of the Term.",
+      "value": "11520.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: €23,040.00",
+      "value": "23040.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: 31 July 2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "End Date: 38 July 2027",
+      "value": "2027-07-31"
+    }
+  ]
+}

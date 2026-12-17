@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 60 days.",
+      "value": "60 days"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 5,
+      "quote": "Invoicing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service End Date: 28 February 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: 13 February 2024",
+      "value": "2024-02-13"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 4,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Annual Subscription Fee: EUR 68.880,00",
+      "value": "68880.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 60 days.",
+      "value": "75 days"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "Invoicing: Quarterly in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "discount",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Discount: 30%",
+      "value": 30
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 67 days.",
+      "value": "60 days"
+    }
+  ]
+}

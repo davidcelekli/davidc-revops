@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tryrworks plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Goussmyv",
+      "email": "odo.goussmyv@tryrworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Xan Drezal",
+      "email": "xan.drezal@synthellor.example",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "files": {
+    "document.md": "0c20ec74ba3288aca5b6473bdcd9bd5e997c5a173a1150c587aee2aa5df60b5b",
+    "document.html": "5350e2d34f4fc84ac95af42a4ff85c6e2cf2950f701d8422f7a340169cd1d7aa",
+    "document.pdf": "ec7d14f492a057c3c8cd644a56ba049017c3cb6a75a66e3bccc7c8f49e4662d9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "86598d50f9d4d1ef85fa865cacc1bcd5c3967387dd3e7371e323c22a8383eb11",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

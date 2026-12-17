@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "signals": {
+  "crane_waiting_share": {
+   "direction": "lower",
+   "label": "crane waiting share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

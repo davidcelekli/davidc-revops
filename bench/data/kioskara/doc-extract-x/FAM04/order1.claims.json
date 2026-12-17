@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 21,888,000",
+      "value": "21888000"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 2,
+      "quote": "You simply pay for the extra, and the extra costs JPY 260 for every seat.",
+      "value": "260"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Briagrove GmbH",
+      "value": "Briagrove GmbH"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "If you would rather not renew, write to us while there are still at least 45 working days left in your current term.",
+      "value": "45 business days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-6",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 5 percent for the same scope of Services.",
+      "value": 5
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 21,888,000",
+      "value": "24076800"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "You simply pay for the extra, and the extra costs JPY 260 for every seat.",
+      "value": "286"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "End Date: 31/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 28,888,000",
+      "value": "21888000"
+    }
+  ]
+}

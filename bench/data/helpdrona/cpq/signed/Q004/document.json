@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kournjess Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dorin Weibyv",
+      "email": "dorin.weibyv@kournjess.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Brouhe",
+      "email": "sian.brouhe@helpdrona.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "016c754033eb4fc5d0cf880d984c2ddc86f7cf996eba6d741e431fe9541c01c4",
+    "document.html": "eb7e0e2e68d4a18c2cf9922b5a1518a4596cc446c3f27ba76985fd8860147675",
+    "document.pdf": "c4cc6344c35de18fc4561890afa43de49af7b8cdf231e9f974ba30ef554c39a5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "59da19041f65848ce4d567ce97e9911feaaca134fa1e232357a347a33a4bb044",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

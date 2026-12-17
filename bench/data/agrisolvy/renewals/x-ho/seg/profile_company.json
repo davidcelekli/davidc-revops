@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "application",
+ "signals": {
+  "drone_days_grounded": {
+   "direction": "lower",
+   "label": "drone days grounded",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

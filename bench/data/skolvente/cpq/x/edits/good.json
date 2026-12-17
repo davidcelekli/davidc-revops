@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "2800",
+    "billing": "recurring",
+    "currency": "NOK"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "SKL-PUPIL-LICEN",
+   "currency": "NOK",
+   "set": {
+    "list_price": "2020"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price NOK",
+   "set": {
+    "config": {
+     "currency": "NOK",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "2020"
+      },
+      {
+       "from": "20",
+       "unit_price": "1818"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

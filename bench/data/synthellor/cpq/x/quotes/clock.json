@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Myworks LLC",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Myworks LLC",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40617",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Faro Saeny",
+  "billing_email": "ap@myworks.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Myworks LLC only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Faro Saeny",
+   "email": "faro.saeny@myworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SYN-SCHEM-SUPPO"
+  }
+ ],
+ "opportunity_id": "OPP-29607"
+}

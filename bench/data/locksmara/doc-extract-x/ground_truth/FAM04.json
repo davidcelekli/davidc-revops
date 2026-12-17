@@ -1,0 +1,233 @@
+{
+  "account": "Jossfield",
+  "account_id": "A00016",
+  "arr": [
+    {
+      "arr": 1260000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 1108800,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "annuals": [
+        1260000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-09",
+      "discount": 25,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM04/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2024-0414",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 1260000,
+          "end": "2026-12-31",
+          "fee": 3780000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 3600,
+          "qty": 350,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Building access plan",
+      "quote_total": 3893400,
+      "recurring": 3780000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dov Siteix",
+        "Lene Soumquir"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-06-15",
+            "feature": "the audit log export"
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-06-15"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 3780000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 1108800,
+            "price": 3168,
+            "qty": 350
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2024-12-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/reprice.docx",
+      "format": "docx",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0414-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Bram Tuthgru",
+        "Sable Nesskur"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2025-01-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-10-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1260000,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 1108800,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 1108800,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Vequirn Ltd",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 13",
+    "Applicable Law and Place of Jurisdiction": "Section 9",
+    "Billing and Payment": "Section 3",
+    "Claims by Third Parties": "Section 10",
+    "Fees": "Section 1",
+    "If part of this does not hold up": "Section 11",
+    "Keeping things private": "Section 8",
+    "No favours": "Section 5",
+    "People who help us": "Section 12",
+    "Security of Supply": "Section 7",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Transferability": "Section 6"
+  },
+  "segments": [
+    {
+      "annual": 1260000,
+      "doc": "order",
+      "end": "2024-12-31",
+      "line": "Building access plan",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 1108800,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "Building access plan",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "reprice"
+}

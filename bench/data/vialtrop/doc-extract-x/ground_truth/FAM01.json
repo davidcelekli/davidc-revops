@@ -1,0 +1,441 @@
+{
+  "account": "Pruldrol Ltd",
+  "account_id": "A00026",
+  "arr": [
+    {
+      "arr": 138600,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 158400,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 187200,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 207000,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-01-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-11-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-016",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Jory Ceisjel",
+        "Liv Lisskeix"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2023-11-29"
+    },
+    {
+      "annuals": [
+        138600,
+        158400,
+        178200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 30,
+      "number": "OF-2024-0126",
+      "one_time": 20800,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 138600,
+          "end": "2024-12-31",
+          "fee": 138600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 840,
+          "qty": 165,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 158400,
+          "end": "2025-12-31",
+          "fee": 158400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 960,
+          "qty": 165,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 178200,
+          "end": "2026-12-31",
+          "fee": 178200,
+          "label": "Year 3",
+          "months": 12,
+          "price": 1080,
+          "qty": 165,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Cold-chain service agreement",
+      "quote_total": 496000,
+      "recurring": 475200,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Ulla Golbon",
+        "Cass Ciapreirk"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 750
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-05-15"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-05-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 277250
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 496000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            30,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": {
+            "end": "2027-12-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-07-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Odo Nassdra",
+        "Wyn Brytriam"
+      ],
+      "specials": [],
+      "start": "2024-08-01"
+    },
+    {
+      "add": {
+        "annual": 28800,
+        "end": "2026-12-31",
+        "fee": 55200,
+        "months": 23,
+        "price": 960,
+        "qty": 30,
+        "start": "2025-02-01"
+      },
+      "changes": [
+        {
+          "value": 28800,
+          "what": "add"
+        }
+      ],
+      "date": "2025-01-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Kit Drygrusk",
+        "Ada Kerquo"
+      ],
+      "specials": [],
+      "start": "2025-02-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Shouthridge GmbH",
+      "date": "2025-08-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.html",
+      "format": "html",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 1,
+      "prev_number": "OF-2024-9016",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Kit Brequa",
+        "Dace Thousha"
+      ],
+      "specials": [],
+      "start": "2025-09-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-12-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 138600,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 158400,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 178200,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 178200,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-12-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-12-31",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Shouthridge GmbH",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Applicable Law and Place of Jurisdiction": "Section 8",
+    "Billing and Payment": "Section 4",
+    "Fault Clearance on Equipment": "Section 13",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 7",
+    "Getting in touch": "Section 11",
+    "If something goes wrong": "Section 10",
+    "Ranking of the Tender Documents": "Section 12",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Transferability": "Section 6",
+    "Transport and Liability Cover": "Section 9",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 138600,
+      "doc": "order",
+      "end": "2024-12-31",
+      "line": "Cold-chain service agreement",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 158400,
+      "doc": "order",
+      "end": "2025-12-31",
+      "line": "Cold-chain service agreement",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 178200,
+      "doc": "order",
+      "end": "2027-12-31",
+      "line": "Cold-chain service agreement",
+      "start": "2026-01-01"
+    },
+    {
+      "annual": 28800,
+      "doc": "amd2",
+      "end": "2027-12-31",
+      "line": "added",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "amend"
+}

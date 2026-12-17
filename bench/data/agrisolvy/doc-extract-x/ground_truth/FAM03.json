@@ -1,0 +1,307 @@
+{
+  "account": "Jaerfield",
+  "account_id": "A00017",
+  "arr": [
+    {
+      "arr": 91200,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        91200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-09",
+      "discount": 5,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 45,
+      "number": "OF-2025-0311",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 91200,
+          "end": "2026-12-31",
+          "fee": 182400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 4560,
+          "qty": 20,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Scouting plan",
+      "quote_total": 182400,
+      "recurring": 182400,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Juno Prowyr",
+        "Hana Fesstael"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1850
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 7350,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 182400,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          3522,
+          4822,
+          3870,
+          3691,
+          2069,
+          4770,
+          5390,
+          2892,
+          3298,
+          3508,
+          2093,
+          4380,
+          2470,
+          4916,
+          4543,
+          1914,
+          3333,
+          2358,
+          4025,
+          4876,
+          2775,
+          3468,
+          3951,
+          4117
+        ],
+        "rates": [
+          0.24,
+          0.19,
+          0.13
+        ],
+        "tops": [
+          20000,
+          60000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 22800,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Deihub",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Assignment": "Section 7",
+    "Billing and Payment": "Section 4",
+    "Business Continuity": "Section 8",
+    "Data Protection": "Section 10",
+    "Definitions and Interpretation": "Section 1",
+    "Events Beyond Control": "Section 11",
+    "Fees": "Section 2",
+    "Governing Law": "Section 12",
+    "Invalidity of Provisions": "Section 15",
+    "Liability": "Section 13",
+    "Non-Disclosure": "Section 9",
+    "Restrictions on Use": "Section 6",
+    "Service of Notices": "Section 14",
+    "Special Terms": "Section 5",
+    "Survival": "Section 16",
+    "Term and Renewal": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 91200,
+      "doc": "order1",
+      "end": "2026-12-31",
+      "line": "Scouting plan",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "commission"
+}

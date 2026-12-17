@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading figures match icp_model.json: 47 customers (36 active, 11 churned), 89 lost, best 14, IVs 0.91/0.47/0.09/0.09/0.07, tiers 9/16/40.",
+   "quote": "\"best_captured_tier12\": 0.643"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Won deal sizes are in KRW, the currency set for the run, and no other currency appears.",
+   "quote": "Amounts are in KRW (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "\"N times more common\" follows the model shares (200-999: 0.2834/0.0822 = 3.4x), and win rate, retention and Tier 1-2 share (25 of 65) are computed as headed.",
+   "quote": "Ratios read as \"N times more common among good-fit (or poor-fit) accounts\"."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "It addresses the reader about their files and settings; no agent instruction, skill note or placeholder.",
+   "quote": "Use the tiers as a starting hypothesis, not for routing."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "It advises qualifying out 1-49 employees and Series A because they are common \"among accounts lost or churned for fit reasons\", while its backtest reports 0% lost or churned for fit in every tier (0 of 136). The data check lists 15 partial-fit losses, so the 0% and the reason cannot both be read as written.",
+   "quote": "these values are far more common among accounts lost or churned for fit reasons"
+  }
+ ]
+}

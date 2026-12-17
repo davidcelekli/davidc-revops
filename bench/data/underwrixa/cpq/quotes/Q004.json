@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Juno Dynshylt",
+    "billing_email": "ap@biline.example",
+    "company_number": "CN-13963",
+    "name": "Biline Oy",
+    "phone": "555-0191",
+    "po_number": "PO-3758",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-896928"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "43",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Biline Oy",
+  "signatories": [
+    {
+      "email": "juno.dynshylt@biline.example",
+      "name": "Juno Dynshylt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ugo.qualshend@underwrixa.example",
+      "name": "Ugo Qualshend",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Biline Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Operations for Biline Oy"
+  }
+}

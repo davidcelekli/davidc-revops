@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Nanmere SA",
+      "value": "Nanmere SA"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Client: Nanmere SA",
+      "value": "Nanmere SA Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Effective Date: 01/11/2025",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Effective Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 08/11/2025",
+      "value": "2025-11-01"
+    }
+  ]
+}

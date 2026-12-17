@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vundhub Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kaia Thahou",
+      "email": "kaia.thahou@vundhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Moss Grourho",
+      "email": "moss.grourho@voxumi.example",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f10b60ebabd4484ceebd4caf3480893c5544f5a7c77264314dfdbecabe3ce6de",
+    "document.html": "6c0f4c9dd8101c808db901bcecd2622191a278a10bd2b61ebd82ac3705a1034a",
+    "document.pdf": "7d4f807582654caaf1e595dba0513785215c8e0828e3b2d229606d7679964ce8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "8131792a9f0aecc19152fb45076a3870a4516a00b4bd2296a28f8a03f4b0e0dd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 8,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 7,
+      "quote": "It ends on July 31, 2027 without any declaration being necessary, the 36-month period having been calculated from August 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 7,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-4",
+      "page": 8,
+      "quote": "If Customer's usage exceeds the volume included in the subscription, Customer shall pay $2.10 for each additional thousand events.",
+      "value": "2.10"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 7,
+      "quote": "It ends on July 31, 2027 without any declaration being necessary, the 36-month period having been calculated from August 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2024-08-01"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 7,
+      "quote": "Total Contract Value: $54,720.00",
+      "value": "54720.00"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 8,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 7,
+      "quote": "It ends on July 31, 2027 without any declaration being necessary, the 36-month period having been calculated from August 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 8,
+      "quote": "It ends on July 31, 2027 without any declaration being necessary, the 36-month period having been calculated from August 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 7,
+      "quote": "It ends on July 38, 2027 without any declaration being necessary, the 36-month period having been calculated from August 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 36
+    }
+  ]
+}

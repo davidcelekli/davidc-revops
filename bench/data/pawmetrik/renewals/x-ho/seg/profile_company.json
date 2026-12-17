@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "missed_reminders": {
+   "direction": "lower",
+   "label": "missed reminders",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 January 2024",
+      "value": "2024-01-01"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 2,
+      "quote": "You simply pay for the extra, and the extra costs EUR 2,60 for every seat.",
+      "value": "2.60"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-6",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 4 percent for the same scope of Services.",
+      "value": 4
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Tythwom Inc",
+      "value": "Tythwom Inc"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription End Date: 38 December 2026",
+      "value": "2026-12-31"
+    }
+  ]
+}

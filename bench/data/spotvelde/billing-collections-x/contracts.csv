@@ -1,0 +1,13 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM02-order2-P1,Kuline Ltd,FAM02-order2,2025-01-01,2025-12-31,12,23760,annual,advance,net 45,CAD,no,subscription
+FAM02-order2-P2,Kuline Ltd,FAM02-order2,2026-01-01,2026-12-31,12,26400,annual,advance,net 45,CAD,no,subscription
+FAM03-order-P1,Bruvess AG,FAM03-order,2024-03-01,2025-02-28,12,168000,annual,advance,net 30,CAD,no,subscription
+FAM03-order-P2,Bruvess AG,FAM03-order,2025-03-01,2027-02-28,24,198240,annual,advance,net 30,CAD,no,subscription
+FAM04-order1-P1,Maworks,FAM04-order1,2024-12-01,2025-05-31,6,72000,quarterly,advance,net 90,CAD,no,subscription
+FAM04-order1-P2,Maworks,FAM04-order1,2024-12-01,2027-11-30,36,180000,quarterly,advance,net 90,CAD,no,subscription
+FAM04-order2-P1,Maworks,FAM04-order2,2025-06-01,2026-05-31,12,99900,quarterly,advance,net 30,CAD,no,subscription
+FAM04-order2-P2,Maworks,FAM04-order2,2026-06-01,2027-05-31,12,149400,quarterly,advance,net 30,CAD,no,subscription
+FAM05-order1-P1,Thiastack Oy,FAM05-order1,2025-11-01,2026-04-30,6,36960,monthly,arrears,net 30,CAD,no,subscription
+FAM05-order1-P2,Thiastack Oy,FAM05-order1,2026-05-01,2026-10-31,6,50400,monthly,arrears,net 30,CAD,no,subscription
+FAM05-order1-P3,Thiastack Oy,FAM05-order1,2026-11-01,2027-10-31,12,73920,monthly,arrears,net 30,CAD,no,subscription
+FAM05-order2-P1,Thiastack Oy,FAM05-order2,2026-05-01,2027-04-30,12,16200,quarterly,advance,net 45,CAD,no,subscription

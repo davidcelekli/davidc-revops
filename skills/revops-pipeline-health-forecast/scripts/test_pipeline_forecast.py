@@ -40,8 +40,8 @@ class FiscalQuarters(unittest.TestCase):
 
     def test_february_start(self):
         # FY starting Feb is named for the year it ends in: Nov 2026 - Jan 2027 is FY2027 Q4
-        self.assertEqual(m.fiscal_quarter(D(2026, 12, 15), 2), ("2027-Q4", D(2026, 11, 1), D(2027, 1, 31)))
-        self.assertEqual(m.fiscal_quarter(D(2026, 2, 1), 2), ("2027-Q1", D(2026, 2, 1), D(2026, 4, 30)))
+        self.assertEqual(m.fiscal_quarter(D(2026, 12, 15), 2), ("FY2027-Q4", D(2026, 11, 1), D(2027, 1, 31)))
+        self.assertEqual(m.fiscal_quarter(D(2026, 2, 1), 2), ("FY2027-Q1", D(2026, 2, 1), D(2026, 4, 30)))
 
     def test_every_start_month(self):
         for fy in range(1, 13):
@@ -434,10 +434,10 @@ class EdgeCases(unittest.TestCase):
                 report = fh.read()
             with open(os.path.join(out, "pipeline_summary.json")) as fh:
                 s = json.load(fh)
-            self.assertIn("Mixed day-first and month-first", report)
+            self.assertIn("some dates are written day first", report)
             self.assertIn("1 deals have a status", report)
             self.assertEqual(s["hygiene"]["duplicate_ids"], 1)
-            self.assertEqual(s["current_quarter"], "2027-Q1")      # Feb fiscal year from the config
+            self.assertEqual(s["current_quarter"], "FY2027-Q1")      # Feb fiscal year from the config
             self.assertEqual(s["config"]["push_days"], 10)
             self.assertIsNone(s["forecast"]["current"]["point"])
             self.assertNotIn("None", report)
@@ -852,7 +852,7 @@ class ReviewParsing(unittest.TestCase):
             rc, s, report, out = run_case(tmp, deals)
         self.assertEqual(rc, 0, out)
         self.assertIn("opportunities", s["mixed_date_formats"])
-        self.assertIn("Mixed day-first and month-first", report)
+        self.assertIn("some dates are written day first", report)
 
     def test_ambiguous_decimals_fail(self):
         for v in ("€1.200,50", "1.200,50", "1 200,00 €", "1,20", "1.2k"):
@@ -1732,21 +1732,60 @@ class AddCurrency(unittest.TestCase):
         self.assertIn("three-letter ISO code", out)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class GapDriversShowTheShortfall(unittest.TestCase):
     """The commit gap line prints each deal's expected shortfall next to its amount, as its label says (a judge
     found the full amount printed under the shortfall formula)."""
 
-    def test_example_report_prints_the_shortfall(self):
+    def test_example_report_prints_the_expected_value(self):
         root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
         ex = os.path.join(root, "examples", "pipeline-forecast")
         if not os.path.isdir(ex):
             self.skipTest("needs examples/pipeline-forecast")
         with open(os.path.join(ex, "pipeline_summary.json"), encoding="utf-8") as fh:
-            g = json.load(fh)["forecast"]["current"]["gap_drivers"][0]
+            f = json.load(fh)["forecast"]["current"]
+        self.assertLess(f["call_vs_model"], 0)               # the example's call is below the model
+        g = f["model_deals"][0]
         with open(os.path.join(ex, "report.md"), encoding="utf-8") as fh:
-            line = next(x for x in fh if "driving the gap" in x)
-        self.assertIn(f"{g['id']} {g['account']} ${g['shortfall']:,.0f} of ${g['amount']:,.0f}", line)
+            text = fh.read()
+        self.assertNotIn("driving the gap", text)
+        line = next(x for x in text.splitlines() if "the model still counts on" in x)
+        self.assertIn(f"{g['id']} {g['account']} ${g['expected']:,.0f} of ${g['amount']:,.0f}", line)
+
+    def case(self, call, category, target=1000):
+        hist = [{"opportunity_id": h["opportunity_id"], "stage": "Demo", "entered_date": "2026-01-01"} for h in HIST40]
+        deals = [dict(h, owner="R1") for h in HIST40] + [
+            opp("W1", 500, "Closed Won", "2026-08-01", "2026-10-20", status="won", owner="R1", forecast_category="Commit"),
+            opp("N1", 300, "Demo", "2026-10-01", "2026-12-20", status="open", owner="R1", forecast_category=category)]
+        calls = [{"period": "2026-Q4", "owner": "R1", "call_date": "2026-11-28", "forecast": call}]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, deals, [{"period": "2026-Q4", "target": target}, {"period": "2027-Q1", "target": 1000}],
+                                          {"--stage-history": hist, "--forecast-calls": calls})
+        self.assertEqual(rc, 0, out)
+        return s["forecast"]["current"], report
+
+    def test_a_call_above_the_model_lists_the_commit_shortfalls(self):
+        f, report = self.case(900, "Commit")
+        self.assertGreater(f["call_vs_model"], 0)
+        self.assertIn("Commit deals most likely to fall short", report)
+        self.assertIn("Go through the commit deals listed under Forecast.", report)
+
+    def test_the_agenda_points_at_a_list_only_when_there_is_one(self):
+        f, report = self.case(900, "Pipeline")
+        self.assertGreater(f["call_vs_model"], 0)
+        self.assertNotIn("listed under Forecast", report)
+        self.assertIn("No commit deal is open to back the difference: ask each rep for an updated call.", report)
+
+    def test_a_met_target_has_no_coverage_gap_in_money(self):
+        _, report = self.case(900, "Commit", target=400)
+        row = next(x for x in report.splitlines() if x.startswith("| 2026-Q4 | $400 |"))
+        self.assertTrue(row.endswith("| none: target met |"), row)
+
+    def test_the_list_fits_the_side_of_the_gap(self):
+        both = {"gap_drivers": [1], "model_deals": [2]}
+        self.assertEqual(m.deals_behind_call({**both, "call_vs_model": 5}), "gap_drivers")
+        self.assertEqual(m.deals_behind_call({**both, "call_vs_model": -5}), "model_deals")   # commit risk can't explain a low call
+        self.assertIsNone(m.deals_behind_call({"gap_drivers": [], "model_deals": [2], "call_vs_model": 5}))
+
+
+if __name__ == "__main__":
+    unittest.main()

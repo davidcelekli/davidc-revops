@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stougate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Greigrir",
+      "email": "keld.greigrir@stougate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Theithquos",
+      "email": "ivo.theithquos@tradozzle.example",
+      "title": "Machine Broker"
+    }
+  ],
+  "files": {
+    "document.md": "5c7e79cd635877192f8f79eabdbf30789d7ef19895a5ae68bdae3bae2ce5522a",
+    "document.html": "68f39633b9fbb7a921605755978766dc31ef013b2f9ec2e32956a45071783a85",
+    "document.pdf": "6f5b003799ee57da53dabc54d23735ad5795369741ae09813182bac83ad723f9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4043e7bf908b82703c9e406bd04722d74d0b11c919d13709e4849e4935995cb2",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

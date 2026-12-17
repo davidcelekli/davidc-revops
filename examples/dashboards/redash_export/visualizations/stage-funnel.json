@@ -1,7 +1,7 @@
 {
-  "query": "stage-conversion",
-  "name": "35% of deals stop between Discovery and Qualified",
-  "description": "Look at what Discovery asks of the buyer: that step loses the most deals.",
+  "query": "stage-funnel",
+  "name": "Discovery loses the most deals: 261 of the 586 that were not won",
+  "description": "Look at what Discovery asks of the buyer before adding pipeline.",
   "type": "FUNNEL",
   "options": {
     "stepCol": {
@@ -9,7 +9,7 @@
       "displayAs": "Steps"
     },
     "valueCol": {
-      "colName": "reached",
+      "colName": "deals",
       "displayAs": "Value"
     },
     "autoSort": false,

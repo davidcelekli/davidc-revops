@@ -1,0 +1,465 @@
+{
+  "account": "Dythpoint",
+  "account_id": "A00031",
+  "arr": [
+    {
+      "arr": 10260,
+      "date": "2022-09-01"
+    },
+    {
+      "arr": 10800,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 16200,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 27000,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        10260
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2022-08-09",
+      "discount": 5,
+      "distractors": [],
+      "end": "2025-08-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2022-0219",
+      "one_time": 2600,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 10260,
+          "end": "2025-08-31",
+          "fee": 30780,
+          "label": "Period 1",
+          "months": 36,
+          "price": 684,
+          "qty": 15,
+          "start": "2022-09-01"
+        }
+      ],
+      "product": "Managed crew agreement",
+      "quote_total": 29708,
+      "recurring": 30780,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dorin Giskstourn",
+        "Sian Traebouss"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        }
+      ],
+      "start": "2022-09-01",
+      "start_event": null,
+      "tcv": 33380,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        10800,
+        16200,
+        27000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-18",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2024-0229",
+      "one_time": 1600,
+      "one_time_name": "Installation Fee",
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 10800,
+          "end": "2025-02-28",
+          "fee": 10800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 540,
+          "qty": 20,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 16200,
+          "end": "2026-02-28",
+          "fee": 16200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 540,
+          "qty": 30,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 27000,
+          "end": "2027-02-28",
+          "fee": 27000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 540,
+          "qty": 50,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Managed crew agreement",
+      "quote_total": 53376,
+      "recurring": 54000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Kaia Zupys",
+        "Alder Pruvin"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 16250
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 55600,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2025-08-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": "2024-03-01",
+      "start": "2022-09-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2565,
+        "date": "2022-09-01",
+        "due": "2022-10-01",
+        "end": "2022-11-30",
+        "start": "2022-09-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2022-12-01",
+        "due": "2022-12-31",
+        "end": "2023-02-28",
+        "start": "2022-12-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2023-03-01",
+        "due": "2023-03-31",
+        "end": "2023-05-31",
+        "start": "2023-03-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2023-06-01",
+        "due": "2023-07-01",
+        "end": "2023-08-31",
+        "start": "2023-06-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2023-09-01",
+        "due": "2023-10-01",
+        "end": "2023-11-30",
+        "start": "2023-09-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2023-12-01",
+        "due": "2023-12-31",
+        "end": "2024-02-29",
+        "start": "2023-12-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 5400,
+        "date": "2024-03-01",
+        "due": "2024-03-31",
+        "end": "2024-08-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2024-09-01",
+        "due": "2024-10-01",
+        "end": "2025-02-28",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-08-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2026-02-28",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 13500,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-08-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 13500,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2027-02-28",
+        "start": "2026-09-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Kiabrei AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Countries and people we cannot serve": "Section 2",
+    "Declarations and Contact Persons": "Section 11",
+    "Disruption of Deliveries": "Section 8",
+    "Earlier Agreements": "Section 11",
+    "Extent of Liability": "Section 4",
+    "Fees": "Section 8",
+    "Freedom of Information and Announcements": "Section 12",
+    "If someone sues you because of us": "Section 3",
+    "If we cannot agree": "Section 9",
+    "Integrity Clause": "Section 3",
+    "Personal data": "Section 6",
+    "Responsible Use of Models": "Section 2",
+    "Rights in Work Results": "Section 10",
+    "Rights of the Court of Auditors": "Section 4",
+    "Safeguarding Clause": "Section 6",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "What carries on afterwards": "Section 13",
+    "What you can expect from us": "Section 7",
+    "When the worst happens": "Section 5",
+    "Which page to follow": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 10260,
+      "doc": "order1",
+      "end": "2024-02-29",
+      "line": "Managed crew agreement",
+      "start": "2022-09-01"
+    },
+    {
+      "annual": 10800,
+      "doc": "order2",
+      "end": "2025-02-28",
+      "line": "Managed crew agreement",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 16200,
+      "doc": "order2",
+      "end": "2026-02-28",
+      "line": "Managed crew agreement",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 27000,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Managed crew agreement",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "replace"
+}

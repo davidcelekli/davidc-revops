@@ -9,7 +9,6 @@ import { defaultSchemaUrl, extractFields, loadSchema } from "../lib/fields.ts";
 import { layoutPages, protoPage } from "../lib/layout.ts";
 import type { RawItem } from "../lib/pdf_read.ts";
 import { DEFAULT_LIMITS, parseBytes } from "../lib/pipeline.ts";
-import { buildChunks } from "../lib/chunk.ts";
 import { renderReport } from "../lib/report.ts";
 import { buildTree } from "../lib/tree.ts";
 import { findPaymentTerms, findText } from "../lib/values.ts";
@@ -71,7 +70,7 @@ test("payment within N days of invoice or receipt reads as Net N; refunds, dispu
 });
 
 test("a name stops at the next label on the line", () => {
-  assert.equal(findText("Larkmoor Systems Inc. Provider: Fernway Software Ltd.")[0]?.value, "Larkmoor Systems Inc");
+  assert.equal(findText("Larkmoor Systems Inc. Provider: Fernway Software Ltd.")[0]?.value, "Larkmoor Systems Inc.");
   assert.equal(findText("Northwind Analytics Ltd")[0]?.value, "Northwind Analytics Ltd");
   assert.equal(findText("Provider Group Holdings")[0]?.value, "Provider Group Holdings");
 });
@@ -152,7 +151,7 @@ test("a file that is only an amendment keeps its dates and compares nothing", as
 test("the report shows original and amended values side by side", async () => {
   const { doc, out } = await fieldsOf(AMENDED);
   const tree = buildTree(doc);
-  const report = renderReport(doc, tree, buildChunks(doc, tree, 400), out);
+  const report = renderReport(doc, tree, out);
   assert.match(report, /## Changed by an amendment/);
   assert.match(report, /\| notice_period \| 30 days \(page 1\) \| \*\*90 days\*\* \(page 1\) \| 2026-07-01 \|/);
 });

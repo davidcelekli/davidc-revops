@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pyloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Rarnfae",
+      "email": "teo.rarnfae@pyloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rhea Lornre",
+      "email": "rhea.lornre@orbisuite.example",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "71a5210beeb9592eb85595cc99a797432cc7f08d065a424509837b2a987cf80f",
+    "document.html": "5fe78e3e8f8e20944ac55b83b6254241fac8d3b58a56b21bbfbdf5014ef567db",
+    "document.pdf": "d2ca6b2f08af4c851cffb878a55ee2a851bebb9251de39034cb2892c767f14c7"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ae3c930505c800527cf56a988b513df412246b03ff2cdcda8400cbf29f432d76",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRAD-Q003",
+      "quote_sha256": "fcdcdc452b598b74328f1271fa199c0550b182d3d6c495f2df97156c631c1b1e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Muvgou",
+          "email": "sian.muvgou@ziline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Hogir",
+          "email": "ulla.hogir@tradozzle.example"
+        }
+      ],
+      "document_sha256": "6234ded668b4416e1a148bcf85884a0132448b07049f3aaefb5618ba8b3cd0ee",
+      "manifest_sha256": "4eead4ab6fbccee5b709697f0ffb0c66b4b7deead926641a5e1a09e262df24b1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0f1a69f2d7a7b019fd1ddec2ffe76e12b57633685c39917eaa25da8158882c0f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Muvgou",
+      "email": "sian.muvgou@ziline.example",
+      "signature_text": "Sian Muvgou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6234ded668b4416e1a148bcf85884a0132448b07049f3aaefb5618ba8b3cd0ee",
+      "manifest_sha256": "4eead4ab6fbccee5b709697f0ffb0c66b4b7deead926641a5e1a09e262df24b1",
+      "prev_hash": "0f1a69f2d7a7b019fd1ddec2ffe76e12b57633685c39917eaa25da8158882c0f",
+      "hash": "50349a7ad0859ee9cb4b3971340a3dd7062b784a6be5d07a21aa3fad6d39e74b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Hogir",
+      "email": "ulla.hogir@tradozzle.example",
+      "signature_text": "Ulla Hogir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6234ded668b4416e1a148bcf85884a0132448b07049f3aaefb5618ba8b3cd0ee",
+      "manifest_sha256": "4eead4ab6fbccee5b709697f0ffb0c66b4b7deead926641a5e1a09e262df24b1",
+      "prev_hash": "50349a7ad0859ee9cb4b3971340a3dd7062b784a6be5d07a21aa3fad6d39e74b",
+      "hash": "3a5cffa3946ce5f01ef947cfc674c4d6ae835b1d6f2e71fbf3af6b7f03578dbb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6234ded668b4416e1a148bcf85884a0132448b07049f3aaefb5618ba8b3cd0ee",
+      "manifest_sha256": "4eead4ab6fbccee5b709697f0ffb0c66b4b7deead926641a5e1a09e262df24b1",
+      "prev_hash": "3a5cffa3946ce5f01ef947cfc674c4d6ae835b1d6f2e71fbf3af6b7f03578dbb",
+      "hash": "3ea20ba442a08eb9fac716e735e0247cb44c9dfd6420a5247514efa2467cbef4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "550d664f375e7510eba0c0778fd0da2272939b78916015f1252b5e510d32f628",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6234ded668b4416e1a148bcf85884a0132448b07049f3aaefb5618ba8b3cd0ee",
+      "manifest_sha256": "4eead4ab6fbccee5b709697f0ffb0c66b4b7deead926641a5e1a09e262df24b1",
+      "prev_hash": "3ea20ba442a08eb9fac716e735e0247cb44c9dfd6420a5247514efa2467cbef4",
+      "hash": "7ace35b74da07b988de37d5dcd482fd8d21ebde12d6bd9dae7b4683183aba46f"
+    }
+  ]
+}

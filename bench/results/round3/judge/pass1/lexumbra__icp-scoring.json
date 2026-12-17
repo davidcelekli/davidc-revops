@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Tier counts, routing counts, backtest table, Wilson intervals, IV ratios and best-customer capture recompute from icp_model.json and scored_prospects.csv.",
+   "quote": "- Tier 1: 10"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is stated with the run currency (code or sign) and no other currency appears.",
+   "quote": "- Amounts are in INR (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (IV strength, best/worst value ratios, win rate, retention) match the model values they print.",
+   "quote": "| Attribute | Strength (IV) | Best values | Worst values |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders; only [pack default] source tags.",
+   "quote": "*Generated from your files.*"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Says the best customers are ranked \"by lifetime revenue\" and then that \"ARR was used\"; icp_model.json shows outcome_field = lifetime_revenue, so the ARR sentence is wrong for this run (it should say lifetime revenue was used).",
+   "quote": "by **lifetime revenue**, ties broken by ARR, then shorter sales cycle. No usable NRR, so ARR was used: the ICP will lean toward big deals."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "crop_planner",
+  "claims_system"
+ ],
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "data",
+ "segment": "tiny",
+ "signals": {
+  "forecast_calls": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 25
+  },
+  "probe_outage_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

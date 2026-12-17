@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: 9 December 2024",
+      "value": "2024-12-09"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 3,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Total Contract Value: NZ$182,400.00",
+      "value": "182400.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Jaerfield",
+      "value": "Jaerfield"
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 3,
+      "quote": "For every year that you are with us you pay NZ$91,200.00.",
+      "value": "91200.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: 9 December 2024",
+      "value": "2025-01-09"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "The term of the licence granted hereunder shall commence on 1 January 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 December 2026.",
+      "value": 24
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: 16 December 2024",
+      "value": "2024-12-09"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    }
+  ]
+}

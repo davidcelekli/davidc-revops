@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOLT-Q007",
+      "quote_sha256": "293a1b3a2cab607cc9980bbd03f556f6a4f53018d99f86b29a07c93675ad2afd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wyn Pegae",
+          "email": "wyn.pegae@dreithline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Damjoum",
+          "email": "amos.damjoum@voltumi.example"
+        }
+      ],
+      "document_sha256": "865d3ac1b17bebb3c171b99a2e9a78387fa0606b2367bff85da25dc9b22a8492",
+      "manifest_sha256": "7d0ec92684aff6ee1111837cbb3310733a4c54e0979cdfaf6d7b22665b14253b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5c2325309f8924774eecf0ff0802378cba5ecd4afc663579b52fb0e39a62e84c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wyn Pegae",
+      "email": "wyn.pegae@dreithline.example",
+      "signature_text": "Wyn Pegae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "865d3ac1b17bebb3c171b99a2e9a78387fa0606b2367bff85da25dc9b22a8492",
+      "manifest_sha256": "7d0ec92684aff6ee1111837cbb3310733a4c54e0979cdfaf6d7b22665b14253b",
+      "prev_hash": "5c2325309f8924774eecf0ff0802378cba5ecd4afc663579b52fb0e39a62e84c",
+      "hash": "85906cf641b342b3fd652ecf33809e29967d5c29d92910d70ca46c7774103540"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Damjoum",
+      "email": "amos.damjoum@voltumi.example",
+      "signature_text": "Amos Damjoum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "865d3ac1b17bebb3c171b99a2e9a78387fa0606b2367bff85da25dc9b22a8492",
+      "manifest_sha256": "7d0ec92684aff6ee1111837cbb3310733a4c54e0979cdfaf6d7b22665b14253b",
+      "prev_hash": "85906cf641b342b3fd652ecf33809e29967d5c29d92910d70ca46c7774103540",
+      "hash": "82061618a832477619c27ea8ded4d0badedd35d0a7d2683f20959f161db7b399"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "865d3ac1b17bebb3c171b99a2e9a78387fa0606b2367bff85da25dc9b22a8492",
+      "manifest_sha256": "7d0ec92684aff6ee1111837cbb3310733a4c54e0979cdfaf6d7b22665b14253b",
+      "prev_hash": "82061618a832477619c27ea8ded4d0badedd35d0a7d2683f20959f161db7b399",
+      "hash": "3c878e7d008ddb5b67b174b169d9025a856ab37bee970a803a93d0e7b75a44d0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c4e6b1e13f1abfd6bb045365411519431c99b1fb46407ca34d2d8d499fecb927",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "865d3ac1b17bebb3c171b99a2e9a78387fa0606b2367bff85da25dc9b22a8492",
+      "manifest_sha256": "7d0ec92684aff6ee1111837cbb3310733a4c54e0979cdfaf6d7b22665b14253b",
+      "prev_hash": "3c878e7d008ddb5b67b174b169d9025a856ab37bee970a803a93d0e7b75a44d0",
+      "hash": "c2608a4d756a6ef0375042003bd8e861784cd8905e54b6763f3acec1231999af"
+    }
+  ]
+}

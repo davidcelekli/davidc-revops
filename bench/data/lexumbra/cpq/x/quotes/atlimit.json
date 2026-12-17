@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Trembase Pty Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Trembase Pty Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40284",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Liv Routhou",
+  "billing_email": "ap@trembase.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Lexumbra",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-LEXU-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Trembase Pty Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Lexumbra",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Liv Routhou",
+   "email": "liv.routhou@trembase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ines Jybreil",
+   "email": "ines.jybreil@lexumbra.example",
+   "title": "Client Partner"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "LXM-REVIE-RETAI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "LXM-WEEKE-REVIE-COVER"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "19728",
+   "sku": "LXM-REVIE-DAY"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "LXM-MATTE-SET-UP"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "LXM-PROTO-WORKS"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Sarkport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Vuskcae",
+      "email": "kit.vuskcae@sarkport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Quouguth",
+      "email": "soren.quouguth@underwrixa.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ba3165f4b0393883119a77cf8ee6feb3afd3eedf7780fd276f3c648968564b81",
+    "document.html": "6b8e67d03333f25689e5527112bd60a75118f1f8e1160eea925f21fd1ab74e73",
+    "document.pdf": "0871e6caa712a39e9e99e0b69324ac51aaf055a794b812cb5273fd680818e57a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ccfa875bb5d8b5b73696c0d43b8745d0f7507b82b46433ca431b5fd6d720991b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lassford AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Inès Faeseith",
+      "email": "ines.faeseith@lassford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Weiwae",
+      "email": "hana.weiwae@orbisuite.example",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e7f3d121a2b95ab4d8f12d846d06162c4c922accae3a3e64c4bfbb7ee0b0b1dc",
+    "document.html": "46cd2b59d2831ba41a6b09935f747379755330d5bb6cf14e829a04afc06740ff",
+    "document.pdf": "c5252287c9831263b6644a702787b30ec9be82f81b610bfe48c536e342e0ad70"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ce4a9dbd820d42c944758e7bca871ded3f5ce48775feef591f0037c90bc02243",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

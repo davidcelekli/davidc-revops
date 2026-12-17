@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Founmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Graferk",
+      "email": "xan.graferk@founmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Coufou",
+      "email": "hale.coufou@nebuvia.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "2a3bbb1fe77e111999dcdb43d4f8262038d8f682bbc3dd723abba695728ef401",
+    "document.html": "0356fc9505311793a2dc6c0758fc41653d4600ca5451333dbf44aaf25557495e",
+    "document.pdf": "b56cc25e415add8284b1e00d9ddb014f59a4612f4aaee8310dd47483b33d380a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "388784bc9edc8508d12f32bc646eca45ec4f0fb3fa81b0dadcb6e4375c5439da",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

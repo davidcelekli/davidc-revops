@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Rhea Bryndgre",
+    "billing_email": "ap@hiathcraft.example",
+    "company_number": "CN-18947",
+    "name": "Hiathcraft",
+    "phone": "555-0111",
+    "po_number": "PO-7854",
+    "registered_address": "3 Example Road",
+    "tax_id": "EX-TAX-753354"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "15",
+      "sku": "MLG-OFFIC-USER"
+    }
+  ],
+  "name": "Order form: Hiathcraft",
+  "signatories": [
+    {
+      "email": "rhea.bryndgre@hiathcraft.example",
+      "name": "Rhea Bryndgre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.pange@amalgora.example",
+      "name": "Keld Pange",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hiathcraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Automation for Hiathcraft"
+  }
+}

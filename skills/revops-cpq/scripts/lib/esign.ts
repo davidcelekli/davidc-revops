@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import type { WordingRecord } from "./wording.ts";
 import type { Approved, Role, Signatory } from "./types.ts";
 import { InputError } from "./check.ts";
 import { neutralise, PAGE_BREAK } from "./sections.ts";
@@ -45,6 +46,8 @@ export interface Manifest {
   signatories: Signatory[];
   files: { "document.md": string; "document.html": string; "document.pdf": string };
   replaced_characters: string[];
+  /** The wording: its hash, whether it needed legal approval, and whose (wording.ts). A document from before has none. */
+  wording?: WordingRecord;
   /** The CRM opportunity the quote names, and its stage; only when it names them. */
   opportunity_id?: string;
   opportunity_stage?: string;
@@ -58,6 +61,7 @@ export function serialiseManifest(manifest: Manifest): string {
     signatories: manifest.signatories.map((one) => ({ role: one.role, name: one.name, email: one.email, ...(one.title === undefined ? {} : { title: one.title }) })),
     files: { "document.md": manifest.files["document.md"], "document.html": manifest.files["document.html"], "document.pdf": manifest.files["document.pdf"] },
     replaced_characters: [...manifest.replaced_characters],
+    ...(manifest.wording === undefined ? {} : { wording: { hash: manifest.wording.hash, template_approved: manifest.wording.template_approved, approval: manifest.wording.approval, approver: manifest.wording.approver, ...(manifest.wording.template_hash === undefined ? {} : { template_hash: manifest.wording.template_hash }) } }),
     ...(manifest.opportunity_id === undefined ? {} : { opportunity_id: manifest.opportunity_id }),
     ...(manifest.opportunity_stage === undefined ? {} : { opportunity_stage: manifest.opportunity_stage }),
   };
@@ -72,7 +76,23 @@ export function readManifest(raw: string): Manifest {
     throw new InputError("document.json is not valid JSON");
   }
   if (parsed === null || typeof parsed !== "object" || parsed.format !== DOCUMENT_FORMAT) throw new InputError(`document.json is not a ${DOCUMENT_FORMAT} manifest`);
+  const wrong = shapeProblem(parsed as unknown as Record<string, unknown>);
+  if (wrong !== null) throw new InputError(`document.json does not read: ${wrong}`);
   return parsed;
+}
+
+/** What in a manifest is not of the kind the rest of this skill relies on, or null. */
+function shapeProblem(one: Record<string, unknown>): string | null {
+  const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
+  const texts = (value: Record<string, unknown>, keys: readonly string[]) => keys.every((key) => typeof value[key] === "string");
+  if (!texts(one, ["title", "template", "date"]) || !/^\d{4}-\d\d-\d\d$/.test(String(one["date"]))) return "title, template and date must be texts, the date as YYYY-MM-DD";
+  if (!Array.isArray(one["roles"]) || one["roles"].length === 0 || !one["roles"].every((role) => record(role) && texts(role, ["slug", "name"]) && (role["kind"] === "signer" || role["kind"] === "cc") && Number.isInteger(role["step"]))) return "every role needs a slug, a name, a kind (signer or cc) and a whole step";
+  if (!Array.isArray(one["signatories"]) || !one["signatories"].every((each) => record(each) && texts(each, ["role", "name", "email"]) && (each["title"] === undefined || typeof each["title"] === "string"))) return "every signatory needs a role, a name and an email";
+  if (!record(one["files"]) || !texts(one["files"], ["document.md", "document.html", "document.pdf"])) return "files must hold the three hashes";
+  if (!Array.isArray(one["replaced_characters"]) || !one["replaced_characters"].every((each) => typeof each === "string")) return "replaced_characters must be a list of texts";
+  if (one["wording"] !== undefined && !record(one["wording"])) return "wording must be the record document.ts wrote";
+  for (const key of ["opportunity_id", "opportunity_stage"]) if (one[key] !== undefined && typeof one[key] !== "string") return `${key} must be a text`;
+  return null;
 }
 
 /** document.sha256, in the format `sha256sum -c` reads. */
@@ -132,6 +152,14 @@ export function readAudit(raw: string): Audit {
   if (parsed === null || typeof parsed !== "object" || parsed.format !== AUDIT_FORMAT || !Array.isArray(parsed.events) || typeof parsed.consents !== "object" || parsed.consents === null) {
     throw new InputError(`audit.json is not a ${AUDIT_FORMAT} audit`);
   }
+  // Each event has the texts its kind is read for; what they say is checked by the chain.
+  const lists = new Set(["roster", "approvals"]);
+  parsed.events.forEach((event, index) => {
+    const keys = event === null || typeof event !== "object" || !Object.hasOwn(EVENT_KEYS, String(event.type)) ? null : EVENT_KEYS[event.type];
+    const value = event as unknown as Record<string, unknown>;
+    if (keys === null || !keys.every((key) => (key === "seq" ? typeof value[key] === "number" : lists.has(key) ? (key === "approvals" && value[key] === undefined) || (Array.isArray(value[key]) && (value[key] as unknown[]).every((one) => one !== null && typeof one === "object")) : typeof value[key] === "string" || (key === "quote_id" && value[key] === null)))) throw new InputError(`audit.json: event ${index + 1} is not an event this skill writes`);
+  });
+  if (!Object.values(parsed.consents).every((one) => typeof one === "string")) throw new InputError("audit.json: a consent is not a text");
   return parsed;
 }
 
@@ -207,7 +235,8 @@ export function certificateMarkdown(manifest: Manifest, audit: Audit, completed:
     return `| ${neutralise(role?.name ?? event.role)} (step ${role?.step ?? "?"}) | ${neutralise(named)} | ${neutralise(event.name)} | ${neutralise(event.email)} | ${event.at} |`;
   });
   const created = audit.events.find((event): event is CreatedEvent => event.type === "created");
-  const approvals = (created?.approvals ?? []).map((one) => `| ${neutralise(one.sku.startsWith("special_term:") ? `special term ${one.sku.slice(13)}` : one.sku.startsWith("payment_terms:") ? `payment terms ${one.sku.slice(14)}` : `${one.year}, ${one.sku}, ${one.discount_percent}%`)} | ${neutralise(one.by)} | ${neutralise([one.at === undefined ? "" : `given ${one.at}`, one.expires_on === undefined ? "" : `expires ${one.expires_on}`].filter(Boolean).join("; ") || "-")} | ${one.quote_hash === undefined ? "not bound" : neutralise(one.quote_hash)} |`);
+  const approvals = (created?.approvals ?? []).map((one) => `| ${neutralise(one.sku.startsWith("special_term:") ? `special term ${one.sku.slice(13)}` : one.sku === "legal_wording" ? `legal wording${(one.roles ?? []).length === 0 ? "" : ` (as ${[...(one.role === undefined ? [] : [one.role]), ...one.roles!].join(" and ")})`}` : one.sku.startsWith("payment_terms:") ? `payment terms ${one.sku.slice(14)}` : `${one.year}, ${one.sku}, ${one.discount_percent}%`)} | ${neutralise(one.by)} | ${neutralise([one.at === undefined ? "" : `given ${one.at}`, one.expires_on === undefined ? "" : `expires ${one.expires_on}`].filter(Boolean).join("; ") || "-")} | ${one.sku === "legal_wording" && one.wording_hash !== undefined ? neutralise(one.wording_hash) : one.quote_hash === undefined ? "not bound" : neutralise(one.quote_hash)} |`);
+  const worded = (created?.approvals ?? []).some((one) => one.sku === "legal_wording");
   const chain = audit.events.filter((event) => event.seq <= completed.seq).map((event) => `| ${event.seq} | ${event.type}${"role" in event ? ` (${neutralise(event.role)})` : ""} | ${timed(event) ? event.at : "-"} | ${event.hash} |`);
   return [
     PAGE_BREAK,
@@ -227,7 +256,7 @@ export function certificateMarkdown(manifest: Manifest, audit: Audit, completed:
     ...(approvals.length === 0 ? [] : [
       "## Discount approvals",
       "Recorded in the created event when the document was made: each discount over its limit, who approved it and when.",
-      "| Discount (year, SKU, percent) | Approved by | Dates | Quote hash |",
+      `| Discount (year, SKU, percent) | Approved by | Dates | ${worded ? "Quote hash (wording hash for legal wording)" : "Quote hash"} |`,
       "| --- | --- | --- | --- |",
       ...approvals,
     ]),

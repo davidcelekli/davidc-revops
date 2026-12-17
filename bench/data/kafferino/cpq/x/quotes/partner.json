@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Zandhin Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Zandhin Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40765",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Ulla Routhour",
+  "billing_email": "ap@zandhin.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zandhin Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ulla Routhour",
+   "email": "ulla.routhour@zandhin.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KFF-YEARL-BRAND-LICEN"
+  },
+  {
+   "quantity": "15",
+   "sku": "KFF-OUTLE-EQUIP-LEASE"
+  }
+ ]
+}

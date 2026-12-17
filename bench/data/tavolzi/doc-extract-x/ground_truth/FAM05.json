@@ -1,0 +1,398 @@
+{
+  "account": "Dourkteiv",
+  "account_id": "A00196",
+  "arr": [
+    {
+      "arr": 6300,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 11100,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        6300
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-09",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.txt",
+      "format": "txt",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2025-0516",
+      "one_time": 900,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 6300,
+          "end": "2027-07-31",
+          "fee": 12600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 180,
+          "qty": 35,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Till plan",
+      "quote_total": 11925,
+      "recurring": 11025,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Teo Meivfeis",
+        "Elin Boubria"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-03-15"
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 350
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": "the go-live of the first site",
+      "tcv": 11925,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 6300,
+        "kind": "drawdown",
+        "overage": 2.6,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        4800
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-07-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 120,
+      "number": "OF-2026-0526",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 4800,
+          "end": "2027-07-31",
+          "fee": 4800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 10,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Retired receipt printer",
+      "quote_total": 4944,
+      "recurring": 4800,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "co12",
+      "signers": [
+        "Calla Pougre",
+        "Odo Prixku"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.9"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2026-08-01",
+      "start_event": null,
+      "tcv": 4800,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": {
+        "commitment": 4800,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-05-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2026-08-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 11025,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2027-07-31",
+        "start": "2025-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 4800,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Govhub",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 8",
+    "Anti-Corruption": "Section 9",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 13",
+    "Construction of Contract Documents": "Section 18",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 10",
+    "Earlier Agreements": "Section 6",
+    "Execution in Counterparts": "Section 11",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 9",
+    "Intellectual Property": "Section 17",
+    "Law and Jurisdiction": "Section 14",
+    "Limitation of Liability": "Section 12",
+    "Maintenance of Insurance": "Section 16",
+    "Notices": "Section 13",
+    "Processing of Personal Data": "Section 12",
+    "Publicity": "Section 19",
+    "Severability": "Section 20",
+    "Special Terms": "Section 7",
+    "Subcontractors": "Section 21",
+    "Surviving Provisions": "Section 22",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 15",
+    "Transfer of Rights": "Section 7",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 6300,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Till plan",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 4800,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "Retired receipt printer",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "concurrent"
+}

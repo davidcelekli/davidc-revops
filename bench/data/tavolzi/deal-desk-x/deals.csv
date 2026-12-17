@@ -1,0 +1,10 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Miajun,Nyla Driany,Enterprise,won,2024-05-15,Till plan FAM01r,25,240,144,40.00%,36,net 30,2024-06-01,2024-06-01,liquidated_damages;ramp;swap_rights;termination_for_convenience,VP Sales,competitive,2024-05-13,USD
+FAM02-order1,Brouvwol,Lark Wamgraer,Enterprise,won,2024-10-23,Till plan FAM021,55,240,180,25.00%,36,net 45,2024-11-01,2024-11-01,side_letter;source_escrow;swap_rights;termination_for_convenience,CFO,competitive,2024-10-21,CAD
+FAM02-order2,Brouvwol,Bram Deisgriv,Enterprise,won,2025-10-20,Till plan FAM022,60,240,192,20.00%,24,net 90,2025-11-01,2025-11-01,ramp;roadmap;swap_rights;termination_for_convenience,,competitive,,CAD
+FAM03-order,Biardri LLC,Yara Wougeim,Enterprise,won,2024-01-23,Till plan FAM03r,20,480,336,30.00%,36,net 120,2024-02-01,2024-02-01,opt_out;swap_rights,CFO,competitive,2024-01-21,USD
+FAM04-order1,Koultstack,Orin Thaernzolt,Enterprise,won,2024-09-14,Till plan FAM041,35,240,168,30.00%,36,net 90,2024-10-01,2024-10-01,liquidated_damages;swap_rights,,competitive,,USD
+FAM04-order2,Koultstack,Bea Taerbru,Enterprise,won,2025-03-26,Weekend support FAM042,30,240,204,15.00%,24,net 45,2025-04-01,2025-04-01,free_months:3;swap_rights,Manager,competitive,2025-03-24,USD
+FAM05-order1,Dourkteiv,Ivo Jaerind,Enterprise,won,2025-07-09,Till plan FAM051,35,240,180,25.00%,24,net 90,2025-08-01,2025-08-01,free_months:3;liquidated_damages;opt_out;swap_rights,CFO,competitive,2025-07-07,USD
+FAM05-order2,Dourkteiv,Perrin Heirktry,Enterprise,won,2026-07-20,Retired receipt printer FAM052,10,480,480,0.00%,12,net 120,2026-08-01,2026-08-01,swap_rights;termination_for_convenience,,,,USD
+CONTROL-1,Control account,Nyla Driany,Enterprise,won,2026-06-26,Till plan FAM01r,25,240,240,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,USD

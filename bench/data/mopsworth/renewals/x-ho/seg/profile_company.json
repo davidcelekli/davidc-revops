@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "signals": {
+  "complaint_share": {
+   "direction": "lower",
+   "label": "complaint share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

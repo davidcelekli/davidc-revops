@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Typort GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Typort GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40543",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Hana Muquurk",
+  "billing_email": "ap@typort.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Satellune",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SATE-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Typort GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Satellune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Muquurk",
+   "email": "hana.muquurk@typort.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Esme Loskdrov",
+   "email": "esme.loskdrov@satellune.example",
+   "title": "Programme Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "STL-STATI-OPERA-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "STL-PASS-CRITI-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "STL-ANTEN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "STL-SITE-LICEN-STUDY"
+  }
+ ]
+}

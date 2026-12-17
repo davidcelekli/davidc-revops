@@ -1,0 +1,10 @@
+{"name": "revops-bench territories recall 07", "schema": "gradia.agent-eval.dataset.v1", "cases": [
+{"baseline": {"duration_ms": 1229.568, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wistmoor-TR-capacity_gap-01"},
+{"baseline": {"duration_ms": 1232.497, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wistmoor-TR-departed_rep_orphans-01"},
+{"baseline": {"duration_ms": 1106.938, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wistmoor-TR-overloaded_book-01"},
+{"baseline": {"duration_ms": 1244.119, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wistmoor-TR-small_peer_group-01"},
+{"baseline": {"duration_ms": 1234.725, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wrenhalt-TR-capacity_gap-01"},
+{"baseline": {"duration_ms": 1221.612, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wrenhalt-TR-departed_rep_orphans-01"},
+{"baseline": {"duration_ms": 1047.363, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wrenhalt-TR-overloaded_book-01"},
+{"baseline": {"duration_ms": 1290.651, "output": {"hit": true, "ran": true, "value": null}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wrenhalt-TR-small_peer_group-01"}
+]}

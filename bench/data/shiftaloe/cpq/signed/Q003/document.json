@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Braercraft Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cora Diassraess",
+      "email": "cora.diassraess@braercraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Qualpound",
+      "email": "dov.qualpound@shiftaloe.example",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a1bdd4357a440f7c01bff66337b6b848f5878c9d7116405420f3ec0d30b4f8e8",
+    "document.html": "5b5b0ece45cc3f78746a13ead80802fb508ffad505bff1d4272a7d2dba1b14a6",
+    "document.pdf": "29b66fca663adfcc2d86462ad5d7cf2c74a471496977d15dcd88c4e17acf1f37"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "fdc5bbf233b314d794059b0de26d4c7cb7ede5e1f7e24549c6d4680ec1e445c7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

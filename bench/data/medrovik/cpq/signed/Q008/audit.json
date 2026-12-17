@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MEDR-Q008",
+      "quote_sha256": "602b33c361ed489d98f860986cc3fdb95a7d4ae09a2bddc064fa01f06c1d5079",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Brykei",
+          "email": "tamsin.brykei@baline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Thessjeirn",
+          "email": "odo.thessjeirn@medrovik.example"
+        }
+      ],
+      "document_sha256": "0dd6b7218e859dafa8170f1c7433f5ec3b57c926dad63bf9dde506bab9248e8b",
+      "manifest_sha256": "16ae7aecf4d0a9b868b505c8fddc4ff7a0a1313b0afb57c00a6253b98853c68e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b95757a9b46b4c544e631e9f2d85df9543d5cdf72b516401c20256535e963340"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Brykei",
+      "email": "tamsin.brykei@baline.example",
+      "signature_text": "Tamsin Brykei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0dd6b7218e859dafa8170f1c7433f5ec3b57c926dad63bf9dde506bab9248e8b",
+      "manifest_sha256": "16ae7aecf4d0a9b868b505c8fddc4ff7a0a1313b0afb57c00a6253b98853c68e",
+      "prev_hash": "b95757a9b46b4c544e631e9f2d85df9543d5cdf72b516401c20256535e963340",
+      "hash": "e293daa28ac11091309224d4a448ced52272394e34356f334b7fb3d4fcc66fb6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Thessjeirn",
+      "email": "odo.thessjeirn@medrovik.example",
+      "signature_text": "Odo Thessjeirn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0dd6b7218e859dafa8170f1c7433f5ec3b57c926dad63bf9dde506bab9248e8b",
+      "manifest_sha256": "16ae7aecf4d0a9b868b505c8fddc4ff7a0a1313b0afb57c00a6253b98853c68e",
+      "prev_hash": "e293daa28ac11091309224d4a448ced52272394e34356f334b7fb3d4fcc66fb6",
+      "hash": "4659901b5f7094ba2661315b4fe5fdd15d6732002c50f15b73d327e9cd444f9c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0dd6b7218e859dafa8170f1c7433f5ec3b57c926dad63bf9dde506bab9248e8b",
+      "manifest_sha256": "16ae7aecf4d0a9b868b505c8fddc4ff7a0a1313b0afb57c00a6253b98853c68e",
+      "prev_hash": "4659901b5f7094ba2661315b4fe5fdd15d6732002c50f15b73d327e9cd444f9c",
+      "hash": "aa5c7bb1c3b58d21a64771992eff4741724627676cdf6d16b1f35dd12b7a6b55"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1977e22a40fe687801b39a63fc6fe251bce712423cfc5287ac0445751d56eaf2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0dd6b7218e859dafa8170f1c7433f5ec3b57c926dad63bf9dde506bab9248e8b",
+      "manifest_sha256": "16ae7aecf4d0a9b868b505c8fddc4ff7a0a1313b0afb57c00a6253b98853c68e",
+      "prev_hash": "aa5c7bb1c3b58d21a64771992eff4741724627676cdf6d16b1f35dd12b7a6b55",
+      "hash": "4da129db17b6d34835a1f8efade9b4c21a40cba6c5e613c3f854fbd508d17235"
+    }
+  ]
+}

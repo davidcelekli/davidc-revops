@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Thothtuss Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Thothtuss Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40321",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Vero Theivlian",
+  "billing_email": "ap@thothtuss.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thothtuss Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vero Theivlian",
+   "email": "vero.theivlian@thothtuss.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "KRV-SEASO-SUPPL-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "KRV-AGRON-ADVIC-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "507.4",
+   "sku": "KRV-SEED-BAG"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "KRV-SOIL-SURVE"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "KRV-SPRAY-SAFET-DAY"
+  }
+ ]
+}

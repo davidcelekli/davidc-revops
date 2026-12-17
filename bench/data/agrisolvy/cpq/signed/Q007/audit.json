@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AGRI-Q007",
+      "quote_sha256": "602201da866f0281ce19c42ee1f352cbbbef2be10d7012a200d4db7b500e44ff",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gil Heijurk",
+          "email": "gil.heijurk@houford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gil Courpuv",
+          "email": "gil.courpuv@agrisolvy.example"
+        }
+      ],
+      "document_sha256": "ae0c43489b6965e2cda8f2af84cc025863ee677fe1ae98f4868f3d6050ee0aa8",
+      "manifest_sha256": "a18b5e8e8167767cd8f3058d457979c8c41a1754cb5821ec3719cf88a6c43377",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4e11563ac7568dbdd8fd92026ce6c806f5862a79c015555545ec36392cde195f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gil Heijurk",
+      "email": "gil.heijurk@houford.example",
+      "signature_text": "Gil Heijurk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ae0c43489b6965e2cda8f2af84cc025863ee677fe1ae98f4868f3d6050ee0aa8",
+      "manifest_sha256": "a18b5e8e8167767cd8f3058d457979c8c41a1754cb5821ec3719cf88a6c43377",
+      "prev_hash": "4e11563ac7568dbdd8fd92026ce6c806f5862a79c015555545ec36392cde195f",
+      "hash": "5a6c1efad2ecb89d40069d2a6d73704d931cf81ace66567ffaad0a658e8d8817"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gil Courpuv",
+      "email": "gil.courpuv@agrisolvy.example",
+      "signature_text": "Gil Courpuv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae0c43489b6965e2cda8f2af84cc025863ee677fe1ae98f4868f3d6050ee0aa8",
+      "manifest_sha256": "a18b5e8e8167767cd8f3058d457979c8c41a1754cb5821ec3719cf88a6c43377",
+      "prev_hash": "5a6c1efad2ecb89d40069d2a6d73704d931cf81ace66567ffaad0a658e8d8817",
+      "hash": "00b57669876ec0a2c90d1518ec98a4b51b788b75cb88ee875ee776261a34c0ed"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae0c43489b6965e2cda8f2af84cc025863ee677fe1ae98f4868f3d6050ee0aa8",
+      "manifest_sha256": "a18b5e8e8167767cd8f3058d457979c8c41a1754cb5821ec3719cf88a6c43377",
+      "prev_hash": "00b57669876ec0a2c90d1518ec98a4b51b788b75cb88ee875ee776261a34c0ed",
+      "hash": "70d6ccea43d2553f6ad20a6a781c3f509153d160b2219264b5ec62bf54e80886"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2b698904afdb64c529f166081ccfdb0165bd70351324e59dd10267d1a2b6eaf5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae0c43489b6965e2cda8f2af84cc025863ee677fe1ae98f4868f3d6050ee0aa8",
+      "manifest_sha256": "a18b5e8e8167767cd8f3058d457979c8c41a1754cb5821ec3719cf88a6c43377",
+      "prev_hash": "70d6ccea43d2553f6ad20a6a781c3f509153d160b2219264b5ec62bf54e80886",
+      "hash": "8d7b2149c5c23936361b5c178165dd69df74f15e60c33cb3f5f573325d7ac442"
+    }
+  ]
+}

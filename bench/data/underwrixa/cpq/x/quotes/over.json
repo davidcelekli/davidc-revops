@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Mialtline Pte. Ltd.",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Mialtline Pte. Ltd.",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40321",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Zuri Pregriv",
+  "billing_email": "ap@mialtline.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Mialtline Pte. Ltd. only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zuri Pregriv",
+   "email": "zuri.pregriv@mialtline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "NDR-UNDER-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "NDR-MODEL-ASSUR-SUPPO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "885",
+   "sku": "NDR-UNDER-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "NDR-BOOK-BACK-TEST"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "NDR-UNDER-TRAIN"
+  }
+ ]
+}

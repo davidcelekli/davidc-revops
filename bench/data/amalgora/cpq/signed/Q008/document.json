@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pourwell Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Runry",
+      "email": "nell.runry@pourwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Lerprei",
+      "email": "sian.lerprei@amalgora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e2af2ce7af96b26c3e0bb8b6e5b39452a1cb8b6a8d58a27dbdce90471838f040",
+    "document.html": "7065215b5af67c90e135ca88f0b11cc720b94337ff1a6635306cee6d7dd10bca",
+    "document.pdf": "8a561ad2901f68224741ede5b455292613019f67e2207e136c7dda604d5e9db4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "244566d9ceed2b4374bddf69f4895519f4a8d6d83ffb96448f11362eb8b1134e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

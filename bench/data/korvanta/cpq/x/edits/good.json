@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "6020",
+    "billing": "recurring",
+    "currency": "BRL"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "KRV-SEED-BAG",
+   "currency": "BRL",
+   "set": {
+    "list_price": "1720"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price BRL",
+   "set": {
+    "config": {
+     "currency": "BRL",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "1720"
+      },
+      {
+       "from": "20",
+       "unit_price": "1548"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+  "account": "Shouthaem",
+  "account_id": "A00016",
+  "arr": [
+    {
+      "arr": 462000,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 528000,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 594000,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-04-01"
+    }
+  ],
+  "country": "IN",
+  "currency": "INR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-03-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-018",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Lene Bripruss",
+        "Wyn Quegraend"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-03-12"
+    },
+    {
+      "annuals": [
+        462000,
+        528000,
+        594000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 45,
+      "number": "OF-2024-0128",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 462000,
+          "end": "2025-03-31",
+          "fee": 462000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1680,
+          "qty": 275,
+          "start": "2024-04-01"
+        },
+        {
+          "annual": 528000,
+          "end": "2026-03-31",
+          "fee": 528000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1920,
+          "qty": 275,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 594000,
+          "end": "2027-03-31",
+          "fee": 594000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 2160,
+          "qty": 275,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Campus plan",
+      "quote_total": 1584000,
+      "recurring": 1584000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Ines Prejei",
+        "Quin Neirbryr"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 277250
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 37050,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 1584000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 462000,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 10
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": {
+            "end": "2028-03-31",
+            "months": 48
+          },
+          "what": "extend"
+        },
+        {
+          "value": 2,
+          "what": "cap"
+        }
+      ],
+      "date": "2024-10-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 3,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Rook Theiskju",
+        "Vida Reilta"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-11-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Feilford Oy",
+      "date": "2025-11-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.pdf",
+      "format": "pdf",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "prev_number": "OF-2024-9018",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Vida Bapro",
+        "Zara Lofu"
+      ],
+      "specials": [],
+      "start": "2025-12-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 2,
+      "end": "2028-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 462000,
+        "date": "2024-04-01",
+        "due": "2024-05-16",
+        "end": "2025-03-31",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 528000,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2026-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 594000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 594000,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2028-03-31",
+        "start": "2027-04-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Feilford Oy",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Construction of Contract Documents": "Section 12",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 8",
+    "Execution in Counterparts": "Section 9",
+    "Fees": "Section 2",
+    "Limited Warranty": "Section 17",
+    "Maintenance and Support Services": "Section 16",
+    "Notices": "Section 11",
+    "Processing of Personal Data": "Section 10",
+    "Publicity": "Section 13",
+    "Severability": "Section 14",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 15",
+    "Term and Renewal": "Section 3",
+    "Transfer of Rights": "Section 7",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 462000,
+      "doc": "order",
+      "end": "2025-03-31",
+      "line": "Campus plan",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 528000,
+      "doc": "order",
+      "end": "2026-03-31",
+      "line": "Campus plan",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 594000,
+      "doc": "order",
+      "end": "2028-03-31",
+      "line": "Campus plan",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PORT-Q009",
+      "quote_sha256": "26cb5de49b3521fedf113c192fb07649aa60119b58d196a6b49bb15312c68b34",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Jothvae",
+          "email": "quin.jothvae@braekynd.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esme Heisza",
+          "email": "esme.heisza@portalune.example"
+        }
+      ],
+      "document_sha256": "7c1a07236963a1635c453f0d5e17a4e9034c84d3a213b64e38ae9710a002b7be",
+      "manifest_sha256": "02d9d3b70ccdfe9b0f7a3fd149f7b2bc64d71bdb205167e551e50a6bcd87204c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e15d603d52c45227f8cbea0baf64bcbbc6f08708aad3c096b64ea62f9c2bd7b9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Jothvae",
+      "email": "quin.jothvae@braekynd.example",
+      "signature_text": "Quin Jothvae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7c1a07236963a1635c453f0d5e17a4e9034c84d3a213b64e38ae9710a002b7be",
+      "manifest_sha256": "02d9d3b70ccdfe9b0f7a3fd149f7b2bc64d71bdb205167e551e50a6bcd87204c",
+      "prev_hash": "e15d603d52c45227f8cbea0baf64bcbbc6f08708aad3c096b64ea62f9c2bd7b9",
+      "hash": "d0d41247feb061195c36566f56d1acf0947a8ca10369fc43a7a8e44125dc308a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esme Heisza",
+      "email": "esme.heisza@portalune.example",
+      "signature_text": "Esme Heisza",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c1a07236963a1635c453f0d5e17a4e9034c84d3a213b64e38ae9710a002b7be",
+      "manifest_sha256": "02d9d3b70ccdfe9b0f7a3fd149f7b2bc64d71bdb205167e551e50a6bcd87204c",
+      "prev_hash": "d0d41247feb061195c36566f56d1acf0947a8ca10369fc43a7a8e44125dc308a",
+      "hash": "29e40e6d56f74daa5923f12d3bd3d301eecfeba8988880be8c215b02d8557a71"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c1a07236963a1635c453f0d5e17a4e9034c84d3a213b64e38ae9710a002b7be",
+      "manifest_sha256": "02d9d3b70ccdfe9b0f7a3fd149f7b2bc64d71bdb205167e551e50a6bcd87204c",
+      "prev_hash": "29e40e6d56f74daa5923f12d3bd3d301eecfeba8988880be8c215b02d8557a71",
+      "hash": "2d10a39c90d65a8d4b6cd4982de33aaebf4cb64c9dbe94c3db34a3bfaa4e2c23"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c61af97e7ddde5c41bae4d56408bb333f0d380dbfa35a04a6e8c067a87025d95",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c1a07236963a1635c453f0d5e17a4e9034c84d3a213b64e38ae9710a002b7be",
+      "manifest_sha256": "02d9d3b70ccdfe9b0f7a3fd149f7b2bc64d71bdb205167e551e50a6bcd87204c",
+      "prev_hash": "2d10a39c90d65a8d4b6cd4982de33aaebf4cb64c9dbe94c3db34a3bfaa4e2c23",
+      "hash": "778629905be7e6f1f81f9095959010cbcf760e069a41640c58664602267867b4"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Commencement Date: 1 January 2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Due date: invoice date plus 45 days.",
+      "value": "Net 45"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Fee Each Year: £10,800.00",
+      "value": "10800.00"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: £21,600.00",
+      "value": "21600.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 2,
+      "quote": "When the term is over, it is over.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Commencement Date: 1 January 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Due date: invoice date plus 45 days.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Humere SA",
+      "value": "Humere SA"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Commencement Date: 8 January 2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 2,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

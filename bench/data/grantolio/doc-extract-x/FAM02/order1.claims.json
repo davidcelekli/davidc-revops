@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "End Date: September 30, 2026",
+      "value": "2026-09-30"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 2,
+      "quote": "We split the yearly fee evenly and bill you for a quarter at a time.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": "90 days"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Order Date: September 25, 2023",
+      "value": "2023-09-25"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 48
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Siltwell",
+      "value": "Siltwell"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 19 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": true
+    }
+  ]
+}

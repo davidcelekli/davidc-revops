@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SOLA-Q004",
+      "quote_sha256": "c061d97362215cdb5c24caf7d7365a4684b794bb58377a33c751171782891cea",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Gomlov",
+          "email": "fenn.gomlov@pralshe.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Hyrstult",
+          "email": "vale.hyrstult@solanque.example"
+        }
+      ],
+      "document_sha256": "73f20b765345502d33ebfa3484e471b506e8f1e1aa75cd56b70580ecf8cf408e",
+      "manifest_sha256": "b9e4a25aac9aaa2f950870544fba552a876aa3829dadef8d764b1926f775d256",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3a844a47a34f6593ab016f44556045d94aec77333497599a2f58bdb93fc8882e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Gomlov",
+      "email": "fenn.gomlov@pralshe.example",
+      "signature_text": "Fenn Gomlov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "73f20b765345502d33ebfa3484e471b506e8f1e1aa75cd56b70580ecf8cf408e",
+      "manifest_sha256": "b9e4a25aac9aaa2f950870544fba552a876aa3829dadef8d764b1926f775d256",
+      "prev_hash": "3a844a47a34f6593ab016f44556045d94aec77333497599a2f58bdb93fc8882e",
+      "hash": "e06a80ec83f820789049596663c1d5d5d80a162701603f8595872e23a15f3944"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Hyrstult",
+      "email": "vale.hyrstult@solanque.example",
+      "signature_text": "Vale Hyrstult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "73f20b765345502d33ebfa3484e471b506e8f1e1aa75cd56b70580ecf8cf408e",
+      "manifest_sha256": "b9e4a25aac9aaa2f950870544fba552a876aa3829dadef8d764b1926f775d256",
+      "prev_hash": "e06a80ec83f820789049596663c1d5d5d80a162701603f8595872e23a15f3944",
+      "hash": "f1d6198389f862d4ceca29d7a9d0e631b205b479c5668e4861d38bacc902f628"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "73f20b765345502d33ebfa3484e471b506e8f1e1aa75cd56b70580ecf8cf408e",
+      "manifest_sha256": "b9e4a25aac9aaa2f950870544fba552a876aa3829dadef8d764b1926f775d256",
+      "prev_hash": "f1d6198389f862d4ceca29d7a9d0e631b205b479c5668e4861d38bacc902f628",
+      "hash": "d06e9214c262d60a0557e20fa0141f503fb98668bffaaf4ff708763a1da2bdf1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cde6d744c72b876e1b9fd1398251599acfcc5a128136e02edb1e46d69087cfb0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "73f20b765345502d33ebfa3484e471b506e8f1e1aa75cd56b70580ecf8cf408e",
+      "manifest_sha256": "b9e4a25aac9aaa2f950870544fba552a876aa3829dadef8d764b1926f775d256",
+      "prev_hash": "d06e9214c262d60a0557e20fa0141f503fb98668bffaaf4ff708763a1da2bdf1",
+      "hash": "c98ba6f0b84c0bda22d17853d13699691f17a0f83e9c5a77d7a6602ccbbfb37d"
+    }
+  ]
+}

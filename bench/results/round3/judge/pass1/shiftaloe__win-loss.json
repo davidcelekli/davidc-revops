@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings match win_loss_summary.json and competitors.csv: Orrimoor 53% -> 12% with a 400-day-old card, Fernbrook deals_recent 22, Fernbrook 18% (6/33) vs 43% overall, 23% blank/catch-all (13+9 of 95), 37% outcome reasons.",
+   "quote": "`WL-BC-2` Fernbrook is on 22 deals since 2026-Q2 and has no battlecard."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No currency sign is used; value win rate is given only as a percentage and the one amount threshold is a bare figure with no foreign sign.",
+   "quote": "by value 39%"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Win-rate, share-of-lost and truth-rate labels follow their stated formulas (71/166 = 43%, 71/155 = 46%, 18/24 = 75%).",
+   "quote": "Won 71, lost 84, no decision 11."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report refers to other files and tool flags: \"Same rule as revops-pipeline-health-forecast\", wiki file paths as sources, and \"needs --content\", which are notes about other files, not report content.",
+   "quote": "Same rule as revops-pipeline-health-forecast."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts reconcile (95 losses = 84 lost + 11 no-decision; stage table 84/11; reason table 95); battlecard statuses agree with the findings.",
+   "quote": "Stale with a falling win rate: Orrimoor."
+  }
+ ]
+}

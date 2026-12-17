@@ -1,0 +1,566 @@
+{
+  "account": "Saeridge Ltd",
+  "account_id": "A00025",
+  "arr": [
+    {
+      "arr": 307200,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 412800,
+      "date": "2025-09-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-08-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-07-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-013",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Wilf Beivy",
+        "Nyla Lyduth"
+      ],
+      "specials": [
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2024-07-12"
+    },
+    {
+      "annuals": [
+        307200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2024-0123",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 307200,
+          "end": "2027-07-31",
+          "fee": 921600,
+          "label": "Period 1",
+          "months": 36,
+          "price": 960,
+          "qty": 320,
+          "start": "2024-08-01"
+        }
+      ],
+      "product": "Clinic care plan",
+      "quote_total": 921600,
+      "recurring": 921600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dorin Helei",
+        "Vero Prandkun"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "volume_discount_tiers",
+          "vals": {
+            "t1_pct": 6,
+            "t1_qty": "640",
+            "t2_pct": 14,
+            "t2_qty": "1,280"
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 921600,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 307200,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 10
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": 90,
+          "what": "net_days"
+        },
+        {
+          "value": {
+            "end": "2028-07-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2025-02-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.md",
+      "format": "md",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Cass Telpyv",
+        "Xan Busein"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2025-03-01"
+    },
+    {
+      "add": {
+        "annual": 105600,
+        "end": "2027-07-31",
+        "fee": 202400,
+        "months": 23,
+        "price": 960,
+        "qty": 110,
+        "start": "2025-09-01"
+      },
+      "changes": [
+        {
+          "value": 105600,
+          "what": "add"
+        }
+      ],
+      "date": "2025-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.docx",
+      "format": "docx",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Hale Breistu",
+        "Rhea Proundhae"
+      ],
+      "specials": [],
+      "start": "2025-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "customer": "Brouvale LLC",
+      "date": "2026-03-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.pdf",
+      "format": "pdf",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "prev_number": "OF-2024-9013",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Wren Teisqual",
+        "Ugo Drengru"
+      ],
+      "specials": [],
+      "start": "2026-04-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2028-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 76800,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-08-31",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-11-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2027-11-01",
+        "due": "2028-01-30",
+        "end": "2028-01-31",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-12-01",
+        "due": "2028-02-29",
+        "end": "2028-02-29",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2028-02-01",
+        "due": "2028-05-01",
+        "end": "2028-04-30",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2028-03-01",
+        "due": "2028-05-30",
+        "end": "2028-05-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 76800,
+        "date": "2028-05-01",
+        "due": "2028-07-30",
+        "end": "2028-07-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 17600,
+        "date": "2028-06-01",
+        "due": "2028-08-30",
+        "end": "2028-07-31",
+        "start": "2028-06-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Brouvale LLC",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 11",
+    "Declarations and Contact Persons": "Section 13",
+    "Disruption of Deliveries": "Section 12",
+    "Fees": "Section 1",
+    "Freedom of Information and Announcements": "Section 15",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 6",
+    "Rights of the Court of Auditors": "Section 8",
+    "Safeguarding Clause": "Section 16",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "What carries on afterwards": "Section 17",
+    "When the worst happens": "Section 9",
+    "Which page to follow": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 307200,
+      "doc": "order",
+      "end": "2028-07-31",
+      "line": "Clinic care plan",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 105600,
+      "doc": "amd2",
+      "end": "2028-07-31",
+      "line": "added",
+      "start": "2025-09-01"
+    }
+  ],
+  "story": "amend"
+}

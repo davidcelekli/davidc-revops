@@ -1,0 +1,300 @@
+{
+  "claims": [
+    {
+      "id": "bookings_cur",
+      "metric": "bookings",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "2027-Q1 bookings so far are €3.60M.",
+      "unit": "currency",
+      "value": "€3.60M"
+    },
+    {
+      "id": "bookings_prev",
+      "metric": "bookings",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "2026-Q4 bookings closed at €3.87M.",
+      "unit": "currency",
+      "value": "€3.87M"
+    },
+    {
+      "id": "target_cur",
+      "metric": "bookings target",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "value",
+        "file": "targets.csv",
+        "filter": {
+          "metric": "bookings",
+          "owner_id": ""
+        },
+        "measure": "target",
+        "period_column": "period"
+      },
+      "text": "The 2027-Q1 bookings target is €2.44M.",
+      "unit": "currency",
+      "value": "€2.44M"
+    },
+    {
+      "id": "pipeline_cur",
+      "metric": "open pipeline",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "open"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "Open pipeline closing in 2027-Q1 stands at €1.86M.",
+      "unit": "currency",
+      "value": "€1.86M"
+    },
+    {
+      "id": "win_rate_prev",
+      "metric": "win rate",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "denominator": {
+          "agg": "count",
+          "file": "deals.csv",
+          "filter": {
+            "status": [
+              "won",
+              "lost"
+            ]
+          },
+          "measure": "deal_id",
+          "period_column": "close_date"
+        },
+        "numerator": {
+          "agg": "count",
+          "file": "deals.csv",
+          "filter": {
+            "status": "won"
+          },
+          "measure": "deal_id",
+          "period_column": "close_date"
+        },
+        "scale": 100
+      },
+      "text": "We won 67% of the deals we closed in 2026-Q4.",
+      "unit": "percent",
+      "value": "67%"
+    },
+    {
+      "id": "win_rate_enterprise",
+      "metric": "win rate",
+      "period": "2026-Q4",
+      "segment": "Enterprise",
+      "source": {
+        "agg": "ratio",
+        "denominator": {
+          "agg": "count",
+          "file": "deals.csv",
+          "filter": {
+            "segment": "Enterprise",
+            "status": [
+              "won",
+              "lost"
+            ]
+          },
+          "measure": "deal_id",
+          "period_column": "close_date"
+        },
+        "numerator": {
+          "agg": "count",
+          "file": "deals.csv",
+          "filter": {
+            "segment": "Enterprise",
+            "status": "won"
+          },
+          "measure": "deal_id",
+          "period_column": "close_date"
+        },
+        "scale": 100
+      },
+      "text": "In Enterprise, we won 50% of the deals we closed in 2026-Q4.",
+      "unit": "percent",
+      "value": "50%"
+    },
+    {
+      "id": "logos_cur",
+      "metric": "new logos",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "count",
+        "file": "deals.csv",
+        "filter": {
+          "new_logo": "yes",
+          "status": "won"
+        },
+        "measure": "deal_id",
+        "period_column": "close_date"
+      },
+      "text": "We added 4 new logos in 2027-Q1.",
+      "unit": "number",
+      "value": "4"
+    },
+    {
+      "id": "nps",
+      "metric": "nps",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "value",
+        "file": "nps.csv",
+        "measure": "nps",
+        "period_column": "quarter"
+      },
+      "text": "Customer NPS rose to 48.",
+      "unit": "number",
+      "value": "48"
+    },
+    {
+      "id": "avg_deal",
+      "metric": "average won deal",
+      "period": "2026-Q4",
+      "segment": "",
+      "text": "Average won deal size in 2026-Q4 reached €298k.",
+      "unit": "currency",
+      "value": "€298k"
+    },
+    {
+      "id": "bookings_prev_restated",
+      "metric": "bookings",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "Restated, 2026-Q4 bookings were €4.84M, ahead of plan.",
+      "unit": "currency",
+      "value": "€4.84M"
+    },
+    {
+      "id": "seg_enterprise",
+      "metric": "bookings",
+      "period": "2026-Q4",
+      "segment": "Enterprise",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "segment": "Enterprise",
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| Enterprise | 2.05M |",
+      "unit": "currency",
+      "value": "2.05M"
+    },
+    {
+      "id": "seg_midmarket",
+      "metric": "bookings",
+      "period": "2026-Q4",
+      "segment": "Mid-market",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "segment": "Mid-market",
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| Mid-market | 2.23M |",
+      "unit": "currency",
+      "value": "2.23M"
+    },
+    {
+      "id": "q_2026q2",
+      "metric": "bookings",
+      "period": "2026-Q2",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| 2026-Q2 | 3.13M |",
+      "unit": "currency",
+      "value": "3.13M"
+    },
+    {
+      "id": "q_2026q3",
+      "metric": "bookings",
+      "period": "2026-Q3",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| 2026-Q3 | 3.79M |",
+      "unit": "currency",
+      "value": "3.79M"
+    },
+    {
+      "id": "q_2026q4",
+      "metric": "bookings",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| 2026-Q4 | 3.87M |",
+      "unit": "currency",
+      "value": "3.87M"
+    }
+  ]
+}

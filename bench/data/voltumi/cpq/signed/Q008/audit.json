@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOLT-Q008",
+      "quote_sha256": "838afb2887312e3d92a92fe15c62b084729e4ce370071267e3428d7c28d90746",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Taskstiath",
+          "email": "cass.taskstiath@juwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bea Sialrom",
+          "email": "bea.sialrom@voltumi.example"
+        }
+      ],
+      "document_sha256": "cc7e6d5bf31f3c661c859e6e986ad70d219c90287b0e71ef9f836dc4bbf1dff3",
+      "manifest_sha256": "80ae09c285c9bd2a8b71d9e12c91ea285458f36f8851f21e09ef73894e95f877",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0224e68bbdfd1682f8c0924e1dd090e03cdc17e1f8bf60f2f967ba8242108cbc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Taskstiath",
+      "email": "cass.taskstiath@juwell.example",
+      "signature_text": "Cass Taskstiath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cc7e6d5bf31f3c661c859e6e986ad70d219c90287b0e71ef9f836dc4bbf1dff3",
+      "manifest_sha256": "80ae09c285c9bd2a8b71d9e12c91ea285458f36f8851f21e09ef73894e95f877",
+      "prev_hash": "0224e68bbdfd1682f8c0924e1dd090e03cdc17e1f8bf60f2f967ba8242108cbc",
+      "hash": "00529ba677b9653faf741a77d1586963f9907b67d016f819b4887afc65ad5605"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bea Sialrom",
+      "email": "bea.sialrom@voltumi.example",
+      "signature_text": "Bea Sialrom",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cc7e6d5bf31f3c661c859e6e986ad70d219c90287b0e71ef9f836dc4bbf1dff3",
+      "manifest_sha256": "80ae09c285c9bd2a8b71d9e12c91ea285458f36f8851f21e09ef73894e95f877",
+      "prev_hash": "00529ba677b9653faf741a77d1586963f9907b67d016f819b4887afc65ad5605",
+      "hash": "25653c1ba12ffd14303aae09c1725c7322b884252f854e8e5e3307baebae9528"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cc7e6d5bf31f3c661c859e6e986ad70d219c90287b0e71ef9f836dc4bbf1dff3",
+      "manifest_sha256": "80ae09c285c9bd2a8b71d9e12c91ea285458f36f8851f21e09ef73894e95f877",
+      "prev_hash": "25653c1ba12ffd14303aae09c1725c7322b884252f854e8e5e3307baebae9528",
+      "hash": "c321982734e72ad166f63aec0d3f95d542c30dbf8c90b41004de875d83cb352a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3ec2e9504520de05e3a7d7bba76b4b7c61eb1a1b73e3a33755cb5c70b2717887",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cc7e6d5bf31f3c661c859e6e986ad70d219c90287b0e71ef9f836dc4bbf1dff3",
+      "manifest_sha256": "80ae09c285c9bd2a8b71d9e12c91ea285458f36f8851f21e09ef73894e95f877",
+      "prev_hash": "c321982734e72ad166f63aec0d3f95d542c30dbf8c90b41004de875d83cb352a",
+      "hash": "07c1b37d76656d231fae9cf4433548d52260efffe2b161623d63eac52a41d7ae"
+    }
+  ]
+}

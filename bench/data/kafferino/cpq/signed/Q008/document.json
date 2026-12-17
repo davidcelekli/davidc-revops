@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Giline Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ilse Syvza",
+      "email": "ilse.syvza@giline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rook Vucel",
+      "email": "rook.vucel@kafferino.example",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "files": {
+    "document.md": "4f9275edfaca02512005f9dddb8982e0e5c53a7b85d641e835c50ca8ba5b923d",
+    "document.html": "120d4ac6de6243e4c46b1159bca4f14351ab68c6fd4b7a206b9487a1b8b032e3",
+    "document.pdf": "53307ea4f59172823b7780daf507bbd6ae96211b859c0ba7a73c486654e8f957"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1e6763e799b88556b6237d531d808f277e09ed3821d70114416d6cb0b73b0685",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

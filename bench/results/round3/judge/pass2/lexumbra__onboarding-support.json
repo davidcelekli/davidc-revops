@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five rows (2, 1, 1, 5, 3) match findings.csv.",
+   "quote": "| high | First value overdue | 2 | PO0020, PO0024 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts are shown; the report says accounts mix currencies and are not summed.",
+   "quote": "ARR is never summed across currencies"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Enterprise breaches are measured against a 4h target, but the source printed for it is 'PostHog enterprise 8h target'.",
+   "quote": "322.0h past target against 4h (calendar); escalate 1h past [[company] PostHog enterprise 8h target"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "Every finding names its metric, the threshold with its source, and the rows behind it"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The findings table counts 5 SLA breaches while the support section says 7, 6 of them an hour or more past target. TK00141 and TK00142 are missing with no explanation.",
+   "quote": "Breaches: 7 in the window; 6 an hour or more past target"
+  }
+ ]
+}

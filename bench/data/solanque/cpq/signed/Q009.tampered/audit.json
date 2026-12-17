@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SOLA-Q009",
+      "quote_sha256": "e0707a469d48d17d33efc0c48d1451afc82a458a560f06176e93bf1be19e7a94",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wren Hiasou",
+          "email": "wren.hiasou@gouxmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Shaeltsteis",
+          "email": "cora.shaeltsteis@solanque.example"
+        }
+      ],
+      "document_sha256": "9680b9dad7cf9a23e3e3c77c9a0890d081d124859f15033e24a54f1c0c02cb02",
+      "manifest_sha256": "7cd2b5768a581c5b4e9686b1d9e2bad6444538df90ff072b25fc308218374f0d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "86aebe06cb5c4f5120b2db158e1e92e90433a0c0ad4255ae07faf4c7f8c286f1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wren Hiasou",
+      "email": "wren.hiasou@gouxmere.example",
+      "signature_text": "Wren Hiasou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9680b9dad7cf9a23e3e3c77c9a0890d081d124859f15033e24a54f1c0c02cb02",
+      "manifest_sha256": "7cd2b5768a581c5b4e9686b1d9e2bad6444538df90ff072b25fc308218374f0d",
+      "prev_hash": "86aebe06cb5c4f5120b2db158e1e92e90433a0c0ad4255ae07faf4c7f8c286f1",
+      "hash": "21f80be8cc60e68e97220dcd2bff39fc7c035b7f56f1b6ff88686569d11593a2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Shaeltsteis",
+      "email": "cora.shaeltsteis@solanque.example",
+      "signature_text": "Cora Shaeltsteis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9680b9dad7cf9a23e3e3c77c9a0890d081d124859f15033e24a54f1c0c02cb02",
+      "manifest_sha256": "7cd2b5768a581c5b4e9686b1d9e2bad6444538df90ff072b25fc308218374f0d",
+      "prev_hash": "21f80be8cc60e68e97220dcd2bff39fc7c035b7f56f1b6ff88686569d11593a2",
+      "hash": "328c5a6bf803ad47dd96326ed72fd20596e61ae055b874d7ff7f3970da8e5a49"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9680b9dad7cf9a23e3e3c77c9a0890d081d124859f15033e24a54f1c0c02cb02",
+      "manifest_sha256": "7cd2b5768a581c5b4e9686b1d9e2bad6444538df90ff072b25fc308218374f0d",
+      "prev_hash": "328c5a6bf803ad47dd96326ed72fd20596e61ae055b874d7ff7f3970da8e5a49",
+      "hash": "adb7806c1e5aa26ec08095331be5e1530683ed8e175a0e148f0909dcb5b30618"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3062dc6444c8c35a82906d9ea30e4f5c6a2af9a8e460bf19fb14062fdacf4ce1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9680b9dad7cf9a23e3e3c77c9a0890d081d124859f15033e24a54f1c0c02cb02",
+      "manifest_sha256": "7cd2b5768a581c5b4e9686b1d9e2bad6444538df90ff072b25fc308218374f0d",
+      "prev_hash": "adb7806c1e5aa26ec08095331be5e1530683ed8e175a0e148f0909dcb5b30618",
+      "hash": "d6f779fd9d0ff68025393d4719fba0dcdbf827b6c15decec47ed4ad0a7bd22de"
+    }
+  ]
+}

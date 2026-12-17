@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Drarkline GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Drarkline GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40321",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Juno Fiandquia",
+  "billing_email": "ap@drarkline.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Notarille",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NOTA-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Drarkline GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Notarille",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Juno Fiandquia",
+   "email": "juno.fiandquia@drarkline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Basfuth",
+   "email": "hollis.basfuth@notarille.example",
+   "title": "Customer Advisor"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "NTR-SIGNA-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "SUP-PREM"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "7.08",
+   "sku": "SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "ONBOARD"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "TRAIN"
+  }
+ ]
+}

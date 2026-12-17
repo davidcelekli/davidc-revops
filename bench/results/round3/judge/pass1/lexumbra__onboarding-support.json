@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (provisioning rate, time to provision, handoff completeness, SLA compliance, breaches) recompute exactly from the summary JSON, handoff.csv, support_tiers.csv and sla_breaches.csv.",
+   "quote": "Won without provisioning: 3 of 33 deals past their service level in the last 90 days (9.1%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amounts are printed in the report; where currency appears it is only the note that ARR is never summed across currencies, so no foreign sign is shown.",
+   "quote": "accounts mix currencies (GBP, INR, USD): revenue share is not assessed; ARR is never summed across currencies"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (per account = tickets over active accounts, compliance = within target over due, TTV and duration) match what the numbers measure.",
+   "quote": "| Tier | Accounts | Client share | Revenue share | Tickets | Ticket share | Per account | Target | FRT median h | p90 h | Compliance |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Only reader-facing notes and wiki citations; no agent instructions, SKILL.md notes or placeholders.",
+   "quote": "Read-only. Every finding names its metric, the threshold with its source, and the rows behind it (findings.csv)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Breach counts, tier table, findings list and sla_breaches.csv agree (7 breaches, 6 an hour or more late).",
+   "quote": "Breaches: 7 in the window; 6 an hour or more past target (escalation candidates, sla_breaches.csv)."
+  }
+ ]
+}

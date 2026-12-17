@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (14% at quota, 78% coverage with a 12,049,202 gap, 102% over capacity, 3x accelerator, renewal credit basis) match the outputs.",
+   "quote": "the team can deliver about 78% of the target: a gap of SEK 12,049,202"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts carry SEK before the figure and no other sign is used; the one raw number, 13600000.0, has SEK 13,600,000 beside it in the same finding.",
+   "quote": "a gap of SEK 12,049,202"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "'ramp quota relief = 13600000.0' is Tamsin Jeques's full quota, so relief is really zero. 'quota vs capacity = 1.02' is the excess over capacity, not the ratio (2.02), and the 'Top 20% of reps' is 2 of 7 (29%).",
+   "quote": "Metric: ramp quota relief = 13600000.0"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Metric names and thresholds are shown as evidence for the reader; no agent instruction or placeholder was found.",
+   "quote": "Read-only: nothing was changed and no plan was sent."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Over-assignment of 58% against target and 102% against capacity are both stated and fit a capacity of 78% of target.",
+   "quote": "quotas sum to SEK 86,360,000, +58% against the target: over-assignment above the band."
+  }
+ ]
+}

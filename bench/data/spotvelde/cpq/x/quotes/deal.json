@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Miathvale Ltd",
+ "template": "order_form",
+ "currency": "CAD",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Miathvale Ltd",
+  "billing_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "company_number": "REG-40506",
+  "registered_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Jory Tuthqueith",
+  "billing_email": "ap@miathvale.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Spotvelde Media",
+  "seller_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "order_number": "X-SPOT-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Miathvale Ltd only",
+  "data_region": "CA",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Spotvelde Media",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Jory Tuthqueith",
+   "email": "jory.tuthqueith@miathvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Pruvur",
+   "email": "wren.pruvur@spotvelde.example",
+   "title": "Media Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SPT-YEARL-AIRTI-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SPT-CAMPA-REPOR"
+  },
+  {
+   "quantity": "60",
+   "sku": "SPT-STAND-SPOT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SPT-SPOT-PRODU"
+  }
+ ]
+}

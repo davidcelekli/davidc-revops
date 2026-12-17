@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Nobody owns it. We notice when cash is short.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "overdue-invoices-not-chased"
+   ]
+  },
+  "CAD-Q01": {
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
+  },
+  "CAD-Q02": {
+   "answer": "Thursday 17:00. Later changes count for next week, and we list who was late.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CPQ-Q09": {
+   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q08": {
+   "answer": "It isn't written. Whoever hears about it first works it, and twice both did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-expansion-ownership"
+   ]
+  },
+  "DDK-Q01": {
+   "answer": "It depends who you ask. Approvals are in chat.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-discount-authority"
+   ]
+  },
+  "DDK-Q04": {
+   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q04": {
+   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q13": {
+   "answer": "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Sales and marketing each claim the same deals; the last campaign import overwrote the source.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "pipeline-credit-disputed"
+   ]
+  },
+  "ONB-Q01": {
+   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q07": {
+   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q02": {
+   "answer": "Nobody calls between onboarding and the renewal notice.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "contact-only-at-renewal"
+   ]
+  },
+  "SAL-Q01": {
+   "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SYS-Q02": {
+   "answer": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "manual-provisioning-after-close"
+   ]
+  },
+  "SYS-Q03": {
+   "answer": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "booked-deal-differs-from-contract"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "Straight in production on a Friday. We found out on Monday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untested-automation-changes"
+   ]
+  }
+ },
+ "maturity": {
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

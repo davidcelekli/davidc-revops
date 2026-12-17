@@ -1,0 +1,367 @@
+{
+  "account": "Baeltport Pty Ltd",
+  "account_id": "A00096",
+  "arr": [
+    {
+      "arr": 59400,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 89100,
+      "date": "2024-10-01"
+    },
+    {
+      "arr": 118800,
+      "date": "2025-10-01"
+    },
+    {
+      "arr": 142200,
+      "date": "2026-10-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-03-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-011",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Dorin Quundrol",
+        "Sian Sythsha"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2024-03-12"
+    },
+    {
+      "annuals": [
+        59400,
+        89100,
+        118800,
+        142200
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0121",
+      "one_time": 14800,
+      "one_time_name": "Implementation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 59400,
+          "end": "2024-09-30",
+          "fee": 29700,
+          "label": "Period 1",
+          "months": 6,
+          "price": 180,
+          "qty": 330,
+          "start": "2024-04-01"
+        },
+        {
+          "annual": 89100,
+          "end": "2025-09-30",
+          "fee": 89100,
+          "label": "Period 2",
+          "months": 12,
+          "price": 180,
+          "qty": 495,
+          "start": "2024-10-01"
+        },
+        {
+          "annual": 118800,
+          "end": "2026-09-30",
+          "fee": 118800,
+          "label": "Period 3",
+          "months": 12,
+          "price": 180,
+          "qty": 660,
+          "start": "2025-10-01"
+        },
+        {
+          "annual": 142200,
+          "end": "2027-03-31",
+          "fee": 71100,
+          "label": "Period 4",
+          "months": 6,
+          "price": 180,
+          "qty": 790,
+          "start": "2026-10-01"
+        }
+      ],
+      "product": "Scouting plan",
+      "quote_total": 287915,
+      "recurring": 308700,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Juno Prowyr",
+        "Yuki Prodei"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4850,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 323500,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 59400,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": null
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": 90,
+          "what": "net_days"
+        }
+      ],
+      "date": "2024-10-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.html",
+      "format": "html",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dorin Quundrol",
+        "Calla Thyviath"
+      ],
+      "specials": [],
+      "start": "2024-11-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-11-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Vero Meto",
+        "Greer Baeltpind"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2025-12-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 308700,
+        "date": "2024-04-01",
+        "due": "2024-06-30",
+        "end": "2027-03-31",
+        "start": "2024-04-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Cakoux GmbH",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 16",
+    "Assignment": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 8",
+    "Events Beyond Control": "Section 11",
+    "Export Control": "Section 10",
+    "Fees": "Section 1",
+    "Governing Law": "Section 12",
+    "Insurance": "Section 13",
+    "Invalidity of Provisions": "Section 17",
+    "Non-Disclosure": "Section 9",
+    "Order of Precedence": "Section 15",
+    "Records and Inspection": "Section 7",
+    "Service of Notices": "Section 14",
+    "Special Terms": "Section 5",
+    "Sub-Contracting": "Section 18",
+    "Support": "Section 19",
+    "Survival": "Section 20",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "Warranties": "Section 21"
+  },
+  "segments": [
+    {
+      "annual": 59400,
+      "doc": "order",
+      "end": "2024-09-30",
+      "line": "Scouting plan",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 89100,
+      "doc": "order",
+      "end": "2025-09-30",
+      "line": "Scouting plan",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 118800,
+      "doc": "order",
+      "end": "2026-09-30",
+      "line": "Scouting plan",
+      "start": "2025-10-01"
+    },
+    {
+      "annual": 142200,
+      "doc": "order",
+      "end": "2027-03-31",
+      "line": "Scouting plan",
+      "start": "2026-10-01"
+    }
+  ],
+  "story": "amend"
+}

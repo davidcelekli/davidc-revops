@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Leimynd LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Priamke",
+      "email": "noor.priamke@leimynd.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Dony",
+      "email": "wyn.dony@voltumi.example",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0359eeafaadbc7b2d6602652b3bbd22a5bdecbdc48c303fdf136d729029eb74a",
+    "document.html": "03feea2f2d42f4e7c5e6e42f2a1213967051e1e3e3111e6d6e28bf738125e232",
+    "document.pdf": "0e1a1566d683b548e65bd21b1e50b170c5493ffc477f366129f43733631752f9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "a178f83e3621ff4b2d85eac29386344f312527aef813d1e0b9175d5054e3f0bb",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

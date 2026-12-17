@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 show scores 6, 6, 6, 4, 4, equal to report.json and to severity x effort; quoted answers match; 19 + 259 = 278 and 2 high / 8 medium recompute.",
+   "quote": "Severity high, effort M, score 6. Page: `references/wiki/failure-modes/unbilled-usage.md`."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount or currency sign appears; the report says no answer gave money.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (4.0 from one area, 3.0 from four at level 3), scores follow the printed rule and stage finding counts match the findings listed.",
+   "quote": "| 2. Sales and deal execution | 4 | 3.0 | 3 | 4 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki and template paths are citations for the reader; no agent instruction, skill note or placeholder found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Business development is scored 4 Managed, whose text says any AI agent went live after a shadow period and 'is reviewed by a named person'. Finding 7 says about a dozen AI workflows touch leads and customers, nobody is named as owner and there is no review rule. The 'Levels to check' section lists only Sales, so this clash goes unmentioned. Finding 2 also says 'nobody measures the bias' above an answer that states it: a quarter too high in each of four quarters.",
+   "quote": "any AI agent went live after a shadow period against a human baseline and is reviewed by a named person."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three quote mechanisms with ids (commit undefined FCS-Q01, week three a quarter high CAD-Q05, overage typed and not checked BIL-Q03). The clash between Sales level 3 and finding 1 is named with the fact that settles it.",
+   "quote": "The fact that settles it: in the last 10 records the finding concerns [pack default], how many show it?"
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Says exposure is unknown, so the first step sizes every finding and its next deadline, high ones first, by day 7, and then reorders; forecast rules precede bias as its cause.",
+   "quote": "After: #1 Forecast by gut, with no category rules (deferred from Days 1-30)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Days 1-30 hold only the sizing list and the baseline, both owned by the RevOps leader and due day 7 with a concrete output; the sizing step also names the owner of every later fix.",
+   "quote": "and the name of the one person who answers for it."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "Days 1-30 hold only sizing and baseline collection, so there is no fix to prove yet; the baseline step lists the metrics and a date, and each of the first fixes after it has a population, baseline and check date that fit its mechanism.",
+   "quote": "Proof: Unbilled usage rate measured on billable usage in the period, at contract rates, against the baseline, on 2027-02-27 (day 90)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 278 answered, one answer per finding, advises a second source before spending, and says unassessed is not healthy.",
+   "quote": "19 of 278 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Fits an enterprise, usage-priced vendor: metered overage reconciled to contract rates, forecast categories, deal desk service levels; calendar and revenue unit are admitted as unknown.",
+   "quote": "Reconcile metered usage to invoice lines every month and report the gap."
+  }
+ ]
+}

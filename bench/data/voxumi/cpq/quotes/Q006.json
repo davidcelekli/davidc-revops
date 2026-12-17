@@ -1,0 +1,62 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "3 Example Road",
+    "billing_contact": "Esme Zosvi",
+    "billing_email": "ap@paersy.example",
+    "company_number": "CN-73584",
+    "name": "Paersy",
+    "phone": "555-0107",
+    "po_number": "PO-2664",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-257858"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "VXM-SPEEC-PLATF-FEE"
+    },
+    {
+      "quantity": "10",
+      "sku": "VXM-CONCU-STREA"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Paersy",
+  "signatories": [
+    {
+      "email": "esme.zosvi@paersy.example",
+      "name": "Esme Zosvi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pell.quaemshael@voxumi.example",
+      "name": "Pell Quaemshael",
+      "role": "provider",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Paersy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOXU-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Voxumi Inc.",
+    "seller_name": "Voxumi",
+    "use_case": "Analytics for Paersy"
+  }
+}

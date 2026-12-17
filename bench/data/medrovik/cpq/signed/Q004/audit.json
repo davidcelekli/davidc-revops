@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MEDR-Q004",
+      "quote_sha256": "4d985fb6c86048b533796edd21827f5f741dbeae9e860c762044944f34660e44",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Tiasmix",
+          "email": "sian.tiasmix@ciandvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Jiasi",
+          "email": "sian.jiasi@medrovik.example"
+        }
+      ],
+      "document_sha256": "48e09ccb29898206a01e9d68b5f1b4f6fc16ecfa19aaaf47d4eb30aa06fa392d",
+      "manifest_sha256": "e635223fd95dd2bc909e3316436d9612bacce2ccc10e2776fe75e1751fc8f73f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a6ed7d1cffb6bc26e55ddd6d0851ad336baf00aac8525e387cb07901439c7a1b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Tiasmix",
+      "email": "sian.tiasmix@ciandvale.example",
+      "signature_text": "Sian Tiasmix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "48e09ccb29898206a01e9d68b5f1b4f6fc16ecfa19aaaf47d4eb30aa06fa392d",
+      "manifest_sha256": "e635223fd95dd2bc909e3316436d9612bacce2ccc10e2776fe75e1751fc8f73f",
+      "prev_hash": "a6ed7d1cffb6bc26e55ddd6d0851ad336baf00aac8525e387cb07901439c7a1b",
+      "hash": "bfd12aa9acec193fd9c6e8f6215d60754e53cfd08fd7f163cd5af8a93b02363b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Jiasi",
+      "email": "sian.jiasi@medrovik.example",
+      "signature_text": "Sian Jiasi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "48e09ccb29898206a01e9d68b5f1b4f6fc16ecfa19aaaf47d4eb30aa06fa392d",
+      "manifest_sha256": "e635223fd95dd2bc909e3316436d9612bacce2ccc10e2776fe75e1751fc8f73f",
+      "prev_hash": "bfd12aa9acec193fd9c6e8f6215d60754e53cfd08fd7f163cd5af8a93b02363b",
+      "hash": "9389bce59ed4ba66457a413bd88a18e371db4979b1b83a17f03c507457fc1191"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "48e09ccb29898206a01e9d68b5f1b4f6fc16ecfa19aaaf47d4eb30aa06fa392d",
+      "manifest_sha256": "e635223fd95dd2bc909e3316436d9612bacce2ccc10e2776fe75e1751fc8f73f",
+      "prev_hash": "9389bce59ed4ba66457a413bd88a18e371db4979b1b83a17f03c507457fc1191",
+      "hash": "3c1bee4f0236aa62b3934dd77dff60bc09cc2a0328d7033de4f256deb6a5a2b5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8add5906f904212ba0ed3adc1c6da20519d37a083f118b34bf8a121e90928a2c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "48e09ccb29898206a01e9d68b5f1b4f6fc16ecfa19aaaf47d4eb30aa06fa392d",
+      "manifest_sha256": "e635223fd95dd2bc909e3316436d9612bacce2ccc10e2776fe75e1751fc8f73f",
+      "prev_hash": "3c1bee4f0236aa62b3934dd77dff60bc09cc2a0328d7033de4f256deb6a5a2b5",
+      "hash": "712c8eabf2614fa0528db73d4907d5a98bf7baf9d8322f130cc3f23681346e05"
+    }
+  ]
+}

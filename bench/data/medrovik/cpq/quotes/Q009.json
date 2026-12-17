@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "79 Example Road",
+    "billing_contact": "Perrin Drebria",
+    "billing_email": "ap@shaworks.example",
+    "company_number": "CN-84642",
+    "name": "Shaworks AG",
+    "phone": "555-0104",
+    "po_number": "PO-2379",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-622013"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "19",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+  ],
+  "name": "Order form: Shaworks AG",
+  "signatories": [
+    {
+      "email": "perrin.drebria@shaworks.example",
+      "name": "Perrin Drebria",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.brianhialt@medrovik.example",
+      "name": "Odo Brianhialt",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Shaworks AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Compliance for Shaworks AG"
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "policy_system",
+  "broker_inbox"
+ ],
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "application",
+ "segment": "enterprise",
+ "signals": {
+  "site_visits": {
+   "scale": "stars"
+  }
+ },
+ "success_milestones": [
+  "backtest_passed",
+  "first_line_live"
+ ],
+ "weights": "start"
+}

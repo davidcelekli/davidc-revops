@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "24 Example Road",
+    "billing_contact": "Fia Zowe",
+    "billing_email": "ap@riasspou.example",
+    "company_number": "CN-94785",
+    "name": "Riasspou LLC",
+    "phone": "555-0197",
+    "po_number": "PO-3248",
+    "registered_address": "49 Example Road",
+    "tax_id": "EX-TAX-860210"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "44",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+  ],
+  "name": "Order form: Riasspou LLC",
+  "signatories": [
+    {
+      "email": "fia.zowe@riasspou.example",
+      "name": "Fia Zowe",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "milo.shicae@medrovik.example",
+      "name": "Milo Shicae",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Riasspou LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Reporting for Riasspou LLC"
+  }
+}

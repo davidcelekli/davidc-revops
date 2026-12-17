@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shyrngate GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Faro Greta",
+      "email": "faro.greta@shyrngate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gale Wopria",
+      "email": "gale.wopria@locksmara.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "eee4cd49426718d551b48e9a9c6d42b6c25c0f63faea6e3c850bc3039ee77d56",
+    "document.html": "ba1227a588673180ac88aa9618ddbfbdf3fcc824553d52f2a47ebace7d6e8ccd",
+    "document.pdf": "f3b9c5ef9ff503e69b90b91e9af8c78d96cea2286787ae955c789ab9cf0efaa8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "b962508d8dc4e89fe3849b5e1ec79b789f83bdb24dcbe038524b9b1897b7cb63",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

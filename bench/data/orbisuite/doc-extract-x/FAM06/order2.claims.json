@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Quywell LLC",
+      "value": "Quywell LLC"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: February 23, 2026",
+      "value": "2026-02-23"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: $830,400.00",
+      "value": "830400.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "90 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Quywell LLC",
+      "value": "Quywell LLC Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Contract Term: 31 months",
+      "value": 24
+    }
+  ]
+}

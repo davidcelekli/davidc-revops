@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TOKE-Q007",
+      "quote_sha256": "f133eb22e469db36ff2f317dcbff5c637a3f5f645163281285f1bc5a1e593d9f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Braezy",
+          "email": "ulla.braezy@rouline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Moss Jeindpes",
+          "email": "moss.jeindpes@tokenwharf.example"
+        }
+      ],
+      "document_sha256": "6f51310136ac865a821be38eaf7d477668d82b7dd60f55e444ea5061fbadf985",
+      "manifest_sha256": "09ab196a6eac5b5f4562f91ebc7f5f215ad8926f7eab32ca9d54fdfdedf36522",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e86db544a0b966b859157495bacccec5975f531e79f8c7a6dac3b4410f35c66e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Braezy",
+      "email": "ulla.braezy@rouline.example",
+      "signature_text": "Ulla Braezy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6f51310136ac865a821be38eaf7d477668d82b7dd60f55e444ea5061fbadf985",
+      "manifest_sha256": "09ab196a6eac5b5f4562f91ebc7f5f215ad8926f7eab32ca9d54fdfdedf36522",
+      "prev_hash": "e86db544a0b966b859157495bacccec5975f531e79f8c7a6dac3b4410f35c66e",
+      "hash": "259e1dbd81cb4fedd98651faf2cff601ed7b2c45a5fe3a9a68c4c825de57b7f9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Moss Jeindpes",
+      "email": "moss.jeindpes@tokenwharf.example",
+      "signature_text": "Moss Jeindpes",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f51310136ac865a821be38eaf7d477668d82b7dd60f55e444ea5061fbadf985",
+      "manifest_sha256": "09ab196a6eac5b5f4562f91ebc7f5f215ad8926f7eab32ca9d54fdfdedf36522",
+      "prev_hash": "259e1dbd81cb4fedd98651faf2cff601ed7b2c45a5fe3a9a68c4c825de57b7f9",
+      "hash": "1c2d622e8a21295b1cda115ac5e074d0c2cb04ea7f0dd043947247bcfa770e6e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f51310136ac865a821be38eaf7d477668d82b7dd60f55e444ea5061fbadf985",
+      "manifest_sha256": "09ab196a6eac5b5f4562f91ebc7f5f215ad8926f7eab32ca9d54fdfdedf36522",
+      "prev_hash": "1c2d622e8a21295b1cda115ac5e074d0c2cb04ea7f0dd043947247bcfa770e6e",
+      "hash": "75c1a26a463771191904bfd25f264fa949d0eb09dd4160aef55b2c06b72f57fc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3283057f90a04bd9966ebd8c1ce2a885b99f5a9fc3bada7e99ebbdc425675f46",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f51310136ac865a821be38eaf7d477668d82b7dd60f55e444ea5061fbadf985",
+      "manifest_sha256": "09ab196a6eac5b5f4562f91ebc7f5f215ad8926f7eab32ca9d54fdfdedf36522",
+      "prev_hash": "75c1a26a463771191904bfd25f264fa949d0eb09dd4160aef55b2c06b72f57fc",
+      "hash": "07999c68c217355810ce4020c61cc71aebdc988fc3318b2c74d6271f64401f88"
+    }
+  ]
+}

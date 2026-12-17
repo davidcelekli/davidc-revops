@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Sitax BV",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Sitax BV",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40580",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Dov Jithfin",
+  "billing_email": "ap@sitax.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Kioskara",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-KIOS-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Sitax BV only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kioskara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dov Jithfin",
+   "email": "dov.jithfin@sitax.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ivo Shendtriand",
+   "email": "ivo.shendtriand@kioskara.example",
+   "title": "Site Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KSK-FREEZ-FLEET-PLAN"
+  },
+  {
+   "quantity": "85000",
+   "sku": "KSK-SALE-FEE"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

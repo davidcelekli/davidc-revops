@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Laexworks",
+      "value": "Laexworks"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment terms: net 120 days from invoice date (extended terms approved for this order).",
+      "value": "Net 120"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/01/2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Client: Laexworks",
+      "value": "Laexworks Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Amendment Effective Date: 01/01/2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Payment terms: net 127 days from invoice date (extended terms approved for this order).",
+      "value": "Net 120"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-9",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

@@ -188,11 +188,14 @@ def dj_engagement(K, p):
         v = dj.engagement(oid)
         for col in orc.ENGAGEMENT_COLUMNS:
             sfx = f"-{oid}-{col}"
+            # round 3: everyone with any activity is contacts_touched now; contacts_engaged is who replied or met.
+            # The count graded here is the first one, so only the column's name moved (ids stay, for the gate).
+            at = "contacts_touched" if col == "contacts_engaged" else col
             if v[col] is None:
-                out.append(make(K, p, "main", "deal_engagement.csv", row({"opportunity_id": oid, col: None}),
+                out.append(make(K, p, "main", "deal_engagement.csv", row({"opportunity_id": oid, at: None}),
                                 suffix=sfx))
             else:
-                out.append(numeric(K, p, "main", "deal_engagement.csv", row({"opportunity_id": oid}, field=col),
+                out.append(numeric(K, p, "main", "deal_engagement.csv", row({"opportunity_id": oid}, field=at),
                                    _num(v[col]), suffix=sfx))
     return out
 
@@ -1205,8 +1208,10 @@ def build_key(world, sources=None):
             "world_fingerprint": ec.fingerprint(world), "tags": K.tags, "checks": checks}
 
 
-def write_key(world, path):
+def write_key(world, path, extra=()):
+    """`extra`: cohort 3 checks (gen/ext), already checked for ids; they take the company's tags here."""
     key = build_key(world)
+    key["checks"] += [{**c, "tags": {**key["tags"], **c.get("tags", {})}} for c in extra]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(ec.canon(key))

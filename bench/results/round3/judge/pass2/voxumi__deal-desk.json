@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading checks match deal_checks.csv: 3 deals approved below level (O000138, O000147, O000077), 1 line-level tier break (O000059), 17 net_45 deals; bands 18/46/13/2/1 total 80.",
+   "quote": "\"25% discount needed VP Sales, approved by Manager"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are in KRW, and the conversion of 19 USD deals is disclosed with its rate.",
+   "quote": "Amounts converted to KRW with your exchange rates (value of one unit in KRW): USD 1369.86."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Realization 1,829,490,356/1,957,205,600 = 93.5% is the complement of the 6.5% weighted discount; leakage 778,509+768,978 and overbilling 1,903,037+1,379,857 foot to their labels.",
+   "quote": "all,all won deals,80,1957205600.0,1829490355.82,93.5,KRW"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Column names and one sister-tool name appear in passing, but there is no agent instruction, skill-file note or unfilled text.",
+   "quote": "Every exception below is *possible* and needs finance to confirm."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Net_45 terms are counted apart from the \"non-standard terms\" line in both the checks and the matrix. The 27 non-standard deals reconcile as 17 + 17 less 7 with both, and quarterly rows add to 27 and 14.",
+   "quote": "By type (a deal can count in several): discount above band 17, payment terms 17."
+  }
+ ]
+}

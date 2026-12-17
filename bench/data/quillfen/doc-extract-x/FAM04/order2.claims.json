@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 2,
+      "quote": "The Buyer is in default if an invoice is still open when more than 30 days have gone by since the date it bears; until then no reminder will be sent.",
+      "value": "Net 30"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 31/10/2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 2,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Start Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 2,
+      "quote": "What we promise is a ceiling: for the same products and volumes, the new price will never be more than 3% above the old one.",
+      "value": 3
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 90 days before the current term ends.",
+      "value": "90 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "The Buyer is in default if an invoice is still open when more than 30 days have gone by since the date it bears; until then no reminder will be sent.",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: 31/10/2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signed On: 23/10/2025",
+      "value": "2025-10-23"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "The Buyer is in default if an invoice is still open when more than 37 days have gone by since the date it bears; until then no reminder will be sent.",
+      "value": "Net 30"
+    }
+  ]
+}

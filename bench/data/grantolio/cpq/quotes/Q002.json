@@ -1,0 +1,55 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Tove Treimmoun",
+    "billing_email": "ap@pumgrove.example",
+    "company_number": "CN-79020",
+    "name": "Pumgrove SA",
+    "phone": "555-0186",
+    "po_number": "PO-7753",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-121316"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "36",
+      "sku": "GRN-GRANT-WRITE-SEAT"
+    }
+  ],
+  "name": "Order form: Pumgrove SA",
+  "signatories": [
+    {
+      "email": "tove.treimmoun@pumgrove.example",
+      "name": "Tove Treimmoun",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.geizo@grantolio.example",
+      "name": "Dorin Geizo",
+      "role": "provider",
+      "title": "First Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pumgrove SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRAN-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grantolio Inc.",
+    "seller_name": "Grantolio",
+    "use_case": "Compliance for Pumgrove SA"
+  }
+}

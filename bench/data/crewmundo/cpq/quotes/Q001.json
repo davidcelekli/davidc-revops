@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Ugo Briarzou",
+    "billing_email": "ap@gyhub.example",
+    "company_number": "CN-32261",
+    "name": "Gyhub BV",
+    "phone": "555-0198",
+    "po_number": "PO-5546",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-849462"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "CRW-MANAG-CREW-AGREE"
+    },
+    {
+      "quantity": "22",
+      "sku": "CRW-PICKE-SHIFT"
+    }
+  ],
+  "name": "Order form: Gyhub BV",
+  "signatories": [
+    {
+      "email": "ugo.briarzou@gyhub.example",
+      "name": "Ugo Briarzou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.rethdria@crewmundo.example",
+      "name": "Bram Rethdria",
+      "role": "provider",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Gyhub BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CREW-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Crewmundo Ltd",
+    "seller_name": "Crewmundo",
+    "use_case": "Analytics for Gyhub BV"
+  }
+}

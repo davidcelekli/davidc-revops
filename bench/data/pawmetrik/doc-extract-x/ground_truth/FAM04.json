@@ -1,0 +1,406 @@
+{
+  "account": "Dreindpoint Oy",
+  "account_id": "A00287",
+  "arr": [
+    {
+      "arr": 6000,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 9600,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 10080,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        6000,
+        9600
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 120,
+      "number": "OF-2024-0414",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 6000,
+          "end": "2025-03-31",
+          "fee": 6000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 240,
+          "qty": 25,
+          "start": "2024-04-01"
+        },
+        {
+          "annual": 9600,
+          "end": "2026-03-31",
+          "fee": 9600,
+          "label": "Year 2",
+          "months": 12,
+          "price": 240,
+          "qty": 40,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 15600,
+      "recurring": 15600,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Lark Quetu",
+        "Wyn Sturyl"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 15600,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        10080
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-03-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM04/renewal.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2026-0424",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 10080,
+          "end": "2027-03-31",
+          "fee": 10080,
+          "label": "Year 1",
+          "months": 12,
+          "price": 252,
+          "qty": 40,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 10382,
+      "recurring": 10080,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Zuri Teinisk",
+        "Greer Hevern"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2026-04-01",
+      "start_event": null,
+      "tcv": 10080,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2026-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-04-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1500,
+        "date": "2024-04-01",
+        "due": "2024-07-30",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2024-07-01",
+        "due": "2024-10-29",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2024-10-01",
+        "due": "2025-01-29",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2025-01-01",
+        "due": "2025-05-01",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2025-04-01",
+        "due": "2025-07-30",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2025-07-01",
+        "due": "2025-10-29",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2025-10-01",
+        "due": "2026-01-29",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2026-01-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 10080,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Shorkkia",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 2",
+    "Audit Rights": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Compliance with Export Laws": "Section 9",
+    "Confidentiality": "Section 4",
+    "Construction of Contract Documents": "Section 13",
+    "Disaster Recovery": "Section 7",
+    "Earlier Agreements": "Section 4",
+    "Execution in Counterparts": "Section 8",
+    "Fees": "Section 1",
+    "Force Majeure": "Section 10",
+    "Law and Jurisdiction": "Section 6",
+    "Notices": "Section 12",
+    "Processing of Personal Data": "Section 5",
+    "Severability": "Section 14",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 6000,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Practice edition",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 9600,
+      "doc": "order1",
+      "end": "2026-03-31",
+      "line": "Practice edition",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 10080,
+      "doc": "renewal",
+      "end": "2027-03-31",
+      "line": "Practice edition",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "renew"
+}

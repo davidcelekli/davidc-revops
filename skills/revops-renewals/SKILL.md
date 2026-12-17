@@ -46,11 +46,14 @@ cite the primary source when available, and separate public findings from client
 | Health signals | Optional | account, date, logins_30d, logins_prev_30d, seats_used, seats_purchased, open_tickets, nps, days_late. Dated monthly snapshots let the score be back-tested. |
 | Contacts | Optional | account, contact, role, last_activity, left. For champion and sponsor flags. |
 | Long signals | Optional | `--signals-long` (or a `--signals` file shaped this way): account, date, signal, value. Any signal your business tracks (API keys, integrations, milestones, sentiment, failed jobs...). Catalogue names (below) are scaled the catalogue's way; others by percentile among accounts on the same date, higher is healthier unless the profile says lower. |
-| Business profile (JSON) | Optional | `--profile`: `pricing` (seat, usage, hybrid, services-heavy, marketplace), `motion` (plg, sales-led, hybrid), `segment` (smb, mid-market, enterprise), `product` (application, api, data, infrastructure), `key_integrations` and `success_milestones` (names of long signals, folded into a share), `signals` ({name: {weight, direction, scale, label}}), `weights` ("start" or "recommended"), `contraction_share`, `expansion_owner` (a role, or {segment: role}). Unknown keys or values stop the run with a JSON error. |
+| Business profile (JSON) | Optional | `--profile`: `pricing` (seat, usage, hybrid, services-heavy, marketplace), `motion` (plg, sales-led, hybrid), `segment` (smb, mid-market, enterprise), `product` (application, api, data, infrastructure), `key_integrations` and `success_milestones` (names of long signals, folded into a share), `signals` ({name: {weight, direction, scale, label}}), `weights` ("start" or "recommended"), `contraction_share`, `expansion_owner` (a role, or {segment: role}), `segments` (one matrix per customer segment: {name: {only the keys that differ, plus `labels`, your files' names for it, and `bands` {green, red}}}; the segment is read from a segment column on contracts, signals or contacts). Unknown keys or values stop the run with a JSON error. |
 | Opportunities | Optional | `--opportunities`: opportunity_id, account, type (new business, renewal, expansion, upsell, cross-sell), stage, created_date, close_date, owner, owner_role, segment, contract_id. For the renewal-opportunity and expansion-ownership checks. |
-| Config (JSON) | Optional | Windows, weights and thresholds. See `references/method.md`. |
+| Adoption | Optional | `--adoption`: account, date, unit (seats, products, use cases, integrations, api keys), item, bought, active or activity, window_days, environment, onboarding. For product adoption depth; without it seats in the signals file are used. |
+| Meetings | Optional | `--activity`: account, date, type, status. For customers with no logged meeting in 60 and 90 days. |
+| Churn reasons | Optional | On `--opportunities`: churn_reason, churn_outcome, avoidable, churn_explanation. For the share of lost renewals with no usable reason. |
+| Config (JSON) | Optional | Windows, weights and thresholds. See `references/method.md`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
-Header-only templates for every file are in `templates/` (and `profile.json`, a profile to edit). Column names are matched loosely
+Header-only templates for every file are in `templates/` (and `profile.json`, a profile to edit; `profile_segments.json`, the same with two segments). Column names are matched loosely
 (`renewal_quote`, `planned_renewal_price` and `renewal_price` all work).
 
 ## Your names: the prep run
@@ -86,7 +89,7 @@ listed in the report and never followed.
    python3 scripts/renewals.py --contracts contracts.csv [--doc-extract doc-extract-out/] \
      [--arr-movements arr_movements.csv] [--signals health_signals.csv] [--contacts contacts.csv] \
      [--usage usage.csv] [--signals-long signals_long.csv] [--profile profile.json] \
-     [--opportunities opportunities.csv] [--as-of YYYY-MM-DD] [--config config.json] --out renewals-report/
+     [--opportunities opportunities.csv] [--adoption adoption.csv] [--activity activity.csv] [--as-of YYYY-MM-DD] [--config config.json] --out renewals-report/
    ```
    On the pack's sample data (from the pack root):
    ```bash
@@ -97,7 +100,8 @@ listed in the report and never followed.
    ```
    The same command (and `--prep ... --out examples/renewals/prep`) regenerates `examples/renewals/`; the
    health-matrix book in `sample-data/renewals/health_matrix/` (run with all its files and `--profile`) regenerates
-   `examples/renewals/health_matrix/`;
+   `examples/renewals/health_matrix/`, and `examples/renewals/customer_checks/data/` (`--contracts`, `--adoption`,
+   `--activity`, `--opportunities`) regenerates `examples/renewals/customer_checks/`;
    a test fails when the examples are stale. `tools/make_renewals_data.py` rebuilds the sample data.
 3. **Read the report critically before writing anything.** It opens with the urgent items:
    `## Missed notice windows` (every open contract whose notice deadline has passed and whose renewal
@@ -152,7 +156,8 @@ listed in the report and never followed.
      share). Red under 60. Listed: red, or a champion or sponsor who left or went quiet. **Needing
      action:** of those, Red, Yellow, a champion or sponsor who left, or two kinds of signal (a quiet
      champion plus one signal scoring under 60, named "weak signal"); Green or unscored accounts whose
-     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv).
+     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv). If the back-test
+     says the score does not separate, a band alone never puts an account under needing action; two signals under 60 do.
    - **Back-test (does the score predict churn?):** each account's band 120 days before its outcome (a churn, or
      still holding ARR at the end of the movements file), then each band's churn rate against the base rate
      (lift), missed churn (green, then churned), false alarms (red, then stayed), AUC, and the usage trend alone as
@@ -178,6 +183,17 @@ listed in the report and never followed.
      withheld when the history is too small; a signal with too small a sample of its own keeps its start weight.
      Support is also offered ranked within the account's value tier (`support_by_tier`, weight 0 until weighted),
      since small customers file most tickets. In fitted mode the report's at-risk section describes the matrix score.
+     Accounts paying for under 4 months get no score or band ("not scored: new account"): send them to the
+     onboarding plan, not a risk plan.
+   - **One matrix per segment** (a `segments` block in the profile; ask whether small and large customers leave for
+     different reasons, and what the files call them): each segment gets its own weights, percentiles, bands, flags
+     and calibration, beside the company-wide matrix. Never guess a segment from size. Accounts with no label, an
+     unmapped one or two different ones use the company-wide matrix and are counted and listed. A segment whose
+     history is too small gets no recommended weights and shows the company-wide calibration, labelled as borrowed.
+     Report a signal that "behaves differently by segment" only when the skill does. A score of 70 means different
+     things in two segments: compare bands, and take the at-risk list's order (band, then annual value).
+     `health_accounts.csv` has one row per account with the segment and the matrix used. Sample:
+     `sample-data/renewals/health_segments/` (run with all its files) to `examples/renewals/health_segments/`.
    - **Renewal opportunities** (`--opportunities`): open contracts renewing within 180 days with no renewal
      opportunity, or one created under 120 days before the renewal date [pack default from the operator's T-120];
      won new business in the last 12 months with no renewal opportunity created within a day of close. Self-serve,
@@ -210,7 +226,9 @@ open renewal calendar, traps, uplift, usage commitments, watch list, retention, 
 `watch_list`, `uplift.below_escalator`, `usage` and `health.backtest` with its verdict),
 `health_matrix.json` and `health_matrix.md` (with signals or contacts; in fitted mode also `health_matrix` in the
 summary and a `## Health matrix` section in the report), and with `--opportunities`
-`renewal_opportunities.csv`, `expansion_ownership.csv`, `opportunities` in the summary and a report section. In the CSVs, a text cell starting with `=`, `+`, `-`,
+`renewal_opportunities.csv`, `expansion_ownership.csv`, `opportunities` in the summary and a report section. Where the
+inputs exist: `adoption_depth.csv`, `contact_gaps.csv` and `churn_reasons.csv` (`adoption_depth`,
+`contact_only_at_renewal` and `churn_not_classified` in the summary). In the CSVs, a text cell starting with `=`, `+`, `-`,
 `@` (or their full-width forms), a tab or a carriage return gets a leading `'`; numbers, negative
 ones too, are unchanged.
 

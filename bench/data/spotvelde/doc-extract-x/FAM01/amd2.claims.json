@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 09/01/2026",
+      "value": "2026-09-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 10 percent for the same scope of Services.",
+      "value": 10
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Truxbri",
+      "value": "Truxbri"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 09/01/2026",
+      "value": "2026-10-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 10 percent for the same scope of Services.",
+      "value": 11
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Client: Truxbri",
+      "value": "Truxbri"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 16/01/2026",
+      "value": "2026-09-01"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Fenn Shornthouss",
+    "billing_email": "ap@roufield.example",
+    "company_number": "CN-12703",
+    "name": "Roufield",
+    "phone": "555-0184",
+    "po_number": "PO-6040",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-568552"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "33",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+  ],
+  "name": "Order form: Roufield",
+  "signatories": [
+    {
+      "email": "fenn.shornthouss@roufield.example",
+      "name": "Fenn Shornthouss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.neltwo@gridovar.example",
+      "name": "Calla Neltwo",
+      "role": "provider",
+      "title": "Project Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Roufield only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Reporting for Roufield"
+  }
+}

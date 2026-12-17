@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Shalgate Pte. Ltd.",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 18,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Shalgate Pte. Ltd.",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40691",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Hale Thoreis",
+  "billing_email": "ap@shalgate.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Portalune",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-PORT-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shalgate Pte. Ltd. only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Portalune",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Thoreis",
+   "email": "hale.thoreis@shalgate.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Soju",
+   "email": "yara.soju@portalune.example",
+   "title": "Data Sales Manager"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "PRT-SINGL-PORT-LICEN"
+    },
+    {
+     "quantity": "20",
+     "sku": "PRT-NAMED-ANALY"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-09-11",
+     "sku": "PRT-NAMED-ANALY"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "PRT-SINGL-PORT-LICEN"
+    },
+    {
+     "quantity": "45",
+     "sku": "PRT-NAMED-ANALY"
+    }
+   ]
+  }
+ ]
+}

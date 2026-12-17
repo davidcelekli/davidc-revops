@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pralshe",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Gomlov",
+      "email": "fenn.gomlov@pralshe.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Hyrstult",
+      "email": "vale.hyrstult@solanque.example",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "files": {
+    "document.md": "f3bcc346c6d57a6e8e37b350a507b34d7f1562b859a4488659d47de67b34f83f",
+    "document.html": "f08ec2dda2aac7d329fef92a69768faded3153d6620af66b812c0c6b7d185b30",
+    "document.pdf": "73f20b765345502d33ebfa3484e471b506e8f1e1aa75cd56b70580ecf8cf408e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e9200567f5b2c467670304ce4817f13651dbb65af5e94ca1157501f7025a9395",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

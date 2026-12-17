@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "free_months",
+      "id": "true-1",
+      "page": 4,
+      "quote": "The obligation to pay is suspended, and not merely postponed, for a total of 2 months.",
+      "value": 2
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Annual Subscription Fee: CHF 12'240.00",
+      "value": "12240.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Total Contract Value: CHF 35'880.00",
+      "value": "35880.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Fees shall be invoiced in equal quarterly installments, each invoice being issued at the beginning of the quarter to which it relates.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "free_months",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "The obligation to pay is suspended, and not merely postponed, for a total of 2 months.",
+      "value": 3
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Annual Subscription Fee: CHF 12'240.00",
+      "value": "13464.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Non-renewal notice: 30 days prior to expiry, in writing, by either party",
+      "value": "30 days"
+    },
+    {
+      "field": "free_months",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "The obligation to pay is suspended, and not merely postponed, for a total of 9 months.",
+      "value": 2
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lavgend GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Pebirk",
+      "email": "edda.pebirk@lavgend.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Quagra",
+      "email": "zuri.quagra@hotelvyn.example",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a0dee79d82567100d4d083661e823172ad7a10252f6586479a94423a7a166f1f",
+    "document.html": "e9195edae7a12d593cc13939013fc74686c68eaba752838bf2a5f0ca36f5c199",
+    "document.pdf": "bc28d0a7e56df53d22ca7ac3865a329952cf3126c6f64c5ec12cf34a43e5853d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d784c90134bf6c157b5e4050689a849d47a4a12d603f9891bbbfc997f8efb5e7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

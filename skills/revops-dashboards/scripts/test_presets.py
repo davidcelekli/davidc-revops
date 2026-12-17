@@ -89,9 +89,64 @@ class Pipeline(Base):
         self.assertTrue(bias["diverging"])
         self.assertEqual(bias["band"], [-10, 10])  # the skill's own bias_flag of 0.1
         funnel = self.widget(spec, "stage-funnel")
-        self.assertEqual((funnel["step"], funnel["value"]), ("stage", "reached"))  # real column names
+        self.assertEqual((funnel["step"], funnel["value"]), ("stage", "deals"))
+        bars = self.csv_rows(spec, funnel)
+        self.assertEqual(bars[-1]["stage"], "Won")                        # the last step is in it
+        n = [float(r["deals"]) for r in bars]
+        self.assertEqual(n, sorted(n, reverse=True))
+        lost = [a - b for a, b in zip(n, n[1:])]                          # every drop is deals not won: name the largest
+        self.assertTrue(funnel["title"].startswith(bars[lost.index(max(lost))]["stage"]), funnel["title"])
         self.assertIn("2026-Q4", spec["takeaways"][0])
         self.assertIn("R05", spec["takeaways"][2])
+
+    def csv_rows(self, spec, w):
+        import csv
+        with open(os.path.join(self.dir, "pipeline", w["data"]), encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+
+    def test_funnel_counts_losses_not_wins_that_skipped_a_stage(self):
+        # 133, 114 reach the stages and 88 win: the last step loses the most (26), not the one before it (19)
+        f = presets.funnel_steps([{"stage": "Proposal", "reached": 133, "win_probability": 0.662},
+                                  {"stage": "Negotiation", "reached": 114, "win_probability": 0.772}])
+        self.assertEqual(f["bars"], [("Proposal", 133, 88), ("Negotiation", 114, 88), ("Won", 88, 88)])
+        self.assertEqual(f["lost"], {"Proposal": 19, "Negotiation": 26})
+        # 55 reach Bought-In and 31 win, 24 of them through Contract Sent (36): 12 are lost at each, 7 wins skipped a stage
+        f = presets.funnel_steps([{"stage": "Bought-In", "reached": 55, "won": 31}, {"stage": "Contract Sent", "reached": 36, "won": 24}])
+        self.assertEqual((f["lost"], f["skipped"]), ({"Bought-In": 12, "Contract Sent": 12}, 7))
+        self.assertEqual([n for _, n, _ in f["bars"]], [55, 43, 31])
+        self.assertIsNone(presets.funnel_steps([{"stage": "A", "reached": 5}]))
+
+    def edited(self, edit):
+        import shutil
+        folder = os.path.join(self.dir, "pf")
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["pipeline"]), folder)
+        path = os.path.join(folder, "pipeline_summary.json")
+        s = load(path)
+        edit(s)
+        save(path, s)
+        return self.preset("pipeline", folder)[0]
+
+    def test_slipped_tile_counts_what_its_target_says(self):
+        spec = self.edited(lambda s: s["slippage"].update(flagged=14, out_of_quarter=10))
+        sl = next(w for w in spec["widgets"] if w["type"] == "kpi" and w["title"].startswith("Slipped"))
+        self.assertIn("4 more had the close date pushed inside the quarter", sl["detail"])
+        self.assertEqual(next(r["value"] for r in self.csv_rows(spec, sl) if r["metric"] == "slipped"), "10")
+
+    def test_a_met_target_needs_no_coverage(self):
+        def edit(s):
+            for c in (s["coverage"]["current"], s["coverage"]["next"]):
+                c.update(target_met=True, late=False, total=0.8, target_coverage=3.7)
+        spec = self.edited(edit)
+        self.assertNotIn("3.7x", json.dumps([spec["takeaways"], [w for w in spec["widgets"] if w.get("id") == "coverage"]]))
+        self.assertIn("target is already met", spec["takeaways"][0])
+        self.assertTrue(all(r["target_coverage"] == "" for r in self.csv_rows(spec, self.widget(spec, "coverage"))))
+
+    def test_movement_names_the_quarter_it_covers(self):
+        spec, _, _ = self.preset("pipeline")
+        w = self.widget(spec, "pipeline-movement")
+        self.assertIn("Pipeline closing in 2026-Q4", w["title"])
+        self.assertNotIn("Open pipeline fell", w["title"])
+        self.assertNotIn("they lead the review list", self.widget(spec, "aging")["so_what"])
 
     def summary(self, kind, name):
         with open(os.path.join(EXAMPLES, FOLDERS[kind], name), encoding="utf-8") as fh:
@@ -572,7 +627,7 @@ class KpiRows(Base):
         self.assertAlmostEqual(f["value"], s["forecast"]["current"]["point"], places=0)
         self.assertIn("Commit $4.3m", f["detail"])
         sl = self.opts(spec, "pipeline", "slipped")
-        self.assertEqual((sl["value"], sl["target"]), (s["slippage"]["flagged"], 0))
+        self.assertEqual((sl["value"], sl["target"]), (s["slippage"]["out_of_quarter"], 0))
         self.assertTrue(sl["target_source"].startswith("[pack default]"))
 
     @unittest.skipUnless(have("pipeline"), "pipeline example missing")

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIVA-Q004",
+      "quote_sha256": "deb13db55c61d43f46dc9772e4835903f0f89b6c29ecf805a677b4ad9d17c885",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Grudreis",
+          "email": "ulla.grudreis@quundmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Culsern",
+          "email": "dov.culsern@civarno.example"
+        }
+      ],
+      "document_sha256": "95e61198e1a8e411ba2ce00370ce57a1dd83a6d62cdf49b92c181b06fe88b066",
+      "manifest_sha256": "e4e4eb6b4b1be1543365e4d6bf4083f0baf175e72add1eb72ee876d55c6dcb6b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "69ca4fe99c44d9f907345c9581acf38af4407f0eb8ed991f2e4ac84a84b7c583"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Grudreis",
+      "email": "ulla.grudreis@quundmark.example",
+      "signature_text": "Ulla Grudreis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "95e61198e1a8e411ba2ce00370ce57a1dd83a6d62cdf49b92c181b06fe88b066",
+      "manifest_sha256": "e4e4eb6b4b1be1543365e4d6bf4083f0baf175e72add1eb72ee876d55c6dcb6b",
+      "prev_hash": "69ca4fe99c44d9f907345c9581acf38af4407f0eb8ed991f2e4ac84a84b7c583",
+      "hash": "6d307cd30b1690fa2f95df6a8dd61b86d9cd39838a784e4094b91ed1ff457c58"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Culsern",
+      "email": "dov.culsern@civarno.example",
+      "signature_text": "Dov Culsern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "95e61198e1a8e411ba2ce00370ce57a1dd83a6d62cdf49b92c181b06fe88b066",
+      "manifest_sha256": "e4e4eb6b4b1be1543365e4d6bf4083f0baf175e72add1eb72ee876d55c6dcb6b",
+      "prev_hash": "6d307cd30b1690fa2f95df6a8dd61b86d9cd39838a784e4094b91ed1ff457c58",
+      "hash": "323d8aaa2b93e3115e1fb31fd557f843bf951c4b505c986be7453f51902bfef3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "95e61198e1a8e411ba2ce00370ce57a1dd83a6d62cdf49b92c181b06fe88b066",
+      "manifest_sha256": "e4e4eb6b4b1be1543365e4d6bf4083f0baf175e72add1eb72ee876d55c6dcb6b",
+      "prev_hash": "323d8aaa2b93e3115e1fb31fd557f843bf951c4b505c986be7453f51902bfef3",
+      "hash": "6db6a3e65abbb9d498802c621f65d4a74d65c5f9d2f33ebef133000ab073c63e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "43bf0fd1ba84756b031655f8662c0abb62b73b7d1f0bd48326177b256ad5a9cb",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "95e61198e1a8e411ba2ce00370ce57a1dd83a6d62cdf49b92c181b06fe88b066",
+      "manifest_sha256": "e4e4eb6b4b1be1543365e4d6bf4083f0baf175e72add1eb72ee876d55c6dcb6b",
+      "prev_hash": "6db6a3e65abbb9d498802c621f65d4a74d65c5f9d2f33ebef133000ab073c63e",
+      "hash": "b0b9f785f44f2b2be1a39f1454addb4b04eb9c0913eacd22c89cc2344bcf8e1f"
+    }
+  ]
+}

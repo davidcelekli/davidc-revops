@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Kaeport BV",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Kaeport BV",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40284",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Rhea Southo",
+  "billing_email": "ap@kaeport.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kaeport BV only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rhea Southo",
+   "email": "rhea.southo@kaeport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "MLG-LEDGE-SUITE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "MLG-EXTEN-HOURS-SUPPO"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "120",
+   "sku": "MLG-OFFIC-USER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MLG-DATA-CONVE"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "MLG-BOOKK-TRAIN"
+  }
+ ]
+}

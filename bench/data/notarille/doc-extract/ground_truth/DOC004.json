@@ -1,0 +1,74 @@
+{
+  "account_id": "A00045",
+  "contract_id": "K000094",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 208.26
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Rincraft"
+    },
+    "discount": {
+      "page": 1,
+      "value": 3.6
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2023-04-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 216.04
+    },
+    "net_price": {
+      "page": 1,
+      "value": 208.26
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-04-26"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-05-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 208.26
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Rincraft"
+}

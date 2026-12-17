@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Praemere plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vero Marshiark",
+      "email": "vero.marshiark@praemere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tove Droucern",
+      "email": "tove.droucern@hotelvyn.example",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8bea871800df2f1927f3df65856d21be558bad74d54699cdc31a2b47f3e99828",
+    "document.html": "3af1f5a356bcd768905a88e31f4e708304595188df0b9c5255d5bb51de34a7c0",
+    "document.pdf": "5f6b018e4661d51b63378b6d55154bbe4ad2767a1d83ea2aee909a059f2f3c46"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "95276cd7fbd73512da3da326e76e2cb707402e0368a78ecaf1e1e05d86323936",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

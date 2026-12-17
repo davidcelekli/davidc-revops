@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cournpath GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Stolour",
+      "email": "ulla.stolour@cournpath.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Custund",
+      "email": "amos.custund@spotvelde.example",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "6616bd5a73e949e1bba98884c3909cc7645cdc14b2f8a3a0d0b19cf6337de49d",
+    "document.html": "d13d48577536e66b297fd2b8415e551d6b616aae57c8533646523667cdadd865",
+    "document.pdf": "78120676e2e6df1eaae7b8ba262a291ca47cdeddcae8fa6208ec8de169b4d0b9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4c67c3586e1f0f291890163f03913de92efc281908ba59ed1c63a7643e229647",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

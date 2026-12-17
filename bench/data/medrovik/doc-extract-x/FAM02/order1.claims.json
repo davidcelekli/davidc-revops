@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 650.800,00",
+      "value": "650800.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Prithmere Pty Ltd",
+      "value": "Prithmere Pty Ltd"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Charges shall accrue from day to day and shall be invoiced monthly in arrear, each invoice relating to the calendar month last ended.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 August 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 July 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "arr",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer shall pay Vendor a subscription fee of EUR 224.400,00 for each Contract Year of the Term.",
+      "value": "224400.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 650.800,00",
+      "value": "715880.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Prithmere Pty Ltd",
+      "value": "Prithmere Pty Ltd Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "This Order Form takes effect on 1 August 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 July 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 36
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 657.800,00",
+      "value": "650800.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

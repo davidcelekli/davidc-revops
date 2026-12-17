@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Yves Nafa",
+    "billing_email": "ap@zuvpoint.example",
+    "company_number": "CN-29507",
+    "name": "Zuvpoint",
+    "phone": "555-0129",
+    "po_number": "PO-4752",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-401521"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PDR-PLANN-SUBSC"
+    },
+    {
+      "quantity": "54",
+      "sku": "PDR-MANAG-SHOW"
+    }
+  ],
+  "name": "Order form: Zuvpoint",
+  "signatories": [
+    {
+      "email": "yves.nafa@zuvpoint.example",
+      "name": "Yves Nafa",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.pialto@podrelle.example",
+      "name": "Sian Pialto",
+      "role": "provider",
+      "title": "Brand Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zuvpoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PODR-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Podrelle Inc.",
+    "seller_name": "Podrelle",
+    "use_case": "Reporting for Zuvpoint"
+  }
+}

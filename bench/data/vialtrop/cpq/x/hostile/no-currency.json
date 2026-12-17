@@ -1,0 +1,57 @@
+{
+ "name": "Order form: Tomhub Inc",
+ "template": "order_form",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Tomhub Inc",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40802",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Milo Greixquia",
+  "billing_email": "ap@tomhub.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tomhub Inc only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Milo Greixquia",
+   "email": "milo.greixquia@tomhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "VLT-COLD-CHAIN-SERVI"
+  },
+  {
+   "quantity": "20",
+   "sku": "VLT-INSUL-BOX-CONTR"
+  }
+ ]
+}

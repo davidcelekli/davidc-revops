@@ -4,6 +4,7 @@
 
 ## Data check
 
+
 | File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |
 |---|---|---|---|---|
 | customers | 140 | 0 | 0 | none |
@@ -18,6 +19,21 @@
 - Reasons not in the reason map, treated as unknown (weight 0.2 [pack default]): "Other" (8). To fix: give each one a group in your reason map, then score again.
 - No currency stated (no currency column, currency sign or currency given for the run): amounts are shown with $.
 - 140 won deals, at or above the 30 won deals [vendor: Clay] needed to trust the weights.
+
+## Are the ICP's fields in the data?
+
+Share of accounts (customers and prospects) with the field blank. A model can only use what is filled in.
+
+| Field | All accounts | Customers | Prospects | Created last quarter |
+|---|---|---|---|---|
+| size | 0% (0 of 340) | 0% (0 of 140) | 0% (0 of 200) | not assessed |
+| industry | 0% (0 of 340) | 0% (0 of 140) | 0% (0 of 200) | not assessed |
+| website domain | 0% (0 of 340) | 0% (0 of 140) | 0% (0 of 200) | not assessed |
+| domain measure | not assessed | not assessed | not assessed | not assessed |
+
+Accounts created last quarter: not assessed (no account created date in the files). That is the check that shows whether new accounts come in complete.
+
+Domain measure: none named: add the measure your ICP depends on (such as clients managed) as an extra attribute.
 
 ## The ICP: attributes that separate good from poor fits
 
@@ -63,11 +79,13 @@ Rules run in this order, after the lead and account routing spec in the RevOps w
 
 ## Backtest (5-fold: attributes were chosen and weighted inside each fold, so each record is scored by a model that never saw it)
 
-| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |
+| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned as not a fit |
 |---|---|---|---|---|---|
 | Tier 1 | 84 | 52% | 100% | 98% | 1% |
 | Tier 2 | 28 | 61% | 94% | 94% | 0% |
 | Tier 3 | 138 | 57% | 57% | 65% | 24% |
+
+The last column counts only accounts whose reason says they were not a fit. 32 more left or were lost over a partial fit: they count against a value in the scoring, at a lower weight, but not in this column.
 
 Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention must be at least 10 points higher in Tier 1 than in Tier 3, and beat the same model fitted on 5 shuffled copies of the outcomes; fit failures must fall by at least 5 points.
 
@@ -81,7 +99,7 @@ Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention
 
 95% Wilson intervals (n, interval; under 30 records is a small sample [pack default]):
 
-| Tier | Win rate | Retention | Lost or churned for fit |
+| Tier | Win rate | Retention | Lost or churned as not a fit |
 |---|---|---|---|
 | Tier 1 | 52% (n=84, 42%-63%) | 98% (n=44, 88%-100%) | 1% (n=84, 0%-6%) |
 | Tier 2 | 61% (n=28, 42%-76%) small sample | 94% (n=17, 73%-99%) small sample | 0% (n=28, 0%-12%) small sample |
@@ -104,7 +122,7 @@ The model is refitted without the wins of the last 90 days [pack default: a quar
 |---|---|---|---|
 | GTM share of headcount | 39% | 1.644 | job posts and professional-network headcount by department |
 | uses Stripe | 38% | 0.921 | website source code, job posts, technographic data providers |
-| company type | 51% | 0.717 | the company's own website and job posts, read by the skill (labelled inferred) |
+| company type | 51% | 0.717 | the company's own website and job posts, marked as inferred |
 | funding stage | 75% | 0.404 | public funding announcements, startup databases |
 | employees | 100% | 0.000 | company pages, professional-network headcount, firmographic data providers |
 
@@ -135,7 +153,7 @@ For each competitor, industry and employee band: a reason's share of the segment
 
 ## Recommendation candidates
 
-- **this week:** Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2). Why: they match your best customers on employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+. Measure: meetings and pipeline from Tier 1 vs other tiers over the next 60 days. Owner: sales leader. Effort: S.
-- **this quarter:** Qualify harder (or stop prospecting) where: employees = 50-199; GTM share of headcount = under 10%; funding stage = Series A **(decision for you)**. Why: these values are far more common among accounts lost or churned for fit reasons (WoE below -0.7 [pack default]). Measure: share of new pipeline in these groups; their churn rate. Owner: RevOps. Effort: S.
+- **this week:** Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2; 31 at the current 70). Why: they score highest overall; the strongest signs of a good fit are employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+ (not every Tier 1 prospect has all 3). Measure: meetings and pipeline from Tier 1 vs other tiers over the next 60 days. Owner: sales leader. Effort: S.
+- **this quarter:** Qualify harder (or stop prospecting) where: employees = 50-199; GTM share of headcount = under 10%; funding stage = Series A **(decision for you)**. Why: these values are far more common among your poorer accounts than your best customers (counted as poorer: 34 not a fit (weight 1), 32 a partial fit (weight 0.5), 21 with no usable reason (weight 0.2), 66 active but not among the best (weight 0.3)) (WoE below -0.7 [pack default]). Measure: share of new pipeline in these groups; their churn rate. Owner: RevOps. Effort: S.
 - **this quarter:** Enrich prospects with GTM share of headcount. Why: it carries a lot of the score but only 39% of prospects have it. Measure: share of prospects scored with data confidence of 0.5 or more. Owner: RevOps. Effort: M.
 - **this week:** Set tier cutoffs to Tier 1 >= 76.2 and Tier 2 >= 65.4 **(decision for you)**. Why: with the current cutoffs 39% of scored prospects are Tier 1-2; a useful list is about 15-35% [vendor: MadKudu]. Measure: Tier 1-2 share and Tier 1 meeting rate. Owner: RevOps. Effort: S.

@@ -8,6 +8,7 @@ import filecmp
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,7 +30,7 @@ FILES = ("invoices", "payments", "contracts", "usage", "deals", "chases", "finan
 ARGS = [x for f in FILES for x in (f"--{f}", os.path.join(DATA, f"{f}.csv"))] + ["--as-of", "2026-12-01"]
 OUTPUTS = ("report.md", "billing_summary.json", "findings.csv", "ar_ageing.csv", "dso.csv", "usage_billing.csv",
            "commitment_burn.csv", "contract_billing.csv", "first_invoice.csv", "bookings_billings_revenue.csv",
-           "rpo_inputs.csv")
+           "rpo_inputs.csv", "rpo.csv")
 
 
 def run(*argv):
@@ -113,6 +114,15 @@ class Sample(unittest.TestCase):
             "Billing not set up": 1, "Possible double billing": 1, "Won, not invoiced": 1, "Late first invoice": 1,
             "Reconciliation gap": 1, "Usage terms missing": 1, "Long payment terms": 1, "DSO above median": 1})
 
+    def test_the_two_unbilled_figures_say_their_dates(self):
+        part = self.report.split("## RPO inputs")[1].split("\n## ")[0]
+        self.assertIn("Counted at 2026-12-01; the next section is at 2026-11-30. A contract signed in between adds to", part)
+
+    def test_money_in_a_sentence_carries_its_currency(self):
+        """Every figure with cents in the report is money here, except a unit rate."""
+        bare = re.findall(r"(?<![$€£\d,.-])(?<![A-Z]{3} )\d[\d,]*\.\d\d(?![\d%])", self.report)
+        self.assertEqual([x for x in bare if "," in x], [])
+
     def test_every_finding_carries_definition_and_evidence(self):
         for f in self.s["findings"]:
             with self.subTest(f=f["id"]):
@@ -180,6 +190,21 @@ class Sample(unittest.TestCase):
         subprocess.run([sys.executable, "-B", GENERATOR, "--out", out], check=True, capture_output=True)
         cmp = filecmp.dircmp(DATA, out)
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
+
+
+@unittest.skipUnless(os.path.isdir(DATA), "sample data not alongside")
+class OptionalInputs(unittest.TestCase):
+    def test_the_kept_run_matches_a_fresh_one(self):
+        opt = os.path.join(SKILL, "examples", "optional")
+        with tempfile.TemporaryDirectory() as out:
+            args = list(ARGS)
+            args[args.index("--finance") + 1] = os.path.join(opt, "data", "finance.csv")
+            code, res = run(*args, "--config", os.path.join(opt, "data", "config.json"), "--out", out)
+            self.assertEqual(code, 0, res)
+            for name in ("rpo.csv", "price_changes.csv"):
+                with self.subTest(name=name):
+                    self.assertTrue(filecmp.cmp(os.path.join(opt, "report", name), os.path.join(out, name), shallow=False),
+                                    f"examples/optional/report/{name} is stale: regenerate it (see SKILL.md)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,391 @@
+{
+  "account": "Jirline",
+  "account_id": "A00008",
+  "arr": [
+    {
+      "arr": 3840000,
+      "date": "2026-05-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        3840000
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-04-22",
+      "discount": 0,
+      "distractors": [],
+      "end": null,
+      "escalator": null,
+      "evergreen": true,
+      "file": "doc-extract-x/FAM03/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 96000,
+      "net_days": 90,
+      "number": "OF-2026-0312",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 3840000,
+          "end": null,
+          "fee": 9920000,
+          "label": "Period 1",
+          "months": 31,
+          "price": 96000,
+          "qty": 40,
+          "start": "2026-05-01"
+        }
+      ],
+      "product": "Station operations agreement",
+      "quote_total": 3840000,
+      "recurring": 3840000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "co31",
+      "signers": [
+        "Ines Baziath",
+        "Vale Roupraen"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 38450
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2026-05-01",
+      "start_event": null,
+      "tcv": 3840000,
+      "tcv_stated": "no",
+      "term": null,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2028-11-30",
+      "escalator": null,
+      "evergreen": true,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-05-01",
+      "term": 31
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 320000,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-04-01",
+        "due": "2027-06-30",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-07-01",
+        "due": "2027-09-29",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-10-01",
+        "due": "2027-12-30",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-11-01",
+        "due": "2028-01-30",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2027-12-01",
+        "due": "2028-02-29",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-01-01",
+        "due": "2028-03-31",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-02-01",
+        "due": "2028-05-01",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-03-01",
+        "due": "2028-05-30",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-04-01",
+        "due": "2028-06-30",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-05-01",
+        "due": "2028-07-30",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-06-01",
+        "due": "2028-08-30",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-07-01",
+        "due": "2028-09-29",
+        "end": "2028-06-30",
+        "start": "2028-06-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-08-01",
+        "due": "2028-10-30",
+        "end": "2028-07-31",
+        "start": "2028-07-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-09-01",
+        "due": "2028-11-30",
+        "end": "2028-08-31",
+        "start": "2028-08-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-10-01",
+        "due": "2028-12-30",
+        "end": "2028-09-30",
+        "start": "2028-09-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-11-01",
+        "due": "2029-01-30",
+        "end": "2028-10-31",
+        "start": "2028-10-01"
+      },
+      {
+        "amount": 320000,
+        "date": "2028-12-01",
+        "due": "2029-03-01",
+        "end": "2028-11-30",
+        "start": "2028-11-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Mialialt GmbH",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 15",
+    "Billing and Payment": "Section 3",
+    "Claims by Third Parties": "Section 9",
+    "Fault Clearance on Equipment": "Section 14",
+    "Fees": "Section 1",
+    "If part of this does not hold up": "Section 12",
+    "If something goes wrong": "Section 10",
+    "Nature of Generated Output": "Section 16",
+    "No favours": "Section 5",
+    "People who help us": "Section 13",
+    "Ranking of the Tender Documents": "Section 11",
+    "Security of Supply": "Section 6",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Things nobody can control": "Section 8",
+    "Training Data and Privacy": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 3840000,
+      "doc": "order1",
+      "end": "2028-11-30",
+      "line": "Station operations agreement",
+      "start": "2026-05-01"
+    }
+  ],
+  "story": "evergreen"
+}

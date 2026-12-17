@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Pavdriask Ltd",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Pavdriask Ltd",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40765",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Bryn Thiama",
+  "billing_email": "ap@pavdriask.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Tavolzi",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TAVO-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pavdriask Ltd only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tavolzi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bryn Thiama",
+   "email": "bryn.thiama@pavdriask.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Deisgriv",
+   "email": "bram.deisgriv@tavolzi.example",
+   "title": "Restaurant Sales Specialist"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TVL-TILL-PLAN"
+  },
+  {
+   "quantity": "15",
+   "sku": "TVL-LEASE-TILL"
+  }
+ ]
+}

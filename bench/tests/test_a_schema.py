@@ -354,18 +354,22 @@ class OutputsCatalogue(unittest.TestCase):
 class Roster(unittest.TestCase):
     def test_roster_shape(self):
         cs = ROSTER["companies"]
-        # 26 original companies, then 24 tech companies appended (new entries go last: plan indices seed the planters)
-        self.assertEqual(len(cs), 50)
-        self.assertEqual(len({c["slug"] for c in cs}), 50)
+        # 26 original companies, 24 tech companies, then the 50 of cohort 3 (new entries go last: plan indices seed
+        # the planters)
+        self.assertEqual(len(cs), 100)
+        self.assertEqual(len({c["slug"] for c in cs}), 100)
+        self.assertEqual([c.get("cohort") for c in cs], [None] * 50 + [3] * 50)
         total = sum(c["target_opportunities"] for c in cs)
-        self.assertTrue(34000 <= total <= 42000, total)
-        self.assertEqual(ROSTER["totals"], {"companies": 50, "target_opportunities": total})
+        self.assertEqual(sum(c["target_opportunities"] for c in cs[:50]), 38000)
+        self.assertTrue(12500 <= total - 38000 <= 25000, total)
+        self.assertEqual(ROSTER["totals"], {"companies": 100, "target_opportunities": total})
         for c in cs:
             self.assertIn(c["archetype"], ARCHETYPES["archetypes"], c["slug"])
             # DESIGN says 4-6 kinds per company, but coverage needs >= 3 companies per motion and era for each of
             # 14 kinds; only four companies are ai_native (14 x 3 / 4 = about 10 each), so the cap is widened to 12.
             # The tech cohort's legacy era has three companies, so they carry up to 13 for it to stand on its own
-            self.assertTrue(4 <= len(c["messy_kinds"]) <= 13, c["slug"])
+            # cohort 3: the number follows revops_maturity, down to 3 for an optimised team
+            self.assertTrue((3 if c.get("cohort") == 3 else 4) <= len(c["messy_kinds"]) <= 13, c["slug"])
             self.assertFalse({"dmy_dates", "mdy_dates"} <= set(c["messy_kinds"]), c["slug"])
             if "mixed_currency_column" in c["messy_kinds"]:
                 self.assertGreater(len(c["currencies"]), 1, c["slug"])
@@ -377,6 +381,20 @@ class Roster(unittest.TestCase):
                 self.assertTrue(c["history_start"] <= e["date"] <= ROSTER["as_of"], e["id"])
                 self.assertTrue(e["expected_traces"], e["id"])
             self.assertEqual(len(re.findall(r"[.!?](\s|$)", c["backstory"])) in (2, 3), True, c["slug"])
+
+    def test_cohort_3_is_tagged_and_awkward_enough(self):
+        wiki = os.path.join(REPO, "skills", "revops-complete-audit", "references", "wiki")
+        new = [c for c in ROSTER["companies"] if c.get("cohort") == 3]
+        for field, folder in (("wiki_segments", "segments"), ("wiki_cases", "cases"),
+                              ("wiki_failure_modes", "failure-modes")):
+            pages = {n[:-3] for n in os.listdir(os.path.join(wiki, folder)) if n.endswith(".md")}
+            for c in new:
+                self.assertTrue(c[field] and set(c[field]) <= pages, (c["slug"], field))
+        for seg in {n[:-3] for n in os.listdir(os.path.join(wiki, "segments")) if n.endswith(".md")}:
+            self.assertGreaterEqual(sum(seg in c["wiki_segments"] for c in new), 2, seg)
+        self.assertGreaterEqual(sum("awkward" in c for c in new), 10)
+        self.assertEqual({k for c in new for k in (e["kind"] for e in c["events"])},
+                         {e["kind"] for c in ROSTER["companies"] for e in c["events"]})
 
     def test_slices_have_members(self):
         cs = ROSTER["companies"]

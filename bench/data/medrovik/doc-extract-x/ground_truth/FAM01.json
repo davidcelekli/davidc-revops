@@ -1,0 +1,332 @@
+{
+  "account": "Quastess GmbH",
+  "account_id": "A00001",
+  "arr": [
+    {
+      "arr": 194880,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-06-01"
+    }
+  ],
+  "country": "AT",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-04-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-012",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Liv Rolgrou",
+        "Wilf Voumeil"
+      ],
+      "specials": [
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2025-04-29"
+    },
+    {
+      "annuals": [
+        194880
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-20",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.html",
+      "format": "html",
+      "free_months": 2,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2025-0122",
+      "one_time": 29200,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 194880,
+          "end": "2027-05-31",
+          "fee": 389760,
+          "label": "Period 1",
+          "months": 24,
+          "price": 336,
+          "qty": 580,
+          "start": "2025-06-01"
+        }
+      ],
+      "product": "Pump fleet service contract",
+      "quote_total": 386480,
+      "recurring": 357280,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Rhea Jiasshurk",
+        "Edda Rouxlou"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1950
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 386480,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": 6,
+          "what": "cap"
+        },
+        {
+          "value": {
+            "end": "2028-05-31",
+            "months": 36
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2025-12-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Sable Peishy",
+        "Yuki Thyrnquia"
+      ],
+      "specials": [],
+      "start": "2026-01-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Bresloft",
+      "date": "2027-01-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.md",
+      "format": "md",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "prev_number": "OF-2025-9012",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Greer Soque",
+        "Calla Draengrous"
+      ],
+      "specials": [],
+      "start": "2027-02-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 6,
+      "end": "2028-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 64960,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-11-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 97440,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2026-05-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 97440,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 97440,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-05-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 97440,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-11-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 97440,
+        "date": "2027-12-01",
+        "due": "2027-12-31",
+        "end": "2028-05-31",
+        "start": "2027-12-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Bresloft",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 13",
+    "Billing and Payment": "Section 3",
+    "Checking up on us": "Section 5",
+    "Claims by Third Parties": "Section 10",
+    "Fees": "Section 1",
+    "Foreign Trade Reservation": "Section 9",
+    "Form of Conclusion": "Section 7",
+    "Security of Supply": "Section 6",
+    "Special Terms": "Section 4",
+    "Talking about each other in public": "Section 12",
+    "Term and Renewal": "Section 2",
+    "Training Data and Privacy": "Section 8",
+    "Who owns what": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 194880,
+      "doc": "order",
+      "end": "2028-05-31",
+      "line": "Pump fleet service contract",
+      "start": "2025-06-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TEND-Q004",
+      "quote_sha256": "3f2914add38cac4a39fe921ff3b74ee7d46552516f25cf84bfda0a2638c1913d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zara Poulbraen",
+          "email": "zara.poulbraen@repe.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Siaci",
+          "email": "vale.siaci@tenderlox.example"
+        }
+      ],
+      "document_sha256": "11495ceb40357205cba579eaf165914463cdb74645fa7c5a91c2816490dd67fa",
+      "manifest_sha256": "c518619586e1e8fac8ce32fac2ee9cb0df0441638ccb79e1c888c62cf118be9b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1859bd328ec205b396b54fde4bf068aeb90d205fa9e9ca9afb3af20c60aebc08"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zara Poulbraen",
+      "email": "zara.poulbraen@repe.example",
+      "signature_text": "Zara Poulbraen",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "11495ceb40357205cba579eaf165914463cdb74645fa7c5a91c2816490dd67fa",
+      "manifest_sha256": "c518619586e1e8fac8ce32fac2ee9cb0df0441638ccb79e1c888c62cf118be9b",
+      "prev_hash": "1859bd328ec205b396b54fde4bf068aeb90d205fa9e9ca9afb3af20c60aebc08",
+      "hash": "7f75cc667edcb64bbb7bfa71957d55c3556fb02fde1a8fc5916a106d3d852b04"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Siaci",
+      "email": "vale.siaci@tenderlox.example",
+      "signature_text": "Vale Siaci",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "11495ceb40357205cba579eaf165914463cdb74645fa7c5a91c2816490dd67fa",
+      "manifest_sha256": "c518619586e1e8fac8ce32fac2ee9cb0df0441638ccb79e1c888c62cf118be9b",
+      "prev_hash": "7f75cc667edcb64bbb7bfa71957d55c3556fb02fde1a8fc5916a106d3d852b04",
+      "hash": "9f0f8d25e44f0c4f1acd61e7a475e333ab2025e95de6173abb9148b732e32563"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "11495ceb40357205cba579eaf165914463cdb74645fa7c5a91c2816490dd67fa",
+      "manifest_sha256": "c518619586e1e8fac8ce32fac2ee9cb0df0441638ccb79e1c888c62cf118be9b",
+      "prev_hash": "9f0f8d25e44f0c4f1acd61e7a475e333ab2025e95de6173abb9148b732e32563",
+      "hash": "5112b430358c1faaa0c4d7bcdccecca22a39c0450142f8b07a43a62f95a2e727"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "156d2dd306c81fd68a6d54ca1b4b4cf66435b635b90ce31bfef3eb14cf038cb4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "11495ceb40357205cba579eaf165914463cdb74645fa7c5a91c2816490dd67fa",
+      "manifest_sha256": "c518619586e1e8fac8ce32fac2ee9cb0df0441638ccb79e1c888c62cf118be9b",
+      "prev_hash": "5112b430358c1faaa0c4d7bcdccecca22a39c0450142f8b07a43a62f95a2e727",
+      "hash": "8c0ea59ab0dc9afa5f341307ebcc3a5db772a5876e36d79504b7a9d447e02a3e"
+    }
+  ]
+}

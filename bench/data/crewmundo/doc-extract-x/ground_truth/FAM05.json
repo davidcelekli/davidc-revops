@@ -1,0 +1,284 @@
+{
+  "account": "Gruxcraft Ltd",
+  "account_id": "A00025",
+  "arr": [
+    {
+      "arr": 13680,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        13680
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-15",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2025-0519",
+      "one_time": 3400,
+      "one_time_name": "Implementation Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 13680,
+          "end": "2027-01-31",
+          "fee": 27360,
+          "label": "Period 1",
+          "months": 24,
+          "price": 684,
+          "qty": 20,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Managed crew agreement",
+      "quote_total": 29529,
+      "recurring": 27360,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Noor Dancyn",
+        "Yuki Fathgyr"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 750,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 30760,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-03-22",
+      "distractors": [],
+      "end": "2025-12-31",
+      "fee": 30000,
+      "file": "doc-extract-x/FAM05/sow.pdf",
+      "format": "pdf",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 12000,
+          "due": "2025-04-30",
+          "name": "Signature of this order",
+          "pct": 40
+        },
+        {
+          "amount": 12000,
+          "due": "2025-09-30",
+          "name": "Delivery",
+          "pct": 40
+        },
+        {
+          "amount": 6000,
+          "due": "2025-12-31",
+          "name": "Final acceptance",
+          "pct": 20
+        }
+      ],
+      "net_days": 45,
+      "number": "SOW-2025-509",
+      "one_time": 30000,
+      "pages": 5,
+      "periods": [],
+      "product": "Managed crew agreement",
+      "quote_total": 30900,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Vero Rurza",
+        "Pia Quesbae"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1550,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "split": null,
+      "start": "2025-04-01",
+      "tcv": 30000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 6840,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 6840,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 6840,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 6840,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Kyvale",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 8",
+    "Billing and Payment": "Section 4",
+    "Declarations and Contact Persons": "Section 10",
+    "Disruption of Deliveries": "Section 7",
+    "Extent of Liability": "Section 9",
+    "Fees": "Section 2",
+    "Signing": "Section 6",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "What carries on afterwards": "Section 12",
+    "What you can expect from us": "Section 13",
+    "When you need help": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 13680,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Managed crew agreement",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "sow"
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "13 Example Road",
+    "billing_contact": "Moss Peirkrusk",
+    "billing_email": "ap@zeimere.example",
+    "company_number": "CN-62732",
+    "name": "Zeimere",
+    "phone": "555-0181",
+    "po_number": "PO-9643",
+    "registered_address": "35 Example Road",
+    "tax_id": "EX-TAX-185932"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+      "quantity": "14",
+      "sku": "HLP-CONNE-INBOX"
+    }
+  ],
+  "name": "Order form: Zeimere",
+  "signatories": [
+    {
+      "email": "moss.peirkrusk@zeimere.example",
+      "name": "Moss Peirkrusk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.jypia@helpdrona.example",
+      "name": "Keld Jypia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zeimere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HELP-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Helpdrona Inc.",
+    "seller_name": "Helpdrona",
+    "use_case": "Operations for Zeimere"
+  }
+}

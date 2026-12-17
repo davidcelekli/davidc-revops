@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "50 Example Road",
+    "billing_contact": "Keld Giazoult",
+    "billing_email": "ap@logrove.example",
+    "company_number": "CN-97309",
+    "name": "Logrove SA",
+    "phone": "555-0183",
+    "po_number": "PO-8966",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-853167"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "22",
+      "sku": "BTN-STAND-SLAB"
+    }
+  ],
+  "name": "Order form: Logrove SA",
+  "signatories": [
+    {
+      "email": "keld.giazoult@logrove.example",
+      "name": "Keld Giazoult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.rymeir@betonrix.example",
+      "name": "Keld Rymeir",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Logrove SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Reporting for Logrove SA"
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Neisklyn LLC",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Neisklyn LLC",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40395",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Kaia Faefaeth",
+  "billing_email": "ap@neisklyn.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Haulbrix",
+  "seller_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "order_number": "X-HAUL-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Neisklyn LLC only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Haulbrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kaia Faefaeth",
+   "email": "kaia.faefaeth@neisklyn.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Grenelt",
+   "email": "xan.grenelt@haulbrix.example",
+   "title": "Route Sales Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+     "quantity": "132",
+     "discount_percent": "3.35",
+     "sku": "HLB-PALLE-SLOT"
+    },
+    {
+     "quantity": "1",
+     "sku": "HLB-LOST-CRATE-COVER"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

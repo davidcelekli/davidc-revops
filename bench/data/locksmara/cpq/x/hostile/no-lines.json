@@ -1,0 +1,48 @@
+{
+ "name": "Order form: Kivline AB",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Kivline AB",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40802",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Rook Veigrei",
+  "billing_email": "ap@kivline.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Locksmara",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-LOCK-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kivline AB only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Locksmara",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rook Veigrei",
+   "email": "rook.veigrei@kivline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Tamsin Drissym",
+   "email": "tamsin.drissym@locksmara.example",
+   "title": "Property Account Executive"
+  }
+ ]
+}

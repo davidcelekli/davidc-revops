@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quundmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Grudreis",
+      "email": "ulla.grudreis@quundmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Culsern",
+      "email": "dov.culsern@civarno.example",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ff4bc529fb5609f5c3ac7bafcc2b4c78162820c64b69c98d0bf91692da201a58",
+    "document.html": "949cf936b960c0cf71457a17c38deab54d923923f9306dd4bf06b650956dbb27",
+    "document.pdf": "95e61198e1a8e411ba2ce00370ce57a1dd83a6d62cdf49b92c181b06fe88b066"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7940fd17cd568bcd8b0e4d32f5f9d15e9c9118b0de5c484321a3f149a81c162f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

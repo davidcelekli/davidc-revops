@@ -1,0 +1,54 @@
+{
+ "name": "Order form: Juxquialt Ltd",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Juxquialt Ltd",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40802",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Wren Tryda",
+  "billing_email": "ap@juxquialt.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Trialvane",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TRIA-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Juxquialt Ltd only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Trialvane",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wren Tryda",
+   "email": "wren.tryda@juxquialt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Pell Drianstyss",
+   "email": "pell.drianstyss@trialvane.example",
+   "title": "Account Director"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "TRL-NURSE-VISIT",
+   "quantity": "1,2,0,0,0"
+  }
+ ]
+}

@@ -105,6 +105,25 @@ class Currency(TerritoriesBase):
         self.assertNotIn("notes", spec)
 
 
+@unittest.skipUnless(have("territories"), "examples/territories missing")
+class Leaders(TerritoriesBase):
+    def test_a_leader_the_run_left_out_is_not_drawn(self):
+        src = os.path.join(EXAMPLES, FOLDERS["territories"])
+        name = self.drawn_reps(self.build(src)[0])[0]
+
+        def edit(applied):
+            def f(s):
+                s["balance"].update(left_out=[{"rep": name, "role": "CEO", "reason": "role CEO, no quota"}], left_out_applied=applied)
+            return f
+        shutil.rmtree(os.path.join(self.dir, "territories"))
+        spec, _ = self.build(self.copy(src, edit(True)))
+        self.assertNotIn(name, self.drawn_reps(spec))
+        self.assertIn(f"{name} is left out: accounts but no quota", self.chart(spec)["note"])
+        shutil.rmtree(os.path.join(self.dir, "territories"))
+        shutil.rmtree(os.path.join(self.dir, "src"))
+        self.assertIn(name, self.drawn_reps(self.build(self.copy(src, edit(False)))[0]))     # counted as a rep: drawn
+
+
 def with_gap(s):
     """The example's capacity set to a plain gap (the territories example itself may be covered)."""
     s["capacity"].update(status="gap", gap=570350.0, quota_shortfall=False, max_plausible_hires=66,
@@ -118,6 +137,16 @@ class CapacityTile(TerritoriesBase):
     def test_plain_gap_still_shows_the_hire_count(self):
         spec, _ = self.build(self.copy(os.path.join(EXAMPLES, FOLDERS["territories"]), with_gap))
         self.assertEqual(self.tile(spec)["detail"], "1 hire(s) close the gap")
+
+    def test_hires_that_would_remake_the_team_read_as_the_gap(self):
+        def edit(s):
+            with_gap(s)
+            s["capacity"]["hires"][0].update(hires_needed=27, shows_gap_only=True)
+            s["capacity"]["reps_active"] = 20
+        spec, _ = self.build(self.copy(os.path.join(EXAMPLES, FOLDERS["territories"]), edit))
+        d = self.tile(spec)["detail"]
+        self.assertIn("27 hires for a team of 20", d)
+        self.assertIn("check the target, quotas and ramp first", d)
 
     def test_older_output_without_the_new_fields_keeps_the_hire_count(self):
         def edit(s):

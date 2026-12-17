@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Wurkwell SA",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Wurkwell SA",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40506",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Milo Bydind",
+  "billing_email": "ap@wurkwell.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Wurkwell SA only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Milo Bydind",
+   "email": "milo.bydind@wurkwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "VLT-COLD-CHAIN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "VLT-ROUTE-EMERG-LINE"
+  },
+  {
+   "quantity": "60",
+   "sku": "VLT-INSUL-BOX-CONTR"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "VLT-ROUTE-VALID"
+  }
+ ]
+}

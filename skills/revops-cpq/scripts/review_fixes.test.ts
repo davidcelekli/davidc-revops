@@ -49,7 +49,7 @@ test("(c) commas are read only as thousands grouping; anything else is refused",
     assert.equal(parseDecimal(bad), null, bad);
     assert.throws(() => decimal(bad, "x"), /not a decimal number/, bad);
   }
-  assert.throws(() => readQuote({ lines: [{ sku: "SEAT", quantity: "1,2,0,0,0" }] }), /quantity/);
+  assert.throws(() => readQuote({ term_months: 12, lines: [{ sku: "SEAT", quantity: "1,2,0,0,0" }] }), /quantity/);
 });
 
 test("P2: a total of 10^12 or more is read, as far as quantity x price can reach", () => {
@@ -57,7 +57,7 @@ test("P2: a total of 10^12 or more is read, as far as quantity x price can reach
   const total = "1999999999998";
   const priced = priceQuote(quoteOf([[{ sku: "BIG", quantity: "2", total }]]), catalogue, []);
   assert.deepEqual([priced.blockers, priced.years[0]!.lines[0]!.total], [[], "$1,999,999,999,998.00"]);
-  assert.equal(readQuote({ lines: [{ sku: "BIG", quantity: "2", total }] }).years[0]!.lines[0]!.total, total);
+  assert.equal(readQuote({ currency: "USD", term_months: 12, lines: [{ sku: "BIG", quantity: "2", total }] }).years[0]!.lines[0]!.total, total);
   const calc = cli("calc.ts", ["--unit-price", "999999999999", "--quantity", "2", "--total", total]);
   assert.deepEqual([calc.code, calc.json["net"]], [0, "$1,999,999,999,998.00"], JSON.stringify(calc.json));
   // A discount amount past 12 digits: half of 4 x 999,999,999,999 is exactly 50%.

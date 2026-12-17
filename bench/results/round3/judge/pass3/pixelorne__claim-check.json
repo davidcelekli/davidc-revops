@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first claims' recomputed values and gaps match claim_results.csv, and the verdict counts add to 15.",
+   "quote": "bookings_cur,TRUE,bookings,2026-Q4,,$10k,9566.38,433.62"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Claims and recomputed values are in $, as in the checked data; no other sign appears.",
+   "quote": "bookings_cur,TRUE,bookings,2026-Q4,,$10k,9566.38,433.62"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Verdict labels match the gap between the claimed and the recomputed value in each row.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Claims, verdicts and evidence only; the blank \"owner_id = ;\" filter is a data value, not a placeholder.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "9+1+3+2 = 15, and each verdict agrees with its own recomputation, including the 26k vs 29k footing check.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

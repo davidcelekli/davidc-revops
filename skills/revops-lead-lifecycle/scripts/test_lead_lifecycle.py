@@ -334,6 +334,39 @@ class Metrics(Tmp):
         s, f, _ = self.go(acc + [rej(2, "04")])                                # one month only
         self.assertEqual(s["acceptance"]["rejection_alarm_months"], [])
 
+    def test_an_alarm_names_the_whole_run_of_months(self):
+        def rej(i, m):
+            return ok_lead(i, mql_at=f"2026-0{m}-02 10:00", assigned_at=f"2026-0{m}-02 10:01", first_touch_at=f"2026-0{m}-02 10:20",
+                           accepted_at="", rejected_at=f"2026-0{m}-02 12:00", reject_reason="Too small", sql_at="",
+                           disposition="", disposition_at="")
+        s, f, _ = self.go([rej(1, 2), rej(2, 3), rej(3, 4), rej(4, 5)])
+        a = next(x for x in f if x["check"] == "rejection_alarm")
+        self.assertEqual(a["subject"], "2026-02 to 2026-05")
+        self.assertIn("for 4 months running:", a["evidence"])
+        self.assertEqual(s["acceptance"]["rejection_alarm_months"], ["2026-03", "2026-04", "2026-05"])   # the data keeps its meaning
+
+    def test_long_waits_are_in_business_days_of_the_days_own_length(self):
+        lead = ok_lead(1, mql_at="2026-06-01 09:00", first_touch_at="", accepted_at="2026-06-01 12:00")
+        _, f, out = self.go([lead], as_of="2026-06-15")                                  # ten working days of 8 hours
+        e = next(x["evidence"] for x in f if x["check"] == "slow_first_touch")
+        self.assertIn("10.0 business days so far", e)
+        _, f, _ = self.go([lead], as_of="2026-06-15", config={"business_hours": {"start": "08:00", "end": "18:00"}})
+        self.assertIn("9.9 business days so far", next(x["evidence"] for x in f if x["check"] == "slow_first_touch"))
+        with open(os.path.join(out, "report.md")) as fh:
+            self.assertNotIn(" d business time", fh.read())
+
+    def test_the_source_named_is_of_the_target_applied(self):
+        lead = ok_lead(1, first_touch_at="")
+        _, f, out = self.go([lead])
+        self.assertIn("2 working hours [company: GitLab]", next(x["threshold"] for x in f if x["check"] == "slow_first_touch"))
+        _, f, out = self.go([lead], config={"sla": {"mql": {"touch_business_minutes": 240}}})
+        self.assertIn("240 business minutes, from your settings", next(x["threshold"] for x in f if x["check"] == "slow_first_touch"))
+        with open(os.path.join(out, "report.md")) as fh:
+            text = fh.read()
+        self.assertIn("MQL: first touch within 240 business minutes, from your settings (published example: 2 working hours", text)
+        self.assertIn("Monday to Friday", text)
+        self.assertNotRegex(text, r"LLC-Q|\[0, 1")
+
     def test_disposition_window(self):
         leads = [ok_lead(1),
                  ok_lead(2, sql_at="", disposition="", disposition_at=""),                       # day 10 passed
@@ -360,6 +393,12 @@ class Metrics(Tmp):
         self.assertIn("personal email domain: send to review, not matched by name", s["owned_accounts"]["not_matched"])
         hit = next(x for x in f if x["check"] == "owned_account_misrouted")
         self.assertEqual(hit["severity"], "high")
+
+    def test_one_person_in_two_roles_is_expected_once(self):
+        path = write(self.d, "twice.csv", [ACCOUNTS[0], ["A1", "Acme", "acme.example", "Cat", "Cee", "yes", "Cat"]])
+        _, f, _ = self.go([ok_lead(1, email="a@acme.example")], extra=("--accounts", path))
+        hit = next(x for x in f if x["check"] == "owned_account_misrouted")
+        self.assertIn("expected Cat or Cee (", hit["evidence"])
 
     def test_expansion_at_a_customer_sent_to_the_ae_is_flagged(self):
         s, f, _ = self.go([ok_lead(1, email="b@acme.example", intent="Upsell", owner="Cat")])
@@ -442,6 +481,100 @@ class Metrics(Tmp):
         self.assertEqual(ll.ramp_fraction({"start": None}, dt.date(2026, 6, 1), c), 1.0)
 
 
+def ll_rows(leads, without):
+    """lead_rows without some columns."""
+    table = lead_rows(*leads)
+    keep = [i for i, c in enumerate(table[0]) if c not in without]
+    return [[r[i] for i in keep] for r in table]
+
+
+class StageConversion(Tmp):
+    def steps(self, leads, as_of="2026-12-01"):
+        s, _, out = self.go(leads, as_of=as_of)
+        with open(os.path.join(out, "stage_conversion.csv"), newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        return s["stage_conversion"], {(r["step"], r["source"]): r for r in rows}
+
+    def test_counts_in_the_csv_and_the_json(self):
+        js, rows = self.steps([ok_lead(1), ok_lead(2, accepted_at="", sql_at=""), ok_lead(3, sql_at="", source="Referral"),
+                               ok_lead(4, accepted_at="2026-10-20 10:00", sql_at="")])   # accepted after 90 days
+        r = rows[("MQL->SAL", "all")]
+        self.assertEqual((r["converted"], r["entered"], r["conversion_rate"], r["window_days"]), ("2", "4", "0.5", "90"))
+        r = rows[("SAL->SQL", "all")]   # lead 4 entered SAL on 20 October: its window is still open
+        self.assertEqual((r["converted"], r["entered"], r["small_sample"]), ("1", "2", "yes"))
+        self.assertEqual(rows[("SAL->SQL", "Referral")]["conversion_rate"], "0.0")
+        self.assertEqual(len(js["steps"]), len(rows))
+        self.assertEqual((js["status"], js["window_days"]), ("assessed", 90))
+        self.assertTrue(any("MAL->MQL is not assessed" in x for x in js["limits"]))
+
+    def test_a_skipped_stage_is_passed_through_at_both_ends(self):
+        skip = [ok_lead(i, accepted_at="") for i in range(3)]          # MQL straight to SQL
+        _, rows = self.steps([*skip, ok_lead(7, sql_at=""), ok_lead(8, accepted_at="", sql_at="")])
+        r = rows[("MQL->SAL", "all")], rows[("SAL->SQL", "all")]
+        self.assertEqual([(x["converted"], x["entered"]) for x in r], [("4", "5"), ("3", "4")])   # lead 8 never got past MQL
+
+    def test_a_stage_no_column_records_is_not_assessed(self):
+        leads = [{k: v for k, v in ok_lead(i).items() if k not in ("accepted_at", "sql_at", "sqo_at")} for i in range(3)]
+        keep = ll_rows(leads, ("accepted_at", "sql_at", "sqo_at"))
+        args = ["--leads", write(self.d, "leads.csv", keep), "--as-of", "2026-12-01", "--out", os.path.join(self.d, "out")]
+        self.assertEqual(run(*args)[0], 0)
+        with open(os.path.join(self.d, "out", "stage_conversion.csv"), newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertEqual([(r["step"], r["conversion_rate"], r["converted"]) for r in rows],
+                         [("MQL->SAL", "", ""), ("SAL->SQL", "", ""), ("SQL->SQO", "", "")])
+        self.assertTrue(all(r["status"].startswith("not assessed: the leads file has no") for r in rows))
+
+    def test_a_next_stage_nobody_reached_yet_is_a_real_zero(self):
+        _, rows = self.steps([ok_lead(1, sql_at=""), ok_lead(2, sql_at="")])
+        self.assertEqual(rows[("SAL->SQL", "all")]["conversion_rate"], "0.0")
+
+    def counts(self, rows, step):
+        r = rows[(step, "all")]
+        return tuple(int(r[k]) for k in ("converted", "entered", "dated_before", "not_passed_dated_before"))
+
+    def test_a_date_without_a_time_is_compared_by_day(self):
+        for kw, step in (({"accepted_at": "2026-06-03 10:00", "sql_at": "2026-06-03"}, "SAL->SQL"),
+                         ({"mql_at": "2026-06-01 09:00", "accepted_at": "2026-06-01"}, "MQL->SAL")):
+            _, rows = self.steps([ok_lead(i, **kw) for i in range(3)])
+            self.assertEqual(self.counts(rows, step), (3, 3, 0, 0))
+        _, rows = self.steps([ok_lead(1, accepted_at="2026-06-03 10:00", sql_at="2026-09-02")])    # near miss: day 91
+        self.assertEqual(self.counts(rows, "SAL->SQL"), (0, 1, 0, 0))
+
+    def test_a_stage_filled_in_late_has_passed_and_one_from_another_cycle_has_not(self):
+        late = [ok_lead(i, accepted_at="2026-06-05 10:00", sql_at="2026-06-03 10:00") for i in range(2)]
+        old = ok_lead(5, accepted_at="2026-06-05 10:00", sql_at="2026-01-03 10:00")
+        self.assertEqual(self.counts(self.steps(late + [old, ok_lead(6)])[1], "SAL->SQL"), (3, 4, 2, 1))
+        with open(self.report(), encoding="utf-8") as fh:
+            self.assertIn("SAL->SQL: 2 lead(s) have the later stage dated before the earlier one", fh.read())
+        # accepted before it became an MQL: the acceptance is from the last cycle, not a conversion of this one
+        _, rows = self.steps([ok_lead(1, accepted_at="2026-05-20 10:00"), ok_lead(2)])
+        self.assertEqual(self.counts(rows, "MQL->SAL"), (1, 2, 0, 1))
+        self.assertEqual(rows[("MQL->SAL", "all")]["status"], "assessed")
+        # most of them: the dates don't follow the stages, so no 0%
+        _, rows = self.steps([ok_lead(i, accepted_at="2026-05-20 10:00") for i in range(4)] + [ok_lead(9)])
+        r = rows[("MQL->SAL", "all")]
+        self.assertEqual(r["conversion_rate"], "")
+        self.assertIn("not assessed: 4 of 5 leads have the later stage dated before", r["status"])
+
+    def report(self):
+        return next(os.path.join(p, f) for p, _, fs in os.walk(self.d) for f in fs if f == "report.md")
+
+    def test_the_first_accepted_meeting_counts_in_any_row_order(self):
+        meet = [["M1", "L1", "Ann", "Cat", "2026-06-10 10:00", "Held", "2026-06-12 12:00"],
+                ["M2", "L1", "Ann", "Cat", "2026-10-19 10:00", "Held", "2026-10-20 12:00"]]
+        for rows in (meet, meet[::-1]):
+            path = write(self.d, "m.csv", [["meeting_id", "lead_id", "sdr", "ae", "held_at", "outcome", "accepted_at"]] + rows)
+            _, _, out = self.go([ok_lead(1)], ["--meetings", path], as_of="2026-12-01")
+            with open(os.path.join(out, "stage_conversion.csv"), newline="", encoding="utf-8") as fh:
+                got = [r for r in csv.DictReader(fh) if (r["step"], r["source"]) == ("SQL->SQO", "all")]
+            self.assertEqual((got[0]["converted"], got[0]["entered"]), ("1", "1"))
+
+    def test_open_windows_give_no_rate(self):
+        js, rows = self.steps([ok_lead(1)], as_of="2026-07-01")
+        self.assertFalse([r for r in rows.values() if r["conversion_rate"]])
+        self.assertIn("window to have closed", js["status"])
+
+
 class Meetings(Tmp):
     MEET = ["meeting_id", "lead_id", "sdr", "ae", "held_at", "outcome", "accepted_at", "rejected_at", "reject_reason",
             "amount", "currency", "booked_by"]
@@ -470,6 +603,23 @@ class Meetings(Tmp):
                 ["M2", "", "Ann", "Cat", "2026-06-02 10:00", "Held", "2026-06-02 12:00", "", "", "€9,000", "", "SDR"]]
         s, f, out = self.meet(rows)
         self.assertEqual(set(s["metrics"]["pipeline_per_sdr"]), {"USD", "EUR"})
+
+    def test_average_value_divides_by_that_currencys_meetings(self):
+        ok = lambda i, amt, ccy: [f"M{i}", "", "Ann", "Cat", f"2026-06-0{i} 10:00", "Held", f"2026-06-0{i} 12:00", "",  # noqa: E731
+                                  "", amt, ccy, "SDR"]
+        s, _, out = self.meet([ok(1, "30000", "USD"), ok(2, "10000", "USD"), ok(3, "8000", "CAD"), ok(4, "", "")])
+        d = s["handoffs"]["decomposition"]
+        self.assertEqual(d["avg_value"], {"USD": 20000, "CAD": 8000})   # not 40,000 / 4 and 8,000 / 4
+        self.assertEqual((d["converted"], d["converted_by_currency"], d["converted_without_amount"]),
+                         (4, {"USD": 2, "CAD": 1}, 1))
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            self.assertIn("1 x CAD 8,000; 2 x USD 20,000; 1 converted with no amount", fh.read())
+
+    def test_one_currency_with_every_amount_is_the_plain_average(self):
+        ok = [[f"M{i}", "", "Ann", "Cat", f"2026-06-0{i} 10:00", "Held", f"2026-06-0{i} 12:00", "", "", str(v), "USD", "SDR"]
+              for i, v in ((1, 30000), (2, 10000))]
+        d = self.meet(ok)[0]["handoffs"]["decomposition"]
+        self.assertEqual((d["avg_value"], d["converted_without_amount"]), ({"USD": 20000}, 0))
 
     def test_ai_agent_without_a_baseline(self):
         rows = [["M1", "", "Bot", "Cat", "2026-06-01 10:00", "Held", "2026-06-01 12:00", "", "", "1", "USD", "AI agent"],
@@ -606,6 +756,25 @@ class Edges(Tmp):
             text = fh.read()
         self.assertIn("stage values not in the stage list: Hot", text)
         self.assertIn("hand-raisers", text)
+
+
+class NegatedWords(Tmp):
+    MEET, meet = Meetings.MEET, Meetings.meet
+
+    def test_a_meeting_that_did_not_happen_is_left_out(self):
+        row = lambda i, x, rej="": [f"M{i}", "", "Ann", "Cat", f"2026-06-0{i} 10:00", x, "", rej, "", "", "", "SDR"]  # noqa: E731
+        held = ["M1", "", "Ann", "Cat", "2026-06-01 10:00", "Held", "2026-06-01 12:00", "", "", "1", "USD", "SDR"]
+        s, _, _ = self.meet([held, row(2, "Not held"), row(3, "Did not attend"), row(4, "Declined"), row(5, "Missed")])
+        self.assertEqual((s["handoffs"]["no_shows_left_out"], s["metrics"]["sdr_meeting_conversion_rate"]["text"][:4]), (4, "100%"))
+        # near miss: the rep turned the meeting down after it was held, which is a decision
+        s, _, _ = self.meet([held, row(2, "Declined", "2026-06-02 12:00"), row(3, "Attended")])
+        self.assertEqual(s["handoffs"]["no_shows_left_out"], 0)
+
+    def test_a_negated_exit_is_not_the_exit(self):
+        cfg = ll.DEFAULTS
+        self.assertEqual([ll.exit_of(x, cfg) for x in ("Converted", "Not converted", "No opportunity", "Not qualified", "Never qualified",
+                                                       "SQL", "Converted to opportunity", "Not now", "Nurture - no budget")],
+                         ["sql", None, None, "disqualified", "disqualified", "sql", "sql", "nurture", "nurture"])
 
 
 if __name__ == "__main__":

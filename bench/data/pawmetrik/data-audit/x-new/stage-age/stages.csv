@@ -1,0 +1,7 @@
+stage,order,probability,is_closed,is_won
+Explore,1,10,false,false
+Validate,2,20,false,false
+Propose,3,30,false,false
+Commit,4,40,false,false
+Closed Won,20,100,true,true
+Closed Lost,21,0,true,false

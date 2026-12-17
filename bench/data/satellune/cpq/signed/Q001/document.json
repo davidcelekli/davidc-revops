@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Styskfield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Greer Quexmyth",
+      "email": "greer.quexmyth@styskfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Tryvthei",
+      "email": "greer.tryvthei@satellune.example",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "421b142cb486ef558e0e2416e3659591bcdfbfc86a555915d8f08c01058f8943",
+    "document.html": "bea12e29e3b98e2d8aa50b80d7f0e9ccf14991e2b52b2451025697a1316d1fd3",
+    "document.pdf": "4e78c30e6440a847d8c52e10c62ee6e39f1ce004d9eecec16ae8dc558f967e6e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "10dfcc734819868c5593a4c026c044b50b5552ea435d5f79bc1bb914aa79839e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

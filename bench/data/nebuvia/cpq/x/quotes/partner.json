@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Findpoint GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Findpoint GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40765",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Zev Pouskkath",
+  "billing_email": "ap@findpoint.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Nebuvia",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NEBU-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Findpoint GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Nebuvia",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zev Pouskkath",
+   "email": "zev.pouskkath@findpoint.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Syltfiss",
+   "email": "wren.syltfiss@nebuvia.example",
+   "title": "Data Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "NBV-SINGL-STATI-LICEN"
+  },
+  {
+   "quantity": "15",
+   "sku": "NBV-SOIL-PROBE-FEED"
+  }
+ ]
+}

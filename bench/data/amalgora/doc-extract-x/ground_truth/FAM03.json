@@ -1,0 +1,471 @@
+{
+  "account": "Farridge Pty Ltd",
+  "account_id": "A00204",
+  "arr": [
+    {
+      "arr": 12960,
+      "date": "2025-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        12960
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-20",
+      "discount": 0,
+      "distractors": [],
+      "end": null,
+      "escalator": null,
+      "evergreen": true,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2025-0313",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 12960,
+          "end": null,
+          "fee": 47520,
+          "label": "Period 1",
+          "months": 44,
+          "price": 432,
+          "qty": 30,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Ledger suite plan",
+      "quote_total": 12960,
+      "recurring": 12960,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "co44",
+      "signers": [
+        "Esme Wirntoux",
+        "Orin Jougrem"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-02-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 12960,
+      "tcv_stated": "no",
+      "term": null,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2028-11-30",
+      "escalator": null,
+      "evergreen": true,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 44
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1080,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-09-01",
+        "due": "2027-10-01",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-11-01",
+        "due": "2027-12-01",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2027-12-01",
+        "due": "2027-12-31",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-01-01",
+        "due": "2028-01-31",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-02-01",
+        "due": "2028-03-02",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-03-01",
+        "due": "2028-03-31",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-04-01",
+        "due": "2028-05-01",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-05-01",
+        "due": "2028-05-31",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-06-01",
+        "due": "2028-07-01",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-07-01",
+        "due": "2028-07-31",
+        "end": "2028-06-30",
+        "start": "2028-06-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-08-01",
+        "due": "2028-08-31",
+        "end": "2028-07-31",
+        "start": "2028-07-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-09-01",
+        "due": "2028-10-01",
+        "end": "2028-08-31",
+        "start": "2028-08-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-10-01",
+        "due": "2028-10-31",
+        "end": "2028-09-30",
+        "start": "2028-09-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-11-01",
+        "due": "2028-12-01",
+        "end": "2028-10-31",
+        "start": "2028-10-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2028-12-01",
+        "due": "2028-12-31",
+        "end": "2028-11-30",
+        "start": "2028-11-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Pourfield Pty Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "If we cannot agree": "Section 8",
+    "Rights in Work Results": "Section 9",
+    "Rights of the Court of Auditors": "Section 5",
+    "Secrecy": "Section 6",
+    "Signing": "Section 7",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Use of Third Parties in Performance": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 12960,
+      "doc": "order1",
+      "end": "2028-11-30",
+      "line": "Ledger suite plan",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "evergreen"
+}

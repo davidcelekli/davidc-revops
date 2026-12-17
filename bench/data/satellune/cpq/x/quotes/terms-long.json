@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Zanvirn plc",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Zanvirn plc",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40580",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Teo Praxmund",
+  "billing_email": "ap@zanvirn.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Satellune",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SATE-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zanvirn plc only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Satellune",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Teo Praxmund",
+   "email": "teo.praxmund@zanvirn.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Esme Loskdrov",
+   "email": "esme.loskdrov@satellune.example",
+   "title": "Programme Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "STL-STATI-OPERA-AGREE"
+  },
+  {
+   "quantity": "30",
+   "sku": "STL-ANTEN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "5",
+   "sku": "STL-PASS-CRITI-SUPPO"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 60
+ }
+}

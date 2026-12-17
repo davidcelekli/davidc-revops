@@ -77,7 +77,8 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    user. Contents lines never give a value or a search hit. A section with text before its first sub-section has a
    first child "<title> (intro)" for that text. If the report has a "Tree checks" section (sections out of order,
    pages no section covers), don't trust the map there: read those pages. Pick the sections that should hold each term (fees,
-   term and renewal, payment, termination) instead of reading everything.
+   term and renewal, payment, termination) instead of reading everything: read one by its span in `tree.json`, or
+   its pages in `reading_order.md`.
 3. **Search for what the map doesn't show.**
    ```bash
    node scripts/search.ts --doc extract/ --q "notice non-renewal days"
@@ -89,7 +90,9 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    Don't loosen the query until something turns up.
 4. **Read the cited text** in `reading_order.md` (page markers `=== page N ===`). Compare it with `fields.json`:
    the extractor's values are leads, not answers. Look hard at conflicting values (an amendment may override the
-   order form), `weak` confidence, and anything the report lists as not found.
+   order form), `weak` confidence, and anything the report lists as not found. Read the sentence behind confident
+   values too: "the fee goes up once a year" is a price rise, not yearly billing. Where you and the script differ, go
+   by the original words, quote them, and tell the reader the two readings. Never read from a rewrite.
 5. **Read "Where a missing or unclear value may be"** in `report.md` (`look_here` in `fields.json`) before saying a
    date, fee, billing, payment or renewal term is "not found". The extractor reads common wording; plain-English or
    unusual wording is yours to read. When you read a value it did not, claim it with its quote like any other. If
@@ -101,10 +104,18 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    | Kind | Means | ARR |
    |---|---|---|
    | `replaces` | the earlier order ends and this takes its place (supersedes, in lieu of, "your old plan stops") | swap: old out, new in |
-   | `replaces_part` | a named piece ends or is swapped out (a line, site, seats, or a whole schedule, exhibit or price list); the rest goes on | swap only those lines |
+   | `replaces_part` | a named piece ends or is swapped out (lines, sites, seats, a whole schedule, exhibit or price list, all the prices for the prices in this paper, or a section that lists what was sold); the rest goes on | swap only those lines |
+   | `renews` | the earlier one ran, or runs, to its end and this carries on | a renewal: no swap in mid-term |
    | `runs_alongside` | both stay in force (concurrent, in addition to, "does not replace") | add |
-   | `amends` | a term changes in place (a date, price, quantity or limit) and no piece is taken out; the rest stands | change the same order |
+   | `amends` | a term changes in place (a date, price, quantity or limit), or a section gets new wording; the rest stands | change the same order |
    | precedence, entire agreement | which paper wins, or a standard clause on prior talks | none: neither ends a paid order |
+
+   **A section deleted and replaced with new text** is `amends`, unless the section lists the products, quantities or
+   prices sold: then it is `replaces_part`. Go by its name (Fees, Pricing, Products, Services Ordered, Order Details,
+   Quantities, Subscription) or by the new text (a table or lines with products, quantities or unit prices). Money in
+   passing (late interest, a liability cap, a cap on increases, payment terms, invoicing) is wording: `amends`. If the
+   paper gives only a number ("Section 6"), open the earlier paper and read that section. If you can't, say `amends`,
+   and say that nobody has seen what the section holds and that ARR depends on it.
 
    The title doesn't decide it: an "Addendum" or "Amendment" that withdraws Exhibit C and puts a new one in its place
    is `replaces_part`. For a partial replacement give both halves, each with its quote: what ends, and what stays.
@@ -119,11 +130,14 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
      upgrades, operations) and `ask` is the question to settle.
    - `unclassified`: a commercial sentence no rule recognised, or anything under a "Special Terms" heading. **Read
      every line and say what it affects.** This is the safety net for wording nobody planned for. Don't skip it.
-   - `other`: obligations that don't look commercial. Skim them.
+   - `other`: every other sentence. Skim them.
+
+   `accounting` counts each piece of body text in one place, so nothing is dropped unseen. A `change_of_party`
+   (novation) is a new customer on the same order: change the account, don't book a new deal.
 
    The rules only surface terms. They never say how revenue must be recognised: give finance the sentence, the page
-   and the question. A sentence in none of the lists is still in `reading_order.md`, so for a large deal read the
-   fees, term and special terms sections in full.
+   and the question. For a large deal, still read the fees, term and special terms sections in
+   full in `reading_order.md`.
 8. **Write claims** for every value you will report: value, page, and the quote copied exactly from
    `reading_order.md`:
    ```json
@@ -137,9 +151,13 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    Each claim passes only if the quote is on that page as whole words (whitespace, case, quote and dash styles
    ignored), is long enough to locate the value (20 characters, 4 words, or the field's label), and the value read
    from the quote by the field's type equals the claim: same amount and currency, same percent, months or days,
-   the whole "Net 45" (or a worded term like "Annual upfront" after its label). A yes claim fails if its sentence negates it. Write a notice claim with its unit
+   the whole "Net 45" (or a worded term like "Annual upfront" after its label). A yes claim fails if its sentence negates it. The whole
+   sentence on the page must also state the claimed field: a value that is negated, only asked for, tied to a condition,
+   or said of something else gets `value_found_field_not_confirmed`, which is not a pass. Read that sentence. If it has `unconfirmed`, tell the user that part is not stated. Write a notice claim with its unit
    ("3 months", "60 days"): a bare 3 passes for any unit. A fail says why and, for a quote on another
    page, where it is. Fix the claim or drop the value.
+   A pass proves the words and the value on that page. It does not prove that no other clause or paper changes them, or
+   that unusual wording means what you think.
 10. **Report only verified values** (format below). Optional: add fields with
    `node scripts/extract.ts --doc extract/ --schema my_fields.json`. This reruns extraction and rewrites
    `fields.json` and `report.md`.
@@ -158,7 +176,8 @@ node scripts/order_row.ts --doc extract/ --deal-id D-1042 --csv orders.csv \
   one year only.
 - With a quote it adds `quote_total`, `difference` and `match` (same currency and within 0.5% of
   the quote total, a pack default). Another currency is "not assessed: currency mismatch".
-  `--quote` reads the CPQ quote's TCV (`priced.totals.tcv`).
+  `--quote` reads the CPQ quote's TCV (`priced.totals.tcv`). A one-year `net_price` against a longer term is
+  "not assessed", not a mismatch: find the contract's own total, or add up its years.
 - `orders.csv` has exactly `deal_id,order_total,currency,page,source_field,confidence,flags,document`;
   each run appends a row. The deal desk reads it with `--orders`. Say "possible mismatch" until the
   user confirms which record is right, and verify the total with a claim before reporting it.
@@ -173,7 +192,9 @@ node scripts/combine.ts --original order/ --amendment amd1/ [--amendment amd2/] 
 
 `family_report.md` shows each field's original value and the amended one, with file, page and effective date. Dates
 are computed both ways (`end_date`, `end_date_as_amended`). The "Checks" list says when a file names another customer or
-order number. The script doesn't know whether an amendment was signed: confirm that before using its values.
+order number. An amendment that is withdrawn, replaced, marked as a draft or made out to another customer or order sets no
+amended value: the field says `not_used` and the check says why. `only_in_amendment` means the order's own wording was not read: look it up there. `party_changed` is a
+new customer. The script doesn't know whether an amendment was signed: confirm that before using its values.
 
 ## Before trusting the output
 
@@ -183,6 +204,7 @@ order number. The script doesn't know whether an amendment was signed: confirm t
 - **Start date.** `start_depends_on_event` means the term waits for a signature, go-live or acceptance. Ask for that
   date; don't use the effective date in its place.
 - **Price schedules.** `does_not_add_up` means the rows don't come to the stated total. Report both numbers.
+  `no_total_row` means there was no total to check against.
 
 - **Status and pages.** A `partial` document has pages not assessed. A term on those pages is "not assessed",
   never "not found".
@@ -284,6 +306,22 @@ For contracts with amendments, ramps or future start dates, compare versions at 
   all four misses were partial replacements. On relationships the script is only a pointer. In the last 48 excerpts it
   was wrong 3 times and silent or unsure on most unusual wording, so your own reading in step 6 is what finds them.
 
+  The script's rules have grown since that table, and each time they met new sentences they were wrong on some. In the
+  last three rounds, before any fix, 8 of 53 relationships were labelled wrong and 11 of 35 false claims passed
+  `verify.ts`. In the round after, 100 new sentences were picked for the kinds of wording the scripts had missed:
+
+  | Read by | Right | Wrong | Listed for a person | Missed with no sign |
+  |---|---|---|---|---|
+  | the scripts, before any fix for these | 51 | 17 | 22 | 10 |
+  | the scripts, on a plain-English rewrite | 62 | 18 | 13 | 7 |
+  | an agent reading the original sentence | 97 | 0 | 3 | 0 |
+
+  So read the original yourself, and don't rewrite it first: a rewrite helps the scripts find more but makes new mistakes.
+  Where your reading and the script's differ, quote the original and say so. These were single clean sentences, read
+  once, and written by the same family of model. The scripts' cases are fixed, but wording nobody has tried yet will
+  fail at some such rate. A person must check how each order stands to the earlier ones, and every claim marked as
+  proven, before money depends on it.
+
   The test papers were short (about 350 words at most) and simulated, so expect less on long or scanned paper. The
   agent was not compared with one working without the skill. Never treat "not found" in the scripts' output as "not
   there".
@@ -296,7 +334,9 @@ For contracts with amendments, ramps or future start dates, compare versions at 
   tables without aligned columns and headings without size, weight or numbering cues may be missed.
 - English labels and number words by default. Add labels in other languages with a schema.
 - `EUR 1.200` (a dot plus three digits) and `03/04/2026` have two readings; they stay weak until you check them.
-- In a quoted table row, verify cannot tell which column an amount sits in. Quote the header too, or check by eye.
+- `verify.ts` judges a sentence by word lists. A false claim in wording they do not know can still pass (see the
+  first-try numbers above), and a true one whose sentence never names its field is refused. Read the sentence behind
+  every value that matters.
 
 ## Grounded in
 

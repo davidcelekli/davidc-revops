@@ -19,12 +19,15 @@ h2{font-size:16px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid 
 p{margin:0 0 10px}
 table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12px}
 th,td{border:1px solid #c0c0cc;padding:5px 7px;vertical-align:top;text-align:left}
-td.num,th.num{text-align:right;white-space:nowrap}
-.details td.label{background:#eef0fb;font-weight:700;width:22%}
+td{overflow-wrap:break-word}
+td.num,th.num,.details td.label{white-space:nowrap}
+td.num,th.num{text-align:right}
+.details td.label{background:#eef0fb;font-weight:700}
+.details td:not(.label){width:30%}
 .pricing th{background:#4338ca;color:#fff;border-color:#4338ca}
 .pricing tbody tr:nth-child(even) td{background:#f7f8fc}
 .pricing tr.total td{border:none;background:#fff}
-.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right}
+.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right;white-space:nowrap}
 .pricing tr.net td.amount,.pricing tr.net td.label{background:#eef0fb;font-weight:700}
 .signatures td{height:30px}
 .signatures td:nth-child(odd){color:#5d6070;width:16%}
@@ -40,7 +43,6 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <main>
 <header class="letterhead"><div><div class="name">Example Software Ltd</div><div class="line">1 Sample Street, Exampleton</div></div><div class="reference">Reference: Order form Q-2027-0207-B</div></header>
 <h1>Order Form</h1>
-<p><strong>Example terms, not legal advice.</strong> Replace them with your own reviewed wording before use.</p>
 <h2>Customer and order</h2>
 <table class="details"><tbody><tr><td class="label"><strong>Customer (legal name)</strong></td><td>Meridian Freight</td><td class="label"><strong>Company number</strong></td><td>MF-778120</td></tr><tr><td class="label"><strong>Registered address</strong></td><td>400 Example Avenue, Port Sample</td><td class="label"><strong>Tax ID / VAT number</strong></td><td>EX-TAX-778120</td></tr><tr><td class="label"><strong>Primary contact</strong></td><td>Priya Natarajan</td><td class="label"><strong>Contact email</strong></td><td>priya.n@example.com</td></tr><tr><td class="label"><strong>Contact title</strong></td><td>CFO</td><td class="label"><strong>Contact phone</strong></td><td>555-0123</td></tr></tbody></table>
 <table class="details"><tbody><tr><td class="label"><strong>Billing contact</strong></td><td>Jonas Weller</td><td class="label"><strong>Billing email</strong></td><td>ap.meridian@example.com</td></tr><tr><td class="label"><strong>Billing address</strong></td><td>400 Example Avenue, Port Sample</td><td class="label"><strong>Purchase order number</strong></td><td>PO-MF-2027-001</td></tr><tr><td class="label"><strong>Order form number</strong></td><td>Q-2027-0207-B</td><td class="label"><strong>Offer valid until</strong></td><td>2027-01-15</td></tr><tr><td class="label"><strong>Currency</strong></td><td>USD</td><td class="label"></td><td></td></tr></tbody></table>
@@ -57,12 +59,14 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <table class="pricing"><thead><tr><th>SKU</th><th>Item</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Total</th></tr></thead><tbody><tr><td>PLAT-CORE</td><td>Core platform</td><td class="num">1</td><td class="num">$25,680.00</td><td class="num">15%</td><td class="num">$21,828.00</td></tr><tr><td>SUP-PREM</td><td>Premium support</td><td class="num">1</td><td class="num">$9,630.00</td><td class="num">10%</td><td class="num">$8,667.00</td></tr><tr><td>SEAT</td><td>User seat</td><td class="num">120</td><td class="num">$337.05</td><td class="num">5%</td><td class="num">$38,423.70</td></tr><tr><td>API-CALLS</td><td>API calls (1-1,000,000)</td><td class="num">1,000,000</td><td class="num">$0.00214</td><td class="num">-</td><td class="num">$2,140.00</td></tr><tr><td>API-CALLS</td><td>API calls (1,000,001-5,000,000)</td><td class="num">1,500,000</td><td class="num">$0.001605</td><td class="num">-</td><td class="num">$2,407.50</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">List price</td><td class="amount num">$80,303.50</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">Discount</td><td class="amount num">-$6,837.30</td></tr><tr class="total net"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label"><strong>Net total</strong></td><td class="amount num"><strong>$73,466.20</strong></td></tr></tbody></table>
 <p><strong>Year 3: 2029-02-01 to 2030-01-31</strong></p>
 <table class="pricing"><thead><tr><th>SKU</th><th>Item</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Total</th></tr></thead><tbody><tr><td>PLAT-CORE</td><td>Core platform</td><td class="num">1</td><td class="num">$27,477.60</td><td class="num">15%</td><td class="num">$23,355.96</td></tr><tr><td>SUP-PREM</td><td>Premium support</td><td class="num">1</td><td class="num">$10,304.10</td><td class="num">10%</td><td class="num">$9,273.69</td></tr><tr><td>SEAT</td><td>User seat</td><td class="num">120</td><td class="num">$360.6435</td><td class="num">5%</td><td class="num">$41,113.36</td></tr><tr><td>API-CALLS</td><td>API calls (1-1,000,000)</td><td class="num">1,000,000</td><td class="num">$0.00229</td><td class="num">-</td><td class="num">$2,290.00</td></tr><tr><td>API-CALLS</td><td>API calls (1,000,001-5,000,000)</td><td class="num">1,500,000</td><td class="num">$0.001717</td><td class="num">-</td><td class="num">$2,575.50</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">List price</td><td class="amount num">$85,924.42</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">Discount</td><td class="amount num">-$7,315.91</td></tr><tr class="total net"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label"><strong>Net total</strong></td><td class="amount num"><strong>$78,608.51</strong></td></tr></tbody></table>
+<h2>Contract total</h2>
+<table class="plain"><thead><tr><th>Contract year</th><th class="num">Net total</th></tr></thead><tbody><tr><td>Year 1: 2027-02-01 to 2028-01-31</td><td class="num">$68,210.00</td></tr><tr><td>Year 2: 2028-02-01 to 2029-01-31</td><td class="num">$73,466.20</td></tr><tr><td>Year 3: 2029-02-01 to 2030-01-31</td><td class="num">$78,608.51</td></tr><tr><td><strong>Total contract value</strong></td><td class="num"><strong>$220,284.71</strong></td></tr></tbody></table>
 <h2>Payment</h2>
 <table class="details"><tbody><tr><td class="label"><strong>Billing frequency</strong></td><td>Annually in advance</td><td class="label"><strong>Payment method</strong></td><td>Bank transfer</td></tr><tr><td class="label"><strong>Invoices sent to</strong></td><td>ap.meridian@example.com</td><td class="label"><strong>Pay to</strong></td><td>Example Software Ltd</td></tr><tr><td class="label"><strong>Remittance details</strong></td><td>Bank details are printed on each invoice</td><td class="label"></td><td></td></tr></tbody></table>
 <h2>Usage terms</h2>
-<p><strong>1. Year 1: API-CALLS</strong> Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.</p>
-<p><strong>2. Year 2: API-CALLS</strong> Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.</p>
-<p><strong>3. Year 3: API-CALLS</strong> Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.</p>
+<p><strong>1. Year 1: API-CALLS</strong> Use above the committed quantity of 2,500,000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.</p>
+<p><strong>2. Year 2: API-CALLS</strong> Use above the committed quantity of 2,500,000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.</p>
+<p><strong>3. Year 3: API-CALLS</strong> Use above the committed quantity of 2,500,000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.</p>
 <h2>Special terms</h2>
 <p><strong>1. Price hold for added seats</strong> Seats added during the term are priced at the seat unit price of the year they are added in.</p>
 <h2>Commercial terms</h2>
@@ -71,7 +75,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <p><strong>3. Late payment</strong> If an undisputed invoice is more than thirty days overdue, the provider may, after written notice, charge interest at the lower of one percent a month or the highest rate the law allows, and may suspend the services until it is paid. The customer raises any dispute in good faith before the due date and pays the undisputed part.</p>
 <p><strong>4. Payment details</strong> The provider&#39;s bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone.</p>
 <p><strong>5. Renewal</strong> At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any.</p>
-<p><strong>6. Additional purchases</strong> The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.</p>
+<p><strong>6. Additional purchases</strong> The customer may buy more of any listed service during the term, for the part of the term that is left, at the same rate as the unit prices above for the contract year in which it starts, by signing a further order form.</p>
 <h2>Terms of service</h2>
 <p><strong>1. Use of the services</strong> The customer may use the services during the term, for its internal business purposes and the use case above, by the permitted users and entities above.</p>
 <p><strong>2. Acceptable use</strong> The customer will not resell or sublicense the services, reverse engineer them, use them to build a competing service, or use them to break the law or the rights of others. The provider may suspend use that does, after notice where it can give it.</p>

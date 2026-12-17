@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "28 Example Road",
+    "billing_contact": "Vida Stovjaend",
+    "billing_email": "ap@roline.example",
+    "company_number": "CN-80436",
+    "name": "Roline",
+    "phone": "555-0121",
+    "po_number": "PO-3308",
+    "registered_address": "27 Example Road",
+    "tax_id": "EX-TAX-344641"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PXL-STUDI-PLAN"
+    },
+    {
+      "quantity": "25",
+      "sku": "PXL-EDITO-SEAT"
+    }
+  ],
+  "name": "Order form: Roline",
+  "signatories": [
+    {
+      "email": "vida.stovjaend@roline.example",
+      "name": "Vida Stovjaend",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.peixjy@pixelorne.example",
+      "name": "Nyla Peixjy",
+      "role": "provider",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Roline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PIXE-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Pixelorne Inc.",
+    "seller_name": "Pixelorne",
+    "use_case": "Automation for Roline"
+  }
+}

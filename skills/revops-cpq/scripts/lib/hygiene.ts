@@ -36,8 +36,18 @@ export function checkCatalogue(catalogue: Catalogue, ruleSet: RuleSet, asOf: str
     const rows = catalogue.rows.filter((one) => one.product.sku === sku).map((one) => one.row);
     add("duplicate_sku", "high", sku, `listed on rows ${rows.join(", ")}; quotes use the first row only`);
   }
-  for (const product of products.values()) {
-    if (product.active && product.list_price === null) add("no_list_price", "medium", product.sku, "active, with no list price: every quote line needs an agreed unit price");
+  // A bundle that gives a product away says its price of 0 is meant; so does the catalogue's free_item column.
+  const given = new Set(ruleSet.rules.filter((rule) => rule.active && rule.kind === "bundle" && (rule.ends_on === null || rule.ends_on >= asOf)).flatMap((rule) => (rule.config["includes"] as { sku: string }[]).map((one) => one.sku)));
+  // So does a volume tier with its own prices: the list price is then never charged.
+  const tiered = (product: Product) => ruleSet.rules.some((rule) => rule.active && rule.kind === "volume_tier" && (rule.ends_on === null || rule.ends_on >= asOf) && appliesTo(rule, product) && (rule.config["tiers"] as { unit_price?: string }[]).some((tier) => tier.unit_price !== undefined && dec(tier.unit_price) !== 0n));
+  for (const { product } of catalogue.rows) {
+    // Quotes use the first row of a duplicate, and each currency's row of a price book.
+    if (!product.active || (products.get(product.sku) !== product && !catalogue.price_books.has(product.sku))) continue;
+    const where = catalogue.price_books.has(product.sku) ? ` in ${product.currency}` : "";
+    const list = dec(product.list_price);
+    if (product.list_price === null) add("no_list_price", "medium", product.sku, `active, with no list price${where}: every quote line needs an agreed unit price`);
+    else if (list === 0n && product.free_item !== true && !given.has(product.sku) && !tiered(product)) add("zero_list_price", "medium", product.sku, `active, with a list price of 0${where}: a quote gives it away with no discount to approve; set its price, or put true in its free_item column if it is meant to be free`);
+    else if (list !== 0n && product.free_item === true) add("free_item_with_price", "medium", product.sku, `marked free_item, with a list price of ${product.list_price}${where}: quotes charge the price; clear one of the two`);
   }
   for (const { row, product } of catalogue.rows) {
     const cost = dec(product.cost);
@@ -174,6 +184,7 @@ function candidates(counts: Record<string, number>, findings: readonly Finding[]
   if (has("cost_above_list")) out.push({ when: "this week", what: "Check the cost and the list price of products that lose money at full price", why: `${count("cost_above_list", "row costs", "rows cost")} more than its list price (${subjects("cost_above_list")})`, measure: "cost_above_list findings at 0", owner: "Finance with RevOps", effort: "S", decision: true });
   if (has("no_cost")) out.push({ when: "this quarter", what: "Give every product under a margin floor its cost", why: `${count("no_cost", "product has", "products have")} no cost (${subjects("no_cost")}), so the floor is not checked on them`, measure: "no_cost findings at 0", owner: "Finance", effort: "M" });
   if (has("no_list_price")) out.push({ when: "this quarter", what: "Set a list price on every active product, or mark it inactive", why: `${count("no_list_price", "active product", "active products")} (${subjects("no_list_price")}) ${counts["no_list_price"] === 1 ? "has" : "have"} no list price, so every quote line for them is a hand-typed price no limit compares with list`, measure: "active products with no list price", owner: "RevOps and product", effort: "S" });
+  if (has("zero_list_price") || has("free_item_with_price")) out.push({ when: "this week", what: "Set the price of every active product at 0, or mark the ones that are meant to be free", why: `${(counts["zero_list_price"] ?? 0) + (counts["free_item_with_price"] ?? 0)} active product rows (${[subjects("zero_list_price"), subjects("free_item_with_price")].filter(Boolean).join(", ")}) have a price and a free_item mark that do not agree; a zero price after a launch usually means the price was never set, and no limit stops it going out free`, measure: "zero_list_price and free_item_with_price findings at 0", owner: "RevOps and product", effort: "S" });
   if (has("inactive_in_bundle")) out.push({ when: "this quarter", what: "Take inactive products out of bundles and packages, or bring them back", why: `bundles or packages hold inactive products (${subjects("inactive_in_bundle")}), so quotes built from them carry warnings or retired items`, measure: "bundles and packages holding inactive products", owner: "RevOps", effort: "S" });
   if (has("expired_rule") || has("stack_over_limit")) out.push({ when: "this quarter", what: "Retire expired rules, and align automatic discounts with the approval limit", why: [has("expired_rule") ? `${count("expired_rule", "rule has", "rules have")} ended (${subjects("expired_rule")})` : "", has("stack_over_limit") ? `automatic discounts alone exceed the limit on ${count("stack_over_limit", "product", "products")} (${subjects("stack_over_limit")}), so routine quotes queue for approval` : ""].filter(Boolean).join("; "), measure: "expired rules still listed; quotes waiting for approval on automatic discounts only", owner: "RevOps", effort: "S", decision: has("stack_over_limit") });
   return out;

@@ -1,0 +1,323 @@
+{
+  "account": "Nida",
+  "account_id": "A00214",
+  "arr": [
+    {
+      "arr": 3993600,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "IN",
+  "currency": "INR",
+  "docs": [
+    {
+      "annuals": [
+        3993600
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-03-09",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 45,
+      "number": "OF-2025-0511",
+      "one_time": 599000,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 3993600,
+          "end": "2027-03-31",
+          "fee": 7987200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 7680,
+          "qty": 520,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 8843786,
+      "recurring": 7987200,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Nyla Hussdriss",
+        "Gil Tishy"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 199750,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 5990450
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-09-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 8586200,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-05-22",
+      "distractors": [],
+      "end": "2026-02-28",
+      "fee": 3000000,
+      "file": "doc-extract-x/FAM05/sow.docx",
+      "format": "docx",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 750000,
+          "due": "2025-06-30",
+          "name": "Signature of this order",
+          "pct": 25
+        },
+        {
+          "amount": 1500000,
+          "due": "2025-11-30",
+          "name": "Delivery",
+          "pct": 50
+        },
+        {
+          "amount": 750000,
+          "due": "2026-02-28",
+          "name": "Final acceptance",
+          "pct": 25
+        }
+      ],
+      "net_days": 30,
+      "number": "SOW-2025-501",
+      "one_time": 3000000,
+      "pages": 7,
+      "periods": [],
+      "product": "Review retainer",
+      "quote_total": 3000000,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Ulla Quimquyn",
+        "Xan Cudras"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 150050,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "split": [
+        40,
+        60
+      ],
+      "start": "2025-06-01",
+      "tcv": 3000000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1996800,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-09-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1996800,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2026-03-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1996800,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-09-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1996800,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2027-03-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Miwell Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 17",
+    "Assignment": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 8",
+    "Counterparts": "Section 10",
+    "Data Protection": "Section 11",
+    "Events Beyond Control": "Section 12",
+    "Fees": "Section 1",
+    "Indemnification": "Section 13",
+    "Invalidity of Provisions": "Section 18",
+    "Non-Disclosure": "Section 9",
+    "Order of Precedence": "Section 16",
+    "Proprietary Rights": "Section 14",
+    "Records and Inspection": "Section 7",
+    "Restrictions on Use": "Section 5",
+    "Service of Notices": "Section 15",
+    "Special Terms": "Section 4",
+    "Sub-Contracting": "Section 19",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 20"
+  },
+  "segments": [
+    {
+      "annual": 3993600,
+      "doc": "order1",
+      "end": "2027-03-31",
+      "line": "Review retainer",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "sow"
+}

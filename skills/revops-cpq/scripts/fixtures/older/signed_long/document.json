@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lindqvist Tools",
+  "template": "order_form",
+  "date": "2026-10-01",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wilhelmina Brandstetter-Osei",
+      "email": "wilhelmina.brandstetter-osei@lindqvist-tools-international.example.com",
+      "title": "Senior Vice President of Worldwide Logistics, Procurement and Field Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Ravi Anand",
+      "email": "ravi@example.org",
+      "title": "CRO"
+    }
+  ],
+  "files": {
+    "document.md": "993fd9d589c20a55cab195ae1259ab3c730a4902bc903a8f9525aee2245d7100",
+    "document.html": "cb9afebea526ea06346611b71aea7f9de4387d60d2bdd6283b71c572fbe15014",
+    "document.pdf": "a25228d02c2ab3e731e82c4f32ad0915695b47373a5bd301d2f090359569538b"
+  },
+  "replaced_characters": []
+}

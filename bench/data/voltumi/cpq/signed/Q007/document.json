@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dreithline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wyn Pegae",
+      "email": "wyn.pegae@dreithline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Damjoum",
+      "email": "amos.damjoum@voltumi.example",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "662a7f684ffb4c8792302ca462907148315d50375ced787f60800c7ab49e9894",
+    "document.html": "ab423e5d04945329c26381f3077ecfe4bbe9216468b2a04318413c499fdd260f",
+    "document.pdf": "865d3ac1b17bebb3c171b99a2e9a78387fa0606b2367bff85da25dc9b22a8492"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ac02e1462a402b13c786d1e69c12ea6f2eb19df02be1dfd91b6d3be37864f1da",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

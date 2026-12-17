@@ -1,0 +1,74 @@
+{
+  "account_id": "A00005",
+  "contract_id": "K000003",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 48225875.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Findbrark GmbH"
+    },
+    "discount": {
+      "page": 1,
+      "value": 5.1
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 50817571.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 48225875.0
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 90
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-07-17"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 48225875.0
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Findbrark GmbH"
+}

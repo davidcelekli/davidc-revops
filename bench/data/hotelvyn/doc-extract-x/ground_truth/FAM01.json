@@ -1,0 +1,328 @@
+{
+  "account": "Theinwell",
+  "account_id": "A00013",
+  "arr": [
+    {
+      "arr": 6720,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-04-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-02-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-015",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Sable Peilthi",
+        "Jory Vaerndry"
+      ],
+      "specials": [
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-02-27"
+    },
+    {
+      "annuals": [
+        6720
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-26",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2025-0125",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 6720,
+          "end": "2027-03-31",
+          "fee": 13440,
+          "label": "Period 1",
+          "months": 24,
+          "price": 336,
+          "qty": 20,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "House edition",
+      "quote_total": 12902,
+      "recurring": 13440,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Dace Shyrktrou",
+        "Hale Doundgrov"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 13440,
+      "tcv_stated": "plain",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2025-10-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.txt",
+      "format": "txt",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Zev Grunshim",
+        "Elin Gybia"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2025-11-01"
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "end": "2028-03-31",
+            "months": 36
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2026-04-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Elin Greixbroult",
+        "Kaia Driathoum"
+      ],
+      "specials": [],
+      "start": "2026-05-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Guloft plc",
+      "date": "2026-11-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.docx",
+      "format": "docx",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "prev_number": "OF-2025-9015",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Zuri Quagra",
+        "Rafe Miafo"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        }
+      ],
+      "start": "2026-12-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 2,
+      "end": "2028-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 13440,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2027-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 6720,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2028-03-31",
+        "start": "2027-04-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Guloft plc",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 14",
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 12",
+    "Declarations and Contact Persons": "Section 16",
+    "Extent of Liability": "Section 15",
+    "Fees": "Section 2",
+    "If we cannot agree": "Section 13",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 11",
+    "Responsible Use of Models": "Section 6",
+    "Safeguarding Clause": "Section 17",
+    "Secrecy": "Section 9",
+    "Signing": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "What carries on afterwards": "Section 19",
+    "What you can expect from us": "Section 20",
+    "When the worst happens": "Section 8",
+    "When you need help": "Section 18"
+  },
+  "segments": [
+    {
+      "annual": 6720,
+      "doc": "order",
+      "end": "2028-03-31",
+      "line": "House edition",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "amend"
+}

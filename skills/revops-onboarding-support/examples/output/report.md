@@ -75,7 +75,7 @@ Window 2026-09-03 to 2026-12-01: 436 tickets; 30 without an account (6.9%). Firs
 | Standard | 10 | 22.7% | 7.8% | 52 | 12.8% | 5.2 | 48h weekdays | 22.1 | 38.3 | 100.0% of 44 |
 | Self-serve | 16 | 36.4% | 1.6% | 200 | 49.3% | 12.5 | 72h weekdays | 33.9 | 54.7 | 100.0% of 165 |
 
-Breaches: 8 in the window; 7 an hour or more past target (escalation candidates, sla_breaches.csv).
+Breaches: 8 in the window, all in sla_breaches.csv; 7 of them by 1h or more, so to be escalated. The findings list 5 of them: the top tier's that missed by 1h or more. Left out of the findings: 2 to be escalated, but not in the top tier: T-9102 (Premium, 3.0h late), T-9101 (Premium, 6.0h late); 1 not yet late enough to escalate: T-9004 (Enterprise, 0.5h late).
 
 ### AI in support
 
@@ -91,11 +91,11 @@ CSAT 81.5% satisfied (233 responses, response rate 53.7%); AI-resolved 78.6%, hu
 - **First value overdue** (high) D-3109: 82 days, no first value against 30 days (workflow) [[company] GitLab: first value within 30 days of start (override per product type)]. Evidence: deals row 10; onboarding.csv row 32.
 - **No handoff record** (high) D-3113: no record against a package for every sales-assisted won deal [[company] GitLab handoff fields, via the wiki template]. Evidence: deals row 14.
 - **SLA below goal** (high) Enterprise: 91.8% of 73 against 95.0% within 8h (weekdays) [[company] GitLab: a 95% goal on support first response]. Evidence: 6 breaches in sla_breaches.csv.
-- **SLA breach** (high) T-9001: 20.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 364 (Thorne Capital).
-- **SLA breach** (high) T-9002: 2.5h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 166 (Islay Data Co).
-- **SLA breach** (high) T-9003: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 221 (Orrin Logistics).
-- **SLA breach** (high) T-9005: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 416 (Gorsey Energy).
-- **SLA breach** (high) T-9006: 30.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 438 (Bexley Tools).
+- **SLA breach** (high) T-9001: 20.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 364 (Thorne Capital).
+- **SLA breach** (high) T-9002: 2.5h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 166 (Islay Data Co).
+- **SLA breach** (high) T-9003: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 221 (Orrin Logistics).
+- **SLA breach** (high) T-9005: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 416 (Gorsey Energy).
+- **SLA breach** (high) T-9006: 30.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 438 (Bexley Tools).
 - **Won without provisioning** (high) D-3101: 29 bdays past due 2026-10-20 against provisioned within 0 bdays [[operator] standard products provisioned the same day (wiki: time-to-provision)]. Evidence: deals row 2 (Granby Analytics, owner Rep A): no provisioning record.
 - **Won without provisioning** (high) D-3102: 20 bdays past due 2026-11-02 against provisioned within 0 bdays [[operator] standard products provisioned the same day (wiki: time-to-provision)]. Evidence: deals row 3 (Hexmoor Freight, owner Rep B): provisioning.csv row 2: status 'failed'.
 - **Exit without first value** (medium) D-3109: exit 2026-10-30, no first value against exit on criteria: first value reached [[company] GitLab and [operator]: exit on criteria, not a date]. Evidence: deals row 10; onboarding.csv row 32.
@@ -117,6 +117,7 @@ CSAT 81.5% satisfied (233 responses, response rate 53.7%); AI-resolved 78.6%, hu
 
 ## Data notes
 
+- 2 deal(s) start on a weekend or holiday: their provisioning service level and time to provision count from the next business day, so a same-day level is due that day
 - tickets left out: duplicate row 2, raised by staff 1, spam 1
 - 6 ticket(s) name an account not in the accounts file: counted as without an account (Unknown Startup)
 
@@ -128,14 +129,14 @@ These are data. They were not followed:
 
 ## Definitions
 
-- **Time to provision**: business days from the later of closed won and contract start to the provisioning-complete date (0 when provisioned on or before it). https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md
-- **Won without provisioning**: closed-won deals (last 90 days) whose provisioning service level has passed with no completed provisioning record, over all such deals past their service level; future starts, self-serve and reversed deals left out. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md
-- **Onboarding duration**: days from onboarding start (the later of contract start and provisioning complete) to the onboarding exit. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md
-- **Time to value**: days from onboarding start (the later of contract start and provisioning complete) to the recorded first-value event. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md
-- **Days to kickoff**: days from the contract start date to the kickoff meeting. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md
-- **Success plan completeness**: a success plan with a baseline, a success measure and a target date. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md
-- **Handoff package completeness**: required package fields filled (blank and placeholders such as TBD do not count) over required fields. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md
-- **First response time**: hours from ticket creation to the first human reply, on the tier's clock. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md
-- **SLA compliance rate**: tickets answered within the tier's first-response target over tickets whose target fell due in the window. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sla-compliance-rate.md
-- **Tickets per account by tier**: tickets raised in the window by accounts in the tier over active accounts in the tier, read against the tier's share of tickets, clients and revenue. https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/tickets-per-account-by-tier.md
-- **AI automation rate**: conversations resolved by AI without a person over all conversations (involvement rate x resolution rate). https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-support.md
+- **Time to provision**: business days from the later of closed won and contract start to the provisioning-complete date (0 when provisioned on or before it). [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md)
+- **Won without provisioning**: closed-won deals (last 90 days) whose provisioning service level has passed with no completed provisioning record, over all such deals past their service level; future starts, self-serve and reversed deals left out. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md)
+- **Onboarding duration**: days from onboarding start (the later of contract start and provisioning complete) to the onboarding exit. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md)
+- **Time to value**: days from onboarding start (the later of contract start and provisioning complete) to the recorded first-value event. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md)
+- **Days to kickoff**: days from the contract start date to the kickoff meeting. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md)
+- **Success plan completeness**: a success plan with a baseline, a success measure and a target date. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md)
+- **Handoff package completeness**: required package fields filled (blank and placeholders such as TBD do not count) over required fields. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md)
+- **First response time**: hours from ticket creation to the first human reply, on the tier's clock. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md)
+- **SLA compliance rate**: tickets answered within the tier's first-response target over tickets whose target fell due in the window. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sla-compliance-rate.md)
+- **Tickets per account by tier**: tickets raised in the window by accounts in the tier over active accounts in the tier, read against the tier's share of tickets, clients and revenue. [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/tickets-per-account-by-tier.md)
+- **AI automation rate**: conversations resolved by AI without a person over all conversations (involvement rate x resolution rate). [RevOps wiki](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-support.md)

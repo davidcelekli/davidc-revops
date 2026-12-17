@@ -69,6 +69,11 @@ class Dates(unittest.TestCase):
         self.assertTrue(tables.day_first(["05/12/2026", "25/12/2026"]))
         self.assertFalse(tables.day_first(["05/12/2026", "12/25/2026"]))
 
+    def test_one_odd_value_does_not_flip_the_column(self):
+        self.assertFalse(tables.day_first(["31/02/2026", "05/12/2026"]))          # impossible both ways: no evidence
+        self.assertTrue(tables.day_first(["25/12/2026", "26/12/2026", "12/27/2026"]))
+        self.assertFalse(tables.day_first(["25/12/2026", "12/26/2026", "12/27/2026"]))
+
 
 class Reading(unittest.TestCase):
     def write(self, text, encoding="utf-8"):

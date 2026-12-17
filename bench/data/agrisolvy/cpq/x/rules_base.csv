@@ -1,0 +1,11 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Volume price NZD,volume_tier,GRS-DRONE-LEASE,,10,true,,,"{""currency"": ""NZD"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""710""}, {""from"": ""40"", ""unit_price"": ""653.2""}, {""from"": ""150"", ""unit_price"": ""525.4""}]}"
+Volume price AUD,volume_tier,GRS-DRONE-LEASE,,10,true,,,"{""currency"": ""AUD"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""645""}, {""from"": ""40"", ""unit_price"": ""593.4""}, {""from"": ""150"", ""unit_price"": ""477.3""}]}"
+Volume price NOK,volume_tier,GRS-DRONE-LEASE,,10,true,,,"{""currency"": ""NOK"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""4600""}, {""from"": ""40"", ""unit_price"": ""4232""}, {""from"": ""150"", ""unit_price"": ""3404""}]}"
+Two-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""2"", ""min_months"": 24}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""7""}"
+Rep discount limit,discount_limit,,,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""25""}, {""approver"": ""VP Sales"", ""up_to"": ""40""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""20""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""10""}"
+Seat minimum,minimum,GRS-DRONE-LEASE,,0,true,,,"{""min_quantity"": ""5""}"
+Autumn promotion,term_discount,,platform,5,true,2025-09-01,2025-11-30,"{""discount_percent"": ""15"", ""min_months"": 12}"

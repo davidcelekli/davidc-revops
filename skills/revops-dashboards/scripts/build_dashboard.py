@@ -74,7 +74,7 @@ TYPE_SIZE["range"] = ("CHART", 6, 5, 2, 5)
 TYPE_SIZE.update(rt.TYPE_SIZE)
 
 TOP_KEYS = {"title", "subtitle", "as_of", "source", "filters", "takeaways", "widgets", "notes", "targets",
-            "fiscal_year_start_month", "sections", "alerts"}
+            "fiscal_year_start_month", "sections", "alerts", "date_order"}
 COMMON = {"type", "title", "so_what", "data", "format", "position", "note", "id", "subtitle"}
 TYPE_KEYS = {
     "line": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "control"},
@@ -217,11 +217,31 @@ def _fields_of(w):
     return out
 
 
+def _files_agree(spec, base):
+    """The day/month order the dashboard's data files agree on, or None (date_order.agreed)."""
+    names, todo = set(), [spec]
+    while todo:
+        x = todo.pop()
+        if isinstance(x, (dict, list)):
+            todo += list(x.values()) if isinstance(x, dict) else x
+        elif isinstance(x, str) and re.search(r"\.(csv|tsv|xlsx)$", x, re.I):
+            names.add(x)
+    files = {}
+    for n in sorted(names):
+        try:
+            files[n] = rt._read(base, n, {}, plain=True)["rows"]
+        except (InputError, OSError, ValueError):
+            continue                # the widget that names it reports the problem
+    return tables.dates_rule.agreed(files)
+
+
 def validate_spec(spec, base):
     """List of error messages (empty if the spec is usable). Reads every data file once."""
     errors = []
     if not isinstance(spec, dict):
         return ["the spec must be a JSON object"]
+    tables.DATE_ORDER = spec.get("date_order") if spec.get("date_order") in ("dmy", "mdy") else "auto"
+    tables.OTHER_FILES = _files_agree(spec, base)
     unknown = sorted(set(spec) - TOP_KEYS)
     if unknown:
         errors.append(f"unknown top-level key(s): {', '.join(unknown)} (allowed: {', '.join(sorted(TOP_KEYS))})")
@@ -229,6 +249,8 @@ def validate_spec(spec, base):
         errors.append("the spec needs a 'title'")
     if spec.get("as_of") not in (None, "") and tables.to_date(spec.get("as_of")) is None:
         errors.append(f"as_of '{spec.get('as_of')}' is not a date (use YYYY-MM-DD)")
+    if tables.dates_rule.problem(spec.get("date_order")):
+        errors.append(tables.dates_rule.problem(spec.get("date_order")))
     for k in ("subtitle", "source", "notes"):
         if spec.get(k) is not None and not isinstance(spec[k], str):
             errors.append(f"'{k}' must be text")
@@ -403,8 +425,7 @@ def validate_spec(spec, base):
                 if f in date_filters and f not in date_checked:
                     date_checked.add(f)
                     vals = [r.get(c) for r in tbl["rows"] if r.get(c) not in ("", None)]
-                    df = tables.day_first(vals)
-                    if vals and sum(tables.to_date(v, df) is not None for v in vals) * 10 < len(vals) * 9:
+                    if vals and sum(d is not None for d in tables.read_dates(vals)[0]) * 10 < len(vals) * 9:
                         errors.append(f"filter '{f}' is a date filter, but its column in {data} isn't dates")
     for f, hits in filter_hits.items():
         if hits == 0:
@@ -592,10 +613,10 @@ def _detect_x(values):
     vals = [v for v in values if v not in ("", None)]
     if not vals:
         return "category", {}
-    df = tables.day_first(vals)
-    dates = [tables.to_date(v, df) for v in vals]
-    if sum(d is not None for d in dates) >= 0.9 * len(vals) and not all(re.fullmatch(r"\d{4}", str(v)) for v in vals):
-        return "time", {"day_first": df}
+    dates, check = tables.read_dates(vals)
+    share = 0.9 if not check["withhold"] else 1 - tables.dates_rule.WITHHOLD_SHARE     # dates nobody can order: hold back sooner
+    if sum(d is not None for d in dates) >= share * len(vals) and not all(re.fullmatch(r"\d{4}", str(v)) for v in vals):
+        return "time", {}
     return "category", {}
 
 
@@ -631,8 +652,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
     for f, c in fcols:
         key = "f:" + f["column"]
         if f.get("type") == "date":
-            df = tables.day_first([r.get(c) for r in raw])
-            vals = [tables.to_date(r.get(c), df) for r in raw]
+            vals = tables.read_dates([r.get(c) for r in raw])[0]
             vals = [v.isoformat() if v else None for v in vals]
         else:
             vals = [r.get(c) if r.get(c) not in ("",) else "(blank)" for r in raw]
@@ -658,6 +678,9 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
     if t in CHART_XY or t == "waterfall":
         xcol = col["x"]
         xtype, xinfo = _detect_x([r.get(xcol) for r in raw])
+        xdates, dates = tables.read_dates([r.get(xcol) for r in raw], w["data"], xcol)
+        if dates["note"] and t not in ("hbar", "column", "stacked_column", "grouped_bar", "waterfall"):
+            model["notes"].append(tables.plain_dates(dates["note"]) + (" The axis shows the labels as written." if xtype != "time" else ""))
         if t in ("hbar", "column", "stacked_column", "grouped_bar", "waterfall") and xtype == "time":
             xtype = "category"  # bars over dates read as categories; keep the label as written
             xinfo = {}
@@ -689,7 +712,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
         for j, r in enumerate(raw):
             xv = raw[j].get(xcol, "")
             if xtype == "time":
-                d = tables.to_date(xv, xinfo["day_first"])
+                d = xdates[j]
                 xv = d.isoformat() if d else None
             rows[j]["x"] = xv
         long = []
@@ -1360,6 +1383,17 @@ def widget_html(w, row0, level):
     return "\n".join(h)
 
 
+BADGES = (   # the bracketed word beside a target, explained once on the page when it is used
+    ("your targets", "comes from your own target figures"), ("your policy", "comes from the policy you gave"),
+    ("your history", "comes from your own past results"), ("your plan", "comes from your plan"),
+    ("pack default", "is a starting value this page uses because you gave none: replace it with your own"))
+
+
+def badge_note(body):
+    used = [f"[{name}] {what}" for name, what in BADGES if f"[{name}]" in body]
+    return f'<p class="page-note">What the brackets mean: {esc("; ".join(used))}.</p>' if used else ""
+
+
 def render_html(page, theme):
     css = theme_css(theme) + read_asset(CSS_FILE)
     js = read_asset(JS_FILE)
@@ -1393,6 +1427,7 @@ def render_html(page, theme):
     h.append('<form class="filters" hidden aria-label="Filters" onsubmit="return false"></form>')
     h.append('<p class="filter-status" hidden role="status" aria-live="polite"></p>')
     h.append('<main id="grid">')
+    below = len(h)         # the badges are explained under the tiles that carry them
     by_id = {w["id"]: w for w in widgets}
     if page.get("sections"):
         kpis = [w for w in widgets if w["type"] == "kpi"]
@@ -1400,6 +1435,7 @@ def render_html(page, theme):
             h.append('<div class="grid kpi-row">')
             h += [widget_html(w, kpis[0]["pos"]["row"], "h2") for w in kpis]
             h.append("</div>")
+            below = len(h)
         for sec in page["sections"]:
             ws = sorted((by_id[x] for x in sec["widgets"]), key=lambda w: (w["pos"]["row"], w["pos"]["col"]))
             row0 = min(w["pos"]["row"] for w in ws)
@@ -1421,7 +1457,8 @@ def render_html(page, theme):
         h += [widget_html(w, 0, "h2") for w in widgets]
         h.append("</div>")
     h.append("</main>")
-    h.append('<footer class="foot"><p>Built with the revops-dashboards skill. Charts drawn with d3 v7.9.0 (ISC licence); '
+    h.insert(below, badge_note("".join(h)))
+    h.append('<footer class="foot"><p>Charts drawn with d3 v7.9.0 (ISC licence); '
              'grid after Redash (BSD-2-Clause).</p><noscript><p>JavaScript is off, so this page shows the tables '
              'and takeaways without charts or filters.</p></noscript></footer>')
     h.append('<div class="tip" role="tooltip" hidden></div>')

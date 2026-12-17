@@ -1,0 +1,59 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "71 Example Road",
+    "billing_contact": "Fia Shaerkcon",
+    "billing_email": "ap@brourmark.example",
+    "company_number": "CN-17626",
+    "name": "Brourmark plc",
+    "phone": "555-0183",
+    "po_number": "PO-7025",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-351761"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "41",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Brourmark plc",
+  "signatories": [
+    {
+      "email": "fia.shaerkcon@brourmark.example",
+      "name": "Fia Shaerkcon",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.thaedem@otavelle.example",
+      "name": "Cass Thaedem",
+      "role": "provider",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Brourmark plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Operations for Brourmark plc"
+  }
+}

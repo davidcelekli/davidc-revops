@@ -4,7 +4,7 @@
  * check that the rows add up to a stated total. Pure.
  */
 import type { DocumentJson, Line, Page } from "./model.ts";
-import { findMoney, numericTokens } from "./values.ts";
+import { findMoney, findPercent, numericTokens } from "./values.ts";
 
 export interface ScheduleRow {
   page: number;
@@ -19,6 +19,8 @@ export interface ScheduleRow {
   unit_price_unit?: string;
   amount?: string;
   currency?: string;
+  /** A rate in percent ("8.5%" commission in a band). */
+  rate_percent?: string;
 }
 
 export interface PriceSchedule {
@@ -28,6 +30,8 @@ export interface PriceSchedule {
   rows: ScheduleRow[];
   /** The amount of the table's own total row, when it has one. */
   stated_total?: { amount: string; currency: string; page: number };
+  /** The total row as written, when there is one. `flags` says so when there is none. */
+  total_row?: string;
   /** The rows' amounts added up and set beside the stated total; missing when a row has no amount or the currencies differ. */
   check?: { sum: string; currency: string; stated: string; stated_in: string; matches: boolean };
   flags?: string[];
@@ -35,12 +39,18 @@ export interface PriceSchedule {
 
 const PERIOD_HEADER = /\b(?:period|year|term|phase|months?|dates?)\b/i;
 const PERIOD_CELL = /^(?:(?:contract |subscription )?(?:year|yr|period|phase|term)\s*#?\s*(?:\d{1,2}|one|two|three|four|five|six|seven)\b|y\d{1,2}$|months?\s*\d{1,3}|(?:first|second|third|fourth|fifth)\s+(?:contract )?(?:year|period)|fy\s?\d{2,4}|\d{1,2}(?:st|nd|rd|th)\s+(?:contract )?year|.*\b\d{4}\b.*(?:\bto\b|[-–—]|\bthrough\b).*\b\d{4}\b)/i;
-const TIER_CELL = /^(?:[Oo]\s*(?:to|[-\u2013\u2014])\s*[\d.,]+|(?:from\s+)?[\d.,]+\s*(?:k|m|mn|bn|thousand|million|billion)?\s*(?:to|[-–—])\s*[\d.,]+|(?:over|above|more than|up to|first|next|greater than|below|under|less than)\s+[\d.,]+|[\d.,]+\s*(?:k|m|mn|bn|thousand|million|billion)?\s*(?:\+|and (?:above|over|up)|or more))/i;
+/** A cell that names one period of several: "Year 2", "1 May 2027 to 30 April 2028". */
+export const isPeriodCell = (text: string): boolean => PERIOD_CELL.test(text.trim());
+const CUR = String.raw`(?:(?:[A-Z]{1,3})?[$\u20ac\u00a3\u00a5\u20a9\u20b9]\s?|[A-Z]{3}\s?)?`;
+const NUM = String.raw`[\d.,'\u2019]+`;
+const MAG = String.raw`(?:\s*(?:k|m|mn|bn|thousand|million|billion))?`;
+/** A band of use or of sales: "0 to 50 million", "Over $50,000 up to $200,000", "10,000+". */
+const TIER_CELL = new RegExp(String.raw`^(?:(?:from\s+)?${CUR}${NUM}${MAG}\s*(?:to|[-\u2013\u2014])\s*${CUR}${NUM}|(?:over|above|more than|up to|first|next|greater than|below|under|less than|from|at least|the first|the next)\s+${CUR}${NUM}|${CUR}${NUM}${MAG}\s*(?:\+|and (?:above|over|up|more)|or more))`, "i");
 const UNIT_HEADER = /\b(?:unit|rate|per|each|list)\b|\/\s*(?:user|seat|month|unit)|\bprice\b(?!.*\b(?:annual|total|extended)\b)/i;
 const AMOUNT_HEADER = /\b(?:annual|yearly|total|net|extended|subtotal|amount|fees?|charges?|cost|price)\b/i;
 const QUANTITY_HEADER = /\b(?:seats?|users?|quantity|qty|units|licen[cs]es|volume|events)\b/i;
 const ITEM_HEADER = /\b(?:service|product|item|description|subscription|module|sku)\b/i;
-const TOTAL_ROW = /^(?:grand\s+|sub-?)?total\b/i;
+const TOTAL_ROW = /^(?:grand\s+|sub-?)?totals?\b|^(?:sum|aggregate)\b/i;
 
 /** Whole tables: a part that goes on to the next page is followed there. */
 function* tablesOf(pages: readonly Page[]): Generator<{ page: Page; header: string[]; lines: { page: Page; line: Line }[] }> {
@@ -88,17 +98,26 @@ export function priceSchedules(doc: Pick<DocumentJson, "pages">, stated?: Stated
     const key = label ?? tier;
     if (key === undefined) continue;
     const money = columns.filter(({ col }) => col !== key.col && body.some(({ line }) => findMoney(cellAt(line, col)).length === 1));
-    if (money.length === 0) continue;
+    const rate = tier === undefined ? undefined : columns.find(({ col }) => col !== key.col && body.every(({ line }) => findPercent(cellAt(line, col)).length === 1));
+    if (money.length === 0 && rate === undefined) continue;
     const flags: string[] = [];
+    const totalRow = usable.find(({ line }) => (line.cells ?? []).some((c) => TOTAL_ROW.test(c.text.trim())));
     let amountCol: number | undefined;
     let unitCol = money.find(({ text }) => UNIT_HEADER.test(text))?.col;
     if (tier !== undefined) unitCol ??= money.length === 1 ? money[0]?.col : undefined;
     else {
       const amounts = money.filter(({ text, col }) => col !== unitCol && AMOUNT_HEADER.test(text));
+      // A heading this list does not know ("Commitment", "Charge for the year"): the column the table itself adds up
+      // is the amount, or else the only money column beside the price per unit.
+      const others = money.filter(({ col }) => col !== unitCol);
+      const summed = totalRow === undefined ? [] : others.filter(({ col }) => findMoney(cellAt(totalRow.line, col)).length === 1);
+      // "Machines | Price per Year" merged into one heading: a quantity and a unit price cannot be told apart there.
       if (amounts.length === 1) amountCol = amounts[0]?.col;
+      else if (summed.length === 1) amountCol = summed[0]?.col;
+      else if (amounts.length === 0 && others.length === 1) amountCol = others[0]?.col;
       else if (amounts.length > 1) flags.push(`amount_unclear: several columns hold amounts (${amounts.map((a) => a.text).join(", ")}); read the table`);
     }
-    if (amountCol === undefined && unitCol === undefined && flags.length === 0) flags.push("amount_unclear: no column heading says what the amounts are; read the table");
+    if (amountCol === undefined && unitCol === undefined && rate === undefined && flags.length === 0) flags.push("amount_unclear: no column heading says what the amounts are; read the table");
     const quantityCol = columns.find(({ text, col }) => col !== key.col && col !== amountCol && col !== unitCol && QUANTITY_HEADER.test(text))?.col;
     const itemCol = columns.find(({ text, col }) => col !== key.col && col !== amountCol && col !== unitCol && col !== quantityCol && ITEM_HEADER.test(text))?.col;
     const rows = body.map(({ page: on, line }): ScheduleRow => {
@@ -114,6 +133,8 @@ export function priceSchedules(doc: Pick<DocumentJson, "pages">, stated?: Stated
         row.unit_price_unit = header[unitCol as number] ?? "";
         if (unit[0]?.currency !== undefined) row.currency = unit[0].currency;
       }
+      const percent = rate === undefined ? [] : findPercent(cellAt(line, rate.col));
+      if (percent.length === 1 && percent[0]?.ambiguous === undefined) row.rate_percent = String(percent[0]?.value);
       const amount = read(amountCol);
       if (amount?.length === 1 && amount[0]?.ambiguous === undefined) {
         row.amount = String(amount[0]?.value);
@@ -122,6 +143,7 @@ export function priceSchedules(doc: Pick<DocumentJson, "pages">, stated?: Stated
       return row;
     });
     const schedule: PriceSchedule = { kind: label === undefined ? "usage_tiers" : "periods", page: page.n, header, rows };
+    if (totalRow !== undefined) schedule.total_row = totalRow.line.text;
     if (amountCol !== undefined) {
       const missing = rows.filter((r) => r.amount === undefined).length;
       if (missing > 0) flags.push(`rows_without_amount: ${missing} row(s) have no single clear amount`);
@@ -140,6 +162,7 @@ export function priceSchedules(doc: Pick<DocumentJson, "pages">, stated?: Stated
         if (!matches) flags.push(`does_not_add_up: the rows come to ${currency} ${fromMinor(sum)}, and ${schedule.check.stated_in} says ${currency} ${against.amount}; one-time fees or another table may explain it`);
       }
     }
+    if (totalRow === undefined && label !== undefined) flags.push(`no_total_row: the table states no total of its own; ${schedule.check === undefined ? "nothing checks the rows" : "the rows are set beside the contract's total instead"}`);
     if (flags.length > 0) schedule.flags = flags;
     out.push(schedule);
   }

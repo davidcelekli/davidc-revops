@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Mael Tamo",
+    "billing_email": "ap@cianport.example",
+    "company_number": "CN-58631",
+    "name": "Cianport",
+    "phone": "555-0109",
+    "po_number": "PO-6056",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-469150"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "CVR-COUNT-EDITI"
+    },
+    {
+      "quantity": "10",
+      "sku": "CVR-INSPE-LICEN"
+    }
+  ],
+  "name": "Order form: Cianport",
+  "signatories": [
+    {
+      "email": "mael.tamo@cianport.example",
+      "name": "Mael Tamo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.thetrei@civarno.example",
+      "name": "Nyla Thetrei",
+      "role": "provider",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Cianport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIVA-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Civarno Inc.",
+    "seller_name": "Civarno",
+    "use_case": "Compliance for Cianport"
+  }
+}

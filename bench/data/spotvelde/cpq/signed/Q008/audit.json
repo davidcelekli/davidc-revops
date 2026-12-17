@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SPOT-Q008",
+      "quote_sha256": "a927625040c4461f536bbac1d0873e84a198a5898b84f9e2d32fb75e7b8862e1",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Vimdy",
+          "email": "kit.vimdy@kuline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Nuhask",
+          "email": "sian.nuhask@spotvelde.example"
+        }
+      ],
+      "document_sha256": "9949847c5737b2f44d59a8d768563c4c48baf35c7eda78555be4135124861cd9",
+      "manifest_sha256": "88b7d8264f0cec205b948a18126eafe210d0d2c2ecd6a40671741d82484b6c16",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "11eb0fce476bf0b86002ac63551391f8048a2b53fb548cf173e8dbf5f9dc2339"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Vimdy",
+      "email": "kit.vimdy@kuline.example",
+      "signature_text": "Kit Vimdy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9949847c5737b2f44d59a8d768563c4c48baf35c7eda78555be4135124861cd9",
+      "manifest_sha256": "88b7d8264f0cec205b948a18126eafe210d0d2c2ecd6a40671741d82484b6c16",
+      "prev_hash": "11eb0fce476bf0b86002ac63551391f8048a2b53fb548cf173e8dbf5f9dc2339",
+      "hash": "ae9bcc0868a5300e647d11323989c4518bfb889b8473bb652fc103eda5699789"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Nuhask",
+      "email": "sian.nuhask@spotvelde.example",
+      "signature_text": "Sian Nuhask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9949847c5737b2f44d59a8d768563c4c48baf35c7eda78555be4135124861cd9",
+      "manifest_sha256": "88b7d8264f0cec205b948a18126eafe210d0d2c2ecd6a40671741d82484b6c16",
+      "prev_hash": "ae9bcc0868a5300e647d11323989c4518bfb889b8473bb652fc103eda5699789",
+      "hash": "d4879c7bc27c196fab312e7cf2a5a61b4f957ce698bca9af0db93c8760e89764"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9949847c5737b2f44d59a8d768563c4c48baf35c7eda78555be4135124861cd9",
+      "manifest_sha256": "88b7d8264f0cec205b948a18126eafe210d0d2c2ecd6a40671741d82484b6c16",
+      "prev_hash": "d4879c7bc27c196fab312e7cf2a5a61b4f957ce698bca9af0db93c8760e89764",
+      "hash": "34223ef67dc514605044c8668ff84dfa87dc71f79372e40d73a26ff1694f54ad"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4c41861e02ba1785898e560ea86f689e55491bc5cf660fdd32b310ab40ed1031",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9949847c5737b2f44d59a8d768563c4c48baf35c7eda78555be4135124861cd9",
+      "manifest_sha256": "88b7d8264f0cec205b948a18126eafe210d0d2c2ecd6a40671741d82484b6c16",
+      "prev_hash": "34223ef67dc514605044c8668ff84dfa87dc71f79372e40d73a26ff1694f54ad",
+      "hash": "9c05466983a065e28333381bb79444ffd54fbb232c1dc94afcf06a4a0c85955d"
+    }
+  ]
+}

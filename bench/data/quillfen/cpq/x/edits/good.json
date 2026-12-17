@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "104",
+    "billing": "recurring",
+    "currency": "GBP"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "SEAT",
+   "currency": "GBP",
+   "set": {
+    "list_price": "28.8"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price GBP",
+   "set": {
+    "config": {
+     "currency": "GBP",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "28.8"
+      },
+      {
+       "from": "20",
+       "unit_price": "25.92"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

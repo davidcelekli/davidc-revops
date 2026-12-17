@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Praestack SA",
+      "value": "Praestack SA"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: April 1, 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $43,200.00",
+      "value": "43200.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Client: Praestack SA",
+      "value": "Praestack SA Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Effective Date: April 1, 2025",
+      "value": "2025-05-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: April 8, 2025",
+      "value": "2025-04-01"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Annual Subscription Fee: EUR 105,600.00",
+      "value": "105600.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Dreloft",
+      "value": "Dreloft"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Effective Date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Annual Subscription Fee: EUR 105,600.00",
+      "value": "116160.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Client: Dreloft",
+      "value": "Dreloft Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Effective Date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Annual Subscription Fee: EUR 112,600.00",
+      "value": "105600.00"
+    }
+  ]
+}

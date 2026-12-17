@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading figures checked (forecast, coverage, risk ranking, win rates) match the summary JSON and CSVs.",
+   "quote": "rep call INR 111,904,347 vs model INR 61,354,059"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "INR precedes the amounts throughout; no other sign appears.",
+   "quote": "| rep roll-up: commit | INR 53,147,146 | 0 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Method labels describe how each figure is built.",
+   "quote": "closed won + Commit + Best case (cumulative)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "say whether it means lost or not a real deal"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The agenda says to go through 'the commit deals listed under Forecast', but Forecast lists none: its commit row counts 0 open deals.",
+   "quote": "Go through the commit deals listed under Forecast."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The one rep whose call is below closed won is flagged with both figures, matching the summary JSON.",
+   "quote": "Wren Jeiszass called INR 27,041,809 with INR 38,631,156 already won"
+  }
+ ]
+}

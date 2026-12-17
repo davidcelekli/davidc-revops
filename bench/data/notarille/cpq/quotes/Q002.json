@@ -1,0 +1,55 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "87 Example Road",
+    "billing_contact": "Una Leirkko",
+    "billing_email": "ap@ceport.example",
+    "company_number": "CN-76282",
+    "name": "Ceport plc",
+    "phone": "555-0157",
+    "po_number": "PO-3678",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-301835"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "44",
+      "sku": "NTR-SIGNA-PLAN"
+    }
+  ],
+  "name": "Order form: Ceport plc",
+  "signatories": [
+    {
+      "email": "una.leirkko@ceport.example",
+      "name": "Una Leirkko",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.leingreim@notarille.example",
+      "name": "Esme Leingreim",
+      "role": "provider",
+      "title": "Customer Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Ceport plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NOTA-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Notarille Ltd",
+    "seller_name": "Notarille",
+    "use_case": "Operations for Ceport plc"
+  }
+}

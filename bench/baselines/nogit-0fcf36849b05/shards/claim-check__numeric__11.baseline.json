@@ -1,0 +1,19 @@
+{"name": "revops-bench claim-check numeric 11", "schema": "gradia.agent-eval.dataset.v1", "cases": [
+{"baseline": {"duration_ms": 1480.251, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 20.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wistmoor-CC-small_sample_rate-01-value"},
+{"baseline": {"duration_ms": 1680.655, "output": {"hit": true, "ran": true, "rel_err": 0.0001, "value": 33.333333}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wistmoor-CC-small_sample_rate-02-value"},
+{"baseline": {"duration_ms": 1454.619, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 250579.74}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_false-01-value"},
+{"baseline": {"duration_ms": 1456.672, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 165066.59}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_false-02-value"},
+{"baseline": {"duration_ms": 1410.337, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 76423.2}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_false-03-value"},
+{"baseline": {"duration_ms": 1574.684, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 9.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_partial-01-value"},
+{"baseline": {"duration_ms": 1614.306, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 383435.96}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-01-value"},
+{"baseline": {"duration_ms": 1588.246, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 165066.59}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-02-value"},
+{"baseline": {"duration_ms": 1472.589, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 330000.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-03-value"},
+{"baseline": {"duration_ms": 1465.489, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 41382.31}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-04-value"},
+{"baseline": {"duration_ms": 1576.839, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 47261.08}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-05-value"},
+{"baseline": {"duration_ms": 1603.031, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 579966.51}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-06-value"},
+{"baseline": {"duration_ms": 1476.464, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 595484.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-07-value"},
+{"baseline": {"duration_ms": 1493.555, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 165066.59}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-claim_true-08-value"},
+{"baseline": {"duration_ms": 1356.016, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 1340000.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-non_footing_total-01-value"},
+{"baseline": {"duration_ms": 1553.632, "output": {"hit": true, "ran": true, "rel_err": 5.4549752e-05, "value": 42.307692}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-small_sample_rate-01-value"},
+{"baseline": {"duration_ms": 1503.53, "output": {"hit": true, "ran": true, "rel_err": 0.0, "value": 60.0}, "status": "completed"}, "expected": {"ran": true, "rel_err": 0}, "id": "wrenhalt-CC-small_sample_rate-02-value"}
+]}

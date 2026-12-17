@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Bashias Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Bashias Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40580",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Vida Jaestia",
+  "billing_email": "ap@bashias.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Grantolio",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-GRAN-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Bashias Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Grantolio",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vida Jaestia",
+   "email": "vida.jaestia@bashias.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Geizo",
+   "email": "dorin.geizo@grantolio.example",
+   "title": "First Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "12",
+   "sku": "GRN-GRANT-WRITE-SEAT"
+  },
+  {
+   "quantity": "25",
+   "sku": "SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

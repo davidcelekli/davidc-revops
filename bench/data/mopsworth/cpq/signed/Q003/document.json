@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gavmere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hale Praesvou",
+      "email": "hale.praesvou@gavmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Merkgourk",
+      "email": "zuri.merkgourk@mopsworth.example",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "75ad6c9c929010fd49af2e1eee576c5d4bee773747d4a0e9586172ff2ba6c7d1",
+    "document.html": "b150d1c3094dff477804a8ff5abee9a227343c75c114a4e8c8cdb623ca40e2ba",
+    "document.pdf": "ac736a5bf10136f7b47101da79a06d6dd115945bcf55d7eb459af69a1be3070e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f5637ef939170ce6488c507910609a50cfb20924e941e577ba831d9a2e7531a6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

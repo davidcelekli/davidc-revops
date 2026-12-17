@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Reiloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Shyme",
+      "email": "otto.shyme@reiloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Stuvfia",
+      "email": "ada.stuvfia@voxumi.example",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b53eb7e3e04945e27702e3fffbc7aab7e18f7c231644f9f400061efaa86d9d37",
+    "document.html": "d9b8544d210ca8c2c78fead88ad0f1e3da60f7b69d559b0717b99232c8b02641",
+    "document.pdf": "4da8b9a260e91a4456cb7a5263fe197134c037dbf65de3141e446002c25672a5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "2e2ec28a96fc514d9080a090c4e3ac6464aff92d28ae827a6bf012fd201ba79e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

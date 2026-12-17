@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Greer Drevtris",
+    "billing_email": "ap@lylaev.example",
+    "company_number": "CN-59869",
+    "name": "Lylaev",
+    "phone": "555-0174",
+    "po_number": "PO-1581",
+    "registered_address": "7 Example Road",
+    "tax_id": "EX-TAX-205073"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "NBV-REGIO-FOREC-LICEN"
+    },
+    {
+      "quantity": "20",
+      "sku": "NBV-SOIL-PROBE-FEED"
+    }
+  ],
+  "name": "Order form: Lylaev",
+  "signatories": [
+    {
+      "email": "greer.drevtris@lylaev.example",
+      "name": "Greer Drevtris",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.vunsas@nebuvia.example",
+      "name": "Fia Vunsas",
+      "role": "provider",
+      "title": "Data Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Lylaev only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NEBU-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Nebuvia Ltd",
+    "seller_name": "Nebuvia",
+    "use_case": "Compliance for Lylaev"
+  }
+}

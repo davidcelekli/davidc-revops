@@ -29,7 +29,7 @@ Checks run: 97% of the record checks that apply (opportunity: 13 of 13; account:
 | Measure | Score | Records | Failing |
 |---|---|---|---|
 | **Overall: records with no issues** | **87%** | 917 | 120 |
-| **Pipeline-weighted: open pipeline on clean deals** | **83%** | $19,501,000 open | $3,356,500 |
+| **Pipeline-weighted: open pipeline on clean deals** | **83%** | 19,501,000 open | 3,356,500 |
 | Completeness | 95% | 917 | 43 |
 | Uniqueness | 98% | 917 | 16 |
 | Validity | 99% | 917 | 10 |
@@ -38,7 +38,7 @@ Checks run: 97% of the record checks that apply (opportunity: 13 of 13; account:
 | Accuracy | not assessed | - | needs a trusted source file to compare against |
 | Usage | 89% | 36 | - |
 
-The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they show up in the overall score and the zero-amount check instead.
+The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they show up in the overall score and the zero-amount check instead. The export states no currency, so amounts are plain numbers.
 
 ## Change since last run
 
@@ -47,25 +47,25 @@ First run: no earlier audit was given to compare with, so there is nothing to co
 ### Notes on the data
 
 - 27 of 78 closed-lost deals (35%) have no real loss reason (blank or a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.
-- No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age is not used as a stand-in.
+- No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it. Stale deals here are judged on last activity, on days in stage against other open deals at that stage, and on the deal's whole age against how long won deals took to close, whichever the export allows.
 - Stage use is measured from each deal's current stage. Stage history would show stages deals skip, which current stage can't.
 
 ## Top issues
 
 | Check | Records | Issues | Open amount affected | Worst severity |
 |---|---|---|---|---|
-| Picklist values outside the list or misspelt | 7 | 8 | $650,000 | medium |
-| Duplicate accounts | 8 | 8 | $611,000 | high |
-| Stale deals | 8 | 8 | $561,500 | medium |
-| Open deals with a past close date | 8 | 8 | $481,500 | high |
-| No next step where one is required | 6 | 6 | $455,000 | high |
-| Single-threaded late-stage deals | 7 | 7 | $367,500 | high |
-| Orphan records and inactive owners | 21 | 21 | $290,500 | high |
-| Required fields left blank | 6 | 6 | $234,500 | medium |
-| Close date pushed repeatedly | 4 | 4 | $215,000 | medium |
-| Account hierarchy gaps | 4 | 4 | $207,500 | medium |
-| Likely duplicate deals | 2 | 2 | $101,000 | high |
-| Closed-lost deals with no real loss reason | 27 | 27 | $0 | medium |
+| Picklist values outside the list or misspelt | 7 | 8 | 650,000 | medium |
+| Duplicate accounts | 8 | 8 | 611,000 | high |
+| Stale deals | 8 | 8 | 561,500 | medium |
+| Open deals with a past close date | 8 | 8 | 481,500 | high |
+| No next step where one is required | 6 | 6 | 455,000 | high |
+| Single-threaded late-stage deals | 7 | 7 | 367,500 | high |
+| Orphan records and inactive owners | 21 | 21 | 290,500 | high |
+| Required fields left blank | 6 | 6 | 234,500 | medium |
+| Close date pushed repeatedly | 4 | 4 | 215,000 | medium |
+| Account hierarchy gaps | 4 | 4 | 207,500 | medium |
+| Likely duplicate deals | 2 | 2 | 101,000 | high |
+| Closed-lost deals with no real loss reason | 27 | 27 | 0 | medium |
 
 Records counts each record once, as the fix plan does. Issues counts every issue, and one record can carry more than one issue: two problems on one record, or a record ID repeated in the export.
 
@@ -79,10 +79,10 @@ Proposed for merging in `merge_proposals.csv`: 3 account groups, 3 contact group
 
 12 cells in merge_rollback.csv are masked (marked `yes` in its `masked` column); take these from your original export when you roll back: K0004: email, phone; K0031: email, phone; K0077: email, phone; K0901: email, phone; K0902: email, phone; K0903: email, phone.
 
-- A003 (review, don't merge: records disagree on status or type (customer vs prospect)): A0010 (Orbquinpoint Inc) and A0128. Same domain orbquinpoint.example and country us and matching names. Open pipeline $316,500.
-- A001: keep A0005 (Roswexgrid Ltd), merge A0121. Same domain roswexgrid.example and country us and matching names. Open pipeline $157,500.
-- A002: keep A0007 (Quinlumware Inc), merge A0123. Same name after removing legal suffixes (one record has no domain). Open pipeline $123,000.
-- A004: keep A0020 (Yardellhq Ltd), merge A0124. Same name after removing legal suffixes (one record has no domain). Open pipeline $14,000.
+- A003 (review, don't merge: records disagree on status or type (customer vs prospect)): A0010 (Orbquinpoint Inc) and A0128. Same domain orbquinpoint.example and country us and matching names. Open pipeline 316,500.
+- A001: keep A0005 (Roswexgrid Ltd), merge A0121. Same domain roswexgrid.example and country us and matching names. Open pipeline 157,500.
+- A002: keep A0007 (Quinlumware Inc), merge A0123. Same name after removing legal suffixes (one record has no domain). Open pipeline 123,000.
+- A004: keep A0020 (Yardellhq Ltd), merge A0124. Same name after removing legal suffixes (one record has no domain). Open pipeline 14,000.
 
 ## Duplicate record rate
 
@@ -113,6 +113,8 @@ Open deals in each stage with every field required at that stage filled (a place
 
 ## Stages
 
+Counts all 260 open deals, each created in the last 365 days.
+
 | Stage | Order | Probability | Open deals | Share |
 |---|---|---|---|---|
 | Discovery | 1 | 10% | 27 | 10.4% |
@@ -132,18 +134,18 @@ Ranked by open amount affected × stage weight ÷ effort (S=1, M=2, L=3). Fixes 
 
 | # | Fix | Records | Open amount | Effort | Owner | Success measure |
 |---|---|---|---|---|---|---|
-| 1 | Update the close date or close the deal, for every open deal with a past date | 8 | $481,500 | S | reps, chased by sales managers | open deals with a past close date: 8 → 0 |
-| 2 | Review the account merge proposals, largest open pipeline first, and merge in the CRM; leave the groups marked review, don't merge until checked | 8 | $611,000 | M | RevOps | duplicate accounts: 8 → 0 |
-| 3 | Managers review stale deals with each rep: re-engage, re-date or close | 8 | $561,500 | S | sales managers | stale deals: 8 → 0 |
-| 4 | Add a next step and date to every open deal from Needs Analysis | 6 | $455,000 | S | reps, chased by sales managers | no next step where one is required: 6 → 0 |
-| 5 | Reassign records owned by inactive users; link deals and contacts to their real accounts (never a catch-all account) | 21 | $290,500 | S | sales managers and RevOps | orphan records and inactive owners: 21 → under 5 |
-| 6 | Review deals pushed 3+ times in the forecast call; close or re-qualify them | 4 | $215,000 | S | sales managers | close date pushed repeatedly: 4 → 0 |
-| 7 | Bring late-stage deals to 2+ contacts, ideally including the economic buyer | 7 | $367,500 | M | reps, chased by sales managers | single-threaded late-stage deals: 7 → 0 |
-| 8 | Map variant values to the allowed list and restrict the picklists | 7 | $650,000 | M | CRM admin | picklist values outside the list or misspelt: 7 → 0 |
-| 9 | Fill the fields your stages require; then enforce them at stage entry | 6 | $234,500 | S | reps, chased by sales managers | required fields left blank: 6 → 0 |
-| 10 | Check each likely duplicate deal with its owner; close the copy and move its contacts and activity | 2 | $101,000 | S | sales managers | likely duplicate deals: 2 → 0 |
-| 11 | Fix parent links and link related accounts under one parent | 4 | $207,500 | M | RevOps | account hierarchy gaps: 4 → 0 |
-| 12 | Put an amount on every open deal from Qualification, or move it back a stage | 4 | $0 | S | reps, chased by sales managers | zero or blank amount where one is required: 4 → 0 |
+| 1 | Update the close date or close the deal, for every open deal with a past date | 8 | 481,500 | S | reps, chased by sales managers | open deals with a past close date: 8 → 0 |
+| 2 | Review the account merge proposals, largest open pipeline first, and merge in the CRM; leave the groups marked review, don't merge until checked | 8 | 611,000 | M | RevOps | duplicate accounts: 8 → 0 |
+| 3 | Managers review stale deals with each rep: re-engage, re-date or close | 8 | 561,500 | S | sales managers | stale deals: 8 → 0 |
+| 4 | Add a next step and date to every open deal from Needs Analysis | 6 | 455,000 | S | reps, chased by sales managers | no next step where one is required: 6 → 0 |
+| 5 | Reassign records owned by inactive users; link deals and contacts to their real accounts (never a catch-all account) | 21 | 290,500 | S | sales managers and RevOps | orphan records and inactive owners: 21 → under 5 |
+| 6 | Review deals pushed 3+ times in the forecast call; close or re-qualify them | 4 | 215,000 | S | sales managers | close date pushed repeatedly: 4 → 0 |
+| 7 | Bring late-stage deals to 2+ contacts, ideally including the economic buyer | 7 | 367,500 | M | reps, chased by sales managers | single-threaded late-stage deals: 7 → 0 |
+| 8 | Map variant values to the allowed list and restrict the picklists | 7 | 650,000 | M | CRM admin | picklist values outside the list or misspelt: 7 → 0 |
+| 9 | Fill the fields your stages require; then enforce them at stage entry | 6 | 234,500 | S | reps, chased by sales managers | required fields left blank: 6 → 0 |
+| 10 | Check each likely duplicate deal with its owner; close the copy and move its contacts and activity | 2 | 101,000 | S | sales managers | likely duplicate deals: 2 → 0 |
+| 11 | Fix parent links and link related accounts under one parent | 4 | 207,500 | M | RevOps | account hierarchy gaps: 4 → 0 |
+| 12 | Put an amount on every open deal from Qualification, or move it back a stage | 4 | 0 | S | reps, chased by sales managers | zero or blank amount where one is required: 4 → 0 |
 
 ## Prevention rules
 
@@ -151,15 +153,15 @@ Ranked by open amount affected × stage weight ÷ effort (S=1, M=2, L=3). Fixes 
 
 ## Recommendation candidates
 
-- **this week:** Reps update or close the 8 open deals with a past close date. Why: they carry $481,500 of open pipeline that the forecast still counts. Measure: open deals with a past close date, checked every Monday. Owner: sales managers. Effort: S.
-- **this week:** Review and apply the 3 account merge proposals, largest pipeline first; leave the 1 marked review, don't merge until checked. Why: 3 duplicate groups hold open pipeline, which splits activity and double-counts accounts. Measure: duplicate account groups: 4 → 0. Owner: RevOps. Effort: M.
+- **this week:** Reps update or close the 8 open deals with a past close date. Why: they carry 481,500 of open pipeline that the forecast still counts. Measure: open deals with a past close date, checked every Monday. Owner: sales managers. Effort: S.
+- **this week:** Review and apply the 3 account merge proposals, largest pipeline first; leave the 1 marked review, don't merge until checked. Why: 4 duplicate groups hold open pipeline (3 to merge, 1 marked review), which splits activity and double-counts accounts. Measure: duplicate account groups: 4 → 0. Owner: RevOps. Effort: M.
 - **this week:** Reassign the 15 records owned by inactive users. Why: nobody is working them, and open deals among them go unforecast. Measure: records owned by inactive users: 0. Owner: sales managers and RevOps. Effort: S.
-- **this quarter:** Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for 90 days, with a manager override, and warn on later stages first **(decision for you)**. Why: 8 open deals ($561,500) show no recent activity or sit far longer than usual in their stage. Measure: stale open deals and their share of pipeline. Owner: RevOps. Effort: M.
+- **this quarter:** Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for 90 days, with a manager override, and warn on later stages first **(decision for you)**. Why: 8 open deals (561,500) show no recent activity or have sat far longer than usual in their stage. Measure: stale open deals and their share of pipeline. Owner: RevOps. Effort: M.
 - **this quarter:** Enforce a next step and next-step date from Needs Analysis **(decision for you)**. Why: 6 open deals from Needs Analysis have neither. Measure: share of open deals from Needs Analysis with a dated next step. Owner: RevOps. Effort: S.
 - **this quarter:** Add a push counter that increments on each close-date push; review 3+ in the forecast call. Why: 4 deals have been pushed 3 or more times. Measure: deals pushed 3+ times. Owner: RevOps. Effort: S.
-- **this quarter:** Require 2 contact roles before a deal enters a late stage **(decision for you)**. Why: 7 late-stage deals ($367,500) rely on one contact or none. Measure: late-stage deals with 2+ contacts. Owner: sales leader. Effort: M.
+- **this quarter:** Require 2 contact roles before a deal enters a late stage **(decision for you)**. Why: 7 late-stage deals (367,500) rely on one contact or none. Measure: late-stage deals with 2+ contacts. Owner: sales leader. Effort: M.
 - **this quarter:** Clean and restrict the picklists with variant or placeholder values. Why: 7 records or fields use values outside the list, case variants or too many Other/Unknown values. Measure: values outside the allowed lists: 0; placeholder share under 20%. Owner: CRM admin. Effort: M.
-- **this quarter:** Check the 2 likely duplicate deals with their owners. Why: they hold $101,000 of open pipeline that may be counted twice. Measure: likely duplicate deals: 0. Owner: sales managers. Effort: S.
+- **this quarter:** Check the 2 likely duplicate deals with their owners. Why: they hold 101,000 of open pipeline that may be counted twice. Measure: likely duplicate deals: 0. Owner: sales managers. Effort: S.
 - **this quarter:** Fix parent links and link related accounts under one parent **(decision for you)**. Why: 4 accounts have a broken parent link, a matching domain with no parent, or too many records parked under them. Measure: hierarchy issues: 0. Owner: RevOps. Effort: M.
 - **this quarter:** Enforce a non-zero amount from Qualification **(decision for you)**. Why: 4 open deals from Qualification have no amount, so coverage is understated. Measure: open deals from Qualification with no amount: 0. Owner: RevOps. Effort: S.
 - **this quarter:** Redesign stages: merge or retire rarely used ones and name each for a buyer outcome **(decision for you)**. Why: Proposal Sent: named for a seller activity; Security Review: holds 1 of 260 open deals created in the last 365 days (0.4%); Security Review: probability 55% is lower than an earlier stage's (Proposal Sent at 60%); pipeline: 10 open stages. Measure: open stages at 8 or fewer, each with written exit criteria. Owner: RevOps and sales leader. Effort: L.

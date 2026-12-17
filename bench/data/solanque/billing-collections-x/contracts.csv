@@ -1,0 +1,17 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Trousstiam BV,FAM01-order,2024-03-01,2024-08-31,6,15120,semiannual,advance,net 45,EUR,no,subscription
+FAM01-order-P2,Trousstiam BV,FAM01-order,2024-09-01,2025-08-31,12,22680,semiannual,advance,net 45,EUR,no,subscription
+FAM01-order-P3,Trousstiam BV,FAM01-order,2025-09-01,2026-08-31,12,30240,semiannual,advance,net 45,EUR,no,subscription
+FAM01-order-P4,Trousstiam BV,FAM01-order,2026-09-01,2027-02-28,6,35280,semiannual,advance,net 45,EUR,no,subscription
+FAM02-order1-P1,Gargrove plc,FAM02-order1,2024-09-01,2025-05-31,9,96000,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order2-P1,Gargrove plc,FAM02-order2,2025-06-01,2025-11-30,6,172800,upfront,advance,net 45,EUR,no,subscription
+FAM02-order2-P2,Gargrove plc,FAM02-order2,2025-12-01,2026-05-31,6,244800,upfront,advance,net 45,EUR,no,subscription
+FAM02-order2-P3,Gargrove plc,FAM02-order2,2026-06-01,2027-05-31,12,345600,upfront,advance,net 45,EUR,no,subscription
+FAM03-order-P1,Grynmark,FAM03-order,2024-11-01,2025-10-31,12,10080,quarterly,advance,net 45,EUR,no,subscription
+FAM03-order-P2,Grynmark,FAM03-order,2025-11-01,2026-10-31,12,15120,quarterly,advance,net 45,EUR,no,subscription
+FAM03-order-P3,Grynmark,FAM03-order,2026-11-01,2027-10-31,12,25200,quarterly,advance,net 45,EUR,no,subscription
+FAM04-order-P1,Jeicraft Inc,FAM04-order,2024-02-01,2025-01-31,12,168000,semiannual,advance,net 90,EUR,no,subscription
+FAM04-order-P2,Jeicraft Inc,FAM04-order,2025-02-01,2027-01-31,24,134400,semiannual,advance,net 90,EUR,no,subscription
+FAM05-order1-P1,Stiamere,FAM05-order1,2025-04-01,2026-03-31,12,135360,annual,advance,net 30,EUR,no,subscription
+FAM05-order1-P2,Stiamere,FAM05-order1,2026-04-01,2027-03-31,12,201600,annual,advance,net 30,EUR,no,subscription
+FAM05-order2-P1,Stiamere,FAM05-order2,2025-12-01,2027-11-30,24,85680,upfront,advance,net 90,EUR,no,subscription

@@ -1,0 +1,256 @@
+{
+  "account": "Keibase GmbH",
+  "account_id": "A00196",
+  "arr": [
+    {
+      "arr": 50400,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        50400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-09",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2024-0311",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 50400,
+          "end": "2027-10-31",
+          "fee": 151200,
+          "label": "Period 1",
+          "months": 36,
+          "price": 1008,
+          "qty": 50,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 151200,
+      "recurring": 151200,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Lark Jiarkquoun",
+        "Noor Proudov"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 2550,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-06-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 100850
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "USD"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 151200,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Meiwell",
+          "what": "party"
+        }
+      ],
+      "date": "2026-10-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Lark Jiarkquoun",
+        "Ulla Vazoth"
+      ],
+      "specials": [],
+      "start": "2026-11-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-08-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 50400,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-10-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 50400,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-10-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 50400,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-10-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "moved_on": 20758,
+  "n": 3,
+  "new_party": "Meiwell",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 6",
+    "Counterparts": "Section 7",
+    "Fees": "Section 1",
+    "Governing Law": "Section 8",
+    "Indemnification": "Section 9",
+    "Insurance": "Section 10",
+    "Liability": "Section 12",
+    "Order of Precedence": "Section 13",
+    "Proprietary Rights": "Section 11",
+    "Restrictions on Use": "Section 5",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 50400,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Review retainer",
+      "start": "2024-11-01"
+    }
+  ],
+  "story": "novation"
+}

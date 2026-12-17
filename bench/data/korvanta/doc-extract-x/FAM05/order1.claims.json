@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Thotia SA",
+      "value": "Thotia SA"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Invoices fall due for payment upon expiry of 45 days, the period beginning on the date of the invoice.",
+      "value": "Net 45"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Total Contract Value: R$326,400.00",
+      "value": "326400.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 4,
+      "quote": "An adjustment by more than 4 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 4
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: 23 March 2025",
+      "value": "2025-03-23"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Thotia SA",
+      "value": "Thotia SA Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Invoices fall due for payment upon expiry of 52 days, the period beginning on the date of the invoice.",
+      "value": "Net 45"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

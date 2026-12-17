@@ -1,0 +1,14 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Thiarkford Oy,FAM01-order,2024-03-01,2025-02-28,12,68400,monthly,arrears,net 30,USD,no,subscription
+FAM01-order-P2,Thiarkford Oy,FAM01-order,2025-03-01,2026-02-28,12,108000,monthly,arrears,net 30,USD,no,subscription
+FAM01-order-P3,Thiarkford Oy,FAM01-order,2026-03-01,2028-02-29,24,172800,monthly,arrears,net 30,USD,no,subscription
+FAM02-order1-P1,Riasgate,FAM02-order1,2024-03-01,2025-02-28,12,2688000,quarterly,advance,net 90,JPY,no,subscription
+FAM02-order1-P2,Riasgate,FAM02-order1,2025-03-01,2025-05-31,3,4224000,quarterly,advance,net 90,JPY,no,subscription
+FAM02-order2-P1,Riasgate,FAM02-order2,2025-06-01,2025-11-30,6,5400000,quarterly,advance,net 30,JPY,no,subscription
+FAM02-order2-P2,Riasgate,FAM02-order2,2025-12-01,2026-05-31,6,7650000,quarterly,advance,net 30,JPY,no,subscription
+FAM02-order2-P3,Riasgate,FAM02-order2,2026-06-01,2027-05-31,12,10800000,quarterly,advance,net 30,JPY,no,subscription
+FAM03-order1-P1,Sussbase AG,FAM03-order1,2025-11-01,2027-10-31,24,4536000,quarterly,advance,net 45,JPY,no,subscription
+FAM04-order1-P1,Briagrove GmbH,FAM04-order1,2025-02-01,2025-07-31,6,6840000,quarterly,advance,net 120,JPY,no,subscription
+FAM04-order1-P2,Briagrove GmbH,FAM04-order1,2025-08-01,2026-01-31,6,9576000,quarterly,advance,net 120,JPY,no,subscription
+FAM04-order1-P3,Briagrove GmbH,FAM04-order1,2026-02-01,2027-01-31,12,13680000,quarterly,advance,net 120,JPY,no,subscription
+FAM04-order2-P1,Briagrove GmbH,FAM04-order2,2025-08-01,2027-07-31,24,4080000,quarterly,advance,net 30,JPY,no,subscription

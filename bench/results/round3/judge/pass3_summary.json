@@ -1,0 +1,361 @@
+{
+ "packets": 46,
+ "graded_commit": "6975d6cc",
+ "by_skill": {
+  "complete-audit": {
+   "pass": 88,
+   "fail": 22,
+   "abstain": 0
+  },
+  "billing-collections": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "call-notes": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "claim-check": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "cpq": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "dashboards": {
+   "pass": 9,
+   "fail": 1,
+   "abstain": 0
+  },
+  "data-audit": {
+   "pass": 8,
+   "fail": 2,
+   "abstain": 0
+  },
+  "deal-desk": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "deal-journeys": {
+   "pass": 12,
+   "fail": 0,
+   "abstain": 0
+  },
+  "doc-extract": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "icp-scoring": {
+   "pass": 9,
+   "fail": 1,
+   "abstain": 0
+  },
+  "lead-lifecycle": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "marketing-performance": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "onboarding-support": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "pipeline-forecast": {
+   "pass": 12,
+   "fail": 0,
+   "abstain": 0
+  },
+  "quota-capacity": {
+   "pass": 9,
+   "fail": 1,
+   "abstain": 0
+  },
+  "renewals": {
+   "pass": 10,
+   "fail": 2,
+   "abstain": 0
+  },
+  "territories": {
+   "pass": 12,
+   "fail": 0,
+   "abstain": 0
+  },
+  "win-loss": {
+   "pass": 9,
+   "fail": 1,
+   "abstain": 0
+  }
+ },
+ "by_criterion": {
+  "figures": {
+   "pass": 46,
+   "fail": 0,
+   "abstain": 0
+  },
+  "currency": {
+   "pass": 45,
+   "fail": 1,
+   "abstain": 0
+  },
+  "labels": {
+   "pass": 46,
+   "fail": 0,
+   "abstain": 0
+  },
+  "no_leaks": {
+   "pass": 44,
+   "fail": 2,
+   "abstain": 0
+  },
+  "consistent": {
+   "pass": 32,
+   "fail": 14,
+   "abstain": 0
+  },
+  "diagnosis": {
+   "pass": 8,
+   "fail": 2,
+   "abstain": 0
+  },
+  "priority": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "ownership": {
+   "pass": 9,
+   "fail": 1,
+   "abstain": 0
+  },
+  "verification": {
+   "pass": 3,
+   "fail": 7,
+   "abstain": 0
+  },
+  "uncertainty": {
+   "pass": 10,
+   "fail": 0,
+   "abstain": 0
+  },
+  "segment_fit": {
+   "pass": 7,
+   "fail": 3,
+   "abstain": 0
+  },
+  "one_deal_per_cycle": {
+   "pass": 2,
+   "fail": 0,
+   "abstain": 0
+  },
+  "call_vs_won": {
+   "pass": 2,
+   "fail": 0,
+   "abstain": 0
+  },
+  "urgent_first": {
+   "pass": 2,
+   "fail": 0,
+   "abstain": 0
+  },
+  "hiring_proportionate": {
+   "pass": 2,
+   "fail": 0,
+   "abstain": 0
+  }
+ },
+ "fails": [
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "consistent",
+   "reason": "Renewals and expansion is scored 0, described as having 'No renewal opportunities', but finding #2 quotes the company saying the renewal 'is created by hand when someone remembers', which is the report's own wording for level 1 ('Renewal opportunities are created by hand'). The mismatch is not flagged anywhere.",
+   "quote": "Renewals are found when the invoice is due or the customer cancels. No renewal opportunities; churn counted from billing, if at all."
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "diagnosis",
+   "reason": "Findings 1-3 each cite a question id and an answer, but recommendation #2 rests on conflicting evidence that the report does not name: the renewals area was scored level 0, 'No renewal opportunities', while the answer says the renewal is created by hand when someone remembers. No fact is given to settle which is right.",
+   "quote": "Nothing. The renewal is created by hand when someone remembers."
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase action #1 is proved by time to value against a day-7 baseline. Finding #5's own text says there is no first-value milestone, so time to value has no end point to measure; the day-7 baseline falls due weeks before any milestone is defined, and nothing in the report warns of it.",
+   "quote": "Proof: Time to value measured on new customers who started in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "Finding #7 uses an outside statistic, 45% not ready for AI, without saying who was surveyed, how many or when. Also, action #3 for this services-heavy professional services firm lists only data-product and API-product parameters, with no services equivalent or applicability warning.",
+   "quote": "CRM data isn't ready; 45% said theirs wasn't ready for AI in one vendor survey."
+  },
+  {
+   "packet": "kafferino__complete-audit",
+   "criterion": "ownership",
+   "reason": "First-phase action #3 (every meeting ends with written actions) is owned by 'the meeting's chair', but the answer behind it describes five meetings a week, so this is however many people chair them. Nobody is accountable for the change across meetings by 2026-12-29.",
+   "quote": "Answers for it: the meeting's chair"
+  },
+  {
+   "packet": "kafferino__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase action #3 is proved only by CRM update cutoff compliance on open opportunities before the forecast call. That measures reps updating deals on time, not whether meetings produce written, owned actions that get closed, so it can rise or fall without testing the fix.",
+   "quote": "Proof: CRM update cutoff compliance measured on open opportunities in scope of the forecast call, at each cutoff, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "packet": "kafferino__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "Kafferino sells a physical product transactionally through partners, yet fix #2 tells it to capture data slices, field bundles, API keys, rate limits and credit balances, and the revenue-unit examples are ARR, contract value or usage revenue, with no order or unit sales. #2 carries a 'confirm it applies here' note but gives no version for shipped goods, and the only mention of the partner channel in the plan is as a lead-source value in #8.",
+   "quote": "for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "consistent",
+   "reason": "SDR/BDR is scored level 2 with 'tiered response targets', but high finding #6 quotes 'Same queue as everything else, about a day and a half. We never chose a target.' The section meant to catch such clashes misses it and instead lists #2 (ramp and attrition), which level 2 does not mention and which the report itself places at the next level.",
+   "quote": "Same queue as everything else, about a day and a half. We never chose a target."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "diagnosis",
+   "reason": "Findings 1-3 cite question ids and answers, but the report names the wrong conflict. It tests #2 (ramp and attrition) against SDR level 2, whose text says nothing on ramp. The real conflict, 'tiered response targets' at that level against 'We never chose a target' in #6, is not named and no fact is given to settle it.",
+   "quote": "written qualification criteria, tiered response targets, AE acceptance with a deadline, and territory alignment."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase action #7 writes the first win-rate definition by day 30, yet its proof is the win rate itself against a day-7 baseline taken before that definition exists. The two figures would not be comparable, and a higher or lower win rate does not show that one definition is in use. Action #1 has a similar gap: time to value is baselined on day 7 although #5 says no first-value milestone exists.",
+   "quote": "Proof: Opportunity win rate measured on opportunities closed in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "packet": "mainfrost__complete-audit",
+   "criterion": "consistent",
+   "reason": "Business development is scored 4 Managed, whose text says any AI agent went live after a shadow period and 'is reviewed by a named person'. Finding 7 says about a dozen AI workflows touch leads and customers, nobody is named as owner and there is no review rule. The 'Levels to check' section lists only Sales, so this clash goes unmentioned. Finding 2 also says 'nobody measures the bias' above an answer that states it: a quarter too high in each of four quarters.",
+   "quote": "any AI agent went live after a shadow period against a human baseline and is reviewed by a named person."
+  },
+  {
+   "packet": "pixelorne__complete-audit",
+   "criterion": "currency",
+   "reason": "Dollar amounts ($20,000, $200,000, $25,000, $100,000, $30,000) appear in finding 9 and again in its plan step, though the company's own data carries no currency: the only money heard is 'two thousand a year'. They are attributed to other companies, but the report never says Pixelorne's currency is unknown or that the floors need converting.",
+   "quote": "one product-led company considers redlines only above $20,000 a year"
+  },
+  {
+   "packet": "pixelorne__complete-audit",
+   "criterion": "no_leaks",
+   "reason": "Finding 10's owner line, repeated in the days 61-90 plan step, tells the reader to use 'the pack's territory skill': a pointer to the agent's own tool pack, which no sales or finance leader has or would understand.",
+   "quote": "RevOps with sales leadership, using the pack's territory skill."
+  },
+  {
+   "packet": "pixelorne__complete-audit",
+   "criterion": "consistent",
+   "reason": "The summary says no answer gives the customers behind a finding, but finding 8 quotes an answer that does: customers learned of the price change from the invoice and about forty were refunded.",
+   "quote": "They found out from the invoice. We refunded about forty and stopped counting."
+  },
+  {
+   "packet": "pixelorne__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase fix #3 (write one win-rate definition) is proved by win rate itself against a baseline taken before the definition exists. With reports using different denominators, that baseline is not comparable, and a moved win rate would show the formula changed, not that the reports now agree. Nothing measures whether reports use the one definition.",
+   "quote": "Proof: Opportunity win rate measured on opportunities closed in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "packet": "pixelorne__data-audit",
+   "criterion": "consistent",
+   "reason": "The one \"unused\" field is opportunity.next_step (issues.csv). Fix 12 says to retire it (hide, stop writes, delete), while fix 3 says to add a next step to every open deal from Qualified To Buy and a recommendation says to enforce it. The report never names the field, so the reader is not warned that the two actions cancel out.",
+   "quote": "opportunity.next_step,field,unused_field,field and stage setup,low,0.0,RevOps,2% filled (underused)"
+  },
+  {
+   "packet": "pixelorne__renewals",
+   "criterion": "consistent",
+   "reason": "The retention note says \"the contracts use BRL and USD\", but the same report lists 9 open INR contracts worth INR 291,769 in its ARR-at-stake table.",
+   "quote": "which currency $ means is not stated (the contracts use BRL and USD)"
+  },
+  {
+   "packet": "pixelorne__win-loss",
+   "criterion": "consistent",
+   "reason": "The note puts Catch-all and Price together at 38%, but the table directly below gives them 15% and 11% (27 of 104, 26%). The 38% is 27 of the 71 recorded reasons, a different base the line does not state.",
+   "quote": "- Two largest reasons: Catch-all, Price (38%)."
+  },
+  {
+   "packet": "quillfen__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "Quillfen is a professional-services firm and nothing in the answers shows usage pricing, yet the only fix in days 1-30 tells finance to forecast 'expected consumption' and 'variable consumption', and #2 tells it to capture data slices and API keys, rate limits and credit balances. The report flags both as scoped to other companies but offers no services version (project backlog, delivery schedule), and leaves the revenue unit open.",
+   "quote": "Forecast revenue in streams: committed minimums, expected consumption from customers with six months or more of history, and variable consumption, as ranges."
+  },
+  {
+   "packet": "scaffoldine__complete-audit",
+   "criterion": "consistent",
+   "reason": "Billing and collections is scored 2 Written, described as 'An ageing report and DSO are reviewed monthly', while finding 6 in the same area quotes 'Nobody owns it. We notice when cash is short.' and says overdue balances sit with no owner. Both cannot describe the same practice, and the report neither flags nor reconciles the clash.",
+   "quote": "Nobody owns it. We notice when cash is short."
+  },
+  {
+   "packet": "scaffoldine__dashboards",
+   "criterion": "consistent",
+   "reason": "The pipeline-movement note says what is left 'has to cover the quarter', but the same dashboard says FY2027-Q2's target is already met (AUD 2.0m against 1.7m, 115%) and that open pipeline 'comes on top'. Nothing is left to cover.",
+   "quote": "more than the AUD 1.0m added: what is left has to cover the quarter"
+  },
+  {
+   "packet": "scaffoldine__data-audit",
+   "criterion": "consistent",
+   "reason": "Fix 11 says to retire the one unused field (hide it, stop writes, delete). issues.csv shows that field is opportunity.next_step, the same field that fix 1 says to fill on every open deal and that the report recommends enforcing from Qualified.",
+   "quote": "opportunity.next_step,field,unused_field,field and stage setup,low,0.0,RevOps,3% filled (underused)"
+  },
+  {
+   "packet": "scaffoldine__icp-scoring",
+   "criterion": "consistent",
+   "reason": "The report says fit failures 'must fall by at least 5 points' for the test, then reports -0 points and 'not enough data' on that line (0% in both tiers, n=62 and n=193, over its own 20-record minimum), yet concludes 'Backtest: passed.'",
+   "quote": "- Fit failures fall from Tier 3 to Tier 1 by the margin: not enough data (-0 points)."
+  },
+  {
+   "packet": "scaffoldine__quota-capacity",
+   "criterion": "consistent",
+   "reason": "The note calls Joss Zoziark, Tove Jiata and Yara Quoto 'blank or unknown role, counted as quota-carrying', but the table just above lists them under the known role Partner Manager with 0.0 RREs and AUD 0 quota, and the attainment section lists each as 'no quota'.",
+   "quote": "Blank or unknown role, counted as quota-carrying: Joss Zoziark, Tove Jiata, Yara Quoto."
+  },
+  {
+   "packet": "scaffoldine__renewals",
+   "criterion": "consistent",
+   "reason": "The report says '60 scored account(s)' have no open contract and names Bamhy Inc, Boumark, Brynline and Ciloft among them. Its health matrix marks 41 of those 60 'not assessed' (12 have no signals and no score at all, Boumark and Brynline included); only 19 have a band.",
+   "quote": "60 scored account(s) have no open contract, so they are left out of this list: Bamhy Inc, Boumark, Braeford Pty Ltd, Bryfield AG, Brynline, Bylult, Ciloft, Daekia, ...."
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase action #2 blocks past close dates because a third of open deals are past due, but it is proved by close-date push rate. That does not count deals still past due, and the block makes reps push dates, so the rate can rise when the fix works. The share of open deals with a past close date is not in the baseline list or the proof.",
+   "quote": "Proof: Close-date push rate measured on open opportunities, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase action #3 is proved on SDR opportunities 'accepted by an AE', but the finding says there is no acceptance step, and the day-30 action only writes the definition; the acceptance step is a separate fix left out of the plan. So neither the day-7 baseline nor the day-60 check has that population. Action #1 also relies on time to value although #5 says no first-value milestone exists.",
+   "quote": "Proof: Pipeline per SDR measured on SDR-sourced opportunities accepted by an AE, per ramped SDR, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "no_leaks",
+   "reason": "Finding #9 prints an internal fallback note about a source file where the owner should be: 'not stated on the failure-mode page'. Its third fix likewise says 'this page's recommendation', meaning the wiki file and not this report.",
+   "quote": "- Owner: not stated on the failure-mode page"
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "consistent",
+   "reason": "The proof note for #5 says to agree how the win rate is counted first (#7), but the table and plan put #7 after it: #5 starts in days 1-30, #7 in days 31-60 and is due 2027-01-28, the very day #5 is checked. Following the plan breaks the note.",
+   "quote": "| 7 | Win rate without a definition | Days 31-60 | RevOps leader | Opportunity win rate | 1 answer |"
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase action #5 is proved by win rate against a day-7 baseline and says to agree how it is counted first (#7), but #7 is planned for days 31-60 and due 2027-01-28, the same day as the check. The baseline would use a number the report says each dashboard calculates its own way. Action #1 has a similar gap: time to value with no first-value milestone (#6).",
+   "quote": "Agree how the win rate is counted first (#7)."
+  }
+ ],
+ "invalid_quotes": 0
+}

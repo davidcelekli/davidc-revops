@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Drurnkath Pty Ltd",
+      "value": "Drurnkath Pty Ltd"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: 1 August 2026",
+      "value": "2026-08-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Customer: Drurnkath Pty Ltd",
+      "value": "Drurnkath Pty Ltd Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Effective Date: 1 August 2026",
+      "value": "2026-09-01"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Effective Date: 1 August 2026",
+      "value": "2026-08-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 8 August 2026",
+      "value": "2026-08-01"
+    }
+  ]
+}

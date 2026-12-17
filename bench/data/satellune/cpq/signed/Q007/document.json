@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dasark plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Triatriass",
+      "email": "liv.triatriass@dasark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fenn Gethhel",
+      "email": "fenn.gethhel@satellune.example",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "11b1b7a701426dacc08865fe1e2a5b9ed1aa6b4e692dd373e94e94a9120595cb",
+    "document.html": "fe6bbf0623629f2ae446cd7ae0a70ab4b3f79c1441f90f2c27ffe28357a8f027",
+    "document.pdf": "1e423c6c719da0ed9da045b9d86ab007b95ec5246664ec9c1dd4a181c1f84846"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "88f51a8b97f87a35f0e77b7c8ea1d80d59879d9771feb712c6432863b32fb33f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

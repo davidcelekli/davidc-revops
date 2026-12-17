@@ -1,0 +1,425 @@
+{
+  "account": "Thuvbase AG",
+  "account_id": "A00236",
+  "arr": [
+    {
+      "arr": 14400,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 21600,
+      "date": "2025-05-01"
+    },
+    {
+      "arr": 28800,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 36000,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 43200,
+      "date": "2027-05-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-10-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-012",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Otto Diapry",
+        "Yves Kyndlurk"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-10-12"
+    },
+    {
+      "annuals": [
+        14400,
+        21600,
+        28800,
+        36000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2024-0122",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 14400,
+          "end": "2025-04-30",
+          "fee": 7200,
+          "label": "Period 1",
+          "months": 6,
+          "price": 1440,
+          "qty": 10,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 21600,
+          "end": "2026-04-30",
+          "fee": 21600,
+          "label": "Period 2",
+          "months": 12,
+          "price": 1440,
+          "qty": 15,
+          "start": "2025-05-01"
+        },
+        {
+          "annual": 28800,
+          "end": "2027-04-30",
+          "fee": 28800,
+          "label": "Period 3",
+          "months": 12,
+          "price": 1440,
+          "qty": 20,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 36000,
+          "end": "2027-10-31",
+          "fee": 18000,
+          "label": "Period 4",
+          "months": 6,
+          "price": 1440,
+          "qty": 25,
+          "start": "2027-05-01"
+        }
+      ],
+      "product": "Company records licence",
+      "quote_total": 81648,
+      "recurring": 75600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Otto Diapry",
+        "Dorin Mobrei"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 7250
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1250,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-04-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 21650
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-04-15"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 75600,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 14400,
+        "kind": "commitment",
+        "overage": 1.75,
+        "rollover": 0
+      }
+    },
+    {
+      "add": {
+        "annual": 7200,
+        "end": "2027-10-31",
+        "fee": 17400,
+        "months": 29,
+        "price": 1440,
+        "qty": 5,
+        "start": "2025-06-01"
+      },
+      "changes": [
+        {
+          "value": [
+            90,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 7200,
+          "what": "add"
+        }
+      ],
+      "date": "2025-05-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Nyla Vebrult",
+        "Orin Valtpryth"
+      ],
+      "specials": [],
+      "start": "2025-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Nuloft SA",
+      "date": "2026-06-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.txt",
+      "format": "txt",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "prev_number": "OF-2024-9012",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Alder Thyskjiv",
+        "Rafe Nyrsyn"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.9"
+          }
+        }
+      ],
+      "start": "2026-07-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-08-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 75600,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2027-10-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 17400,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2027-10-31",
+        "start": "2025-06-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Nuloft SA",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 7",
+    "Anti-Corruption": "Section 8",
+    "Audit Rights": "Section 9",
+    "Billing and Payment": "Section 4",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 10",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 11",
+    "Intellectual Property": "Section 15",
+    "Law and Jurisdiction": "Section 12",
+    "Limitation of Liability": "Section 16",
+    "Limited Warranty": "Section 21",
+    "Maintenance and Support Services": "Section 19",
+    "Maintenance of Insurance": "Section 14",
+    "Publicity": "Section 17",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 18",
+    "Surviving Provisions": "Section 20",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 13",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 14400,
+      "doc": "order",
+      "end": "2025-04-30",
+      "line": "Company records licence",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 21600,
+      "doc": "order",
+      "end": "2026-04-30",
+      "line": "Company records licence",
+      "start": "2025-05-01"
+    },
+    {
+      "annual": 28800,
+      "doc": "order",
+      "end": "2027-04-30",
+      "line": "Company records licence",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 36000,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Company records licence",
+      "start": "2027-05-01"
+    },
+    {
+      "annual": 7200,
+      "doc": "amd1",
+      "end": "2027-10-31",
+      "line": "added",
+      "start": "2025-06-01"
+    }
+  ],
+  "story": "amend"
+}

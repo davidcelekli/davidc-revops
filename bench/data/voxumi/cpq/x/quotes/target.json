@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Rifield Co., Ltd.",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Rifield Co., Ltd.",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40358",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Hale Prouke",
+  "billing_email": "ap@rifield.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Voxumi",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-VOXU-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Rifield Co., Ltd. only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voxumi",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Prouke",
+   "email": "hale.prouke@rifield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ada Stuvfia",
+   "email": "ada.stuvfia@voxumi.example",
+   "title": "Founding Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "VXM-SPEEC-PLATF-FEE"
+  },
+  {
+   "quantity": "108",
+   "total": "7210000",
+   "sku": "VXM-CONCU-STREA"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

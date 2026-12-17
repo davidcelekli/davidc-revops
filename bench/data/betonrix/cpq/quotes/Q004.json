@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Quin Laebroth",
+    "billing_email": "ap@theirfield.example",
+    "company_number": "CN-60601",
+    "name": "Theirfield plc",
+    "phone": "555-0115",
+    "po_number": "PO-2354",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-350196"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "38",
+      "sku": "BTN-STAND-SLAB"
+    }
+  ],
+  "name": "Order form: Theirfield plc",
+  "signatories": [
+    {
+      "email": "quin.laebroth@theirfield.example",
+      "name": "Quin Laebroth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bryn.gromly@betonrix.example",
+      "name": "Bryn Gromly",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Theirfield plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Operations for Theirfield plc"
+  }
+}

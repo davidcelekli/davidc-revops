@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SYNT-Q008",
+      "quote_sha256": "aae921456a53f29db06e5ba908c69a9eaa3b1663c8e567843774b17fbaa64d6d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Una Ryni",
+          "email": "una.ryni@driarnhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Juno Preijou",
+          "email": "juno.preijou@synthellor.example"
+        }
+      ],
+      "document_sha256": "5d8adca883c96b832bd7790e6c1c36de82234b4f03853cd7e37ad1e31f203f02",
+      "manifest_sha256": "625eb33914a77cdbed6cc4fb2bea53a512945de62d430a9a0a678571360a8001",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "34d3b46821b21ac66e5cedc03f7cfdbbed00a8ea66c8e95eef108d4c95ccf92e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Una Ryni",
+      "email": "una.ryni@driarnhub.example",
+      "signature_text": "Una Ryni",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5d8adca883c96b832bd7790e6c1c36de82234b4f03853cd7e37ad1e31f203f02",
+      "manifest_sha256": "625eb33914a77cdbed6cc4fb2bea53a512945de62d430a9a0a678571360a8001",
+      "prev_hash": "34d3b46821b21ac66e5cedc03f7cfdbbed00a8ea66c8e95eef108d4c95ccf92e",
+      "hash": "a3930b4d8742cfea1be356e63451109f065ddf750ac531ca6c0b9be92374d5b0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Juno Preijou",
+      "email": "juno.preijou@synthellor.example",
+      "signature_text": "Juno Preijou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5d8adca883c96b832bd7790e6c1c36de82234b4f03853cd7e37ad1e31f203f02",
+      "manifest_sha256": "625eb33914a77cdbed6cc4fb2bea53a512945de62d430a9a0a678571360a8001",
+      "prev_hash": "a3930b4d8742cfea1be356e63451109f065ddf750ac531ca6c0b9be92374d5b0",
+      "hash": "fbdceb61bb31671b8b62b8fc77c04ba6e7b0761a0daa55580008c88582a2ce22"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5d8adca883c96b832bd7790e6c1c36de82234b4f03853cd7e37ad1e31f203f02",
+      "manifest_sha256": "625eb33914a77cdbed6cc4fb2bea53a512945de62d430a9a0a678571360a8001",
+      "prev_hash": "fbdceb61bb31671b8b62b8fc77c04ba6e7b0761a0daa55580008c88582a2ce22",
+      "hash": "e4000b14b422ea37af4c03777eb5993b64826b57439c5697889e465b11a9015c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0bb88786a8ffcfe720341844811375b1fc47e330943779414f6ceeb13f4090e2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5d8adca883c96b832bd7790e6c1c36de82234b4f03853cd7e37ad1e31f203f02",
+      "manifest_sha256": "625eb33914a77cdbed6cc4fb2bea53a512945de62d430a9a0a678571360a8001",
+      "prev_hash": "e4000b14b422ea37af4c03777eb5993b64826b57439c5697889e465b11a9015c",
+      "hash": "e592b850351dfcb5806426be6ed023fb4ca455274aab00cb43a9369f79e48b8f"
+    }
+  ]
+}

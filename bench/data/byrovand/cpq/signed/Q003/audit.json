@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BYRO-Q003",
+      "quote_sha256": "74c9748f8997ae1b57523b537790f007d5692be093fd0d037c4fe6ef56391a1a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wilf Wandvaern",
+          "email": "wilf.wandvaern@riandwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Theidith",
+          "email": "sian.theidith@byrovand.example"
+        }
+      ],
+      "document_sha256": "0214a83c813105a56ba274267e8d425b4d48b3618a2af3156d5bcf5c1137b6b8",
+      "manifest_sha256": "a5c27025c4503ee2c2a27f1c1bdb1732d50a5d422b4dfb4a029d8f615abaacc7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "75780cff1b0e2dc0192e9670f50cfab2b764ad053a54dd6da2fba950ba9888cd"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wilf Wandvaern",
+      "email": "wilf.wandvaern@riandwell.example",
+      "signature_text": "Wilf Wandvaern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0214a83c813105a56ba274267e8d425b4d48b3618a2af3156d5bcf5c1137b6b8",
+      "manifest_sha256": "a5c27025c4503ee2c2a27f1c1bdb1732d50a5d422b4dfb4a029d8f615abaacc7",
+      "prev_hash": "75780cff1b0e2dc0192e9670f50cfab2b764ad053a54dd6da2fba950ba9888cd",
+      "hash": "9731bce25067e8aef2ec0f8410da57a4a0de37bc3aaeedc1c9a34337ad74165b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Theidith",
+      "email": "sian.theidith@byrovand.example",
+      "signature_text": "Sian Theidith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0214a83c813105a56ba274267e8d425b4d48b3618a2af3156d5bcf5c1137b6b8",
+      "manifest_sha256": "a5c27025c4503ee2c2a27f1c1bdb1732d50a5d422b4dfb4a029d8f615abaacc7",
+      "prev_hash": "9731bce25067e8aef2ec0f8410da57a4a0de37bc3aaeedc1c9a34337ad74165b",
+      "hash": "a8536c33f712b1f8cf6bf70d2cd60e2907289d2992f3e8c7e58b688d4e375389"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0214a83c813105a56ba274267e8d425b4d48b3618a2af3156d5bcf5c1137b6b8",
+      "manifest_sha256": "a5c27025c4503ee2c2a27f1c1bdb1732d50a5d422b4dfb4a029d8f615abaacc7",
+      "prev_hash": "a8536c33f712b1f8cf6bf70d2cd60e2907289d2992f3e8c7e58b688d4e375389",
+      "hash": "732052130ff19e5b165b9a6dce963c129fb0d29a4e239da2b1714375da861528"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ff63bad9cd599aa202d90c6364b4a525bae50eff8da7a208c95f57616a1249b0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0214a83c813105a56ba274267e8d425b4d48b3618a2af3156d5bcf5c1137b6b8",
+      "manifest_sha256": "a5c27025c4503ee2c2a27f1c1bdb1732d50a5d422b4dfb4a029d8f615abaacc7",
+      "prev_hash": "732052130ff19e5b165b9a6dce963c129fb0d29a4e239da2b1714375da861528",
+      "hash": "9eb9a91877faed5abacedcbb5345dc4239d1b475fc0a223b25f98132a4dd6cdc"
+    }
+  ]
+}

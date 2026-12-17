@@ -1,0 +1,30 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Rasbraesk SA,FAM01-order-P1,2024-11-01,2025-01-30,2024-11-01,2025-04-30,3000,USD,invoice,recurring,paid,2025-01-30,Faro Liscark
+B-FAM01-order-P2-001,Rasbraesk SA,FAM01-order-P2,2025-05-01,2025-07-30,2025-05-01,2026-04-30,6000,USD,invoice,recurring,paid,2025-07-30,Faro Liscark
+B-FAM01-order-P3-001,Rasbraesk SA,FAM01-order-P3,2026-05-01,2026-07-30,2026-05-01,2027-04-30,12000,USD,invoice,recurring,paid,2026-07-30,Faro Liscark
+B-FAM02-order1-P1-001,Ciandline Oy,FAM02-order1-P1,2024-05-01,2024-07-30,2024-05-01,2024-07-31,1620,USD,invoice,recurring,paid,2024-07-30,Faro Liscark
+B-FAM02-order1-P1-002,Ciandline Oy,FAM02-order1-P1,2024-08-01,2024-10-30,2024-08-01,2024-10-31,1620,USD,invoice,recurring,paid,2024-10-30,Faro Liscark
+B-FAM02-order1-P1-003,Ciandline Oy,FAM02-order1-P1,2024-11-01,2025-01-30,2024-11-01,2025-01-31,1620,USD,invoice,recurring,paid,2025-01-30,Faro Liscark
+B-FAM02-order1-P1-004,Ciandline Oy,FAM02-order1-P1,2025-02-01,2025-05-02,2025-02-01,2025-04-30,1620,USD,invoice,recurring,paid,2025-05-02,Faro Liscark
+B-FAM02-order1-P1-005,Ciandline Oy,FAM02-order1-P1,2025-05-01,2025-07-30,2025-05-01,2025-07-31,1620,USD,invoice,recurring,paid,2025-07-30,Faro Liscark
+B-FAM02-order2-P1-001,Ciandline Oy,FAM02-order2-P1,2025-02-01,2025-03-03,2025-02-01,2025-04-30,2160,USD,invoice,recurring,paid,2025-03-03,Faro Liscark
+B-FAM02-order2-P1-002,Ciandline Oy,FAM02-order2-P1,2025-05-01,2025-05-31,2025-05-01,2025-07-31,2160,USD,invoice,recurring,paid,2025-05-31,Faro Liscark
+B-FAM02-order2-P1-003,Ciandline Oy,FAM02-order2-P1,2025-08-01,2025-08-31,2025-08-01,2025-10-31,2160,USD,invoice,recurring,paid,2025-08-31,Faro Liscark
+B-FAM02-order2-P1-004,Ciandline Oy,FAM02-order2-P1,2025-11-01,2025-12-01,2025-11-01,2026-01-31,2160,USD,invoice,recurring,paid,2025-12-01,Faro Liscark
+B-FAM02-order2-P1-005,Ciandline Oy,FAM02-order2-P1,2026-02-01,2026-03-03,2026-02-01,2026-04-30,2160,USD,invoice,recurring,paid,2026-03-03,Faro Liscark
+B-FAM02-order2-P1-006,Ciandline Oy,FAM02-order2-P1,2026-05-01,2026-05-31,2026-05-01,2026-07-31,2160,USD,invoice,recurring,paid,2026-05-31,Faro Liscark
+B-FAM02-order2-P1-007,Ciandline Oy,FAM02-order2-P1,2026-08-01,2026-08-31,2026-08-01,2026-10-31,2160,USD,invoice,recurring,paid,2026-08-31,Faro Liscark
+B-FAM02-order2-P1-008,Ciandline Oy,FAM02-order2-P1,2026-11-01,2026-12-01,2026-11-01,2027-01-31,2160,USD,invoice,recurring,open,,Faro Liscark
+B-FAM03-order1-P1-001,Myltworks,FAM03-order1-P1,2026-02-01,2026-03-03,2026-01-01,2026-01-31,680,USD,invoice,recurring,paid,2026-03-03,Faro Liscark
+B-FAM03-order1-P1-002,Myltworks,FAM03-order1-P1,2026-03-01,2026-03-31,2026-02-01,2026-02-28,680,USD,invoice,recurring,paid,2026-03-31,Faro Liscark
+B-FAM03-order1-P1-003,Myltworks,FAM03-order1-P1,2026-04-01,2026-05-01,2026-03-01,2026-03-31,680,USD,invoice,recurring,paid,2026-05-01,Faro Liscark
+B-FAM03-order1-P1-004,Myltworks,FAM03-order1-P1,2026-05-01,2026-05-31,2026-04-01,2026-04-30,680,USD,invoice,recurring,paid,2026-05-31,Faro Liscark
+B-FAM03-order1-P1-005,Myltworks,FAM03-order1-P1,2026-06-01,2026-07-01,2026-05-01,2026-05-31,680,USD,invoice,recurring,paid,2026-07-01,Faro Liscark
+B-FAM03-order1-P1-006,Myltworks,FAM03-order1-P1,2026-07-01,2026-07-31,2026-06-01,2026-06-30,680,USD,invoice,recurring,paid,2026-07-31,Faro Liscark
+B-FAM03-order1-P1-007,Myltworks,FAM03-order1-P1,2026-08-01,2026-08-31,2026-07-01,2026-07-31,680,USD,invoice,recurring,paid,2026-08-31,Faro Liscark
+B-FAM03-order1-P1-008,Myltworks,FAM03-order1-P1,2026-09-01,2026-10-01,2026-08-01,2026-08-31,680,USD,invoice,recurring,paid,2026-10-01,Faro Liscark
+B-FAM03-order1-P1-009,Myltworks,FAM03-order1-P1,2026-10-01,2026-10-31,2026-09-01,2026-09-30,680,USD,invoice,recurring,paid,2026-10-31,Faro Liscark
+B-FAM03-order1-P1-010,Myltworks,FAM03-order1-P1,2026-11-01,2026-12-01,2026-10-01,2026-10-31,680,USD,invoice,recurring,open,,Faro Liscark
+B-FAM04-order1-P1-001,Styskhub GmbH,FAM04-order1-P1,2025-08-01,2025-10-30,2025-08-01,2026-01-31,2880,USD,invoice,recurring,paid,2025-10-30,Faro Liscark
+B-FAM04-order1-P2-001,Styskhub GmbH,FAM04-order1-P2,2026-02-01,2026-05-02,2026-02-01,2026-07-31,2880,USD,invoice,recurring,paid,2026-05-02,Faro Liscark
+B-FAM04-order1-P3-001,Styskhub GmbH,FAM04-order1-P3,2026-08-01,2026-10-30,2026-08-01,2027-01-31,5760,USD,invoice,recurring,paid,2026-10-30,Faro Liscark

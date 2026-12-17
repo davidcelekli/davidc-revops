@@ -1,0 +1,23 @@
+{
+ "motion": "inbound",
+ "pricing": "services-heavy",
+ "segment": "mid-market",
+ "signals": {
+  "shifts_filled": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "worker_no_shows": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 20
+  }
+ },
+ "success_milestones": [
+  "site_induction_done",
+  "shift_rota_agreed",
+  "first_month_billed"
+ ],
+ "weights": "start"
+}

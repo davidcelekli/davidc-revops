@@ -1,0 +1,15 @@
+{
+ "changes": [
+  {
+   "action": "set_discount",
+   "discount_percent": "5"
+  },
+  {
+   "action": "update_line",
+   "sku": "NOT-THERE",
+   "set": {
+    "quantity": "2"
+   }
+  }
+ ]
+}

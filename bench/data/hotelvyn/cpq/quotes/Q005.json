@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Hollis Reindjylt",
+    "billing_email": "ap@fianhub.example",
+    "company_number": "CN-18246",
+    "name": "Fianhub",
+    "phone": "555-0177",
+    "po_number": "PO-9590",
+    "registered_address": "57 Example Road",
+    "tax_id": "EX-TAX-848002"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "HTL-HOUSE-EDITI"
+    },
+    {
+      "quantity": "51",
+      "sku": "HTL-ROOM-LICEN"
+    }
+  ],
+  "name": "Order form: Fianhub",
+  "signatories": [
+    {
+      "email": "hollis.reindjylt@fianhub.example",
+      "name": "Hollis Reindjylt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.poskgrel@hotelvyn.example",
+      "name": "Wren Poskgrel",
+      "role": "provider",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Fianhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HOTE-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Hotelvyn Ltd",
+    "seller_name": "Hotelvyn",
+    "use_case": "Reporting for Fianhub"
+  }
+}

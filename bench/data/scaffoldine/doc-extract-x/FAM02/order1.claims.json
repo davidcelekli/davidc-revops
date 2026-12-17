@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Billed every quarter before the quarter starts; each invoice covers the coming quarter only.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: 08/06/2023",
+      "value": "2023-06-08"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 3,
+      "quote": "At the beginning of every new contract year it is raised by 5 per cent, measured against the remuneration of the year just ended, without the need for a declaration by the Provider or the consent of the Customer.",
+      "value": 5
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Commencement Date: 01/07/2023",
+      "value": "2023-07-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Billed every quarter before the quarter starts; each invoice covers the coming quarter only.",
+      "value": "m in o"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 48
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "The Buyer is in default if an invoice is still open when more than 30 days have gone by since the date it bears; until then no reminder will be sent.",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Runs For: 43 months",
+      "value": 36
+    }
+  ]
+}

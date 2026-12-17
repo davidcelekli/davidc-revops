@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 show scores 9, 9, 6, 6, 6, equal to report.json and to severity x effort; quoted answers match; 19 + 253 = 272 and 4 high / 6 medium recompute.",
+   "quote": "Severity high, effort S, score 9. Page: `references/wiki/failure-modes/unassigned-leads.md`."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount or currency sign appears; the report says no answer gave money.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (2.3 from 2, 3, 2; 2.0 from 2, 2), scores follow the printed rule and stage finding counts match.",
+   "quote": "| 2. Sales and deal execution | 3 | 2.3 | 2 | 4 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "References are citations and templates for the reader; an unexplained code (CWH-H03) is jargon, not an agent instruction or placeholder.",
+   "quote": "Trigger billing set-up from closed won (CWH-H03), so the first invoice goes out on its date."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Billing and collections is scored 2 Written, described as 'An ageing report and DSO are reviewed monthly', while finding 6 in the same area quotes 'Nobody owns it. We notice when cash is short.' and says overdue balances sit with no owner. Both cannot describe the same practice, and the report neither flags nor reconciles the clash.",
+   "quote": "Nobody owns it. We notice when cash is short."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three quote a mechanism with ids: no update cutoff (CAD-Q02), ninety ownerless leads (LLC-Q13), commit meaning different things by team (CAD-Q05); #4 quotes SDR-Q02.",
+   "quote": "There is no cutoff. Half the pipeline is updated during the call."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "The two high, quick fixes come first; medium #4 ahead of high #3 and #8 is explained, and the first step sizes exposure and deadlines with an instruction to reorder.",
+   "quote": "Why #4 starts before #3, #8 (high): #3, #8 take longer (effort M)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing, baseline, cutoff and fallback owners go to the RevOps leader, the meeting definition to the SDR leader, each dated; sales managers are named to enforce the cutoff.",
+   "quote": "Answers for it: the SDR leader (the wiki's split: the SDR and sales leaders, with RevOps building the fields and reports). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "All three first-phase fixes have a metric, population, day 7 baseline and day 60 check. Cutoff compliance and time to assignment test their mechanisms directly; pipeline per SDR, on AE-accepted opportunities, is a slower outcome test of #4.",
+   "quote": "Proof: Time to assignment measured on leads ready to be routed in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 272 answered, one answer per finding, advises a second source, and says unassessed is not healthy.",
+   "quote": "19 of 272 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Forecast, lead routing, SDR and collections fixes suit a mid-market seat-priced vendor; the one usage-priced finding rests on an answer about commitments and is flagged for confirmation; unknown calendar and unit are stated.",
+   "quote": "Note: the wiki scopes this failure to Hybrid pricing, Usage-based; confirm it applies here"
+  }
+ ]
+}

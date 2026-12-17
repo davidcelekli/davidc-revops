@@ -82,7 +82,7 @@ class IssuesAndRecords(unittest.TestCase):
         self.assertEqual((cells[1], cells[2]), ("3", "4"))
         self.assertIn("one record can carry more than one issue", top)
         fix = section(text, "## Fix plan")
-        self.assertIn("| 3 | $0 |", next(x for x in fix.splitlines() if "no activity in a year" in x))
+        self.assertIn("| 3 | 0 |", next(x for x in fix.splitlines() if "no activity in a year" in x))
 
 
 class ReviewGroups(unittest.TestCase):

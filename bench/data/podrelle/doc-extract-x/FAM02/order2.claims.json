@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Fees rise automatically by 3% per Contract Year, compounding.",
+      "value": 3
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Ciandline Oy",
+      "value": "Ciandline Oy"
+    },
+    {
+      "field": "arr",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Platform subscription, price per year: $8,640.00.",
+      "value": "8640.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: February 1, 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": false
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Fees rise automatically by 3% per Contract Year, compounding.",
+      "value": 4
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 67 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    }
+  ]
+}

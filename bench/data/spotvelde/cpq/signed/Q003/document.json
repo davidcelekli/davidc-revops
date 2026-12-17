@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quuskridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Birwiax",
+      "email": "quin.birwiax@quuskridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Quaeskbround",
+      "email": "pia.quaeskbround@spotvelde.example",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "af35d07cf5359a829b193d2e28d0b888adedd654827bd4cab2113b96e3853556",
+    "document.html": "ff3e072163bd7cfb8bc614abfdbba7aa67dd7156c388c70be30670f5a7e8eb71",
+    "document.pdf": "bae19bfcd0c6783d1a7c02ffb5975bbb00a7b48c75ed9d26773e7abf8383111a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "792fb9db58d2671e4b34322cb6b6135f75c3517ec1b42e727b15e5f99138ed10",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

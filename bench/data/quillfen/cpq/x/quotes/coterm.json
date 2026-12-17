@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Lessstack SA",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 27,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Lessstack SA",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40247",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Ulla Drowei",
+  "billing_email": "ap@lessstack.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Quillfen",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-QUIL-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Lessstack SA only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Quillfen",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ulla Drowei",
+   "email": "ulla.drowei@lessstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wilf Giaxjo",
+   "email": "wilf.giaxjo@quillfen.example",
+   "title": "Sales and Service Representative"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "44",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "28",
+     "starts_on": "2027-11-30",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "72",
+     "sku": "SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "72",
+     "sku": "SEAT"
+    }
+   ]
+  }
+ ]
+}

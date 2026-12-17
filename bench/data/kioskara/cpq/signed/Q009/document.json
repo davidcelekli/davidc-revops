@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shusszom",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bryn Corisk",
+      "email": "bryn.corisk@shusszom.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Bindtyv",
+      "email": "edda.bindtyv@kioskara.example",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "8d154281207358ebc22215d0570a64c533099ae4f800b885a8f9c366fb062664",
+    "document.html": "2bea0d9a23ad4595cbf6d3c6c803135547c5a27951957f028a1ddb8b5aa47720",
+    "document.pdf": "adc10605d12dc7fef8d22e055deba06742d4626285036e3db44b130a6a72ea77"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "551a4fa66e767cb409439ccbfff076ea070475020328bcd909250e109c73538f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

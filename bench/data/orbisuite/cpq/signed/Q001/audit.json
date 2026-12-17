@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORBI-Q001",
+      "quote_sha256": "26a0c12913643db8b2a0394bfc4c439d3b072dbbf67115e420a35348257e46d9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Shathsti",
+          "email": "quin.shathsti@graewell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Una Kismex",
+          "email": "una.kismex@orbisuite.example"
+        }
+      ],
+      "document_sha256": "feea5e33d55696b5dc9106a74eed3065579aafbece55eed2b206dfca6acfa10a",
+      "manifest_sha256": "de67995018b48edde3b62294f906ede5c3e690894f56a1c8043392e46872c703",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "16f878e113eed6e8d37161d958f7ee6873bb3f9d54d1dc3f1995d776c2972ede"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Shathsti",
+      "email": "quin.shathsti@graewell.example",
+      "signature_text": "Quin Shathsti",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "feea5e33d55696b5dc9106a74eed3065579aafbece55eed2b206dfca6acfa10a",
+      "manifest_sha256": "de67995018b48edde3b62294f906ede5c3e690894f56a1c8043392e46872c703",
+      "prev_hash": "16f878e113eed6e8d37161d958f7ee6873bb3f9d54d1dc3f1995d776c2972ede",
+      "hash": "90c7ff7c5ef8d9fe0bef25e6e0d4394dfd384003a20e2f4a5f79230bba748dff"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Una Kismex",
+      "email": "una.kismex@orbisuite.example",
+      "signature_text": "Una Kismex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "feea5e33d55696b5dc9106a74eed3065579aafbece55eed2b206dfca6acfa10a",
+      "manifest_sha256": "de67995018b48edde3b62294f906ede5c3e690894f56a1c8043392e46872c703",
+      "prev_hash": "90c7ff7c5ef8d9fe0bef25e6e0d4394dfd384003a20e2f4a5f79230bba748dff",
+      "hash": "d2f1c6976b810545f7eae543754465bc424fdf58cebb120e34d3b6c2a013cbb5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "feea5e33d55696b5dc9106a74eed3065579aafbece55eed2b206dfca6acfa10a",
+      "manifest_sha256": "de67995018b48edde3b62294f906ede5c3e690894f56a1c8043392e46872c703",
+      "prev_hash": "d2f1c6976b810545f7eae543754465bc424fdf58cebb120e34d3b6c2a013cbb5",
+      "hash": "b5f2aaaa0bbde3c7da869b2dd335bdf4dbdbfddf29910a314b9d2fe2758fce9e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "db7d78ae2533b83bd14de053bf209393d72c038bb58618cd9357da8e249ae8c8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "feea5e33d55696b5dc9106a74eed3065579aafbece55eed2b206dfca6acfa10a",
+      "manifest_sha256": "de67995018b48edde3b62294f906ede5c3e690894f56a1c8043392e46872c703",
+      "prev_hash": "b5f2aaaa0bbde3c7da869b2dd335bdf4dbdbfddf29910a314b9d2fe2758fce9e",
+      "hash": "42196f41b76a46d2d4303efbe58d1caebec64675227c4a14ce2effbde143bc56"
+    }
+  ]
+}

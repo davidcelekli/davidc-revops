@@ -1,0 +1,355 @@
+{
+  "account": "Druxridge LLC",
+  "account_id": "A00005",
+  "arr": [
+    {
+      "arr": 4032000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "annuals": [
+        4032000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-01-26",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 45,
+      "number": "OF-2025-0515",
+      "one_time": 604800,
+      "one_time_name": "Implementation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 4032000,
+          "end": "2027-01-31",
+          "fee": 8064000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 19200,
+          "qty": 210,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 9362304,
+      "recurring": 8064000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Wilf Queindlyv",
+        "Fia Narpeilt"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 201650,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-06-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.95"
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 8668800,
+      "tcv_stated": "plain",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-03-22",
+      "distractors": [],
+      "end": "2025-12-31",
+      "fee": 3000000,
+      "file": "doc-extract-x/FAM05/sow.pdf",
+      "format": "pdf",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 750000,
+          "due": "2025-04-30",
+          "name": "Signature of this order",
+          "pct": 25
+        },
+        {
+          "amount": 1500000,
+          "due": "2025-09-30",
+          "name": "Delivery",
+          "pct": 50
+        },
+        {
+          "amount": 750000,
+          "due": "2025-12-31",
+          "name": "Final acceptance",
+          "pct": 25
+        }
+      ],
+      "net_days": 90,
+      "number": "SOW-2025-505",
+      "one_time": 3000000,
+      "pages": 7,
+      "periods": [],
+      "product": "Framework retainer",
+      "quote_total": 3000000,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Noor Grendkom",
+        "Edda Feistan"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 150050,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        }
+      ],
+      "split": null,
+      "start": "2025-04-01",
+      "tcv": 3000000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-11-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1008000,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1008000,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Fiport",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 16",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 6",
+    "Counterparts": "Section 8",
+    "Data Protection": "Section 9",
+    "Fees": "Section 1",
+    "Governing Law": "Section 10",
+    "Indemnification": "Section 11",
+    "Insurance": "Section 12",
+    "Invalidity of Provisions": "Section 17",
+    "Non-Disclosure": "Section 7",
+    "Order of Precedence": "Section 15",
+    "Proprietary Rights": "Section 13",
+    "Records and Inspection": "Section 5",
+    "Service of Notices": "Section 14",
+    "Special Terms": "Section 4",
+    "Support": "Section 18",
+    "Survival": "Section 19",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 20"
+  },
+  "segments": [
+    {
+      "annual": 4032000,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Framework retainer",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "sow"
+}

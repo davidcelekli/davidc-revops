@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MEDR-Q009",
+      "quote_sha256": "4d280e25f75142f0fe4e7db440146ab386e41af77afaa93b5cdffbd4ed58e238",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Perrin Drebria",
+          "email": "perrin.drebria@shaworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Brianhialt",
+          "email": "odo.brianhialt@medrovik.example"
+        }
+      ],
+      "document_sha256": "796af3586fe3e651952073fe320179f02f4924a2ae990bcf1a50cb7ba0dbde18",
+      "manifest_sha256": "6835e8a68be98278121cf255299d707d8f0d6d1de06cb0099d48bf6a55049a42",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8d2f7fc6bfe13c0843c56821a56181ab46c6972853d2b9c106d774720e83c869"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Perrin Drebria",
+      "email": "perrin.drebria@shaworks.example",
+      "signature_text": "Perrin Drebria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "796af3586fe3e651952073fe320179f02f4924a2ae990bcf1a50cb7ba0dbde18",
+      "manifest_sha256": "6835e8a68be98278121cf255299d707d8f0d6d1de06cb0099d48bf6a55049a42",
+      "prev_hash": "8d2f7fc6bfe13c0843c56821a56181ab46c6972853d2b9c106d774720e83c869",
+      "hash": "a86d183bc1dbf7edbb0157f814bc85dd4058e1aa609b94d07f73415c68b2f8c5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Brianhialt",
+      "email": "odo.brianhialt@medrovik.example",
+      "signature_text": "Odo Brianhialt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "796af3586fe3e651952073fe320179f02f4924a2ae990bcf1a50cb7ba0dbde18",
+      "manifest_sha256": "6835e8a68be98278121cf255299d707d8f0d6d1de06cb0099d48bf6a55049a42",
+      "prev_hash": "a86d183bc1dbf7edbb0157f814bc85dd4058e1aa609b94d07f73415c68b2f8c5",
+      "hash": "4f9d61f89053b9274a32ec7fc4e896bd2ac21c9880a9f2bbd8819ab281e537b4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "796af3586fe3e651952073fe320179f02f4924a2ae990bcf1a50cb7ba0dbde18",
+      "manifest_sha256": "6835e8a68be98278121cf255299d707d8f0d6d1de06cb0099d48bf6a55049a42",
+      "prev_hash": "4f9d61f89053b9274a32ec7fc4e896bd2ac21c9880a9f2bbd8819ab281e537b4",
+      "hash": "f808359cede0639d04c7eac6c399b44dfba2d5b1121c5b015e37f36956161218"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "59244870734d3660ac74a325b3bb8cc36719e73e9e92caeb1e946742e4788f81",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "796af3586fe3e651952073fe320179f02f4924a2ae990bcf1a50cb7ba0dbde18",
+      "manifest_sha256": "6835e8a68be98278121cf255299d707d8f0d6d1de06cb0099d48bf6a55049a42",
+      "prev_hash": "f808359cede0639d04c7eac6c399b44dfba2d5b1121c5b015e37f36956161218",
+      "hash": "d416cebd7426f55ddc82308d10a49da668d7dd6946f2f4059644baf1fd978b34"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shypoint Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Shynddae",
+      "email": "ivo.shynddae@shypoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Rurza",
+      "email": "vero.rurza@crewmundo.example",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "2ff754f8b54badc97b503a4862ab718dde133b11b0bfecbfe426caf7068dfef4",
+    "document.html": "e31c88941d7acada02e9d1874f1a8127e702160bdd76557e7425feaa311c24e7",
+    "document.pdf": "8759927f49be40bd0276bcb6c91dddf30f1bcf6b77fbe95df15dcb781721f0b0"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "a0e20baf29fb9977414f1ae91b1f6c3a3a202f157648292edb8107892c0fbde7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

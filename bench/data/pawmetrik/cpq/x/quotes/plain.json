@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Shathline GmbH",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Shathline GmbH",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40580",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Hollis Quorov",
+  "billing_email": "ap@shathline.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Pawmetrik",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-PAWM-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared todo list and lasting records for the field teams",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shathline GmbH only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pawmetrik",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Quorov",
+   "email": "hollis.quorov@shathline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Quossshess",
+   "email": "hollis.quossshess@pawmetrik.example",
+   "title": "Clinic Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PWM-SOLO-EDITI"
+  },
+  {
+   "quantity": "20",
+   "sku": "PWM-VET-LICEN"
+  }
+ ]
+}

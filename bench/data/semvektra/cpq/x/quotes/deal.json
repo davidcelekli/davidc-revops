@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Trelthux Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Trelthux Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40506",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Soren Jastei",
+  "billing_email": "ap@trelthux.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Semvektra",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SEMV-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Trelthux Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Semvektra",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Soren Jastei",
+   "email": "soren.jastei@trelthux.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Shovcia",
+   "email": "bram.shovcia@semvektra.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SMV-COMMI-PLATF-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SMV-RELEV-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "SMV-DEDIC-ENDPO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SMV-INDEX-MIGRA"
+  }
+ ]
+}

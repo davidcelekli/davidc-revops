@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service period 1 June 2024 through 31 May 2027 (36 months).",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The fees for each Contract Year shall be invoiced in a single sum upon the commencement of the Contract Year to which they relate.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service period 1 June 2024 through 31 May 2027 (36 months).",
+      "value": "2024-06-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "From the date printed on an invoice the Client has 45 days in which to pay it.",
+      "value": "Net 45"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 1,
+      "quote": "A renewal quote showing a rise above 4% is to be read as if it showed a rise of exactly 4%, and a smaller rise, or none, stays as quoted.",
+      "value": 4
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Service period 1 June 2024 through 31 May 2027 (36 months).",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service period 1 June 2024 through 31 May 2027 (36 months).",
+      "value": "2027-06-30"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The fees for each Contract Year shall be invoiced in a single sum upon the commencement of the Contract Year to which they relate.",
+      "value": "m in o"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Service period 8 June 2024 through 31 May 2027 (36 months).",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    }
+  ]
+}

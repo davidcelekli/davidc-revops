@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Wren Harbou",
+    "billing_email": "ap@taexgru.example",
+    "company_number": "CN-29932",
+    "name": "Taexgru plc",
+    "phone": "555-0150",
+    "po_number": "PO-8270",
+    "registered_address": "61 Example Road",
+    "tax_id": "EX-TAX-671224"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "34",
+      "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Taexgru plc",
+  "signatories": [
+    {
+      "email": "wren.harbou@taexgru.example",
+      "name": "Wren Harbou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.nythgim@telquora.example",
+      "name": "Pia Nythgim",
+      "role": "provider",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Taexgru plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Analytics for Taexgru plc"
+  }
+}

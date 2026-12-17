@@ -1,0 +1,62 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "20 Example Road",
+    "billing_contact": "Xan Hiaskquei",
+    "billing_email": "ap@rihy.example",
+    "company_number": "CN-15151",
+    "name": "Rihy",
+    "phone": "555-0139",
+    "po_number": "PO-8196",
+    "registered_address": "89 Example Road",
+    "tax_id": "EX-TAX-914477"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+      "quantity": "44",
+      "sku": "KFF-OUTLE-EQUIP-LEASE"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Rihy",
+  "signatories": [
+    {
+      "email": "xan.hiaskquei@rihy.example",
+      "name": "Xan Hiaskquei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.thandkus@kafferino.example",
+      "name": "Wyn Thandkus",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Rihy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KAFF-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Kafferino Inc.",
+    "seller_name": "Kafferino",
+    "use_case": "Automation for Rihy"
+  }
+}

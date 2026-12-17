@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Castor AS",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 36,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Castor AS",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40654",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Sian Nouskpand",
+  "billing_email": "ap@castor.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Skolvente",
+  "seller_address": "Eksempelveien 8, 7011 Trondheim",
+  "order_number": "X-SKOL-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Castor AS only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Skolvente",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sian Nouskpand",
+   "email": "sian.nouskpand@castor.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Quin Bessgae",
+   "email": "quin.bessgae@skolvente.example",
+   "title": "Municipal Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "29750",
+     "sku": "SKL-CLASS-EDITI"
+    },
+    {
+     "quantity": "47",
+     "sku": "SKL-PUPIL-LICEN"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "SKL-TERM-START-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "29750",
+     "sku": "SKL-CLASS-EDITI"
+    },
+    {
+     "quantity": "94",
+     "sku": "SKL-PUPIL-LICEN"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "SKL-TERM-START-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "29750",
+     "sku": "SKL-CLASS-EDITI"
+    },
+    {
+     "quantity": "141",
+     "sku": "SKL-PUPIL-LICEN"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "SKL-TERM-START-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

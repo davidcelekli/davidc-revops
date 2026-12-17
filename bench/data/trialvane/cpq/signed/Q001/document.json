@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stourgate Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Teo Prothgraeth",
+      "email": "teo.prothgraeth@stourgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Noor Liarbriath",
+      "email": "noor.liarbriath@trialvane.example",
+      "title": "Account Director"
+    }
+  ],
+  "files": {
+    "document.md": "732fc22690e8d72191a499b68286efc4aeff8f0ca82ada57a71e767c564fe1d0",
+    "document.html": "130e9703761d5e85cab89cfa9acb85f6e169a9ac026673280f0c3d865e403223",
+    "document.pdf": "859961106420026f39081dcee9a297c1856876e0b07b6b96f6dc3aef2258ca00"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ac2e012ae423fe2bf3b9c51f729e797c6077f9a02bf82c3dd15b07202a57d5b3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

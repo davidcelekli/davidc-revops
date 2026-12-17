@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 3,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 5 percent for the same scope of Services.",
+      "value": 5
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: 26 May 2025",
+      "value": "2025-05-26"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 3,
+      "quote": "That statement is not too late so long as, on the day it is received, at least 3 months of the current term are still to run.",
+      "value": "3 months"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Total Contract Value: $92,400.00",
+      "value": "92400.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 5 percent for the same scope of Services.",
+      "value": 6
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Client: Fiajys",
+      "value": "Fiajys"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 12 percent for the same scope of Services.",
+      "value": 5
+    }
+  ]
+}

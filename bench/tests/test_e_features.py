@@ -264,9 +264,10 @@ class Plan(unittest.TestCase):
         with open(os.path.join(BENCH, "roster.json"), encoding="utf-8") as fh:
             roster = json.load(fh)
         plans = [plan_plants.plan_for(i, co) for i, co in enumerate(roster["companies"])]
-        typed = [p for p in plans if p["slug"] not in plan_plants.NO_TYPE_COMPANIES]
-        untyped = [p for p in plans if p["slug"] in plan_plants.NO_TYPE_COMPANIES]
-        self.assertEqual(len(untyped), len(plan_plants.NO_TYPE_COMPANIES))
+        no_type = {*plan_plants.NO_TYPE_COMPANIES, *(co["slug"] for co in roster["companies"] if co.get("no_type"))}
+        typed = [p for p in plans if p["slug"] not in no_type]
+        untyped = [p for p in plans if p["slug"] in no_type]
+        self.assertEqual(len(untyped), len(no_type))
         for p in plans:
             fts = [e["finding_type"] for e in p["plants"]]
             want, other = ("no_type_column", "conversion_by_type") if p in untyped else \

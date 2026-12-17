@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Divale",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Elin Zosstryv",
+      "email": "elin.zosstryv@divale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Niasa",
+      "email": "faro.niasa@telquora.example",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "4c3f067dddb485163ef62efda3c694319059d41c4e8ec69d714b496153c44bed",
+    "document.html": "5111a7bf1acc3bb681f79c2fbc6d0c06afeacf336525b5e1b6146c6c3e1265ec",
+    "document.pdf": "3cb7494b2de076b00a7a8701b51c5d1844b6a73c6c01ca2b92692c7591551c54"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "eae255dc444c02937e19deda3ae3a486c96bbc46ec0f94bdaed399e12e324807",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

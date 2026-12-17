@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Wialthiv",
+      "value": "Wialthiv"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 75",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer Name: Wialthiv",
+      "value": "Wialthiv Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Payment Terms: Net 75",
+      "value": "Net 90"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 82",
+      "value": "Net 75"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "55 Example Road",
+    "billing_contact": "Xan Neltrei",
+    "billing_email": "ap@virnroum.example",
+    "company_number": "CN-77387",
+    "name": "Virnroum",
+    "phone": "555-0135",
+    "po_number": "PO-9377",
+    "registered_address": "54 Example Road",
+    "tax_id": "EX-TAX-103952"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+      "quantity": "33",
+      "sku": "KFF-OUTLE-EQUIP-LEASE"
+    }
+  ],
+  "name": "Order form: Virnroum",
+  "signatories": [
+    {
+      "email": "xan.neltrei@virnroum.example",
+      "name": "Xan Neltrei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.thandkus@kafferino.example",
+      "name": "Wyn Thandkus",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Virnroum only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KAFF-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Kafferino Inc.",
+    "seller_name": "Kafferino",
+    "use_case": "Automation for Virnroum"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-UNDE-Q001",
+      "quote_sha256": "046c5d816de6cec88b03a11f649a8781c726f1839ae6d8edbd116dd4144eda3e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bram Therksta",
+          "email": "bram.therksta@grohy.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Teo Trixstath",
+          "email": "teo.trixstath@underwrixa.example"
+        }
+      ],
+      "document_sha256": "70a6bcef5acf0e0aaa5a4d75b3a4676c4c13f8a26fc8e1d95db9568fade9c17a",
+      "manifest_sha256": "73cd5f277818a4a8bb015ea557cd59fe54422cff1f2a864d5152d1418bb3b8b9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e166340b1c44684b1dde6fd03537a90575b035db326091f6e06c9067b7c60a47"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bram Therksta",
+      "email": "bram.therksta@grohy.example",
+      "signature_text": "Bram Therksta",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "70a6bcef5acf0e0aaa5a4d75b3a4676c4c13f8a26fc8e1d95db9568fade9c17a",
+      "manifest_sha256": "73cd5f277818a4a8bb015ea557cd59fe54422cff1f2a864d5152d1418bb3b8b9",
+      "prev_hash": "e166340b1c44684b1dde6fd03537a90575b035db326091f6e06c9067b7c60a47",
+      "hash": "88847b56afd0e0029859f53016c16a528b5012b91b4a2dd54967471ba09830e6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Teo Trixstath",
+      "email": "teo.trixstath@underwrixa.example",
+      "signature_text": "Teo Trixstath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "70a6bcef5acf0e0aaa5a4d75b3a4676c4c13f8a26fc8e1d95db9568fade9c17a",
+      "manifest_sha256": "73cd5f277818a4a8bb015ea557cd59fe54422cff1f2a864d5152d1418bb3b8b9",
+      "prev_hash": "88847b56afd0e0029859f53016c16a528b5012b91b4a2dd54967471ba09830e6",
+      "hash": "83d9b82e738a845584b845e27a922cc8cd8cf346b665fd33eb56c407bd635237"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "70a6bcef5acf0e0aaa5a4d75b3a4676c4c13f8a26fc8e1d95db9568fade9c17a",
+      "manifest_sha256": "73cd5f277818a4a8bb015ea557cd59fe54422cff1f2a864d5152d1418bb3b8b9",
+      "prev_hash": "83d9b82e738a845584b845e27a922cc8cd8cf346b665fd33eb56c407bd635237",
+      "hash": "ab77e2d3f378ae809a23a34c634440f4aa13b057d1c6a4a00a41c36d6afecc97"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1e556185b02fe27e96e910328a35449bd3ca3b296d0fdbaa3b3137d16051073b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "70a6bcef5acf0e0aaa5a4d75b3a4676c4c13f8a26fc8e1d95db9568fade9c17a",
+      "manifest_sha256": "73cd5f277818a4a8bb015ea557cd59fe54422cff1f2a864d5152d1418bb3b8b9",
+      "prev_hash": "ab77e2d3f378ae809a23a34c634440f4aa13b057d1c6a4a00a41c36d6afecc97",
+      "hash": "990958e98f266365309f307beb3baea74ed407639c0c0dad2e721d24f96a6c55"
+    }
+  ]
+}

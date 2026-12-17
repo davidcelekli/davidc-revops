@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "accounts": 362,
+  "activities": 1831,
+  "amendments": 23,
+  "approvals": 169,
+  "arr_movements": 1785,
+  "calls": 4,
+  "close_date_changes": 570,
+  "contact_roles": 1172,
+  "contacts": 1138,
+  "contracts": 382,
+  "crm_fields": 12,
+  "departments": 11,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 29,
+  "events": 2,
+  "forecast_calls": 217,
+  "health_signals": 894,
+  "invoices": 627,
+  "opportunities": 587,
+  "opportunity_changes": 1464,
+  "plants": 134,
+  "price_changes": 0,
+  "price_rules": 6,
+  "products": 47,
+  "prospects": 84,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 1370,
+  "stage_events": 2460,
+  "stages": 6,
+  "targets": 103,
+  "territories": 18,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 13,
+   "finding_type": "stale_deal",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "data-audit"
+  },
+  {
+   "entry": 14,
+   "finding_type": "stale_decoy",
+   "n": 0,
+   "reason": "no fitting deal",
+   "skill": "data-audit"
+  },
+  {
+   "entry": 48,
+   "finding_type": "stage_stall",
+   "n": 0,
+   "reason": "no stage with 10 won visits in the closed window",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 49,
+   "finding_type": "long_silence",
+   "n": 0,
+   "reason": "no open deal old enough",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 50,
+   "finding_type": "quiet_decoy",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 50,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "korvanta"
+}

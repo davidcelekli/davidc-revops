@@ -162,3 +162,9 @@ Schema unchanged.
   (amendment from its start, or an add-on order when the renewal carries an uplift). Expansions held for a
   renewal that is then lost become add-on orders.
 - churn steering: in a licence_change year the non-event churn pace is 0.6x (nettlebank 2025 was 15.8% against 6-15; now 11.5%, EV-NB-01 trace still holds).
+
+## Cohort 3 company fields (2026-12-15)
+
+- `company` gains four optional fields, set only for companies 51 to 100: `revops_maturity` (1 to 5), `org_shape`,
+  `catalogue_kind`, `customer_base`. They copy the roster, so keys and exports can slice by them. The first 50 worlds
+  don't carry them.

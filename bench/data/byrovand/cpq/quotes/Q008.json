@@ -1,0 +1,59 @@
+{
+  "currency": "SEK",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Xan Hatre",
+    "billing_email": "ap@griford.example",
+    "company_number": "CN-34832",
+    "name": "Griford SA",
+    "phone": "555-0167",
+    "po_number": "PO-9027",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-603927"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "BYR-FRAME-RETAI"
+    },
+    {
+      "quantity": "5",
+      "sku": "BYR-ARCHI-DAY"
+    }
+  ],
+  "name": "Order form: Griford SA",
+  "signatories": [
+    {
+      "email": "xan.hatre@griford.example",
+      "name": "Xan Hatre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.quussstal@byrovand.example",
+      "name": "Juno Quussstal",
+      "role": "provider",
+      "title": "Key Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Griford SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BYRO-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SE",
+    "seller_legal_name": "Byrovand Arkiv Inc.",
+    "seller_name": "Byrovand Arkiv",
+    "use_case": "Operations for Griford SA"
+  }
+}

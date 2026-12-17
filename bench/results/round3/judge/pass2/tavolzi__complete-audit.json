@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "285 planned / 19 answered / 266 unanswered and 4 high / 6 medium match report.json; the unanswered list has 266 IDs. The first five findings' severity, effort and score match too.",
+   "quote": "- 285 questions planned for this profile, 19 answered, 266 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no amounts of company money and no currency sign at all, so no foreign sign appears.",
+   "quote": "It doesn't know the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Mean level (4,4,4,3 = 3.8), score (severity x effort) and the stage finding counts do what their headings say.",
+   "quote": "| 2. Sales and deal execution | 4 | 3.8 | 3 | 2 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are source citations announced up front; no agent instructions, SKILL.md notes or unfilled placeholders.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The maturity table rates Deal desk and Closed-won handoff '4 Managed', saying every desk approval is recorded on the deal, while high finding #4 quotes 'It depends who you ask. Approvals are in chat.' and high finding #1 says the CSM gets only a name and a start date. The report doesn't acknowledge the clash.",
+   "quote": "Every desk approval, rep certification and order check is recorded on the deal."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "fail",
+   "reason": "The top three quote interview answers, but conflicting evidence goes unnamed: finding #1 sits in Closed-won handoff, scored 4 Managed (inputs 'flow without retyping') on an agreed rubric line, while ONB-Q01 says the CSM gets 'A name and a start date'. The report neither names that conflict nor says what fact would settle it.",
+   "quote": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Order is severity x effort only; the report admits it knows no money or deadline. So medium #3 (effort S) starts in days 1-30 ahead of high #4 and #5. The days 1-30 plan baselines metrics but has no step to gather exposure or deadlines.",
+   "quote": "so #3 (medium severity) starts in the first 30 days while #4, #5 (high) wait."
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "Action #3 is owned by two leaders jointly ('the SDR and sales leaders') with no single accountable person; no first-phase action has a due date beyond the 30-day window, and the report hands that job to the reader.",
+   "quote": "Owner: the SDR and sales leaders, with RevOps building the fields and reports."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase actions have a metric name and a baseline step but no eligible population and no check date; 'Done when' only says the metric 'moves as the page says'. Pipeline per SDR also doesn't test #3's mechanism (acceptance of agreed meetings).",
+   "quote": "Each still needs today's value, who or what it counts, a target and a check date, written down before anything changes."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States coverage (19 of 285), that all 10 findings rest on one answer, the next check (ask a second person or check the records), and that unassessed areas are not healthy.",
+   "quote": "These areas are not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Beyond a one-line profile, nothing uses the buyer's calendar or revenue unit: the plan runs on generic 'Days 1-30' with no fiscal quarter, renewal date, ARR or contract value, and the report says it doesn't know the money or deadlines. The steps are the wiki's general fixes, not fitted to this motion.",
+   "quote": "Put a figure and the next deadline (a renewal, a quarter end, an audit) beside each, and move up what can't wait."
+  }
+ ]
+}

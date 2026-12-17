@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Feigrove Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Feigrove Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40506",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Sable Duvgei",
+  "billing_email": "ap@feigrove.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Grantolio",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-GRAN-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Feigrove Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Grantolio",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sable Duvgei",
+   "email": "sable.duvgei@feigrove.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Geizo",
+   "email": "dorin.geizo@grantolio.example",
+   "title": "First Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "GRN-GRANT-WRITE-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SUP-PREM"
+  },
+  {
+   "quantity": "60",
+   "sku": "SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "ONBOARD"
+  }
+ ]
+}

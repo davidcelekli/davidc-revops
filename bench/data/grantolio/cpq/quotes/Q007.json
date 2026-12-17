@@ -1,0 +1,55 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "28 Example Road",
+    "billing_contact": "Quin Quijae",
+    "billing_email": "ap@beimhub.example",
+    "company_number": "CN-35251",
+    "name": "Beimhub LLC",
+    "phone": "555-0161",
+    "po_number": "PO-3144",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-285131"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "51",
+      "sku": "GRN-GRANT-WRITE-SEAT"
+    }
+  ],
+  "name": "Order form: Beimhub LLC",
+  "signatories": [
+    {
+      "email": "quin.quijae@beimhub.example",
+      "name": "Quin Quijae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.geizo@grantolio.example",
+      "name": "Dorin Geizo",
+      "role": "provider",
+      "title": "First Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Beimhub LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRAN-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grantolio Inc.",
+    "seller_name": "Grantolio",
+    "use_case": "Analytics for Beimhub LLC"
+  }
+}

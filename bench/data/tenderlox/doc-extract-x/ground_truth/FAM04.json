@@ -1,0 +1,391 @@
+{
+  "account": "Cyworks",
+  "account_id": "A00048",
+  "arr": [
+    {
+      "arr": 528000,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 772800,
+      "date": "2025-09-01"
+    },
+    {
+      "arr": 528000,
+      "date": "2026-09-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        528000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 30,
+      "number": "OF-2025-0416",
+      "one_time": 52800,
+      "one_time_name": "Implementation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 528000,
+          "end": "2026-12-31",
+          "fee": 1056000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 9600,
+          "qty": 55,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Network licence and spares cover",
+      "quote_total": 1108800,
+      "recurring": 1056000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Vale Siaci",
+        "Perrin Laeskvou"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2650
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-09-15"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 1108800,
+      "tcv_stated": "unusual",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        244800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-08-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2026-08-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 45,
+      "number": "OF-2025-0426",
+      "one_time": 36700,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 244800,
+          "end": "2026-08-31",
+          "fee": 244800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 8160,
+          "qty": 30,
+          "start": "2025-09-01"
+        }
+      ],
+      "product": "Retired vehicle mount",
+      "quote_total": 281500,
+      "recurring": 244800,
+      "relation": {
+        "prev": "order1",
+        "slot": "negated_replacement"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Zuri Triavcem",
+        "Vale Styxdias"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        }
+      ],
+      "start": "2025-09-01",
+      "start_event": null,
+      "tcv": 281500,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2026-08-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-09-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 528000,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 528000,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 61200,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 61200,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 61200,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 61200,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Kirnbase",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 20",
+    "Applicable Law and Place of Jurisdiction": "Section 8",
+    "Billing and Payment": "Section 16",
+    "Checking up on us": "Section 8",
+    "Earlier Agreements": "Section 17",
+    "Fault Clearance on Equipment": "Section 19",
+    "Fees": "Section 14",
+    "Foreign Trade Reservation": "Section 12",
+    "Form of Conclusion": "Section 6",
+    "Getting in touch": "Section 10",
+    "House rules": "Section 2",
+    "If part of this does not hold up": "Section 11",
+    "If something goes wrong": "Section 9",
+    "Keeping things private": "Section 5",
+    "Nature of Generated Output": "Section 13",
+    "No favours": "Section 3",
+    "People who help us": "Section 12",
+    "Ranking of the Tender Documents": "Section 17",
+    "Security of Supply": "Section 4",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 15",
+    "Things nobody can control": "Section 13",
+    "Training Data and Privacy": "Section 7",
+    "Transport and Liability Cover": "Section 15",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 528000,
+      "doc": "order1",
+      "end": "2026-12-31",
+      "line": "Network licence and spares cover",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 244800,
+      "doc": "order2",
+      "end": "2026-08-31",
+      "line": "Retired vehicle mount",
+      "start": "2025-09-01"
+    }
+  ],
+  "story": "lookalike"
+}

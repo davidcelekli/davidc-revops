@@ -1,6 +1,6 @@
 # Catalogue and pricing rule check
 
-11 products and 15 rules, checked as of 2026-12-01. 6 findings.
+11 products and 16 rules, checked as of 2026-12-01. 6 findings.
 
 ## Findings
 

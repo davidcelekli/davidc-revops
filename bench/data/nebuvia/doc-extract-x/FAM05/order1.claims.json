@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Expiry Date: 31/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Nothing is payable per seat as long as consumption stays within the bundle.",
+      "value": "1.75"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 20.160,00",
+      "value": "20160.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Commencement Date: 01/02/2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: 09/01/2025",
+      "value": "2025-01-09"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Expiry Date: 31/01/2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 60 days.",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Runs For: 31 months",
+      "value": 24
+    }
+  ]
+}

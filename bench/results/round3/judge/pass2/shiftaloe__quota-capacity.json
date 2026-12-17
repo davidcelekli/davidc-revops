@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "1,712,000 against 834,000 is +105%; net capacity 960,375 matches the output.",
+   "quote": "quotas sum to $1,712,000, +105% against the target"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in $, the data's currency.",
+   "quote": "| Capacity, net (bottom-up) | $960,375 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Utilisation follows its stated formula: 873,751 / 888,772 = 0.98.",
+   "quote": "0.98 (actual credited bookings $873,751 / capacity re-run on the actual roster $888,772)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholder text that a sales or finance reader would not understand as a data request.",
+   "quote": "| Capacity, net (bottom-up) | $960,375 |"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Target, quota sum and net capacity agree across the findings and tables.",
+   "quote": "quotas sum to $1,712,000, +105% against the target"
+  }
+ ]
+}

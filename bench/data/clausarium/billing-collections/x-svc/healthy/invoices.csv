@@ -1,0 +1,14 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,owner
+SI00,Steady North,SC0,2026-02-01,2026-03-03,2026-02-01,2026-04-30,1200.0,EUR,invoice,subscription,Paid,Sam
+SI01,Steady North,SC0,2026-05-01,2026-05-31,2026-05-01,2026-07-31,1200.0,EUR,invoice,subscription,Paid,Sam
+SI02,Steady North,SC0,2026-08-01,2026-08-31,2026-08-01,2026-10-31,1200.0,EUR,invoice,subscription,Paid,Sam
+SI03,Steady North,SC0,2026-11-01,2026-12-01,2026-11-01,2027-01-31,1200.0,EUR,invoice,subscription,Paid,Sam
+SI10,Steady South,SC1,2026-03-01,2026-03-31,2026-03-01,2026-05-31,2400.0,EUR,invoice,subscription,Paid,Sam
+SI11,Steady South,SC1,2026-06-01,2026-07-01,2026-06-01,2026-08-31,2400.0,EUR,invoice,subscription,Paid,Sam
+SI12,Steady South,SC1,2026-09-01,2026-10-01,2026-09-01,2026-11-30,2400.0,EUR,invoice,subscription,Paid,Sam
+SI20,Steady East,SC2,2026-04-01,2026-05-01,2026-04-01,2026-06-30,3600.0,EUR,invoice,subscription,Paid,Sam
+SI21,Steady East,SC2,2026-07-01,2026-07-31,2026-07-01,2026-09-30,3600.0,EUR,invoice,subscription,Paid,Sam
+SI22,Steady East,SC2,2026-10-01,2026-10-31,2026-10-01,2026-12-31,3600.0,EUR,invoice,subscription,Paid,Sam
+SI30,Steady West,SC3,2026-05-01,2026-05-31,2026-05-01,2026-07-31,4800.0,EUR,invoice,subscription,Paid,Sam
+SI31,Steady West,SC3,2026-08-01,2026-08-31,2026-08-01,2026-10-31,4800.0,EUR,invoice,subscription,Paid,Sam
+SI32,Steady West,SC3,2026-11-01,2026-12-01,2026-11-01,2027-01-31,4800.0,EUR,invoice,subscription,Paid,Sam

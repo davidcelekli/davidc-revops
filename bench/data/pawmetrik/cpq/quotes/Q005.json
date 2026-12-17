@@ -1,0 +1,57 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "32 Example Road",
+    "billing_contact": "Yuki Quiazo",
+    "billing_email": "ap@lindridge.example",
+    "company_number": "CN-73678",
+    "name": "Lindridge",
+    "phone": "555-0157",
+    "po_number": "PO-7518",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-869412"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "19",
+      "sku": "PWM-VET-LICEN"
+    }
+  ],
+  "name": "Order form: Lindridge",
+  "signatories": [
+    {
+      "email": "yuki.quiazo@lindridge.example",
+      "name": "Yuki Quiazo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.zorkthi@pawmetrik.example",
+      "name": "Bram Zorkthi",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Lindridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Automation for Lindridge"
+  }
+}

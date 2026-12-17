@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: October 20, 2025",
+      "value": "2025-10-20"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Brouvwol",
+      "value": "Brouvwol"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: CA$36,960.00",
+      "value": "36960.00"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: October 20, 2025",
+      "value": "2025-11-20"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Signature Date: October 27, 2025",
+      "value": "2025-10-20"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

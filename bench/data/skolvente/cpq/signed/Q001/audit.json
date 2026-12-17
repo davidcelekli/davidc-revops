@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SKOL-Q001",
+      "quote_sha256": "fceba553a3f406adff046749d271d8dfa8321522141d107ffe0a95e7be5cd88c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Teo Trouceix",
+          "email": "teo.trouceix@seskloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Liv Shevfaend",
+          "email": "liv.shevfaend@skolvente.example"
+        }
+      ],
+      "document_sha256": "f3526d90a60ff5261b0995da8a1c108048cba66a5889ca8fd66d114d1a82b93e",
+      "manifest_sha256": "960c5f7948286ee240da98d7bbdb6af477d033f1b9d0d5c47d3d4c70c38ea127",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "36587a97b910ac5798d31fd9d8a223e81ba36b04b860ab8bec84d8f4e445d2b3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Teo Trouceix",
+      "email": "teo.trouceix@seskloft.example",
+      "signature_text": "Teo Trouceix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f3526d90a60ff5261b0995da8a1c108048cba66a5889ca8fd66d114d1a82b93e",
+      "manifest_sha256": "960c5f7948286ee240da98d7bbdb6af477d033f1b9d0d5c47d3d4c70c38ea127",
+      "prev_hash": "36587a97b910ac5798d31fd9d8a223e81ba36b04b860ab8bec84d8f4e445d2b3",
+      "hash": "9e47ec74d89b35e2d6f465fe48a6c23f551e93473a11ccd32a99f70f32077197"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Liv Shevfaend",
+      "email": "liv.shevfaend@skolvente.example",
+      "signature_text": "Liv Shevfaend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f3526d90a60ff5261b0995da8a1c108048cba66a5889ca8fd66d114d1a82b93e",
+      "manifest_sha256": "960c5f7948286ee240da98d7bbdb6af477d033f1b9d0d5c47d3d4c70c38ea127",
+      "prev_hash": "9e47ec74d89b35e2d6f465fe48a6c23f551e93473a11ccd32a99f70f32077197",
+      "hash": "8a5e5a2cc5f684443a29b4fee1bd83ad1263fd701549a633ecf82399c3c1419b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f3526d90a60ff5261b0995da8a1c108048cba66a5889ca8fd66d114d1a82b93e",
+      "manifest_sha256": "960c5f7948286ee240da98d7bbdb6af477d033f1b9d0d5c47d3d4c70c38ea127",
+      "prev_hash": "8a5e5a2cc5f684443a29b4fee1bd83ad1263fd701549a633ecf82399c3c1419b",
+      "hash": "4969f7603bc9d45be65363ab1cecf5124cd5118dfd5737e5a51a0d396070308f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "af0280f9b0f8d603beaaf5b52d71ace2fbda7fe964a087eec2375820cdd05c07",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f3526d90a60ff5261b0995da8a1c108048cba66a5889ca8fd66d114d1a82b93e",
+      "manifest_sha256": "960c5f7948286ee240da98d7bbdb6af477d033f1b9d0d5c47d3d4c70c38ea127",
+      "prev_hash": "4969f7603bc9d45be65363ab1cecf5124cd5118dfd5737e5a51a0d396070308f",
+      "hash": "61e901fd4d07bc046f04f1f95213263ef3a57d293bdca31153ebd0137890eb47"
+    }
+  ]
+}

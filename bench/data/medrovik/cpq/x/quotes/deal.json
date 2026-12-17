@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Tissfo AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Tissfo AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40506",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Hale Kijyl",
+  "billing_email": "ap@tissfo.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tissfo AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Kijyl",
+   "email": "hale.kijyl@tissfo.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "MDR-PUMP-FLEET-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "MDR-24-HOUR-CLINI"
+  },
+  {
+   "quantity": "60",
+   "sku": "MDR-INFUS-PUMP-CONTR"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MDR-INSTA-ACCEP-TEST"
+  }
+ ]
+}

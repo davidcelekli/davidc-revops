@@ -1,0 +1,57 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Gale Triassnaem",
+    "billing_email": "ap@grandaex.example",
+    "company_number": "CN-98555",
+    "name": "Grandaex AG",
+    "phone": "555-0151",
+    "po_number": "PO-6700",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-674144"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "20",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+  ],
+  "name": "Order form: Grandaex AG",
+  "signatories": [
+    {
+      "email": "gale.triassnaem@grandaex.example",
+      "name": "Gale Triassnaem",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.nunpask@gridovar.example",
+      "name": "Cora Nunpask",
+      "role": "provider",
+      "title": "Project Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Grandaex AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Operations for Grandaex AG"
+  }
+}

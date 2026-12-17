@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grorbase",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Steithpyth",
+      "email": "sian.steithpyth@grorbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Wudrun",
+      "email": "cora.wudrun@mainfrost.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "78115799a889224794ae40c488f42b5d0ec0e7aeea9f049283f9851a11389658",
+    "document.html": "57e924cc2cdd9e69a4ac346c3f023a858af490bb30331f3d78726ffcc3662727",
+    "document.pdf": "580915da26aff62080ede7c1e57cbcf1e548a56db99d550680b8ef2a52b76bef"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c7182d028a68c854d2e6735b451c2e3f428e9391b240d2b81533a26433a3b0ff",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Haerkford Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Peithru",
+      "email": "ada.peithru@haerkford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gil Zaemei",
+      "email": "gil.zaemei@helpdrona.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5b02a9568d616a3231936d474cea204bac8e2975c622f6a7d547657ec35943df",
+    "document.html": "25bee8b94ee31d173560b6a5289e13830808eff9702d20d814699cde1b306450",
+    "document.pdf": "d3f6e8f40707121c7e9d632761c1b63514ddbf14e397b9877957e1b00b623023"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d2c637aa7567f05a43a2f3271700b765400a6dfd686d1475043f220b5e8b2163",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

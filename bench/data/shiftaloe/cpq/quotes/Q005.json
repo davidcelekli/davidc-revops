@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "54 Example Road",
+    "billing_contact": "Hale Tiarnqua",
+    "billing_email": "ap@gryxpia.example",
+    "company_number": "CN-84176",
+    "name": "Gryxpia BV",
+    "phone": "555-0181",
+    "po_number": "PO-3737",
+    "registered_address": "74 Example Road",
+    "tax_id": "EX-TAX-729789"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+      "quantity": "52",
+      "sku": "SHF-POSTE-BED-UNIT"
+    }
+  ],
+  "name": "Order form: Gryxpia BV",
+  "signatories": [
+    {
+      "email": "hale.tiarnqua@gryxpia.example",
+      "name": "Hale Tiarnqua",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.gissprialt@shiftaloe.example",
+      "name": "Rhea Gissprialt",
+      "role": "provider",
+      "title": "Facility Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gryxpia BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SHIF-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Shiftaloe Inc.",
+    "seller_name": "Shiftaloe",
+    "use_case": "Analytics for Gryxpia BV"
+  }
+}

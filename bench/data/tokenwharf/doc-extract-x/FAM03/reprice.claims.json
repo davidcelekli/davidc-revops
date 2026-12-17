@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Haendke",
+      "value": "Haendke"
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Annual Subscription Fee: S$6,000.00",
+      "value": "6000.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Effective Date: November 1, 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Client: Haendke",
+      "value": "Haendke Holdings"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Annual Subscription Fee: S$6,000.00",
+      "value": "6600.00"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Annual Subscription Fee: S$13,000.00",
+      "value": "6000.00"
+    }
+  ]
+}

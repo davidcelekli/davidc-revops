@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (2 overdue, 1 without handoff, Priority below goal, 5 breaches, 3 unprovisioned) match findings.csv.",
+   "quote": "| high | SLA breach | 5 | TK00138, TK00139, TK00140, TK00143, TK00144 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts are summed; the report says the accounts mix BRL, INR and USD and leaves revenue share out.",
+   "quote": "accounts mix currencies (BRL, INR, USD): revenue share is not assessed; ARR is never summed across currencies"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Compliance, client share and ticket share recompute (140/147 = 95.2%; 34, 38 and 78 of 150 tickets).",
+   "quote": "First-response compliance over all tiers 95.2% of 147 due (goal 95.0%)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Inputs are listed by file name as provenance; no agent text.",
+   "quote": "Sections without an input file say \"not assessed\"."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "7 breaches against 5 in the findings is explained line by line (one not top tier, one only 0.5h late).",
+   "quote": "Breaches: 7 in the window, all in sla_breaches.csv; 6 of them by 1h or more, so to be escalated."
+  }
+ ]
+}

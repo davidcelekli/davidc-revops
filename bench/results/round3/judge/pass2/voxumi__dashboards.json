@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The opening takeaways match the data files: coverage 0.8485 against 3.7253, point estimate 299,805,487, commit and best case both 266,266,434, Odo Stilei +29.9% over 4 quarters, win rate 39.74.",
+   "quote": "Open pipeline covers 0.8x of 2026-Q4"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Tiles, headings and tables state KRW, and no dollar or other sign is attached to an amount.",
+   "quote": "Amount (KRW)"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "\"35% of deals stop between\" the two stages counts deals that were won straight from Decision Maker Bought-In. Of 55 there, 31 won (56.4%) but only 24 of them via Contract Sent (66.7% of 36), so 7 of the 19 that \"stop\" were wins; 12 of 55 (22%) were lost, no more than at Qualified or Contract Sent.",
+   "quote": "35% of deals stop between Decision Maker Bought-In and Contract Sent"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Visible text is written to a sales leader: bracket tags are explained and missing data is named in plain words. No agent instruction or unfilled text.",
+   "quote": "What the brackets mean:"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The waterfall foots from 342.3m to 153.9m, seven stuck deals matches the aging table, and the ten listed deals sum to 278.6m. Low open coverage beside a beaten target is reconciled by the 2.3x won-plus-open line.",
+   "quote": "won deals are not counted in it"
+  }
+ ]
+}

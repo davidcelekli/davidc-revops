@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LEXU-Q004",
+      "quote_sha256": "85243efc5ae7ec10769be0b396376ce3ca4f388adcefd0d5cb46bbb63f977b12",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Viaquav",
+          "email": "yves.viaquav@trasvess.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Treinmev",
+          "email": "cass.treinmev@lexumbra.example"
+        }
+      ],
+      "document_sha256": "45be7c504ba476d87d3b09cb8f0c128501aeb78c4f032ad9875bc7b804fbb067",
+      "manifest_sha256": "88cd945beccea5ddc94623545f2c2b6507da4152629b93add42bb9c5f4236d1e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bc97b71e301b56ec75e7dcdea8f66060ac4a32f753ce231e9be019fe4df0b293"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Viaquav",
+      "email": "yves.viaquav@trasvess.example",
+      "signature_text": "Yves Viaquav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "45be7c504ba476d87d3b09cb8f0c128501aeb78c4f032ad9875bc7b804fbb067",
+      "manifest_sha256": "88cd945beccea5ddc94623545f2c2b6507da4152629b93add42bb9c5f4236d1e",
+      "prev_hash": "bc97b71e301b56ec75e7dcdea8f66060ac4a32f753ce231e9be019fe4df0b293",
+      "hash": "a24cd9b87d172ec0137be987973de4529f178afe4342b23075c933c308582183"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Treinmev",
+      "email": "cass.treinmev@lexumbra.example",
+      "signature_text": "Cass Treinmev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "45be7c504ba476d87d3b09cb8f0c128501aeb78c4f032ad9875bc7b804fbb067",
+      "manifest_sha256": "88cd945beccea5ddc94623545f2c2b6507da4152629b93add42bb9c5f4236d1e",
+      "prev_hash": "a24cd9b87d172ec0137be987973de4529f178afe4342b23075c933c308582183",
+      "hash": "9428365ca65ef4da7d5401cf602621671c8c12c9887d21369d2dedf409302baf"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "45be7c504ba476d87d3b09cb8f0c128501aeb78c4f032ad9875bc7b804fbb067",
+      "manifest_sha256": "88cd945beccea5ddc94623545f2c2b6507da4152629b93add42bb9c5f4236d1e",
+      "prev_hash": "9428365ca65ef4da7d5401cf602621671c8c12c9887d21369d2dedf409302baf",
+      "hash": "ac400aa6fcbbf45ae88ce67d7de383278afadc2c0f326cad5a97790d1f47a651"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c9cd127e56791fc24ae24f23c63ce162d54bd750055ba90d811f4db3e99738c1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "45be7c504ba476d87d3b09cb8f0c128501aeb78c4f032ad9875bc7b804fbb067",
+      "manifest_sha256": "88cd945beccea5ddc94623545f2c2b6507da4152629b93add42bb9c5f4236d1e",
+      "prev_hash": "ac400aa6fcbbf45ae88ce67d7de383278afadc2c0f326cad5a97790d1f47a651",
+      "hash": "62a0cf7974b17356b4a1a1f91e9ebde6468e6ecda17d6bc600fcc35bba608fbe"
+    }
+  ]
+}

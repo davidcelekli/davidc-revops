@@ -1,0 +1,24 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "chiller_controller",
+  "meter_feed"
+ ],
+ "motion": "hybrid",
+ "pricing": "usage",
+ "product": "api",
+ "segment": "mid-market",
+ "signals": {
+  "manual_override_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "megawatt_hours_managed": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 15
+  }
+ },
+ "weights": "start"
+}

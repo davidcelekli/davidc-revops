@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signed On: 20 January 2024",
+      "value": "2024-01-20"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Billing Frequency: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 4,
+      "quote": "The last day covered by what you are paying for is 31 January 2027, which makes 36 months in all.",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-6",
+      "page": 4,
+      "quote": "The maintenance charge for a given year is accordingly the charge for the year before it plus 3%, and neither party may ask for a larger or smaller step.",
+      "value": 3
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signed On: 20 January 2024",
+      "value": "2024-02-20"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Billing Frequency: Annually in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "The last day covered by what you are paying for is 31 January 2027, which makes 36 months in all.",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signed On: 27 January 2024",
+      "value": "2024-01-20"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

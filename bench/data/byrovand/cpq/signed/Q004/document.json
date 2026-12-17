@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shysford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zuri Stiltcael",
+      "email": "zuri.stiltcael@shysford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Grivwo",
+      "email": "cora.grivwo@byrovand.example",
+      "title": "Key Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "b3e10ef195c7d122a13dbd4f6b1cded9860094cdca6cac113a7165af5f0765ea",
+    "document.html": "d3aeeeb139d9203528dea494b1a51832bf356466a4dd7aaaa3021ca36e466659",
+    "document.pdf": "d4bd02cf4c00022627835269e4e15b770d59b8c68c381788be4f791ccfd9f126"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d2229d7ed02f247ce40c9ef3c2a154cfc8ccf05ea884dae7347d2f5e418a1b16",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

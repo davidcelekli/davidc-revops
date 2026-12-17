@@ -1,0 +1,55 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "19 Example Road",
+    "billing_contact": "Bram Ziakund",
+    "billing_email": "ap@briajael.example",
+    "company_number": "CN-23039",
+    "name": "Briajael",
+    "phone": "555-0165",
+    "po_number": "PO-9914",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-946227"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "10",
+      "sku": "QLL-CALIB-INSTR-YEAR"
+    }
+  ],
+  "name": "Order form: Briajael",
+  "signatories": [
+    {
+      "email": "bram.ziakund@briajael.example",
+      "name": "Bram Ziakund",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.diaxpria@quillfen.example",
+      "name": "Dov Diaxpria",
+      "role": "provider",
+      "title": "Managing Partner"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Briajael only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUIL-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Quillfen Ltd",
+    "seller_name": "Quillfen",
+    "use_case": "Compliance for Briajael"
+  }
+}

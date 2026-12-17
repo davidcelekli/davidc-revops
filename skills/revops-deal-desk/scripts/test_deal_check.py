@@ -1260,7 +1260,7 @@ class OneTimeFeesAreNotAnnualValue(unittest.TestCase):
                                           [self.SEAT, {"product": "Implementation", "list_price": 5000}])
         self.check(row, real)
         self.assertEqual(s["one_time_fees"]["total"], 5000.0)
-        self.assertIn("left out of net_annual", rep)
+        self.assertIn("keeps them out of the contract years and the annual recurring value", rep)
 
     def test_one_time_unit_in_the_price_book(self):
         row, real, _, _ = self.run_deal({"product": "Setup"},

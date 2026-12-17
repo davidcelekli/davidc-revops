@@ -1,0 +1,465 @@
+{
+  "account": "Brouvwol",
+  "account_id": "A00098",
+  "arr": [
+    {
+      "arr": 9900,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 11520,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 16320,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 23040,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "CAD",
+  "docs": [
+    {
+      "annuals": [
+        9900
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0216",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 9900,
+          "end": "2027-10-31",
+          "fee": 29700,
+          "label": "Period 1",
+          "months": 36,
+          "price": 180,
+          "qty": 55,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Till plan",
+      "quote_total": 26433,
+      "recurring": 29700,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Bram Deisgriv",
+        "Vero Siamny"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 29700,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 9900,
+        "kind": "drawdown",
+        "overage": 2.1,
+        "rollover": 10
+      }
+    },
+    {
+      "annuals": [
+        11520,
+        16320,
+        23040
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-20",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2025-0226",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 11520,
+          "end": "2026-04-30",
+          "fee": 5760,
+          "label": "Period 1",
+          "months": 6,
+          "price": 192,
+          "qty": 60,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 16320,
+          "end": "2026-10-31",
+          "fee": 8160,
+          "label": "Period 2",
+          "months": 6,
+          "price": 192,
+          "qty": 85,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 23040,
+          "end": "2027-10-31",
+          "fee": 23040,
+          "label": "Period 3",
+          "months": 12,
+          "price": 192,
+          "qty": 120,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Till plan",
+      "quote_total": 32894,
+      "recurring": 36960,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Zuri Quouvtou",
+        "Nell Prifi"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-04-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 36960,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 11520,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": 0
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2025-11-01",
+      "start": "2024-11-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2475,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 2475,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 2475,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 2475,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 36960,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2027-10-31",
+        "start": "2025-11-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Giallyx AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Anti-Corruption": "Section 3",
+    "Audit Rights": "Section 5",
+    "Billing and Payment": "Section 20",
+    "Compliance with Export Laws": "Section 4",
+    "Confidentiality": "Section 7",
+    "Disaster Recovery": "Section 6",
+    "Earlier Agreements": "Section 22",
+    "Execution in Counterparts": "Section 8",
+    "Fees": "Section 18",
+    "Force Majeure": "Section 10",
+    "Intellectual Property": "Section 12",
+    "Limited Warranty": "Section 17",
+    "Maintenance and Support Services": "Section 15",
+    "Maintenance of Insurance": "Section 11",
+    "Processing of Personal Data": "Section 9",
+    "Publicity": "Section 13",
+    "Severability": "Section 14",
+    "Special Terms": "Section 1",
+    "Surviving Provisions": "Section 16",
+    "Term and Renewal": "Section 19",
+    "Transfer of Rights": "Section 4",
+    "Usage": "Section 21"
+  },
+  "segments": [
+    {
+      "annual": 9900,
+      "doc": "order1",
+      "end": "2025-10-31",
+      "line": "Till plan",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 11520,
+      "doc": "order2",
+      "end": "2026-04-30",
+      "line": "Till plan",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 16320,
+      "doc": "order2",
+      "end": "2026-10-31",
+      "line": "Till plan",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 23040,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Till plan",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "replace"
+}

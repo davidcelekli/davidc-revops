@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Naexhub Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Naexhub Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40284",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Tamsin Deithaerk",
+  "billing_email": "ap@naexhub.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Pixelorne",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PIXE-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Naexhub Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pixelorne",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tamsin Deithaerk",
+   "email": "tamsin.deithaerk@naexhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Nehex",
+   "email": "amos.nehex@pixelorne.example",
+   "title": "Studio Sales Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "PXL-STUDI-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "PXL-PRIOR-QUEUE"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "4.8",
+   "sku": "PXL-EDITO-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "PXL-BRAND-PRESE-SET"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "PXL-RETOU-LESSO"
+  }
+ ]
+}

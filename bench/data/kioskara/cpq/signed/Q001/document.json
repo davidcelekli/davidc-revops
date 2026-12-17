@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Soussworks BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Kaevbru",
+      "email": "mael.kaevbru@soussworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Bindtyv",
+      "email": "edda.bindtyv@kioskara.example",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "4101990792aa63c8b33d189024fdb064c76a6031099704cbd4493804b2bb0126",
+    "document.html": "465259af0396562dcfc9ae666f167bf9501b1f659b977309dcdc214572f68e1e",
+    "document.pdf": "9635035a2e4c7eecb05fd4b3b7e5b48c28a3505ba83625538ca7650862668334"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1fd7f781fc555363f8e1ab8dd87f2cb18d3bab46464ec18bcfaf00325ec2b302",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

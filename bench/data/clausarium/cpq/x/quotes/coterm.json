@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Gorfiand Ltd",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 15,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Gorfiand Ltd",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40247",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Mael Lishuss",
+  "billing_email": "ap@gorfiand.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Clausarium",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-CLAU-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Gorfiand Ltd only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Clausarium",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Mael Lishuss",
+   "email": "mael.lishuss@gorfiand.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Drupry",
+   "email": "yara.drupry@clausarium.example",
+   "title": "Legal Solutions Advisor"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+     "quantity": "30",
+     "sku": "CLS-LAWYE-SEAT"
+    },
+    {
+     "quantity": "27",
+     "starts_on": "2027-11-01",
+     "sku": "CLS-LAWYE-SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "CLS-CLAUS-WORKS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+     "quantity": "57",
+     "sku": "CLS-LAWYE-SEAT"
+    }
+   ]
+  }
+ ]
+}

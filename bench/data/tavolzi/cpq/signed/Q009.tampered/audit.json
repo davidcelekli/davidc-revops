@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVO-Q009",
+      "quote_sha256": "1bbeb01550683c2ff2b44960a6605d4b575f13a6492c24afe12383025cdb5040",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Viadirk",
+          "email": "xan.viadirk@thipoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Una Vaexgraes",
+          "email": "una.vaexgraes@tavolzi.example"
+        }
+      ],
+      "document_sha256": "b3a3236ed910d8a89a44082993ba6518416c3dbb6fe6581428be09267cb00d2d",
+      "manifest_sha256": "276c40c0987f152afb6a282ebe7e6e2d45751910e2e4a6b52f7cdcce58855152",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "eb0a1580867d38d9bb79b11fd79d60c58d16f62bc0c8aedda5aa5713ef9c0060"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Viadirk",
+      "email": "xan.viadirk@thipoint.example",
+      "signature_text": "Xan Viadirk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b3a3236ed910d8a89a44082993ba6518416c3dbb6fe6581428be09267cb00d2d",
+      "manifest_sha256": "276c40c0987f152afb6a282ebe7e6e2d45751910e2e4a6b52f7cdcce58855152",
+      "prev_hash": "eb0a1580867d38d9bb79b11fd79d60c58d16f62bc0c8aedda5aa5713ef9c0060",
+      "hash": "39657105d4566458752274ed9fafaaf7e1259159700a59bf102eb31e809d1776"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Una Vaexgraes",
+      "email": "una.vaexgraes@tavolzi.example",
+      "signature_text": "Una Vaexgraes",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b3a3236ed910d8a89a44082993ba6518416c3dbb6fe6581428be09267cb00d2d",
+      "manifest_sha256": "276c40c0987f152afb6a282ebe7e6e2d45751910e2e4a6b52f7cdcce58855152",
+      "prev_hash": "39657105d4566458752274ed9fafaaf7e1259159700a59bf102eb31e809d1776",
+      "hash": "d288e549c55d27c5fd9e33190152975251e056c00dcae7b9e4df28ff087a547c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b3a3236ed910d8a89a44082993ba6518416c3dbb6fe6581428be09267cb00d2d",
+      "manifest_sha256": "276c40c0987f152afb6a282ebe7e6e2d45751910e2e4a6b52f7cdcce58855152",
+      "prev_hash": "d288e549c55d27c5fd9e33190152975251e056c00dcae7b9e4df28ff087a547c",
+      "hash": "3f1d0a77775ebbe14bfb988bee728b8267511f927ee3748f28d7e3925591d72c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "01a2b376a18b6d7b8ece3ba9835aaf36f9fbcf74afbfd18276b6430d3e27396a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b3a3236ed910d8a89a44082993ba6518416c3dbb6fe6581428be09267cb00d2d",
+      "manifest_sha256": "276c40c0987f152afb6a282ebe7e6e2d45751910e2e4a6b52f7cdcce58855152",
+      "prev_hash": "3f1d0a77775ebbe14bfb988bee728b8267511f927ee3748f28d7e3925591d72c",
+      "hash": "7ac50afb30ffec6080337f36b26764ed7f71ec9bb5846b7c2a03f570df72488c"
+    }
+  ]
+}

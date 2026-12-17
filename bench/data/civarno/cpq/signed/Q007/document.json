@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Methstack",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rafe Waerkwou",
+      "email": "rafe.waerkwou@methstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Riskmor",
+      "email": "cass.riskmor@civarno.example",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "67c9cda433486aa4a2a7a9886bc86268ec66bb9aebf5a41174878299b942c8fd",
+    "document.html": "b9adfba26adaa558b2522ed383a83ce7f8cf3017526de38830b8169e9979414c",
+    "document.pdf": "be86e3a44beffc925993cd43603b25303e2b9260a93ed01e75b8db893cf21860"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "90aa902043bf66caecb66fb4338b09c06705e440d5a5ad7fb02b7733178fdd51",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

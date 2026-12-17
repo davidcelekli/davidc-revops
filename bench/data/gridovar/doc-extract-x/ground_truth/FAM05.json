@@ -1,0 +1,385 @@
+{
+  "account": "Vithloft",
+  "account_id": "A00002",
+  "arr": [
+    {
+      "arr": 403200000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 427392000,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "KR",
+  "currency": "KRW",
+  "docs": [
+    {
+      "annuals": [
+        403200000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2026-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 90,
+      "number": "OF-2024-0512",
+      "one_time": 100800000,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 403200000,
+          "end": "2026-01-31",
+          "fee": 806400000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 3840000,
+          "qty": 105,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 979776000,
+      "recurring": 806400000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Juno Rivou",
+        "Kaia Wuvpraess"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2025000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": "the go-live of the first site",
+      "tcv": 907200000,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        427392000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-01-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/renewal.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 45,
+      "number": "OF-2026-0522",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 427392000,
+          "end": "2027-01-31",
+          "fee": 427392000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 4070400,
+          "qty": 105,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 410296320,
+      "recurring": 427392000,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Esme Wesham",
+        "Amos Foslu"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 4275000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-12-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "volume_discount_tiers",
+          "vals": {
+            "t1_pct": 6,
+            "t1_qty": "210",
+            "t2_pct": 14,
+            "t2_qty": "420"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2026-02-01",
+      "start_event": null,
+      "tcv": 427392000,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2025-11-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-02-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 201600000,
+        "date": "2024-02-01",
+        "due": "2024-05-01",
+        "end": "2024-07-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 201600000,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2025-01-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 201600000,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 201600000,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 427392000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Leigrove GmbH",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 5",
+    "Billing and Payment": "Section 3",
+    "Confidentiality": "Section 7",
+    "Construction of Contract Documents": "Section 9",
+    "Disaster Recovery": "Section 6",
+    "Earlier Agreements": "Section 4",
+    "Fees": "Section 1",
+    "Intellectual Property": "Section 8",
+    "Law and Jurisdiction": "Section 8",
+    "Limited Warranty": "Section 13",
+    "Maintenance of Insurance": "Section 10",
+    "Other Provisions": "Section 12",
+    "Processing of Personal Data": "Section 7",
+    "Publicity": "Section 10",
+    "Severability": "Section 11",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 12",
+    "Surviving Provisions": "Section 11",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 9",
+    "Transfer of Rights": "Section 6"
+  },
+  "segments": [
+    {
+      "annual": 403200000,
+      "doc": "order1",
+      "end": "2026-01-31",
+      "line": "Plant service agreement",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 427392000,
+      "doc": "renewal",
+      "end": "2027-01-31",
+      "line": "Plant service agreement",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "renew"
+}

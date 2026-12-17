@@ -19,7 +19,6 @@ FORECAST = os.path.join(HERE, "..", "..", "revops-pipeline-health-forecast", "sc
 
 # key -> (value the wiki states, wiki page that states it)
 WIKI = {
-    "detail_required_above": (25000, "sources/gitlab-handbook-gtm-stages.md: 'written detail above $25,000'"),
     "report_min_closed": (100, "metrics/competitive-win-rate.md: 'at least 100 closed deals' (Gong)"),
     "interview_min": (25, "metrics/loss-reason-quality.md: '25-30 interviews per segment' (Clozd)"),
     "battlecard_recent_quarters": (2, "failure-modes/stale-playbooks-and-battlecards.md: 'the last two quarters'"),
@@ -33,8 +32,8 @@ PACK = {"catch_all_flag", "outcome_flag", "concentration_flag", "detail_missing_
         "stage_mismatch_flag", "catch_all_categories", "min_quality_losses", "competitor_min_n",
         "competitor_fill_ratio", "fill_min_n", "no_competitor_words", "unnamed_competitor_words", "trend_min_losses",
         "shift_min_points", "win_reason_missing_flag", "battlecard_max_age_days", "battlecard_drop_points",
-        "battlecard_min_deals", "truth_rate_flag", "truth_min_n"}
-SETTINGS = {"reason_map"}
+        "battlecard_min_deals", "tenure_bands_months", "truth_rate_flag", "truth_min_n"}
+SETTINGS = {"detail_required_above", "date_order", "reason_map", "enablement_people"}
 
 
 def method_rows():
@@ -52,6 +51,7 @@ class Defaults(unittest.TestCase):
                 self.assertFalse(a & b)
 
     def test_wiki_backed_defaults_equal_the_wiki(self):
+        self.assertEqual(wl.DETAIL_LINE_USD, 25000)      # sources/gitlab-handbook-gtm-stages.md: written detail above $25,000
         for k, (value, page) in WIKI.items():
             with self.subTest(key=k, page=page):
                 self.assertEqual(wl.DEFAULTS[k], value)

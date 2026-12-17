@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is August 31, 2026, which makes 12 months in all.",
+      "value": "2026-08-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Cyworks",
+      "value": "Cyworks"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The annual fee shall be payable by equal quarterly instalments in advance, the first such instalment being invoiced on the Commencement Date and the remainder at the start of each succeeding quarter.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Either party may prevent renewal by giving the other written notice at least 45 Business Days prior to the last day of the then-current term.",
+      "value": "45 business days"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is August 31, 2026, which makes 12 months in all.",
+      "value": "2026-09-30"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is August 38, 2026, which makes 12 months in all.",
+      "value": "2026-08-31"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ those inputs is unchanged.
 
   cutoff compliance     per call: the share of Commit and Best case deals whose forecast fields (close date,
                         amount, stage, category, next step, or a "last reviewed" field) changed between the
-                        previous cutoff and this one; and how many changed after the cutoff, before the call
+                        previous cutoff and this one; and how many changed after the cutoff, up to the call
   category conversion   per completed quarter: Commit and Best case at the week-3 snapshot, and how much of
                         each closed won by quarter end, by value and by count
   category rules        open Commit deals with no next step or a close date already past
@@ -91,10 +91,11 @@ def _scope_at(cutoff, prev_cut, snaps, snap_dates, by_id):
 
 def cutoff_compliance(schedule, by_id, snaps, snap_dates, changes, last_modified):
     """Per call and per owner: in-scope deals, how many were updated in (previous cutoff, cutoff], how many changed
-    only after the cutoff (before or on the call day). changes: {id: [date of a forecast-field change]} (field
+    after the cutoff (up to and on the call day), whether or not they were also updated before it, and how many of
+    those changed only after it. changes: {id: [date of a forecast-field change]} (field
     history), or None; last_modified: {id: date} (the opportunities file's last-modified column), or None.
     With only last-modified dates, just the latest call can be assessed: the column holds one date per deal."""
-    rows, owners = [], defaultdict(lambda: [0, 0, 0])
+    rows, owners = [], defaultdict(lambda: [0, 0, 0, 0])
     if changes is None and last_modified is None:
         return None
     basis = "field history" if changes is not None else "last-modified date"
@@ -103,7 +104,7 @@ def cutoff_compliance(schedule, by_id, snaps, snap_dates, changes, last_modified
     for call, cut, prev in assess:
         scope, scope_basis = _scope_at(cut, prev, snaps, snap_dates, by_id)
         new = {oid for oid, v in scope.items() if v[3] and v[3] > prev}
-        upd, late, unknown, stale_ids = 0, 0, 0, []
+        upd, late, late_only, unknown, stale_ids = 0, 0, 0, 0, []
         past_close = sum(1 for v in scope.values() if v[0] == "commit" and v[2] and v[2] < call)
         for oid, (cat, owner, close, created) in sorted(scope.items()):
             if oid in new:
@@ -120,17 +121,21 @@ def cutoff_compliance(schedule, by_id, snaps, snap_dates, changes, last_modified
                     continue
                 ok, is_late = bool(lm and prev < lm <= cut), False
             upd += ok
-            late += is_late and not ok
+            late += is_late
+            late_only += is_late and not ok
             if not ok:
                 stale_ids.append(oid)
             o = owners[owner or "(no owner)"]
             o[0] += ok
             o[1] += 1
-            o[2] += is_late and not ok
+            o[2] += is_late
+            o[3] += is_late and not ok
         n = len(scope) - len(new) - unknown
         rows.append({"call_date": call.isoformat(), "cutoff": cut.isoformat(), "previous_cutoff": prev.isoformat(),
                      "basis": basis, "scope_basis": scope_basis, "in_scope": len(scope), "new_since_last_cutoff": len(new),
                      "assessed": n, "updated": upd, "not_updated": n - upd, "changed_after_cutoff": late,
+                     # on a last-modified basis a late change hides any earlier one, so "only" can't be told
+                     "changed_only_after_cutoff": late_only if changes is not None else None,
                      "unknown": unknown, "share": round(upd / n, 4) if n else None,
                      "commit_past_close": past_close, "not_updated_ids": " ".join(stale_ids)})
     shares = [r["share"] for r in rows if r["share"] is not None]
@@ -139,7 +144,8 @@ def cutoff_compliance(schedule, by_id, snaps, snap_dates, changes, last_modified
             "latest": rows[-1] if rows else None,
             "four_call_average": round(sum(last4) / len(last4), 4) if last4 else None,
             "by_owner": [{"owner": o, "updated": u, "assessed": n, "share": round(u / n, 4) if n else None,
-                          "changed_after_cutoff": late_n} for o, (u, n, late_n) in sorted(owners.items())]}
+                          "changed_after_cutoff": late_n, "changed_only_after_cutoff": only_n}
+                         for o, (u, n, late_n, only_n) in sorted(owners.items())]}
 
 
 def category_conversion(snaps, snap_dates, labels, quarter_bounds, week3, by_id):

@@ -213,6 +213,20 @@ class Provisioning(Workdir):
         self.assertEqual(p["D1"]["time_to_provision_bdays"], "0")
         self.assertNotIn("provisioned_late", codes(s))
 
+    def test_weekend_start_is_due_and_counted_from_the_next_business_day(self):
+        # 21 November 2026 is a Saturday: the same-day level is due on Monday 23 November
+        s, p = self.go([deal("D1", close="2026-11-21"), deal("D2", "B", close="2026-11-21"),
+                        deal("D3", "C", close="2026-11-07", custom="yes")],
+                       [prov("D1", "2026-11-23"), prov("D2", "2026-11-24"), prov("D3", "2026-11-23")])
+        self.assertEqual([p[d]["due_date"] for d in ("D1", "D2", "D3")], ["2026-11-23", "2026-11-23", "2026-11-23"])
+        self.assertEqual([p[d]["time_to_provision_bdays"] for d in ("D1", "D2", "D3")], ["0", "1", "10"])
+        self.assertEqual(codes(s)["provisioned_late"], ["D2"])
+        self.assertTrue(any(n.startswith("3 deal(s) start on a weekend or holiday") for n in s["notes"]))
+
+    def test_weekday_starts_leave_no_weekend_note(self):
+        s, _ = self.go([deal("D1", close="2026-11-20")], [prov("D1", "2026-11-20")])
+        self.assertFalse(any("weekend" in n for n in s["notes"]))
+
     def test_friday_close_monday_provision_is_one_business_day_late_for_same_day(self):
         s, p = self.go([deal("D1", close="2026-11-20")], [prov("D1", "2026-11-23")])
         self.assertEqual(p["D1"]["time_to_provision_bdays"], "1")
@@ -275,6 +289,14 @@ class Onboarding(Workdir):
                        cfg={"first_value_target_days": {"API": 120}, "onboarding_target_days": {"api": 120}})
         self.assertEqual(codes(s)["first_value_overdue"], ["D1"])
         self.assertEqual(codes(s)["onboarding_past_target"], ["D1"])
+
+    def test_new_business_is_read_however_the_crm_writes_it(self):
+        for text, seen in (("New Business", True), ("newbusiness", True), ("New logo", True), ("", True),
+                           ("existingbusiness", False), ("Existing Business", False), ("Renewal - annual", False),
+                           ("renewal", False), ("Pilot", False)):
+            with self.subTest(deal_type=text):
+                _, o = self.go([deal("D1", deal_type=text), deal("D2", "B")], [onb("D1"), onb("D2")], [prov("D1"), prov("D2")])
+                self.assertEqual("D1" in o, seen)
 
     def test_one_target_for_every_product_is_called_out(self):
         s, _ = self.go([deal("D1"), deal("D2", "B", product_type="api")], [onb("D1"), onb("D2")],
@@ -402,6 +424,42 @@ class Support(Workdir):
                                            "--accounts", self.csv("a.csv", accts), cfg=cfg)
         self.assertEqual(code, 0, res)
         return s, {r["ticket_id"]: r for r in self.rows(out, "sla_breaches.csv")}, out
+
+    def order_notes(self, targets):
+        s, _, _ = self.go([tk("T1")], cfg={"support_targets": targets})
+        return [n for n in s["notes"] if n.startswith("support_targets lists")]
+
+    def test_tiers_listed_low_to_high_are_called_out(self):
+        notes = self.order_notes({"Basic": 72, "Plus": 24, "Premium": 8})
+        self.assertEqual(len(notes), 1)
+        self.assertIn("Basic (72h) before Plus (24h)", notes[0])
+        self.assertIn("Basic is treated as the top tier", notes[0])
+
+    def test_tiers_in_order_equal_or_on_different_clocks_stay_quiet(self):
+        for targets in ({"Premium": 8, "Plus": 24, "Basic": 72}, {"Premium": 8, "Plus": 8},
+                        {"Premium": {"hours": 24, "clock": "calendar"}, "Plus": {"hours": 8, "clock": "business"}}):
+            self.assertEqual(self.order_notes(targets), [])
+
+    def test_breaches_left_out_of_the_findings_are_named(self):
+        low = {"account": "Small", "tier": "Self-serve"}
+        t = [tk("T1", reply="2026-11-02 19:30"), tk("T2", reply="2026-11-02 18:30"),
+             tk("T3", created="2026-11-02 10:00", reply="2026-11-10 10:00", **low)]
+        s, b, out = self.go(t)
+        self.assertEqual(sorted(b), ["T1", "T2", "T3"])
+        self.assertEqual(codes(s)["sla_breach"], ["T1"])
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("The findings list 1 of them", text)
+        self.assertIn("1 to be escalated, but not in the top tier: T3 (Self-serve", text)
+        self.assertIn("1 not yet late enough to escalate: T2 (Enterprise", text)
+
+    def test_the_source_named_is_of_the_target_applied(self):
+        src = lambda s: next(f for f in s["findings"] if f["code"] == "sla_breach")["threshold_source"]  # noqa: E731
+        s, _, _ = self.go([tk("T1", reply="2026-11-02 19:30")])
+        self.assertIn("PostHog's published enterprise target, 8h", src(s))
+        s, _, _ = self.go([tk("T1", reply="2026-11-02 19:30")], cfg={"support_targets": {"Enterprise": 4}})
+        self.assertIn("target from your settings", src(s))
+        self.assertNotIn("8h", src(s))
 
     def test_auto_reply_does_not_stop_the_clock(self):
         s, b, _ = self.go([tk("T1", reply="2026-11-02 10:05", first_response_by="auto",
@@ -641,6 +699,59 @@ class TemplatesAndDefaults(unittest.TestCase):
                 v = v[k]
             self.assertEqual(v, value, path)
             self.assertIn(label, method, path)
+
+
+class NothingJoins(Workdir):
+    def go(self, deals, onbs=(), provs=()):
+        code, res, s, out = self.run_skill(
+            "--deals", self.csv("deals.csv", deals), "--onboarding", self.csv("onb.csv", list(onbs), ["deal_id", "kickoff_at"]),
+            "--provisioning", self.csv("prov.csv", list(provs), list(prov())), "--handoff", self.csv("h.csv", [], ["deal_id", "csm_assigned_at"]))
+        self.assertEqual(code, 0, res)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            return s, fh.read()
+
+    def test_stages_not_known_as_won_are_named_and_nothing_is_a_zero(self):
+        s, text = self.go([deal("D1", status="139284"), deal("D2", "B", status="139284")], provs=[prov("D1")])
+        self.assertIn("139284 (2)", " ".join(s["notes"]))
+        for k in ("provisioning", "onboarding", "handoff"):
+            self.assertEqual(s[k]["status"], "not assessed: no won deal in deals.csv")
+        self.assertIn("Not assessed: no won deal in deals.csv", text)
+
+    def test_ids_of_another_kind_are_not_a_missing_record(self):
+        s, _ = self.go([deal("D1")], [{"deal_id": "9-1", "kickoff_at": "2026-10-02"}], [prov("9-1")])
+        self.assertIn("no row of the provisioning file matches a won deal", s["provisioning"]["status"])
+        self.assertIn("no row of the onboarding file matches a won deal", s["onboarding"]["status"])
+        self.assertNotIn("won_without_provisioning", codes(s))
+
+    def test_an_empty_or_partly_matching_file_is_still_judged(self):
+        s, _ = self.go([deal("D1"), deal("D2", "B")], provs=[prov("D2"), prov("X9")])
+        self.assertEqual(codes(s)["won_without_provisioning"], ["D1"])
+        self.assertIn("provisioning: 1 of 2 row(s) match no won deal", " ".join(s["notes"]))
+        self.assertIn("no_handoff_record", codes(s))
+
+    def test_deal_type_reads_existing_before_new(self):
+        for text, want in (("New product for existing customer", "expansion"), ("New business", "new"), ("New customer, not a renewal", "new"),
+                           ("Renewal", "renewal"), ("Upsell", "expansion")):
+            self.assertEqual(m.deal_kind(text), want, text)
+
+    def test_types_not_known_are_named_not_dropped(self):
+        s, _ = self.go([deal("D1", deal_type="New"), deal("D2", "B", deal_type="Logo"), deal("D3", "C", deal_type="Neukunde"),
+                        deal("D4", "E", deal_type="Neukunde"), deal("D5", "F", deal_type="Renewal"), deal("D6", "G", deal_type="")])
+        note = next(x for x in s["notes"] if "doesn't know" in x)
+        self.assertIn("3 won deal(s)", note)
+        self.assertIn("'Neukunde' (2), 'Logo' (1)", note)
+        self.assertEqual(s["inputs"]["deals"]["unknown_types"], {"Logo": 1, "Neukunde": 2})
+        s, _ = self.go([deal("D1", deal_type="New"), deal("D5", "F", deal_type="Renewal")])
+        self.assertFalse([x for x in s["notes"] if "doesn't know" in x])
+
+    def test_won_and_only_waiting_for_the_order_is_won(self):
+        for x, want in (("Closed Won - awaiting PO", True), ("Won - pending invoice", True), ("Won - pending signature", None),
+                        ("Pending - won verbally", None), ("Awaiting PO", None)):
+            self.assertEqual(m.won_state(x), want, x)
+
+    def test_negated_won_is_not_won(self):
+        self.assertEqual([m.won_state(x) for x in ("Closed Won", "Closed - Not Won", "Never won", "Won't sign", "Negotiation", "139284")],
+                         [True, False, False, False, None, None])
 
 
 if __name__ == "__main__":

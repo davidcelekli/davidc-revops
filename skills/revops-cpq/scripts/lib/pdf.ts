@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { HELVETICA, HELVETICA_BOLD } from "./afm.ts";
 import type { Block, Inline } from "./markdown.ts";
-import { isTotalRow, parseDocument } from "./markdown.ts";
+import { isTotalRow, parseDocument, plain } from "./markdown.ts";
 import type { FieldFill } from "./html.ts";
 
 /**
  * A small PDF writer for the compiled document: A4 pages, the standard fonts Helvetica, Helvetica-Bold and
  * Helvetica-Oblique in WinAnsiEncoding (a character they cannot draw becomes "?" and is counted), text wrapped by the
- * fonts' AFM widths, a letterhead, headings, tables with a header row repeated on each page, banded rows and totals,
+ * fonts' AFM widths, columns as wide as what is in them (smaller type before a broken amount, email or label), a letterhead, headings, tables with a header row repeated on each page, banded rows and totals,
  * signature blocks, page breaks and page numbers. Text is written as hex strings, so no character can close a string
  * or start an operator. Deterministic: no clock, no random ID; the same input gives the same bytes.
  */
@@ -40,6 +40,10 @@ export function winAnsi(char: string): number | null {
   if (code >= 0xa0 && code <= 0xff) return code === 0xad ? 0x2d : code;
   return WIN_HIGH[code] ?? null;
 }
+
+const WIN_CHAR = new Map(Object.entries(WIN_HIGH).map(([code, byte]) => [byte, String.fromCodePoint(Number(code))]));
+/** The character a WinAnsi byte draws: the same table read the other way. */
+export const winAnsiChar = (byte: number): string => WIN_CHAR.get(byte) ?? String.fromCodePoint(byte);
 
 /** Text the fonts can draw: control characters become spaces, anything else outside WinAnsi becomes "?" and is noted. */
 export function drawable(text: string, replaced: Set<string>): string {
@@ -80,16 +84,13 @@ type Piece = Run | Blank;
 const pieceWidth = (piece: Piece) => (piece.kind === "blank" ? piece.width : textWidth(piece.text, piece.face, piece.size));
 const pieceHeight = (piece: Piece) => (piece.kind === "blank" ? 22 : piece.size * 1.4);
 
-/** Pieces as lines no wider than `max`, word by word; a word wider than a line is broken by character. */
+/** A word, with the spaces after it. An amount and its currency code ("1,250 KRW") are one word: neither reads alone. */
+const WORD = /(?:-?\d[\d.,]* [A-Z]{3}(?![A-Za-z0-9])|[^ ]+) *| +/g;
+const wordsOf = (pieces: readonly Piece[]): Piece[] => pieces.flatMap((piece) => (piece.kind === "blank" ? [piece] : (piece.text.match(WORD) ?? []).map((word) => ({ ...piece, text: word }))));
+
+/** Pieces as lines no wider than `max`, word by word; a word wider than a line is broken, after a - _ or / when it has one. */
 function wrap(pieces: readonly Piece[], max: number): Piece[][] {
-  const words: Piece[] = [];
-  for (const piece of pieces) {
-    if (piece.kind === "blank") {
-      words.push(piece);
-      continue;
-    }
-    for (const word of piece.text.match(/[^ ]+ *| +/g) ?? []) words.push({ ...piece, text: word });
-  }
+  const words = wordsOf(pieces);
   const lines: Piece[][] = [];
   let line: Piece[] = [];
   let used = 0;
@@ -108,9 +109,11 @@ function wrap(pieces: readonly Piece[], max: number): Piece[][] {
     if (word.kind === "text" && ink(word) > max) {
       let chunk = "";
       for (const char of word.text) {
-        if (textWidth(chunk + char, word.face, word.size) > max && chunk !== "") {
-          push({ ...word, text: chunk });
-          chunk = "";
+        if (textWidth((chunk + char).trimEnd(), word.face, word.size) > max && chunk !== "") {
+          const soft = Math.max(chunk.lastIndexOf("-"), chunk.lastIndexOf("_"), chunk.lastIndexOf("/")) + 1;
+          const cut = soft * 3 > chunk.length ? soft : chunk.length;
+          push({ ...word, text: chunk.slice(0, cut) });
+          chunk = chunk.slice(cut);
         }
         chunk += char;
       }
@@ -169,8 +172,8 @@ class Layout {
     let at = x;
     for (const piece of line) {
       if (piece.kind === "blank") {
-        this.rule(at, top - height + 4, at + piece.width - 6, top - height + 4, INK, 0.6);
-        this.text(at, top - height + 6 - 9 * 1.1, piece.label, "R", 6.5, MUTED);
+        this.rule(at, top - height + 8, at + piece.width - 6, top - height + 8, INK, 0.6);
+        this.text(at, top - height + 1, piece.label, "R", 6.5, MUTED);
       } else this.text(at, baseline, piece.text, piece.face, piece.size, piece.color);
       at += pieceWidth(piece);
     }
@@ -203,45 +206,153 @@ const toPieces = (items: readonly Inline[], size: number, fill: FieldFill, color
 // ------------------------------------------------------------------- tables
 
 const SIZE = 9;
+/** Type sizes a table is tried at, largest first: an amount, an email or a label is set smaller before it is broken. */
+const SIZES = [9, 8.5, 8, 7.5, 7] as const;
 const PAD = 4;
-const MIN_COLUMN = 36;
+/**
+ * Left and right padding. Two cells side by side stay more than 1.5 × the type size apart, which is where a program that
+ * reads the page by position starts a new column; closer than that, a label and its value read as one phrase.
+ */
+const PAD_X = 7;
+const MIN_COLUMN = 32;
+/** A cell this short (a name, a title, a date range) is kept on one line while the table can be set at a readable size. */
+const SHORT_CELL = 40;
+/**
+ * What gives way, in order, when a table does not fit: first short cells wrap, then longer text and product codes are
+ * set in narrower columns. `text` is the narrowest column for text of several words, `code` for a code in a price table.
+ */
+interface Fit { whole: boolean; text: number; code: number; sizes: readonly number[] }
+const FITS: readonly Fit[] = [
+  { whole: true, text: 110, code: 80, sizes: [9, 8.5, 8] },
+  { whole: false, text: 110, code: 80, sizes: SIZES },
+  { whole: false, text: 75, code: 60, sizes: SIZES },
+  { whole: false, text: 0, code: 45, sizes: [7] },
+];
 
-function columnWidths(rows: readonly Piece[][][], columns: number, block: string | null): number[] {
+type Cells = readonly Piece[][];
+interface TableShape { columns: number; block: string | null; aligns: readonly ("left" | "right")[] }
+
+/**
+ * Column widths for rows set in one type size, or null when they do not fit the page at it. No label, amount, email or
+ * other single word is broken (a long product code is, at a hyphen); with `whole`, no short cell is wrapped either. What is left over goes to the text.
+ */
+function columnWidths(rows: readonly Cells[], shape: TableShape, fit: Fit): number[] | null {
+  const { columns, block, aligns } = shape;
   const total = PAGE.width - PAGE.margin * 2;
-  if (block === "pricing" && columns === 6) {
-    const fixed = [62, 0, 58, 76, 56, 84];
-    const rest = total - fixed.reduce((a, b) => a + b, 0);
-    return fixed.map((width) => (width === 0 ? rest : width));
+  const text = (cell: readonly Piece[]) => cell.reduce((sum, piece) => sum + (piece.kind === "text" ? piece.text.length : 0), 0);
+  const label = (index: number) => (block === "details" || block === "signatures") && index % 2 === 0;
+  const natural: number[] = [];
+  const least: number[] = [];
+  for (let index = 0; index < columns; index += 1) {
+    const cells = rows.map((row) => row[index] ?? []);
+    const word = Math.max(0, ...cells.flatMap((cell) => wordsOf(cell).map((piece) => lineWidth([piece]))));
+    const full = Math.max(0, ...cells.map(lineWidth));
+    const short = Math.max(0, ...cells.filter((cell) => text(cell) <= SHORT_CELL).map(lineWidth));
+    const prose = Math.max(0, ...cells.filter((cell) => wordsOf(cell).length > 1).map((cell) => Math.min(fit.text, lineWidth(cell))));
+    const least_ = aligns[index] === "right" ? full : label(index) || fit.whole ? Math.max(word, short, prose)
+      // A product code may be a sentence joined by hyphens: it can wrap at one, in a price table whose amounts cannot.
+      : block === "pricing" ? Math.max(Math.min(word, fit.code), prose) : word;
+    natural.push(Math.max(MIN_COLUMN, full + PAD_X * 2));
+    least.push(Math.max(MIN_COLUMN, least_ + PAD_X * 2));
   }
-  const natural = Array.from({ length: columns }, (_, index) => Math.min(240, Math.max(MIN_COLUMN, ...rows.map((row) => lineWidth(row[index] ?? []) + PAD * 2))));
-  const floor = Array.from({ length: columns }, (_, index) => (rows.some((row) => (row[index] ?? []).some((piece) => piece.kind === "blank")) ? 150 + PAD * 2 : MIN_COLUMN));
-  const fixed = natural.map((width, index) => Math.max(width, floor[index]!));
-  const sum = fixed.reduce((a, b) => a + b, 0);
-  if (sum <= total) return fixed.map((width) => (width / sum) * total);
-  const floors = floor.reduce((a, b) => a + b, 0);
-  const spare = Math.max(0, total - floors);
-  const over = fixed.map((width, index) => width - floor[index]!);
-  const overSum = over.reduce((a, b) => a + b, 0) || 1;
-  return floor.map((width, index) => width + (over[index]! / overSum) * spare);
+  const sum = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
+  if (sum(least) > total) return null;
+  if (block === "signatures") {
+    // The parties' halves match: one width for the labels, one for what is signed.
+    const labels = Math.max(...least.filter((_, index) => index % 2 === 0));
+    const values = total / (columns / 2) - labels;
+    return least.some((width, index) => index % 2 === 1 && width > values) ? least.map((width) => (width / sum(least)) * total) : least.map((_, index) => (index % 2 === 0 ? labels : values));
+  }
+  // Wanted: each column on one line, though a paragraph asks for no more than a wide column, so it does not starve the rest.
+  const wanted = natural.map((width, index) => Math.max(least[index]!, Math.min(240, width)));
+  const spare = total - sum(wanted);
+  if (spare < 0) {
+    const over = wanted.map((width, index) => width - least[index]!);
+    const room = total - sum(least);
+    return least.map((width, index) => width + (over[index]! / sum(over)) * room);
+  }
+  if (block === "details" && columns > 1) return wanted.map((width, index) => (label(index) ? width : width + spare / Math.floor(columns / 2)));
+  if (block === "pricing" && aligns.some((one) => one !== "right")) {
+    const widest = wanted.reduce((best, width, index) => (aligns[index] !== "right" && (best < 0 || width > wanted[best]!) ? index : best), -1);
+    return wanted.map((width, index) => (index === widest ? width + spare : width));
+  }
+  return wanted.map((width) => (width / sum(wanted)) * total);
+}
+
+/** The largest type size a table fits at, its column widths, and whether every short cell keeps to one line. */
+function fitTable(cellsAt: (size: number) => readonly Cells[], shape: TableShape): { size: number; widths: number[]; whole: boolean } {
+  for (const fit of FITS) {
+    for (const size of fit.sizes) {
+      const widths = columnWidths(cellsAt(size), shape, fit);
+      if (widths !== null) return { size, widths, whole: fit.whole };
+    }
+  }
+  // Something in it is wider than any column can be: what fits keeps its width, and the rest share what is left and break.
+  const size = shape.block === "pricing" ? SIZES.at(-1)! : SIZE;
+  const rows = cellsAt(size);
+  const total = PAGE.width - PAGE.margin * 2;
+  const needs = Array.from({ length: shape.columns }, (_, index) => Math.max(MIN_COLUMN, PAD_X * 2 + Math.max(0, ...rows.flatMap((row) => wordsOf(row[index] ?? []).map((piece) => lineWidth([piece]))))));
+  const widths = needs.map(() => 0);
+  let open = needs.map((_, index) => index);
+  let left = total;
+  for (;;) {
+    const share = left / open.length;
+    const small = open.filter((index) => needs[index]! <= share);
+    if (small.length === 0 || small.length === open.length) {
+      for (const index of open) widths[index] = share;
+      return { size, widths, whole: false };
+    }
+    for (const index of small) {
+      widths[index] = needs[index]!;
+      left -= needs[index]!;
+    }
+    open = open.filter((index) => !small.includes(index));
+  }
 }
 
 type RowKind = "head" | "body" | "total" | "net";
 
-function drawTable(layout: Layout, block: Extract<Block, { type: "table" }>, fill: FieldFill): void {
-  const columns = Math.max(block.header?.length ?? 0, ...block.rows.map((row) => row.length));
+type Table = Extract<Block, { type: "table" }>;
+const columnsOf = (block: Table) => Math.max(block.header?.length ?? 0, ...block.rows.map((row) => row.length));
+const kindOf = (block: Table, row: readonly Inline[][]): RowKind =>
+  (block.block === "pricing" && isTotalRow(row) ? ((row.at(-1) ?? []).some((one) => one.kind === "text" && one.bold) ? "net" : "total") : "body");
+
+/** A table's cells at one type size: its header row (when it has one) and its body. */
+function cellsOf(block: Table, fill: FieldFill, size: number): { head: Piece[][] | null; body: Piece[][][] } {
+  const columns = columnsOf(block);
+  const head = block.header === null ? null : block.header.map((cell) => toPieces(cell, size, fill, block.block === "pricing" ? WHITE : INK, true));
+  const body = block.rows.map((row) => Array.from({ length: columns }, (_, index) => {
+    const muted = (kindOf(block, row) === "total" && index === columns - 2) || (block.block === "signatures" && index % 2 === 0);
+    return toPieces(row[index] ?? [], size, fill, muted ? MUTED : INK, block.block === "details" && index % 2 === 0);
+  }));
+  return { head, body };
+}
+
+/** `alike`: the tables whose columns line up with this one's (the price table of every year), this one included. */
+function drawTable(layout: Layout, block: Table, fill: FieldFill, alike: readonly Table[]): void {
+  const columns = columnsOf(block);
   if (columns === 0) return;
   const pricing = block.block === "pricing";
   const details = block.block === "details";
   const signatures = block.block === "signatures";
-  const head = block.header === null ? null : block.header.map((cell) => toPieces(cell, SIZE, fill, pricing ? WHITE : INK, true));
-  const kinds: RowKind[] = block.rows.map((row) => (pricing && isTotalRow(row) ? ((row.at(-1) ?? []).some((one) => one.kind === "text" && one.bold) ? "net" : "total") : "body"));
-  const body = block.rows.map((row, at) => Array.from({ length: columns }, (_, index) => {
-    const muted = (kinds[at] === "total" && index === columns - 2) || (signatures && index % 2 === 0);
-    return toPieces(row[index] ?? [], SIZE, fill, muted ? MUTED : INK, details && index % 2 === 0);
-  }));
-  const widths = columnWidths(head === null ? body : [head, ...body], columns, block.block);
+  const { size: SIZE, widths, whole } = fitTable((size) => alike.flatMap((one) => {
+    const { head, body } = cellsOf(one, fill, size);
+    // A party's name heads its half of a signature block, across both columns.
+    return head === null || signatures ? body : [head, ...body];
+  }), { columns, block: block.block, aligns: block.aligns });
+  // Two label and value pairs a row, and a long name or email squeezes the other: one pair a row gives each the page.
+  if (details && columns === 4 && !whole) {
+    const rows = block.rows.flatMap((row) => [row.slice(0, 2), row.slice(2, 4)]).filter((pair) => pair.some((cell) => plain(cell).trim() !== ""));
+    const one: Table = { ...block, header: null, rows };
+    if (block.header === null && rows.length > 0) return drawTable(layout, one, fill, [one]);
+  }
+  const { head: cells, body } = cellsOf(block, fill, SIZE);
+  const kinds: RowKind[] = block.rows.map((row) => kindOf(block, row));
+  const paired = signatures && cells !== null && columns % 2 === 0;
+  const head = paired ? cells.filter((_, index) => index % 2 === 0) : cells;
+  const headWidths = paired ? widths.filter((_, index) => index % 2 === 0).map((width, index) => width + widths[index * 2 + 1]!) : widths;
   const minHeight = signatures ? 26 : 0;
-  const laidOut = (cells: readonly Piece[][]) => cells.map((pieces, index) => wrap(pieces, widths[index]! - PAD * 2));
+  const laidOut = (cells: readonly Piece[][], across: readonly number[] = widths) => cells.map((pieces, index) => wrap(pieces, across[index]! - PAD_X * 2 + 0.01));
   const heightOf = (laid: Piece[][][]) => Math.max(minHeight, SIZE * 1.4 + PAD * 2, ...laid.map((lines) => lines.reduce((sum, line) => sum + lineHeight(line, SIZE), 0) + PAD * 2));
 
   const drawLaid = (laid: Piece[][][], kind: RowKind, stripe: boolean) => {
@@ -249,7 +360,7 @@ function drawTable(layout: Layout, block: Extract<Block, { type: "table" }>, fil
     const top = layout.y;
     let x = PAGE.margin;
     laid.forEach((lines, index) => {
-      const width = widths[index]!;
+      const width = (kind === "head" ? headWidths : widths)[index]!;
       const lastTwo = index >= columns - 2;
       const fillColor = kind === "head" ? (pricing ? ACCENT : TINT)
         : kind === "net" && lastTwo ? TINT
@@ -261,16 +372,16 @@ function drawTable(layout: Layout, block: Extract<Block, { type: "table" }>, fil
       const content = lines.reduce((sum, line) => sum + lineHeight(line, SIZE), 0);
       let y = top - PAD - (signatures ? Math.max(0, (height - PAD * 2 - content) / 2) : 0);
       for (const line of lines) {
-        const offset = right ? Math.max(0, width - PAD * 2 - lineWidth(line)) : 0;
-        layout.drawLine(line, x + PAD + offset, y, SIZE);
+        const offset = right ? Math.max(0, width - PAD_X * 2 - lineWidth(line)) : 0;
+        layout.drawLine(line, x + PAD_X + offset, y, SIZE);
         y -= lineHeight(line, SIZE);
       }
       x += width;
     });
     layout.y = top - height;
   };
-  const drawRow = (cells: readonly Piece[][], kind: RowKind, stripe: boolean) => drawLaid(laidOut(cells), kind, stripe);
-  const headHeight = head === null ? 0 : heightOf(laidOut(head));
+  const drawRow = (cells: readonly Piece[][], kind: RowKind, stripe: boolean) => drawLaid(laidOut(cells, kind === "head" ? headWidths : widths), kind, stripe);
+  const headHeight = head === null ? 0 : heightOf(laidOut(head, headWidths));
   const newPageWithHead = () => {
     layout.newPage();
     if (head !== null) drawRow(head, "head", false);
@@ -354,9 +465,20 @@ export function renderPdf(markdown: string, options: PdfOptions): { bytes: Buffe
   /** About how tall the start of a block is: what a heading (or a table's period line) must keep on its page. */
   const startOf = (block: Block | undefined): number => {
     if (block === undefined) return 0;
-    if (block.type === "paragraph") return 10 * 1.4 * 2;
+    if (block.type === "paragraph") {
+      // The line over the signatures stays with them, so a heading, its line and what is signed share a page.
+      const next = blocks[blocks.indexOf(block) + 1];
+      if (next?.type !== "table" || next.block !== "signatures") return 10 * 1.4 * 2;
+      return wrap(toPieces(block.text, 10, fill), width).reduce((sum, line) => sum + lineHeight(line, 10), 6) + startOf(next);
+    }
     if (block.type === "table") {
-      if (block.block === "signatures") return Math.min(PAGE.height - PAGE.margin * 2 - 120, 80 * block.rows.length + 30);
+      if (block.block === "signatures") {
+        // Its real height, from drawing it where nothing is kept.
+        const trial = new Layout(new Set());
+        const top = trial.y;
+        drawTable(trial, block, fill, [block]);
+        return Math.min(PAGE.height - PAGE.margin * 2 - 120, trial.pages.length > 1 ? PAGE.height : top - trial.y);
+      }
       return (SIZE * 1.4 + PAD * 2) * 3;
     }
     if (block.type === "heading") return 40;
@@ -409,11 +531,12 @@ export function renderPdf(markdown: string, options: PdfOptions): { bytes: Buffe
       case "paragraph":
         // A pricing table's period line ("Year 1") stays with its table.
         if (block.block === "pricing" && following?.type === "table") layout.room(10 * 1.4 + startOf(following));
+        else if (following?.type === "table" && following.block === "signatures") layout.room(startOf(block));
         layout.paragraph(toPieces(block.text, 10, fill), 10);
         layout.y -= 6;
         break;
       case "table":
-        drawTable(layout, block, fill);
+        drawTable(layout, block, fill, block.block === "pricing" ? blocks.filter((one): one is Table => one.type === "table" && one.block === "pricing" && columnsOf(one) === columnsOf(block) && one.aligns.join() === block.aligns.join()) : [block]);
         break;
       case "page_break":
         layout.newPage();

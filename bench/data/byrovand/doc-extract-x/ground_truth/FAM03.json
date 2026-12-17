@@ -1,0 +1,284 @@
+{
+  "account": "Geskhub SA",
+  "account_id": "A00032",
+  "arr": [
+    {
+      "arr": 3276000,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 2620800,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "annuals": [
+        3276000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-15",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2024-0315",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 3276000,
+          "end": "2027-05-31",
+          "fee": 9828000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 3600,
+          "qty": 910,
+          "start": "2024-06-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 9828000,
+      "recurring": 9828000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Wilf Queindlyv",
+        "Rook Roxguss"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 163850,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-11-15"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 9828000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 2620800,
+            "price": 2880,
+            "qty": 910
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-05-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.html",
+      "format": "html",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0315-P1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Gil Rultnund",
+        "Nell Trurshein"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        }
+      ],
+      "start": "2025-06-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 3276000,
+        "date": "2024-06-01",
+        "due": "2024-07-01",
+        "end": "2025-05-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 2620800,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 2620800,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Faelstoux SA",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 8",
+    "Billing and Payment": "Section 13",
+    "Business Continuity": "Section 4",
+    "Definitions and Interpretation": "Section 1",
+    "Fees": "Section 11",
+    "Governing Law": "Section 5",
+    "Indemnification": "Section 6",
+    "Invalidity of Provisions": "Section 9",
+    "Order of Precedence": "Section 7",
+    "Prevention of Bribery": "Section 3",
+    "Special Terms": "Section 2",
+    "Survival": "Section 10",
+    "Term and Renewal": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 3276000,
+      "doc": "order",
+      "end": "2025-05-31",
+      "line": "Framework retainer",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 2620800,
+      "doc": "order",
+      "end": "2027-05-31",
+      "line": "Framework retainer",
+      "start": "2025-06-01"
+    }
+  ],
+  "story": "reprice"
+}

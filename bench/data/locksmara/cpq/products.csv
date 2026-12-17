@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,SEK
+LCK-BUILD-ACCES-PLAN,Building access plan,platform,"Building access plan (platform, per year)",386000,year,recurring,true,SEK
+LCK-CARET-TRAIN,Caretaker training,services,"Caretaker training (services, per day)",39000,day,one_time,true,SEK
+LCK-CONNE-DOOR,Connected door,seats,"Connected door (seats, per door)",4410,door,recurring,true,SEK
+LCK-DOOR-SURVE,Door survey,services,"Door survey (services, per project)",96000,project,one_time,true,SEK
+LCK-LOCK-OUT-LINE,Lock-out line,support,"Lock-out line (support, per year)",140000,year,recurring,true,SEK
+LCK-LOCK-SET,Lock set,equipment,"Lock set (equipment, per lock)",7700,lock,recurring,true,SEK
+LCK-PARCE-ROOM,Parcel room,modules,"Parcel room (modules, per year)",85000,year,recurring,true,SEK
+LCK-RETIR-KEY-FOB,Retired key fob,addons,"Retired key fob (addons, per year)",46000,year,recurring,false,SEK
+LCK-VISIT-PASSE,Visitor passes,modules,"Visitor passes (modules, per year)",62000,year,recurring,true,SEK

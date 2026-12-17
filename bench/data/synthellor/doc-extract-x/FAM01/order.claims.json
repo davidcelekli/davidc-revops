@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The fact that the fee is quoted by the month in the price table does not mean it is invoiced by the month.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 5 percent for the same scope of Services.",
+      "value": 5
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signature Date: 23 July 2025",
+      "value": "2025-07-23"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on 1 August 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 July 2027.",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The fact that the fee is quoted by the month in the price table does not mean it is invoiced by the month.",
+      "value": "m in o"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 5 percent for the same scope of Services.",
+      "value": 6
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 12 percent for the same scope of Services.",
+      "value": 5
+    }
+  ]
+}

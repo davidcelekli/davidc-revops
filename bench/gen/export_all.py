@@ -21,6 +21,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import export_common as ec  # noqa: E402
+import ext  # noqa: E402
 import export_crm  # noqa: E402
 import export_gtm  # noqa: E402
 import export_pipeline  # noqa: E402
@@ -68,7 +69,8 @@ def export_world(world, data_root, keys_root=None, b2_modules=B2_MODULES):
     write_meta(company_dir, world)
     key = None
     if keys_root:
-        key = keys.write_key(world, os.path.join(keys_root, slug + ".json"))
+        extra = ext.build(world, company_dir) if ext.in_cohort(slug) else []
+        key = keys.write_key(world, os.path.join(keys_root, slug + ".json"), extra)
     return manifest, key
 
 

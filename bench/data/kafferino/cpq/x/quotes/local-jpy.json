@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Nialine K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 24,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Nialine K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40432",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Zara Jarkuv",
+  "billing_email": "ap@nialine.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Nialine K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zara Jarkuv",
+   "email": "zara.jarkuv@nialine.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+     "quantity": "143",
+     "discount_percent": "3.35",
+     "sku": "KFF-OUTLE-EQUIP-LEASE"
+    },
+    {
+     "quantity": "1",
+     "sku": "KFF-AREA-COACH-VISIT"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+     "quantity": "143",
+     "discount_percent": "3.35",
+     "sku": "KFF-OUTLE-EQUIP-LEASE"
+    },
+    {
+     "quantity": "1",
+     "sku": "KFF-AREA-COACH-VISIT"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

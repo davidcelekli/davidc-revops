@@ -1,0 +1,65 @@
+{
+ "name": "Order form: Herfield A/S",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 36,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Herfield A/S",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40691",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Rafe Sholtmyl",
+  "billing_email": "ap@herfield.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Herfield A/S only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rafe Sholtmyl",
+   "email": "rafe.sholtmyl@herfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TVL-CLINI-CARE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "sku": "TVL-EXPRE-REPLA"
+  },
+  {
+   "quantity": "190",
+   "sku": "TVL-FITTE-HEARI-DEVIC"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

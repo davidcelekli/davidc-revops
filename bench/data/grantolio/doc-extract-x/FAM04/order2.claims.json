@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on January 1, 2025 and are used up on December 31, 2026.",
+      "value": 24
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Annual Fee: $4,800.00",
+      "value": "4800.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 5% on top of whatever you paid in the year before.",
+      "value": 5
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Vaethford",
+      "value": "Vaethford"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on January 1, 2025 and are used up on December 31, 2026.",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on January 1, 2025 and are used up on December 31, 2026.",
+      "value": 36
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Annual Fee: $4,800.00",
+      "value": "5280.00"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 31 months begin on January 1, 2025 and are used up on December 31, 2026.",
+      "value": 24
+    }
+  ]
+}

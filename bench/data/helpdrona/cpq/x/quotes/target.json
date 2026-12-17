@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Braemav Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Braemav Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40358",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Ugo Dusfa",
+  "billing_email": "ap@braemav.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Braemav Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ugo Dusfa",
+   "email": "ugo.dusfa@braemav.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "HLP-AGENT-PLATF-FEE"
+  },
+  {
+   "quantity": "126",
+   "total": "40200",
+   "sku": "HLP-CONNE-INBOX"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

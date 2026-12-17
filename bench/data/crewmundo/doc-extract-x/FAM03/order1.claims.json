@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "monthly_fee",
+      "id": "true-1",
+      "page": 5,
+      "quote": "Customer shall pay a recurring fee of GBP 880.00 per month for the Services throughout the Term.",
+      "value": "880.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 5,
+      "quote": "The Authority makes no payment ahead of performance.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Peilford LLC",
+      "value": "Peilford LLC"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Start Date: 01/04/2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: 23/03/2025",
+      "value": "2025-03-23"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 5,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-7",
+      "page": 5,
+      "quote": "Customer shall pay a recurring fee of GBP 880.00 per month for the Services throughout the Term.",
+      "value": "968.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "The Authority makes no payment ahead of performance.",
+      "value": "m in o"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 6,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "alteredquote-10",
+      "page": 5,
+      "quote": "Customer shall pay a recurring fee of GBP 887.00 per month for the Services throughout the Term.",
+      "value": "880.00"
+    }
+  ]
+}

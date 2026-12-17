@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Triafield Inc",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Triafield Inc",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40506",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Jory Proulfesk",
+  "billing_email": "ap@triafield.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Triafield Inc only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Jory Proulfesk",
+   "email": "jory.proulfesk@triafield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SYN-SCHEM-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SYN-CUSTO-SCHEM-BUILD"
+  }
+ ]
+}

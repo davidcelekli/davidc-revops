@@ -13,6 +13,8 @@ import datetime as dt
 import os
 import re
 
+import date_order as dates_rule
+
 
 class InputError(Exception):
     """Bad input: reported as a JSON error with exit code 1."""
@@ -147,22 +149,47 @@ def mostly_numeric(values):
     return bool(vals) and sum(to_num(v) is not None for v in vals) * 2 > len(vals)
 
 
-NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%d-%b-%Y", "%d-%b-%y", "%Y/%m/%d")
 
 
+DATE_ORDER = "auto"         # the spec's date_order: "dmy" or "mdy" settles every file
+OTHER_FILES = None          # what the dashboard's data files agree on (date_order.agreed), for a file that can't tell
+
+
 def day_first(values):
-    """True if any numeric date's first part is over 12 and none has a second part over 12."""
-    first = second = False
-    for v in values:
-        m = NUMERIC_DATE.match(str(v).strip())
-        if m:
-            first |= int(m.group(1)) > 12
-            second |= int(m.group(2)) > 12
-    return first and not second
+    """Day first (True), month first (False) or can't be decided (None) for a column of numeric dates, by the pack's one
+    rule (date_order.py). With no evidence here or in the dashboard's other files, month first."""
+    c = read_dates(values)[1]
+    return None if c["withhold"] else c["order"] == "dmy"
+
+
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
+def read_dates(values, name="dates", col="date"):
+    """(a date or None for each value, the date_order check of the column); the check's "note" says what was assumed or
+    left unread. When nothing settles the order, a date with two readings is None."""
+    rows = [{col: v} for v in values]
+    c = dates_rule.check(rows, (col,), name, DATE_ORDER, others=OTHER_FILES)
+    if not c["withhold"]:
+        dates_rule.settle(rows, c)
+    order = None if c["withhold"] and c["basis"] == "undecided" else c["order"] == "dmy"
+    return [to_date(r[col], order) for r in rows], c
 
 
 def to_date(v, day_first=False):
+    """day_first None: undecided, so only a date with one possible reading is read."""
     if v is None:
         return None
     if isinstance(v, dt.datetime):
@@ -177,15 +204,8 @@ def to_date(v, day_first=False):
             return dt.date.fromisoformat(s[:10])
         except ValueError:
             return None
-    m = NUMERIC_DATE.match(s)
-    if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        d, mo = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, mo, d)
-        except ValueError:
-            return None
+    if dates_rule.NUMERIC.match(s):
+        return dates_rule.reading(s, None if day_first is None else "dmy" if day_first else "mdy")
     for f in TEXT_FORMATS:
         try:
             return dt.datetime.strptime(s, f).date()

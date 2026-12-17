@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment terms: net 120 days from invoice date (extended terms approved for this order).",
+      "value": "Net 120"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 6%.",
+      "value": 6
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 06/01/2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Cithbase",
+      "value": "Cithbase"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Payment terms: net 120 days from invoice date (extended terms approved for this order).",
+      "value": "Net 75"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 6%.",
+      "value": 7
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Customer Name: Cithbase",
+      "value": "Cithbase"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Payment terms: net 127 days from invoice date (extended terms approved for this order).",
+      "value": "Net 120"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "SEK",
+  "customer": {
+    "billing_address": "53 Example Road",
+    "billing_contact": "Wilf Thaltcei",
+    "billing_email": "ap@leiridge.example",
+    "company_number": "CN-74435",
+    "name": "Leiridge",
+    "phone": "555-0129",
+    "po_number": "PO-8598",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-294925"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+      "quantity": "22",
+      "sku": "LCK-CONNE-DOOR"
+    }
+  ],
+  "name": "Order form: Leiridge",
+  "signatories": [
+    {
+      "email": "wilf.thaltcei@leiridge.example",
+      "name": "Wilf Thaltcei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.tuthgru@locksmara.example",
+      "name": "Bram Tuthgru",
+      "role": "provider",
+      "title": "Property Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Leiridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LOCK-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SE",
+    "seller_legal_name": "Locksmara Inc.",
+    "seller_name": "Locksmara",
+    "use_case": "Reporting for Leiridge"
+  }
+}

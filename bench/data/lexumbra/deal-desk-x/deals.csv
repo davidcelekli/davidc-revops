@@ -1,0 +1,9 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Jythport LLC,Vida Moge,Enterprise,won,2024-02-18,Review retainer FAM01r,15,960,864,10.00%,36,net 30,2024-03-01,2024-03-01,ramp,,competitive,,USD
+FAM02-order1,Fiajys,Zuri Breimkeilt,Enterprise,won,2024-05-26,Review retainer FAM021,60,240,240,0.00%,36,net 45,2024-06-01,2024-06-01,ramp,Manager,,2024-05-24,USD
+FAM02-order2,Fiajys,Ines Jybreil,Enterprise,won,2025-05-26,Review retainer FAM022,70,480,480,0.00%,24,net 60,2025-06-01,2025-06-01,benchmarking;ramp;source_escrow,,,,USD
+FAM03-order,Keibase GmbH,Ulla Quimquyn,Enterprise,won,2024-10-09,Review retainer FAM03r,50,1440,1008,30.00%,36,net 45,2024-11-01,2024-11-01,benchmarking;roadmap;source_escrow,CFO,competitive,2024-10-07,GBP
+FAM04-order1,Messridge,Wyn Peltvouth,Enterprise,won,2024-01-23,Review retainer FAM041,155,720,720,0.00%,24,net 60,2024-02-01,2024-02-01,free_months:3;reduction_right,,,,GBP
+FAM04-renewal,Messridge,Ilse Keirnniarn,Enterprise,won,2026-01-09,Review retainer FAM04l,155,720,768,-6.67%,12,net 120,2026-02-01,2026-02-01,termination_for_convenience,,competitive,,GBP
+FAM05-order1,Nida,Fia Tipiss,Enterprise,won,2025-03-09,Review retainer FAM051,520,9600,7680,20.00%,24,net 45,2025-04-01,2025-04-01,roadmap,VP Sales,competitive,2025-03-07,INR
+CONTROL-1,Control account,Vida Moge,Enterprise,won,2026-06-26,Review retainer FAM01r,15,960,960,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,USD

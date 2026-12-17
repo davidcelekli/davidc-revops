@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Breltmark",
+      "value": "Breltmark"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: August 1, 2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual Subscription Fee: MX$3,187,200.00",
+      "value": "3187200.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Client: Breltmark",
+      "value": "Breltmark Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Effective Date: August 1, 2025",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Annual Subscription Fee: MX$3,187,200.00",
+      "value": "3187200.00"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Effective Date: August 8, 2025",
+      "value": "2025-08-01"
+    }
+  ]
+}

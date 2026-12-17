@@ -31,6 +31,7 @@ ARGS = ["--leads", os.path.join(DATA, "leads.csv"), "--owners", os.path.join(DAT
         "--routing-rules", os.path.join(DATA, "routing_rules.json"), "--config", os.path.join(DATA, "config.json"),
         "--as-of", "2026-12-01"]
 OUTPUTS = ("report.md", "findings.csv", "lead_timing.csv", "rep_balance.csv", "sdr_handoffs.csv", "routing_check.csv",
+           "stage_conversion.csv",
            "routing_spec_draft.md", "lead_lifecycle_summary.json")
 
 

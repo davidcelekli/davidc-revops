@@ -1,0 +1,513 @@
+{
+  "account": "Neby",
+  "account_id": "A00150",
+  "arr": [
+    {
+      "arr": 10800,
+      "date": "2023-09-01"
+    },
+    {
+      "arr": 19440,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 32400,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 51840,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        10800,
+        16800,
+        26400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-08-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-08-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2023-0218",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 10800,
+          "end": "2024-08-31",
+          "fee": 10800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 240,
+          "qty": 45,
+          "start": "2023-09-01"
+        },
+        {
+          "annual": 16800,
+          "end": "2025-08-31",
+          "fee": 16800,
+          "label": "Year 2",
+          "months": 12,
+          "price": 240,
+          "qty": 70,
+          "start": "2024-09-01"
+        },
+        {
+          "annual": 26400,
+          "end": "2026-08-31",
+          "fee": 26400,
+          "label": "Year 3",
+          "months": 12,
+          "price": 240,
+          "qty": 110,
+          "start": "2025-09-01"
+        }
+      ],
+      "product": "Gateway platform fee",
+      "quote_total": 55620,
+      "recurring": 54000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Gale Jiaxgreim",
+        "Sian Manddryr"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 6550
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.9"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2023-09-01",
+      "start_event": null,
+      "tcv": 54000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 10800,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        19440,
+        32400,
+        51840
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-15",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 90,
+      "number": "OF-2024-0228",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 19440,
+          "end": "2025-05-31",
+          "fee": 19440,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1296,
+          "qty": 15,
+          "start": "2024-06-01"
+        },
+        {
+          "annual": 32400,
+          "end": "2026-05-31",
+          "fee": 32400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1296,
+          "qty": 25,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 51840,
+          "end": "2027-05-31",
+          "fee": 51840,
+          "label": "Year 3",
+          "months": 12,
+          "price": 1296,
+          "qty": 40,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Gateway platform fee",
+      "quote_total": 99532,
+      "recurring": 103680,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Orin Thoukir",
+        "Greer Cigrou"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 11750
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 103680,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 19440,
+        "kind": "commitment",
+        "overage": 2.1,
+        "rollover": 0
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2026-08-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2024-06-01",
+      "start": "2023-09-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-04-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2700,
+        "date": "2023-09-01",
+        "due": "2023-11-30",
+        "end": "2023-11-30",
+        "start": "2023-09-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2023-12-01",
+        "due": "2024-02-29",
+        "end": "2024-02-29",
+        "start": "2023-12-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2024-03-01",
+        "due": "2024-05-30",
+        "end": "2024-05-31",
+        "start": "2024-03-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 4860,
+        "date": "2024-06-01",
+        "due": "2024-08-30",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 4860,
+        "date": "2024-09-01",
+        "due": "2024-11-30",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 4860,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 4860,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 12960,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 12960,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 12960,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 12960,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Shiaskstack Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 7",
+    "Anti-Corruption": "Section 8",
+    "Audit Rights": "Section 9",
+    "Billing and Payment": "Section 3",
+    "Compliance with Export Laws": "Section 11",
+    "Confidentiality": "Section 10",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 5",
+    "Execution in Counterparts": "Section 10",
+    "Fees": "Section 1",
+    "Intellectual Property": "Section 13",
+    "Limitation of Liability": "Section 13",
+    "Limited Warranty": "Section 15",
+    "Maintenance of Insurance": "Section 12",
+    "Severability": "Section 14",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 16",
+    "Surviving Provisions": "Section 17",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 12",
+    "Transfer of Rights": "Section 8",
+    "Usage": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 10800,
+      "doc": "order1",
+      "end": "2024-05-31",
+      "line": "Gateway platform fee",
+      "start": "2023-09-01"
+    },
+    {
+      "annual": 19440,
+      "doc": "order2",
+      "end": "2025-05-31",
+      "line": "Gateway platform fee",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 32400,
+      "doc": "order2",
+      "end": "2026-05-31",
+      "line": "Gateway platform fee",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 51840,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Gateway platform fee",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "replace"
+}

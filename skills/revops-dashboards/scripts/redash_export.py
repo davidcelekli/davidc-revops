@@ -191,8 +191,7 @@ def filter_parameters(spec, tbl):
         cells = [r.get(col) for r in tbl["rows"] if r.get(col) not in (None, "")]
         title = f.get("label") or f["column"]
         if f.get("type") == "date":
-            df = tables.day_first(cells)
-            ds = sorted(d.isoformat() for d in (tables.to_date(v, df) for v in cells) if d)
+            ds = sorted(d.isoformat() for d in tables.read_dates(cells)[0] if d)
             if ds:
                 params.append({"name": f["column"], "title": title, "type": "date-range",
                                "value": {"start": ds[0], "end": ds[-1]}, "global": False, "locals": []})

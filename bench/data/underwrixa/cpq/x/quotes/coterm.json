@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Prarkvale GmbH",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 27,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Prarkvale GmbH",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40247",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Cass Caessdre",
+  "billing_email": "ap@prarkvale.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Prarkvale GmbH only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cass Caessdre",
+   "email": "cass.caessdre@prarkvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "32",
+     "sku": "NDR-UNDER-SEAT"
+    },
+    {
+     "quantity": "30",
+     "starts_on": "2027-10-01",
+     "sku": "NDR-UNDER-SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "NDR-UNDER-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "62",
+     "sku": "NDR-UNDER-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "62",
+     "sku": "NDR-UNDER-SEAT"
+    }
+   ]
+  }
+ ]
+}

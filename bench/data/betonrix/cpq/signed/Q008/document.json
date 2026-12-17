@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briraerk Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Herzyrk",
+      "email": "tamsin.herzyrk@briraerk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Dreleix",
+      "email": "pia.dreleix@betonrix.example",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "files": {
+    "document.md": "ae110df5542245f7a84b64c6663eab3d730c7a6d9bd0dcb6da1bcfbad3cccb08",
+    "document.html": "10a01e9920e7da2fa9781a3b9be992862743d633c3bade3dd7d9e76fcca7b36f",
+    "document.pdf": "25bc245ed5cc35a82a8f8bd1d83fcd56586e6e25e479a690b3c31d37759f6ecd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c0cdaacf6c7600d512ba89a170acbcc6b2a945d85fd8fc4097ddfc11a0dc44e4",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

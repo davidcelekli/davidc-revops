@@ -19,12 +19,15 @@ h2{font-size:16px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid 
 p{margin:0 0 10px}
 table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12px}
 th,td{border:1px solid #c0c0cc;padding:5px 7px;vertical-align:top;text-align:left}
-td.num,th.num{text-align:right;white-space:nowrap}
-.details td.label{background:#eef0fb;font-weight:700;width:22%}
+td{overflow-wrap:break-word}
+td.num,th.num,.details td.label{white-space:nowrap}
+td.num,th.num{text-align:right}
+.details td.label{background:#eef0fb;font-weight:700}
+.details td:not(.label){width:30%}
 .pricing th{background:#4338ca;color:#fff;border-color:#4338ca}
 .pricing tbody tr:nth-child(even) td{background:#f7f8fc}
 .pricing tr.total td{border:none;background:#fff}
-.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right}
+.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right;white-space:nowrap}
 .pricing tr.net td.amount,.pricing tr.net td.label{background:#eef0fb;font-weight:700}
 .signatures td{height:30px}
 .signatures td:nth-child(odd){color:#5d6070;width:16%}
@@ -40,12 +43,11 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <main>
 <header class="letterhead"><div><div class="name">Example Software Ltd</div><div class="line">1 Sample Street, Exampleton</div></div><div class="reference">Reference: Amendment A-2027-0501</div></header>
 <h1>Amendment</h1>
-<p><strong>Example terms, not legal advice.</strong> Replace them with your own reviewed wording before use.</p>
 <table class="details"><tbody><tr><td class="label"><strong>Customer</strong></td><td>Harbor Lane Analytics</td><td class="label"><strong>Agreement dated</strong></td><td>2026-11-02</td></tr><tr><td class="label"><strong>Effective from</strong></td><td>2027-05-01</td><td class="label"><strong>Runs until</strong></td><td>2027-12-31</td></tr></tbody></table>
 <p>Only the items below change. Everything else in the customer&#39;s current order forms stays as it is, including the end date.</p>
 <h2>What changes</h2>
 <p><strong>2027-05-01 to 2027-12-31</strong></p>
-<table class="pricing"><thead><tr><th>SKU</th><th>Item</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Total</th></tr></thead><tbody><tr><td>PLAT-PRO</td><td>Pro platform, 8 months prorated</td><td class="num">1</td><td class="num">$32,000.00</td><td class="num">-</td><td class="num">$32,000.00</td></tr><tr><td>PLAT-CORE</td><td>Credit for 8 unused months of Core platform</td><td class="num">1</td><td class="num">-$16,000.00</td><td class="num">-</td><td class="num">-$16,000.00</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">List price</td><td class="amount num">$32,000.00</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">One-time items</td><td class="amount num">-$16,000.00</td></tr><tr class="total net"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label"><strong>Net total</strong></td><td class="amount num"><strong>$16,000.00</strong></td></tr></tbody></table>
+<table class="pricing"><thead><tr><th>SKU</th><th>Item</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Total</th></tr></thead><tbody><tr><td>PLAT-PRO</td><td>Pro platform, prorated to the end of the term</td><td class="num">1</td><td class="num">$32,000.00</td><td class="num">-</td><td class="num">$32,000.00</td></tr><tr><td>PLAT-CORE</td><td>Credit for 8 unused months of Core platform</td><td class="num">1</td><td class="num">-$16,000.00</td><td class="num">-</td><td class="num">-$16,000.00</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">List price</td><td class="amount num">$32,000.00</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">One-time items</td><td class="amount num">-$16,000.00</td></tr><tr class="total net"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label"><strong>Net total</strong></td><td class="amount num"><strong>$16,000.00</strong></td></tr></tbody></table>
 <h2>Terms</h2>
 <p><strong>1. Credits</strong> A credit line above stands for the unused part of what the new item replaces. The net total is what the customer pays for the change.</p>
 <p><strong>2. No other change</strong> This amendment changes nothing that is not listed above.</p>

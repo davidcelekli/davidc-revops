@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Fia Dirthyrn",
+    "billing_email": "ap@findbrark.example",
+    "company_number": "CN-25497",
+    "name": "Findbrark GmbH",
+    "phone": "555-0145",
+    "po_number": "PO-7018",
+    "registered_address": "39 Example Road",
+    "tax_id": "EX-TAX-412098"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "VXM-SPEEC-PLATF-FEE"
+    },
+    {
+      "quantity": "31",
+      "sku": "VXM-CONCU-STREA"
+    }
+  ],
+  "name": "Order form: Findbrark GmbH",
+  "signatories": [
+    {
+      "email": "fia.dirthyrn@findbrark.example",
+      "name": "Fia Dirthyrn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "kit.proskvind@voxumi.example",
+      "name": "Kit Proskvind",
+      "role": "provider",
+      "title": "Co-founder and CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Findbrark GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOXU-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Voxumi Inc.",
+    "seller_name": "Voxumi",
+    "use_case": "Compliance for Findbrark GmbH"
+  }
+}

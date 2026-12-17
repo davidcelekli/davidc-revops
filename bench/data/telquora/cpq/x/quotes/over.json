@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Quoge GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Quoge GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40321",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Xan Hiltwam",
+  "billing_email": "ap@quoge.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quoge GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Xan Hiltwam",
+   "email": "xan.hiltwam@quoge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "TLQ-NETWO-ACCES-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "TLQ-NETWO-OPERA-LINE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "649",
+   "sku": "TLQ-ACTIV-DEVIC"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "TLQ-DEVIC-CERTI"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "TLQ-PLATF-TRAIN"
+  }
+ ]
+}

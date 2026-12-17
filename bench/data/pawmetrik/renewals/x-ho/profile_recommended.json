@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "insurer_claims",
+  "lab_results"
+ ],
+ "motion": "plg",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "claims_sent_online": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "missed_reminders": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 20
+  }
+ },
+ "weights": "recommended"
+}

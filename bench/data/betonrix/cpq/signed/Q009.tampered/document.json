@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Curnza",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Hojarn",
+      "email": "fia.hojarn@curnza.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Kaethtrath",
+      "email": "amos.kaethtrath@betonrix.example",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "files": {
+    "document.md": "30885e1269da5e18eb022b23a1306e246c0b997bfeb619f5acb82552c700fdea",
+    "document.html": "a30aec85b54aa1576f1389316d34c67bb7c2fdf25948fff92f5eaa92283f99c6",
+    "document.pdf": "eed4f41cf92936dd6a9ef37e8d552faf92f3867848cf54e76da50ee54e2f64e6"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c4ec9f68211c069ec797a00ed98b7302bfd520e09861c42669c5d4c160b6b49f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

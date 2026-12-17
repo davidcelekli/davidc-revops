@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Queiltsuss",
+      "value": "Queiltsuss"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 31 December 2025",
+      "value": "2025-12-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Total Fees: EUR 495,000.00",
+      "value": "495000.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signed On: 22 March 2025",
+      "value": "2025-03-22"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Customer: Queiltsuss",
+      "value": "Queiltsuss Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: 31 December 2025",
+      "value": "2026-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-8",
+      "page": 4,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "End Date: 38 December 2025",
+      "value": "2025-12-31"
+    }
+  ]
+}

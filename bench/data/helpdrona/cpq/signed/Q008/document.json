@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Toulford LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Prafu",
+      "email": "fenn.prafu@toulford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Brouhe",
+      "email": "sian.brouhe@helpdrona.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "fec27b24a3550e04f8ed026043529590b20575df04cb8874e9261211ab164d93",
+    "document.html": "0a3e34493a00cccc12042f039c25d5cacd7f4d29e84a88823073ad9daefe5ae5",
+    "document.pdf": "ae2210eb13f3cca63d386f1fe34aa4d050de846e8fed31571b21733276fdb672"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "b4b8700f636c72c85d2d7333b86864885944609aba3b59f1e40af0dc54367014",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

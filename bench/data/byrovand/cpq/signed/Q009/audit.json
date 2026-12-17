@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BYRO-Q009",
+      "quote_sha256": "ea6441f61ad1dcdf649d90ddfbcf118d50745bc55c9f44862440af6ec5a890ce",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Soren Corksa",
+          "email": "soren.corksa@ceissgy.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Greer Baedun",
+          "email": "greer.baedun@byrovand.example"
+        }
+      ],
+      "document_sha256": "e468332df60b8dd5f06995535574a572f401252e3800e5ee52664bda6402efcd",
+      "manifest_sha256": "20f99982427fbdd24519c526d740d5bc8b8343e3302c2ed789cf309326fb22a1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "812f6481eb1fe2e3d83b20d3bdeae5e25ea5ed7ba4008160608f049f237dc74c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Soren Corksa",
+      "email": "soren.corksa@ceissgy.example",
+      "signature_text": "Soren Corksa",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e468332df60b8dd5f06995535574a572f401252e3800e5ee52664bda6402efcd",
+      "manifest_sha256": "20f99982427fbdd24519c526d740d5bc8b8343e3302c2ed789cf309326fb22a1",
+      "prev_hash": "812f6481eb1fe2e3d83b20d3bdeae5e25ea5ed7ba4008160608f049f237dc74c",
+      "hash": "1750b8f99c2df6727be569637ed96ffbc36030871bc6da3b2b1557ab606247a0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Greer Baedun",
+      "email": "greer.baedun@byrovand.example",
+      "signature_text": "Greer Baedun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e468332df60b8dd5f06995535574a572f401252e3800e5ee52664bda6402efcd",
+      "manifest_sha256": "20f99982427fbdd24519c526d740d5bc8b8343e3302c2ed789cf309326fb22a1",
+      "prev_hash": "1750b8f99c2df6727be569637ed96ffbc36030871bc6da3b2b1557ab606247a0",
+      "hash": "6ffa1e4a6ce41b365836e9d0c7b9d31d32ef5eb06f78405de0ebe2eaede653fd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e468332df60b8dd5f06995535574a572f401252e3800e5ee52664bda6402efcd",
+      "manifest_sha256": "20f99982427fbdd24519c526d740d5bc8b8343e3302c2ed789cf309326fb22a1",
+      "prev_hash": "6ffa1e4a6ce41b365836e9d0c7b9d31d32ef5eb06f78405de0ebe2eaede653fd",
+      "hash": "a53e1ef82e3ec8e97bae1041ab544c72877b6ee7a76b9d636a2231ea435db64e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6f71cbfac2a11a5f435ed8e4ab1ddd63921bbc2c0a6b42bea60256c0472176fb",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e468332df60b8dd5f06995535574a572f401252e3800e5ee52664bda6402efcd",
+      "manifest_sha256": "20f99982427fbdd24519c526d740d5bc8b8343e3302c2ed789cf309326fb22a1",
+      "prev_hash": "a53e1ef82e3ec8e97bae1041ab544c72877b6ee7a76b9d636a2231ea435db64e",
+      "hash": "dcacd831b87f0608c259de18846872840ffc910544f543eecc1df1968794c859"
+    }
+  ]
+}

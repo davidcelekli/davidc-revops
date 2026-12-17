@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Logyn AB",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 15,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Logyn AB",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40247",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Otto Niargos",
+  "billing_email": "ap@logyn.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Locksmara",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-LOCK-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Logyn AB only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Locksmara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Otto Niargos",
+   "email": "otto.niargos@logyn.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Tamsin Drissym",
+   "email": "tamsin.drissym@locksmara.example",
+   "title": "Property Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "88",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "21",
+     "starts_on": "2027-09-15",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "2",
+     "sku": "LCK-CARET-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "109",
+     "sku": "LCK-CONNE-DOOR"
+    }
+   ]
+  }
+ ]
+}

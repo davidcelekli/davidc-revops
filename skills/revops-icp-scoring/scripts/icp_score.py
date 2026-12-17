@@ -34,6 +34,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import date_order as dates_rule  # noqa: E402
 import revops_labels as rl  # noqa: E402
 
 ALIASES = {
@@ -68,6 +69,7 @@ ALIASES = {
     "expansion_type": ["expansion_type", "expansion_lane"],
     "pqa": ["pqa", "product_qualified", "product_qualified_account", "pqa_score"],
     "won_date": ["won_date", "closed_won_date", "start_date", "customer_since", "close_date"],
+    "created_date": ["created_date", "created_at", "account_created", "account_created_date", "date_created"],
     "sales_cycle_days": ["sales_cycle_days", "sales_cycle", "days_to_close"],
     "aliases": ["aliases", "domain_aliases", "other_domains", "alt_domains"],
     "relationship_stage": ["relationship_stage", "relationship"],
@@ -107,6 +109,8 @@ DEFAULTS = {
     "competitor_domains": [],
     "small_sample": 30, "win_chance_prior": 10, "lost_reason_min_share": 0.05,
     "currency": None,                  # ISO code of the amounts when the files don't state one (e.g. "EUR")
+    "date_order": "auto",              # "dmy" or "mdy" when the files can't show whether 03/04 is day or month first
+    "as_of": None,                     # today, for "accounts created last quarter" (None: the latest created date)
     "extra_attributes": [],            # your own columns to test as fit attributes, e.g. a domain measure
     "out_of_time": {"days": 90, "min_wins": 10, "margin": 0.15},   # stale-model check on the latest wins
     "retest_days": 90,                 # retest the model against new wins every quarter [operator]
@@ -256,7 +260,7 @@ def customer_index(customers, has_status=True):
     Free-mail domains are left out: they would match every prospect on the same provider."""
     idx = {}
     for c in customers:
-        if has_status and (c.get("status") or "active").lower() in ("churned", "cancelled", "lost"):
+        if has_status and has_left(c.get("status")):
             continue
         doms = [(c.get("domain"), "domain")]
         doms += [(a, "alias " + norm_domain(a)) for a in re.split(r"[;,|\s]+", c.get("aliases") or "") if a]
@@ -605,12 +609,24 @@ def family(attr):
 
 # ---------- labelling ----------
 
+LEFT = re.compile(r"\b(churned|churn|cancell?ed|lost|inactive|in active|not active|deactivated|former|ex customer|terminated|expired|"
+                  r"lapsed|offboarded|(non|not|never|did not|didn t|won t) ?renew(ed|al|ing)?|no longer a? ?(customer|client|active))\b")
+STILL_HERE = re.compile(r"\b(risk|may|might|could|pending|reactivated|won back|winback|not (churned|lost|cancell?ed|expired))\b")
+
+
+def has_left(status):
+    """Does a customer status say the account left? Churned, cancelled, lost, inactive, former, terminated, expired and
+    any form of not renewed do; "at risk of churn" and "pending cancellation" are still customers."""
+    s = " ".join(re.sub(r"[^a-z]+", " ", str(status or "").lower()).split())
+    return bool(LEFT.search(s)) and not STILL_HERE.search(s)
+
+
 def label_training(customers, lost, rules, cfg, has_status=True):
     """Return training records with positive and negative weights, plus labelling notes."""
     w, gw = cfg["weights"], cfg["group_weights"]
     warnings = []
     if has_status:
-        active = [c for c in customers if (c.get("status") or "active").lower() not in ("churned", "cancelled", "lost")]
+        active = [c for c in customers if not has_left(c.get("status"))]
     else:
         active = list(customers)
         warnings.append("Customer file has no status column, so every customer is treated as active. "
@@ -665,7 +681,7 @@ def label_training(customers, lost, rules, cfg, has_status=True):
             unmapped[reason] += 1
         recs.append({"rec": l, "f": features(l), "pos": w["competitor_loss_positive"] if competitor else 0.0,
                      "neg": gw[g], "kind": "lost:" + g, "reason": reason, "won": 0, "retained": None})
-    notes = {"outcome_field": outcome, "active": len(active), "churned": len(churned), "lost": len(lost),
+    notes = {"outcome_field": outcome, "arr_known": has["arr"], "active": len(active), "churned": len(churned), "lost": len(lost),
              "best": len(best_ids), "reason_groups": {f"{k[0]}:{k[1]}": v for k, v in sorted(groups.items())},
              "unmapped_reasons": dict(unmapped.most_common(20)), "warnings": warnings}
     return recs, notes
@@ -933,6 +949,23 @@ def tier1_caveat(bt, floor_lowered, cfg):
     return ""
 
 
+GROUP_WORDS = {"not_fit": "not a fit", "partial_fit": "a partial fit", "unknown": "with no usable reason",
+               "situational": "for a situational reason"}
+
+
+def poor_fit_mix(notes, cfg):
+    """Which accounts the values are compared against: lost and churned ones by reason, and the active customers
+    who aren't among the best, each with the weight it carries."""
+    n = Counter()
+    for k, v in notes["reason_groups"].items():
+        n[k.split(":")[-1]] += v
+    parts = [f"{n[g]} {GROUP_WORDS.get(g, g)} (weight {w:g})" for g, w in cfg["group_weights"].items() if w > 0 and n[g]]
+    rest, w = notes.get("active", 0) - notes.get("best", 0), cfg["weights"]["other_active"]
+    if rest > 0 and w > 0:
+        parts.append(f"{rest} active but not among the best (weight {w:g})")
+    return "counted as poorer: " + ", ".join(parts) if parts else "counted as poorer: lost and churned accounts"
+
+
 def canonical_order(recs):
     """The records in an order that depends on their content, not on the order of rows in the file.
 
@@ -994,9 +1027,17 @@ def backtest(recs, cfg, folds=5, seed=11):
     return out
 
 
-def parse_day(v):
-    s = str(v or "").strip()[:10]
-    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%m/%d/%Y"):
+DAY_FORMATS = ("%Y-%m-%d", "%Y/%m/%d", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y", "%d %b %Y", "%d %B %Y", "%d-%b-%Y",
+               "%d-%b-%y")
+CLOCK = re.compile(r"[T ,]+\d{1,2}:\d{2}.*$")
+
+
+def parse_day(v, order="mdy"):
+    """A date without its time of day, in the file's day/month order ("dmy" or "mdy")."""
+    s = CLOCK.sub("", str(v or "").strip())
+    if dates_rule.NUMERIC.match(s):
+        return dates_rule.reading(s, order)
+    for fmt in DAY_FORMATS:
         try:
             return datetime.datetime.strptime(s, fmt).date()
         except ValueError:
@@ -1004,7 +1045,137 @@ def parse_day(v):
     return None
 
 
-def out_of_time(recs, cfg):
+def settle_days(rows, name="file", stated="auto", cols=("won_date", "created_date"), others=None):
+    """Rewrite one file's dates as ISO, with one day/month order for the file (the rule is in date_order.py). Returns what
+    was read: {"check", "columns": {column: {"filled", "unreadable", "examples"}}}. A date that can't be read stays as
+    written and counts as unreadable; so does one with two readings when nothing settles the file's order."""
+    check = dates_rule.settle(rows, dates_rule.check(rows, cols, name, stated, others=others))
+    out = {}
+    for c in cols:
+        bad, filled = [], 0
+        for r in rows:
+            if str(r.get(c) or "").strip().lower() in NOT_FILLED:
+                continue
+            filled += 1
+            d = None if check["basis"] == "undecided" and check["withhold"] and dates_rule.two_ways(r[c]) else parse_day(r[c], check["order"])
+            if d:
+                r[c] = d.isoformat()
+            else:
+                bad.append(str(r[c]))
+        if filled:
+            out[c] = {"filled": filled, "unreadable": len(bad), "examples": bad[:3],
+                      "withhold": len(bad) > dates_rule.WITHHOLD_SHARE * filled}
+    return {"check": check, "columns": out}
+
+
+def date_lines(dates):
+    """The report's lines on the dates, the ones nobody could settle first."""
+    L = [f"- **Dates:** {x['check']['note']}" for x in
+         ({"check": c} for c in dates_rule.first([x["check"] for x in dates.values()]))]
+    for name, x in dates.items():
+        for c, n in x["columns"].items():
+            if n["unreadable"]:
+                L.append(f"- {name}: {n['unreadable']} of {n['filled']} values in {c.replace('_', ' ')} can't be read as a date "
+                         f"(such as {cell_md(n['examples'][0])}).")
+    return L
+
+
+# ---------- are the ICP's fields in the data? ----------
+
+NOT_FILLED = {"", "-", "--", "?", "n/a", "na", "none", "null", "unknown", "not available", "not set", "tbd", "#n/a"}
+
+
+def icp_fields(files, cfg, dates=None):
+    """Blank share of the fields an ICP rests on: size, industry and the domain measure (wiki failure mode "ICP not
+    usable in data"), per file and together, and for the accounts created last quarter. `files` is
+    [(name, rows, columns)] of accounts; a file without the column is not assessed for it."""
+    fields = [("size", "employees"), ("industry", "industry")]
+    extra = [norm_header(str(n)) for n in cfg.get("extra_attributes") or [] if norm_header(str(n))]
+    fields += [(f"domain measure: {k}", k) for k in extra]
+    fields += [("website domain", "domain")]
+    as_of = parse_day(cfg.get("as_of")) if cfg.get("as_of") else None
+    if cfg.get("as_of") and as_of is None:
+        raise InputError("config: as_of must be a date as YYYY-MM-DD")
+    made = [d for _n, rows, _c in files for d in (parse_day(r.get("created_date")) for r in rows) if d]
+    today = as_of or (max(made) if made else None)
+
+    def cell(r, col):
+        return r["_raw"].get(col, "") if col in extra else r.get(col, "")
+
+    def has(col, rows, cols):
+        return any(col in r["_raw"] for r in rows) if col in extra else col in cols
+
+    def block(parts):
+        out = {}
+        for label, col in fields:
+            rows = [r for rs, whole, cols in parts if has(col, whole, cols) for r in rs]
+            if not rows:
+                out[label] = {"not_assessed": "no such column" if not any(has(col, w, c) for _r, w, c in parts)
+                              else "no accounts"}
+                continue
+            vals = [str(cell(r, col) or "").strip() for r in rows]
+            blank = sum(v.lower() in NOT_FILLED for v in vals)
+            out[label] = {"accounts": len(rows), "blank": blank, "blank_share": round(blank / len(rows), 4)}
+            if col == "employees":
+                out[label]["unreadable"] = sum(v.lower() not in NOT_FILLED and parse_count(v) is None for v in vals)
+        if not extra:
+            out["domain measure"] = {"not_assessed": "none named: add the measure your ICP depends on (such as clients "
+                                                     "managed) as an extra attribute"}
+        return out
+    res = {"all": block([(rows, rows, cols) for _n, rows, cols in files]),
+           **{n: block([(rows, rows, cols)]) for n, rows, cols in files}}
+    lost = [(n, x["columns"]["created_date"]) for n, x in (dates or {}).items() if x["columns"].get("created_date", {}).get("withhold")]
+    if lost:
+        res["created_last_quarter"] = {"not_assessed": "; ".join(
+            f"{x['unreadable']} of {x['filled']} created dates in the {n} file can't be read" for n, x in lost)}
+    elif not made:
+        res["created_last_quarter"] = {"not_assessed": "no account created date in the files"}
+    else:
+        start = datetime.date(today.year, (today.month - 1) // 3 * 3 + 1, 1)       # this quarter's first day
+        last = start - datetime.timedelta(days=1)
+        first = datetime.date(last.year, last.month - 2, 1)
+        recent = [([r for r in rows if first <= (parse_day(r.get("created_date")) or datetime.date.max) <= last], rows, cols)
+                  for _n, rows, cols in files]
+        res["created_last_quarter"] = {"from": first.isoformat(), "to": last.isoformat(), **block(recent)}
+    return res
+
+
+def icp_field_rows(res):
+    rows = []
+    for scope, b in res.items():
+        for field, x in b.items():
+            if isinstance(x, dict):
+                rows.append({"scope": scope, "field": field, "accounts": x.get("accounts", ""), "blank": x.get("blank", ""),
+                             "blank_share": x.get("blank_share", ""), "unreadable": x.get("unreadable", ""),
+                             "not_assessed": x.get("not_assessed", "")})
+    return rows
+
+
+def icp_field_lines(res):
+    L = ["", "## Are the ICP's fields in the data?", "",
+         "Share of accounts (customers and prospects) with the field blank. A model can only use what is filled in.", "",
+         "| Field | All accounts | Customers | Prospects | Created last quarter |", "|---|---|---|---|---|"]
+    last = res["created_last_quarter"]
+
+    def txt(b, f):
+        x = b.get(f) or {}
+        return f"{x['blank_share']:.0%} ({x['blank']} of {x['accounts']})" if "accounts" in x else "not assessed"
+    for f in res["all"]:
+        L.append(f"| {f} | {txt(res['all'], f)} | {txt(res['customers'], f)} | {txt(res['prospects'], f)} | {txt(last, f)} |")
+    odd = res["all"]["size"].get("unreadable")
+    if odd:
+        L.append(f"\n{odd} more size values are filled in but can't be read as a headcount.")
+    if "not_assessed" in last:
+        L.append(f"\nAccounts created last quarter: not assessed ({last['not_assessed']}). That is the check that shows "
+                 "whether new accounts come in complete.")
+    else:
+        L.append(f"\nCreated last quarter means {last['from']} to {last['to']}.")
+    if "domain measure" in res["all"]:
+        L.append(f"\nDomain measure: {res['all']['domain measure']['not_assessed']}.")
+    return L
+
+
+def out_of_time(recs, cfg, dates=None):
     """Stale-model check: fit the model on everything except the latest wins (and any dated losses in the same
     window), score those recent records, and compare the share of recent wins landing in Tier 1-2 with the
     share of earlier wins (cross-validated). The window is `out_of_time.days` before the latest date."""
@@ -1016,6 +1187,10 @@ def out_of_time(recs, cfg):
            "verdict": "not assessed", "why": ""}
     if not days:
         res["why"] = "no won date (won_date, start_date or close_date) in the customer file"
+        return res
+    lost = [(n, x["columns"]["won_date"]) for n, x in (dates or {}).items() if x["columns"].get("won_date", {}).get("withhold")]
+    if lost:
+        res["why"] = "; ".join(f"{x['unreadable']} of {x['filled']} won dates in the {n} file can't be read" for n, x in lost)
         return res
     latest = max(days)
     cutoff = latest - datetime.timedelta(days=oc["days"])
@@ -1347,8 +1522,8 @@ ENRICH_SOURCES = {
     "size_band": "company pages, professional-network headcount, firmographic data providers",
     "country": "company website (HQ address), registries",
     "funding_stage": "public funding announcements, startup databases",
-    "company_type": "the company's own website and job posts, read by the skill (labelled inferred)",
-    "use_case": "your CRM discovery notes, or the company's website, read by the skill (labelled inferred)",
+    "company_type": "the company's own website and job posts, marked as inferred",
+    "use_case": "your CRM discovery notes, or the company's website, marked as inferred",
     "gtm_share_band": "job posts and professional-network headcount by department",
     "tech": "website source code, job posts, technographic data providers",
 }
@@ -1393,6 +1568,11 @@ def run(a):
     lost, lcols = read_table(a.lost) if a.lost else ([], set())
     if not customers or not prospects:
         raise InputError("customers and prospects files must have rows")
+    if dates_rule.problem(cfg["date_order"]):
+        raise InputError("config: " + dates_rule.problem(cfg["date_order"]))
+    files = {"customers": customers, "prospects": prospects, "lost deals": lost}
+    others = dates_rule.agreed(files)
+    dates = {n: settle_days(rows, n, cfg["date_order"], others=others) for n, rows in files.items()}
     rules = load_reason_map(a.reason_map)
     stated, src = (a.currency, "--currency") if getattr(a, "currency", None) else (cfg.get("currency"), "config")
     if stated and not norm_currency(stated):
@@ -1410,13 +1590,16 @@ def run(a):
     if not chosen:
         raise InputError("no attribute separates good from poor fits; add lost/churn data or fields")
     bt = backtest(recs, cfg)
-    oot = out_of_time(recs, cfg)
+    oot = out_of_time(recs, cfg, dates)
     has_lost = bool(lost)
 
     best = [r for r in recs if r["kind"] == "best"]
     active = [r for r in recs if r["kind"] in ("best", "active")]
 
     os.makedirs(a.out, exist_ok=True)
+    filled = icp_fields([("customers", customers, ccols), ("prospects", prospects, pcols)], cfg, dates)
+    blanks = icp_field_rows(filled)
+    write_rows(os.path.join(a.out, "icp_field_blanks.csv"), blanks, list(blanks[0]))
     cust_idx = customer_index(customers, has_status)
     has_ev = "potential_arr" in pcols
     stages, p_all = stage_win_chances(customers, lost, cfg["win_chance_prior"]) if has_ev and lost else ({}, None)
@@ -1551,8 +1734,9 @@ def run(a):
     if n_t1:
         recs_out.append({"when": "this week",
                          "what": f"Work the {n_t1} Tier 1 prospects first"
-                         + (f" (at the suggested Tier 1 cutoff of {cut['tier1']:g})" if cut else ""),
-                         "why": "they match your best customers on " + ", ".join(top)
+                         + (f" (at the suggested Tier 1 cutoff of {cut['tier1']:g}; {tiers['Tier 1']} at the current {cfg['tiers']['tier1']:g})" if cut else ""),
+                         "why": "they score highest overall; the strongest signs of a good fit are " + ", ".join(top)
+                         + f" (not every Tier 1 prospect has all {len(top)})" * (len(top) > 1)
                          + tier1_caveat(bt, floor_lowered, cfg),
                          "measure": "meetings and pipeline from Tier 1 vs other tiers over the next 60 days",
                          "owner": "sales leader", "effort": "S"})
@@ -1563,7 +1747,7 @@ def run(a):
             worst.append(f"{attr_label(s['attr'])} = {v}")
     if worst:
         recs_out.append({"when": "this quarter", "what": "Qualify harder (or stop prospecting) where: " + "; ".join(worst[:3]),
-                         "why": f"these values are far more common among accounts lost or churned for fit reasons "
+                         "why": f"these values are far more common among your poorer accounts than your best customers ({poor_fit_mix(notes, cfg)}) "
                                 f"(WoE below {cfg['worst_value_woe']} [pack default])",
                          "measure": "share of new pipeline in these groups; their churn rate", "owner": "RevOps",
                          "effort": "S", "decision": True})
@@ -1613,7 +1797,7 @@ def run(a):
                          "why": "their domain or an alias matches a current customer (expansion_list.csv)",
                          "measure": "expansion pipeline opened on these accounts", "owner": "account management",
                          "effort": "S"})
-    extra = {"expansion": expansion, "has_ev": has_ev, "has_lost": bool(lost), "stages": stages, "p_all": p_all,
+    extra = {"dates": dates, "icp_fields": filled, "expansion": expansion, "has_ev": has_ev, "has_lost": bool(lost), "stages": stages, "p_all": p_all,
              "ev_order": ev_order, "lost_diff": lost_diff, "comparison": comparison, "out_of_time": oot,
              "routing": Counter(r["routing_rule"] for r in out_rows), "has_intent": has_intent}
     model = {"config": cfg, "labelling": notes, "data_check": checks, "parse_failures": dict(fails),
@@ -1623,6 +1807,8 @@ def run(a):
              "iv_floor_lowered": floor_lowered, "model_is_weak": weak,
              "attributes_below_iv_keep": sum(1 for s in chosen if s["iv"] < cfg["iv_keep"]),
              "currency": cur_check["code"], "currency_check": cur_check,
+             "icp_fields": filled,
+             "dates": {n: {"check": dates_rule.public(x["check"]), "columns": x["columns"]} for n, x in dates.items() if x["columns"]},
              "backtest": bt, "prospect_tiers": dict(tiers), "suggested_cutoffs": cut, "enrichment": enrich,
              "recommendations": recs_out, "out_of_time": oot,
              "model_tested_on": oot["latest_date"],
@@ -1648,11 +1834,25 @@ def run(a):
         json.dump(model, fh, indent=2)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         keep = NAMES.protected({v for rec in customers + prospects + lost for v in rec["_raw"].values()})
-        fh.write(NAMES.text(keep=keep, s=render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
+        fh.write(NAMES.text(keep=keep, s=plain_dates(render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
                                           enrich, not_in_data, out_rows, n_p, wins, recs_out, weak, "domain" in pcols,
-                                          extra, cur_check)))
+                                          extra, cur_check))))
     return {"out": os.path.abspath(a.out), "attributes": [c["attr"] for c in chosen],
             "tiers": dict(tiers), "backtest": {k: v for k, v in bt.items() if k != "tiers"}}
+
+
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
 
 
 def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut, enrich,
@@ -1665,7 +1865,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
 
     L = ["# ICP and prospect scoring report", ""]
     L += ["*Generated from your files.*", ""]
-    L += ["## Data check", "", "| File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |",
+    L += ["## Data check", "", *date_lines((extra or {}).get("dates") or {}), "", "| File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |",
           "|---|---|---|---|---|"]
     for c in checks:
         L.append(f"| {c['file']} | {c['rows']} | {c['duplicate_ids']} | {c['duplicate_domains']} | "
@@ -1686,8 +1886,14 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
                  "only outcome: the ICP separates customers who stayed from those who churned or were lost.")
     else:
         L.append(f"- Best customers: top {notes['best']} active customers ({cfg['best_share']:.0%} [pack default]) by "
-                 f"{outcome_text}, ties broken by ARR, then shorter sales cycle."
-                 + ("" if notes["outcome_field"] == "nrr_pct" else " No usable NRR, so ARR was used: the ICP will lean toward big deals."))
+                 f"{outcome_text}, ties broken by " + ("ARR, then " if notes["outcome_field"] != "arr" and notes["arr_known"] else "")
+                 + "shorter sales cycle." + (
+                     " No usable NRR, and too few customers have an ARR to rank on it, so lifetime revenue was used: the ICP will lean "
+                     "toward customers who have bought most, often the oldest ones."
+                     if notes["outcome_field"] == "lifetime_revenue" and notes["arr_known"] else {
+                     "nrr_pct": "", "arr": " No usable NRR, so ARR was used: the ICP will lean toward big deals.",
+                     "lifetime_revenue": " No usable NRR or ARR, so lifetime revenue was used: the ICP will lean toward "
+                                         "customers who have bought most, often the oldest ones."}[notes["outcome_field"]]))
     if notes["reason_groups"]:
         L.append("- Lost and churn reasons by group: " + ", ".join(f"{k} {v}" for k, v in notes["reason_groups"].items()) + ".")
     if notes["unmapped_reasons"]:
@@ -1716,6 +1922,8 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
                 f"rows under IV {cfg['iv_keep']:g} are weak separators)")
     else:
         kept = f"Kept: IV of at least {cfg['iv_keep']:g} [convention]"
+    if extra and extra.get("icp_fields"):
+        L += icp_field_lines(extra["icp_fields"])
     L += ["", "## The ICP: attributes that separate good from poor fits", "",
           f"{kept}, in at least {cfg['min_coverage']:.0%} of records "
           f"[pack default], {cfg['min_attrs']}-{cfg['max_attrs']} attributes [practitioner: Lenny's survey].", "",
@@ -1771,11 +1979,15 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     L += routing_lines(extra or {})
     L += ["", f"## Backtest ({bt['folds']}-fold: attributes were chosen and weighted inside each fold, so each record "
           "is scored by a model that never saw it)", "",
-          "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |",
+          "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned as not a fit |",
           "|---|---|---|---|---|---|"]
     for r in bt["tiers"]:
         L.append(f"| {r['tier']} | {r['records']} | {pc(r['win_rate']) if has_lost else 'n/a'} | "
                  f"{pc(r['win_rate_fit_losses_only']) if has_lost else 'n/a'} | {pc(r['retention'])} | {pc(r['fit_failure_rate'])} |")
+    partial = sum(v for k, v in notes["reason_groups"].items() if k.endswith(":partial_fit"))
+    if partial:
+        L += ["", f"The last column counts only accounts whose reason says they were not a fit. {partial} more left or were lost over a "
+              "partial fit: they count against a value in the scoring, at a lower weight, but not in this column."]
     flag = bc["capture_flag"]
     gaps = ", ".join("-" if g is None else f"{g * 100:+.0f}" for g in bt["shuffled_retention_gaps"])
     real_gap = "not enough data" if bt["retention_gap"] is None else f"{bt['retention_gap'] * 100:+.0f} points"
@@ -1844,7 +2056,8 @@ def oot_lines(oot, cfg):
          "the buyers are changing and the model needs recalibrating [operator practice, via the RevOps wiki's "
          "stale-scoring-model page].", ""]
     if oot["verdict"] == "not assessed":
-        L.append(f"- Not assessed: {oot['why']}. Add each customer's won date to test the model against recent wins.")
+        L.append(f"- Not assessed: {oot['why']}."
+                 + ("" if oot["latest_date"] else " Add each customer's won date to test the model against recent wins."))
         return L
     L.append(f"- Recent wins in Tier 1-2: {oot['recent_wins_tier12']:.0%} of {oot['recent_wins']} (wins after "
              f"{oot['latest_date']} minus {oot['days']} days). Earlier wins, cross-validated: "
@@ -1888,7 +2101,7 @@ def interval_lines(bt, cfg):
     """Wilson intervals per tier, then the verdict: passed, inconclusive or NOT passed."""
     small = cfg["small_sample"]
     L = ["", f"95% Wilson intervals (n, interval; under {small} records is a small sample [pack default]):", "",
-         "| Tier | Win rate | Retention | Lost or churned for fit |", "|---|---|---|---|"]
+         "| Tier | Win rate | Retention | Lost or churned as not a fit |", "|---|---|---|---|"]
     for r in bt["tiers"]:
         def cell(rate, n, c):
             if rate is None:
@@ -1999,6 +2212,9 @@ def comparison_lines(extra):
     return L
 
 
+STAYS = re.compile(r"activ|\blive\b|customer|current|paying|renew|\bopen\b|onboard", re.I)
+
+
 def prep(a):
     """Profile the files and propose columns and tier names in the user's words. Changes nothing."""
     load_config(a.config)
@@ -2032,6 +2248,11 @@ def prep(a):
                      "Any names can be set in the config under names.")
     lines.append("There are always three fit tiers; only their names change. Enrich first, Check record and "
                  "Excluded can be renamed too.")
+    for v, n in ((prof.get("customers") or {}).get("values", {}).get("status") or {}).items():
+        if not has_left(v) and (not STAYS.search(v) or re.search(r"\b(in|not |non.?|ex.?|former )\W?(activ|customer|paying|renew)", v, re.I)
+                                      or re.search(r"inactiv", v, re.I)):
+            confirm.append(f"customer status '{v}' ({n} customers) is read as an active customer: "
+                           "which is it? Change the cell to churned if they left")
     return rl.write_prep(a.out, "revops-icp-scoring", prof, proposal, confirm, [("Tier names", lines)])
 
 

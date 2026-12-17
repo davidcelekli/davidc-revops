@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Headline figures match the data files: bookings 148,775.53, coverage 0.2857, win rate 54.66, forecast 168,506, and Zuri Quouvtou +28.3% bias.",
+   "quote": "bookings,148775.53,138450,[your targets] quarterly target"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All visible money is in $, the currency of the pipeline run; no other sign is shown.",
+   "quote": "Commit $148.8k"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The 'Slipped deals' tile shows 14 against a target of 0 defined as 'no deal pushed out of its quarter'. Only 10 of those 14 left their quarter (deal_risks.csv); the other 4 moved inside it ('close date pushed N days'). '+14 vs target' compares two different measures.",
+   "quote": "slipped,14,0,[pack default] no deal pushed out of its quarter"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Visible text is chart titles, takeaways and source names; the no-JavaScript line and d3 licence are for the reader. No agent notes or HTML comments found.",
+   "quote": "JavaScript is off, so this page shows the tables and takeaways without charts or filters."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "It says the Proposal step 'loses the most deals' (133 to 114 = 19 lost). Its own data shows Negotiation loses more: 114 reached it, 88 won, 26 lost (win probability 0.772). The funnel stops at Negotiation, so the advice points at the wrong stage.",
+   "quote": "Look at what Proposal asks of the buyer: that step loses the most deals."
+  }
+ ]
+}

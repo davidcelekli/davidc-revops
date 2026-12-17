@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "signals": {
+  "worker_no_shows": {
+   "direction": "lower",
+   "label": "worker no shows",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Cora Diassraess",
+    "billing_email": "ap@braercraft.example",
+    "company_number": "CN-62148",
+    "name": "Braercraft Pty Ltd",
+    "phone": "555-0121",
+    "po_number": "PO-9360",
+    "registered_address": "13 Example Road",
+    "tax_id": "EX-TAX-563068"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SHF-POSTE-BED-UNIT"
+    }
+  ],
+  "name": "Order form: Braercraft Pty Ltd",
+  "signatories": [
+    {
+      "email": "cora.diassraess@braercraft.example",
+      "name": "Cora Diassraess",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.qualpound@shiftaloe.example",
+      "name": "Dov Qualpound",
+      "role": "provider",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Braercraft Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SHIF-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Shiftaloe Inc.",
+    "seller_name": "Shiftaloe",
+    "use_case": "Analytics for Braercraft Pty Ltd"
+  }
+}

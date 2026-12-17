@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Trasvess",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Viaquav",
+      "email": "yves.viaquav@trasvess.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Treinmev",
+      "email": "cass.treinmev@lexumbra.example",
+      "title": "Client Partner"
+    }
+  ],
+  "files": {
+    "document.md": "9bee6711c2ee831eac2ae0aa4d525dd5cf70d1e14caf4ef56c48666278420cb4",
+    "document.html": "daec08f1331859994ad44db2217cecb36796d8c2204eb4c562d0422d383a36d8",
+    "document.pdf": "45be7c504ba476d87d3b09cb8f0c128501aeb78c4f032ad9875bc7b804fbb067"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ba4c87434898e55691930e20df64ef0b7f0a0ac32aadf393007122de21e20bd2",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

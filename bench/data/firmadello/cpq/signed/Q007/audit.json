@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FIRM-Q007",
+      "quote_sha256": "53006260f72ccf3784620bd09899afed2eecde5a63bbec22d7d98564a0bd07a5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Bitu",
+          "email": "dace.bitu@laport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Lidrum",
+          "email": "pia.lidrum@firmadello.example"
+        }
+      ],
+      "document_sha256": "cad018364d9125de65d87f098ff940c34019ac9adbec830e7ee60d5678c53802",
+      "manifest_sha256": "2178a8e25ad703d8e4ebd1cbddb0d4869f6edd57a6e43c2b445c7e61d5bb5bc8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1773e1804b16ddfe13ae3d216ba399edb7cbb30e42ff57f1ee04e74e13740fda"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Bitu",
+      "email": "dace.bitu@laport.example",
+      "signature_text": "Dace Bitu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cad018364d9125de65d87f098ff940c34019ac9adbec830e7ee60d5678c53802",
+      "manifest_sha256": "2178a8e25ad703d8e4ebd1cbddb0d4869f6edd57a6e43c2b445c7e61d5bb5bc8",
+      "prev_hash": "1773e1804b16ddfe13ae3d216ba399edb7cbb30e42ff57f1ee04e74e13740fda",
+      "hash": "21615718191842fa471b6259c5d9e92004b868dd4f0118c54eb3378afd80bc52"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Lidrum",
+      "email": "pia.lidrum@firmadello.example",
+      "signature_text": "Pia Lidrum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cad018364d9125de65d87f098ff940c34019ac9adbec830e7ee60d5678c53802",
+      "manifest_sha256": "2178a8e25ad703d8e4ebd1cbddb0d4869f6edd57a6e43c2b445c7e61d5bb5bc8",
+      "prev_hash": "21615718191842fa471b6259c5d9e92004b868dd4f0118c54eb3378afd80bc52",
+      "hash": "c139386113f64e4a0dfb8b26184b30b5f411c7e9517d8ef7909575144e2c7d25"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cad018364d9125de65d87f098ff940c34019ac9adbec830e7ee60d5678c53802",
+      "manifest_sha256": "2178a8e25ad703d8e4ebd1cbddb0d4869f6edd57a6e43c2b445c7e61d5bb5bc8",
+      "prev_hash": "c139386113f64e4a0dfb8b26184b30b5f411c7e9517d8ef7909575144e2c7d25",
+      "hash": "0a643e2d778fb274edaa1a4264d3589c4441e457db7f804b9f1c31cdb5c05a48"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e50237913172870783d3688d43544067d039c3d9b91624037099758a9350c1e8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cad018364d9125de65d87f098ff940c34019ac9adbec830e7ee60d5678c53802",
+      "manifest_sha256": "2178a8e25ad703d8e4ebd1cbddb0d4869f6edd57a6e43c2b445c7e61d5bb5bc8",
+      "prev_hash": "0a643e2d778fb274edaa1a4264d3589c4441e457db7f804b9f1c31cdb5c05a48",
+      "hash": "1f6dba7efca7ec15d2c639f9894cec13592f1304f500d13f65a7ab729d585b1f"
+    }
+  ]
+}

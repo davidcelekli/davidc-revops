@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Quuxvel LLC",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Quuxvel LLC",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40617",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Tove Jixteil",
+  "billing_email": "ap@quuxvel.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Skolvente",
+  "seller_address": "Eksempelveien 8, 7011 Trondheim",
+  "order_number": "X-SKOL-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quuxvel LLC only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Skolvente",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tove Jixteil",
+   "email": "tove.jixteil@quuxvel.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Quin Bessgae",
+   "email": "quin.bessgae@skolvente.example",
+   "title": "Municipal Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SKL-CLASS-EDITI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SKL-TERM-START-SUPPO"
+  }
+ ],
+ "opportunity_id": "OPP-99676"
+}

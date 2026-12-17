@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Annual Subscription Fee: SEK 3,276,000.00",
+      "value": "3276000.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 5,
+      "quote": "Invoicing: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: 15 May 2024",
+      "value": "2024-05-15"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription End Date: 31 May 2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 5,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Annual Subscription Fee: SEK 3,276,000.00",
+      "value": "3603600.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "Invoicing: Annually in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Initial Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Annual Subscription Fee: SEK 10,276,000.00",
+      "value": "3276000.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    }
+  ]
+}

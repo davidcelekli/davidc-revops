@@ -76,7 +76,7 @@ class NewerSkillPresets(unittest.TestCase):
                 self.assertTrue(os.path.isdir(folder), f"example folder missing: {folder}")
                 self.assertEqual(presets.detect(folder), (kind, summary_file))
                 spec, html = self._build(folder, kind)
-                self.assertIn(presets.SKILL_NAMES[kind], spec["source"])
+                self.assertIn(presets.RUN_NAMES[kind].lower(), spec["source"].lower())
                 self.assertGreater(len(html), 5000)
 
     def test_minimal_summary_only_folders_degrade_gracefully(self):

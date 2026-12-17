@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Theinwell",
+      "value": "Theinwell"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 April 2025 and are used up on 31 March 2028.",
+      "value": "2028-03-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 April 2025 and are used up on 31 March 2028.",
+      "value": 36
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Theinwell",
+      "value": "Theinwell Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 April 2025 and are used up on 31 March 2028.",
+      "value": "2028-04-30"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 April 2025 and are used up on 31 March 2028.",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 43 months begin on 1 April 2025 and are used up on 31 March 2028.",
+      "value": "2028-03-31"
+    }
+  ]
+}

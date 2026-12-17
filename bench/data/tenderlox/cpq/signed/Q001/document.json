@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ciasline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Meilpryrk",
+      "email": "yves.meilpryrk@ciasline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Dorgrae",
+      "email": "bram.dorgrae@tenderlox.example",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c64901208caf1fd44f1e1a5dcdbc9602c6aa6e86d75164d08b99c383d9f8efb4",
+    "document.html": "37246ca441095437af040dacbd1f6372d14f0a5777a129f272103ffa01424e59",
+    "document.pdf": "a791ecc6e005d91f88f52bdeaa59fc8b554bd7fa79805cdde496250585636292"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "19a67dc3d1b9dd5636ddd7239121443d3be073e7f26ee5c7482cd1c6e567a36f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

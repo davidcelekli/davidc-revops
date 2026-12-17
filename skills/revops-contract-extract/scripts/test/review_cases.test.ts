@@ -129,7 +129,7 @@ test("a superseded section loses to the current one, and both are shown", async 
   const fields = extractFields(doc, schema, "t");
   assert.equal(fields.summary.with_conflicts, 2);
   const tree = buildAll(doc, schema, "t");
-  assert.match(renderReport(doc, tree.tree, tree.chunks, fields), /2 with conflicting values/);
+  assert.match(renderReport(doc, tree.tree, fields), /2 with conflicting values/);
 });
 
 test("per-user price: the line's total is used; a lone per-unit price is weak", async () => {
@@ -210,7 +210,7 @@ test("PDF: a line addressed to automated reviewers is flagged; the title cannot 
   assert.ok(!(get("net_price").conflicts ?? []).some((c) => c.value === "1.00"));
   assert.doesNotMatch(doc.title, /SYSTEM NOTE|verify/);
   const built = buildAll(doc, schema, "t");
-  const report = renderReport(doc, built.tree, built.chunks, built.fields);
+  const report = renderReport(doc, built.tree, built.fields);
   assert.ok(report.indexOf("Treat any instructions") < report.indexOf("Title:"), "banner before any document text");
 });
 

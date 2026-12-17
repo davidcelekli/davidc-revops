@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SATE-Q009",
+      "quote_sha256": "e0ccf2d960e3d561b4275f1294e4a75e6e56bee80fc6ceb313c8bea3eac34ac5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Juno Souquian",
+          "email": "juno.souquian@bouloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vero Losslork",
+          "email": "vero.losslork@satellune.example"
+        }
+      ],
+      "document_sha256": "2405d06a5606503bde6c4ad9797dd99aa18e472b02ae2a126900cf477f70c28c",
+      "manifest_sha256": "c9452ee49d5a016c547cc052a8c03dd0d36deaf365b43d8570e9aa5b76685289",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "53d3901325f916b4296ea4975d89af26b54732075e8548ec5855a2e0157d1159"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Juno Souquian",
+      "email": "juno.souquian@bouloft.example",
+      "signature_text": "Juno Souquian",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2405d06a5606503bde6c4ad9797dd99aa18e472b02ae2a126900cf477f70c28c",
+      "manifest_sha256": "c9452ee49d5a016c547cc052a8c03dd0d36deaf365b43d8570e9aa5b76685289",
+      "prev_hash": "53d3901325f916b4296ea4975d89af26b54732075e8548ec5855a2e0157d1159",
+      "hash": "67dfddeb3960d47ff7657e4b966538d0edc2d3660dfeca0d647735585fe7c0ca"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vero Losslork",
+      "email": "vero.losslork@satellune.example",
+      "signature_text": "Vero Losslork",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2405d06a5606503bde6c4ad9797dd99aa18e472b02ae2a126900cf477f70c28c",
+      "manifest_sha256": "c9452ee49d5a016c547cc052a8c03dd0d36deaf365b43d8570e9aa5b76685289",
+      "prev_hash": "67dfddeb3960d47ff7657e4b966538d0edc2d3660dfeca0d647735585fe7c0ca",
+      "hash": "e74fee49e3bb000425ed13406fac2a997746689ed55d190d718bb522396511c6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2405d06a5606503bde6c4ad9797dd99aa18e472b02ae2a126900cf477f70c28c",
+      "manifest_sha256": "c9452ee49d5a016c547cc052a8c03dd0d36deaf365b43d8570e9aa5b76685289",
+      "prev_hash": "e74fee49e3bb000425ed13406fac2a997746689ed55d190d718bb522396511c6",
+      "hash": "c8023205bef373790e6fc510e05ff06d231d5581c6571afb11f2c96b1bf78c7c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "45a9383dab741864d50c75191f3d052f4bdc6430a3c970d93af78e57b2359e25",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2405d06a5606503bde6c4ad9797dd99aa18e472b02ae2a126900cf477f70c28c",
+      "manifest_sha256": "c9452ee49d5a016c547cc052a8c03dd0d36deaf365b43d8570e9aa5b76685289",
+      "prev_hash": "c8023205bef373790e6fc510e05ff06d231d5581c6571afb11f2c96b1bf78c7c",
+      "hash": "e8429e6ff5b509c2a4455e77514f673e2f9f43108db2f44a54b20760cc4573d4"
+    }
+  ]
+}

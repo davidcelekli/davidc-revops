@@ -1,0 +1,22 @@
+{
+ "motion": "plg",
+ "pricing": "marketplace",
+ "product": "gadget",
+ "segment": "smb",
+ "signals": {
+  "buyer_no_reply_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 10
+  },
+  "listings_with_photos": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "seat_utilisation": {
+   "weight": 12
+  }
+ },
+ "weights": "start"
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Hale Manou",
+    "billing_email": "ap@thuskloft.example",
+    "company_number": "CN-99742",
+    "name": "Thuskloft",
+    "phone": "555-0145",
+    "po_number": "PO-6026",
+    "registered_address": "9 Example Road",
+    "tax_id": "EX-TAX-822825"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+      "quantity": "23",
+      "sku": "VLT-INSUL-BOX-CONTR"
+    }
+  ],
+  "name": "Order form: Thuskloft",
+  "signatories": [
+    {
+      "email": "hale.manou@thuskloft.example",
+      "name": "Hale Manou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.priasstiv@vialtrop.example",
+      "name": "Liv Priasstiv",
+      "role": "provider",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Thuskloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VIAL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Vialtrop Ltd",
+    "seller_name": "Vialtrop",
+    "use_case": "Reporting for Thuskloft"
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "account": "Tythwell BV",
+  "account_id": "A00070",
+  "arr": [
+    {
+      "arr": 164400,
+      "date": "2024-10-01"
+    },
+    {
+      "arr": 180000,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 212400,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 115200,
+      "date": "2027-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-10-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "annuals": [
+        164400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-09-08",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-09-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 115200,
+          "name": "Growth edition",
+          "price": 240,
+          "qty": 480
+        },
+        {
+          "annual": 49200,
+          "name": "Starter edition",
+          "price": 240,
+          "qty": 205
+        }
+      ],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0419",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 164400,
+          "end": "2027-09-30",
+          "fee": 493200,
+          "label": "Period 1",
+          "months": 36,
+          "price": 240,
+          "qty": 685,
+          "start": "2024-10-01"
+        }
+      ],
+      "product": "Growth edition",
+      "quote_total": 438948,
+      "recurring": 493200,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Vale Steirdria",
+        "Una Quournse"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 6650
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1650
+          }
+        }
+      ],
+      "start": "2024-10-01",
+      "start_event": null,
+      "tcv": 493200,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        64800,
+        97200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2025-0429",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 64800,
+          "end": "2026-03-31",
+          "fee": 64800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 720,
+          "qty": 90,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 97200,
+          "end": "2027-03-31",
+          "fee": 97200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 720,
+          "qty": 135,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Starter edition",
+      "quote_total": 174960,
+      "recurring": 162000,
+      "relation": {
+        "items": "Starter edition",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Quin Greidrylt",
+        "Bram Lyskrou"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 162000,
+      "tcv_stated": "unusual",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-09-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-10-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-03-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 41100,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 41100,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2027-07-01",
+        "due": "2027-08-15",
+        "end": "2027-09-30",
+        "start": "2027-07-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 64800,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2026-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 97200,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Fyxbase Pty Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 11",
+    "Billing and Payment": "Section 16",
+    "Data Protection": "Section 6",
+    "Earlier Agreements": "Section 17",
+    "Fees": "Section 14",
+    "Governing Law": "Section 7",
+    "Indemnification": "Section 8",
+    "Insurance": "Section 5",
+    "Invalidity of Provisions": "Section 8",
+    "Non-Disclosure": "Section 5",
+    "Prevention of Bribery": "Section 3",
+    "Proprietary Rights": "Section 9",
+    "Records and Inspection": "Section 4",
+    "Restrictions on Use": "Section 2",
+    "Service of Notices": "Section 10",
+    "Special Terms": "Section 1",
+    "Sub-Contracting": "Section 12",
+    "Support": "Section 13",
+    "Survival": "Section 10",
+    "Term and Renewal": "Section 15"
+  },
+  "segments": [
+    {
+      "annual": 115200,
+      "doc": "order1",
+      "end": "2027-09-30",
+      "line": "Growth edition",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 49200,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Starter edition",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 64800,
+      "doc": "order2",
+      "end": "2026-03-31",
+      "line": "Starter edition",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 97200,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Starter edition",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "partial"
+}

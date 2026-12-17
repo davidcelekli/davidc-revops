@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LEXU-Q001",
+      "quote_sha256": "8e70d70cb757a78f806f24f20f85f62d7a519104d4b1b27401a220ced7f639fb",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Amos Wanste",
+          "email": "amos.wanste@miltpruss.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Tipiss",
+          "email": "fia.tipiss@lexumbra.example"
+        }
+      ],
+      "document_sha256": "a1806c5364bf5942b24b82851238f9a6083810667d4be6d5732a5553cbd85a6f",
+      "manifest_sha256": "7a1fade3fac38444c123ff6b18d635e0e5d3d3605e6e84c1fc04cf8d6a0c855a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a756531af70d5c62bd28c436f0c2f5cb4c3e23d7447b1848e868244213140fa4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Amos Wanste",
+      "email": "amos.wanste@miltpruss.example",
+      "signature_text": "Amos Wanste",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a1806c5364bf5942b24b82851238f9a6083810667d4be6d5732a5553cbd85a6f",
+      "manifest_sha256": "7a1fade3fac38444c123ff6b18d635e0e5d3d3605e6e84c1fc04cf8d6a0c855a",
+      "prev_hash": "a756531af70d5c62bd28c436f0c2f5cb4c3e23d7447b1848e868244213140fa4",
+      "hash": "38d839c321de1d3a3a200fa845adc3418574ae279a10e8fe67a3e8580d2819b8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Tipiss",
+      "email": "fia.tipiss@lexumbra.example",
+      "signature_text": "Fia Tipiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a1806c5364bf5942b24b82851238f9a6083810667d4be6d5732a5553cbd85a6f",
+      "manifest_sha256": "7a1fade3fac38444c123ff6b18d635e0e5d3d3605e6e84c1fc04cf8d6a0c855a",
+      "prev_hash": "38d839c321de1d3a3a200fa845adc3418574ae279a10e8fe67a3e8580d2819b8",
+      "hash": "f2ecfcd1521e004a02de1eb54a24b566ce771ee381943d2d0cd53b7cb31ec2aa"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a1806c5364bf5942b24b82851238f9a6083810667d4be6d5732a5553cbd85a6f",
+      "manifest_sha256": "7a1fade3fac38444c123ff6b18d635e0e5d3d3605e6e84c1fc04cf8d6a0c855a",
+      "prev_hash": "f2ecfcd1521e004a02de1eb54a24b566ce771ee381943d2d0cd53b7cb31ec2aa",
+      "hash": "847e818a43e09fd1ede8a7edc6fdfa9bfa0b1c837f1b8d753976b608c3b0032b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b568d579742a098d1e1b3b181eb6293090195acb505e8b5fca53fe58172d7f49",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a1806c5364bf5942b24b82851238f9a6083810667d4be6d5732a5553cbd85a6f",
+      "manifest_sha256": "7a1fade3fac38444c123ff6b18d635e0e5d3d3605e6e84c1fc04cf8d6a0c855a",
+      "prev_hash": "847e818a43e09fd1ede8a7edc6fdfa9bfa0b1c837f1b8d753976b608c3b0032b",
+      "hash": "429ef9575e4c18a478ff1d00b23f359226d9436bba3f1afe619ce2c6e0fc1899"
+    }
+  ]
+}

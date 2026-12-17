@@ -75,7 +75,8 @@ python3 scripts/deal_journeys.py --prep --opportunities opps.csv --stage-history
 | `names` | `{"Won": "Booked"}`: your words for Won, Lost and Open in `report.md` only. CSVs keep the standard names. |
 | `stage_order` | the funnel order; otherwise inferred from the history (check it). |
 | `closed_window`, `history_quarters`, `fiscal_year_start_month` | the closed-deal window: `"quarters"` (default, 4, January) or `"all"`. |
-| `comm_types` | which activity types are emails, calls and meetings; everything else is a touchpoint only. |
+| `comm_types` | which activity types are emails, calls and meetings; everything else is a touchpoint only. `=teams` means the whole type. |
+| `date_order` | `dmy` or `mdy` when the report says the day/month order was assumed or can't be decided. Default `auto`. |
 | `acceptance_stage` | the stage where a deal counts as accepted. An Unqualified or Disqualified deal that reached it counts as lost; before it, it is left out. Also starts the cycle-length clock. |
 | `late_stage` | the first late stage for the single-threaded check; default the second half of the stage order. |
 | `decision_maker_words`, `excluded_words`, `unqualified_words` | the role words for a decision-maker, and the status or stage words for records that are not deals. |
@@ -113,8 +114,8 @@ never acted on.
      the last stage before a loss. Loops are drops back a stage and a return; skips jump over stages.
    - Conversion: reached = entered the stage or any later one (the same definition as
      `revops-pipeline-health-forecast`, which a test pins). Each type and segment is tested against all other
-     deals per stage; only "higher/lower than the rest" is a finding. "Mostly skipped" means the high
-     rate comes from skipping, and "small sample" is never a finding.
+     deals per stage; only "higher/lower than the rest" is a finding. "Mostly skipped" means the rate
+     comes from skipping (the report says "looks like high conversion" only when it is above the others), and "small sample" is never a finding.
    - Exclusions: Duplicate, junk, spam and invalid records, and Unqualified or Disqualified ones, are left out
      as not deals: neither wins nor losses, the same rule as `revops-pipeline-health-forecast` (a parity test pins
      it). With an acceptance stage set, a deal disqualified after reaching it counts as lost. The Data section
@@ -131,9 +132,15 @@ never acted on.
    - Single-threaded: open deals at a late stage with one engaged contact or fewer, or no engaged
      decision-maker (needs contact roles). The early decision-maker rate is the share of deals that reached
      stage 2 with a decision-maker engaged before stage 3, with win rates with and without one. Engaged
-     means any logged activity with that contact, including outbound only, so it can run high.
+     means the contact attended a meeting or replied (inbound), as the wiki counts stakeholders; one we only
+     emailed or called is "touched" (`contacts_touched`). If the export gives a
+     direction for half of its emails and calls or fewer, any activity counts and the report says it can run high.
+     If it gives most directions but hardly any replies, meetings count and the deals a reply could change are
+     listed as not assessed, as are deals whose emails and calls have no direction. Activity types the script
+     doesn't know are listed: ask whether they are meetings and add them to `comm_types`.
    - Cycle length: the Deal journeys table gives won and lost apart by type from the created date. With an
-     acceptance stage set, a line under it gives the same from entry to that stage.
+     acceptance stage set, a line under it gives the same from first entry to that stage or a later one; deals with no
+     such entry are left out and counted.
    - Stalls: days in stage past the won-deal P75 for that stage and type, or no communication for longer
      than the won deals' P75 longest silence. Age alone is not a stall.
    - Account timelines: one lane per channel (email, phone, meeting, event, note, product usage, deal
@@ -164,7 +171,7 @@ Hand back the `deal-journeys/` folder and a summary in chat:
 - `transitions.csv`: from, to, kind (start, forward, skip, back, end, other), moves, deals, share.
 - `conversion_by_type.csv`: per stage, overall, by type and by segment: reached, advanced, conversion, n,
   Wilson interval, the rest's conversion, p-value, verdict, skipped share.
-- `deal_engagement.csv`: one row per deal with every engagement and timing variable (contacts engaged
+- `deal_engagement.csv`: one row per deal with every engagement and timing variable (contacts engaged, touched
   and with roles, touchpoints, emails, calls, meetings, inbound, outbound, gaps, longest silence, days
   per stage, days from last communication to stage change, early-window counts, per-week rates).
 - `engagement_vs_outcome.csv`: win rate by band per variable and basis, with n, interval and verdict.

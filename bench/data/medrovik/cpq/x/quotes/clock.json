@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Tegusk AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Tegusk AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40617",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Lene Coulem",
+  "billing_email": "ap@tegusk.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tegusk AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Lene Coulem",
+   "email": "lene.coulem@tegusk.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "MDR-PUMP-FLEET-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "MDR-24-HOUR-CLINI"
+  }
+ ],
+ "opportunity_id": "OPP-14121"
+}

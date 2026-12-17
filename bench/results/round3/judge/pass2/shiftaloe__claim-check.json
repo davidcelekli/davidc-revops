@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The verdict counts and recomputed values match the skill's output; 17 of 40 is 42.5%.",
+   "quote": "| win_rate_prev | TRUE | 43% | 42.5 (n=40, 95% CI 28.5%-57.8%) | +0.5 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No sign other than the data's own appears.",
+   "quote": "| win_rate_prev | TRUE | 43% | 42.5 (n=40, 95% CI 28.5%-57.8%) | +0.5 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The recomputed and difference columns follow: 43 against 42.5 is +0.5.",
+   "quote": "| win_rate_prev | TRUE | 43% | 42.5 (n=40, 95% CI 28.5%-57.8%) | +0.5 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The formulas describe how each claim was recomputed for the reader; there are no agent instructions or placeholders.",
+   "quote": "| win_rate_prev | TRUE | 43% | 42.5 (n=40, 95% CI 28.5%-57.8%) | +0.5 |"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Each verdict agrees with its claimed value, recomputed value and difference; 43% is a correct rounding of 42.5%.",
+   "quote": "| win_rate_prev | TRUE | 43% | 42.5 (n=40, 95% CI 28.5%-57.8%) | +0.5 |"
+  }
+ ]
+}

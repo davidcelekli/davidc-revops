@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: 1 January 2026",
+      "value": "2026-01-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Wuskmark plc",
+      "value": "Wuskmark plc"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: 1 January 2026",
+      "value": "2026-02-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Wuskmark plc",
+      "value": "Wuskmark plc Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-5",
+      "page": 1,
+      "quote": "Effective Date: 8 January 2026",
+      "value": "2026-01-01"
+    }
+  ]
+}

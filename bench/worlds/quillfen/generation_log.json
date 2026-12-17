@@ -1,0 +1,132 @@
+{
+ "counts": {
+  "accounts": 159,
+  "activities": 690,
+  "amendments": 15,
+  "approvals": 38,
+  "arr_movements": 582,
+  "calls": 4,
+  "close_date_changes": 232,
+  "contact_roles": 468,
+  "contacts": 456,
+  "contracts": 134,
+  "crm_fields": 12,
+  "departments": 4,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 6,
+  "events": 1,
+  "forecast_calls": 20,
+  "health_signals": 299,
+  "invoices": 243,
+  "opportunities": 235,
+  "opportunity_changes": 578,
+  "plants": 131,
+  "price_changes": 1,
+  "price_rules": 5,
+  "products": 3,
+  "prospects": 40,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 503,
+  "stage_events": 954,
+  "stages": 6,
+  "targets": 16,
+  "territories": 2,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 7,
+   "finding_type": "bias_decoy",
+   "n": 0,
+   "reason": "no rep with 3 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 8,
+   "finding_type": "new_rep_small_sample",
+   "n": 0,
+   "reason": "no rep with 1-2 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 12,
+   "finding_type": "orphan",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "data-audit"
+  },
+  {
+   "entry": 13,
+   "finding_type": "stale_deal",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "data-audit"
+  },
+  {
+   "entry": 14,
+   "finding_type": "stale_decoy",
+   "n": 0,
+   "reason": "no fitting deal",
+   "skill": "data-audit"
+  },
+  {
+   "entry": 30,
+   "finding_type": "onetime_fee_decoy",
+   "n": 0,
+   "reason": "the price book has no one-time fee",
+   "skill": "deal-desk"
+  },
+  {
+   "entry": 33,
+   "finding_type": "overloaded_book",
+   "n": 0,
+   "reason": "no peer group with 2 ramped reps",
+   "skill": "territories"
+  },
+  {
+   "entry": 37,
+   "finding_type": "ramping_decoy",
+   "n": 0,
+   "reason": "no ramping rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 39,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 48,
+   "finding_type": "stage_stall",
+   "n": 0,
+   "reason": "no stage with 10 won visits in the closed window",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 49,
+   "finding_type": "long_silence",
+   "n": 0,
+   "reason": "no open deal old enough",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 50,
+   "finding_type": "quiet_decoy",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 50,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "quillfen"
+}

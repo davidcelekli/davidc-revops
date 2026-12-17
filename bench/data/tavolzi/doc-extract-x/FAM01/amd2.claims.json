@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Renewal price increase cap: 7% over the fees for the preceding term.",
+      "value": 7
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Miajun",
+      "value": "Miajun"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Renewal price increase cap: 7% over the fees for the preceding term.",
+      "value": 8
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Miajun",
+      "value": "Miajun Holdings"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Customer: Miajun",
+      "value": "Miajun"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Renewal price increase cap: 14% over the fees for the preceding term.",
+      "value": 7
+    }
+  ]
+}

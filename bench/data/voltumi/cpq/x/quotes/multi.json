@@ -1,0 +1,148 @@
+{
+ "name": "Order form: Pyltvolt Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 60,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Pyltvolt Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40210",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Elin Shivtrath",
+  "billing_email": "ap@pyltvolt.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Voltumi",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-VOLT-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pyltvolt Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voltumi",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Elin Shivtrath",
+   "email": "elin.shivtrath@pyltvolt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Damjoum",
+   "email": "amos.damjoum@voltumi.example",
+   "title": "Energy Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+     "quantity": "75",
+     "sku": "VLT-CONNE-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ENGIN-ON-CALL"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-SITE-CONNE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+     "quantity": "75",
+     "sku": "VLT-CONNE-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ENGIN-ON-CALL"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+     "quantity": "75",
+     "sku": "VLT-CONNE-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ENGIN-ON-CALL"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+     "quantity": "75",
+     "sku": "VLT-CONNE-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ENGIN-ON-CALL"
+    }
+   ]
+  },
+  {
+   "key": "year_5",
+   "label": "Year 5",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+     "quantity": "75",
+     "sku": "VLT-CONNE-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ENGIN-ON-CALL"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

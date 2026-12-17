@@ -1,0 +1,14 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Waendlis Pty Ltd,FAM01-order,2024-08-01,2025-07-31,12,5760,annual,advance,net 90,EUR,no,subscription
+FAM01-order-P2,Waendlis Pty Ltd,FAM01-order,2025-08-01,2026-07-31,12,9600,annual,advance,net 90,EUR,no,subscription
+FAM01-order-P3,Waendlis Pty Ltd,FAM01-order,2026-08-01,2028-07-31,24,15360,annual,advance,net 90,EUR,no,subscription
+FAM02-order1-P1,Naprour,FAM02-order1,2023-10-01,2024-12-31,15,5760,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order2-P1,Naprour,FAM02-order2,2025-01-01,2025-06-30,6,6000,quarterly,advance,net 120,EUR,no,subscription
+FAM02-order2-P2,Naprour,FAM02-order2,2025-07-01,2025-12-31,6,8400,quarterly,advance,net 120,EUR,no,subscription
+FAM02-order2-P3,Naprour,FAM02-order2,2026-01-01,2026-12-31,12,12000,quarterly,advance,net 120,EUR,no,subscription
+FAM03-order-P1,Preiltbase,FAM03-order,2024-03-01,2025-02-28,12,6840,quarterly,advance,net 30,EUR,no,subscription
+FAM03-order-P2,Preiltbase,FAM03-order,2025-03-01,2026-02-28,12,11400,quarterly,advance,net 30,EUR,no,subscription
+FAM03-order-P3,Preiltbase,FAM03-order,2026-03-01,2027-02-28,12,18240,quarterly,advance,net 30,EUR,no,subscription
+FAM04-order1-P1,Thiasspeiss,FAM04-order1,2025-06-01,2026-05-31,12,6000,annual,advance,net 30,EUR,no,subscription
+FAM04-order1-P2,Thiasspeiss,FAM04-order1,2026-06-01,2027-05-31,12,9600,annual,advance,net 30,EUR,no,subscription
+FAM04-order2-P1,Thiasspeiss,FAM04-order2,2026-08-01,2028-07-31,24,6300,quarterly,advance,net 45,EUR,no,subscription

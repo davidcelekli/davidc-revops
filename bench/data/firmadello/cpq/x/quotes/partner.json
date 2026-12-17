@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Tyrnmeisk Inc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Tyrnmeisk Inc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40765",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Fenn Neike",
+  "billing_email": "ap@tyrnmeisk.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Firmadello",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-FIRM-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tyrnmeisk Inc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Firmadello",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Fenn Neike",
+   "email": "fenn.neike@tyrnmeisk.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Deivsto",
+   "email": "cass.deivsto@firmadello.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "FRM-START-RECOR-LICEN"
+  },
+  {
+   "quantity": "15",
+   "sku": "FRM-NAMED-USER"
+  }
+ ]
+}

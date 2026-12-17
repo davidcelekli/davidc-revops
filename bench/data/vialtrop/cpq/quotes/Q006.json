@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Rafe Talby",
+    "billing_email": "ap@treigate.example",
+    "company_number": "CN-77750",
+    "name": "Treigate",
+    "phone": "555-0114",
+    "po_number": "PO-6143",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-224751"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+      "quantity": "48",
+      "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Treigate",
+  "signatories": [
+    {
+      "email": "rafe.talby@treigate.example",
+      "name": "Rafe Talby",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.priasstiv@vialtrop.example",
+      "name": "Liv Priasstiv",
+      "role": "provider",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Treigate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VIAL-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Vialtrop Ltd",
+    "seller_name": "Vialtrop",
+    "use_case": "Automation for Treigate"
+  }
+}

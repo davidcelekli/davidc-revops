@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Thiavalt AB",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Thiavalt AB",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40506",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Ada Graernsour",
+  "billing_email": "ap@thiavalt.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thiavalt AB only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ada Graernsour",
+   "email": "ada.graernsour@thiavalt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "BYR-FRAME-RETAI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "BYR-COURI-SECUR-STORA"
+  },
+  {
+   "quantity": "60",
+   "sku": "BYR-ARCHI-DAY"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "BYR-PILOT-DIGIT-PROJE"
+  }
+ ]
+}

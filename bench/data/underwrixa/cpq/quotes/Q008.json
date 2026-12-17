@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Otto Feilgry",
+    "billing_email": "ap@votrou.example",
+    "company_number": "CN-19468",
+    "name": "Votrou",
+    "phone": "555-0145",
+    "po_number": "PO-1229",
+    "registered_address": "78 Example Road",
+    "tax_id": "EX-TAX-572258"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "5",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Votrou",
+  "signatories": [
+    {
+      "email": "otto.feilgry@votrou.example",
+      "name": "Otto Feilgry",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.meirdeith@underwrixa.example",
+      "name": "Wyn Meirdeith",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Votrou only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Analytics for Votrou"
+  }
+}

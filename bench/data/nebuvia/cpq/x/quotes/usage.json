@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Drecraft Ltd",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 24,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Drecraft Ltd",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40543",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Cora Seithgork",
+  "billing_email": "ap@drecraft.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Nebuvia",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NEBU-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Drecraft Ltd only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Nebuvia",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Seithgork",
+   "email": "cora.seithgork@drecraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Syltfiss",
+   "email": "wren.syltfiss@nebuvia.example",
+   "title": "Data Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "NBV-SINGL-STATI-LICEN"
+  },
+  {
+   "quantity": "120000",
+   "overage_unit_price": "1.9",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "NBV-EXTRA-FOREC-CALL"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

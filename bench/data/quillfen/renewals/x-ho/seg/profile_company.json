@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "signals": {
+  "repeat_failures": {
+   "direction": "lower",
+   "label": "repeat failures",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

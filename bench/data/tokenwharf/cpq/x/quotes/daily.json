@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Haendke Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 18,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Haendke Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40654",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Ilse Reihiav",
+  "billing_email": "ap@haendke.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Haendke Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ilse Reihiav",
+   "email": "ilse.reihiav@haendke.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "20",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-10-14",
+     "sku": "TKN-DEVEL-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "45",
+     "sku": "TKN-DEVEL-SEAT"
+    }
+   ]
+  }
+ ]
+}

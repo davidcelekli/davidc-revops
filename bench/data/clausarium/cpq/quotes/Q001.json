@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "62 Example Road",
+    "billing_contact": "Bram Gatro",
+    "billing_email": "ap@houltcraft.example",
+    "company_number": "CN-21889",
+    "name": "Houltcraft",
+    "phone": "555-0172",
+    "po_number": "PO-8928",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-647480"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "53",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Houltcraft",
+  "signatories": [
+    {
+      "email": "bram.gatro@houltcraft.example",
+      "name": "Bram Gatro",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.fibryrn@clausarium.example",
+      "name": "Calla Fibryrn",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Houltcraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Reporting for Houltcraft"
+  }
+}

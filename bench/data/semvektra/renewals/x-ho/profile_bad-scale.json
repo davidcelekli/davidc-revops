@@ -1,0 +1,16 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "vector_store",
+  "search_service"
+ ],
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "site_visits": {
+   "scale": "stars"
+  }
+ },
+ "weights": "start"
+}

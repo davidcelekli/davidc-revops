@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Heixline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Ceiszaeth",
+      "email": "pell.ceiszaeth@heixline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yves Ziarnmaelt",
+      "email": "yves.ziarnmaelt@agrisolvy.example",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "913d21ef57f1ce103ad7b68ca57424b9d7de8d3f7501e21e8b08083647dd237f",
+    "document.html": "213505878af3be6c7fcd580af6e2effd8fef1b34538d15476019bd589fcb4d22",
+    "document.pdf": "fc9f8720f8bbab16cdd789ccbf7ba31ca3a44e0700e834504d33d101404e0361"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "799703a4583298b759910debd634f6e4af49b5c5ed5912f3f7dff8868158d9b6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

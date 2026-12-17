@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Deindridge Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Mengru",
+      "email": "hollis.mengru@deindridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Milo Prythgei",
+      "email": "milo.prythgei@betonrix.example",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "files": {
+    "document.md": "63e06bba9ceb2c4712e13e83351adb73cfe9bbd3e931962d8fef1ff6cf5db822",
+    "document.html": "a48e8c709c19fa7a70360d03467b7115980859359deb78f7e6751be41f9728d9",
+    "document.pdf": "8241e5ac1c961ad7c72ed7b047c94346b19db730763b5e89a8bfdea498fa24f9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3ae391bdc10ea5df2c6e238aab435a7e69c7d4fdcf35ebbbe39b410ac27ab024",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

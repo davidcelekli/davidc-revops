@@ -9,7 +9,6 @@
   "sections": [
     { "kind": "header", "name": "{{seller_name}}", "lines": ["{{seller_address}}"] },
     { "kind": "title", "text": "Enterprise Agreement" },
-    { "kind": "text", "body": "**Example terms, not legal advice.** This short text only shows where legal terms sit. It is not a usable contract: have a lawyer write or review yours." },
     { "kind": "details", "rows": [
       { "label": "Customer", "value": "{{customer.name}}" },
       { "label": "Provider", "value": "{{seller_name}}" },

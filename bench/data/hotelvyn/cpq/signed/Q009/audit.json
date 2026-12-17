@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HOTE-Q009",
+      "quote_sha256": "ad6c4c652f18809b84af182c1e5c835b770b170c995087d3206fcd991a1e82eb",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sable Founzam",
+          "email": "sable.founzam@reipreind.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Wivia",
+          "email": "wilf.wivia@hotelvyn.example"
+        }
+      ],
+      "document_sha256": "5f942234b84188d5cd9d89892f0a31347a04efe189af0e0cd7ff6a6ff53ea74d",
+      "manifest_sha256": "895daeb13e7023ef07edb6396a77fc440bf467685e200c044a32d7a92d3a4510",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "35e198e71ab3ec37baef3cb3dda6b76ce38bbe24d23c235978dfb4da42e76f94"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sable Founzam",
+      "email": "sable.founzam@reipreind.example",
+      "signature_text": "Sable Founzam",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5f942234b84188d5cd9d89892f0a31347a04efe189af0e0cd7ff6a6ff53ea74d",
+      "manifest_sha256": "895daeb13e7023ef07edb6396a77fc440bf467685e200c044a32d7a92d3a4510",
+      "prev_hash": "35e198e71ab3ec37baef3cb3dda6b76ce38bbe24d23c235978dfb4da42e76f94",
+      "hash": "3215d8549e9b2d4a0869aa372486bba01c75ce1dcbb84eb93b81f22b1e141a63"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Wivia",
+      "email": "wilf.wivia@hotelvyn.example",
+      "signature_text": "Wilf Wivia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f942234b84188d5cd9d89892f0a31347a04efe189af0e0cd7ff6a6ff53ea74d",
+      "manifest_sha256": "895daeb13e7023ef07edb6396a77fc440bf467685e200c044a32d7a92d3a4510",
+      "prev_hash": "3215d8549e9b2d4a0869aa372486bba01c75ce1dcbb84eb93b81f22b1e141a63",
+      "hash": "fab3911af89e59d35f07af93b09150ba29ff8866e01d0ea25f912e06fe981fca"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f942234b84188d5cd9d89892f0a31347a04efe189af0e0cd7ff6a6ff53ea74d",
+      "manifest_sha256": "895daeb13e7023ef07edb6396a77fc440bf467685e200c044a32d7a92d3a4510",
+      "prev_hash": "fab3911af89e59d35f07af93b09150ba29ff8866e01d0ea25f912e06fe981fca",
+      "hash": "0fdd7b517f0b21d554688802b8f65cc220882ce3745cf9af79018a517d6632de"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "eff94acc33af23166a953d32ec441f12be68326d28a0835372e4489df3997a63",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f942234b84188d5cd9d89892f0a31347a04efe189af0e0cd7ff6a6ff53ea74d",
+      "manifest_sha256": "895daeb13e7023ef07edb6396a77fc440bf467685e200c044a32d7a92d3a4510",
+      "prev_hash": "0fdd7b517f0b21d554688802b8f65cc220882ce3745cf9af79018a517d6632de",
+      "hash": "9ed1da97701851394d362590138bbb0123425772dc571403f302949b66fe52ff"
+    }
+  ]
+}

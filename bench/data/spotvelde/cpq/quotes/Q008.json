@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Kit Vimdy",
+    "billing_email": "ap@kuline.example",
+    "company_number": "CN-74879",
+    "name": "Kuline Ltd",
+    "phone": "555-0108",
+    "po_number": "PO-2087",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-529913"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Kuline Ltd",
+  "signatories": [
+    {
+      "email": "kit.vimdy@kuline.example",
+      "name": "Kit Vimdy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.nuhask@spotvelde.example",
+      "name": "Sian Nuhask",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Kuline Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Reporting for Kuline Ltd"
+  }
+}

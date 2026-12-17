@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Faro Pricy",
+    "billing_email": "ap@haeford.example",
+    "company_number": "CN-92906",
+    "name": "Haeford",
+    "phone": "555-0110",
+    "po_number": "PO-7962",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-250695"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "12",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Haeford",
+  "signatories": [
+    {
+      "email": "faro.pricy@haeford.example",
+      "name": "Faro Pricy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.preifox@clausarium.example",
+      "name": "Cora Preifox",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Haeford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Compliance for Haeford"
+  }
+}

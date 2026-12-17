@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Fees: KRW 300,000,000",
+      "value": "300000000"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 28 February 2026",
+      "value": "2026-02-28"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Stawell LLC",
+      "value": "Stawell LLC"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: 22 May 2025",
+      "value": "2025-05-22"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Total Fees: KRW 300,000,000",
+      "value": "330000000"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: 28 February 2026",
+      "value": "2026-03-28"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "Date Signed: 22 May 2025",
+      "value": "2025-05-22"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Fees: KRW 307,000,000",
+      "value": "300000000"
+    }
+  ]
+}

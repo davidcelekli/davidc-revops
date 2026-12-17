@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVO-Q004",
+      "quote_sha256": "861d0d2a9b9d84d2629d1b7f5df73c4d96f2c51725a0a3632cd5cfb24afa3981",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Proudiav",
+          "email": "otto.proudiav@givford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Pougre",
+          "email": "calla.pougre@tavolzi.example"
+        }
+      ],
+      "document_sha256": "fd51f1ffde8f69e7ca081c5ed0f69015d4b2aa5649dbb24ab50166d06b97568f",
+      "manifest_sha256": "0d92e1274d14ec850514e89cab925cf6c57fe319d4ff2e1675cf0b63e87d7598",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "15cfe7e094fc3dc090b22e6d497c414c42e12ff0f02b9747da094b9eed5672b5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Proudiav",
+      "email": "otto.proudiav@givford.example",
+      "signature_text": "Otto Proudiav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fd51f1ffde8f69e7ca081c5ed0f69015d4b2aa5649dbb24ab50166d06b97568f",
+      "manifest_sha256": "0d92e1274d14ec850514e89cab925cf6c57fe319d4ff2e1675cf0b63e87d7598",
+      "prev_hash": "15cfe7e094fc3dc090b22e6d497c414c42e12ff0f02b9747da094b9eed5672b5",
+      "hash": "c1fd119552ce6d9d9bb0f0f4e3b87bf757a316f915da95d7164dd14adfcc741a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Pougre",
+      "email": "calla.pougre@tavolzi.example",
+      "signature_text": "Calla Pougre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd51f1ffde8f69e7ca081c5ed0f69015d4b2aa5649dbb24ab50166d06b97568f",
+      "manifest_sha256": "0d92e1274d14ec850514e89cab925cf6c57fe319d4ff2e1675cf0b63e87d7598",
+      "prev_hash": "c1fd119552ce6d9d9bb0f0f4e3b87bf757a316f915da95d7164dd14adfcc741a",
+      "hash": "576ca93e4440c379b6126a2f9c23e6d3796d2c37a77c0717557113a20e07dce4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd51f1ffde8f69e7ca081c5ed0f69015d4b2aa5649dbb24ab50166d06b97568f",
+      "manifest_sha256": "0d92e1274d14ec850514e89cab925cf6c57fe319d4ff2e1675cf0b63e87d7598",
+      "prev_hash": "576ca93e4440c379b6126a2f9c23e6d3796d2c37a77c0717557113a20e07dce4",
+      "hash": "5b5f9f17e933119eed450b787eee057be1c3dfce397aa43b2e2b733e0fe673c4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b73dedfc893ec25cb1e9b4f38d473fee291a2a0e808ff937546950d42c4b543b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd51f1ffde8f69e7ca081c5ed0f69015d4b2aa5649dbb24ab50166d06b97568f",
+      "manifest_sha256": "0d92e1274d14ec850514e89cab925cf6c57fe319d4ff2e1675cf0b63e87d7598",
+      "prev_hash": "5b5f9f17e933119eed450b787eee057be1c3dfce397aa43b2e2b733e0fe673c4",
+      "hash": "568bc8f513fff2c839d47ca2da7427a06aec63551bc65b8c37db85c238c95ac2"
+    }
+  ]
+}

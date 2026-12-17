@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quamark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Faro Wiabri",
+      "email": "faro.wiabri@quamark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ines Baziath",
+      "email": "ines.baziath@satellune.example",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "049419ba61d4209b4bee7c48b5793b05578c25e3a3cd203708718855bc1e6638",
+    "document.html": "ca7cd12cf2d5314248965c99f9452944dde41edbf7ac4490e1f904012f95d638",
+    "document.pdf": "126c9eb472b0cf9e95f5d1b52a1c81b9f6f1c63c40e9d2f0d4c1b898c9975c3a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3b8cd66838c49db4a9080e748660d38d311173478a6597baac31f4be44b52b50",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

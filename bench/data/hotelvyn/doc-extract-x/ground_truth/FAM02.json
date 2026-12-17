@@ -1,0 +1,441 @@
+{
+  "account": "Vuwell",
+  "account_id": "A00060",
+  "arr": [
+    {
+      "arr": 12240,
+      "date": "2023-05-01"
+    },
+    {
+      "arr": 11520,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 19200,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 28800,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "CH",
+  "currency": "CHF",
+  "docs": [
+    {
+      "annuals": [
+        12240
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-04-19",
+      "discount": 15,
+      "distractors": [],
+      "end": "2026-04-30",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 2,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 60,
+      "number": "OF-2023-0215",
+      "one_time": 1200,
+      "one_time_name": "Onboarding Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 12240,
+          "end": "2026-04-30",
+          "fee": 36720,
+          "label": "Period 1",
+          "months": 36,
+          "price": 816,
+          "qty": 15,
+          "start": "2023-05-01"
+        }
+      ],
+      "product": "House edition",
+      "quote_total": 34444,
+      "recurring": 34680,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Lene Lendda",
+        "Juno Kapisk"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 24550
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        }
+      ],
+      "start": "2023-05-01",
+      "start_event": "the go-live of the first site",
+      "tcv": 35880,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        11520,
+        19200,
+        28800
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 60,
+      "number": "OF-2024-0225",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 11520,
+          "end": "2025-07-31",
+          "fee": 11520,
+          "label": "Year 1",
+          "months": 12,
+          "price": 384,
+          "qty": 30,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 19200,
+          "end": "2026-07-31",
+          "fee": 19200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 384,
+          "qty": 50,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 28800,
+          "end": "2027-07-31",
+          "fee": 28800,
+          "label": "Year 3",
+          "months": 12,
+          "price": 384,
+          "qty": 75,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "House edition",
+      "quote_total": 59520,
+      "recurring": 59520,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Faro Paepae",
+        "Fia Vymham"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 59520,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-04-30",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2024-08-01",
+      "start": "2023-05-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1020,
+        "date": "2023-05-01",
+        "due": "2023-06-30",
+        "end": "2023-07-31",
+        "start": "2023-05-01"
+      },
+      {
+        "amount": 3060,
+        "date": "2023-08-01",
+        "due": "2023-09-30",
+        "end": "2023-10-31",
+        "start": "2023-08-01"
+      },
+      {
+        "amount": 3060,
+        "date": "2023-11-01",
+        "due": "2023-12-31",
+        "end": "2024-01-31",
+        "start": "2023-11-01"
+      },
+      {
+        "amount": 3060,
+        "date": "2024-02-01",
+        "due": "2024-04-01",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 3060,
+        "date": "2024-05-01",
+        "due": "2024-06-30",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 11520,
+        "date": "2024-08-01",
+        "due": "2024-09-30",
+        "end": "2025-07-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 19200,
+        "date": "2025-08-01",
+        "due": "2025-09-30",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-08-01",
+        "due": "2026-09-30",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Haerstack",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 13",
+    "Billing and Payment": "Section 3",
+    "Declarations and Contact Persons": "Section 14",
+    "Disruption of Deliveries": "Section 11",
+    "Earlier Agreements": "Section 4",
+    "Fees": "Section 1",
+    "If someone sues you because of us": "Section 12",
+    "If we cannot agree": "Section 8",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 6",
+    "Rights in Work Results": "Section 9",
+    "Safeguarding Clause": "Section 15",
+    "Secrecy": "Section 9",
+    "Signing": "Section 5",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Terms Used on the Marketplace": "Section 1",
+    "What carries on afterwards": "Section 17",
+    "When the worst happens": "Section 8",
+    "When you need help": "Section 16"
+  },
+  "segments": [
+    {
+      "annual": 12240,
+      "doc": "order1",
+      "end": "2024-07-31",
+      "line": "House edition",
+      "start": "2023-05-01"
+    },
+    {
+      "annual": 11520,
+      "doc": "order2",
+      "end": "2025-07-31",
+      "line": "House edition",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 19200,
+      "doc": "order2",
+      "end": "2026-07-31",
+      "line": "House edition",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 28800,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "House edition",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "replace"
+}

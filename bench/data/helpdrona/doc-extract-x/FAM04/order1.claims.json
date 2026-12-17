@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 4,
+      "quote": "When the term is over, it is over.",
+      "value": false
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Fees rise automatically by 7% per Contract Year, compounding.",
+      "value": 7
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Order Date: 07/09/2025",
+      "value": "2025-07-09"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Vaethou Inc",
+      "value": "Vaethou Inc"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Commencement Date: 08/01/2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Due date: invoice date plus 45 days.",
+      "value": "Net 45"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Fees rise automatically by 7% per Contract Year, compounding.",
+      "value": 8
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Such part of the annual entitlement as remains unconsumed at the close of a Contract Year, not exceeding 25 percent of that entitlement, shall be added to the entitlement for the next succeeding Contract Year.",
+      "value": true
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Fees rise automatically by 14% per Contract Year, compounding.",
+      "value": 7
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

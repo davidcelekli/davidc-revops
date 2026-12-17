@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Briavfoth LLC",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 30,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Briavfoth LLC",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40247",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Hana Steimael",
+  "billing_email": "ap@briavfoth.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Briavfoth LLC only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Steimael",
+   "email": "hana.steimael@briavfoth.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "32",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "20",
+     "starts_on": "2027-07-31",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "TKN-COST-WORKS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "52",
+     "sku": "TKN-DEVEL-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "52",
+     "sku": "TKN-DEVEL-SEAT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "2 Example Road",
+    "billing_contact": "Xan Viadirk",
+    "billing_email": "ap@thipoint.example",
+    "company_number": "CN-22261",
+    "name": "Thipoint",
+    "phone": "555-0121",
+    "po_number": "PO-1497",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-510068"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TVL-TILL-PLAN"
+    },
+    {
+      "quantity": "31",
+      "sku": "TVL-LEASE-TILL"
+    }
+  ],
+  "name": "Order form: Thipoint",
+  "signatories": [
+    {
+      "email": "xan.viadirk@thipoint.example",
+      "name": "Xan Viadirk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.vaexgraes@tavolzi.example",
+      "name": "Una Vaexgraes",
+      "role": "provider",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Thipoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVO-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavolzi Inc.",
+    "seller_name": "Tavolzi",
+    "use_case": "Analytics for Thipoint"
+  }
+}

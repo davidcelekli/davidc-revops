@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rate, loss totals (118 deals, KRW 1,965,493,114), coverage, waterfall and forecast figures recompute from pipeline_summary.json and forecast.csv (e.g. 153,872,317/181,345,250=0.8x).",
+   "quote": "Narrow (won / won + lost): **42%** by count (95% CI 31%-53%, n=74), 49% by value (31 won, 43 lost)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts carry KRW, matching the data currency column.",
+   "quote": "Amounts are in KRW (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The sentence says all bookings / week-3 pipeline gives 3.2x, but that division is about 0.32 (47,737,046 / 150,867,208); 3.2x is week-3 pipeline / bookings, so the label claims a calculation the number does not follow.",
+   "quote": "All bookings of those quarters / week-3 pipeline would give 3.2x: a lower bar that only holds if as much is created and won inside the quarter again."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders in the report.",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Range, point estimate and the below-won flags agree with each other and with forecast.csv.",
+   "quote": "Range: **KRW 266,266,434** (commit) to **KRW 266,266,434** (best case)."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags that the rep call is below closed won and names Ada Stuvfia, matching the JSON.",
+   "quote": "**The rep call (KRW 155,620,257) is below what has already closed won this quarter (KRW 266,266,434).**"
+  }
+ ]
+}

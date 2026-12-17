@@ -48,6 +48,8 @@
     "win_chance_prior": 10,
     "lost_reason_min_share": 0.05,
     "currency": null,
+    "date_order": "auto",
+    "as_of": null,
     "extra_attributes": [],
     "out_of_time": {
       "days": 90,
@@ -60,6 +62,7 @@
   },
   "labelling": {
     "outcome_field": "nrr_pct",
+    "arr_known": 110,
     "active": 110,
     "churned": 30,
     "lost": 110,
@@ -414,6 +417,102 @@
     "mixed": false,
     "conflict": []
   },
+  "icp_fields": {
+    "all": {
+      "size": {
+        "accounts": 340,
+        "blank": 0,
+        "blank_share": 0.0,
+        "unreadable": 0
+      },
+      "industry": {
+        "accounts": 340,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "website domain": {
+        "accounts": 340,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "domain measure": {
+        "not_assessed": "none named: add the measure your ICP depends on (such as clients managed) as an extra attribute"
+      }
+    },
+    "customers": {
+      "size": {
+        "accounts": 140,
+        "blank": 0,
+        "blank_share": 0.0,
+        "unreadable": 0
+      },
+      "industry": {
+        "accounts": 140,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "website domain": {
+        "accounts": 140,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "domain measure": {
+        "not_assessed": "none named: add the measure your ICP depends on (such as clients managed) as an extra attribute"
+      }
+    },
+    "prospects": {
+      "size": {
+        "accounts": 200,
+        "blank": 0,
+        "blank_share": 0.0,
+        "unreadable": 0
+      },
+      "industry": {
+        "accounts": 200,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "website domain": {
+        "accounts": 200,
+        "blank": 0,
+        "blank_share": 0.0
+      },
+      "domain measure": {
+        "not_assessed": "none named: add the measure your ICP depends on (such as clients managed) as an extra attribute"
+      }
+    },
+    "created_last_quarter": {
+      "not_assessed": "no account created date in the files"
+    }
+  },
+  "dates": {
+    "customers": {
+      "check": {
+        "file": "customers",
+        "order": "mdy",
+        "basis": "none",
+        "day_votes": 0,
+        "month_votes": 0,
+        "rows": 140,
+        "rows_unread": 0,
+        "dates_affected": 0,
+        "rows_affected": 0,
+        "column_orders": {},
+        "from_files": [],
+        "columns_withheld": [],
+        "withhold": false,
+        "unread": []
+      },
+      "columns": {
+        "won_date": {
+          "filled": 140,
+          "unreadable": 0,
+          "examples": [],
+          "withhold": false
+        }
+      }
+    }
+  },
   "backtest": {
     "tiers": [
       {
@@ -554,7 +653,7 @@
       "attribute": "company type",
       "prospect_coverage": 0.51,
       "priority": 0.717,
-      "where_to_get_it": "the company's own website and job posts, read by the skill (labelled inferred)"
+      "where_to_get_it": "the company's own website and job posts, marked as inferred"
     },
     {
       "attribute": "funding stage",
@@ -572,8 +671,8 @@
   "recommendations": [
     {
       "when": "this week",
-      "what": "Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2)",
-      "why": "they match your best customers on employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+",
+      "what": "Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2; 31 at the current 70)",
+      "why": "they score highest overall; the strongest signs of a good fit are employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+ (not every Tier 1 prospect has all 3)",
       "measure": "meetings and pipeline from Tier 1 vs other tiers over the next 60 days",
       "owner": "sales leader",
       "effort": "S"
@@ -581,7 +680,7 @@
     {
       "when": "this quarter",
       "what": "Qualify harder (or stop prospecting) where: employees = 50-199; GTM share of headcount = under 10%; funding stage = Series A",
-      "why": "these values are far more common among accounts lost or churned for fit reasons (WoE below -0.7 [pack default])",
+      "why": "these values are far more common among your poorer accounts than your best customers (counted as poorer: 34 not a fit (weight 1), 32 a partial fit (weight 0.5), 21 with no usable reason (weight 0.2), 66 active but not among the best (weight 0.3)) (WoE below -0.7 [pack default])",
       "measure": "share of new pipeline in these groups; their churn rate",
       "owner": "RevOps",
       "effort": "S",

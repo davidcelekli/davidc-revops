@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: R$368,640.00",
+      "value": "368640.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 60 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "60 days"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Renewal price increase cap: 5% over the fees for the preceding term.",
+      "value": 5
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Initial Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Billing frequency: monthly, in arrears.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: R$368,640.00",
+      "value": "405504.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Fee Each Year: R$122,880.00",
+      "value": "122880.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Total Contract Value: R$375,640.00",
+      "value": "368640.00"
+    }
+  ]
+}

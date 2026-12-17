@@ -1,0 +1,59 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "90 Example Road",
+    "billing_contact": "Wyn Maevwi",
+    "billing_email": "ap@vovale.example",
+    "company_number": "CN-34063",
+    "name": "Vovale",
+    "phone": "555-0159",
+    "po_number": "PO-3507",
+    "registered_address": "14 Example Road",
+    "tax_id": "EX-TAX-318560"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+      "quantity": "25",
+      "sku": "KSK-LEASE-FREEZ"
+    }
+  ],
+  "name": "Order form: Vovale",
+  "signatories": [
+    {
+      "email": "wyn.maevwi@vovale.example",
+      "name": "Wyn Maevwi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.karnpirk@kioskara.example",
+      "name": "Dov Karnpirk",
+      "role": "provider",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Vovale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KIOS-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Kioskara Inc.",
+    "seller_name": "Kioskara",
+    "use_case": "Operations for Vovale"
+  }
+}

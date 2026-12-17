@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "infrastructure",
+ "signals": {
+  "lockout_calls": {
+   "direction": "lower",
+   "label": "lockout calls",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

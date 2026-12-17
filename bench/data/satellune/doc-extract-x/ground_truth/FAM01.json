@@ -1,0 +1,389 @@
+{
+  "account": "Bistack BV",
+  "account_id": "A00112",
+  "arr": [
+    {
+      "arr": 408000000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 612000000,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 816000000,
+      "date": "2025-09-01"
+    },
+    {
+      "arr": 979200000,
+      "date": "2026-09-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "KR",
+  "currency": "KRW",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-28",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-012",
+      "pages": 19,
+      "relation": null,
+      "signers": [
+        "Dorin Nexthei",
+        "Milo Sokei"
+      ],
+      "specials": [
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2024-01-28"
+    },
+    {
+      "annuals": [
+        408000000,
+        612000000,
+        816000000,
+        979200000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-24",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 45,
+      "number": "OF-2024-0122",
+      "one_time": 102000000,
+      "one_time_name": "Implementation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 408000000,
+          "end": "2024-08-31",
+          "fee": 204000000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 4080000,
+          "qty": 100,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 612000000,
+          "end": "2025-08-31",
+          "fee": 612000000,
+          "label": "Period 2",
+          "months": 12,
+          "price": 4080000,
+          "qty": 150,
+          "start": "2024-09-01"
+        },
+        {
+          "annual": 816000000,
+          "end": "2026-08-31",
+          "fee": 816000000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 4080000,
+          "qty": 200,
+          "start": "2025-09-01"
+        },
+        {
+          "annual": 979200000,
+          "end": "2027-02-28",
+          "fee": 489600000,
+          "label": "Period 4",
+          "months": 6,
+          "price": 4080000,
+          "qty": 240,
+          "start": "2026-09-01"
+        }
+      ],
+      "product": "Station operations agreement",
+      "quote_total": 2401488000,
+      "recurring": 2121600000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Esme Loskdrov",
+        "Ada Siarngus"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2045000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 8165000
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 2223600000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2024-09-26",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.txt",
+      "format": "txt",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Mael Weilrox",
+        "Otto Couduv"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 15000
+          }
+        }
+      ],
+      "start": "2024-10-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-10-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Ines Baziath",
+        "Ulla Zyrry"
+      ],
+      "specials": [],
+      "start": "2025-11-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 2,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 2121600000,
+        "date": "2024-03-01",
+        "due": "2024-04-15",
+        "end": "2027-02-28",
+        "start": "2024-03-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Lusridge",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 8",
+    "Claims by Third Parties": "Section 12",
+    "Fault Clearance on Equipment": "Section 19",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 10",
+    "Getting in touch": "Section 15",
+    "If part of this does not hold up": "Section 18",
+    "Nature of Generated Output": "Section 20",
+    "No favours": "Section 6",
+    "Ranking of the Tender Documents": "Section 16",
+    "Security of Supply": "Section 9",
+    "Special Terms": "Section 5",
+    "Talking about each other in public": "Section 17",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 11",
+    "Transferability": "Section 7",
+    "Transport and Liability Cover": "Section 13",
+    "Who owns what": "Section 14",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 408000000,
+      "doc": "order",
+      "end": "2024-08-31",
+      "line": "Station operations agreement",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 612000000,
+      "doc": "order",
+      "end": "2025-08-31",
+      "line": "Station operations agreement",
+      "start": "2024-09-01"
+    },
+    {
+      "annual": 816000000,
+      "doc": "order",
+      "end": "2026-08-31",
+      "line": "Station operations agreement",
+      "start": "2025-09-01"
+    },
+    {
+      "annual": 979200000,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "Station operations agreement",
+      "start": "2026-09-01"
+    }
+  ],
+  "story": "amend"
+}

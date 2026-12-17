@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRID-Q003",
+      "quote_sha256": "4b8e25ce8826de77b6d7e2c2c6b2ae4a56eae6ed62f7f6b8d85863bd0b4dfac5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Shornthouss",
+          "email": "fenn.shornthouss@roufield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Neltwo",
+          "email": "calla.neltwo@gridovar.example"
+        }
+      ],
+      "document_sha256": "a5e167034056b221cd6030d35450931cbe5fb4fbd265f4491e989742df9e3bcc",
+      "manifest_sha256": "ac5a642a29535a0fe6ad312d0cb25eeb1909fb5ecff9488b8351a73b54f10ed9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "41c3858568753651d4f1ff2540e4e14cf072191ea5abf6f158a8d6ff7a75ad19"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Shornthouss",
+      "email": "fenn.shornthouss@roufield.example",
+      "signature_text": "Fenn Shornthouss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a5e167034056b221cd6030d35450931cbe5fb4fbd265f4491e989742df9e3bcc",
+      "manifest_sha256": "ac5a642a29535a0fe6ad312d0cb25eeb1909fb5ecff9488b8351a73b54f10ed9",
+      "prev_hash": "41c3858568753651d4f1ff2540e4e14cf072191ea5abf6f158a8d6ff7a75ad19",
+      "hash": "fd476b16eef075511b0c4d36f465fc2eb11a5f532234e0184f0e03cc0ad3dff9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Neltwo",
+      "email": "calla.neltwo@gridovar.example",
+      "signature_text": "Calla Neltwo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5e167034056b221cd6030d35450931cbe5fb4fbd265f4491e989742df9e3bcc",
+      "manifest_sha256": "ac5a642a29535a0fe6ad312d0cb25eeb1909fb5ecff9488b8351a73b54f10ed9",
+      "prev_hash": "fd476b16eef075511b0c4d36f465fc2eb11a5f532234e0184f0e03cc0ad3dff9",
+      "hash": "dda2f0a8c35a78a3d1f38fcebe3333875e4002cf561ba6384267fb0d49de0f47"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5e167034056b221cd6030d35450931cbe5fb4fbd265f4491e989742df9e3bcc",
+      "manifest_sha256": "ac5a642a29535a0fe6ad312d0cb25eeb1909fb5ecff9488b8351a73b54f10ed9",
+      "prev_hash": "dda2f0a8c35a78a3d1f38fcebe3333875e4002cf561ba6384267fb0d49de0f47",
+      "hash": "1ccc5a1c201ce81d3996355fdf52d04ac41abdb46951ed9fb970a06a268a5e2a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7ad9c9199805bf30bacedda7d21c70dcbbde3aec6d0013abd76900da94d4c5aa",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5e167034056b221cd6030d35450931cbe5fb4fbd265f4491e989742df9e3bcc",
+      "manifest_sha256": "ac5a642a29535a0fe6ad312d0cb25eeb1909fb5ecff9488b8351a73b54f10ed9",
+      "prev_hash": "1ccc5a1c201ce81d3996355fdf52d04ac41abdb46951ed9fb970a06a268a5e2a",
+      "hash": "018c0b11ddd519fda93307f31ca558493bb319f37085d84c0b2f5c42120f43ae"
+    }
+  ]
+}

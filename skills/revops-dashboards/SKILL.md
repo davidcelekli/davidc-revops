@@ -28,8 +28,8 @@ Use it to:
 - chart the output folder of `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-territories`,
   `revops-icp-scoring`, `revops-crm-data-audit`, `revops-call-notes-to-crm`, `revops-stage-conversion`,
   `revops-lead-lifecycle`, `revops-marketing-performance`, `revops-win-loss`, `revops-quota-capacity`,
-  `revops-billing-collections`, `revops-onboarding-support` or `revops-complete-audit` (`--from-skill`,
-  no spec needed);
+  `revops-billing-collections`, `revops-renewals`, `revops-onboarding-support` or
+  `revops-complete-audit` (`--from-skill`, no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
   ARR bridge, NRR and GRR (trailing 12 months by default, with the window printed), board
   efficiency metrics, bookings pacing against commit, base, best case and target, and one
@@ -56,7 +56,8 @@ itself (the five sibling skills do that; this one draws it).
 data (6 in the story, the rest under More detail); `templates/revenue_overview.json` adds the KPI
 row and the five revenue types. Top level: `title`, `subtitle` (the page's question), `as_of`,
 `source`, `takeaways` (three), `filters`, `widgets`, `sections`, `notes`, and optionally `targets`
-(named targets with their source), `fiscal_year_start_month` and `alerts`.
+(named targets with their source), `fiscal_year_start_month`, `date_order` (`dmy` or `mdy` when a note says the day/month
+order was assumed or can't be decided) and `alerts`.
 
 Windows: NRR and GRR are trailing-12-month cohort figures unless you say otherwise. The `arr_bridge`
 takes `window` (`trailing_12_months`, the default, or `period`, printed as "not annualised") and an
@@ -153,8 +154,8 @@ takeaways computed from the files, and turns anything the folder lacks into a "N
 or panel instead of an empty chart. `--source-data` points at the skill's input folder for charts
 its output lacks: the pipeline preset reads closed-won dates from `pipeline_opportunities.csv`
 there to draw bookings pacing (only file names reach the page). If a table there is newer than the
-skill's summary file, the header and stdout say "The skill's output is older than its input; rerun
-the skill".
+skill's summary file, the header and stdout say "The figures are older than the files they were
+read from: refresh them before using this page".
 
 The presets also read the skills' newer outputs when present: the ICP back-test verdict as stated
 (passed, inconclusive, not passed), expansion list, expected-value order and lost-reason gaps; the
@@ -168,6 +169,14 @@ held-back reasons and the recommendations to check. The deal-journeys preset lea
 account timeline (a zoomable journey card over the 60 richest accounts), then milestones reached,
 touchpoints by channel, conversion differences by deal type, win rate by engagement band and the
 stalled open deals. Everything new sits under More detail.
+
+The renewals preset answers which renewals need a decision now: value by renewal window, notice
+deadlines by month, at-risk accounts by value, planned uplifts against the contract's cap and
+escalator, quarterly NRR and GRR (single quarters, marked as such) and a table of contracts by
+notice deadline. Money charts show the largest currency only and the page says so; counts cover
+every contract. The deal-desk, pipeline and ICP presets add a small table under More detail for quote
+turnaround, booking accuracy, non-standard share, quote integrity, close-date pushes, sales cycle and
+blank ICP fields; only figures the run assessed get a row.
 
 ## Checks that verify the recommendation
 

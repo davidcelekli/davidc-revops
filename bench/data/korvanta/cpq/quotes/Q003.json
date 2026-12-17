@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "33 Example Road",
+    "billing_contact": "Dov Bethkou",
+    "billing_email": "ap@fysksteir.example",
+    "company_number": "CN-11334",
+    "name": "Fysksteir Pty Ltd",
+    "phone": "555-0107",
+    "po_number": "PO-9941",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-296179"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "11",
+      "sku": "KRV-SEED-BAG"
+    }
+  ],
+  "name": "Order form: Fysksteir Pty Ltd",
+  "signatories": [
+    {
+      "email": "dov.bethkou@fysksteir.example",
+      "name": "Dov Bethkou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.druvnesk@korvanta.example",
+      "name": "Nyla Druvnesk",
+      "role": "provider",
+      "title": "Field Agronomist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Fysksteir Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Operations for Fysksteir Pty Ltd"
+  }
+}

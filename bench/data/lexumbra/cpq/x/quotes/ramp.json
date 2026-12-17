@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Shouvline plc",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 36,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Shouvline plc",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40691",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Yuki Fiavboul",
+  "billing_email": "ap@shouvline.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Lexumbra",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-LEXU-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shouvline plc only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Lexumbra",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Fiavboul",
+   "email": "yuki.fiavboul@shouvline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ines Jybreil",
+   "email": "ines.jybreil@lexumbra.example",
+   "title": "Client Partner"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "1834300",
+     "sku": "LXM-REVIE-RETAI"
+    },
+    {
+     "quantity": "79",
+     "sku": "LXM-REVIE-DAY"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "LXM-WEEKE-REVIE-COVER"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "1834300",
+     "sku": "LXM-REVIE-RETAI"
+    },
+    {
+     "quantity": "158",
+     "sku": "LXM-REVIE-DAY"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "LXM-WEEKE-REVIE-COVER"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "1834300",
+     "sku": "LXM-REVIE-RETAI"
+    },
+    {
+     "quantity": "237",
+     "sku": "LXM-REVIE-DAY"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "LXM-WEEKE-REVIE-COVER"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

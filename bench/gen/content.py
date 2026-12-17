@@ -7,7 +7,8 @@ import datetime
 from common import add_months, day, fiscal_quarter, fiscal_quarter_bounds, iso, r2
 
 SYMBOL = {"USD": "$", "CAD": "CA$", "AUD": "A$", "EUR": "€", "GBP": "£", "JPY": "¥", "KRW": "₩", "MXN": "MX$",
-          "PLN": "PLN ", "CHF": "CHF "}
+          "PLN": "PLN ", "CHF": "CHF ", "SEK": "SEK ", "NOK": "NOK ", "DKK": "DKK ", "INR": "INR ", "SGD": "S$",
+          "BRL": "R$", "NZD": "NZ$"}   # ASCII: the pack PDF writer draws nothing else
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -46,12 +47,19 @@ def _b(kind, text, field=None, value=None, **kw):
 # ---------------------------------------------------------------- documents
 def make_document(c, k, a, o, fmt, features, doc_id, kind="order_form", cap_override=None):
     """Order form for contract k. features: subset of redline, late_fee, per_unit, instruction, hazard:<kind>."""
-    style = "long_eu" if c.home in ("EUR", "GBP", "CHF", "AUD") else "long_us"
+    style = "long_eu" if c.home in ("EUR", "GBP", "CHF", "AUD", "SEK", "NOK", "DKK", "PLN", "NZD", "SGD", "INR",
+                                    "BRL") else "long_us"
     cur = k["currency"]
     annual = k["annual_value"]
     term = k["term_months"]
     disc = o["deal_terms"]["line_items"][0]["discount_pct"] if o and o["deal_terms"] else 0.0
+    whole = getattr(c, "cohort3", False) and cur in ("JPY", "KRW")   # no fractions of a yen or won on paper
+
+    def amt(x, code):
+        return money(x, code, cents=not (whole and float(x).is_integer()))
     list_total = r2(annual / (1 - disc / 100.0)) if disc < 100 else annual
+    if whole:
+        list_total = float(round(list_total))
     tcv = r2(annual * term / 12.0)
     cap = cap_override if cap_override is not None else k["uplift_cap_pct"]
     if "omit_cap" in features:
@@ -63,16 +71,16 @@ def make_document(c, k, a, o, fmt, features, doc_id, kind="order_form", cap_over
           _b("label_value", f"Order Date: {long_date(order_day, style)}", "order_date", iso(order_day)),
           _b("label_value", f"Subscription Start Date: {long_date(start, style)}", "start_date", iso(start)),
           _b("label_value", f"Subscription End Date: {long_date(end, style)}", "end_date", iso(end)),
-          _b("label_value", f"List Price: {money(list_total, cur)}", "list_price", list_total)]
+          _b("label_value", f"List Price: {amt(list_total, cur)}", "list_price", list_total)]
     if disc:
         p1.append(_b("label_value", f"Discount: {disc:g}%", "discount", disc))
-    p1 += [_b("label_value", f"Net Price: {money(annual, cur)}", "net_price", annual),
-           _b("label_value", f"Annual Subscription Fee: {money(annual, cur)}", "arr", annual),
-           _b("label_value", f"Total Contract Value: {money(tcv, cur)}", "total_contract_value", tcv)]
+    p1 += [_b("label_value", f"Net Price: {amt(annual, cur)}", "net_price", annual),
+           _b("label_value", f"Annual Subscription Fee: {amt(annual, cur)}", "arr", annual),
+           _b("label_value", f"Total Contract Value: {amt(tcv, cur)}", "total_contract_value", tcv)]
     if "per_unit" in features and o and o["deal_terms"]:
         li = o["deal_terms"]["line_items"][-1]
         unit_net = li["net_price"] if o["currency"] == cur else c.from_home(c.to_home(li["net_price"], o["currency"]), cur)
-        p1.insert(6, _b("paragraph", f"Price per unit: {money(unit_net, cur)} per {li['sku'].lower()} per year.",
+        p1.insert(6, _b("paragraph", f"Price per unit: {amt(unit_net, cur)} per {li['sku'].lower()} per year.",
                         decoy_for="net_price"))
     p2 = [_b("heading", "2. Term and Renewal"),
           _b("paragraph", f"The Subscription Term is {NUM_WORDS.get(term, str(term))} ({term}) months.",

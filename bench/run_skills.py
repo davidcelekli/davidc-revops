@@ -39,6 +39,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ext_jobs  # noqa: E402
+
 BENCH = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(BENCH)
 SKILLS_DIR = os.path.join(REPO, "skills")
@@ -211,9 +214,10 @@ def company_meta(data_dir, slug):
 class Job:
     """One run folder. steps: list of argv lists (cpq has several); exit_step: index whose exit is the run's."""
 
-    def __init__(self, slug, skill, run, steps, phase=1, cwd=None, post=None):
+    def __init__(self, slug, skill, run, steps, phase=1, cwd=None, post=None, ext=None):
         self.slug, self.skill, self.run, self.steps, self.phase = slug, skill, run, steps, phase
         self.cwd = cwd or REPO
+        self.ext = ext  # cohort 3 job spec (ext_jobs.py): (spec, placeholder values)
         self.post = post  # callable(job, run_dir) -> [step records], run after a successful first step
 
     @property
@@ -511,6 +515,12 @@ def plan(data_dir, out_root, slugs, skills):
                 jobs += claim_jobs(slug, folder, out_root)
             elif skill == "dashboards":
                 jobs += dashboard_jobs(slug, data_slug, out_root)
+        for spec in ext_jobs.load(data_slug):
+            if skills and spec["skill"] not in skills:
+                continue
+            values = {"skills": SKILLS_DIR, "data": os.path.abspath(data_slug), "out": os.path.abspath(os.path.join(out_root, slug)),
+                      "run": os.path.abspath(os.path.join(out_root, slug, spec["skill"], spec["run"])), "as_of": meta["as_of"]}
+            jobs.append(Job(slug, spec["skill"], spec["run"], [], phase=spec["phase"], ext=(spec, values)))
     return sorted(jobs, key=lambda j: j.key)
 
 
@@ -547,6 +557,9 @@ def execute(job, out_root):
     if os.path.isdir(run_dir):
         shutil.rmtree(run_dir)
     os.makedirs(run_dir, exist_ok=True)
+    if job.ext:
+        code, steps, stdout, stderr = ext_jobs.execute(*job.ext, run_cmd, step_record, job.cwd, job.timeout)
+        return finish(job, run_dir, code, any(s["timed_out"] for s in steps), steps, stdout, stderr)
     argv = list(job.steps[0])
     if job.skill == "claim-check" and job.run == "pack":  # optional inputs: pass only the outputs that exist
         kept, i = [argv[0], argv[1]], 2
@@ -576,12 +589,16 @@ def execute(job, out_root):
     stdout, stderr = r["stdout"], r["stderr"]
     if job.post and r["exit_code"] == 0:
         steps += job.post(job, run_dir)
+    return finish(job, run_dir, r["exit_code"], r["timed_out"], steps, stdout, stderr)
+
+
+def finish(job, run_dir, exit_code, timed_out, steps, stdout, stderr):
     with open(os.path.join(run_dir, "run.stdout.txt"), "w", encoding="utf-8") as fh:
         fh.write(stdout[:LOG_LIMIT])
     with open(os.path.join(run_dir, "run.stderr.txt"), "w", encoding="utf-8") as fh:
         fh.write(stderr[:LOG_LIMIT])
-    record = {"slug": job.slug, "skill": job.skill, "run": job.run, "exit_code": r["exit_code"],
-              "traceback": any(s.get("traceback") for s in steps), "timed_out": r["timed_out"],
+    record = {"slug": job.slug, "skill": job.skill, "run": job.run, "exit_code": exit_code,
+              "traceback": any(s.get("traceback") for s in steps), "timed_out": timed_out,
               "runtime_s": round(sum(s.get("runtime_s", 0) for s in steps), 3), "skipped": False, "steps": steps}
     write_json(os.path.join(run_dir, "run.json"), record)
     return record
@@ -589,7 +606,7 @@ def execute(job, out_root):
 
 def run_all(jobs, out_root, workers, timeout):
     results = {}
-    for phase in (1, 2, 3):
+    for phase in (1, 2, 3, 4, 5, 6):
         batch = [j for j in jobs if j.phase == phase]
         for j in batch:
             j.timeout = timeout

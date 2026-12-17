@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Breiworks BV",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Breiworks BV",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40395",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Jory Nikiar",
+  "billing_email": "ap@breiworks.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Locksmara",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-LOCK-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Breiworks BV only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Locksmara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Jory Nikiar",
+   "email": "jory.nikiar@breiworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Tamsin Drissym",
+   "email": "tamsin.drissym@locksmara.example",
+   "title": "Property Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "168",
+     "discount_percent": "3.35",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "1",
+     "sku": "LCK-LOCK-OUT-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

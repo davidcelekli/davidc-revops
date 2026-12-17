@@ -1,0 +1,428 @@
+{
+  "account": "Drogrove SA",
+  "account_id": "A00008",
+  "arr": [
+    {
+      "arr": 119040,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 176640,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 182160,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "BRL",
+  "docs": [
+    {
+      "annuals": [
+        119040,
+        176640
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-24",
+      "discount": 20,
+      "distractors": [],
+      "end": "2026-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2024-0416",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 119040,
+          "end": "2025-02-28",
+          "fee": 119040,
+          "label": "Year 1",
+          "months": 12,
+          "price": 768,
+          "qty": 155,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 176640,
+          "end": "2026-02-28",
+          "fee": 176640,
+          "label": "Year 2",
+          "months": 12,
+          "price": 768,
+          "qty": 230,
+          "start": "2025-03-01"
+        }
+      ],
+      "product": "Yearly brand licence",
+      "quote_total": 319334,
+      "recurring": 295680,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Calla Femork",
+        "Joss Drynrae"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 178650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 295680,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        182160
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-02-12",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM04/renewal.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 120,
+      "number": "OF-2026-0426",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 182160,
+          "end": "2027-02-28",
+          "fee": 182160,
+          "label": "Year 1",
+          "months": 12,
+          "price": 792,
+          "qty": 230,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Yearly brand licence",
+      "quote_total": 174873,
+      "recurring": 182160,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Sable Brousria",
+        "Lene Thaewae"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 273250
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-10-15"
+          }
+        }
+      ],
+      "start": "2026-03-01",
+      "start_event": null,
+      "tcv": 182160,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2026-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2025-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-03-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 29760,
+        "date": "2024-03-01",
+        "due": "2024-04-15",
+        "end": "2024-05-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 29760,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 29760,
+        "date": "2024-09-01",
+        "due": "2024-10-16",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 29760,
+        "date": "2024-12-01",
+        "due": "2025-01-15",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 44160,
+        "date": "2025-03-01",
+        "due": "2025-04-15",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 44160,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 44160,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 44160,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 45540,
+        "date": "2026-03-01",
+        "due": "2026-06-29",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 45540,
+        "date": "2026-06-01",
+        "due": "2026-09-29",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 45540,
+        "date": "2026-09-01",
+        "due": "2026-12-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 45540,
+        "date": "2026-12-01",
+        "due": "2027-03-31",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Stoukae",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 7",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 10",
+    "Confidentiality": "Section 2",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 5",
+    "Execution in Counterparts": "Section 9",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 11",
+    "Intellectual Property": "Section 13",
+    "Limited Warranty": "Section 17",
+    "Maintenance and Support Services": "Section 7",
+    "Processing of Personal Data": "Section 3",
+    "Publicity": "Section 5",
+    "Severability": "Section 14",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 15",
+    "Surviving Provisions": "Section 16",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 12",
+    "Transfer of Rights": "Section 8"
+  },
+  "segments": [
+    {
+      "annual": 119040,
+      "doc": "order1",
+      "end": "2025-02-28",
+      "line": "Yearly brand licence",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 176640,
+      "doc": "order1",
+      "end": "2026-02-28",
+      "line": "Yearly brand licence",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 182160,
+      "doc": "renewal",
+      "end": "2027-02-28",
+      "line": "Yearly brand licence",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "renew"
+}

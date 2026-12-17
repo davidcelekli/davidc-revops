@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Expiry Date: 31/03/2026",
+      "value": "2026-03-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signature Date: 15/03/2024",
+      "value": "2024-03-15"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Dreindpoint Oy",
+      "value": "Dreindpoint Oy"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Commencement Date: 01/04/2024",
+      "value": "2024-04-01"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Expiry Date: 31/03/2026",
+      "value": "2026-04-30"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signature Date: 15/03/2024",
+      "value": "2024-04-15"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Total Contract Value: NZ$15,600.00",
+      "value": "15600.00"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Expiry Date: 38/03/2026",
+      "value": "2026-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

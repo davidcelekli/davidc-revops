@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Fenn Soupo",
+    "billing_email": "ap@bessworks.example",
+    "company_number": "CN-98344",
+    "name": "Bessworks GmbH",
+    "phone": "555-0115",
+    "po_number": "PO-8511",
+    "registered_address": "65 Example Road",
+    "tax_id": "EX-TAX-435269"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "49",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Bessworks GmbH",
+  "signatories": [
+    {
+      "email": "fenn.soupo@bessworks.example",
+      "name": "Fenn Soupo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nell.zostass@clausarium.example",
+      "name": "Nell Zostass",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Bessworks GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Automation for Bessworks GmbH"
+  }
+}

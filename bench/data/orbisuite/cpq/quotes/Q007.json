@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Inès Faeseith",
+    "billing_email": "ap@lassford.example",
+    "company_number": "CN-20374",
+    "name": "Lassford AG",
+    "phone": "555-0153",
+    "po_number": "PO-6450",
+    "registered_address": "70 Example Road",
+    "tax_id": "EX-TAX-500949"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "29",
+      "sku": "RBS-SUITE-USER"
+    }
+  ],
+  "name": "Order form: Lassford AG",
+  "signatories": [
+    {
+      "email": "ines.faeseith@lassford.example",
+      "name": "Inès Faeseith",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hana.weiwae@orbisuite.example",
+      "name": "Hana Weiwae",
+      "role": "provider",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Lassford AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Analytics for Lassford AG"
+  }
+}

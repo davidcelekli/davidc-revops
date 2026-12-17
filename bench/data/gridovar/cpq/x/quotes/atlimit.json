@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Kuvpres Co., Ltd.",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Kuvpres Co., Ltd.",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40284",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Gale Withthiand",
+  "billing_email": "ap@kuvpres.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Gridovar",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-GRID-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kuvpres Co., Ltd. only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Gridovar",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Gale Withthiand",
+   "email": "gale.withthiand@kuvpres.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ugo Gathdresk",
+   "email": "ugo.gathdresk@gridovar.example",
+   "title": "Project Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "GRD-PLANT-SERVI-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "GRD-ROUND-CLOCK-CONTR"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "157419200",
+   "sku": "GRD-BATTE-CONTA-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "GRD-SITE-ENGIN-STUDY"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "GRD-OPERA-CERTI"
+  }
+ ]
+}

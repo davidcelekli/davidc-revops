@@ -1,0 +1,48 @@
+{
+ "fallback": "queue:Inbound review queue",
+ "rules": [
+  {
+   "assign": "opportunity_owner",
+   "id": "R01",
+   "if": {
+    "open_opportunity": true
+   }
+  },
+  {
+   "assign": "csm",
+   "id": "R02",
+   "if": {
+    "customer": true,
+    "intent": "Expansion"
+   }
+  },
+  {
+   "assign": "account_owner",
+   "id": "R03",
+   "if": {
+    "owned_account": true
+   }
+  },
+  {
+   "assign": "team:SDR Americas",
+   "id": "R04",
+   "if": {
+    "region": "Americas"
+   }
+  },
+  {
+   "assign": "team:SDR APAC",
+   "id": "R05",
+   "if": {
+    "region": "APAC"
+   }
+  },
+  {
+   "assign": "team:SDR EMEA",
+   "id": "R06",
+   "if": {
+    "region": "EMEA"
+   }
+  }
+ ]
+}

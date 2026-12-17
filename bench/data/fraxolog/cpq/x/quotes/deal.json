@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Loushub Ltd",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Loushub Ltd",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40506",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Bryn Quaxnyr",
+  "billing_email": "ap@loushub.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Fraxolog",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-FRAX-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Loushub Ltd only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Fraxolog",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bryn Quaxnyr",
+   "email": "bryn.quaxnyr@loushub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Jyndgaess",
+   "email": "noor.jyndgaess@fraxolog.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "FRX-START-EDITI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "FRX-NIGHT-SHIFT-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "FRX-DISPA-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "FRX-CARRI-ONBOA"
+  }
+ ]
+}

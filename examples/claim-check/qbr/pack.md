@@ -1,6 +1,6 @@
 # Quarterly business review: 2026-Q4
 
-Data as of 2026-11-30. Every number in this pack comes from a source file and was recomputed by check_claims.py before the pack was written; the appendix says where each one comes from.
+Data as of 2026-11-30. Every number in this pack comes from a source file and was recomputed from it before the pack was written; the appendix says where each one comes from.
 
 ## Executive summary
 
@@ -17,7 +17,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 **Recommendations.**
 
 - Review every open deal outside Commit that closes in 2026-Q4 with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a quarter call that matches the stage-weighted $4.65M.
-- Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $6.81M pipeline gap.
+- Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $10.21M pipeline gap.
 - Enforce discount approvals in the quoting tool (RevOps lead, by 2027-01-31). Expected result: no won deal above its approval level.
 
 **Data gaps.**
@@ -38,8 +38,8 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 ## Bookings and pipeline
 
 - Won so far in 2026-Q4: $1.22M against a $2.97M target.
-- Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.
-- 2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.
+- Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 3.51x.
+- 2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $10.21M more pipeline is needed at your conversion.
 - Win rate on deals closed 2025-Q4 to 2026-Q3 (broad, by count): 20% (95% CI 18% to 23%, n=736).
 - 31 of 200 scored prospects are in the top tier.
 
@@ -84,7 +84,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 <!-- claim-check: stop -->
 ## Where each number comes from
 
-Every number above, where it came from, and the check's verdict. All 83 claims are TRUE. Detail: claim_check.md and claims.json. To check again: `python3 check_claims.py --doc pack.md --claims claims.json --data <folder the source paths start from>`.
+Every number above, where it came from, and the check's verdict. All 83 claims are TRUE. Detail: claim_check.md and claims.json.
 
 | ID | As shown | Source | Verdict |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Every number above, where it came from, and the check's verdict. All 83 claims a
 | under_approved | 32 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | TRUE |
 | forecast_stage_weighted | $4.65M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | TRUE |
 | forecast_stage_weighted_2 | $4.65M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | TRUE |
-| next_gap | $6.81M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | TRUE |
+| next_gap | $10.21M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | TRUE |
 | bookings_qtd_2 | $1.22M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | TRUE |
 | bookings_target_2 | $2.97M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | TRUE |
 | bookings_attainment_2 | 41% | ratio of [examples/pipeline-forecast/pipeline_summary.json: coverage.current.won (sum)] to [examples/pipeline-forecast/pipeline_summary.json: coverage.current.target (sum)]; x 100 | TRUE |
@@ -118,11 +118,11 @@ Every number above, where it came from, and the check's verdict. All 83 claims a
 | bookings_target_4 | $2.97M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | TRUE |
 | open_pipeline | $5.00M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.open_pipeline | TRUE |
 | coverage_to_go | 2.86x | examples/pipeline-forecast/pipeline_summary.json: coverage.current.to_go | TRUE |
-| coverage_needed | 2.47x | examples/pipeline-forecast/pipeline_summary.json: coverage.target_coverage | TRUE |
+| coverage_needed | 3.51x | examples/pipeline-forecast/pipeline_summary.json: coverage.target_coverage | TRUE |
 | next_open_pipeline_2 | $1.25M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | TRUE |
 | next_target_2 | $3.27M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | TRUE |
 | next_coverage_2 | 0.38x | examples/pipeline-forecast/pipeline_summary.json: coverage.next.total | TRUE |
-| next_gap_2 | $6.81M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | TRUE |
+| next_gap_2 | $10.21M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | TRUE |
 | win_rate | 20% | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_count; x 100 | TRUE |
 | win_rate_low | 18% | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_low; x 100 | TRUE |
 | win_rate_high | 23% | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_high; x 100 | TRUE |
@@ -171,3 +171,7 @@ Every number above, where it came from, and the check's verdict. All 83 claims a
 | audit_issue_types | 23 | examples/data-audit/audit_summary.json: issue_counts (count) | TRUE |
 | rebalance_segments | 2 | examples/territories/territories_summary.json: balance.before (count) where verdict = rebalance | TRUE |
 | territory_segments | 3 | examples/territories/territories_summary.json: balance.before (count) | TRUE |
+
+### For whoever rebuilds this pack
+
+To check it again: `python3 check_claims.py --doc pack.md --claims claims.json --data <folder the source paths start from>`. The situation, recommendations and asks come from commentary.json.

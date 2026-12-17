@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Veirkmere AG",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Veirkmere AG",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40284",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Nell Theisslyl",
+  "billing_email": "ap@veirkmere.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Veirkmere AG only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Nell Theisslyl",
+   "email": "nell.theisslyl@veirkmere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "TVL-CLINI-CARE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "TVL-EXPRE-REPLA"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "2312",
+   "sku": "TVL-FITTE-HEARI-DEVIC"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "TVL-CLINI-SET-UP"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "TVL-FITTI-COURS"
+  }
+ ]
+}

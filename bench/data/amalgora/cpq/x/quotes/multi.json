@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Pigate AG",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 24,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Pigate AG",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40210",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Otto Jabia",
+  "billing_email": "ap@pigate.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pigate AG only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Otto Jabia",
+   "email": "otto.jabia@pigate.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+     "quantity": "224",
+     "sku": "MLG-OFFIC-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "MLG-EXTEN-HOURS-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "MLG-DATA-CONVE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+     "quantity": "224",
+     "sku": "MLG-OFFIC-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "MLG-EXTEN-HOURS-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "upfront",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

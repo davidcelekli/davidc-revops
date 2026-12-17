@@ -33,7 +33,7 @@
   "catch_all_flag": 0.2,
   "outcome_flag": 0.25,
   "concentration_flag": 0.7,
-  "detail_required_above": 25000,
+  "detail_required_above": null,
   "detail_missing_flag": 0.2,
   "stage_fit": {
     "Price": "Proposal",
@@ -76,6 +76,11 @@
   "battlecard_recent_quarters": 2,
   "battlecard_drop_points": 0.1,
   "battlecard_min_deals": 5,
+  "enablement_people": [],
+  "tenure_bands_months": [
+    3,
+    12
+  ],
   "interview_min": 25,
   "truth_rate_flag": 0.5,
   "truth_min_n": 10

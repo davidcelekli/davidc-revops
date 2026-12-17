@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOXU-Q004",
+      "quote_sha256": "d8380042356d726ede46c8c529483b06db69c51350d34198d1b716429921663a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wilf Ziartri",
+          "email": "wilf.ziartri@braediax.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ada Stuvfia",
+          "email": "ada.stuvfia@voxumi.example"
+        }
+      ],
+      "document_sha256": "21fe5a29c2bf4e2c742ced2c6f0a2b1bd0b0172f0ef99d9288af19fdda00ecd3",
+      "manifest_sha256": "be159c7eb54f7d2ee95787d6598f559af62eecd267d9abd47740dd8c2a4341bf",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "15301b7f29b556960ff11fae2a900f24cf4d76632fac34a604ce779248a98649"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wilf Ziartri",
+      "email": "wilf.ziartri@braediax.example",
+      "signature_text": "Wilf Ziartri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "21fe5a29c2bf4e2c742ced2c6f0a2b1bd0b0172f0ef99d9288af19fdda00ecd3",
+      "manifest_sha256": "be159c7eb54f7d2ee95787d6598f559af62eecd267d9abd47740dd8c2a4341bf",
+      "prev_hash": "15301b7f29b556960ff11fae2a900f24cf4d76632fac34a604ce779248a98649",
+      "hash": "367edc81896105c80bb6f071b7411b5d7c87d45b1fa7332580d01a200e2367fb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ada Stuvfia",
+      "email": "ada.stuvfia@voxumi.example",
+      "signature_text": "Ada Stuvfia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21fe5a29c2bf4e2c742ced2c6f0a2b1bd0b0172f0ef99d9288af19fdda00ecd3",
+      "manifest_sha256": "be159c7eb54f7d2ee95787d6598f559af62eecd267d9abd47740dd8c2a4341bf",
+      "prev_hash": "367edc81896105c80bb6f071b7411b5d7c87d45b1fa7332580d01a200e2367fb",
+      "hash": "8db4b11b5b77920ee9aa39867c56ba784648abdddfdaa82050cfcfea742968b7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21fe5a29c2bf4e2c742ced2c6f0a2b1bd0b0172f0ef99d9288af19fdda00ecd3",
+      "manifest_sha256": "be159c7eb54f7d2ee95787d6598f559af62eecd267d9abd47740dd8c2a4341bf",
+      "prev_hash": "8db4b11b5b77920ee9aa39867c56ba784648abdddfdaa82050cfcfea742968b7",
+      "hash": "6d8e59fd592568339e5871f1bbc0532d484c1d42203af4f40c5efda585a359da"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a06b76d7916cda11d4dbd9d380c92f4331644e2ec497d682ac3dbe569d519264",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21fe5a29c2bf4e2c742ced2c6f0a2b1bd0b0172f0ef99d9288af19fdda00ecd3",
+      "manifest_sha256": "be159c7eb54f7d2ee95787d6598f559af62eecd267d9abd47740dd8c2a4341bf",
+      "prev_hash": "6d8e59fd592568339e5871f1bbc0532d484c1d42203af4f40c5efda585a359da",
+      "hash": "6ecc5e004082615066d93cfe879b11d95e164103586f5ea39a71ae3b06a67a2c"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "data",
+ "segment": "enterprise",
+ "signals": {
+  "ports_queried": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 25
+  },
+  "stale_feed_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "best"
+}

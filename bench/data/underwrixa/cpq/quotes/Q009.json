@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Faro Surei",
+    "billing_email": "ap@cianline.example",
+    "company_number": "CN-93429",
+    "name": "Cianline",
+    "phone": "555-0144",
+    "po_number": "PO-2395",
+    "registered_address": "39 Example Road",
+    "tax_id": "EX-TAX-343720"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "52",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Cianline",
+  "signatories": [
+    {
+      "email": "faro.surei@cianline.example",
+      "name": "Faro Surei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.breinriss@underwrixa.example",
+      "name": "Nyla Breinriss",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Cianline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Automation for Cianline"
+  }
+}

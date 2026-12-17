@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CLAU-Q007",
+      "quote_sha256": "33b5272da16adb223a2e38254ce6242cfbdd69306cafceaf1f4bdfdb3b933617",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Touzy",
+          "email": "fia.touzy@muthbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Preifox",
+          "email": "cora.preifox@clausarium.example"
+        }
+      ],
+      "document_sha256": "7a84d87c0b5c00c5c73bfa20bef036ab045851c111129b4f8c7af4dbb0cbfba0",
+      "manifest_sha256": "7e226840fb33bfeff93e56af08be75a97a638ee5a8e10846f236a0bc7418d7bf",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "cf739c7036335248b41ce2de56cd5a9c899a0b8c0c2972518a8633a8076898ce"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Touzy",
+      "email": "fia.touzy@muthbase.example",
+      "signature_text": "Fia Touzy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7a84d87c0b5c00c5c73bfa20bef036ab045851c111129b4f8c7af4dbb0cbfba0",
+      "manifest_sha256": "7e226840fb33bfeff93e56af08be75a97a638ee5a8e10846f236a0bc7418d7bf",
+      "prev_hash": "cf739c7036335248b41ce2de56cd5a9c899a0b8c0c2972518a8633a8076898ce",
+      "hash": "4c791dd948aefb9eaac12c36c16fced9225c74a7c346f09320006501761f0f61"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Preifox",
+      "email": "cora.preifox@clausarium.example",
+      "signature_text": "Cora Preifox",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7a84d87c0b5c00c5c73bfa20bef036ab045851c111129b4f8c7af4dbb0cbfba0",
+      "manifest_sha256": "7e226840fb33bfeff93e56af08be75a97a638ee5a8e10846f236a0bc7418d7bf",
+      "prev_hash": "4c791dd948aefb9eaac12c36c16fced9225c74a7c346f09320006501761f0f61",
+      "hash": "824043818acc5885ad309b9a2be60ce274ace186caf96252f30eecae39512528"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7a84d87c0b5c00c5c73bfa20bef036ab045851c111129b4f8c7af4dbb0cbfba0",
+      "manifest_sha256": "7e226840fb33bfeff93e56af08be75a97a638ee5a8e10846f236a0bc7418d7bf",
+      "prev_hash": "824043818acc5885ad309b9a2be60ce274ace186caf96252f30eecae39512528",
+      "hash": "2071a79a619f377c66a6175212f174223d03939eedc11982ca4241bf94d47850"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e4f907094bf32aed0fc3d8b42cbc8bd22ec6fb7a5f13e9a3cd891cc414b3820f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7a84d87c0b5c00c5c73bfa20bef036ab045851c111129b4f8c7af4dbb0cbfba0",
+      "manifest_sha256": "7e226840fb33bfeff93e56af08be75a97a638ee5a8e10846f236a0bc7418d7bf",
+      "prev_hash": "2071a79a619f377c66a6175212f174223d03939eedc11982ca4241bf94d47850",
+      "hash": "acb4d898b9a414ad74e658dccba42768cd7ca009a174c6dc2fb1fa970214959c"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HAUL-Q008",
+      "quote_sha256": "20b752075443f33c1f1018dd9a14733454ea9d22be2fc703776118d4a5560cd7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Vaepriand",
+          "email": "rhea.vaepriand@toultgrun.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Hejouv",
+          "email": "edda.hejouv@haulbrix.example"
+        }
+      ],
+      "document_sha256": "e06302b6b777fa062dabcdb3551a54432ef8b2428adf426aec6d84c5c911bc2c",
+      "manifest_sha256": "3d00e5f007e761cad45c58673ecdb7005bf7a2613fe4a70d54dec96bde0ade04",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8fda3ffd56ac5c72a96ee196e69de4761e7fd3c2f7406983707f8114548e60f7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Vaepriand",
+      "email": "rhea.vaepriand@toultgrun.example",
+      "signature_text": "Rhea Vaepriand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e06302b6b777fa062dabcdb3551a54432ef8b2428adf426aec6d84c5c911bc2c",
+      "manifest_sha256": "3d00e5f007e761cad45c58673ecdb7005bf7a2613fe4a70d54dec96bde0ade04",
+      "prev_hash": "8fda3ffd56ac5c72a96ee196e69de4761e7fd3c2f7406983707f8114548e60f7",
+      "hash": "86e3abae426ebbf74603b056246067d6ce85166eb9458307e47e4b1d2ebc5948"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Hejouv",
+      "email": "edda.hejouv@haulbrix.example",
+      "signature_text": "Edda Hejouv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e06302b6b777fa062dabcdb3551a54432ef8b2428adf426aec6d84c5c911bc2c",
+      "manifest_sha256": "3d00e5f007e761cad45c58673ecdb7005bf7a2613fe4a70d54dec96bde0ade04",
+      "prev_hash": "86e3abae426ebbf74603b056246067d6ce85166eb9458307e47e4b1d2ebc5948",
+      "hash": "1d0b8d527663089efb3c122f8b0fc3877556df93fabac2ec035c6a69539a2f6c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e06302b6b777fa062dabcdb3551a54432ef8b2428adf426aec6d84c5c911bc2c",
+      "manifest_sha256": "3d00e5f007e761cad45c58673ecdb7005bf7a2613fe4a70d54dec96bde0ade04",
+      "prev_hash": "1d0b8d527663089efb3c122f8b0fc3877556df93fabac2ec035c6a69539a2f6c",
+      "hash": "c0e04072550d638b355e9cd1bd82ad4ca8875d5093b83a959a8e98222ca21b0b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d5e274acaa1841f4b5e565ab4b168339330cfc8f733f3a69de15415ed72141c0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e06302b6b777fa062dabcdb3551a54432ef8b2428adf426aec6d84c5c911bc2c",
+      "manifest_sha256": "3d00e5f007e761cad45c58673ecdb7005bf7a2613fe4a70d54dec96bde0ade04",
+      "prev_hash": "c0e04072550d638b355e9cd1bd82ad4ca8875d5093b83a959a8e98222ca21b0b",
+      "hash": "f923e4129eb170a0384a80608bbf781374cfcc946d3ab9eb54aaaa1d4d379c2f"
+    }
+  ]
+}

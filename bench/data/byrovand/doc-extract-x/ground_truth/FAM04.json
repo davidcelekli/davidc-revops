@@ -1,0 +1,352 @@
+{
+  "account": "Guthbrae",
+  "account_id": "A00013",
+  "arr": [
+    {
+      "arr": 4017600,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 4140360,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "annuals": [
+        4017600
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2024-10-26",
+      "discount": 10,
+      "distractors": [],
+      "end": "2026-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 45,
+      "number": "OF-2024-0415",
+      "one_time": 401800,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 4017600,
+          "end": "2026-10-31",
+          "fee": 8035200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 8640,
+          "qty": 465,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 7655578,
+      "recurring": 7030800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Gil Rultnund",
+        "Amos Kornvei"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 321450,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-07-15"
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 7432600,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        4140360
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2026-10-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/renewal.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 60,
+      "number": "OF-2026-0425",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 4140360,
+          "end": "2027-10-31",
+          "fee": 4140360,
+          "label": "Year 1",
+          "months": 12,
+          "price": 8904,
+          "qty": 465,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 4140360,
+      "recurring": 4140360,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Gil Rultnund",
+        "Kit Traezor"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 331250,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 6210550
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2026-11-01",
+      "start_event": null,
+      "tcv": 4140360,
+      "tcv_stated": "plain",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-09-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2026-11-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 3013200,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-10-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 4017600,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-10-31",
+        "start": "2025-11-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 4140360,
+        "date": "2026-11-01",
+        "due": "2026-12-31",
+        "end": "2027-10-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Femere",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 11",
+    "Assignment": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 4",
+    "Counterparts": "Section 5",
+    "Earlier Agreements": "Section 4",
+    "Events Beyond Control": "Section 7",
+    "Fees": "Section 1",
+    "Indemnification": "Section 8",
+    "Invalidity of Provisions": "Section 12",
+    "Order of Precedence": "Section 8",
+    "Prevention of Bribery": "Section 2",
+    "Proprietary Rights": "Section 9",
+    "Service of Notices": "Section 10",
+    "Special Terms": "Section 5",
+    "Support": "Section 13",
+    "Survival": "Section 14",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 4017600,
+      "doc": "order1",
+      "end": "2026-10-31",
+      "line": "Framework retainer",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 4140360,
+      "doc": "renewal",
+      "end": "2027-10-31",
+      "line": "Framework retainer",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "renew"
+}

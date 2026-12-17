@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quondpoint plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rook Gaela",
+      "email": "rook.gaela@quondpoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Melhym",
+      "email": "faro.melhym@scaffoldine.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "a65c9003e84718f2c22b72f85451572cda6216c4a771a2c1e46bca7f1e6693ed",
+    "document.html": "edb965fecd9b97a6fc38e9af9af96f307b45e6f3135ee3ebb468471395c493ea",
+    "document.pdf": "de782123d1dd888e880da58e07c48add164236dda31da44057d12770fb40fec5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f4b9d446446e9779ccd5956d3e9cd6afbcc1519e1a97309569e6232f79e0d5ee",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,5 @@
+object,field,label,type,required,created_date,fill_rate,owner,source_system,definition
+opportunity,amount,Amount,text,false,2025-10-26,0.9,RevOps,CRM,"First-year value before tax, in the deal's currency."
+opportunity,competitor,Competitor,text,false,2025-10-26,0.9,RevOps,CRM,
+opportunity,legacy_score,Fit score,text,false,2025-10-26,0.9,RevOps,CRM,TBD
+opportunity,partner_tier,Partner tier,text,false,2025-10-26,0.9,RevOps,CRM,The partner's level in the programme on the day the deal was made.

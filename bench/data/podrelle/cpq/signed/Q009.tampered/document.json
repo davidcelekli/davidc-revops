@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fiastoul plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Ceme",
+      "email": "ivo.ceme@fiastoul.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Niavjuss",
+      "email": "sable.niavjuss@podrelle.example",
+      "title": "Studio Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "f7919e14d8eda483d0b46b8bf5beee3d8ce64a35335764fe06e708900c31a0d1",
+    "document.html": "1b2e444ae21e9e6b1c198c15e8dafaef0b593ebd9937ad16d6aa253b233110dc",
+    "document.pdf": "3799614d86ddfce6864032693d6b1e6f4b1b0c47734c47ba4396d742d36f0562"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ae1e153e3eb3e9e6e23c72934841189a2a4771408e0313c5fe0ed7b1c446489b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

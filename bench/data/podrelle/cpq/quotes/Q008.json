@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Dace Gernthil",
+    "billing_email": "ap@vathpoint.example",
+    "company_number": "CN-59360",
+    "name": "Vathpoint",
+    "phone": "555-0143",
+    "po_number": "PO-1867",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-416548"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PDR-PLANN-SUBSC"
+    },
+    {
+      "quantity": "5",
+      "sku": "PDR-MANAG-SHOW"
+    }
+  ],
+  "name": "Order form: Vathpoint",
+  "signatories": [
+    {
+      "email": "dace.gernthil@vathpoint.example",
+      "name": "Dace Gernthil",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.mudeix@podrelle.example",
+      "name": "Amos Mudeix",
+      "role": "provider",
+      "title": "Brand Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Vathpoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PODR-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Podrelle Inc.",
+    "seller_name": "Podrelle",
+    "use_case": "Compliance for Vathpoint"
+  }
+}

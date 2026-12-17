@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TOKE-Q003",
+      "quote_sha256": "e2e7d60289926b7d398e251955a7dd13cd073fb40ea3570d8fc4537d83a83f4f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Liv Teitourn",
+          "email": "liv.teitourn@quanqua.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Orin Thoukir",
+          "email": "orin.thoukir@tokenwharf.example"
+        }
+      ],
+      "document_sha256": "715610ad2812a6826783b90de5993e48b46d3c97e2548abffc0abfeac2fd648e",
+      "manifest_sha256": "30ff94a7f9df17a98cff8345fd938b12afb49eb707cfa7e3939e26da0eb70d7a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "419e98d30076c7482ea98e53a0c1601f32af324a7201615d2c5e4412faea1588"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Liv Teitourn",
+      "email": "liv.teitourn@quanqua.example",
+      "signature_text": "Liv Teitourn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "715610ad2812a6826783b90de5993e48b46d3c97e2548abffc0abfeac2fd648e",
+      "manifest_sha256": "30ff94a7f9df17a98cff8345fd938b12afb49eb707cfa7e3939e26da0eb70d7a",
+      "prev_hash": "419e98d30076c7482ea98e53a0c1601f32af324a7201615d2c5e4412faea1588",
+      "hash": "585e4b94c8c387ecae19f2563e253bff3bc1c5d32ea548cc6c7b0e076526021a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Orin Thoukir",
+      "email": "orin.thoukir@tokenwharf.example",
+      "signature_text": "Orin Thoukir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "715610ad2812a6826783b90de5993e48b46d3c97e2548abffc0abfeac2fd648e",
+      "manifest_sha256": "30ff94a7f9df17a98cff8345fd938b12afb49eb707cfa7e3939e26da0eb70d7a",
+      "prev_hash": "585e4b94c8c387ecae19f2563e253bff3bc1c5d32ea548cc6c7b0e076526021a",
+      "hash": "9a59f0bf2bdc2f399fab7cd8ebabe4e22e764e8e69b82148a6a9fb353717cd5d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "715610ad2812a6826783b90de5993e48b46d3c97e2548abffc0abfeac2fd648e",
+      "manifest_sha256": "30ff94a7f9df17a98cff8345fd938b12afb49eb707cfa7e3939e26da0eb70d7a",
+      "prev_hash": "9a59f0bf2bdc2f399fab7cd8ebabe4e22e764e8e69b82148a6a9fb353717cd5d",
+      "hash": "8cb0836d6f9f1c2fb2a3f450608a75d412bf3403e1290a08441f8abaee6bb2f4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a553bebda2c2bb8f4ec620b69adc21b8577203e03b43786b256d892308e26e9d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "715610ad2812a6826783b90de5993e48b46d3c97e2548abffc0abfeac2fd648e",
+      "manifest_sha256": "30ff94a7f9df17a98cff8345fd938b12afb49eb707cfa7e3939e26da0eb70d7a",
+      "prev_hash": "8cb0836d6f9f1c2fb2a3f450608a75d412bf3403e1290a08441f8abaee6bb2f4",
+      "hash": "444fde89023cadd1869214bc76fa7dca293b00c8a45184b171b383c488eb33a7"
+    }
+  ]
+}

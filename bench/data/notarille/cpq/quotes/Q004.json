@@ -1,0 +1,55 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "25 Example Road",
+    "billing_contact": "Wyn Preisdi",
+    "billing_email": "ap@wocraft.example",
+    "company_number": "CN-10201",
+    "name": "Wocraft",
+    "phone": "555-0149",
+    "po_number": "PO-5731",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-143662"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "26",
+      "sku": "NTR-SIGNA-PLAN"
+    }
+  ],
+  "name": "Order form: Wocraft",
+  "signatories": [
+    {
+      "email": "wyn.preisdi@wocraft.example",
+      "name": "Wyn Preisdi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.jeiltnu@notarille.example",
+      "name": "Perrin Jeiltnu",
+      "role": "provider",
+      "title": "Customer Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Wocraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NOTA-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Notarille Ltd",
+    "seller_name": "Notarille",
+    "use_case": "Reporting for Wocraft"
+  }
+}

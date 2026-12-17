@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Claimed, recomputed and difference values match the JSON, and the subtractions check (23.22M less 18,576,348.74 is 4,643,651.26).",
+   "quote": "| seg_midmarket | FALSE | 23.22M | 18,576,348.74 | +4,643,651.26 |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The Recomputed and Difference columns carry no currency, and rows such as q_2026q4 and seg_midmarket have none anywhere: 84,507,327.16 is shown with no sign or code.",
+   "quote": "| q_2026q4 | TRUE | 84.51M | 84,507,327.16 | +2,672.84 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Claimed, Recomputed and Difference hold what they say.",
+   "quote": "| seg_midmarket | FALSE | 23.22M | 18,576,348.74 | +4,643,651.26 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "correct the document to that, or name the source that gives 23.22M"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Each verdict follows from its own difference, and the verdict counts match the table.",
+   "quote": "| q_2026q4 | TRUE | 84.51M | 84,507,327.16 | +2,672.84 |"
+  }
+ ]
+}

@@ -11,6 +11,7 @@ import unittest
 BENCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BENCH, "gen"))
 
+import content as CT  # noqa: E402
 import plan_plants  # noqa: E402
 import plants as PL  # noqa: E402
 import validate as V  # noqa: E402
@@ -91,6 +92,90 @@ class TestPlans(unittest.TestCase):
         for i, co in enumerate(roster["companies"]):
             for e in plan_plants.plan_for(i, co)["plants"]:
                 self.assertIn(e["finding_type"], PL.PLANTERS)
+
+
+class TestCohort3(unittest.TestCase):
+    """What the third cohort adds to the generator stays off for the first 50."""
+
+    def ctx(self, slug):
+        return W.Ctx(next(c for c in load("roster.json")["companies"] if c["slug"] == slug), load("archetypes.json"),
+                     "seed")
+
+    def test_first_50_keep_their_currency_and_time_zone_maps(self):
+        old = self.ctx("corbelite")     # sells in JPY and KRW
+        self.assertIs(old.country_cur, W.COUNTRY_CUR)
+        self.assertIs(old.tz, W.TZ)
+        self.assertEqual((old.country_cur["DK"], old.country_cur["IN"], old.unit_scale), ("EUR", "USD", 1))
+        self.assertEqual(old.cents(1234.567, "JPY"), 1234.57)
+
+    def test_cohort_3_currencies(self):
+        new = self.ctx("tradozzle")
+        self.assertEqual(new.cents(1234.567, "JPY"), 1235.0)
+        self.assertEqual(new.unit_scale, 150)
+        self.assertAlmostEqual(self.ctx("pixelorne").fx["INR"], 0.0119)   # two decimals would make it 0.01
+        for cur in {x for c in load("roster.json")["companies"] for x in c["currencies"]}:
+            self.assertIn(cur, W.FX_USD)
+            self.assertTrue(CT.SYMBOL[cur].isascii() or cur in ("EUR", "GBP", "JPY", "KRW"), cur)
+
+    def test_one_rep_company_has_one_seller(self):
+        w = build("quillfen").w
+        self.assertEqual(sum(1 for e in w["employees"] if e["role"] == "ae" and not e["departure_date"]), 1)
+
+    def test_small_price_book_has_no_free_lines(self):
+        for slug in ("notarille", "pixelorne"):
+            c = self.ctx(slug)
+            W.build_catalogue(c)
+            self.assertTrue(all(p["list_price"] >= 1 for p in c.w["products"]), slug)
+
+    def test_org_chart_has_the_layers_the_roster_states(self):
+        for slug in ("tenderlox", "grantolio", "quillfen"):
+            entry = next(c for c in load("roster.json")["companies"] if c["slug"] == slug)
+            emps = {e["id"]: e for e in build(slug).w["employees"]}
+            rep, depth = next(e for e in emps.values() if e["role"] == "ae" and not e["departure_date"]), 1
+            while rep["manager_id"]:
+                rep, depth = emps[rep["manager_id"]], depth + 1
+                self.assertLess(depth, 10)
+            self.assertEqual(rep["title"], entry["org_chart"]["chain"][0])
+            self.assertEqual(depth, entry["org_chart"]["management_layers"], slug)
+
+    def test_maturity_changes_the_mess_and_not_the_plants(self):
+        roster, arch = load("roster.json"), load("archetypes.json")
+        entry = next(c for c in roster["companies"] if c["slug"] == "tenderlox")
+        got = {}
+        for level in (1, 5):
+            w = W.build_world(dict(entry, revops_maturity=level), arch, roster["master_seed"], roster).w
+            busy = {r for p in w["plants"] for r in p["record_ids"]}
+            lost = [o for o in w["opportunities"] if o["status"] == "lost" and o["id"] not in busy]
+            got[level] = (sum(not o["loss_reason"] for o in lost), sum(not f["definition"] for f in w["crm_fields"]),
+                          len(w["forecast_calls"]), len({(x["owner_id"], x["period"]) for x in w["forecast_calls"]}))
+        self.assertGreater(got[1][0], got[5][0])
+        self.assertEqual(got[5][0], 0)
+        self.assertGreater(got[1][1], got[5][1])
+        self.assertLess(got[1][2], got[5][2])
+        self.assertEqual(got[1][3], got[5][3])      # every rep keeps a call in every quarter
+
+    def test_yen_quote_total_has_no_hundredths(self):
+        import plants as PL
+        for home, cohort3, want in (("JPY", True, 900), ("USD", True, 90000), ("JPY", False, 90000)):
+            c = type("C", (), {"cohort3": cohort3, "home": home, "w": {"products": [{"sku": "A", "list_price": 100.0}]}})
+            self.assertEqual(PL.tcv_minor(c, [{"sku": "A", "quantity": "10", "discount_percent": "10"}]), want)
+
+    def test_untidy_records_leave_the_key_alone(self):
+        import cohort3 as C3
+        import keys
+        roster, arch = load("roster.json"), load("archetypes.json")
+        entry = next(c for c in roster["companies"] if c["slug"] == "voxumi")
+        untidy, got = C3.habits_after_plants, []
+        try:
+            for habits in (untidy, lambda c: None):
+                C3.habits_after_plants = habits
+                checks = keys.build_key(W.build_world(entry, arch, roster["master_seed"], roster).w)["checks"]
+                # win-rate counts are read from the finished world, so blank loss reasons move them
+                got.append({c["id"]: (c["locate"], c["expect"]) for c in checks
+                            if c["finding_type"] != "pipeline_totals"})
+        finally:
+            C3.habits_after_plants = untidy
+        self.assertEqual(*got)
 
 
 class TestWorld(unittest.TestCase):

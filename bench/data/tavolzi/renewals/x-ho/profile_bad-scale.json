@@ -1,0 +1,17 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "kitchen_screen",
+  "delivery_orders"
+ ],
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "site_visits": {
+   "scale": "stars"
+  }
+ },
+ "weights": "start"
+}

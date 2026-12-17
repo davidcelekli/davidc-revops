@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "3 Example Road",
+    "billing_contact": "Téo Rarnfae",
+    "billing_email": "ap@pyloft.example",
+    "company_number": "CN-20098",
+    "name": "Pyloft",
+    "phone": "555-0110",
+    "po_number": "PO-3094",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-940478"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "5",
+      "sku": "RBS-SUITE-USER"
+    }
+  ],
+  "name": "Order form: Pyloft",
+  "signatories": [
+    {
+      "email": "teo.rarnfae@pyloft.example",
+      "name": "Téo Rarnfae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.lornre@orbisuite.example",
+      "name": "Rhea Lornre",
+      "role": "provider",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Pyloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Compliance for Pyloft"
+  }
+}

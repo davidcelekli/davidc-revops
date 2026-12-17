@@ -72,7 +72,7 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 
 Scope: deals closed 2025-10-01 to 2026-09-30, with stage history (open deals are left out).
 
-Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the next stage. Same definition as revops-pipeline-health-forecast's stage conversion. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
+Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the next stage. The pipeline report counts stage conversion the same way. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
 
 | Group | Stage | Reached | Advanced | Conversion | Verdict |
 |---|---|---|---|---|---|
@@ -113,7 +113,7 @@ Closed deals with stage history. Reached = entered the stage or any later one; a
 
 Scope: deals closed 2025-10-01 to 2026-09-30; the early window keeps only those still open on day 30.
 
-Equal early window: the first 30 days of each closed deal that was still open on day 30 (839 deals; 460 closed sooner and are left out). Activity after the close date is never counted. Only this window can give a finding: over the full deal life, deals that stay open longer collect more of everything, so full-life and per-week numbers are shown for contrast only. Association, not cause. Bands with n under 30 are not judged.
+Equal early window: the first 30 days of each closed deal that was still open on day 30 (839 deals; 460 closed sooner and are left out). Activity after the close date is never counted. Only this window can give a finding: over the full deal life, deals that stay open longer collect more of everything, so full-life and per-week numbers are shown for contrast only. Association, not cause. Bands with n under 30 are not judged. Contacts engaged: attended a meeting or replied (inbound); a contact we only emailed or called is touched, not engaged.
 
 | Variable | Basis | Band | Win rate | Verdict |
 |---|---|---|---|---|
@@ -168,10 +168,10 @@ Timing, closed deals (medians, won / lost): longest silence 13 / 9 days; days be
 
 ## Decision-makers and single-threaded deals
 
-Scope: open deals at a late stage at the as-of date; the decision-maker rate over deals in scope that reached stage 2. Engaged = any logged activity with the contact, so it can run high.
+Scope: open deals at a late stage at the as-of date; the decision-maker rate over deals in scope that reached stage 2. Engaged: attended a meeting or replied (inbound); a contact we only emailed or called is touched, not engaged.
 
-- 36 of 59 open late-stage deals are single-threaded (one engaged contact or fewer, or no engaged decision-maker): OPP-0102, OPP-0245, OPP-0254, OPP-0295, OPP-0327, OPP-0359, OPP-0383, OPP-0432, OPP-0503, OPP-0528 and more (see the deal engagement file). Ask who signs and when the rep last spoke to them.
-- A decision-maker was engaged by the end of stage 2 on 36% of 999 deals that reached it. Closed deals won 41% (36%-46%, n=326) with one and 33% (29%-36%, n=606) without. Association, not cause.
+- 38 of 59 open late-stage deals are single-threaded (one engaged contact or fewer, or no engaged decision-maker): OPP-0102, OPP-0245, OPP-0254, OPP-0295, OPP-0327, OPP-0359, OPP-0383, OPP-0432, OPP-0503, OPP-0528 and more (see the deal engagement file). Ask who signs and when they last met us or replied.
+- A decision-maker was engaged by the end of stage 2 on 35% of 999 deals that reached it. Closed deals won 41% (36%-46%, n=326) with one and 33% (29%-36%, n=606) without. Association, not cause.
 
 ## Won vs lost paths, same early window
 
@@ -192,7 +192,7 @@ Read skips with care (Qualified -> Proposal): a deal that skips a stage needs to
 
 Scope: deals open on 2026-12-01; the benchmarks come from won deals among deals closed 2025-10-01 to 2026-09-30.
 
-An open deal is stalled when its days in the current stage pass the won-deal P75 for that stage and deal type (stage alone when the type has fewer than 10 won visits), or when it has had no communication for longer than 17 days (P75 of won deals' longest silence). Age alone is not a stall. 7 of 73 open deals flagged; list in `stalled_open_deals.csv`.
+An open deal is stalled when its days in the current stage pass the won-deal P75 for that stage and deal type (stage alone when the type has fewer than 10 won visits), or when it has had no communication for longer than 17 days (P75 of won deals' longest silence). Age alone is not a stall. 7 of 73 open deals flagged; they are in `stalled_open_deals.csv`.
 
 | Deal | Type | Stage | Days in stage | Days quiet | Why |
 |---|---|---|---|---|---|
@@ -229,7 +229,7 @@ Each deal measured on its own, from its opening to its close, so a lost first de
 
 Scope: every deal up to the as-of date (2026-12-01), whenever it closed, and every touch up to then. The milestone counts here are not limited to the closed window the other sections use.
 
-Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 559 first reply, 967 deal opened, 190 closed won, 707 closed lost, 132 expansion, 61 renewal. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in `timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in order, each with its own days from opening to close. The drawing marks each deal's span on its Deals lane.
+Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 12 first reply, 967 deal opened, 190 closed won, 707 closed lost, 132 expansion, 61 renewal. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in `timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in order, each with its own days from opening to close. The drawing marks each deal's span on its Deals lane.
 
 Drawn (the richest journeys, unless accounts were named for this run):
 

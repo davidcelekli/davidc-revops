@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Traskloft A/S",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 18,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Traskloft A/S",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40247",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Rook Rethcoun",
+  "billing_email": "ap@traskloft.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Traskloft A/S only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rook Rethcoun",
+   "email": "rook.rethcoun@traskloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "44",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "32",
+     "starts_on": "2027-05-01",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "2",
+     "sku": "TVL-FITTI-COURS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "76",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+   ]
+  }
+ ]
+}

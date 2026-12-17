@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Riasspou LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Zowe",
+      "email": "fia.zowe@riasspou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Milo Shicae",
+      "email": "milo.shicae@medrovik.example",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "files": {
+    "document.md": "2afcf9f2baefcbb7d669de0b11b916f397b54c888147c1de5dc39bd29d1d4b1a",
+    "document.html": "3eab4836db726984078c0c789d903cbcb9d36c17964c1714e238186ce6001fbb",
+    "document.pdf": "fd24e958a39a191a3b05042e4153fb52257c7783cb3a78f380747522f17464ab"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ac8ea849412bbb006693ad285d1c76fb7e0c92149d8c454bb3c3664b3c46bebd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

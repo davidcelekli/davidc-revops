@@ -1,0 +1,74 @@
+{
+  "account_id": "A00043",
+  "contract_id": "K000167",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 4873.4
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Cirvale"
+    },
+    "discount": {
+      "page": 1,
+      "value": 3.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-10-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 5065.9
+    },
+    "net_price": {
+      "page": 1,
+      "value": 4873.4
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-11-07"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-11-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 4873.4
+    }
+  },
+  "file": "documents/DOC003.txt",
+  "format": "txt",
+  "hazard": "none",
+  "instruction_like_lines": 1,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Cirvale"
+}

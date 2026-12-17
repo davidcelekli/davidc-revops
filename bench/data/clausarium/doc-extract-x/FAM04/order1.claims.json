@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: 17 February 2025",
+      "value": "2025-02-17"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 28 February 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 2,
+      "quote": "Usage above plan is billed at EUR 1.75 / seat.",
+      "value": "1.75"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: 1 March 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: 17 February 2025",
+      "value": "2025-03-17"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: 28 February 2027",
+      "value": "2027-03-28"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Stoskvult Pty Ltd",
+      "value": "Stoskvult Pty Ltd"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: 24 February 2025",
+      "value": "2025-02-17"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 2,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

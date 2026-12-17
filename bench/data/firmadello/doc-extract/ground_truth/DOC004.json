@@ -1,0 +1,71 @@
+{
+  "account_id": "A00230",
+  "contract_id": "K000280",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 5352.48
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Symstack BV"
+    },
+    "discount": {
+      "page": 1,
+      "value": 24.4
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-12-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 7080.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 5352.48
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-11-26"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-01-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 10704.96
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Symstack BV"
+}

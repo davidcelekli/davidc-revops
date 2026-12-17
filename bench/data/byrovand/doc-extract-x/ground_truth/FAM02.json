@@ -1,0 +1,558 @@
+{
+  "account": "Jyrkloft plc",
+  "account_id": "A00030",
+  "arr": [
+    {
+      "arr": 1440000,
+      "date": "2023-09-01"
+    },
+    {
+      "arr": 1632000,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 2244000,
+      "date": "2025-09-01"
+    },
+    {
+      "arr": 3264000,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "annuals": [
+        1440000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-08-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-08-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 96000,
+      "net_days": 60,
+      "number": "OF-2023-0215",
+      "one_time": 216000,
+      "one_time_name": "Installation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 1440000,
+          "end": "2026-08-31",
+          "fee": 4320000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 96000,
+          "qty": 15,
+          "start": "2023-09-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 4672080,
+      "recurring": 4320000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Noor Meilex",
+        "Calla Trerklouth"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 72050,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        }
+      ],
+      "start": "2023-09-01",
+      "start_event": null,
+      "tcv": 4536000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        1632000,
+        2244000,
+        3264000
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-06",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 45,
+      "number": "OF-2025-0225",
+      "one_time": 244800,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 1632000,
+          "end": "2025-08-31",
+          "fee": 816000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 40800,
+          "qty": 40,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 2244000,
+          "end": "2026-02-28",
+          "fee": 1122000,
+          "label": "Period 2",
+          "months": 6,
+          "price": 40800,
+          "qty": 55,
+          "start": "2025-09-01"
+        },
+        {
+          "annual": 3264000,
+          "end": "2027-02-28",
+          "fee": 3264000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 40800,
+          "qty": 80,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 5446800,
+      "recurring": 5202000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Moss Bolaend",
+        "Dov Biampryr"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 81650,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 5446800,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2026-08-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2025-03-01",
+      "start": "2023-09-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 7,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 720000,
+        "date": "2023-09-01",
+        "due": "2023-10-31",
+        "end": "2024-02-29",
+        "start": "2023-09-01"
+      },
+      {
+        "amount": 720000,
+        "date": "2024-03-01",
+        "due": "2024-04-30",
+        "end": "2024-08-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 720000,
+        "date": "2024-09-01",
+        "due": "2024-10-31",
+        "end": "2025-02-28",
+        "start": "2024-09-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 136000,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 136000,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 136000,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 136000,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 136000,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 136000,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 187000,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 187000,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 187000,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 187000,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 187000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 187000,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 272000,
+        "date": "2027-03-01",
+        "due": "2027-04-15",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Druhub",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 8",
+    "Billing and Payment": "Section 4",
+    "Counterparts": "Section 9",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 5",
+    "Events Beyond Control": "Section 10",
+    "Fees": "Section 2",
+    "Insurance": "Section 11",
+    "Liability": "Section 12",
+    "Non-Disclosure": "Section 8",
+    "Order of Precedence": "Section 13",
+    "Prevention of Bribery": "Section 7",
+    "Proprietary Rights": "Section 5",
+    "Service of Notices": "Section 7",
+    "Special Terms": "Section 6",
+    "Sub-Contracting": "Section 14",
+    "Support": "Section 9",
+    "Survival": "Section 10",
+    "Term and Renewal": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 1440000,
+      "doc": "order1",
+      "end": "2025-02-28",
+      "line": "Framework retainer",
+      "start": "2023-09-01"
+    },
+    {
+      "annual": 1632000,
+      "doc": "order2",
+      "end": "2025-08-31",
+      "line": "Framework retainer",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 2244000,
+      "doc": "order2",
+      "end": "2026-02-28",
+      "line": "Framework retainer",
+      "start": "2025-09-01"
+    },
+    {
+      "annual": 3264000,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Framework retainer",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "replace"
+}

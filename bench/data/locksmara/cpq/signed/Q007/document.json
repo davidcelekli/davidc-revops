@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Liaport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zev Teibryv",
+      "email": "zev.teibryv@liaport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Tuthgru",
+      "email": "bram.tuthgru@locksmara.example",
+      "title": "Property Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f3de228219e205537a6f51fe285512ec88c1dc122ec10abd5b985345fdff7224",
+    "document.html": "576b5684734c202cb724369e877b32e53c9da9a32b3aa11325b710716424542f",
+    "document.pdf": "5435d08d42faf139fbd8ea1bc1bf4636e849359631c1860e2df059e1bc68c685"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "95019b3191b7500eb44695b49d930ee717f79b59beb943dab55c84e11c1cb312",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

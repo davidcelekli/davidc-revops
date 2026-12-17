@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Poumstei LLC",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Poumstei LLC",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40321",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Esme Gexcu",
+  "billing_email": "ap@poumstei.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Poumstei LLC only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Esme Gexcu",
+   "email": "esme.gexcu@poumstei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "MLG-LEDGE-SUITE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "MLG-EXTEN-HOURS-SUPPO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "88.5",
+   "sku": "MLG-OFFIC-USER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MLG-DATA-CONVE"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "MLG-BOOKK-TRAIN"
+  }
+ ]
+}

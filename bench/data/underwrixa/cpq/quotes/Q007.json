@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Kit Vuskcae",
+    "billing_email": "ap@sarkport.example",
+    "company_number": "CN-94159",
+    "name": "Sarkport",
+    "phone": "555-0146",
+    "po_number": "PO-2431",
+    "registered_address": "57 Example Road",
+    "tax_id": "EX-TAX-931477"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "24",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Sarkport",
+  "signatories": [
+    {
+      "email": "kit.vuskcae@sarkport.example",
+      "name": "Kit Vuskcae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.quouguth@underwrixa.example",
+      "name": "Soren Quouguth",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Sarkport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Reporting for Sarkport"
+  }
+}

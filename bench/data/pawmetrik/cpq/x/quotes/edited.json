@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Lummark SA",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Lummark SA",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40728",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Wren Zithprolt",
+  "billing_email": "ap@lummark.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Pawmetrik",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-PAWM-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Lummark SA only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pawmetrik",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wren Zithprolt",
+   "email": "wren.zithprolt@lummark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Quossshess",
+   "email": "hollis.quossshess@pawmetrik.example",
+   "title": "Clinic Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "PWM-VET-LICEN"
+  },
+  {
+   "quantity": "1",
+   "sku": "PWM-SOLO-EDITI"
+  }
+ ]
+}

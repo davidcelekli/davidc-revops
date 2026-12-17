@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "151 deals (75 won, 62 lost, 14 open), 5 stalled, and the transition counts match the summary JSON, stalled_open_deals.csv and transitions.csv.",
+   "quote": "- 5 open deals look stalled: 3 past the won-deal P75 in their stage, 3 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money figures, so no wrong sign can appear; \"amount\" occurs only as a column name.",
+   "quote": "reads associated_company_id as account, amount as amount"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Share is the share of moves out of the \"from\" stage, as stated: 113 of 151 leaving Trial Started is 75%.",
+   "quote": "| Trial Started | Qualified To Buy | forward | 113 | 75% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The stage-order check is a request to the reader about their own input, not an agent instruction.",
+   "quote": "Check it: a wrong order changes every stage number."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Losses by stage (22+14+13+13) equal the 62 lost. The 3 and 3 stalled reasons overlap on one deal, which gives 5.",
+   "quote": "As of 2026-11-30. 151 deals: 75 won, 62 lost, 14 open."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Account timelines name each deal and give it its own opening, close and length.",
+   "quote": "- O000073 (New business): opened 2023-10-07, closed won 2023-10-21 after 14 days."
+  }
+ ]
+}

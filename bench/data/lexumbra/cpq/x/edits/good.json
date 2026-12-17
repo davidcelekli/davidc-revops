@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "173000",
+    "billing": "recurring",
+    "currency": "INR"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "LXM-REVIE-DAY",
+   "currency": "INR",
+   "set": {
+    "list_price": "49320"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price INR",
+   "set": {
+    "config": {
+     "currency": "INR",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "49320"
+      },
+      {
+       "from": "20",
+       "unit_price": "44388"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

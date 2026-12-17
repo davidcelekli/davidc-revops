@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Edda Zameir",
+    "billing_email": "ap@lerkgousk.example",
+    "company_number": "CN-50138",
+    "name": "Lerkgousk",
+    "phone": "555-0101",
+    "po_number": "PO-5450",
+    "registered_address": "70 Example Road",
+    "tax_id": "EX-TAX-294792"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MNF-MONIT-BASE-LICEN"
+    },
+    {
+      "quantity": "53",
+      "sku": "MNF-MONIT-PARTI"
+    }
+  ],
+  "name": "Order form: Lerkgousk",
+  "signatories": [
+    {
+      "email": "edda.zameir@lerkgousk.example",
+      "name": "Edda Zameir",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.nandhae@mainfrost.example",
+      "name": "Lene Nandhae",
+      "role": "provider",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Lerkgousk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MAIN-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mainfrost Inc.",
+    "seller_name": "Mainfrost",
+    "use_case": "Reporting for Lerkgousk"
+  }
+}

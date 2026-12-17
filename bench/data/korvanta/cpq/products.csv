@@ -1,0 +1,48 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,BRL
+KRV-AGRON-ADVIC-PLAN,Agronomy advice plan,support,"Agronomy advice plan (support, per year)",26000,year,recurring,true,BRL
+KRV-COVER-CROP-SEED,"Cover-crop seed, 1 ha pack",inputs,"Cover-crop seed, 1 ha pack (inputs, per pack)",4000,pack,recurring,true,BRL
+KRV-COVER-CROP-SEED-2,"Cover-crop seed, 10 ha pack",inputs,"Cover-crop seed, 10 ha pack (inputs, per pack)",6200,pack,recurring,true,BRL
+KRV-COVER-CROP-SEED-3,"Cover-crop seed, 50 ha pack",inputs,"Cover-crop seed, 50 ha pack (inputs, per pack)",8400,pack,recurring,true,BRL
+KRV-COVER-CROP-SEED-4,"Cover-crop seed, depot pallet",inputs,"Cover-crop seed, depot pallet (inputs, per pack)",11000,pack,recurring,true,BRL
+KRV-COVER-CROP-SEED-5,"Cover-crop seed, full truck",inputs,"Cover-crop seed, full truck (inputs, per pack)",13000,pack,recurring,true,BRL
+KRV-FOLIA-FEED-1,"Foliar feed, 1 ha pack",inputs,"Foliar feed, 1 ha pack (inputs, per pack)",7300,pack,recurring,true,BRL
+KRV-FOLIA-FEED-10,"Foliar feed, 10 ha pack",inputs,"Foliar feed, 10 ha pack (inputs, per pack)",11000,pack,recurring,true,BRL
+KRV-FOLIA-FEED-50,"Foliar feed, 50 ha pack",inputs,"Foliar feed, 50 ha pack (inputs, per pack)",15000,pack,recurring,true,BRL
+KRV-FOLIA-FEED-DEPOT,"Foliar feed, depot pallet",inputs,"Foliar feed, depot pallet (inputs, per pack)",19000,pack,recurring,true,BRL
+KRV-FOLIA-FEED-FULL,"Foliar feed, full truck",inputs,"Foliar feed, full truck (inputs, per pack)",23000,pack,recurring,true,BRL
+KRV-FUNGI-1-HA,"Fungicide, 1 ha pack",inputs,"Fungicide, 1 ha pack (inputs, per pack)",5600,pack,recurring,true,BRL
+KRV-FUNGI-10-HA,"Fungicide, 10 ha pack",inputs,"Fungicide, 10 ha pack (inputs, per pack)",8700,pack,recurring,true,BRL
+KRV-FUNGI-50-HA,"Fungicide, 50 ha pack",inputs,"Fungicide, 50 ha pack (inputs, per pack)",12000,pack,recurring,true,BRL
+KRV-FUNGI-DEPOT-PALLE,"Fungicide, depot pallet",inputs,"Fungicide, depot pallet (inputs, per pack)",15000,pack,recurring,true,BRL
+KRV-FUNGI-FULL-TRUCK,"Fungicide, full truck",inputs,"Fungicide, full truck (inputs, per pack)",18000,pack,recurring,true,BRL
+KRV-HERBI-1-HA,"Herbicide, 1 ha pack",inputs,"Herbicide, 1 ha pack (inputs, per pack)",4800,pack,recurring,true,BRL
+KRV-HERBI-10-HA,"Herbicide, 10 ha pack",inputs,"Herbicide, 10 ha pack (inputs, per pack)",7500,pack,recurring,true,BRL
+KRV-HERBI-50-HA,"Herbicide, 50 ha pack",inputs,"Herbicide, 50 ha pack (inputs, per pack)",10000,pack,recurring,true,BRL
+KRV-HERBI-DEPOT-PALLE,"Herbicide, depot pallet",inputs,"Herbicide, depot pallet (inputs, per pack)",13000,pack,recurring,true,BRL
+KRV-HERBI-FULL-TRUCK,"Herbicide, full truck",inputs,"Herbicide, full truck (inputs, per pack)",15000,pack,recurring,true,BRL
+KRV-INSEC-1-HA,"Insecticide, 1 ha pack",inputs,"Insecticide, 1 ha pack (inputs, per pack)",6500,pack,recurring,true,BRL
+KRV-INSEC-10-HA,"Insecticide, 10 ha pack",inputs,"Insecticide, 10 ha pack (inputs, per pack)",10000,pack,recurring,true,BRL
+KRV-INSEC-50-HA,"Insecticide, 50 ha pack",inputs,"Insecticide, 50 ha pack (inputs, per pack)",14000,pack,recurring,true,BRL
+KRV-INSEC-DEPOT-PALLE,"Insecticide, depot pallet",inputs,"Insecticide, depot pallet (inputs, per pack)",17000,pack,recurring,true,BRL
+KRV-INSEC-FULL-TRUCK,"Insecticide, full truck",inputs,"Insecticide, full truck (inputs, per pack)",21000,pack,recurring,true,BRL
+KRV-MAIZE-SEED-1,"Maize seed, 1 ha pack",inputs,"Maize seed, 1 ha pack (inputs, per pack)",1500,pack,recurring,true,BRL
+KRV-MAIZE-SEED-10,"Maize seed, 10 ha pack",inputs,"Maize seed, 10 ha pack (inputs, per pack)",2300,pack,recurring,true,BRL
+KRV-MAIZE-SEED-50,"Maize seed, 50 ha pack",inputs,"Maize seed, 50 ha pack (inputs, per pack)",3200,pack,recurring,true,BRL
+KRV-MAIZE-SEED-DEPOT,"Maize seed, depot pallet",inputs,"Maize seed, depot pallet (inputs, per pack)",4000,pack,recurring,true,BRL
+KRV-MAIZE-SEED-FULL,"Maize seed, full truck",inputs,"Maize seed, full truck (inputs, per pack)",4800,pack,recurring,true,BRL
+KRV-RETIR-SEED-COAT,Retired seed coat,addons,"Retired seed coat (addons, per year)",9000,year,recurring,false,BRL
+KRV-SEASO-SUPPL-AGREE,Season supply agreement,platform,"Season supply agreement (platform, per year)",75200,year,recurring,true,BRL
+KRV-SEED-BAG,Seed bag,seats,"Seed bag (seats, per bag)",860,bag,recurring,true,BRL
+KRV-SOIL-SURVE,Soil survey,services,"Soil survey (services, per project)",19000,project,one_time,true,BRL
+KRV-SORGH-SEED-1,"Sorghum seed, 1 ha pack",inputs,"Sorghum seed, 1 ha pack (inputs, per pack)",3200,pack,recurring,true,BRL
+KRV-SORGH-SEED-10,"Sorghum seed, 10 ha pack",inputs,"Sorghum seed, 10 ha pack (inputs, per pack)",4900,pack,recurring,true,BRL
+KRV-SORGH-SEED-50,"Sorghum seed, 50 ha pack",inputs,"Sorghum seed, 50 ha pack (inputs, per pack)",6600,pack,recurring,true,BRL
+KRV-SORGH-SEED-DEPOT,"Sorghum seed, depot pallet",inputs,"Sorghum seed, depot pallet (inputs, per pack)",8400,pack,recurring,true,BRL
+KRV-SORGH-SEED-FULL,"Sorghum seed, full truck",inputs,"Sorghum seed, full truck (inputs, per pack)",10000,pack,recurring,true,BRL
+KRV-SOY-SEED-1,"Soy seed, 1 ha pack",inputs,"Soy seed, 1 ha pack (inputs, per pack)",2300,pack,recurring,true,BRL
+KRV-SOY-SEED-10,"Soy seed, 10 ha pack",inputs,"Soy seed, 10 ha pack (inputs, per pack)",3600,pack,recurring,true,BRL
+KRV-SOY-SEED-50,"Soy seed, 50 ha pack",inputs,"Soy seed, 50 ha pack (inputs, per pack)",4900,pack,recurring,true,BRL
+KRV-SOY-SEED-DEPOT,"Soy seed, depot pallet",inputs,"Soy seed, depot pallet (inputs, per pack)",6200,pack,recurring,true,BRL
+KRV-SOY-SEED-FULL,"Soy seed, full truck",inputs,"Soy seed, full truck (inputs, per pack)",7500,pack,recurring,true,BRL
+KRV-SPRAY-SAFET-DAY,Spray safety day,services,"Spray safety day (services, per day)",7500,day,one_time,true,BRL

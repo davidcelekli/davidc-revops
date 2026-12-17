@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "77 Example Road",
+    "billing_contact": "Dorin Weibyv",
+    "billing_email": "ap@kournjess.example",
+    "company_number": "CN-48576",
+    "name": "Kournjess Pty Ltd",
+    "phone": "555-0126",
+    "po_number": "PO-3977",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-799231"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+      "quantity": "45",
+      "sku": "HLP-CONNE-INBOX"
+    }
+  ],
+  "name": "Order form: Kournjess Pty Ltd",
+  "signatories": [
+    {
+      "email": "dorin.weibyv@kournjess.example",
+      "name": "Dorin Weibyv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.brouhe@helpdrona.example",
+      "name": "Sian Brouhe",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Kournjess Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HELP-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Helpdrona Inc.",
+    "seller_name": "Helpdrona",
+    "use_case": "Reporting for Kournjess Pty Ltd"
+  }
+}

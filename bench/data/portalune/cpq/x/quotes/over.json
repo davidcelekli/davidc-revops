@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Moumere Pty Ltd",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Moumere Pty Ltd",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40321",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Bram Jougrult",
+  "billing_email": "ap@moumere.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Portalune",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-PORT-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Moumere Pty Ltd only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Portalune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bram Jougrult",
+   "email": "bram.jougrult@moumere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Soju",
+   "email": "yara.soju@portalune.example",
+   "title": "Data Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "PRT-SINGL-PORT-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "PRT-DATA-DESK-LINE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "122.13",
+   "sku": "PRT-NAMED-ANALY"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "PRT-HISTO-BACKF"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "PRT-METHO-SESSI"
+  }
+ ]
+}

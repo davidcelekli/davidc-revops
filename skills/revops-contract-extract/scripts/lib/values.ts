@@ -164,12 +164,14 @@ function formatMoney(value: string, currency: string): string {
 // "USD56,000.00": a currency code written against the number.
 const CODE_JOINED = String.raw`(?<=(?<![A-Za-z])(?:${CODES}))${NUM_BODY}`;
 
+const CURRENCY_BEFORE = new RegExp(String.raw`(?:(?<![A-Za-z])(${CODES})|(?<![A-Za-z])(US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|MX\$|S\$|C\$|A\$|R\$)|([$€£¥₩₹]))\s?$`);
+
 export function findMoney(text: string): ValueMatch[] {
   const out: ValueMatch[] = [];
   const tokens = [...numericTokens(text), ...numericTokens(text, CODE_JOINED)].sort((a, b) => a.start - b.start);
   for (const t of tokens) {
     const before = text.slice(Math.max(0, t.start - 8), t.start);
-    const pre = new RegExp(String.raw`(?:(?<![A-Za-z])(${CODES})|(?<![A-Za-z])(US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|MX\$|S\$|C\$|A\$|R\$)|([$€£¥₩₹]))\s?$`).exec(before);
+    const pre = CURRENCY_BEFORE.exec(before);
     let end = t.end;
     const mag = MAGNITUDE.exec(text.slice(end));
     let pow = 0;
@@ -233,12 +235,14 @@ interface Span {
   n: number;
   unit: string;
   business: boolean;
+  /** "3 or more months": a lower bound. It can be a notice, never a term. */
+  open?: boolean;
   ambiguous?: string;
 }
 
 function durationMatches(text: string): Span[] {
   const re = new RegExp(
-    String.raw`(?:\b(${NUMBER_WORD})\s*\(\s*${DIGITS}\s*\)|${DIGITS}|\b(${NUMBER_WORD}))[\s-]*(?:\(\s*\d{1,4}\s*\)\s*)?(?:(calendar|business|working)\s+)?${UNIT}\b`,
+    String.raw`(?:\b(${NUMBER_WORD})\s*\(\s*${DIGITS}\s*\)|${DIGITS}|\b(${NUMBER_WORD}))[\s-]*(?:\(\s*\d{1,4}\s*\)\s*)?(or\s+more\s+)?(?:(calendar|business|working)\s+)?${UNIT}\b`,
     "giu",
   );
   const out: Span[] = [];
@@ -251,7 +255,8 @@ function durationMatches(text: string): Span[] {
     const fromWord = word === undefined ? null : wordToNumber(word);
     const n = fromDigits ?? fromWord;
     if (n === null || !Number.isFinite(n)) continue;
-    const span: Span = { start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, n, unit: (m[6] ?? "").toLowerCase(), business: /^(business|working)$/i.test(m[5] ?? "") };
+    const span: Span = { start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, n, unit: (m[7] ?? "").toLowerCase(), business: /^(business|working)$/i.test(m[6] ?? "") };
+    if (m[5] !== undefined) span.open = true;
     if (fromDigits !== null && fromWord !== null && fromDigits !== fromWord) span.ambiguous = `words say ${fromWord}, digits say ${fromDigits}`;
     else if (parsed?.ambiguous !== undefined) span.ambiguous = parsed.ambiguous;
     out.push(span);
@@ -262,7 +267,7 @@ function durationMatches(text: string): Span[] {
 /** Durations in months (years are converted; days and weeks are left to findDays). */
 export function findDuration(text: string): ValueMatch[] {
   return durationMatches(text)
-    .filter((d) => /^(month|year|yr)/.test(d.unit))
+    .filter((d) => d.open !== true && /^(month|year|yr)/.test(d.unit))
     .map((d) => {
       const years = /^(year|yr)/.test(d.unit);
       const months = years ? Math.round(d.n * 12 * 1000) / 1000 : d.n;
@@ -290,7 +295,15 @@ function monthsNotice(text: string, d: Span): boolean {
  * term length in the same sentence ("the initial term is twelve (12) months") is never read as the notice.
  */
 export function findDays(text: string): ValueMatch[] {
-  return durationMatches(text)
+  const all = durationMatches(text);
+  return all
+    // "no fewer than 60 days and no more than 150 days before": the far end of a window is not the notice.
+    .filter((d) => !(/\b(?:no|not)\s+(?:more|earlier|sooner|greater)\s+than\s*$/i.test(text.slice(Math.max(0, d.start - 24), d.start)) && all.some((o) => o !== d && Math.abs(o.start - d.start) < 90 && /\b(?:no|not)\s+(?:less|fewer|later)\s+than\s*$|\bat\s+least\s*$/i.test(text.slice(Math.max(0, o.start - 24), o.start)))))
+    .map((d) => {
+      // "between 30 and 120 days before the term ends": a window; the notice needed is its near end.
+      const low = new RegExp(String.raw`\b(?:between|minimum\s+of|at\s+least|(?:no|not)\s+(?:less|fewer)\s+than)\s+(?:(?:${NUMBER_WORD})\s*\(\s*)?(\d{1,3})\s*\)?\s+(?:and|to|but)\s+(?:(?:an?\s+)?maximum\s+of\s+|at\s+most\s+|(?:no|not)\s+more\s+than\s+)?$`, "i").exec(text.slice(Math.max(0, d.start - 60), d.start));
+      return low === null ? d : { ...d, n: Number(low[1]) };
+    })
     .filter((d) => /^(day|week)/.test(d.unit) || (/^month/.test(d.unit) && monthsNotice(text, d)))
     .map((d) => {
       if (d.unit.startsWith("month")) {
@@ -376,11 +389,16 @@ export function findPaymentTerms(text: string): ValueMatch[] {
     const days = m[1] === undefined ? wordToNumber(m[2] ?? "") : Number(m[1]);
     if (days !== null) out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${days}`, display: `Net ${days}`, days });
   }
-  for (const m of text.matchAll(/\b(?:have|got|get|gets|allow|allows)\s+(\d{1,3})\s+days\s+to\s+(?:pay|settle)\b/gi)) {
+  for (const m of text.matchAll(/\b(?:have|got|get|gets|allow|allows)\s+(\d{1,3})\s+days\s+(?:from\s+[^.;]{1,40}?\s+)?to\s+(?:pay|settle)\b/gi)) {
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${Number(m[1])}`, display: `Net ${Number(m[1])}`, days: Number(m[1]) });
   }
   for (const m of text.matchAll(/\b(?:due|payable)\s+(?:up)?on\s+receipt\b/gi)) {
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: "Due on receipt", display: "Due on receipt", days: 0 });
+  }
+  // "pay each invoice by the forty-fifth (45th) day after its date".
+  for (const m of text.matchAll(/\b(?:pa(?:y|ys|id|yable)|settled?|settles|due)\b[^.;]{0,60}?\b(?:by|on|before|until|no\s+later\s+than)\s+the\s+(?:[a-z-]+\s+\(\s*)?(\d{1,3})(?:st|nd|rd|th)\s*\)?\s+(?:calendar\s+)?day\s+(?:after|following|from)\b/gi)) {
+    if (NOT_PAYMENT.test(clauseLead(text, m.index ?? 0))) continue;
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${Number(m[1])}`, display: `Net ${Number(m[1])}`, days: Number(m[1]) });
   }
   // "Payment: 30 days", a "30 days from invoice date" cell, "Invoicing: annually in advance, 30 days".
   for (const m of text.matchAll(/(?:^|\n)[ \t>*\u2022-]*(?:(?:payment(?: terms?)?|net terms)\**:?\**[ \t]*)?:?[ \t]*(\d{1,3})[ \t]+days(?:[ \t]+(?:from|of|after)[ \t]+(?:the[ \t]+)?(?:date[ \t]+of[ \t]+)?(?:the[ \t]+)?invoice(?:[ \t]+date)?)?[ \t]*[.;]?[ \t]*(?=\n|$)|\binvoic\w*\b[^.;\n]{0,40},[ \t]*(\d{1,3})[ \t]+days[ \t]*(?=\n|$)/gi)) {
@@ -390,6 +408,16 @@ export function findPaymentTerms(text: string): ValueMatch[] {
     const from = (m.index ?? 0) + m[0].search(/\d/);
     out.push({ start: from, end: (m.index ?? 0) + m[0].trimEnd().length, value: `Net ${n}`, display: `Net ${n}`, days: n });
   }
+  // "Due date: invoice date plus 60 days".
+  for (const m of text.matchAll(/\binvoice\s+date\s*(?:plus|\+)\s*(\d{1,3})\s+(?:calendar\s+)?days\b/gi)) {
+    if (NOT_PAYMENT.test(clauseLead(text, m.index ?? 0))) continue;
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${Number(m[1])}`, display: `Net ${Number(m[1])}`, days: Number(m[1]) });
+  }
+  // "A payment period of 35 days from the date of invoice"; "due upon expiry of 35 days, beginning on the date of the invoice".
+  for (const m of text.matchAll(/\b(?:payment\s+period\s+of|(?:fall|falls|is|are|becomes?)\s+due\b[^.;\n]{0,20}\b(?:up)?on\s+(?:the\s+)?expiry\s+of)\s+(\d{1,3})\s+(?:calendar\s+)?days\b(?=[^.;]{0,60}\binvoice\b)/gi)) {
+    if (NOT_PAYMENT.test(clauseLead(text, m.index ?? 0))) continue;
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${Number(m[1])}`, display: `Net ${Number(m[1])}`, days: Number(m[1]) });
+  }
   for (const m of payWithin(text)) if (!out.some((o) => o.start < m.end && m.start < o.end)) out.push(m);
   return out.sort((x, y) => x.start - y.start);
 }
@@ -397,6 +425,8 @@ export function findPaymentTerms(text: string): ValueMatch[] {
 const PAY_WORD = /\b(?:payable|due|pay|pays|paid|payment|remit|settle[sd]?)\b/gi;
 const WITHIN = /\b(?:within|no later than|not later than|due in)\s+$/i;
 const OF_INVOICE = /^\s*(?:of|after|from|following)\s+(?:[\w'\u2019]+\s+){0,5}?(?:invoices?|bills?|receipt)\b(?:\s+date\b)?/i;
+/** "Each invoice shall fall due 90 days from the date thereof": the invoice was named just before. */
+const OF_ITS_DATE = /^\s*(?:of|after|from|following)\s+(?:(?:the\s+)?date\s+(?:thereof|of\s+(?:it|the\s+same|issue)|on\s+it)|its\s+(?:date|issue|receipt))\b/i;
 /** Another thing paid or done within N days: a refund, a dispute, a late charge, an answer to a request. */
 const NOT_PAYMENT = /\b(?:refund\w*|reimburs\w*|disput\w*|late|overdue|past due|interest|suspend\w*|suspension|credit note|request)\b/i;
 
@@ -406,9 +436,10 @@ function payWithin(text: string): ValueMatch[] {
   for (const d of durationMatches(text)) {
     if (!/^day/.test(d.unit) || d.business || d.ambiguous !== undefined || !Number.isInteger(d.n)) continue;
     const lead = clauseLead(text, d.start);
-    const direct = /\b(?:due|payable)\s+$/i.test(lead);
+    const direct = /\b(?:due|payable)\s*:?\s+$/i.test(lead) || /\bpayments?\b[^.;:]{0,20}:\s*$/i.test(lead);
     if (!WITHIN.test(lead) && !direct) continue;
-    const after = OF_INVOICE.exec(text.slice(d.end, d.end + 120));
+    const next = text.slice(d.end, d.end + 120);
+    const after = OF_INVOICE.exec(next) ?? (/\binvoic\w*\b/i.test(lead) ? OF_ITS_DATE.exec(next) : null);
     const pay = [...lead.matchAll(PAY_WORD)].pop();
     const rest = text.slice(d.end, d.end + 160).split(/[.;](?=\s|$)|\n\n/)[0] ?? "";
     // "Invoices are payable within 60 days.": the invoice comes first, and nothing else is counted from.
@@ -431,6 +462,11 @@ function clauseLead(text: string, at: number): string {
 // ---------------------------------------------------------------- changes from one value to another
 
 const CHANGE_VERB = /\b(?:chang|amend|reduc|increas|extend|revis|modif|lower|rais|shorten|decreas|updat|adjust)\w*\b/i;
+/** "from 2% to 6%" after one of these is a span, not a change. Any other verb is one: "moves from", "goes from". */
+const RANGE = /\b(?:rang\w*|runs?|running|var(?:y|ies|ied|ying)|lasts?|between|anywhere|extends\s+over|spans?|valid|open|available|start\w*|begin\w*|commenc\w*)\b/i;
+const VERB = /\b(?!(?:this|its|is|as|was|has|terms|fees|days|months|years|percent|customers|users|seats|services|licen[cs]es)\b)[a-z]{2,}(?:s|ed|es)\b|\b(?:is|are|shall|will|to|be)\s+(?:\w+\s+)?[a-z]+\b|\b(?:move|go|shift|step|drop|rise|fall|grow|cut|come|slide|jump|switch|turn|tighten|ease|went|goes|rose|fell|grew)\b/i;
+/** A date needs a verb that moves it: "applies from 1 May to 30 June" is a span. */
+const MOVES = /\b(?:mov|shift|push|pull|br(?:ing|ought)|go(?:es)?\b|slip|postpon|defer|delay|reschedul)\w*/i;
 const OPEN = String.raw`["\u201c'\u2018(]*`;
 const CLOSE = String.raw`["\u201d'\u2019)]*`;
 /** "seven percent (" in "from seven percent (7%) to three percent (3%)": the words before the digits that are read. */
@@ -455,7 +491,7 @@ export function replacedValues(text: string, matches: readonly ValueMatch[]): { 
     const lead = clauseLead(text, a.start);
     const changed =
       CHANGED_BETWEEN.test(between) ||
-      (FROM_BEFORE.test(lead) && TO_BETWEEN.test(between) && CHANGE_VERB.test(lead)) ||
+      (FROM_BEFORE.test(lead) && TO_BETWEEN.test(between) && (CHANGE_VERB.test(lead) || (/^\d{4}-\d{2}-\d{2}$/.test(String(a.value)) ? MOVES.test(lead) : !RANGE.test(lead) && VERB.test(lead)))) ||
       (REPLACE_BEFORE.test(lead) && WITH_BETWEEN.test(between));
     if (changed) out.push({ old: a, new: b });
   }
@@ -485,9 +521,27 @@ export function findText(text: string): ValueMatch[] {
   if (m === null || (m[1] ?? "").trim() === "") return [];
   const start = (m.index ?? 0) + (m[0].length - m[0].trimStart().length);
   // "Customer: Acme Inc. Provider: Beta Ltd": the name stops where the next label starts.
-  const value = ((m[1] ?? "").trim().split(NEXT_LABEL)[0] ?? "").replace(/[ \t.;,]+$/, "");
-  if (value === "") return [];
-  return [{ start, end: start + value.length, value, display: value }];
+  const value = ((m[1] ?? "").trim().split(NEXT_LABEL)[0] ?? "");
+  // "Customer: see signature page", "Customer: as stated above": a pointer, not the thing itself.
+  if (!/[\p{L}\d]/u.test(value)) return [];
+  if (/^(?:see|same as|as before|idem|refer to|as (?:per|stated|set out|named|defined|shown|above|below)|to be (?:confirmed|advised|completed|agreed)|tb[acd]|n\/a)\b/i.test(value)) return [];
+  // "Acme Ltd (company no. 0123)", 'Acme Co. (the "Customer")': the bracket says something about the name. "(UK)" is part of it.
+  const about = /^(\S.*?\S)\s*\((?:[^()]*["“”‘]|(?:the|a|an|formerly|company|registered|reg|incorporated|hereinafter|vat|no|number)\b|[^()]*\d)[^()]*\)?[\s.,;]*$/i.exec(value);
+  if (about !== null) return [{ start, end: start + (about[1] ?? "").length, value: about[1] ?? "", display: about[1] ?? "" }];
+  // "Customer: Acme Ltd, Cardiff": a place after the legal form. "Acme, Finch & Co. Ltd" and "Acme, Inc." stay whole.
+  const place = /^(.*\b(?:ltd|limited|llc|llp|plc|gmbh|inc|corp|b\.?v|s\.?a|s\.?r\.?l|oy|ab|a\/s|pty\s+ltd)\.?),\s+(\p{Lu}[\p{L}'’-]+(?:[ ,]+\p{Lu}[\p{L}'’-]+){0,3})[.\s]*$/iu.exec(value);
+  if (place !== null && !/\b(?:ltd|limited|llc|llp|plc|gmbh|inc|corp|co|company|group|sons|partners)\b/i.test(place[2] ?? "")) return [{ start, end: start + (place[1] ?? "").length, value: place[1] ?? "", display: place[1] ?? "" }];
+  const end = endOfText(value + (text.slice(start + value.length).match(/^[ \t.;,]*/)?.[0] ?? ""));
+  if (end === "") return [];
+  return [{ start, end: start + end.length, value: end, display: end }];
+}
+
+/** A full stop that belongs to the last word: "Inc.", "Co.", and any word with one inside it, "S.A.", "B.V.", "S.p.A.". */
+const OWN_STOP = /(?:(?:^|[\s,&(])(?:inc|ltd|ltda|lda|co|corp|bros|pty|pte|pvt|sdn|bhd|cie|cia|mfg|assn|assoc|jr|sr)|\p{L}\.\p{L}+)\.$/iu;
+/** Text without the punctuation after it. The full stop of "Larkfield Co." is the name's own, so it stays. */
+export function endOfText(text: string): string {
+  const bare = text.replace(/[ \t.;,]+$/, "");
+  return OWN_STOP.test(`${bare}.`) && text[bare.length] === "." ? `${bare}.` : bare;
 }
 
 const NEXT_LABEL = /\s+(?=(?:provider|supplier|vendor|seller|customer|client|bill to|ship to|address|attn|attention|contact|e-?mail|phone|(?:effective |order |start |end |signature )?date|order (?:form|no\.?|number)|term|currency|account(?: id| number)?|po(?: number| no\.?)?)[ \t]*:)/i;

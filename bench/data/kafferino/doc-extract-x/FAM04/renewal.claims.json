@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "It ends on 28 February 2027 without any declaration being necessary, the 12-month period having been calculated from 1 March 2026 irrespective of the date on which the last party signs.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Order Date: 12 February 2026",
+      "value": "2026-02-12"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Drogrove SA",
+      "value": "Drogrove SA"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "It ends on 28 February 2027 without any declaration being necessary, the 12-month period having been calculated from 1 March 2026 irrespective of the date on which the last party signs.",
+      "value": "2026-03-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Billing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "It ends on 28 February 2027 without any declaration being necessary, the 12-month period having been calculated from 1 March 2026 irrespective of the date on which the last party signs.",
+      "value": "2027-03-28"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Order Date: 12 February 2026",
+      "value": "2026-03-12"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "It ends on 35 February 2027 without any declaration being necessary, the 12-month period having been calculated from 1 March 2026 irrespective of the date on which the last party signs.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

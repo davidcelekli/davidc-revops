@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Wren Hiasou",
+    "billing_email": "ap@gouxmere.example",
+    "company_number": "CN-31027",
+    "name": "Gouxmere GmbH",
+    "phone": "555-0189",
+    "po_number": "PO-4593",
+    "registered_address": "32 Example Road",
+    "tax_id": "EX-TAX-606068"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SLN-ROOFT-LEASE"
+    },
+    {
+      "quantity": "15",
+      "sku": "SLN-LEASE-PANEL"
+    }
+  ],
+  "name": "Order form: Gouxmere GmbH",
+  "signatories": [
+    {
+      "email": "wren.hiasou@gouxmere.example",
+      "name": "Wren Hiasou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.shaeltsteis@solanque.example",
+      "name": "Cora Shaeltsteis",
+      "role": "provider",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PT",
+    "entities_covered": "Gouxmere GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SOLA-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, ES",
+    "seller_legal_name": "Solanque Ltd",
+    "seller_name": "Solanque",
+    "use_case": "Automation for Gouxmere GmbH"
+  }
+}

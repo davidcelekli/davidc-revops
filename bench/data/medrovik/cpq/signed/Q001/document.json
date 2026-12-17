@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Taeskvaess SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kaia Braeferk",
+      "email": "kaia.braeferk@taeskvaess.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Alder Cuquei",
+      "email": "alder.cuquei@medrovik.example",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "files": {
+    "document.md": "a693f42279fc62c17623f86eff27ead1b62704693c238029c0bbb2a1ae26b168",
+    "document.html": "9074afe718f3e4ef7d0ad630706f571f7abb6efd289c923c13ee39121b8bda16",
+    "document.pdf": "b24760d6855435fa933b89a5942c210049612847f310feed4c83453c7c61398a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "561878924d2890e172d7f44a9613f0ad448751d9409642c69aa1c3e338274b6a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

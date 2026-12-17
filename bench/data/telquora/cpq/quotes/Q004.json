@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Elin Zosstryv",
+    "billing_email": "ap@divale.example",
+    "company_number": "CN-67782",
+    "name": "Divale",
+    "phone": "555-0165",
+    "po_number": "PO-7025",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-332597"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "34",
+      "sku": "TLQ-ACTIV-DEVIC"
+    }
+  ],
+  "name": "Order form: Divale",
+  "signatories": [
+    {
+      "email": "elin.zosstryv@divale.example",
+      "name": "Elin Zosstryv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.niasa@telquora.example",
+      "name": "Faro Niasa",
+      "role": "provider",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Divale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Analytics for Divale"
+  }
+}

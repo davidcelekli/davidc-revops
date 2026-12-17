@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SPOT-Q009",
+      "quote_sha256": "3f40b6c292103b65d3becf0e9901f400830582b9d05b754f2b6c422ec862a1ea",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Diaskgu",
+          "email": "xan.diaskgu@fiabase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Haexweix",
+          "email": "ulla.haexweix@spotvelde.example"
+        }
+      ],
+      "document_sha256": "c9ca6a9f4f11b7b33a170aaa10674acb44eb0b564e9bff85a9ac55660323002e",
+      "manifest_sha256": "821b215c4d7646f2368422080d425b9df7870e8db6a872ca8de4003850c758cc",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "16355b8faa96c2f575f49dfaa583c0d5b540db1a04d8214e44ce728698bb91dc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Diaskgu",
+      "email": "xan.diaskgu@fiabase.example",
+      "signature_text": "Xan Diaskgu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c9ca6a9f4f11b7b33a170aaa10674acb44eb0b564e9bff85a9ac55660323002e",
+      "manifest_sha256": "821b215c4d7646f2368422080d425b9df7870e8db6a872ca8de4003850c758cc",
+      "prev_hash": "16355b8faa96c2f575f49dfaa583c0d5b540db1a04d8214e44ce728698bb91dc",
+      "hash": "2801d74d78f21f542bc77715e5eadf5cd265f52f67f42c5219ab4d10508979da"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Haexweix",
+      "email": "ulla.haexweix@spotvelde.example",
+      "signature_text": "Ulla Haexweix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c9ca6a9f4f11b7b33a170aaa10674acb44eb0b564e9bff85a9ac55660323002e",
+      "manifest_sha256": "821b215c4d7646f2368422080d425b9df7870e8db6a872ca8de4003850c758cc",
+      "prev_hash": "2801d74d78f21f542bc77715e5eadf5cd265f52f67f42c5219ab4d10508979da",
+      "hash": "39713dca74cefee723218242dbb9cb14c0ab330aaeae5de403b93c3ad5149fb8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c9ca6a9f4f11b7b33a170aaa10674acb44eb0b564e9bff85a9ac55660323002e",
+      "manifest_sha256": "821b215c4d7646f2368422080d425b9df7870e8db6a872ca8de4003850c758cc",
+      "prev_hash": "39713dca74cefee723218242dbb9cb14c0ab330aaeae5de403b93c3ad5149fb8",
+      "hash": "80548677f9be395f933e31aead031ee8f831cb9f0fa99b5aa93afe8485fccf61"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c7c350fe84e7d5cd523bc26e56f180dacf8eca32441e268989f82e9df4fc7748",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c9ca6a9f4f11b7b33a170aaa10674acb44eb0b564e9bff85a9ac55660323002e",
+      "manifest_sha256": "821b215c4d7646f2368422080d425b9df7870e8db6a872ca8de4003850c758cc",
+      "prev_hash": "80548677f9be395f933e31aead031ee8f831cb9f0fa99b5aa93afe8485fccf61",
+      "hash": "63693f5705aa5939510c3d37161d85fc7c9ee5d9695d31dd1e16075a41737ada"
+    }
+  ]
+}

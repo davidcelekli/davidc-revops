@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "19 answered of 281 planned, 262 unanswered, and 10 findings (5 high, 5 medium) match the JSON.",
+   "quote": "281 questions planned for this profile, 19 answered, 262 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amounts and no currency sign appear in the report, so none conflicts with the data's.",
+   "quote": "It doesn't know the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The ranking score is defined and followed: high 3 x effort S 3 = 9 for finding 1.",
+   "quote": "Severity high, effort S, score 9."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki paths are citations the report explains; no agent instruction or unfilled placeholder was found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Renewals and expansion is scored level 2, whose stated meaning is that renewal opportunities are created at close, while finding 1 says the renewal is created by hand when someone remembers.",
+   "quote": "Renewal opportunities are created at close for new business."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three findings each name a mechanism and quote the interview answer by question ID.",
+   "quote": "\"Nothing. The renewal is created by hand when someone remembers.\""
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "The order uses severity and effort only. Medium finding 3 starts in days 1-30 while high findings 4, 5 and 7 (unbilled usage) wait to days 31-60, with no exposure, deadline or first step to size them in the order.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "First-phase action 2 has shared ownership (RevOps and sales managers) and action 1 names alternatives; none has a due date beyond the 30-day block.",
+   "quote": "Owner: RevOps and sales managers."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase actions are 'done' when a metric moves 'as the page says'; the report admits baseline, population, target and check date are all missing.",
+   "quote": "Each still needs today's value, who or what it counts, a target and a check date"
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States coverage and that every finding rests on one answer, and says to ask a second person or check records before spending.",
+   "quote": "19 of 281 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "The profile is a mid-market two-sided marketplace, but the fix for finding 4 is written for data and API products, and the report admits 4 and 7 are described for another kind of company. No buyer calendar or revenue unit is used.",
+   "quote": "The wiki describes #4, #7 for another kind of company."
+  }
+ ]
+}

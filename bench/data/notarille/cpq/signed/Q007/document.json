@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Sithbae",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Kathjein",
+      "email": "amos.kathjein@sithbae.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Perrin Jeiltnu",
+      "email": "perrin.jeiltnu@notarille.example",
+      "title": "Customer Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "08a72c8358b4806c5cbd6e766c35e0ddbb4cbc6dd62e2947028dde7a4fd6148b",
+    "document.html": "c874797c03fac085c55483221fd5f215a2942fb5f07df64bc7479124ea350e83",
+    "document.pdf": "4c5a75cae4ec0f2f401e2f7756e69c779737a7a9f06b576c1e0db075f87e07a4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7a2d74c138954a775a9bb9add6b29abe5fe03c2d4b4fcebe2e2e9cedb6ebb33c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

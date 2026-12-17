@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,INR
+MOCK-EXAM,Mock Exam,platform,"Mock Exam (platform, per year)",596000,year,recurring,true,INR
+TTR-CAMPU-LAUNC,Campus launch,services,"Campus launch (services, per project)",140000,project,one_time,true,INR
+TTR-CAMPU-PLAN,Campus plan,platform,"Campus plan (platform, per year)",596000,year,recurring,true,INR
+TTR-EXTRA-TUTOR-CREDI,Extra tutor credit,credits,"Extra tutor credit (credits, per credit)",170,credit,usage,true,INR
+TTR-FACUL-HELP-DESK,Faculty help desk,support,"Faculty help desk (support, per year)",209000,year,recurring,true,INR
+TTR-FACUL-WORKS,Faculty workshop,services,"Faculty workshop (services, per day)",54000,day,one_time,true,INR
+TTR-RETIR-DOUBT-CHAT,Retired doubt-chat pack,addons,"Retired doubt-chat pack (addons, per year)",65000,year,recurring,false,INR
+TTR-STUDE-SEAT,Student seat,seats,"Student seat (seats, per user)",6800,user,recurring,true,INR
+TTR-TUTOR-CREDI-PACK,Tutor credit pack 1000,credits,"Tutor credit pack 1000 (credits, per pack)",24200,pack,recurring,true,INR
+TTR-TUTOR-CREDI-PACK-2,Tutor credit pack 10000,credits,"Tutor credit pack 10000 (credits, per pack)",176000,pack,recurring,true,INR

@@ -1,0 +1,359 @@
+{
+  "account": "Thotia SA",
+  "account_id": "A00263",
+  "arr": [
+    {
+      "arr": 163200,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 231600,
+      "date": "2025-10-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "BRL",
+  "docs": [
+    {
+      "annuals": [
+        163200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2025-0510",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 163200,
+          "end": "2027-03-31",
+          "fee": 326400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 960,
+          "qty": 170,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Season supply agreement",
+      "quote_total": 326400,
+      "recurring": 326400,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Perrin Queibous",
+        "Sian Siagoun"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 326450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1650
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 326400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        68400
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-09-08",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 45,
+      "number": "OF-2025-0520",
+      "one_time": 6800,
+      "one_time_name": "Installation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 68400,
+          "end": "2027-03-31",
+          "fee": 102600,
+          "label": "Period 1",
+          "months": 18,
+          "price": 2280,
+          "qty": 30,
+          "start": "2025-10-01"
+        }
+      ],
+      "product": "Retired seed coat",
+      "quote_total": 109400,
+      "recurring": 102600,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "co18",
+      "signers": [
+        "Sian Valtland",
+        "Quin Joutrelt"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 102650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 350
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "start_event": null,
+      "tcv": 109400,
+      "tcv_stated": "label",
+      "term": 18,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-01-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-10-01",
+      "term": 18
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 163200,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2026-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 163200,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 34200,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2026-03-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 34200,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-09-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 34200,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2027-03-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Bupreilt",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Compliance with Export Laws": "Section 6",
+    "Confidentiality": "Section 7",
+    "Construction of Contract Documents": "Section 8",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 4",
+    "Execution in Counterparts": "Section 8",
+    "Fees": "Section 1",
+    "Force Majeure": "Section 10",
+    "Limited Warranty": "Section 14",
+    "Maintenance of Insurance": "Section 7",
+    "Notices": "Section 11",
+    "Processing of Personal Data": "Section 9",
+    "Publicity": "Section 12",
+    "Severability": "Section 13",
+    "Special Terms": "Section 5",
+    "Surviving Provisions": "Section 10",
+    "Term and Renewal": "Section 2",
+    "Transfer of Rights": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 163200,
+      "doc": "order1",
+      "end": "2027-03-31",
+      "line": "Season supply agreement",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 68400,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Retired seed coat",
+      "start": "2025-10-01"
+    }
+  ],
+  "story": "concurrent"
+}

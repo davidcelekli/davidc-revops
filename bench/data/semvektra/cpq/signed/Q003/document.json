@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Maevport LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Daja",
+      "email": "alder.daja@maevport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Trourkesk",
+      "email": "vero.trourkesk@semvektra.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9dab7f7f32e20e03841262af3ac4e95f024cedb9a487793634f93a31f2896c15",
+    "document.html": "3a7b3e3380ea4fc5fee7d057147252035ef09f8a1d4477d10b5ebba17e394f37",
+    "document.pdf": "8a1963634c1b6f1d5e763eb7dad3a3e255d838985aa072b135a3d6a96d8bd5bc"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1bf8ddc17278f716f1c7010d397952e2c2849a1c06e8853a7a237c10121257a3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

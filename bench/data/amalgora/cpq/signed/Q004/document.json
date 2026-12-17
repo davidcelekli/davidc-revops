@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hiathcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Bryndgre",
+      "email": "rhea.bryndgre@hiathcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Pange",
+      "email": "keld.pange@amalgora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d09f114e90d12c7c76fc228bf650a34caf258e3bd4412c021be9e61b866a2d3b",
+    "document.html": "1d5d88681bd2a54404a7483e498b5f75a564db85847ae2cbe9e594aa9ca78a71",
+    "document.pdf": "40b8e546e092308fa217c33e80abd5a01ed551f70b51dda72e21f661cfeeb86e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "bd46395be50dd4aff6787fa44863ef356e518d59e05f93a11758a692de03cc6b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

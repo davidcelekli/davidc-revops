@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NOTA-Q009",
+      "quote_sha256": "e6d023e66f72f50ecee95d12fea3189a52a633c8eddd1ffe8cd58d5e90b94fbd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Wounbraerk",
+          "email": "tamsin.wounbraerk@priaridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Treimbreix",
+          "email": "fia.treimbreix@notarille.example"
+        }
+      ],
+      "document_sha256": "fdba9a70458f9d3bdd5b7ce0fdb184dde1234476bfbdde42cdea8ed75a99a1bb",
+      "manifest_sha256": "4c8e7cbca17734f1171c2c5742c1a472d7559b87ef34427dbf4861b28fcf3f87",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4780d62e651cdf48f9696d8082abf7e9f84266d978b4ef0d1ddeb4ac488d7f4a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Wounbraerk",
+      "email": "tamsin.wounbraerk@priaridge.example",
+      "signature_text": "Tamsin Wounbraerk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fdba9a70458f9d3bdd5b7ce0fdb184dde1234476bfbdde42cdea8ed75a99a1bb",
+      "manifest_sha256": "4c8e7cbca17734f1171c2c5742c1a472d7559b87ef34427dbf4861b28fcf3f87",
+      "prev_hash": "4780d62e651cdf48f9696d8082abf7e9f84266d978b4ef0d1ddeb4ac488d7f4a",
+      "hash": "1ff2a923fc2dd537a25859f9c4a9c27dc174358846e97538a1df9ac46a685804"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Treimbreix",
+      "email": "fia.treimbreix@notarille.example",
+      "signature_text": "Fia Treimbreix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fdba9a70458f9d3bdd5b7ce0fdb184dde1234476bfbdde42cdea8ed75a99a1bb",
+      "manifest_sha256": "4c8e7cbca17734f1171c2c5742c1a472d7559b87ef34427dbf4861b28fcf3f87",
+      "prev_hash": "1ff2a923fc2dd537a25859f9c4a9c27dc174358846e97538a1df9ac46a685804",
+      "hash": "c533b46aed2c2c7a5c9a2d495d406c7a73b841b713236ab2afabec00e0be8390"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fdba9a70458f9d3bdd5b7ce0fdb184dde1234476bfbdde42cdea8ed75a99a1bb",
+      "manifest_sha256": "4c8e7cbca17734f1171c2c5742c1a472d7559b87ef34427dbf4861b28fcf3f87",
+      "prev_hash": "c533b46aed2c2c7a5c9a2d495d406c7a73b841b713236ab2afabec00e0be8390",
+      "hash": "7392caebe53125f09121f1a100ec0a8d75860748ac3abc899f229fcf87ee718f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "65bf839723cc955f1d8d44c0942bc02066beb0d5a82f34bea1c6bff900fdce56",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fdba9a70458f9d3bdd5b7ce0fdb184dde1234476bfbdde42cdea8ed75a99a1bb",
+      "manifest_sha256": "4c8e7cbca17734f1171c2c5742c1a472d7559b87ef34427dbf4861b28fcf3f87",
+      "prev_hash": "7392caebe53125f09121f1a100ec0a8d75860748ac3abc899f229fcf87ee718f",
+      "hash": "32dce06d36663f57602c49e6e22dfa504621b4a8b293c9c25e190f5334032f86"
+    }
+  ]
+}

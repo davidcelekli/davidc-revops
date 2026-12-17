@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "It ends on 31 July 2028 without any declaration being necessary, the 36-month period having been calculated from 1 August 2025 irrespective of the date on which the last party signs.",
+      "value": "2028-07-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Seiwell BV",
+      "value": "Seiwell BV"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "It ends on 31 July 2028 without any declaration being necessary, the 36-month period having been calculated from 1 August 2025 irrespective of the date on which the last party signs.",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "It ends on 31 July 2028 without any declaration being necessary, the 36-month period having been calculated from 1 August 2025 irrespective of the date on which the last party signs.",
+      "value": "2028-08-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Seiwell BV",
+      "value": "Seiwell BV Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "It ends on 31 July 2028 without any declaration being necessary, the 36-month period having been calculated from 1 August 2025 irrespective of the date on which the last party signs.",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "It ends on 38 July 2028 without any declaration being necessary, the 36-month period having been calculated from 1 August 2025 irrespective of the date on which the last party signs.",
+      "value": "2028-07-31"
+    }
+  ]
+}

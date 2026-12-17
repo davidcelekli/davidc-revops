@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Balance, move and capacity figures match the summary: Mid-market CV 0.519, 25 moves (16 + 9), capacity $305,682, gap $214,318.",
+   "quote": "gap of $214,318"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in $, stated as USD.",
+   "quote": "- Amounts are in USD (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "CV, max/min, band and coverage are defined and recompute (1 / 55.8% = 1.8x; 214,318 / 8,162 gives 27 hires).",
+   "quote": "Needed: 1.8x = 1 ÷ your 55.8% win rate by count (91 of 163 closed deals won)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Recommendations address sales and RevOps; limits and settings are described for the reader, with no agent steps.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Outside-band reps (7 + 4), moves (16 + 9) and the hire counts agree across the table, text and recommendations; the poor after-move result for Mid-market is shown openly.",
+   "quote": "| Mid-market (indicative only) | 9 | $663,022 | 0.519 | 8.05 | 7 | rebalance | 0.331, 7 |"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "fail",
+   "reason": "It recommends hiring 27 reps (or 54) for a team of 20 active reps, more than doubling it in a year. The exception doesn't apply: quotas sum to 1.06x of target, not well short. Only the 211-hire option is called unrealistic, because the limit is 3x the team.",
+   "quote": "Hire 27 reps, opening the roles at the beginning of the plan year (or 54 if opened at the beginning of Q2)"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "2690",
+    "billing": "recurring",
+    "currency": "USD"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "HLP-CONNE-INBOX",
+   "currency": "USD",
+   "set": {
+    "list_price": "770"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price USD",
+   "set": {
+    "config": {
+     "currency": "USD",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "770"
+      },
+      {
+       "from": "20",
+       "unit_price": "693"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

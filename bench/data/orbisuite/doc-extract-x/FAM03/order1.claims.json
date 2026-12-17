@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 6,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Ziasthis",
+      "value": "Ziasthis"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: December 26, 2025",
+      "value": "2025-12-26"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 6,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Start Date: January 1, 2026",
+      "value": "2026-01-01"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-6",
+      "page": 6,
+      "quote": "The Agency keeps a team available for the Client and is paid for doing so whether or not the Client calls on it: $4,950.00 for every month of the engagement.",
+      "value": "4950.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "m in o"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer Name: Ziasthis",
+      "value": "Ziasthis Holdings"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongpage-9",
+      "page": 7,
+      "quote": "The Agency keeps a team available for the Client and is paid for doing so whether or not the Client calls on it: $4,950.00 for every month of the engagement.",
+      "value": "4950.00"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signed On: December 33, 2025",
+      "value": "2025-12-26"
+    }
+  ]
+}

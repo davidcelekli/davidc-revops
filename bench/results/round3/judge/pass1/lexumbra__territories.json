@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer-group means, CVs, move counts, capacity gap and hire counts recompute from balance_scorecard.csv, before_after.csv, moves.csv and segment_options.csv (e.g. Enterprise mean 2,291,583,000; 377,244,000-221,863,445=155,380,555).",
+   "quote": "- Balance moves: **13** companies (4.1% of companies, 4.1% of potential)."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Data is INR, yet the report shows a USD figure for a quota benchmark (\"USD 875K\"); a currency code other than INR appears although the data has none. It is labelled a US reference, but still breaks the single-currency rule.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings and labels (Mean, CV, Max / min, Outside band, After moves) match what the numbers show.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Bracketed source tags are provenance, not agent instructions or file notes; no placeholders found.",
+   "quote": "Locks applied: 1 accounts (locks file and `locked` column)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Section totals agree: 4 + 9 = 13 moves, 2 Enterprise and 3 Mid-market reps outside the band, matching before_after.csv.",
+   "quote": "Where each group stopped: Enterprise: thresholds met; Mid-market: disruption budget reached: 9 of 90 companies moved (10.0%)"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The 99, 200 and 787 hire options are explicitly marked \"Not a plan\" and shown for arithmetic only, next to the 14-rep team.",
+   "quote": "3 of these option(s) need more than 3x the current team of 14 active reps (42 hires) [pack default]: no team absorbs that in a year, so they are shown for the arithmetic, not as options."
+  }
+ ]
+}

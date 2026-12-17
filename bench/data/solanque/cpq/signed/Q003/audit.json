@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SOLA-Q003",
+      "quote_sha256": "affed7e0906b28ce3337581eca5fe263513e29f3e193c591b917c4fe7f0dc4c5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Jory Thusssurn",
+          "email": "jory.thusssurn@gruxlolt.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Otto Triaxhou",
+          "email": "otto.triaxhou@solanque.example"
+        }
+      ],
+      "document_sha256": "15b024db141c7b477ba3774b05f6efbd5c7fb357a71416c6c34beede0f0f25fd",
+      "manifest_sha256": "1fd33bf564c333851c28ed20dbd85e3ed00561dd40a6feca5ec9501291107abe",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "30b17ab07f927f68cef5398b9e2a532bcf53ce36a432b8980dbbd5d2d6b286c8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Jory Thusssurn",
+      "email": "jory.thusssurn@gruxlolt.example",
+      "signature_text": "Jory Thusssurn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "15b024db141c7b477ba3774b05f6efbd5c7fb357a71416c6c34beede0f0f25fd",
+      "manifest_sha256": "1fd33bf564c333851c28ed20dbd85e3ed00561dd40a6feca5ec9501291107abe",
+      "prev_hash": "30b17ab07f927f68cef5398b9e2a532bcf53ce36a432b8980dbbd5d2d6b286c8",
+      "hash": "966b17eb142aff6bbc5134fe7db78b3e7b874d46614e53587cacd4475d22f1dc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Otto Triaxhou",
+      "email": "otto.triaxhou@solanque.example",
+      "signature_text": "Otto Triaxhou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "15b024db141c7b477ba3774b05f6efbd5c7fb357a71416c6c34beede0f0f25fd",
+      "manifest_sha256": "1fd33bf564c333851c28ed20dbd85e3ed00561dd40a6feca5ec9501291107abe",
+      "prev_hash": "966b17eb142aff6bbc5134fe7db78b3e7b874d46614e53587cacd4475d22f1dc",
+      "hash": "dc8024fc5fa807c57704d8e444b6c93ee6a9b5e6c0d2d5dd8b165f9caf31a3f0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "15b024db141c7b477ba3774b05f6efbd5c7fb357a71416c6c34beede0f0f25fd",
+      "manifest_sha256": "1fd33bf564c333851c28ed20dbd85e3ed00561dd40a6feca5ec9501291107abe",
+      "prev_hash": "dc8024fc5fa807c57704d8e444b6c93ee6a9b5e6c0d2d5dd8b165f9caf31a3f0",
+      "hash": "c8bfda341fdddb925d69ff8a3041684d3e386c5592f23601e6efab8a110a92af"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "33f04b628bd8e631af50459cf57c1487b76466dd7c68b0c103a779f4ed316083",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "15b024db141c7b477ba3774b05f6efbd5c7fb357a71416c6c34beede0f0f25fd",
+      "manifest_sha256": "1fd33bf564c333851c28ed20dbd85e3ed00561dd40a6feca5ec9501291107abe",
+      "prev_hash": "c8bfda341fdddb925d69ff8a3041684d3e386c5592f23601e6efab8a110a92af",
+      "hash": "421ae30e957689a971093e9c5a842de15a6ebd8443ff79ce7350bc6a70513914"
+    }
+  ]
+}

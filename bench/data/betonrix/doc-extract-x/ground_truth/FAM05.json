@@ -1,0 +1,361 @@
+{
+  "account": "Gocia Ltd",
+  "account_id": "A00281",
+  "arr": [
+    {
+      "arr": 270720,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "annuals": [
+        270720
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.md",
+      "format": "md",
+      "free_months": 2,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 90,
+      "number": "OF-2025-0513",
+      "one_time": 40600,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 270720,
+          "end": "2027-07-31",
+          "fee": 541440,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1152,
+          "qty": 235,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Yearly casting agreement",
+      "quote_total": 553027,
+      "recurring": 496320,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Wilf Virgruss",
+        "Amos Humpos"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 13550,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 536920,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-09-21",
+      "distractors": [],
+      "end": "2026-06-30",
+      "fee": 542000,
+      "file": "doc-extract-x/FAM05/sow.docx",
+      "format": "docx",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 135500,
+          "due": "2025-10-31",
+          "name": "Signature of this order",
+          "pct": 25
+        },
+        {
+          "amount": 271000,
+          "due": "2026-03-31",
+          "name": "Delivery",
+          "pct": 50
+        },
+        {
+          "amount": 135500,
+          "due": "2026-06-30",
+          "name": "Final acceptance",
+          "pct": 25
+        }
+      ],
+      "net_days": 30,
+      "number": "SOW-2025-503",
+      "one_time": 542000,
+      "pages": 5,
+      "periods": [],
+      "product": "Yearly casting agreement",
+      "quote_total": 520320,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Moss Gaehen",
+        "Ada Sturbroul"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 43450,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.9"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-06-15"
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "split": [
+        50,
+        50
+      ],
+      "start": "2025-10-01",
+      "tcv": 542000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 22560,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 67680,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Kiaxmark Oy",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 20",
+    "Countries and people we cannot serve": "Section 9",
+    "Disruption of Deliveries": "Section 10",
+    "Fees": "Section 18",
+    "If someone sues you because of us": "Section 11",
+    "Integrity Clause": "Section 4",
+    "Passing this on to somebody else": "Section 5",
+    "Personal data": "Section 8",
+    "Responsible Use of Models": "Section 3",
+    "Rights in Work Results": "Section 12",
+    "Rights of the Court of Auditors": "Section 6",
+    "Safeguarding Clause": "Section 14",
+    "Signing": "Section 7",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 19",
+    "Terms Used on the Marketplace": "Section 1",
+    "What carries on afterwards": "Section 16",
+    "What you can expect from us": "Section 17",
+    "When you need help": "Section 15",
+    "Which page to follow": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 270720,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Yearly casting agreement",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "sow"
+}

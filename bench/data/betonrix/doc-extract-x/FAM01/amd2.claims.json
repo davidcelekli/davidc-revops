@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Non-renewal notice: 45 days prior to expiry, in writing, by either party",
+      "value": "45 days"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/07/2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Trusia",
+      "value": "Trusia"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Non-renewal notice: 45 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/07/2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Non-renewal notice: 52 days prior to expiry, in writing, by either party",
+      "value": "45 days"
+    }
+  ]
+}

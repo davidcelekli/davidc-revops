@@ -21,7 +21,8 @@
     "status",
     "tier"
    ],
-   "not_read": []
+   "not_read": [],
+   "unknown_types": {}
   },
   "provisioning": {
    "file": "provisioning.csv",
@@ -531,6 +532,7 @@
   ]
  },
  "notes": [
+  "2 deal(s) start on a weekend or holiday: their provisioning service level and time to provision count from the next business day, so a same-day level is due that day",
   "tickets left out: duplicate row 2, raised by staff 1, spam 1",
   "6 ticket(s) name an account not in the accounts file: counted as without an account (Unknown Startup)"
  ],
@@ -597,7 +599,7 @@
    "definition": "hours from ticket creation to the first human reply, on the tier's clock",
    "value": "20.0h past target",
    "threshold": "8h (weekdays); escalate 1h past",
-   "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+   "threshold_source": "[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target",
    "evidence": "tickets.csv row 364 (Thorne Capital)",
    "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
@@ -609,7 +611,7 @@
    "definition": "hours from ticket creation to the first human reply, on the tier's clock",
    "value": "2.5h past target",
    "threshold": "8h (weekdays); escalate 1h past",
-   "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+   "threshold_source": "[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target",
    "evidence": "tickets.csv row 166 (Islay Data Co)",
    "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
@@ -621,7 +623,7 @@
    "definition": "hours from ticket creation to the first human reply, on the tier's clock",
    "value": "3.0h past target",
    "threshold": "8h (weekdays); escalate 1h past",
-   "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+   "threshold_source": "[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target",
    "evidence": "tickets.csv row 221 (Orrin Logistics)",
    "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
@@ -633,7 +635,7 @@
    "definition": "hours from ticket creation to the first human reply, on the tier's clock",
    "value": "3.0h past target",
    "threshold": "8h (weekdays); escalate 1h past",
-   "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+   "threshold_source": "[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target",
    "evidence": "tickets.csv row 416 (Gorsey Energy)",
    "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
@@ -645,7 +647,7 @@
    "definition": "hours from ticket creation to the first human reply, on the tier's clock",
    "value": "30.0h past target",
    "threshold": "8h (weekdays); escalate 1h past",
-   "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+   "threshold_source": "[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target",
    "evidence": "tickets.csv row 438 (Bexley Tools)",
    "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },

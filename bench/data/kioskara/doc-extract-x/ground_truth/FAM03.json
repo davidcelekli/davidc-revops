@@ -1,0 +1,288 @@
+{
+  "account": "Sussbase AG",
+  "account_id": "A00041",
+  "arr": [
+    {
+      "arr": 4536000,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "annuals": [
+        4536000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-23",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM03/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 45,
+      "number": "OF-2025-0315",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 4536000,
+          "end": "2027-10-31",
+          "fee": 9072000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 43200,
+          "qty": 105,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Freezer fleet plan",
+      "quote_total": 9072000,
+      "recurring": 9072000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Yves Nythshurn",
+        "Zuri Kerkbei"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 9072000,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          198350,
+          217925,
+          98121,
+          115463,
+          171574,
+          126688,
+          163788,
+          129782,
+          235835,
+          237069,
+          237556,
+          90826,
+          265034,
+          229608,
+          239577,
+          247535,
+          266826,
+          206846,
+          224239,
+          151604,
+          112038,
+          228748,
+          137170,
+          98406
+        ],
+        "rates": [
+          36.0,
+          28.000000000000004,
+          21.0
+        ],
+        "tops": [
+          20000,
+          80000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1134000,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 1134000,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Sterkport GmbH",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 11",
+    "Extent of Liability": "Section 14",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 16",
+    "If someone sues you because of us": "Section 12",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 6",
+    "Rights in Work Results": "Section 13",
+    "Safeguarding Clause": "Section 17",
+    "Secrecy": "Section 8",
+    "Signing": "Section 9",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 18",
+    "What you can expect from us": "Section 20",
+    "When you need help": "Section 19",
+    "Which page to follow": "Section 15"
+  },
+  "segments": [
+    {
+      "annual": 4536000,
+      "doc": "order1",
+      "end": "2027-10-31",
+      "line": "Freezer fleet plan",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "commission"
+}

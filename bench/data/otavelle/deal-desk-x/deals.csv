@@ -1,0 +1,9 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Saeridge Ltd,Hale Breistu,Enterprise,won,2024-07-20,Clinic care plan FAM01r,320,960,960,0.00%,36,net 45,2024-08-01,2024-08-01,swap_rights,,,,EUR
+FAM02-order1,Hilex Pty Ltd,Noor Curkpo,Enterprise,won,2023-06-22,Clinic care plan FAM021,645,1440,1224,15.00%,36,net 60,2023-07-01,2023-07-01,liquidated_damages;ramp;swap_rights,VP Sales,competitive,2023-06-20,SEK
+FAM02-order2,Hilex Pty Ltd,Dorin Helei,Enterprise,won,2024-12-15,Clinic care plan FAM022,685,4800,3360,30.00%,24,net 90,2025-01-01,2025-01-01,exclusivity;ramp;source_escrow;swap_rights,,competitive,,SEK
+FAM03-order1,Veirkmere AG,Ilse Taelsirn,Enterprise,won,2025-02-17,Clinic care plan FAM031,30,1200,1140,5.00%,24,net 90,2025-03-01,2025-03-01,opt_out;swap_rights,,competitive,,EUR
+FAM04-order,Groustael,Edda Bresssturk,Enterprise,won,2024-05-23,Clinic care plan FAM04r,35,1440,1080,25.00%,36,net 30,2024-06-01,2024-06-01,roadmap;side_letter;swap_rights;termination_for_convenience,CFO,competitive,2024-05-21,EUR
+FAM05-order1,Zylia,Zara Quaenwond,Enterprise,won,2025-10-26,Clinic care plan FAM051,60,4800,3600,25.00%,24,net 120,2025-11-01,2025-11-01,mfn;ramp;side_letter;swap_rights,,competitive,,DKK
+FAM05-order2,Zylia,Wren Teisqual,Enterprise,won,2026-10-09,Retired charger FAM052,15,9600,7680,20.00%,12,net 30,2026-11-01,2026-11-01,liquidated_damages;side_letter;swap_rights,Manager,competitive,2026-10-07,DKK
+CONTROL-1,Control account,Hale Breistu,Enterprise,won,2026-06-26,Clinic care plan FAM01r,320,960,960,0%,12,net 30,2026-07-01,2026-07-01,,,,,EUR

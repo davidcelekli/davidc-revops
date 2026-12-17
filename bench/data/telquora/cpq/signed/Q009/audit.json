@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELQ-Q009",
+      "quote_sha256": "b687c6580dfe51f218d0a796ae0a89e4827ffde0874472e977b1322d1a3ba646",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Amos Ponjeim",
+          "email": "amos.ponjeim@zirngate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Kournzo",
+          "email": "cora.kournzo@telquora.example"
+        }
+      ],
+      "document_sha256": "3a0d21a35f564f0f6108dd49cdb0077c7ec267916db3b5f0b84eafe0186aa127",
+      "manifest_sha256": "526c26435e5491a7b9d227a9cb48e6b40294ec475c2f84882d54228e78a6dfa2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "48b4f93eb346d0fdb9d04d4ca6d13f939e1a2e39c714f9e12b518f8d7e5ead2c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Amos Ponjeim",
+      "email": "amos.ponjeim@zirngate.example",
+      "signature_text": "Amos Ponjeim",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3a0d21a35f564f0f6108dd49cdb0077c7ec267916db3b5f0b84eafe0186aa127",
+      "manifest_sha256": "526c26435e5491a7b9d227a9cb48e6b40294ec475c2f84882d54228e78a6dfa2",
+      "prev_hash": "48b4f93eb346d0fdb9d04d4ca6d13f939e1a2e39c714f9e12b518f8d7e5ead2c",
+      "hash": "801f5bc971b77e9ca7bbf08a067730a7b471920ce64101b89ccffd93956466f4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Kournzo",
+      "email": "cora.kournzo@telquora.example",
+      "signature_text": "Cora Kournzo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3a0d21a35f564f0f6108dd49cdb0077c7ec267916db3b5f0b84eafe0186aa127",
+      "manifest_sha256": "526c26435e5491a7b9d227a9cb48e6b40294ec475c2f84882d54228e78a6dfa2",
+      "prev_hash": "801f5bc971b77e9ca7bbf08a067730a7b471920ce64101b89ccffd93956466f4",
+      "hash": "dd2d6f48904ee998f1cdb273586e4775fac62d719df45cfa3451ed068e17bce2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3a0d21a35f564f0f6108dd49cdb0077c7ec267916db3b5f0b84eafe0186aa127",
+      "manifest_sha256": "526c26435e5491a7b9d227a9cb48e6b40294ec475c2f84882d54228e78a6dfa2",
+      "prev_hash": "dd2d6f48904ee998f1cdb273586e4775fac62d719df45cfa3451ed068e17bce2",
+      "hash": "7784565e85c0e0910b96fe7ec2b3cb9727f22cb6259c17cd33cf76a73b2326e8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c9985037a82a77f98041a125ca2d909cd084b0bbacbeee6395c112ee86678dc1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3a0d21a35f564f0f6108dd49cdb0077c7ec267916db3b5f0b84eafe0186aa127",
+      "manifest_sha256": "526c26435e5491a7b9d227a9cb48e6b40294ec475c2f84882d54228e78a6dfa2",
+      "prev_hash": "7784565e85c0e0910b96fe7ec2b3cb9727f22cb6259c17cd33cf76a73b2326e8",
+      "hash": "4446c9c5302ef33e3fbab34aa9f8a5779789dffc32f17e5c3c5db698b290ffd7"
+    }
+  ]
+}

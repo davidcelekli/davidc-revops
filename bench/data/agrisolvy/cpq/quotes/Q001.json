@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Otto Stytror",
+    "billing_email": "ap@baemloft.example",
+    "company_number": "CN-76976",
+    "name": "Baemloft LLC",
+    "phone": "555-0118",
+    "po_number": "PO-7717",
+    "registered_address": "25 Example Road",
+    "tax_id": "EX-TAX-276955"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "GRS-SCOUT-PLAN"
+    },
+    {
+      "quantity": "52",
+      "sku": "GRS-DRONE-LEASE"
+    }
+  ],
+  "name": "Order form: Baemloft LLC",
+  "signatories": [
+    {
+      "email": "otto.stytror@baemloft.example",
+      "name": "Otto Stytror",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "greer.biakiav@agrisolvy.example",
+      "name": "Greer Biakiav",
+      "role": "provider",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Baemloft LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AGRI-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Agrisolvy Inc.",
+    "seller_name": "Agrisolvy",
+    "use_case": "Automation for Baemloft LLC"
+  }
+}

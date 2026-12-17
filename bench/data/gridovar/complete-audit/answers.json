@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Nobody owns it. We notice when cash is short.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "overdue-invoices-not-chased"
+   ]
+  },
+  "CAD-Q01": {
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
+  },
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q10": {
+   "answer": "An email with the customer's name. What was promised stays with the rep.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "DDK-Q09": {
+   "answer": "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q01": {
+   "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q04": {
+   "answer": "There is one field. It says MQL, Called twice, Qualified or On holiday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stage-and-status-mixed"
+   ]
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
+  },
+  "PIP-Q05": {
+   "answer": "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q07": {
+   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q03": {
+   "answer": "Usually when their procurement team sends the questionnaire, the week we expected to sign.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "security-review-found-late"
+   ]
+  },
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q03": {
+   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q10": {
+   "answer": "We know the total. The reason is blank on most of them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "churn-not-classified"
+   ]
+  },
+  "RTD-Q01": {
+   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "revops-as-ticket-queue"
+   ]
+  },
+  "SUP-Q02": {
+   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

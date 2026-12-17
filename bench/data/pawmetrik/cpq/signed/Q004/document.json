@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stounstack Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Nussnouss",
+      "email": "nell.nussnouss@stounstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Wagei",
+      "email": "zev.wagei@pawmetrik.example",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ed776ef47b63b62e3599667346e3bf54b1610b5bfbff78cdac55dad8d1c46c3d",
+    "document.html": "7dc7564e0fe6eb4862683f890df75b7490877841c26e6776951adc45c96313fa",
+    "document.pdf": "921d1c174c272653437e55700a4db84a36c2d5fd421c3c6553ac72ba20cb46de"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "a68eca4f0d0e5cf62123614e2f182b9ac147c912fb39c0a12576898c8b448305",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

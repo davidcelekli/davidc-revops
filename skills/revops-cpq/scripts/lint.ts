@@ -8,7 +8,8 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { maybe, need, parseArgs, run } from "./lib/cli.ts";
 import { InputError } from "./lib/check.ts";
-import { DEFAULT_LINT, lintText, readLintConfig, signatureParties } from "./lib/lint.ts";
+import { DEFAULT_LINT, EXAMPLE_TERMS, lintText, readLintConfig, signatureParties } from "./lib/lint.ts";
+import { exampleTerms } from "./lib/wording.ts";
 
 run(() => {
   const args = parseArgs(process.argv.slice(2), ["document", "template", "party", "lint"]);
@@ -19,13 +20,17 @@ run(() => {
   if (!existsSync(markdownPath)) throw new InputError(`${target} has no document.md; give a document folder or a Markdown file`);
   const markdown = readFileSync(markdownPath, "utf8");
   let template = maybe(args, "template");
-  if (template === undefined && folder && existsSync(join(target, "document.json"))) {
-    const manifest = JSON.parse(readFileSync(join(target, "document.json"), "utf8")) as { template?: unknown };
-    if (typeof manifest.template === "string") template = manifest.template;
+  let examples = false;
+  if (folder && existsSync(join(target, "document.json"))) {
+    const manifest = JSON.parse(readFileSync(join(target, "document.json"), "utf8")) as { template?: unknown; wording?: { template_hash?: string } };
+    if (typeof manifest.template === "string") {
+      template ??= manifest.template;
+      examples = exampleTerms(manifest.template, manifest.wording?.template_hash);
+    }
   }
   const party = maybe(args, "party");
   const config = maybe(args, "lint");
   const parties = party === undefined ? signatureParties(markdown) : [party];
   const result = lintText(markdown, { template: template ?? "order_form", parties, config: config === undefined ? DEFAULT_LINT : readLintConfig(config) });
-  return { ok: result.errors.length === 0, template: template ?? "order_form", parties, ...result };
+  return { ok: result.errors.length === 0, template: template ?? "order_form", parties, ...result, warnings: [...(examples ? [EXAMPLE_TERMS] : []), ...result.warnings] };
 });

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SEMV-Q008",
+      "quote_sha256": "35b070b27377cdbf1ee17166f8cc11da7f1a4a568e8831e83a99d2e80eb6031b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Joss Prournkev",
+          "email": "joss.prournkev@losgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vero Trourkesk",
+          "email": "vero.trourkesk@semvektra.example"
+        }
+      ],
+      "document_sha256": "c330b5a04185df79e75b7603fe3984a7edaf05d0be6601e869c4c9b7b75c6874",
+      "manifest_sha256": "611cf9562db1c808e1ffb1b560c14e4bb0dfd68027ca255ab4b3f05d99681b55",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dfc6915fe457f7796c9279bf76745eb7a27b03be195bf10949c286ab1b47cbce"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Joss Prournkev",
+      "email": "joss.prournkev@losgrove.example",
+      "signature_text": "Joss Prournkev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c330b5a04185df79e75b7603fe3984a7edaf05d0be6601e869c4c9b7b75c6874",
+      "manifest_sha256": "611cf9562db1c808e1ffb1b560c14e4bb0dfd68027ca255ab4b3f05d99681b55",
+      "prev_hash": "dfc6915fe457f7796c9279bf76745eb7a27b03be195bf10949c286ab1b47cbce",
+      "hash": "8a788790c432c6a25c83f63a943084d72232fd2d68ca2ed57b7ccd6d5b7c3701"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vero Trourkesk",
+      "email": "vero.trourkesk@semvektra.example",
+      "signature_text": "Vero Trourkesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c330b5a04185df79e75b7603fe3984a7edaf05d0be6601e869c4c9b7b75c6874",
+      "manifest_sha256": "611cf9562db1c808e1ffb1b560c14e4bb0dfd68027ca255ab4b3f05d99681b55",
+      "prev_hash": "8a788790c432c6a25c83f63a943084d72232fd2d68ca2ed57b7ccd6d5b7c3701",
+      "hash": "e70329d5be1ef48e647808b2f23dd798adf01e135f1f2b0f6ffb55f331e25184"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c330b5a04185df79e75b7603fe3984a7edaf05d0be6601e869c4c9b7b75c6874",
+      "manifest_sha256": "611cf9562db1c808e1ffb1b560c14e4bb0dfd68027ca255ab4b3f05d99681b55",
+      "prev_hash": "e70329d5be1ef48e647808b2f23dd798adf01e135f1f2b0f6ffb55f331e25184",
+      "hash": "10c406fffe0f56faa4309ea63717b3cf5ad08e84d7663401aec3f07b107a79b2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "120eb19fedfe5c6950e063644c208cf95a1ab88273662835e1a16e7328f256dd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c330b5a04185df79e75b7603fe3984a7edaf05d0be6601e869c4c9b7b75c6874",
+      "manifest_sha256": "611cf9562db1c808e1ffb1b560c14e4bb0dfd68027ca255ab4b3f05d99681b55",
+      "prev_hash": "10c406fffe0f56faa4309ea63717b3cf5ad08e84d7663401aec3f07b107a79b2",
+      "hash": "c7190f13560c6103a3b885b72e60e2ed944eb425efc1638b5ad1f5c457d1ab6e"
+    }
+  ]
+}

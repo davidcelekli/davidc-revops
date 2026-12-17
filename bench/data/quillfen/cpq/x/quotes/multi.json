@@ -1,0 +1,148 @@
+{
+ "name": "Order form: Diapei Inc",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 60,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Diapei Inc",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40210",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Bram Sherngyn",
+  "billing_email": "ap@diapei.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Quillfen",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-QUIL-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Diapei Inc only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Quillfen",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bram Sherngyn",
+   "email": "bram.sherngyn@diapei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wilf Giaxjo",
+   "email": "wilf.giaxjo@quillfen.example",
+   "title": "Sales and Service Representative"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "100",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SUP-PREM"
+    },
+    {
+     "quantity": "1",
+     "sku": "ONBOARD"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "100",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SUP-PREM"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "100",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SUP-PREM"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "100",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SUP-PREM"
+    }
+   ]
+  },
+  {
+   "key": "year_5",
+   "label": "Year 5",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "QLL-CALIB-INSTR-YEAR"
+    },
+    {
+     "quantity": "100",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SUP-PREM"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

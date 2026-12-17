@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quiavsheis LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Thethna",
+      "email": "tamsin.thethna@quiavsheis.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Dony",
+      "email": "wyn.dony@voltumi.example",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ece3c14e6b4183197387d15323ef4de204c71f56069a4971ef2c47ef1af9bb88",
+    "document.html": "3dec71566b1ba5dd51547b11f7bf7895f813e3caf34e3829ca319fc9f8981a5f",
+    "document.pdf": "9bab48b27e07385a44592931aa6814bd895c857b61b958a1db51a9b38ece1cc7"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "339a470f8c003449752c7a8d545908193c2dd0b44e1376ee46e4bcf387c4b468",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

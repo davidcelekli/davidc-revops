@@ -1,0 +1,59 @@
+{
+  "currency": "SEK",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Ines Dreirkhae",
+    "billing_email": "ap@prerford.example",
+    "company_number": "CN-69861",
+    "name": "Prerford BV",
+    "phone": "555-0119",
+    "po_number": "PO-9481",
+    "registered_address": "83 Example Road",
+    "tax_id": "EX-TAX-342211"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+      "quantity": "5",
+      "sku": "LCK-CONNE-DOOR"
+    }
+  ],
+  "name": "Order form: Prerford BV",
+  "signatories": [
+    {
+      "email": "ines.dreirkhae@prerford.example",
+      "name": "Ines Dreirkhae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.brilji@locksmara.example",
+      "name": "Cora Brilji",
+      "role": "provider",
+      "title": "Property Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DK",
+    "entities_covered": "Prerford BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LOCK-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SE",
+    "seller_legal_name": "Locksmara Inc.",
+    "seller_name": "Locksmara",
+    "use_case": "Compliance for Prerford BV"
+  }
+}

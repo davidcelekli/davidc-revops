@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Koultfield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ilse Seintrae",
+      "email": "ilse.seintrae@koultfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Preifox",
+      "email": "cora.preifox@clausarium.example",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "c1bc6af5171f9781a990d42b2ba1b7ffcb62b5d92e683fb2245213062d1643e0",
+    "document.html": "d711f919288dd9f15e92556a74e23839f67a38d7a23888dc6f693275524bfbc3",
+    "document.pdf": "6fb622e17202dae1a548428a87ed0ed70a802644866deffaa19e8fce4534b0b4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ad13a675f3a65497816f06aaa32bbabc3a4e4c969098ec0f2b782312064603f3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

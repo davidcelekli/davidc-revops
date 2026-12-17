@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 3%.",
+      "value": 3
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Each month that the service is on costs you $5,100.00, before tax.",
+      "value": "5100.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription End Date: March 31, 2026",
+      "value": "2026-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "free_months",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Includes 3 months at no charge at the start of the Initial Term; the value of these months is not billed and not recoverable.",
+      "value": 3
+    },
+    {
+      "field": "discount",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Discount: 15%",
+      "value": 15
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 3%.",
+      "value": 4
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Each month that the service is on costs you $5,100.00, before tax.",
+      "value": "5610.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 10%.",
+      "value": 3
+    }
+  ]
+}

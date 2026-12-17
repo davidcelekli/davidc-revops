@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dyssgrove Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Jialei",
+      "email": "kit.jialei@dyssgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Daervei",
+      "email": "kit.daervei@civarno.example",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "fe7bda66f19c8edf927d30c6c2ee8f3e0e3598fc59c276c36de66518cc8845cf",
+    "document.html": "168dd761c6766a2232d8fa74e91dcc7a00466aefe530053bde6cfc576fc6e9ae",
+    "document.pdf": "663fadf44a450cd36c8d3aa620da138975c3f90ddf07416821c98d7847411aca"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f2801e427e9b000fd85dae1e2a7061bcf716080148274061d12e8f66e8a94a2f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

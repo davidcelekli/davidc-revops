@@ -1,0 +1,11 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Seiwell BV,FAM01-order,2025-08-01,2028-07-31,36,71280,quarterly,advance,net 120,AUD,no,subscription
+FAM02-order1-P1,Raessford SA,FAM02-order1,2023-07-01,2024-06-30,12,55080,quarterly,advance,net 30,NZD,no,subscription
+FAM02-order1-P2,Raessford SA,FAM02-order1,2024-07-01,2024-12-31,6,88740,quarterly,advance,net 30,NZD,no,subscription
+FAM02-order2-P1,Raessford SA,FAM02-order2,2025-01-01,2026-12-31,24,159360,upfront,advance,net 45,NZD,no,subscription
+FAM03-order1-P1,Lanport,FAM03-order1,2025-08-01,,,107100,monthly,arrears,net 90,NZD,yes,subscription
+FAM04-order1-P1,Theivale,FAM04-order1,2024-12-01,2027-11-30,36,34200,quarterly,advance,net 90,AUD,no,subscription
+FAM04-order1-P2,Theivale,FAM04-order1,2024-12-01,2025-05-31,6,22800,quarterly,advance,net 90,AUD,no,subscription
+FAM05-order1-P1,Mendford,FAM05-order1,2025-11-01,2026-10-31,12,60420,upfront,advance,net 120,AUD,no,subscription
+FAM05-order1-P2,Mendford,FAM05-order1,2026-11-01,2027-10-31,12,91200,upfront,advance,net 120,AUD,no,subscription
+FAM05-order2-P1,Mendford,FAM05-order2,2026-05-01,2027-04-30,12,32400,monthly,arrears,net 30,AUD,no,subscription

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Weloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Gystas",
+      "email": "joss.gystas@weloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Elin Peildren",
+      "email": "elin.peildren@portalune.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "b69a55314a82fefaa59bccea967e9e3ec7425cdda429a9563744eafbe906eee5",
+    "document.html": "49078ca085d4d78505df0bb76c94ab49e71eb613eed64461dbe3017372977d0d",
+    "document.pdf": "79067a2e79e5920a7aa252ea683fe2663fa87c96646411cce8bcae9b660c03ef"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "377a80b63a81b134d8d391be5eed23855601522b45c1e4ab9e5540d2f2f057c6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

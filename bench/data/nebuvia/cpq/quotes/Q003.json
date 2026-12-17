@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Mael Miagrult",
+    "billing_email": "ap@shoumark.example",
+    "company_number": "CN-10266",
+    "name": "Shoumark Oy",
+    "phone": "555-0178",
+    "po_number": "PO-2229",
+    "registered_address": "7 Example Road",
+    "tax_id": "EX-TAX-495259"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "NBV-REGIO-FOREC-LICEN"
+    },
+    {
+      "quantity": "34",
+      "sku": "NBV-SOIL-PROBE-FEED"
+    }
+  ],
+  "name": "Order form: Shoumark Oy",
+  "signatories": [
+    {
+      "email": "mael.miagrult@shoumark.example",
+      "name": "Mael Miagrult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.gourkcou@nebuvia.example",
+      "name": "Rafe Gourkcou",
+      "role": "provider",
+      "title": "Data Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Shoumark Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NEBU-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Nebuvia Ltd",
+    "seller_name": "Nebuvia",
+    "use_case": "Operations for Shoumark Oy"
+  }
+}

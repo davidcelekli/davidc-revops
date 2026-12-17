@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "50 Example Road",
+    "billing_contact": "Joss Stuxque",
+    "billing_email": "ap@wecraft.example",
+    "company_number": "CN-87288",
+    "name": "Wecraft",
+    "phone": "555-0122",
+    "po_number": "PO-3588",
+    "registered_address": "31 Example Road",
+    "tax_id": "EX-TAX-188676"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "5",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Wecraft",
+  "signatories": [
+    {
+      "email": "joss.stuxque@wecraft.example",
+      "name": "Joss Stuxque",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.povgro@fraxolog.example",
+      "name": "Lene Povgro",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Wecraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Operations for Wecraft"
+  }
+}

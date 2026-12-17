@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Quiaskvale LLC",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 18,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Quiaskvale LLC",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40691",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Cora Proupia",
+  "billing_email": "ap@quiaskvale.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quiaskvale LLC only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Proupia",
+   "email": "cora.proupia@quiaskvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "20",
+     "sku": "BTN-STAND-SLAB"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-09-07",
+     "sku": "BTN-STAND-SLAB"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "45",
+     "sku": "BTN-STAND-SLAB"
+    }
+   ]
+  }
+ ]
+}

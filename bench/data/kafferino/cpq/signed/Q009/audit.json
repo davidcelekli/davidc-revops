@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KAFF-Q009",
+      "quote_sha256": "426dc9df608a7a5145ace5c21defba54c2778cd81db3cd3f0684941e6c6332fe",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Juty",
+          "email": "ulla.juty@kyxloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Guza",
+          "email": "wilf.guza@kafferino.example"
+        }
+      ],
+      "document_sha256": "c64bfee1f00f7c1bca23da2e2c9922b6316c52ec5d9559ce2ef6ad98a098ef05",
+      "manifest_sha256": "49bdd6defb68bc018553d0797d277b2aab9aa119aef0711567d2b6ec108a77a1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5b0ee9c8e7e08329b2f732c28821da08d218306b9163e111b050c1c3385fe121"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Juty",
+      "email": "ulla.juty@kyxloft.example",
+      "signature_text": "Ulla Juty",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c64bfee1f00f7c1bca23da2e2c9922b6316c52ec5d9559ce2ef6ad98a098ef05",
+      "manifest_sha256": "49bdd6defb68bc018553d0797d277b2aab9aa119aef0711567d2b6ec108a77a1",
+      "prev_hash": "5b0ee9c8e7e08329b2f732c28821da08d218306b9163e111b050c1c3385fe121",
+      "hash": "bfe9cf0f87fa03c0c17e5f7a7ce6d26ed3ea974d42395d3cf918883621c58843"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Guza",
+      "email": "wilf.guza@kafferino.example",
+      "signature_text": "Wilf Guza",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c64bfee1f00f7c1bca23da2e2c9922b6316c52ec5d9559ce2ef6ad98a098ef05",
+      "manifest_sha256": "49bdd6defb68bc018553d0797d277b2aab9aa119aef0711567d2b6ec108a77a1",
+      "prev_hash": "bfe9cf0f87fa03c0c17e5f7a7ce6d26ed3ea974d42395d3cf918883621c58843",
+      "hash": "2fe057bb31aa643613d700248864418a5eb06d13f235ed026dd796a709c5b4f6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c64bfee1f00f7c1bca23da2e2c9922b6316c52ec5d9559ce2ef6ad98a098ef05",
+      "manifest_sha256": "49bdd6defb68bc018553d0797d277b2aab9aa119aef0711567d2b6ec108a77a1",
+      "prev_hash": "2fe057bb31aa643613d700248864418a5eb06d13f235ed026dd796a709c5b4f6",
+      "hash": "bdd112a52f0a48ba42d769f7e3a2b382ad3776b6b2bdbf74e70343c7f16bd8f2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "458f8d1553314e4e0a2ddb478633e7e819aabfe54dcb587e53e8bd95c3a25a72",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c64bfee1f00f7c1bca23da2e2c9922b6316c52ec5d9559ce2ef6ad98a098ef05",
+      "manifest_sha256": "49bdd6defb68bc018553d0797d277b2aab9aa119aef0711567d2b6ec108a77a1",
+      "prev_hash": "bdd112a52f0a48ba42d769f7e3a2b382ad3776b6b2bdbf74e70343c7f16bd8f2",
+      "hash": "c765b5f4c870bd97818783a6da96f9a8cf64c9873d1646c19a2706f3d86824df"
+    }
+  ]
+}

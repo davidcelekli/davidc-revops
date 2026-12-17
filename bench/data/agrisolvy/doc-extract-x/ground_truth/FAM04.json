@@ -1,0 +1,546 @@
+{
+  "account": "Noford",
+  "account_id": "A00081",
+  "arr": [
+    {
+      "arr": 575280,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 691920,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 403920,
+      "date": "2027-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-09-01"
+    }
+  ],
+  "country": "AU",
+  "currency": "AUD",
+  "docs": [
+    {
+      "annuals": [
+        575280
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-08-23",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-08-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM04/order1.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 403920,
+          "name": "Scouting plan",
+          "price": 612,
+          "qty": 660
+        },
+        {
+          "annual": 171360,
+          "name": "Flight cover",
+          "price": 612,
+          "qty": 280
+        }
+      ],
+      "list_price": 720,
+      "net_days": 90,
+      "number": "OF-2024-0411",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 575280,
+          "end": "2027-08-31",
+          "fee": 1725840,
+          "label": "Period 1",
+          "months": 36,
+          "price": 612,
+          "qty": 940,
+          "start": "2024-09-01"
+        }
+      ],
+      "product": "Scouting plan",
+      "quote_total": 1656806,
+      "recurring": 1725840,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Ulla Stuthraerk",
+        "Cass Raessbu"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 5850
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 23050
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-09-01",
+      "start_event": null,
+      "tcv": 1725840,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 575280,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        288000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-06",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2025-0421",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 288000,
+          "end": "2027-02-28",
+          "fee": 576000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 960,
+          "qty": 300,
+          "start": "2025-03-01"
+        }
+      ],
+      "product": "Flight cover",
+      "quote_total": 576000,
+      "recurring": 576000,
+      "relation": {
+        "items": "Flight cover",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Hana Droudem",
+        "Calla Rofei"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2950
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 5850
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 576000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 288000,
+        "kind": "commitment",
+        "overage": 2.6,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-08-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-08-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-09-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 143820,
+        "date": "2024-09-01",
+        "due": "2024-11-30",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 143820,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 100980,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-08-31",
+        "start": "2027-06-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 72000,
+        "date": "2025-03-01",
+        "due": "2025-04-15",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Doskjy",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 9",
+    "Counterparts": "Section 10",
+    "Data Protection": "Section 11",
+    "Earlier Agreements": "Section 5",
+    "Events Beyond Control": "Section 13",
+    "Export Control": "Section 12",
+    "Fees": "Section 1",
+    "Governing Law": "Section 14",
+    "Indemnification": "Section 15",
+    "Insurance": "Section 16",
+    "Liability": "Section 18",
+    "Prevention of Bribery": "Section 7",
+    "Proprietary Rights": "Section 17",
+    "Records and Inspection": "Section 8",
+    "Restrictions on Use": "Section 6",
+    "Service of Notices": "Section 19",
+    "Special Terms": "Section 6",
+    "Sub-Contracting": "Section 20",
+    "Support": "Section 21",
+    "Survival": "Section 22",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "Warranties": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 403920,
+      "doc": "order1",
+      "end": "2027-08-31",
+      "line": "Scouting plan",
+      "start": "2024-09-01"
+    },
+    {
+      "annual": 171360,
+      "doc": "order1",
+      "end": "2025-02-28",
+      "line": "Flight cover",
+      "start": "2024-09-01"
+    },
+    {
+      "annual": 288000,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Flight cover",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "partial"
+}

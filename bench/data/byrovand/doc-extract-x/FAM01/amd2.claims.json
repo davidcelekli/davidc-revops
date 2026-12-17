@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 7%.",
+      "value": 7
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Vianerk",
+      "value": "Vianerk"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 February 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 7%.",
+      "value": 8
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Vianerk",
+      "value": "Vianerk Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 14%.",
+      "value": 7
+    }
+  ]
+}

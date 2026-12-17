@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Raeskru Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Raeskru Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40469",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Gale Treha",
+  "billing_email": "ap@raeskru.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Raeskru Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Gale Treha",
+   "email": "gale.treha@raeskru.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KRV-SEASO-SUPPL-AGREE"
+  },
+  {
+   "quantity": "35",
+   "sku": "KRV-SEED-BAG"
+  },
+  {
+   "sku": "CUSTOM-CONNECT",
+   "quantity": "1",
+   "description": "Connector to the customer's own order system",
+   "unit_price": "22600"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Roadmap commitment",
+   "text": "The provider delivers the regional export module before the end of the second quarter."
+  }
+ ]
+}

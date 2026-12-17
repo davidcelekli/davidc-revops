@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: January 15, 2025",
+      "value": "2025-01-15"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The annual fee shall be payable by equal quarterly instalments in advance, the first such instalment being invoiced on the Commencement Date and the remainder at the start of each succeeding quarter.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: $40,800.00",
+      "value": "40800.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "This Order Form takes effect on February 1, 2025 and remains in force for a period of 24 months, expiring at the end of the day on January 31, 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "This Order Form takes effect on February 1, 2025 and remains in force for a period of 24 months, expiring at the end of the day on January 31, 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 24
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Annual Fee: $20,400.00",
+      "value": "20400.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: January 15, 2025",
+      "value": "2025-02-15"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The annual fee shall be payable by equal quarterly instalments in advance, the first such instalment being invoiced on the Commencement Date and the remainder at the start of each succeeding quarter.",
+      "value": "m in o"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Client: Koungate",
+      "value": "Koungate"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: January 22, 2025",
+      "value": "2025-01-15"
+    }
+  ]
+}

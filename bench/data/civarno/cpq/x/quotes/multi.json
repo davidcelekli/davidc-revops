@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Vosgae Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Vosgae Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Hollis Gopriax",
+  "billing_email": "ap@vosgae.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Civarno",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-CIVA-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vosgae Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Civarno",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Gopriax",
+   "email": "hollis.gopriax@vosgae.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ilse Quourngrénd",
+   "email": "ilse.quourngrend@civarno.example",
+   "title": "Public Sector Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "CVR-TOWN-EDITI"
+    },
+    {
+     "quantity": "153",
+     "sku": "CVR-INSPE-LICEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "CVR-COUNC-NIGHT-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "CVR-DATA-MIGRA"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "CVR-TOWN-EDITI"
+    },
+    {
+     "quantity": "153",
+     "sku": "CVR-INSPE-LICEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "CVR-COUNC-NIGHT-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "upfront",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,442 @@
+{
+  "account": "Theivale",
+  "account_id": "A00106",
+  "arr": [
+    {
+      "arr": 57000,
+      "date": "2024-12-01"
+    },
+    {
+      "arr": 64440,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 34200,
+      "date": "2027-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-12-01"
+    }
+  ],
+  "country": "AU",
+  "currency": "AUD",
+  "docs": [
+    {
+      "annuals": [
+        57000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-11-22",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-11-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 34200,
+          "name": "Project plan",
+          "price": 2280,
+          "qty": 15
+        },
+        {
+          "annual": 22800,
+          "name": "Site user",
+          "price": 2280,
+          "qty": 10
+        }
+      ],
+      "list_price": 2400,
+      "net_days": 90,
+      "number": "OF-2024-0414",
+      "one_time": 5700,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 57000,
+          "end": "2027-11-30",
+          "fee": 171000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 2280,
+          "qty": 25,
+          "start": "2024-12-01"
+        }
+      ],
+      "product": "Project plan",
+      "quote_total": 190836,
+      "recurring": 171000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dorin Dydreiv",
+        "Hale Wevquu"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        }
+      ],
+      "start": "2024-12-01",
+      "start_event": null,
+      "tcv": 176700,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        30240
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-05-23",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.docx",
+      "format": "docx",
+      "free_months": 3,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 90,
+      "number": "OF-2025-0424",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 30240,
+          "end": "2027-05-31",
+          "fee": 60480,
+          "label": "Period 1",
+          "months": 24,
+          "price": 672,
+          "qty": 45,
+          "start": "2025-06-01"
+        }
+      ],
+      "product": "Site user",
+      "quote_total": 47098,
+      "recurring": 52920,
+      "relation": {
+        "items": "Site user",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Xan Fynquoult",
+        "Wyn Purfind"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1550,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 52920,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-11-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-12-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 14250,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 14250,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-08-31",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-11-30",
+        "start": "2027-09-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 22680,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 30240,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Kathworks",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Anti-Corruption": "Section 3",
+    "Audit Rights": "Section 5",
+    "Billing and Payment": "Section 20",
+    "Compliance with Export Laws": "Section 9",
+    "Confidentiality": "Section 7",
+    "Construction of Contract Documents": "Section 16",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 6",
+    "Earlier Agreements": "Section 21",
+    "Execution in Counterparts": "Section 8",
+    "Fees": "Section 18",
+    "Force Majeure": "Section 10",
+    "Intellectual Property": "Section 14",
+    "Law and Jurisdiction": "Section 11",
+    "Limitation of Liability": "Section 15",
+    "Limited Warranty": "Section 20",
+    "Maintenance and Support Services": "Section 17",
+    "Maintenance of Insurance": "Section 13",
+    "Notices": "Section 15",
+    "Severability": "Section 17",
+    "Special Terms": "Section 1",
+    "Subcontractors": "Section 16",
+    "Surviving Provisions": "Section 19",
+    "Term and Renewal": "Section 19",
+    "Third-Party Claims": "Section 12",
+    "Transfer of Rights": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 34200,
+      "doc": "order1",
+      "end": "2027-11-30",
+      "line": "Project plan",
+      "start": "2024-12-01"
+    },
+    {
+      "annual": 22800,
+      "doc": "order1",
+      "end": "2025-05-31",
+      "line": "Site user",
+      "start": "2024-12-01"
+    },
+    {
+      "annual": 30240,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Site user",
+      "start": "2025-06-01"
+    }
+  ],
+  "story": "partial"
+}

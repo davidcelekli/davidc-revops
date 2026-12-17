@@ -1,0 +1,48 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "product": "infrastructure",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "support": {
+     "weight": 14
+    }
+   },
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "nps": {
+     "wieght": 10
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "exercise_days": {
+   "direction": "higher",
+   "label": "exercise days",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BETO-Q008",
+      "quote_sha256": "51ac685612eea93f4bd37379b3663e1a11878c4d852839302e12e0f62ff2ad19",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Herzyrk",
+          "email": "tamsin.herzyrk@briraerk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Dreleix",
+          "email": "pia.dreleix@betonrix.example"
+        }
+      ],
+      "document_sha256": "25bc245ed5cc35a82a8f8bd1d83fcd56586e6e25e479a690b3c31d37759f6ecd",
+      "manifest_sha256": "86cd645fd2e68ab0bda29dbfb47079b45d4c850f4dbcf7963ea844b80c3bd688",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "701769039fae67b5e1598fe34d8821b079720eff18e9c90312cd74a32f01d1f4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Herzyrk",
+      "email": "tamsin.herzyrk@briraerk.example",
+      "signature_text": "Tamsin Herzyrk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "25bc245ed5cc35a82a8f8bd1d83fcd56586e6e25e479a690b3c31d37759f6ecd",
+      "manifest_sha256": "86cd645fd2e68ab0bda29dbfb47079b45d4c850f4dbcf7963ea844b80c3bd688",
+      "prev_hash": "701769039fae67b5e1598fe34d8821b079720eff18e9c90312cd74a32f01d1f4",
+      "hash": "19719d4f4ea7ee0fbd859e80caca2aead77931c50d03e838b6a2e1987a2f754b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Dreleix",
+      "email": "pia.dreleix@betonrix.example",
+      "signature_text": "Pia Dreleix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "25bc245ed5cc35a82a8f8bd1d83fcd56586e6e25e479a690b3c31d37759f6ecd",
+      "manifest_sha256": "86cd645fd2e68ab0bda29dbfb47079b45d4c850f4dbcf7963ea844b80c3bd688",
+      "prev_hash": "19719d4f4ea7ee0fbd859e80caca2aead77931c50d03e838b6a2e1987a2f754b",
+      "hash": "6fba3ee846b811a7381c52b648b9cad93423a81a1fd97bf772c01103fd2143e6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "25bc245ed5cc35a82a8f8bd1d83fcd56586e6e25e479a690b3c31d37759f6ecd",
+      "manifest_sha256": "86cd645fd2e68ab0bda29dbfb47079b45d4c850f4dbcf7963ea844b80c3bd688",
+      "prev_hash": "6fba3ee846b811a7381c52b648b9cad93423a81a1fd97bf772c01103fd2143e6",
+      "hash": "10186f2ff827b4df0e4ee59ac0b5f4866704f3e8d096c6c5c08fbd42642f35ca"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "87b3505b8da28a608cfe193bd494fdc77dfcfe26f57d0197021bd05cbdd7df3f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "25bc245ed5cc35a82a8f8bd1d83fcd56586e6e25e479a690b3c31d37759f6ecd",
+      "manifest_sha256": "86cd645fd2e68ab0bda29dbfb47079b45d4c850f4dbcf7963ea844b80c3bd688",
+      "prev_hash": "10186f2ff827b4df0e4ee59ac0b5f4866704f3e8d096c6c5c08fbd42642f35ca",
+      "hash": "ff88eb0902143650804ff8be7ace5f92ac49028a9d2b69509f9634581d7f4246"
+    }
+  ]
+}

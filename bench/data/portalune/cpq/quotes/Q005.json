@@ -1,0 +1,57 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Zev Treindfeth",
+    "billing_email": "ap@giaworks.example",
+    "company_number": "CN-28067",
+    "name": "Giaworks Pty Ltd",
+    "phone": "555-0192",
+    "po_number": "PO-4389",
+    "registered_address": "58 Example Road",
+    "tax_id": "EX-TAX-227271"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PRT-GLOBA-MOVEM-LICEN"
+    },
+    {
+      "quantity": "35",
+      "sku": "PRT-NAMED-ANALY"
+    }
+  ],
+  "name": "Order form: Giaworks Pty Ltd",
+  "signatories": [
+    {
+      "email": "zev.treindfeth@giaworks.example",
+      "name": "Zev Treindfeth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yara.soju@portalune.example",
+      "name": "Yara Soju",
+      "role": "provider",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Giaworks Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PORT-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Portalune Inc.",
+    "seller_name": "Portalune",
+    "use_case": "Operations for Giaworks Pty Ltd"
+  }
+}

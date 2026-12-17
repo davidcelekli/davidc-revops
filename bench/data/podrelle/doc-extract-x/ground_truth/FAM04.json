@@ -1,0 +1,511 @@
+{
+  "account": "Styskhub GmbH",
+  "account_id": "A00264",
+  "arr": [
+    {
+      "arr": 5760,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 7680,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 16920,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 5400,
+      "date": "2027-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-08-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-06-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-048",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Faro Liscark",
+        "Yves Balson"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "start": "2025-06-29"
+    },
+    {
+      "annuals": [
+        5760,
+        7680,
+        11520
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-26",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM04/order1.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2025-0428",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 5760,
+          "end": "2026-01-31",
+          "fee": 2880,
+          "label": "Period 1",
+          "months": 6,
+          "price": 192,
+          "qty": 30,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 7680,
+          "end": "2026-07-31",
+          "fee": 3840,
+          "label": "Period 2",
+          "months": 6,
+          "price": 192,
+          "qty": 40,
+          "start": "2026-02-01"
+        },
+        {
+          "annual": 11520,
+          "end": "2027-07-31",
+          "fee": 11520,
+          "label": "Period 3",
+          "months": 12,
+          "price": 192,
+          "qty": 60,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Planner subscription",
+      "quote_total": 18787,
+      "recurring": 18240,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Sable Niavjuss",
+        "Mael Prelbia"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 8650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 18240,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        5400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-07-15",
+      "discount": 25,
+      "distractors": [],
+      "end": "2028-07-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM04/order2.pdf",
+      "format": "pdf",
+      "free_months": 3,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2026-0438",
+      "one_time": 1400,
+      "one_time_name": "Onboarding Fee",
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 5400,
+          "end": "2028-07-31",
+          "fee": 10800,
+          "label": "Period 1",
+          "months": 24,
+          "price": 360,
+          "qty": 15,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Retired banner slot",
+      "quote_total": 10416,
+      "recurring": 9450,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Zuri Taepav",
+        "Una Nouthfand"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 10,
+            "threshold": 8150
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 250
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2026-08-01",
+      "start_event": null,
+      "tcv": 10850,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-07-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2880,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3840,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 5760,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 5760,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-07-31",
+        "start": "2027-02-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 4050,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2028-07-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Hudiar Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 21",
+    "Applicable Law and Place of Jurisdiction": "Section 14",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 9",
+    "Earlier Agreements": "Section 5",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 13",
+    "Form of Conclusion": "Section 12",
+    "Getting in touch": "Section 18",
+    "House rules": "Section 7",
+    "If part of this does not hold up": "Section 19",
+    "If something goes wrong": "Section 17",
+    "Keeping things private": "Section 11",
+    "No favours": "Section 5",
+    "People who help us": "Section 20",
+    "Ranking of the Tender Documents": "Section 9",
+    "Security of Supply": "Section 10",
+    "Special Terms": "Section 6",
+    "Term and Renewal": "Section 3",
+    "Training Data and Privacy": "Section 7",
+    "Transferability": "Section 8",
+    "Transport and Liability Cover": "Section 15",
+    "Who owns what": "Section 16",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 5760,
+      "doc": "order1",
+      "end": "2026-01-31",
+      "line": "Planner subscription",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 7680,
+      "doc": "order1",
+      "end": "2026-07-31",
+      "line": "Planner subscription",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 11520,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Planner subscription",
+      "start": "2026-08-01"
+    },
+    {
+      "annual": 5400,
+      "doc": "order2",
+      "end": "2028-07-31",
+      "line": "Retired banner slot",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "concurrent"
+}

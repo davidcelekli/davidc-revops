@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cli, readyQuote, SAMPLES, scratch, writeJson, writeText } from "./test_helpers.ts";
+import { cli, priceLegal, readyQuote, SAMPLES, scratch, writeJson, writeText } from "./test_helpers.ts";
 import { InputError } from "./lib/check.ts";
 import { loadTemplate, makeDocument, price } from "./lib/pipeline.ts";
 import { specialTermId } from "./lib/engine.ts";
@@ -155,7 +155,7 @@ test("sweep: a hostile value in any string of quote.json, or of a change, is ref
   const { catalogue, rules } = inputs(dir);
   const base = readyQuote({ lines: undefined, years: [{ key: "year_1", label: "Year 1", period: "2027", lines: [{ sku: "PLAT-CORE", quantity: "1" }, { sku: "SEAT", quantity: "20" }] }], special_terms: [{ heading: "Price hold", text: "Held for a year." }],
     approved: [{ year: "all", sku: `special_term:${specialTermId({ heading: "Price hold", text: "Held for a year." })}`, discount_percent: "0", by: "Deal desk" }] });
-  price({ catalogue, rules, quote: writeJson(dir, "base.json", base), out: join(dir, "base") });
+  assert.equal(priceLegal(["--catalogue", catalogue, "--rules", rules, "--quote", writeJson(dir, "base.json", base), "--out", join(dir, "base")]).json["status"], "ready");
   // quote.json as price.ts writes it, sections and all: every string in it is swept.
   const full = JSON.parse(readFileSync(join(dir, "base", "quote.json"), "utf8"));
   makeDocument({ quote: join(dir, "base", "priced_quote.json"), out: join(dir, "base-doc") });
@@ -167,9 +167,9 @@ test("sweep: a hostile value in any string of quote.json, or of a change, is ref
       let priced = price({ catalogue, rules, quote: writeJson(at, "q.json", quote), ...(changes === undefined ? {} : { changes: writeJson(at, "c.json", changes) }), out: join(at, "p") });
       // A changed or added special term waits for approval of its new text: approve it, so the hostile text still
       // reaches the document and its structure is checked.
-      const pending = (priced["approvals_pending"] ?? []) as { basis: string; year: string; sku: string; discount_percent: string }[];
-      if (priced["status"] === "needs_approval" && pending.every((one) => one.basis === "special_term")) {
-        const approved = [...(((quote as Record<string, unknown>)["approved"] ?? []) as unknown[]), ...pending.map((one) => ({ year: one.year, sku: one.sku, discount_percent: one.discount_percent, by: "Deal desk" }))];
+      const pending = (priced["approvals_pending"] ?? []) as { basis: string; year: string; sku: string; discount_percent: string; wording_hash?: string }[];
+      if (priced["status"] === "needs_approval" && pending.every((one) => one.basis === "special_term" || one.basis === "legal_wording")) {
+        const approved = [...(((quote as Record<string, unknown>)["approved"] ?? []) as unknown[]), ...pending.map((one) => ({ year: one.year, sku: one.sku, discount_percent: one.discount_percent, by: "Deal desk", role: "General Counsel", ...(one.wording_hash === undefined ? {} : { wording_hash: one.wording_hash }) }))];
         priced = price({ catalogue, rules, quote: writeJson(at, "q2.json", { ...(quote as Record<string, unknown>), approved }), ...(changes === undefined ? {} : { changes: writeJson(at, "c.json", changes) }), out: join(at, "p") });
       }
       if (priced["status"] !== "ready") return "refused";

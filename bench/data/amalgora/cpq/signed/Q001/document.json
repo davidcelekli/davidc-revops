@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Trombase BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Milo Brirstia",
+      "email": "milo.brirstia@trombase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Cibre",
+      "email": "calla.cibre@amalgora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c6ad089edf9b1842a6948c4188e9f06c7ee0735946794d46c593b28ef1852b15",
+    "document.html": "dcf0c1503046cf24872212524f58befaad6d57fb8ca59fcc0f62d3ca40c021bb",
+    "document.pdf": "f26ecaaeacbaa98f6a27dbd398ea4430cd0c7589ea7407ef01754fcc6e735c8f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "00aa22a46cfecedd33f92a96fda95213fc8b9240f2e4e9aebbabe549bb069d75",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

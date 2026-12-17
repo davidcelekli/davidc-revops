@@ -1,0 +1,393 @@
+{
+  "account": "Zuxford Ltd",
+  "account_id": "A00015",
+  "arr": [
+    {
+      "arr": 369600,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 590400,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 924000,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-02-01"
+    }
+  ],
+  "country": "DK",
+  "currency": "DKK",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-12-30",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-014",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Moss Cymri",
+        "Sian Zynaerk"
+      ],
+      "specials": [
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2023-12-30"
+    },
+    {
+      "annuals": [
+        369600,
+        590400,
+        924000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM01/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2024-0124",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 369600,
+          "end": "2025-01-31",
+          "fee": 369600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 770,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 590400,
+          "end": "2026-01-31",
+          "fee": 590400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 480,
+          "qty": 1230,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 924000,
+          "end": "2027-01-31",
+          "fee": 924000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 480,
+          "qty": 1925,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Building access plan",
+      "quote_total": 2034720,
+      "recurring": 1884000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Wren Thulria",
+        "Odo Baerpre"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 1884000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 369600,
+        "kind": "drawdown",
+        "overage": 1.75,
+        "rollover": 10
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": 90,
+          "what": "net_days"
+        },
+        {
+          "value": {
+            "end": "2028-01-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Noor Riaste",
+        "Tove Breimfer"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2024-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 60,
+          "what": "net_days"
+        },
+        {
+          "value": 6,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-02-21",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.docx",
+      "format": "docx",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Tove Trourkreilt",
+        "Ivo Maetaerk"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2025-03-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 6,
+      "end": "2028-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1884000,
+        "date": "2024-02-01",
+        "due": "2024-04-01",
+        "end": "2027-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 924000,
+        "date": "2027-02-01",
+        "due": "2027-04-02",
+        "end": "2028-01-31",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Truju",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 13",
+    "Applicable Law and Place of Jurisdiction": "Section 7",
+    "Billing and Payment": "Section 16",
+    "Checking up on us": "Section 4",
+    "Claims by Third Parties": "Section 8",
+    "Fees": "Section 14",
+    "Foreign Trade Reservation": "Section 6",
+    "Getting in touch": "Section 10",
+    "House rules": "Section 3",
+    "If something goes wrong": "Section 9",
+    "Ranking of the Tender Documents": "Section 11",
+    "Security of Supply": "Section 5",
+    "Special Terms": "Section 2",
+    "Talking about each other in public": "Section 12",
+    "Term and Renewal": "Section 15",
+    "Usage": "Section 17",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 369600,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Building access plan",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 590400,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Building access plan",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 924000,
+      "doc": "order",
+      "end": "2028-01-31",
+      "line": "Building access plan",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "amend"
+}

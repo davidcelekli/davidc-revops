@@ -1,0 +1,23 @@
+{
+ "contraction_share": "a lot",
+ "key_integrations": [
+  "calendar_sync",
+  "letting_portal"
+ ],
+ "motion": "plg",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "envelopes_completed": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "failed_card_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 20
+  }
+ },
+ "weights": "start"
+}

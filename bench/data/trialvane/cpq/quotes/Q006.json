@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "2 Example Road",
+    "billing_contact": "Vero Weistha",
+    "billing_email": "ap@wivstack.example",
+    "company_number": "CN-42142",
+    "name": "Wivstack plc",
+    "phone": "555-0153",
+    "po_number": "PO-8419",
+    "registered_address": "66 Example Road",
+    "tax_id": "EX-TAX-542991"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+      "quantity": "32",
+      "sku": "TRL-NURSE-VISIT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Wivstack plc",
+  "signatories": [
+    {
+      "email": "vero.weistha@wivstack.example",
+      "name": "Vero Weistha",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.gralult@trialvane.example",
+      "name": "Vale Gralult",
+      "role": "provider",
+      "title": "Account Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Wivstack plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRIA-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Trialvane Inc.",
+    "seller_name": "Trialvane",
+    "use_case": "Automation for Wivstack plc"
+  }
+}

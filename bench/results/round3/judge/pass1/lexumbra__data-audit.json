@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five Top issues rows (stale 5 / $55,326,801, pushed 1 / $18,937,676, orphan 4 records 5 issues / $4,716,905, no next step 1 / $2,939,808, past date 1 / $1,778,643) match issues.csv and fix_plan.csv.",
+   "quote": "Stale deals | 5 | 5 | $55,326,801"
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "Amounts print with a dollar sign, but the audit files do not state the data currency, so a mismatch cannot be shown from this evidence.",
+   "quote": "$73,600,007 open"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scorecard and governance labels match their numbers (for example 3 of 12 fields described = 25%, 8% clean open pipeline = 5.9m of 73.6m).",
+   "quote": "Fields | with a description | 3 of 12 (25%)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text in report.md; the wiki mention is a source citation.",
+   "quote": "Read-only: nothing was changed in the CRM."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Top issues and the fix plan give orphan/inactive-owner records as 4 (5 issues), but the recommendation says 'Reassign the 5 records owned by inactive users'; it should say 4 records.",
+   "quote": "Reassign the 5 records owned by inactive users"
+  }
+ ]
+}

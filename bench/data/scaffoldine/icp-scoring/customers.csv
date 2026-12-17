@@ -1,0 +1,122 @@
+ACCOUNT ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding Stage ,Company_Type,Use Case:,TECH STACK, GTM Share % ,Status,Churn Reason:,ARR, Lifetime Revenue ,start_date,Sales Cycle Days:
+A00001,Boumark,boumark.example,Fit-out firms,,,46,AU,,Series C,private,compliance,crm-y;hris-h,2.58,churned,Price,64100,,2021-03-01,
+A00002,Ravtheix,ravtheix.example,General contractors,,,29,AU,,Seed,private,operations,billing-q;crm-y,16.94,churned,No decision,65300,,2021-12-01,
+A00003,Fithmere Inc,fithmere.example,Fit-out firms,,,65,AU,,Public,private,analytics,crm-y;erp-z;payments-p,6.05,churned,Missing feature,71600,22505.04,2021-11-01,51
+A00004,Sirnmark BV,sirnmark.example,Civil works,,,31,AU,,Series C,private,automation,billing-q,6.11,churned,No decision,90100,,2021-09-01,
+A00005,Stymi Pty Ltd,stymi.example,Electrical trades,,,405,AU,,Public,private,analytics,hris-h;ticketing-t,16.07,churned,No budget,120000,,2021-02-01,
+A00006,Shaesford Ltd,shaesford.example,General contractors,,,501,AU,,Series B,private,analytics,billing-q;warehouse-x,16.75,churned,No decision,181000,,2021-04-01,
+A00007,Broridge LLC,broridge.example,Electrical trades,,,936,AU,,Series C,private,analytics,ticketing-t;warehouse-x,7.04,active,,464652.4,1729534.92,2021-03-01,58
+A00008,Stycraft Oy,stycraft.example,Electrical trades,,,1554,NZ,,Series B,private,reporting,payments-p;ticketing-t,17.3,churned,Price,107000,,2021-11-01,
+A00009,Nigrove,nigrove.example,General contractors,,,149,NZ,,Series A,private,operations,payments-p,15.74,churned,Competitor,120347.79,237220.85,2021-04-01,77
+A00010,Pofy Pty Ltd,pofy.example,Electrical trades,,,653,AU,,Public,private,automation,billing-q;ticketing-t,21.19,active,,223981.22,841414.12,2021-11-01,63
+A00011,Dorvale Oy,dorvale.example,Civil works,,,160,AU,,Series A,private,compliance,billing-q;payments-p,13.65,churned,Competitor,52175,52175,2021-11-01,65
+A00012,Caexcalt Ltd,caexcalt.example,Civil works,,,5656,AU,,Public,private,analytics,billing-q;hris-h;payments-p,1,active,,235780.12,996534.22,2021-04-01,34
+A00013,Quondpoint plc,quondpoint.example,General contractors,,,1751,NZ,,Series C,private,analytics,bi-k;ticketing-t,4.09,active,,254525.83,846962.56,2022-01-01,73
+A00014,Nokei,nokei.example,Civil works,,,223,AU,,Series C,private,reporting,hris-h;payments-p,12.5,churned,No decision,82900,,2021-08-01,
+A00015,Stoucraft,stoucraft.example,Fit-out firms,,,123,NZ,,Public,private,compliance,bi-k;payments-p;warehouse-x,8.33,active,,107965.9,527118.68,2021-11-01,83
+A00016,Heixbe,heixbe.example,General contractors,,,299,AU,,Public,private,operations,bi-k;billing-q;hris-h,3.33,churned,Timing,55500,,2021-07-01,
+A00017,Muvale GmbH,muvale.example,Civil works,,,3690,AU,,Public,private,operations,crm-y,4.87,active,,131495,629977.78,2021-09-01,80
+A00018,Giport,giport.example,General contractors,,,214,NZ,,Series C,private,analytics,billing-q;erp-z,27.6,churned,Price,65300.06,127509.79,2021-09-01,60
+A00019,Zaevline GmbH,zaevline.example,Fit-out firms,,,96,AU,,Series B,private,analytics,hris-h,22.83,churned,Timing,0,43186.27,2021-12-01,61
+A00020,Hosmere BV,hosmere.example,Electrical trades,,,860,NZ,,Series C,private,analytics,hris-h;warehouse-x,11.42,active,,312955.03,1185548.76,2021-06-01,125
+A00021,Feltpoint plc,feltpoint.example,Civil works,,,48,AU,,Series B,private,analytics,bi-k;ticketing-t,22.24,churned,Timing,71162.7,138952.75,2021-09-01,79
+A00022,Thessline GmbH,thessline.example,Electrical trades,,,493,NZ,,Series C,private,automation,erp-z,28.05,active,,235295.39,1181542.44,2021-03-01,107
+A00023,Gessquysk LLC,gessquysk.example,General contractors,,,851,NZ,,Series C,private,reporting,hris-h;ticketing-t,7.19,churned,No budget,146983.61,202964.06,2021-07-01,110
+A00024,Runhub,runhub.example,Fit-out firms,,,315,AU,,Public,private,compliance,crm-y;payments-p,27.58,active,,132175,661045.13,2021-05-01,60
+A00025,Hiworks,hiworks.example,Fit-out firms,,,208,AU,,Series B,private,compliance,hris-h,29.81,churned,No decision,98500,,2021-12-01,
+A00026,Heithle Pty Ltd,heithle.example,Fit-out firms,,,250,AU,,Series A,private,automation,billing-q;warehouse-x,18.83,churned,Price,57500,,2021-04-01,
+A00027,Fevgrove,fevgrove.example,Electrical trades,,,40,AU,,Series C,private,analytics,billing-q;crm-y;warehouse-x,18.98,active,,127680,601737.79,2021-05-01,52
+A00028,Greimwell,greimwell.example,Fit-out firms,,,557,AU,,Seed,private,operations,payments-p,27.61,active,,290155.97,1344671.34,2021-04-01,39
+A00029,Daskline,daskline.example,Civil works,,,5002,AU,,Private,public,analytics,crm-y;hris-h;ticketing-t,6.46,churned,Champion left,117971.33,237036.33,2021-02-01,54
+A00030,Jerkford Inc,jerkford.example,Fit-out firms,,,41,AU,,Series A,private,analytics,payments-p,1.98,churned,No budget,70730.16,141502.29,2021-04-01,99
+A00031,Wygrae plc,wygrae.example,Fit-out firms,,,4177,AU,,Series A,private,automation,hris-h,4.63,active,,406129.52,1803205.4,2021-06-01,47
+A00032,Braeford Pty Ltd,braeford.example,Electrical trades,,,149,AU,,Series C,private,analytics,ticketing-t,20.49,churned,Timing,200139.2,529507.84,2021-04-01,99
+A00033,Koskstack Inc,koskstack.example,Electrical trades,,,197,AU,,Series C,private,reporting,crm-y;hris-h,10.13,active,,152067.5,450981.54,2021-11-01,72
+A00034,Quaedrorn,quaedrorn.example,General contractors,,,1061,AU,,Series C,private,reporting,billing-q;hris-h;payments-p,26.39,active,,337785,1411895.56,2021-02-01,47
+A00035,Kengreind,kengreind.example,Civil works,,,69,AU,,Series B,private,operations,hris-h,1.35,active,,171520.32,842308.27,2021-02-01,51
+A00036,Miammark,miammark.example,General contractors,,,383,AU,,Seed,private,reporting,crm-y,19.66,active,,334799.24,997509.85,2021-05-01,71
+A00037,Ciloft,ciloft.example,General contractors,,,61,AU,,Private,private,analytics,hris-h;warehouse-x,23.52,churned,Competitor,105084.34,105084.34,2021-09-01,52
+A00038,Seiline,seiline.example,General contractors,,,55,AU,,Series B,private,automation,erp-z,16.38,churned,Champion left,78008.19,78008.19,2022-01-01,58
+A00039,Hiasmark LLC,hiasmark.example,Electrical trades,,,270,NZ,,Private,private,reporting,ticketing-t,16.81,churned,Champion left,47000,,2021-05-01,
+A00040,Raessford SA,raessford.example,Fit-out firms,,,2093,NZ,,Series B,private,compliance,billing-q;erp-z;payments-p,15.54,active,,120116.01,347866.03,2021-05-01,75
+A00041,Steimloft GmbH,steimloft.example,Fit-out firms,,,102,AU,,Public,private,automation,crm-y;hris-h;ticketing-t,5.95,churned,No budget,68099.46,68099.46,2021-08-01,67
+A00042,Bryfield AG,bryfield.example,Electrical trades,,,38,NZ,,Series B,private,operations,bi-k;billing-q,29.86,active,,127310.44,516730.32,2021-12-01,60
+A00043,Brynline,brynline.example,General contractors,,,73,AU,,Public,private,operations,erp-z;payments-p,18.24,churned,Competitor,76500,,2021-06-01,
+A00044,Prialport,prialport.example,Fit-out firms,,,36,AU,,Private,private,automation,payments-p;warehouse-x,6.88,churned,Price,55077.2,164520.62,2021-12-01,41
+A00045,Jedrir,jedrir.example,General contractors,,,2377,NZ,,Series C,private,analytics,erp-z,11.12,churned,Timing,163714.73,250267.25,2021-07-01,107
+A00046,Kogate,kogate.example,Electrical trades,,,233,AU,,Series C,private,automation,bi-k;ticketing-t,9.37,churned,Timing,88490,88490,2021-11-01,53
+A00047,Dreivloft plc,dreivloft.example,Electrical trades,,,75,AU,,Private,private,analytics,erp-z,3.42,churned,Competitor,97330,380166.87,2021-09-01,55
+A00048,Troundsheix,troundsheix.example,Electrical trades,,,45,AU,,Public,private,reporting,hris-h;ticketing-t,20.18,active,,194620,583499.41,2021-06-01,136
+A00049,Sheloft Inc,sheloft.example,Civil works,,,55,AU,,Public,private,operations,hris-h;payments-p,5.07,churned,Champion left,61680.82,120298.62,2021-02-01,98
+A00050,Lanport,lanport.example,General contractors,,,704,NZ,,Series A,private,operations,ticketing-t,5.48,active,,243993.19,1149576.78,2021-10-01,83
+A00051,Praltloft Inc,praltloft.example,Fit-out firms,,,255,AU,,Private,private,analytics,crm-y,25.23,churned,No decision,99986.64,99986.64,2021-03-01,36
+A00052,Cynmysk Ltd,cynmysk.example,Electrical trades,,,1646,AU,,Series A,private,automation,bi-k;hris-h;payments-p,8.04,active,,251699.58,933172.26,2021-09-01,60
+A00053,Lithmark,lithmark.example,Fit-out firms,,,66,AU,,Seed,private,operations,crm-y;erp-z,5.02,active,,178636.82,836514.54,2021-05-01,73
+A00054,Feirhub Pty Ltd,feirhub.example,Electrical trades,,,519,AU,,Public,private,reporting,payments-p;warehouse-x,21.15,active,,161013.6,903578.74,2021-11-01,43
+A00055,Megrove,megrove.example,Fit-out firms,,,30,AU,,Public,private,analytics,crm-y;hris-h,1.42,churned,Champion left,76006.53,76006.53,2021-05-01,50
+A00057,Doulgate Oy,doulgate.example,Fit-out firms,,,423,NZ,,Private,private,operations,bi-k;erp-z,18.68,active,,156634.95,729517.87,2022-04-10,94
+A00062,Faerstack SA,faerstack.example,Civil works,,,20,AU,,Seed,private,automation,erp-z,4.07,churned,No budget,103719.42,198461.42,2022-04-23,54
+A00063,Lirloft SA,lirloft.example,Electrical trades,,,204,AU,,Seed,private,analytics,billing-q;hris-h;payments-p,3.13,active,,145329.03,624200.61,2022-07-19,134
+A00064,Shovgrove,shovgrove.example,General contractors,,,1244,NZ,,Series A,private,operations,warehouse-x,6.17,churned,No decision,273991.61,497695.03,2022-07-15,128
+A00065,Sheiskstack GmbH,sheiskstack.example,Civil works,,,233,AU,,Series B,private,operations,crm-y;erp-z,24.92,churned,Competitor,82237.87,319503.81,2022-07-09,117
+A00068,Viashub,viashub.example,Electrical trades,,,40,AU,,Public,private,analytics,crm-y;payments-p,13.68,churned,Missing feature,100764.84,290459.56,2022-07-25,98
+A00075,Kysbryv Pty Ltd,kysbryv.example,General contractors,,,316,AU,,Series B,private,analytics,hris-h,18.46,churned,Champion left,77945.11,223063.79,2022-07-12,49
+A00082,Segrove,segrove.example,Electrical trades,,,36,NZ,,Public,private,operations,bi-k;ticketing-t,4.32,active,,183508.31,692537.78,2022-07-19,26
+A00085,Pyskport Inc,pyskport.example,General contractors,,,173,AU,,Series A,private,reporting,bi-k;hris-h;ticketing-t,26.46,churned,Champion left,101854.91,203634.59,2022-09-05,63
+A00093,Wiasmark BV,wiasmark.example,Electrical trades,,,48,NZ,,Series B,private,automation,crm-y;hris-h,25.35,active,,110670.72,421268.22,2022-12-07,75
+A00094,Kiacraft,kiacraft.example,Electrical trades,,,292,AU,,Seed,private,analytics,bi-k,26.45,active,,134700,434061.14,2023-01-09,99
+A00095,Nilgrove,nilgrove.example,Fit-out firms,,,3451,AU,,Series A,private,compliance,warehouse-x,5.99,active,,382984.85,1299437.6,2023-04-09,185
+A00097,Shyrridge,shyrridge.example,General contractors,,,118,NZ,,Series B,private,compliance,bi-k;billing-q;payments-p,18.92,active,,112029.76,438210.82,2022-12-30,75
+A00101,Warnford Pty Ltd,warnford.example,Civil works,,,393,NZ,,Series A,private,reporting,bi-k;hris-h,5.02,active,,212369.45,839351.69,2023-01-06,63
+A00105,Somcraft,somcraft.example,Fit-out firms,,,5570,AU,,Public,private,operations,billing-q;ticketing-t,6.32,churned,Timing,179622,350640.38,2023-02-14,81
+A00106,Theivale,theivale.example,General contractors,,,105,AU,,Series C,private,operations,hris-h;warehouse-x,24.12,churned,No budget,58000,115851.88,2023-01-04,34
+A00111,Driardri LLC,driardri.example,General contractors,,,39,NZ,,Private,private,analytics,hris-h;payments-p;warehouse-x,8.86,active,,122183.72,344443.61,2023-01-17,34
+A00114,Jevale,jevale.example,General contractors,,,2360,NZ,,Series C,private,automation,billing-q;hris-h;warehouse-x,12.01,active,,334658.49,885853.94,2023-04-17,111
+A00117,Houvkia,houvkia.example,Electrical trades,,,47,NZ,,Series B,private,compliance,bi-k;billing-q;ticketing-t,11.34,churned,Missing feature,58976.27,115669.06,2023-04-02,40
+A00125,Histack,histack.example,Electrical trades,,,996,AU,,Series B,private,compliance,billing-q,5.84,active,,329049.35,1251230.25,2023-07-22,89
+A00132,Wulwell,wulwell.example,Fit-out firms,,,1555,AU,,Series C,private,analytics,erp-z;payments-p;ticketing-t,14.75,active,,406204.5,1483054.53,2023-10-23,155
+A00133,Staerkwell Ltd,staerkwell.example,General contractors,,,214,AU,,Series B,private,reporting,crm-y;erp-z;warehouse-x,19.27,active,,138783.6,407143.52,2023-07-27,63
+A00135,Seiwell BV,seiwell.example,Fit-out firms,,,106,AU,,Series C,private,operations,crm-y;hris-h,12.2,churned,No decision,68220.28,134510.28,2023-09-22,114
+A00137,Ziarnridge Inc,ziarnridge.example,Fit-out firms,,,179,AU,,Series C,private,reporting,bi-k;erp-z;hris-h,15.74,churned,Competitor,93456.99,187020.09,2023-07-14,39
+A00138,Siaxhub,siaxhub.example,Civil works,,,331,NZ,,Seed,private,operations,billing-q,15.6,active,,33409.61,127661.17,2023-08-23,75
+A00139,Kawell,kawell.example,General contractors,,,25,AU,,Public,private,compliance,bi-k;hris-h,25.05,churned,Competitor,57391.76,165191.26,2023-08-12,55
+A00141,Greimshox,greimshox.example,General contractors,,,430,AU,,Seed,private,automation,bi-k,25.58,churned,No decision,149856.28,149856.28,2023-10-03,98
+A00144,Mendford,mendford.example,Fit-out firms,,,162,AU,,Public,private,reporting,bi-k;hris-h;warehouse-x,28.86,active,,75181.35,301001.28,2023-09-20,59
+A00147,Bylult,bylult.example,General contractors,,,2031,NZ,,Series A,private,analytics,bi-k;erp-z,23.88,active,,122592.71,486736.54,2023-11-19,100
+A00148,Povale,povale.example,General contractors,,,194,AU,,Series B,private,analytics,hris-h,9.73,churned,Champion left,122447.36,355610.87,2023-09-30,47
+A00156,Nastack,nastack.example,General contractors,,,272,AU,,Private,private,automation,crm-y,21.02,churned,Timing,126167.71,208202.21,2023-11-04,36
+A00158,Coxgei SA,coxgei.example,Civil works,,,376,AU,,Private,private,analytics,payments-p;ticketing-t;warehouse-x,21.46,active,,134590,397589.12,2024-01-24,98
+A00161,Daekia,daekia.example,General contractors,,,122,AU,,Public,private,operations,crm-y;payments-p,17.1,churned,No budget,54080.39,54080.39,2024-01-02,57
+A00164,Loumford,loumford.example,General contractors,,,339,AU,,Private,private,automation,ticketing-t,21.26,churned,Champion left,86563.77,173188.77,2023-12-06,24
+A00168,Loworks,loworks.example,General contractors,,,154,AU,,Seed,private,analytics,crm-y,11.06,churned,No decision,56601.52,110615.67,2024-02-04,46
+A00170,Dramgrove Pty Ltd,dramgrove.example,Civil works,,,109,NZ,,Series C,private,compliance,crm-y;warehouse-x,12.76,churned,Competitor,74325.01,74325.01,2024-04-24,119
+A00177,Goupoint Ltd,goupoint.example,Electrical trades,,,131,AU,,Private,private,operations,bi-k;hris-h,24.45,active,,103867.68,269910.57,2024-04-14,70
+A00186,Faernwark,faernwark.example,Electrical trades,,,1714,NZ,,Public,private,reporting,payments-p,8.05,active,,279216.77,798636.64,2024-08-01,98
+A00193,Bamhy Inc,bamhy.example,General contractors,,,33,NZ,,Private,private,analytics,payments-p;ticketing-t,23.49,churned,No decision,66625.01,66625.01,2024-09-04,74
+A00206,Tindgrove Inc,tindgrove.example,General contractors,,,41,AU,,Series B,private,compliance,crm-y;ticketing-t,22.74,churned,No decision,68427.18,68427.18,2024-10-09,33
+A00207,Broumark BV,broumark.example,Fit-out firms,,,30,AU,,Seed,private,automation,bi-k,21.43,active,,126862.67,253642.87,2025-01-15,123
+A00210,Loussford,loussford.example,General contractors,,,442,AU,,Series B,private,analytics,bi-k;crm-y,9.25,active,,197530.2,589185.2,2024-12-27,57
+A00213,Zialhub,zialhub.example,Fit-out firms,,,81,AU,,Seed,private,analytics,bi-k;billing-q,7.92,active,,99755,196500.44,2025-01-31,70
+A00216,Preivale Inc,preivale.example,Electrical trades,,,1880,NZ,,Series A,private,automation,bi-k;billing-q;warehouse-x,17.57,active,,200430.57,395013.46,2025-04-07,113
+A00222,Preiba,preiba.example,Electrical trades,,,251,AU,,Series B,private,reporting,payments-p,11.45,churned,No budget,76939.8,76939.8,2025-04-10,67
+A00224,Boucraft plc,boucraft.example,Electrical trades,,,221,AU,,Series B,private,compliance,bi-k;crm-y,13.83,active,,149066.96,295657.82,2025-05-22,108
+A00229,Gyngate LLC,gyngate.example,General contractors,,,22,AU,,Public,private,compliance,billing-q;hris-h,17.24,churned,Competitor,44571.84,44571.84,2025-05-03,45
+A00234,Hummark,hummark.example,Fit-out firms,,,2382,AU,,Public,private,analytics,bi-k;crm-y,3.27,active,,150235,150235,2025-12-05,232
+A00238,Preiskline,preiskline.example,Civil works,,,25,AU,,Series A,private,automation,bi-k;crm-y;ticketing-t,15.79,active,,88015,88015,2025-06-27,36
+A00241,Gaport,gaport.example,Electrical trades,,,126,NZ,,Series C,private,analytics,bi-k;crm-y;erp-z,4.76,active,,62150.22,121241.68,2025-10-12,135
+A00247,Jaexridge BV,jaexridge.example,Electrical trades,,,1385,AU,,Public,private,automation,erp-z;warehouse-x,27.75,active,,236394.72,472685.22,2025-09-05,66
+A00257,Sylaelt,sylaelt.example,Fit-out firms,,,92,AU,,Public,private,operations,erp-z;payments-p;ticketing-t,8.81,active,,124330.8,244993.08,2025-10-11,55
+A00265,Prismere,prismere.example,General contractors,,,41,AU,,Series A,private,automation,billing-q,12.61,active,,77137.5,77137.5,2025-11-30,54
+A00268,Dyvfield AG,dyvfield.example,Electrical trades,,,192,AU,,Private,private,automation,payments-p,4.8,active,,162283,332753,2025-12-05,41
+A00279,Thaemark,thaemark.example,General contractors,,,2832,AU,,Public,private,automation,bi-k;hris-h,16.47,active,,299490,299490,2026-06-09,152
+A00288,Myltshoult,myltshoult.example,Civil works,,,23,AU,,Seed,private,analytics,bi-k,11.02,active,,97592.88,97592.88,2026-04-27,67
+A00290,Gyvale,gyvale.example,Civil works,,,101,AU,,Public,private,automation,hris-h;ticketing-t,22.24,active,,84910,84910,2026-05-06,51
+A00296,Kugate,kugate.example,General contractors,,,2865,AU,,Series C,private,reporting,erp-z;ticketing-t,23.25,active,,302529.1,302529.1,2026-08-05,106
+A00298,Vaerkvale,vaerkvale.example,Electrical trades,,,32,AU,,Series C,private,compliance,billing-q;erp-z,29.05,active,,124543,124543,2026-07-15,66
+A00300,Fiawell,fiawell.example,Civil works,,,933,AU,,Series C,private,automation,bi-k;billing-q,26.45,active,,,145002.48,2026-11-24,178
+A00312,Fagrove,fagrove.example,General contractors,,,107,AU,,Seed,private,analytics,bi-k;erp-z;warehouse-x,17.01,active,,119070,119070,2026-08-19,38
+A00315,Beilline GmbH,beilline.example,Electrical trades,,,4841,AU,,Seed,private,automation,payments-p;ticketing-t,3.25,active,,290569.44,290569.44,2026-09-23,64
+A00320,Brarpou,brarpou.example,Fit-out firms,,,39,NZ,,Series C,private,compliance,erp-z;ticketing-t;warehouse-x,5.01,active,,57655.01,57655.01,2026-10-23,42
+A00425,"Quaedrorn,",quaedrorn.example,General contractors,,,1061,AU,,Series C,private,reporting,billing-q;hris-h;payments-p,26.39,active,,,,2021-02-01,
+A00426,Coxgei SA,coxgei-us.example,Civil works,,,376,US,,Private,private,analytics,payments-p;ticketing-t;warehouse-x,21.46,active,,,,2024-01-24,
+A00427,Hosmere Europe,hosmere-europe.example,Electrical trades,,,860,DE,,Series C,private,analytics,hris-h;warehouse-x,11.42,active,,,,2021-06-01,

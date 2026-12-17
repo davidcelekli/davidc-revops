@@ -1,0 +1,120 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000003,Seworks Inc,seworks.example,Cold storage,,,855,AU,,Public,private,reporting,hris-h;payments-p,9.93,No decision,,147853.77
+O000004,Staevu,staevu.example,Cold storage,,,31,AU,,Private,private,reporting,erp-z,14.67,Competitor,Tamberlyn,41961
+O000005,Shosport BV,shosport.example,Universities,,,187,AU,,Series C,private,automation,crm-y;erp-z,7.13,Competitor,Quessant,86405.72
+O000006,Huxzi,huxzi.example,Cold storage,,,91,AU,,Series A,private,operations,payments-p,16.92,Competitor,Tamberlyn,62600.15
+O000007,Broumpoint,broumpoint.example,Water utilities,,,54,AU,,Series C,private,operations,billing-q;hris-h;warehouse-x,4.32,Timing,Vantleigh,74690
+O000011,Tiavcraft,tiavcraft.example,Water utilities,,,99,AU,,Series B,private,compliance,bi-k;billing-q,3.19,No budget,,113587.11
+O000013,Droussbase Oy,droussbase.example,Universities,,,2740,AU,,Private,private,analytics,crm-y,9.69,No budget,,245525.28
+O000014,Romhub,romhub.example,Cold storage,,,12018,AU,,Series B,private,compliance,crm-y;payments-p,14.3,Champion left,,354000
+O000017,Gocy Oy,gocy.example,Universities,,,76,AU,,Series B,private,operations,billing-q;crm-y,7.27,Timing,,42601.25
+O000020,Sandport Oy,sandport.example,Shopping centres,,,67,AU,,Series A,private,compliance,bi-k,29.39,Competitor,Brightwold,47191.44
+O000022,Teworks GmbH,teworks.example,Cold storage,,,463,AU,,Series B,private,automation,billing-q,18.31,No budget,Vantleigh,150998.7
+O000026,Zestack plc,zestack.example,Universities,,,854,AU,,Private,private,operations,billing-q;crm-y,22.86,No decision,,99070
+O000027,Houridge,houridge.example,Cold storage,,,3292,AU,,Public,private,reporting,erp-z;ticketing-t;warehouse-x,16.46,Missing feature,,260516.04
+O000028,Gavgrove,gavgrove.example,Universities,,,1081,AU,,Series A,private,analytics,crm-y;erp-z,15.79,Champion left,,137760
+O000029,Rirnloft,rirnloft.example,Shopping centres,,,1958,AU,,Series B,private,operations,billing-q,29.33,Price,,185990
+O000030,Nervale LLC,nervale.example,Cold storage,,,113,AU,,Seed,private,reporting,billing-q;hris-h;ticketing-t,18.38,Champion left,,46541.25
+O000032,Pialine GmbH,pialine.example,Shopping centres,,,68,AU,,Series B,private,compliance,ticketing-t,26.32,No budget,,74160
+O000036,Filfo,filfo.example,Cold storage,,,1397,AU,,Series C,private,analytics,billing-q;payments-p,9.11,Timing,Brightwold,158748.72
+O000038,Niaridge AG,niaridge.example,Cold storage,,,8953,AU,,Series B,public,reporting,bi-k;crm-y,4.96,No decision,,657143.67
+O000040,Drultte,drultte.example,Water utilities,,,73,AU,,Series B,private,reporting,warehouse-x,5.5,Price,,49250
+O000041,Murngate,murngate.example,Cold storage,,,714,AU,,Series B,private,operations,payments-p,12.21,No budget,,97637.2
+O000042,Prulmol SA,prulmol.example,Shopping centres,,,79,AU,,Series B,private,analytics,warehouse-x,29.47,Price,,48235.6
+O000043,Thusshub AG,thusshub.example,Cold storage,,,905,AU,,Series C,private,reporting,billing-q;warehouse-x,15.65,No budget,Quessant,120273.68
+O000044,Ceissmark,ceissmark.example,Cold storage,,,42,AU,,Series B,private,operations,bi-k;crm-y,12.83,Price,,49250
+O000046,Leidav SA,leidav.example,Water utilities,,,2538,AU,,Series B,private,reporting,crm-y,5.76,Missing feature,,220970
+O000047,Daltdyr LLC,daltdyr.example,Universities,,,63,AU,,Private,private,reporting,crm-y,6.49,Competitor,Fernbrook,44817.5
+O000050,Stalve,stalve.example,Universities,,,956,AU,,Series C,private,automation,billing-q;ticketing-t,9.94,,Tamberlyn,155972.53
+O000051,Dundbase,dundbase.example,Water utilities,,,8678,AU,,Seed,private,compliance,hris-h,3.2,Champion left,,640524.5
+O000054,Gastack LLC,gastack.example,Water utilities,,,241,AU,,Series B,private,reporting,payments-p;warehouse-x,24.63,Champion left,,49250
+O000059,Diaworks,diaworks.example,Universities,,,33,AU,,Private,private,operations,hris-h;ticketing-t;warehouse-x,29.26,Price,,177240.27
+O000060,Kiassworks,kiassworks.example,Cold storage,,,6919,AU,,Public,public,compliance,crm-y;payments-p;ticketing-t,11.19,Champion left,Tamberlyn,434033.6
+O000061,Drianford Inc,drianford.example,Shopping centres,,,62,AU,,Series C,private,analytics,bi-k;ticketing-t,14.62,Missing feature,Tamberlyn,51189.93
+O000062,Teimwell BV,teimwell.example,Water utilities,,,207,AU,,Series A,private,reporting,ticketing-t,9.22,Timing,,43438.5
+O000069,Douxbase,douxbase.example,Universities,,,47,AU,,Series B,private,analytics,billing-q;payments-p;warehouse-x,6.97,Price,,38070.25
+O000073,Piamiav,piamiav.example,Cold storage,,,143,AU,,Private,private,analytics,hris-h;warehouse-x,4.93,Competitor,Orrimoor,45359.25
+O000077,Thaskloft GmbH,thaskloft.example,Universities,,,60,AU,,Seed,private,analytics,erp-z;ticketing-t,3.11,Competitor,Tamberlyn,68938.87
+O000079,Goulaern Inc,goulaern.example,Shopping centres,,,4844,AU,,Seed,private,compliance,bi-k;ticketing-t,4.66,Champion left,,383600.4
+O000081,Queimark,queimark.example,Cold storage,,,42,AU,,Series C,private,analytics,erp-z,19.25,Timing,,52875.18
+O000084,Darfo GmbH,darfo.example,Cold storage,,,163,AU,,Series C,private,analytics,warehouse-x,8.43,Price,,41222.25
+O000085,Syrialt,syrialt.example,Shopping centres,,,3148,AU,,Series A,private,operations,ticketing-t,16.21,No budget,Tamberlyn,222215.4
+O000089,Gebrun SA,gebrun.example,Cold storage,,,33,AU,,Series B,private,automation,crm-y;hris-h;warehouse-x,17.83,No decision,,43586.25
+O000095,Breithgrove,breithgrove.example,Water utilities,,,45,AU,,Series C,private,compliance,hris-h,20.97,Champion left,,49250
+O000098,Drovale,drovale.example,Shopping centres,,,2129,AU,,Public,private,analytics,billing-q;hris-h;payments-p,27.81,Price,Tamberlyn,198733.93
+O000102,Cynshia,cynshia.example,Universities,,,32,AU,,Public,private,analytics,erp-z,7.26,Missing feature,,49250
+O000107,Riacraft SA,riacraft.example,Water utilities,,,47,AU,,Series A,private,compliance,crm-y;hris-h,3.78,No budget,,33834.75
+O000110,Souncael plc,souncael.example,Universities,,,39,AU,,Private,private,compliance,bi-k;erp-z;hris-h,15.2,Timing,,63560
+O000111,Pirvale,pirvale.example,Cold storage,,,155,AU,,Series B,private,compliance,erp-z;warehouse-x,22.47,No decision,,52600.68
+O000112,Jynkyr Inc,jynkyr.example,Shopping centres,,,10115,AU,,Private,private,reporting,erp-z,5.18,Missing feature,,293050
+O000113,Thagate,thagate.example,Cold storage,,,31,AU,,Series C,private,reporting,hris-h,12.39,No decision,,55610
+O000114,Kyndline,kyndline.example,Cold storage,,,245,AU,,Series B,private,automation,warehouse-x,28.07,No budget,,71510
+O000115,Zouxcraft,zouxcraft.example,Universities,,,48,AU,,Public,private,compliance,payments-p;ticketing-t,1.21,Competitor,Fernbrook,44768.25
+O000116,Siline,siline.example,Shopping centres,,,1249,AU,,Public,private,compliance,erp-z;hris-h;ticketing-t,23.5,,,135374.52
+O000122,Stiloft Inc,stiloft.example,Shopping centres,,,201,AU,,Private,private,operations,hris-h;ticketing-t,21.07,,,53307.9
+O000123,Confev BV,confev.example,Cold storage,,,269,AU,,Seed,private,operations,bi-k;billing-q,3.32,Price,,182280
+O000125,Haworks GmbH,haworks.example,Universities,,,33,AU,,Series B,private,automation,crm-y;erp-z,5.48,Champion left,,97314.56
+O000126,Storford AG,storford.example,Cold storage,,,502,AU,,Seed,private,operations,crm-y;hris-h;payments-p,9.46,Champion left,,247933.2
+O000128,Kouwell,kouwell.example,Shopping centres,,,5545,AU,,Series B,private,reporting,payments-p,15.29,Timing,,291783.66
+O000133,Shianfield,shianfield.example,Water utilities,,,952,AU,,Series A,private,compliance,bi-k,4.36,No decision,,117145.28
+O000135,Byltline,byltline.example,Water utilities,,,2237,AU,,Private,private,operations,hris-h,3.34,Missing feature,,104964.29
+O000141,Zaexpri AG,zaexpri.example,Cold storage,,,179,AU,,Series A,private,reporting,payments-p;warehouse-x,18.77,Timing,,50965.2
+O000142,Laesheirn plc,laesheirn.example,Shopping centres,,,12723,AU,,Series A,public,compliance,bi-k;billing-q,25.85,No decision,Quessant,324320
+O000146,Joulstyv Pty Ltd,joulstyv.example,Cold storage,,,205,AU,,Seed,private,compliance,billing-q;crm-y,16.84,,,46935.25
+O000147,Megiar,megiar.example,Cold storage,,,45,AU,,Series B,private,operations,bi-k;billing-q;erp-z,29.68,Missing feature,,47754.36
+O000149,Treivtun LLC,treivtun.example,Universities,,,3516,AU,,Seed,private,automation,billing-q;ticketing-t,28.17,No budget,,281031.72
+O000150,Paegrove,paegrove.example,Water utilities,,,1052,AU,,Series C,private,reporting,bi-k;warehouse-x,21.16,,Tamberlyn,87940
+O000153,Rondford Pty Ltd,rondford.example,Shopping centres,,,70,AU,,Series C,private,operations,billing-q;hris-h;warehouse-x,11.7,No budget,,50841.6
+O000161,Dravriss Ltd,dravriss.example,Universities,,,4456,AU,,Seed,private,automation,payments-p,12.03,Price,,528711.64
+O000163,Portiax Oy,portiax.example,Shopping centres,,,73,AU,,Series A,private,reporting,billing-q;crm-y,7.61,Champion left,,45408.5
+O000164,Ciandshaev SA,ciandshaev.example,Shopping centres,,,140,AU,,Public,private,operations,bi-k;billing-q;ticketing-t,8.9,No budget,,43783.25
+O000168,Dreiford Inc,dreiford.example,Cold storage,,,42,AU,,Seed,private,operations,ticketing-t,9.52,Champion left,Tamberlyn,45747.82
+O000171,Hoford Inc,hoford.example,Shopping centres,,,112,AU,,Private,private,analytics,erp-z;ticketing-t,25.37,Missing feature,,107752.8
+O000172,Roumark,roumark.example,Cold storage,,,61,AU,,Series A,private,compliance,crm-y;ticketing-t,6.28,,,77098.59
+O000174,Buford plc,buford.example,Cold storage,,,2957,AU,,Series B,private,operations,billing-q;erp-z;ticketing-t,17.83,Competitor,Tamberlyn,379748.72
+O000175,Priasle BV,priasle.example,Cold storage,,,38,AU,,Series A,private,compliance,warehouse-x,10.29,Missing feature,,58260
+O000178,Quouloft,quouloft.example,Universities,,,1845,AU,,Public,private,reporting,erp-z;hris-h,6.57,Timing,,101990.06
+O000181,Gaehub GmbH,gaehub.example,Universities,,,2390,AU,,Private,private,analytics,warehouse-x,21.99,Missing feature,,381454.92
+O000182,Cazouth,cazouth.example,Shopping centres,,,877,AU,,Series A,private,operations,bi-k;crm-y;payments-p,24.07,,Vantleigh,116333.55
+O000188,Staesszuv,staesszuv.example,Shopping centres,,,124,AU,,Private,private,operations,bi-k;ticketing-t,24.09,Competitor,Fernbrook,92827.2
+O000190,Kyrkmark,kyrkmark.example,Universities,,,75,AU,,Series C,private,reporting,bi-k;payments-p;ticketing-t,4.51,Competitor,Quessant,70406.44
+O000193,Bruthi Pty Ltd,bruthi.example,Shopping centres,,,1451,AU,,Series B,private,reporting,billing-q;hris-h,3.88,,Tamberlyn,138356.02
+O000194,Seipoint SA,seipoint.example,Universities,,,1147,AU,,Series C,private,analytics,hris-h,13.37,Price,,179630
+O000202,Tere,tere.example,Cold storage,,,326,AU,,Private,private,analytics,hris-h,3.09,Timing,,247728.44
+O000203,Thaefield BV,thaefield.example,Cold storage,,,483,AU,,Series C,private,reporting,hris-h;ticketing-t,21.8,Champion left,,159730.01
+O000204,Stythpria BV,stythpria.example,Universities,,,2574,AU,,Series B,private,operations,erp-z;ticketing-t,18.49,Price,,540030
+O000205,Naevshys,naevshys.example,Cold storage,,,234,AU,,Seed,private,analytics,hris-h,16.73,No decision,,79722.72
+O000206,Trifun BV,trifun.example,Universities,,,128,AU,,Series C,private,compliance,bi-k;billing-q;warehouse-x,4.3,Champion left,,71831.02
+O000212,Stanbraes,stanbraes.example,Cold storage,,,41,AU,,Private,private,compliance,crm-y,10.46,Missing feature,,46886
+O000213,Druskline LLC,druskline.example,Cold storage,,,300,AU,,Seed,private,compliance,erp-z;ticketing-t,11.89,Competitor,Quessant,157209.66
+O000214,Korngrove LLC,korngrove.example,Universities,,,261,AU,,Private,private,automation,crm-y;erp-z;warehouse-x,17.63,Price,,67517.82
+O000219,Daevale BV,daevale.example,Shopping centres,,,474,AU,,Series C,private,automation,billing-q;hris-h,15.82,No decision,,184676.6
+O000221,Stimere,stimere.example,Shopping centres,,,77,AU,,Series B,private,compliance,billing-q,11.07,Timing,Quessant,107458.42
+O000226,Jenfo Oy,jenfo.example,Cold storage,,,1010,AU,,Series A,private,reporting,bi-k,26.54,Price,Tamberlyn,151012
+O000229,Fussmeilt,fussmeilt.example,Shopping centres,,,634,AU,,Private,private,operations,erp-z,29.53,No budget,Quessant,127951.2
+O000233,Zisscraft,zisscraft.example,Universities,,,315,AU,,Series C,private,automation,ticketing-t,10.11,No budget,,165256.72
+O000236,Truhub BV,truhub.example,Universities,,,39,AU,,Private,private,automation,bi-k;erp-z,5.26,No decision,Fernbrook,56631.96
+O000237,Breivport,breivport.example,Universities,,,18978,AU,,Seed,private,operations,bi-k;crm-y;warehouse-x,6.46,Competitor,Brightwold,626950
+O000239,Weiline BV,weiline.example,Shopping centres,,,54,AU,,Seed,private,compliance,erp-z,15.73,No budget,,48215.1
+O000242,Farkwell Pty Ltd,farkwell.example,Water utilities,,,1090,AU,,Series C,private,reporting,crm-y,5.66,Competitor,Tamberlyn,178040
+O000245,Pravaex,pravaex.example,Cold storage,,,44,AU,,Series A,private,automation,crm-y;warehouse-x,11.94,Champion left,,137127.69
+O000246,Shaeline Pty Ltd,shaeline.example,Water utilities,,,326,AU,,Public,private,automation,bi-k,22.27,,,203292.7
+O000247,Jaerkloft,jaerkloft.example,Water utilities,,,73,AU,,Private,private,reporting,bi-k;hris-h,6.71,No budget,,62511.87
+O000251,Drigrove,drigrove.example,Shopping centres,,,41,AU,,Private,private,automation,erp-z;payments-p;warehouse-x,22.75,Price,,47132.25
+O000253,Theithgrove AG,theithgrove.example,Cold storage,,,34,AU,,Seed,private,reporting,payments-p,3.6,No decision,,116390.3
+O000257,Mempry plc,mempry.example,Shopping centres,,,299,AU,,Series B,private,reporting,bi-k;crm-y;erp-z,11.9,Timing,,279215.3
+O000258,Vecousk,vecousk.example,Shopping centres,,,131,AU,,Seed,private,compliance,bi-k;billing-q,8.47,Competitor,Fernbrook,63908.19
+O000260,Gaenport,gaenport.example,Cold storage,,,186,AU,,Series C,private,analytics,billing-q;crm-y,28.56,No decision,,49250
+O000267,Shessport Oy,shessport.example,Shopping centres,,,283,AU,,Seed,private,operations,bi-k;hris-h,15.63,Missing feature,,203092.8
+O000269,Teigate Ltd,teigate.example,Cold storage,,,214,AU,,Seed,private,compliance,crm-y;warehouse-x,21.78,Competitor,Vantleigh,70980
+O000270,Briarkstae,briarkstae.example,Cold storage,,,747,AU,,Series A,private,analytics,bi-k;erp-z,14,Price,,286160
+O000271,Kelha AG,kelha.example,Water utilities,,,71,AU,,Seed,private,automation,bi-k;erp-z,5.38,Champion left,,58260
+O000277,Graldo,graldo.example,Cold storage,,,52,AU,,Series C,private,compliance,crm-y;hris-h;payments-p,12.11,Timing,,46482.81
+O000278,Shiarnport Pty Ltd,shiarnport.example,Cold storage,,,8190,AU,,Series B,public,reporting,payments-p;warehouse-x,7.77,Champion left,,689858.28
+O000279,Quondsheirn plc,quondsheirn.example,Shopping centres,,,121,AU,,Series A,private,analytics,payments-p,11.54,,,57437.5
+O000280,Dreport SA,dreport.example,Shopping centres,,,1895,AU,,Series B,private,reporting,erp-z;warehouse-x,4.66,Competitor,Quessant,196257.62
+O000283,Veihub Ltd,veihub.example,Universities,,,31,AU,,Series B,private,operations,bi-k;ticketing-t,7.48,No decision,,53490
+O000292,Harport,harport.example,Shopping centres,,,562,AU,,Series A,private,analytics,warehouse-x,10.38,Timing,,173800
+O000296,Brourridge,brourridge.example,Shopping centres,,,14783,AU,,Series A,public,automation,ticketing-t,22.5,Competitor,Quessant,501089.92
+O000298,Surkridge SA,surkridge.example,Cold storage,,,40,AU,,Seed,private,operations,bi-k;erp-z,6.29,No decision,,59320
+O000302,Prifield,prifield.example,Cold storage,,,34,AU,,Private,private,automation,crm-y;erp-z,13.53,No decision,,49250

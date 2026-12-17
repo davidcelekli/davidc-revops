@@ -1,0 +1,292 @@
+{
+  "account": "Theishi plc",
+  "account_id": "A00072",
+  "arr": [
+    {
+      "arr": 423360,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 370440,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        423360
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM03/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2024-0314",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 423360,
+          "end": "2027-03-31",
+          "fee": 1270080,
+          "label": "Period 1",
+          "months": 36,
+          "price": 576,
+          "qty": 735,
+          "start": "2024-04-01"
+        }
+      ],
+      "product": "County edition",
+      "quote_total": 1270080,
+      "recurring": 1270080,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Perrin Broufou",
+        "Calla Thusshael"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-02-15",
+            "feature": "the offline mode"
+          }
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 1270080,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 370440,
+            "price": 504,
+            "qty": 735
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-03-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.pdf",
+      "format": "pdf",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0314-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Gil Wugiav",
+        "Moss Juhe"
+      ],
+      "specials": [],
+      "start": "2025-04-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 105840,
+        "date": "2024-04-01",
+        "due": "2024-05-16",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 105840,
+        "date": "2024-07-01",
+        "due": "2024-08-15",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 105840,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 105840,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 92610,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Fiammark BV",
+  "plain": [
+    "arr"
+  ],
+  "public": true,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Billing and Payment": "Section 13",
+    "Disaster Recovery": "Section 3",
+    "Fees": "Section 11",
+    "Force Majeure": "Section 4",
+    "Law and Jurisdiction": "Section 5",
+    "Limitation of Liability": "Section 6",
+    "Limited Warranty": "Section 10",
+    "Maintenance and Support Services": "Section 9",
+    "Notices": "Section 7",
+    "Publicity": "Section 8",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 423360,
+      "doc": "order",
+      "end": "2025-03-31",
+      "line": "County edition",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 370440,
+      "doc": "order",
+      "end": "2027-03-31",
+      "line": "County edition",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "reprice"
+}

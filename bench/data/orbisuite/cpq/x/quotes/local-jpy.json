@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Byrkport K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 24,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Byrkport K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40432",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Rhea Thozei",
+  "billing_email": "ap@byrkport.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Byrkport K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rhea Thozei",
+   "email": "rhea.thozei@byrkport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "66",
+     "discount_percent": "3.35",
+     "sku": "RBS-SUITE-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "RBS-MISSI-CRITI-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "66",
+     "discount_percent": "3.35",
+     "sku": "RBS-SUITE-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "RBS-MISSI-CRITI-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

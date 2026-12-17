@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Garnfield Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Garnfield Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40284",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Zev Faembaer",
+  "billing_email": "ap@garnfield.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Garnfield Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zev Faembaer",
+   "email": "zev.faembaer@garnfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "BTN-YEARL-CASTI-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "BTN-SITE-CRANE-COVER"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "2716",
+   "sku": "BTN-STAND-SLAB"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "BTN-SHOP-DRAWI"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "BTN-LIFTI-SAFET-DAY"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KAFF-Q004",
+      "quote_sha256": "1619eee0b6a9e3f3c1cae9240c483ba70555dee68d50464f03e3cf8613f6bbca",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Bymnaer",
+          "email": "fenn.bymnaer@birkti.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Jory Jyskte",
+          "email": "jory.jyskte@kafferino.example"
+        }
+      ],
+      "document_sha256": "0418a2e2c7eba298574f2840db47f90dd9d930d37123952ab31f9b21e95a0013",
+      "manifest_sha256": "3225f3c3cc84df3a9b7619190fc52582f36dd4da16fd1fe1396512d018b66a1e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "91e4b4cfc5fb6a8fb4ebd81ff93a741039fac256ef34dc3217eeeb3ebd50408d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Bymnaer",
+      "email": "fenn.bymnaer@birkti.example",
+      "signature_text": "Fenn Bymnaer",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0418a2e2c7eba298574f2840db47f90dd9d930d37123952ab31f9b21e95a0013",
+      "manifest_sha256": "3225f3c3cc84df3a9b7619190fc52582f36dd4da16fd1fe1396512d018b66a1e",
+      "prev_hash": "91e4b4cfc5fb6a8fb4ebd81ff93a741039fac256ef34dc3217eeeb3ebd50408d",
+      "hash": "cfbd4eb2e34e416e3710153349d9413ba50b387b6a318bfd26fb2b36eac1e60f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Jory Jyskte",
+      "email": "jory.jyskte@kafferino.example",
+      "signature_text": "Jory Jyskte",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0418a2e2c7eba298574f2840db47f90dd9d930d37123952ab31f9b21e95a0013",
+      "manifest_sha256": "3225f3c3cc84df3a9b7619190fc52582f36dd4da16fd1fe1396512d018b66a1e",
+      "prev_hash": "cfbd4eb2e34e416e3710153349d9413ba50b387b6a318bfd26fb2b36eac1e60f",
+      "hash": "db8c82ab88eadeea25e538541d642b2c5c6498e223d6e62041471d46894ef2fb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0418a2e2c7eba298574f2840db47f90dd9d930d37123952ab31f9b21e95a0013",
+      "manifest_sha256": "3225f3c3cc84df3a9b7619190fc52582f36dd4da16fd1fe1396512d018b66a1e",
+      "prev_hash": "db8c82ab88eadeea25e538541d642b2c5c6498e223d6e62041471d46894ef2fb",
+      "hash": "ac8afdd7aad7b0d8f99cbefd50551fbeaca8840414aa309c47535c221448775f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9088582fff8ba431de8f5d16203baf9abb4f7ed5cb0771916a2fe915de7ac617",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0418a2e2c7eba298574f2840db47f90dd9d930d37123952ab31f9b21e95a0013",
+      "manifest_sha256": "3225f3c3cc84df3a9b7619190fc52582f36dd4da16fd1fe1396512d018b66a1e",
+      "prev_hash": "ac8afdd7aad7b0d8f99cbefd50551fbeaca8840414aa309c47535c221448775f",
+      "hash": "6c3388b8d08c022d00955573257bb29b7d06434b3dd8d88e486e9be49eec9271"
+    }
+  ]
+}

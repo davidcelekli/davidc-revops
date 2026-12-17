@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Groline Oy",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 30,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Groline Oy",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40247",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Téo Stomei",
+  "billing_email": "ap@groline.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Groline Oy only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Téo Stomei",
+   "email": "teo.stomei@groline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "44",
+     "sku": "RBS-SUITE-USER"
+    },
+    {
+     "quantity": "32",
+     "starts_on": "2027-12-01",
+     "sku": "RBS-SUITE-USER"
+    },
+    {
+     "quantity": "2",
+     "sku": "RBS-KEY-USER-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "76",
+     "sku": "RBS-SUITE-USER"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "76",
+     "sku": "RBS-SUITE-USER"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "signals": {
+  "spots_rejected": {
+   "direction": "lower",
+   "label": "spots rejected",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

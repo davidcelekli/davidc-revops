@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dialoft BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dorin Sussquo",
+      "email": "dorin.sussquo@dialoft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Caexmix",
+      "email": "fia.caexmix@pawmetrik.example",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8a5042dfdd6c3ede020d810bce6240b47c7e507417c69788847eaf245dff41b4",
+    "document.html": "3f5bdb8f141575f7e056cb08f99181bd3683f8358145da48befe823c1641f115",
+    "document.pdf": "6ada02987fc6cbd566c4b41eaf0b7cd9a4995cac17ae8ec4b2fe5a59b1966a1f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "cb2163edef16782aaf2ae67451012b01069c078227e259c88c955c1947a8ec06",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

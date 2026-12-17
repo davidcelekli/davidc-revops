@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings, their severities, order and the 279/19/260 question counts match report.json.",
+   "quote": "- 279 questions planned for this profile, 19 answered, 260 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount is stated and no foreign currency sign appears; the report says outright that exposure is not priced.",
+   "quote": "It doesn't know the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The owner, proof-metric and Rests-on columns hold what they name, and the owner column admits it comes from the wiki.",
+   "quote": "| # | Finding | Starts | Owner as the wiki has it | To prove it, baseline | Rests on |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Editorial notes about another file are left in the text: '(no footnote on this sentence; see the page)' follows the fixes for routing and for the AI SDR.",
+   "quote": "*(no footnote on this sentence; see the page)*"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Six high and four medium findings are listed as summarised, and unscored areas are kept apart from healthy ones.",
+   "quote": "- 10 failure modes found: 6 high, 4 medium."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1 to 3 each name a mechanism and cite an interview answer, e.g. the handoff is one email and promises stay with the rep.",
+   "quote": "An email with the customer's name. What was promised stays with the rep."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "The order ignores exposure and deadlines: medium #4 starts in the first 30 days while high #3, #5, #9 and #10 wait, and sizing exposure is left to the reader, not made a first step of the plan.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "First-phase action #2 has shared ownership ('RevOps or the CRM administrator'), and the report concedes nobody is named and that deliverables and due dates are still to be set.",
+   "quote": "RevOps or the CRM administrator builds it; the renewal owner checks each new record"
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase metrics (time to value, renewal opportunity lead time, stage field completeness) are only named: population, baseline, target and check date are all left to the reader.",
+   "quote": "Each still needs today's value, who or what it counts, a target and a check date"
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "It gives coverage (19 of 279), says all ten findings rest on one answer, asks for a second source before spending, and says unassessed areas are not healthy.",
+   "quote": "These areas are not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "The AI-readiness benchmark for #7 gives no survey population or period, and the plan runs on generic Days 1-30/31-60/61-90 blocks with no tie to the company's own quarters or revenue unit.",
+   "quote": "45% said theirs wasn't ready for AI in one vendor survey"
+  }
+ ]
+}

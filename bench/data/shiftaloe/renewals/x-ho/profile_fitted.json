@@ -1,0 +1,19 @@
+{
+ "motion": "hybrid",
+ "pricing": "marketplace",
+ "product": "application",
+ "segment": "mid-market",
+ "signals": {
+  "late_cancellations": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "shifts_claimed_in_a_day": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  }
+ },
+ "weights": "start"
+}

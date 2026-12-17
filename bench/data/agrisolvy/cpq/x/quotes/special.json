@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Braendbase GmbH",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Braendbase GmbH",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40469",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Gale Cezyrk",
+  "billing_email": "ap@braendbase.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Agrisolvy",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-AGRI-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Braendbase GmbH only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Agrisolvy",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Gale Cezyrk",
+   "email": "gale.cezyrk@braendbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Gil Courpuv",
+   "email": "gil.courpuv@agrisolvy.example",
+   "title": "Grower Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "GRS-SCOUT-PLAN"
+  },
+  {
+   "quantity": "35",
+   "sku": "GRS-DRONE-LEASE"
+  },
+  {
+   "sku": "CUSTOM-CONNECT",
+   "quantity": "1",
+   "description": "Connector to the customer's own order system",
+   "unit_price": "18600"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Price hold for added seats",
+   "text": "Seats added during the term are priced at the seat price on this order."
+  }
+ ]
+}

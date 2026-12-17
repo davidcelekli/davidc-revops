@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Thundmark Oy",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Thundmark Oy",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40432",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Esme Miataes",
+  "billing_email": "ap@thundmark.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Fraxolog",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-FRAX-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thundmark Oy only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Fraxolog",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Esme Miataes",
+   "email": "esme.miataes@thundmark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Jyndgaess",
+   "email": "noor.jyndgaess@fraxolog.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "FRX-START-EDITI"
+  },
+  {
+   "quantity": "25",
+   "sku": "FRX-DISPA-SEAT"
+  }
+ ]
+}

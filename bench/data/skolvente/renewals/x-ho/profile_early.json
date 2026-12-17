@@ -1,0 +1,26 @@
+{
+ "key_integrations": [
+  "pupil_register",
+  "municipal_login"
+ ],
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "parents_signed_in": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 20
+  },
+  "timetable_errors": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "timetable_published",
+  "parents_invited"
+ ],
+ "weights": "recommended"
+}

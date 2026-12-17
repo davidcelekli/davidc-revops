@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Tier counts and cutoffs recompute from the scored records (10 prospects at 72.2 or more, 22 at 58.4 or more).",
+   "quote": "Tier 1 >= 72.2, Tier 2 >= 58.4"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount appears with a wrong or missing currency.",
+   "quote": "- Amounts are in INR (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Tier, win-rate and retention headings match the figures beneath.",
+   "quote": "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "so lifetime revenue was used: the ICP will lean toward customers who have bought most"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "A recommendation says two values are 'far more common among accounts lost or churned for fit reasons', but the back-test table shows 0% lost or churned for fit in every tier shown. Also, ties are 'broken by ARR' beside 'No usable NRR or ARR'.",
+   "quote": "these values are far more common among accounts lost or churned for fit reasons"
+  }
+ ]
+}

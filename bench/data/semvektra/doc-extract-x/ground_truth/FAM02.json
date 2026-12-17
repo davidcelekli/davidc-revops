@@ -1,0 +1,438 @@
+{
+  "account": "Caeltwell Pty Ltd",
+  "account_id": "A00293",
+  "arr": [
+    {
+      "arr": 10260,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 17100,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 30780,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        10260,
+        17100,
+        27360
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-09",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2024-0210",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 10260,
+          "end": "2025-07-31",
+          "fee": 10260,
+          "label": "Year 1",
+          "months": 12,
+          "price": 684,
+          "qty": 15,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 17100,
+          "end": "2026-07-31",
+          "fee": 17100,
+          "label": "Year 2",
+          "months": 12,
+          "price": 684,
+          "qty": 25,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 27360,
+          "end": "2027-07-31",
+          "fee": 27360,
+          "label": "Year 3",
+          "months": 12,
+          "price": 684,
+          "qty": 40,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Committed platform plan",
+      "quote_total": 54720,
+      "recurring": 54720,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Sian Pirkgrund",
+        "Orin Cyvprun"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 6250
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-06-15"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 54720,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 10260,
+        "kind": "drawdown",
+        "overage": 2.1,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        30780
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-20",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 60,
+      "number": "OF-2025-0220",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 30780,
+          "end": "2027-10-31",
+          "fee": 61560,
+          "label": "Period 1",
+          "months": 24,
+          "price": 228,
+          "qty": 135,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Committed platform plan",
+      "quote_total": 63406,
+      "recurring": 61560,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Calla Proundserk",
+        "Fia Jilsuth"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 18550
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 61560,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 30780,
+        "kind": "drawdown",
+        "overage": 2.1,
+        "rollover": 10
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": "2025-11-01",
+      "start": "2024-08-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-09-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2565,
+        "date": "2024-08-01",
+        "due": "2024-09-15",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 2565,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 4275,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 61560,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2027-10-31",
+        "start": "2025-11-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Lurnline",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 17",
+    "Applicable Law and Place of Jurisdiction": "Section 11",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 9",
+    "Earlier Agreements": "Section 6",
+    "Fault Clearance on Equipment": "Section 16",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 9",
+    "Form of Conclusion": "Section 11",
+    "Getting in touch": "Section 14",
+    "House rules": "Section 3",
+    "If something goes wrong": "Section 13",
+    "Keeping things private": "Section 10",
+    "Nature of Generated Output": "Section 15",
+    "No favours": "Section 8",
+    "People who help us": "Section 14",
+    "Special Terms": "Section 7",
+    "Talking about each other in public": "Section 13",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 12",
+    "Training Data and Privacy": "Section 8",
+    "Transport and Liability Cover": "Section 12",
+    "Usage": "Section 5",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 10260,
+      "doc": "order1",
+      "end": "2025-07-31",
+      "line": "Committed platform plan",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 17100,
+      "doc": "order1",
+      "end": "2025-10-31",
+      "line": "Committed platform plan",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 30780,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Committed platform plan",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "replace"
+}

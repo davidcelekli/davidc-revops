@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Teo Leibresk",
+    "billing_email": "ap@boulvale.example",
+    "company_number": "CN-65135",
+    "name": "Boulvale Inc",
+    "phone": "555-0177",
+    "po_number": "PO-2749",
+    "registered_address": "87 Example Road",
+    "tax_id": "EX-TAX-534609"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "SYN-STAND-DATAS-LICEN"
+    },
+    {
+      "quantity": "36",
+      "sku": "SYN-NAMED-DATA-SCIEN"
+    }
+  ],
+  "name": "Order form: Boulvale Inc",
+  "signatories": [
+    {
+      "email": "teo.leibresk@boulvale.example",
+      "name": "Teo Leibresk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gale.treiga@synthellor.example",
+      "name": "Gale Treiga",
+      "role": "provider",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Boulvale Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SYNT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Synthellor Ltd",
+    "seller_name": "Synthellor",
+    "use_case": "Analytics for Boulvale Inc"
+  }
+}

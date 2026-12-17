@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Fiskpoint BV",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Fiskpoint BV",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40284",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Hollis Jaemgrouv",
+  "billing_email": "ap@fiskpoint.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Fiskpoint BV only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Jaemgrouv",
+   "email": "hollis.jaemgrouv@fiskpoint.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "RBS-FINAN-SUITE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "RBS-MISSI-CRITI-SUPPO"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "924",
+   "sku": "RBS-SUITE-USER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "RBS-SUITE-IMPLE"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "RBS-KEY-USER-TRAIN"
+  }
+ ]
+}

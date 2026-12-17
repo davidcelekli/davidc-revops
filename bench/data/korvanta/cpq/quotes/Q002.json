@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "90 Example Road",
+    "billing_contact": "Cora Wouzerk",
+    "billing_email": "ap@vaxgate.example",
+    "company_number": "CN-21777",
+    "name": "Vaxgate",
+    "phone": "555-0106",
+    "po_number": "PO-7122",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-985036"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "57",
+      "sku": "KRV-SEED-BAG"
+    }
+  ],
+  "name": "Order form: Vaxgate",
+  "signatories": [
+    {
+      "email": "cora.wouzerk@vaxgate.example",
+      "name": "Cora Wouzerk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.teivsherk@korvanta.example",
+      "name": "Hollis Teivsherk",
+      "role": "provider",
+      "title": "Field Agronomist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Vaxgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Compliance for Vaxgate"
+  }
+}

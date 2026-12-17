@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The 22 stalled deals and the too-few-deals findings match the skill's output tables.",
+   "quote": "- 22 open deals look stalled: 22 past the won-deal P75 in their stage, 1 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report contains durations, counts and rates but no money, and no currency sign appears.",
+   "quote": "Every rate shows n and a 95% Wilson interval; under 30 deals it says"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Type and outcome medians and milestone counts recompute from the timelines as labelled.",
+   "quote": "131 deals: 40 won, 35 lost, 56 open."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The stage-order note asks the reader to confirm an input; nothing is addressed to an agent and no placeholder remains.",
+   "quote": "Check it: a wrong order changes every stage number."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "40 won + 35 lost + 56 open make the 131 stated, and 209 deals closed outside the window account for the rest of the 340 rows.",
+   "quote": "209 closed outside it are left out."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "All 15 drawn deals carry their own ID, open date and close date, and each duration recomputes from that one deal.",
+   "quote": "O000153 (New business): opened 2024-04-10, closed won 2025-11-09 after 578 days."
+  }
+ ]
+}

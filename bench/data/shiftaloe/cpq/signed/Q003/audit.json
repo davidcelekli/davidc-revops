@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SHIF-Q003",
+      "quote_sha256": "bd30dfadf271d52ccf3c4e40fecf2f54c676913e141d47a6cd250f3d9893d9ea",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cora Diassraess",
+          "email": "cora.diassraess@braercraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Qualpound",
+          "email": "dov.qualpound@shiftaloe.example"
+        }
+      ],
+      "document_sha256": "29b66fca663adfcc2d86462ad5d7cf2c74a471496977d15dcd88c4e17acf1f37",
+      "manifest_sha256": "1a91e336a82f765d5f555c42ff404d9afdea54291ff0059a38e44fbc06d9bef6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1be63b298b89271285eb902aaa5c0b9d4f7d97dc48e264f9c0fe2fda27b5ca7f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cora Diassraess",
+      "email": "cora.diassraess@braercraft.example",
+      "signature_text": "Cora Diassraess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "29b66fca663adfcc2d86462ad5d7cf2c74a471496977d15dcd88c4e17acf1f37",
+      "manifest_sha256": "1a91e336a82f765d5f555c42ff404d9afdea54291ff0059a38e44fbc06d9bef6",
+      "prev_hash": "1be63b298b89271285eb902aaa5c0b9d4f7d97dc48e264f9c0fe2fda27b5ca7f",
+      "hash": "d173d4cda6481c4f0d624ee8550f88fd241ab26534d30ffb8d4cfdbfb68ae4d8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Qualpound",
+      "email": "dov.qualpound@shiftaloe.example",
+      "signature_text": "Dov Qualpound",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "29b66fca663adfcc2d86462ad5d7cf2c74a471496977d15dcd88c4e17acf1f37",
+      "manifest_sha256": "1a91e336a82f765d5f555c42ff404d9afdea54291ff0059a38e44fbc06d9bef6",
+      "prev_hash": "d173d4cda6481c4f0d624ee8550f88fd241ab26534d30ffb8d4cfdbfb68ae4d8",
+      "hash": "ba12ef5d093b2d005f9e81f02eb8a64f0eb47109741dbc035de7e505542d134a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "29b66fca663adfcc2d86462ad5d7cf2c74a471496977d15dcd88c4e17acf1f37",
+      "manifest_sha256": "1a91e336a82f765d5f555c42ff404d9afdea54291ff0059a38e44fbc06d9bef6",
+      "prev_hash": "ba12ef5d093b2d005f9e81f02eb8a64f0eb47109741dbc035de7e505542d134a",
+      "hash": "c2ef3fbddcb88d5f12760c6ac5ce706015493c83986570b9603f92f9d24db630"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4ea9ad8cf78702312a9db9fec43d5b51ad804d907108ea3863e9fbd6e33b23c5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "29b66fca663adfcc2d86462ad5d7cf2c74a471496977d15dcd88c4e17acf1f37",
+      "manifest_sha256": "1a91e336a82f765d5f555c42ff404d9afdea54291ff0059a38e44fbc06d9bef6",
+      "prev_hash": "c2ef3fbddcb88d5f12760c6ac5ce706015493c83986570b9603f92f9d24db630",
+      "hash": "296addaeb5438b33d7addf5ae124e8d19289cdc45f95346d33433b1e3773017b"
+    }
+  ]
+}

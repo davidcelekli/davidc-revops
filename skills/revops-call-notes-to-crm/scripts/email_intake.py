@@ -631,7 +631,7 @@ def save_attachments(msg, call_id, out_dir, max_count=MAX_ATTACHMENTS, max_bytes
             # Never overwrite: the same bytes (a re-run into the same folder) count as saved; anything else is refused.
             same = os.path.isfile(path) and not os.path.islink(path) and open(path, "rb").read() == data
             if not same:
-                item["reason"] = f"a different file named {name} already exists in attachments/; use a new --out"
+                item["reason"] = f"a different file named {name} already exists in attachments/, so this one was not saved over it"
                 continue
         else:
             with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), "wb") as fh:

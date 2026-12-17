@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-call-on-stale-data"
+   ]
+  },
+  "CAD-Q05": {
+   "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "CPQ-Q07": {
+   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q08": {
+   "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ENB-Q02": {
+   "answer": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-playbooks-and-battlecards"
+   ]
+  },
+  "FCS-Q01": {
+   "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "FIN-Q07": {
+   "answer": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "comp-pays-wrong-behaviour"
+   ]
+  },
+  "ICP-Q01": {
+   "answer": "We know them when we see them; none of it is a field.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "icp-not-in-data"
+   ]
+  },
+  "ICP-Q04": {
+   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q03": {
+   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q14": {
+   "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ONB-Q01": {
+   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q03": {
+   "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q10": {
+   "answer": "We know the total. The reason is blank on most of them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "churn-not-classified"
+   ]
+  },
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SUP-Q02": {
+   "answer": "Everyone waits in one queue; the biggest customers wait as long as the free ones.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untiered-support-load"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "Straight in production on a Friday. We found out on Monday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untested-automation-changes"
+   ]
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  }
+ }
+}

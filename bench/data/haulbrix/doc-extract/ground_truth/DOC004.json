@@ -1,0 +1,74 @@
+{
+  "account_id": "A00270",
+  "contract_id": "K000127",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 3811981.6
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Wiasur Inc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 3.5
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 3950240.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 3811981.6
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-01-19"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 7623963.2
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Wiasur Inc"
+}

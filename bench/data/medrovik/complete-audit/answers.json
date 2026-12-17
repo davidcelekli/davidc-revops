@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q06": {
+   "answer": "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CPQ-Q09": {
+   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q09": {
+   "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "owned-account-leads-misrouted"
+   ]
+  },
+  "CWH-Q02": {
+   "answer": "Nobody does. Finance finds one when the customer complains about the invoice.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "booked-deal-differs-from-contract"
+   ]
+  },
+  "CWH-Q04": {
+   "answer": "Support reads the contract and types it into the admin screen, in a day or a week.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "manual-provisioning-after-close"
+   ]
+  },
+  "CWH-Q10": {
+   "answer": "An email with the customer's name. What was promised stays with the rep.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "ENB-Q02": {
+   "answer": "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q01": {
+   "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FIN-Q07": {
+   "answer": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "comp-pays-wrong-behaviour"
+   ]
+  },
+  "ICP-Q04": {
+   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q01": {
+   "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undefined-lifecycle-stages"
+   ]
+  },
+  "LLC-Q03": {
+   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q04": {
+   "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q05": {
+   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "fixed-coverage-rule"
+   ]
+  },
+  "REN-Q01": {
+   "answer": "About two weeks before, when the invoice is due. The same for every account.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewals-worked-late"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RPT-Q11": {
+   "answer": "The board sees one churn number. There is a reason field, and it is empty.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "churn-not-classified"
+   ]
+  },
+  "RTD-Q07": {
+   "answer": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
+  },
+  "SDR-Q02": {
+   "answer": "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  }
+ }
+}

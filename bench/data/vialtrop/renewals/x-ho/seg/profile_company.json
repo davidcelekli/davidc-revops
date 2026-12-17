@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "signals": {
+  "temperature_excursions": {
+   "direction": "lower",
+   "label": "temperature excursions",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,6 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status
+LI000,Brutreilt Pty Ltd,LC00,2026-04-01,2026-05-01,2026-04-01,2027-03-31,35022012.00,SEK,invoice,Subscription,paid
+LI010,Faeworks,LC01,2026-03-01,2026-03-31,2026-03-01,2027-02-28,30281472.00,SEK,invoice,Platform fee,paid
+LI020,Rouxvale,LC02,2026-07-01,2026-07-31,2026-07-01,2027-06-30,10963536.00,SEK,invoice,Annual subscription,paid
+LI030,Shyvale,LC03,2026-08-01,2026-08-31,2026-08-01,2027-07-31,23466252.00,SEK,invoice,recurring,paid
+LI031,Shyvale,LC03,2026-08-21,2026-09-20,,,7039875.60,SEK,invoice,Training,paid

@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Shocraft LLC",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Shocraft LLC",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40395",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Faro Ziado",
+  "billing_email": "ap@shocraft.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shocraft LLC only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Faro Ziado",
+   "email": "faro.ziado@shocraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "SYN-SAMPL-DATAS-LICEN"
+    },
+    {
+     "quantity": "145",
+     "discount_percent": "3.35",
+     "sku": "SYN-NAMED-DATA-SCIEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-SCHEM-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

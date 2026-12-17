@@ -31,6 +31,7 @@ import revops_labels as rl  # noqa: E402
 DAYS_PER_MONTH = 30.44   # the same month length revops-territories uses, so both skills read a ramp the same way
 
 DEFAULTS = {
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     "plan_start": None,                 # first day of the plan year; default: the first of the month after --as-of
     "target": None,                     # the bookings target for the plan year, in the plan currency
     "currency": None,                   # the plan currency; default: the most common one in the roster or bookings
@@ -99,6 +100,8 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     if cfg["plan_start"] is not None and to_date(cfg["plan_start"]) is None:
         return "plan_start must be a date (YYYY-MM-DD)"
     for k in ("target", "expected_attainment", "win_rate", "avg_deal_size"):
@@ -178,7 +181,7 @@ ALIASES = {
         "rep": ["rep", "owner", "rep_name", "seller", "credited_rep", "opportunity_owner"],
         "close_date": ["close_date", "closed", "date", "booked_date", "booking_date", "closed_date"],
         "amount": ["amount", "arr", "acv", "value", "bookings", "credited_amount"],
-        "type": ["type", "booking_type", "deal_type", "revenue_type", "opportunity_type"],
+        "type": ["type", "booking_type", "deal_type", "revenue_type", "opportunity_type", "dealtype"],
         "prior_amount": ["prior_amount", "previous_amount", "prior_arr", "renewed_from"],
         "currency": ["currency", "ccy"],
         "discount_pct": ["discount_pct", "discount", "discount_percent"],
@@ -243,14 +246,179 @@ NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
 
 
-def day_first_for(values):
-    day_ev = month_ev = False
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
     for v in values:
-        m = NUMERIC_DATE.match(str(v).strip())
-        if m:
-            day_ev |= int(m.group(1)) > 12
-            month_ev |= int(m.group(2)) > 12
-    return day_ev and not month_ev
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
+
+
+def day_first_for(values):
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
+    for v in values:
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def file_order(values, name, notes):
+    """day_first_for, telling the reader (once) when the file's order is in doubt."""
+    values = list(values)
+    note, order = order_note(values), day_first_for(values)
+    note = f"{name}: {note}" if note and name else note
+    if note and note not in notes:
+        notes.append(note)
+    return order
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
 
 
 def to_date(v, day_first=False):
@@ -266,15 +434,9 @@ def to_date(v, day_first=False):
             return None
     if re.fullmatch(r"\d{4}-\d{2}", s):
         return dt.date(int(s[:4]), int(s[5:]), 1) if 1 <= int(s[5:]) <= 12 else None
-    m = NUMERIC_DATE.match(s.split(" ")[0])
+    m = NUMERIC_DATE.match(re.split(r"[T ,]", s)[0])
     if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return numeric_date(*(int(x) for x in m.groups()[:3]), day_first)
     for fmt in TEXT_FORMATS:
         try:
             return dt.datetime.strptime(s, fmt).date()
@@ -392,15 +554,27 @@ TYPE_WORDS = [("auto renewal", "auto_renewal"), ("autorenewal", "auto_renewal"),
               ("stepup", "step_up"), ("escalator", "step_up"), ("contracted increase", "step_up"),
               ("self serve", "self_serve"), ("selfserve", "self_serve"), ("plg", "self_serve"), ("online", "self_serve"),
               ("product led", "self_serve"), ("renewal", "renewal"), ("renew", "renewal"), ("new", "new"),
-              ("new logo", "new"), ("new business", "new"), ("expansion", "expansion"), ("upsell", "expansion"),
-              ("cross sell", "expansion"), ("add on", "expansion"), ("consumption", "consumption"),
+              ("new logo", "new"), ("new business", "new"),
+              ("newbusiness", "new"), ("expansion", "expansion"), ("upsell", "expansion"),
+              ("cross sell", "expansion"), ("add on", "expansion"),
+              ("existing business renewal", "renewal"), ("existing business", "expansion"),
+              ("existingbusiness", "expansion"), ("consumption", "consumption"),
               ("usage", "consumption"), ("overage", "consumption"), ("commit", "commit"), ("commitment", "commit")]
+
+
+GREW = re.compile(r"\b(existing( ?business)?|expansion|upsell|up sell|cross ?sell|add ?on|upgrade|installed base)\b|"
+                  r"\bcurrent (customer|client|account)s?\b")
+NEGATED_TYPE = re.compile(r"\b(not|non|no)( an?)? (existing|renewals?|expansions?|upsells?)( (customer|client|account|"
+                          r"business)s?)?\b")
 
 
 def booking_type(text):
     k = norm_key(text).replace("_", " ")
     if not k:
         return None
+    k = NEGATED_TYPE.sub("", k).strip() or k
+    if re.match(r"(net )?new\b", k) and GREW.search(k) and "renew" not in k:
+        return "expansion"   # "New product for an existing customer"
     for words, t in TYPE_WORDS:
         if k == words or k.startswith(words + " ") or (" " in words and words in k):
             return t
@@ -433,7 +607,7 @@ def load_roster(path, notes):
     rows, cols, unmatched = read_table(path, "roster")
     if "rep" not in cols:
         raise InputError(f"{os.path.basename(path)}: no rep column (rep, name, seller...)")
-    df = day_first_for([r.get(k, "") for r in rows for k in ("start_date", "end_date")])
+    df = file_order([r.get(k, "") for r in rows for k in ("start_date", "end_date")], "roster", notes)
     reps, dupes = {}, []
     for r in rows:
         rid = r.get("rep", "").strip()
@@ -483,7 +657,7 @@ def load_bookings(path, reps, notes):
     need = {"rep", "close_date", "amount"} - cols
     if need:
         raise InputError(f"{os.path.basename(path)}: no {', '.join(sorted(need))} column")
-    df = day_first_for([r.get("close_date", "") for r in rows])
+    df = file_order([r.get("close_date", "") for r in rows], "bookings", notes)
     out, seen = [], {}
     skipped = Counter()
     unknown_types, unknown_reps = Counter(), Counter()
@@ -609,6 +783,20 @@ def finding(fid, area, severity, text, metric, definition, value, threshold, sou
             "evidence": evidence}
 
 
+SHARE_METRICS = {"quota above capacity", "quota over-assignment", "capacity coverage", "share at quota", "SPIFF cost share",
+                 "double credit share"}
+
+
+def shown_value(f, ccy):
+    """A finding's value as a reader writes it: money with its currency, a share in percent."""
+    v = f["value"]
+    if not isinstance(v, (int, float)):
+        return v
+    if f["metric"] == "quota carried while ramping":
+        return money(v, ccy)
+    return f"{round(v * 100, 1):g}%" if f["metric"] in SHARE_METRICS else v
+
+
 # ---------------------------------------------------------------- credited bookings
 
 
@@ -673,7 +861,7 @@ def attainment(reps, bookings, cfg, w0, w1):
     if not bookings:   # nothing booked in the plan currency: attainment is not assessed, never 0%
         for r in rows:
             if r["included"]:
-                r["included"], r["reason"], r["attainment"] = False, "not assessed: no bookings", None
+                r["included"], r["reason"], r["attainment"] = False, "not assessed: " + absent("--bookings", "no bookings"), None
     inc = [r for r in rows if r["included"]]
     att = [r["attainment"] for r in inc]
     total = sum(r["credited"] for r in inc)
@@ -683,7 +871,7 @@ def attainment(reps, bookings, cfg, w0, w1):
              "share_at_quota": (sum(1 for a in att if a >= 1.0) / len(att)) if att else None,
              "median": median(att), "p25": pct(att, 0.25), "p75": pct(att, 0.75),
              "mean": (sum(att) / len(att)) if att else None,
-             "top_20pct_share": (sum(top[:k]) / total) if total > 0 else None,
+             "top_20pct_reps": k, "top_20pct_share": (sum(top[:k]) / total) if total > 0 else None,
              "small_sample": len(inc) < cfg["small_sample"],
              "uses_roster_quota": sorted(r["rep"] for r in inc if r["quota_source"] == "quota"),
              "excluded": {r["rep"]: r["reason"] for r in rows if not r["included"]}}
@@ -721,7 +909,7 @@ def prod_for(prod, reps, role, seg, cfg):
         if qs:
             return median(qs) * cfg["expected_attainment"], (f"median {role} quota x expected_attainment "
                                                              f"{cfg['expected_attainment']}")
-    return None, "not assessed: no ramped rep to measure and no expected_attainment"
+    return None, "not assessed: " + absent("--bookings", "no ramped rep to measure and no expected_attainment")
 
 
 # ---------------------------------------------------------------- ramp and attrition
@@ -917,7 +1105,9 @@ def capacity(reps, prod, curve, attr, cfg, plan_start):
     for (role, seg), g in sorted(groups.items()):
         rows.append({"role": role, "segment": seg, "heads_at_start": g["heads"], "ramping_at_start": g["ramping"],
                      "planned_hires": g["planned_hires"], "rre": g["rre"], "productivity": g["prod"],
-                     "productivity_source": g["prod_source"], "capacity_gross": g["gross"], "capacity_net": g["net"],
+                     "productivity_source": g["prod_source"],
+                     "capacity_gross": None if g["prod"] is None else g["gross"],   # nothing measured is never 0
+                     "capacity_net": None if g["prod"] is None else g["net"],
                      "quota_sum": g["quota"]})
     return rows, {"excluded_roles": excluded, "unknown_roles_counted": unknown, "no_productivity": no_prod,
                   "planned_hires": hires}
@@ -1401,7 +1591,8 @@ def default_plan_start(as_of):
 
 def analyse(a, cfg, as_of):
     global CCY
-    notes = []
+    notes = screen_dates(a, [("roster", "roster", ("start_date", "end_date"), True),
+                             ("bookings", "bookings", ("close_date",), False)])
     reps, rinfo, rraw = load_roster(a.roster, notes)
     if not reps:
         raise InputError(f"{rinfo['file']}: no reps")
@@ -1439,13 +1630,14 @@ def analyse(a, cfg, as_of):
     curve = ramp_curve(reps, bk, prod, cfg, data_start, plan_start)
     attr = attrition(reps, cfg, w0, w1)
     cap_rows, cap_info = capacity(reps, prod, curve, attr, cfg, plan_start)
-    cap_net = sum(r["capacity_net"] for r in cap_rows)
-    cap_gross = sum(r["capacity_gross"] for r in cap_rows)
+    measured = [r for r in cap_rows if r["capacity_net"] is not None]
+    cap_net = sum(r["capacity_net"] for r in measured) if measured or not cap_rows else None
+    cap_gross = sum(r["capacity_gross"] for r in measured) if measured or not cap_rows else None
     quota_sum = sum(r["quota_sum"] for r in cap_rows)
     target = cfg["target"]
-    coverage = (cap_net / target) if target else None
+    coverage = (cap_net / target) if target and cap_net is not None else None
     per_hire, hire_role = hire_capacity(prod, reps, curve, attr, cfg, plan_start)
-    gap = (target - cap_net) if target else None
+    gap = (target - cap_net) if target and cap_net is not None else None
     hires_needed = math.ceil(gap / per_hire - 1e-9) if (gap and gap > 0 and per_hire) else (0 if gap is not None
                                                                                            and gap <= 0 else None)
     util = utilisation(reps, bk, prod, curve, cfg, w0, w1)
@@ -1468,7 +1660,7 @@ def analyse(a, cfg, as_of):
             "QC-CAP-1", "capacity", "high", f"the team can deliver about {share(coverage)} of the target: a gap of "
             f"{money(gap, ccy)}" + (f", about {hires_needed} more {hire_role} hire(s) approved now" if hires_needed
                                     else ""),
-            "capacity coverage", D_CAP, r2(coverage, 3), "under 1", "Kellogg (practitioner); RevOps Impact "
+            "capacity coverage", D_CAP, r2(coverage, 3), "under 100%", "Kellogg (practitioner); RevOps Impact "
             "(practitioner); wiki capacity-coverage", [f"capacity {money(cap_net, ccy)} net, {money(cap_gross, ccy)} "
                                                         f"gross; target {money(target, ccy)}",
                                                         f"one {hire_role} hire approved at plan start adds "
@@ -1486,11 +1678,11 @@ def analyse(a, cfg, as_of):
                 r2(over, 3), f"{lo * 100:g}% to {hi * 100:g}% [pack default edges]",
                 "Kellogg slide: 44% of companies at 11-25%, about 20% typical; Alexander Group: under 5%; operator: "
                 "15-20%", [f"{sum(r['heads_at_start'] for r in cap_rows)} quota reps, quota sum {money(quota_sum, ccy)}"]))
-        cap_seated = cap_net - sum(h["count"] * h["capacity_each"] for h in cap_info["planned_hires"])
+        cap_seated = (cap_net or 0) - sum(h["count"] * h["capacity_each"] for h in cap_info["planned_hires"])
         if cap_seated > 0 and quota_sum / cap_seated - 1 > hi + 1e-6:
             findings.append(finding(
                 "QC-QUO-2", "quotas", "high", f"quotas are {quota_sum / cap_seated * 100 - 100:.0f}% above what the "
-                "reps holding them can deliver: quota was not set from capacity", "quota vs capacity",
+                "reps holding them can deliver: quota was not set from capacity", "quota above capacity",
                 "sum of quotas of reps in seat at plan start / their net capacity - 1 (planned hires carry no quota "
                 "yet, so their capacity is left out)", r2(quota_sum / cap_seated - 1, 3),
                 f"above {hi * 100:g}% [pack default edge]", "Kellogg: quota = productivity capacity + an explicit "
@@ -1499,7 +1691,7 @@ def analyse(a, cfg, as_of):
     for x in fq:
         findings.append(finding(
             "QC-QUO-3", "quotas", "medium", f"{x['rep']} ({x['role']}, {x['segment']}) carries a full quota while "
-            f"ramping until {x['ramped_by']}", "ramp quota relief", "a rep ramping at plan start whose quota is at "
+            f"ramping until {x['ramped_by']}", "quota carried while ramping", "a rep ramping at plan start whose quota is at "
             "or above the median quota of ramped peers in the same role and segment", x["quota"],
             f"below {money(x['peer_median_quota'], ccy)} (peer median)", "comp one-pager: quota relief for new hires; "
             "Kellogg: ramping reps against full quota", [f"quota {money(x['quota'], ccy)}, peer median "
@@ -1604,7 +1796,7 @@ def analyse(a, cfg, as_of):
                     "QC-POT-1", "quotas", "review", f"{r['rep']} carries {share(qs)} of quota on {share(ps)} of "
                     "potential", "quota share vs potential share", "rep quota / team quota, against rep potential / "
                     "team potential", r2(ratio, 2), f"within +-{cfg['potential_band'] * 100:g}%",
-                    "Alexander Group: next year's quota from territory potential; revops-territories balance band",
+                    "Alexander Group: next year's quota from territory potential; balance band of the territory review",
                     []))
         missing = sorted(r["rep"] for r in reps.values() if r["counts"] is not False and r["end"] is None
                          and r["rep"] not in pot)
@@ -1679,7 +1871,7 @@ def analyse(a, cfg, as_of):
         "coverage": coverage, "gap": gap, "per_hire": per_hire, "hire_role": hire_role, "hires_needed": hires_needed,
         "util": util, "topdown": topdown, "qo": qo, "season": season, "bunching": bun, "pot_rows": pot_rows,
         "comp": comp, "audit": audit, "spiff_rows": spiff_rows, "spiff_sum": spiff_sum, "double_credit": dc,
-        "full_quota_ramping": fq, "findings": findings, "notes": notes, "instruction_like": flagged,
+        "full_quota_ramping": fq, "findings": findings, "notes": assumed_first(notes), "instruction_like": flagged,
         "inputs": {"roster": {k: v for k, v in rinfo.items()}, "bookings": binfo,
                    "comp_plan": os.path.basename(a.comp_plan) if a.comp_plan else None,
                    "potential": os.path.basename(a.potential) if a.potential else None},
@@ -1700,7 +1892,7 @@ def report(R, cfg):
     if not R["findings"]:
         L.append("None.")
     for f in R["findings"]:
-        L.append(f"- **{f['severity']}** ({f['id']}) {f['finding']}. Metric: {f['metric']} = {f['value']} "
+        L.append(f"- **{f['severity']}** ({f['id']}) {f['finding']}. Metric: {f['metric']} = {shown_value(f, ccy)} "
                  f"(threshold {f['threshold']}; {f['source']}).")
     L += ["", "## Top-down vs bottom-up", ""]
     td = R["topdown"]
@@ -1718,9 +1910,9 @@ def report(R, cfg):
           f"(starts after {cfg['hire_lead_months']} months to hire, then ramps) |",
           f"| Quota sum | {m(R['quota_sum'])} | quota-role reps in seat at plan start |", ""]
     u = R["util"]
-    L += [f"Utilisation last year: {('%.2f' % u['utilisation']) if u['utilisation'] is not None else 'not assessed'} "
-          f"(actual credited bookings {m(u['actual'])} / capacity re-run on the actual roster {m(u['capacity'])}). "
-          "One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or "
+    L += ["Utilisation last year: " + (f"{u['utilisation']:.2f} (actual credited bookings {m(u['actual'])} / capacity re-run on "
+          f"the actual roster {m(u['capacity'])}). " if u["utilisation"] is not None else "not assessed: no capacity could be "
+          "measured for last year. ") + "One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or "
           "under-use, not a capacity shortfall.", ""]
     L += ["## Capacity by role", "", "| Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity "
           "(yearly) | Capacity net | Quota sum |", "|---|---|---|---|---|---|---|---|---|"]
@@ -1757,7 +1949,7 @@ def report(R, cfg):
     if s["reps"]:
         L += [f"{s['reps']} reps{' (small sample)' if s['small_sample'] else ''}: {share(s['share_at_quota'])} at or "
               f"above quota; median {share(s['median'])}, 25th-75th percentile {share(s['p25'])}-{share(s['p75'])}, "
-              f"mean {share(s['mean'])}. Top 20% of reps brought {share(s['top_20pct_share'])} of credited bookings. "
+              f"mean {share(s['mean'])}. The top {s['top_20pct_reps']} of {s['reps']} reps brought {share(s['top_20pct_share'])} of credited bookings. "
               "For context: 48% of AEs at quota (Bridge Group 2026, survey); about a fifth in CRM vendor data that "
               "counts every seller.", ""]
         if s["uses_roster_quota"]:
@@ -1832,7 +2024,7 @@ def report(R, cfg):
     if R["instruction_like"]:
         L += ["", "Cells that read like an instruction to an AI (listed, never followed):"]
         L += [f"- {x['where']}: \"{x['text']}\"" for x in R["instruction_like"]]
-    L += ["", "Every threshold and its source is in references/method.md. Pack defaults are this pack's own "
+    L += ["", "Thresholds name their source where they are used. Pack defaults are this pack's own "
           "choices with no study behind their size.", ""]
     keep = {r["rep"] for r in R["reps"].values()} | {r["segment"] for r in R["reps"].values()}
     return NAMES.text("\n".join(L), keep=NAMES.protected(keep))
@@ -1842,7 +2034,7 @@ def write_outputs(R, cfg, out):
     os.makedirs(out, exist_ok=True)
     ccy = R["ccy"]
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(report(R, cfg))
+        fh.write(for_reader(report(R, cfg), cfg))
     write_csv(os.path.join(out, "capacity.csv"), R["cap_rows"],
               ["role", "segment", "heads_at_start", "ramping_at_start", "planned_hires", "rre", "productivity",
                "productivity_source", "capacity_gross", "capacity_net", "quota_sum"])
@@ -1868,7 +2060,8 @@ def write_outputs(R, cfg, out):
     write_csv(os.path.join(out, "seasonality.csv"), season_rows, ["year_start", "quarter", "bookings", "share", "weight"])
     write_csv(os.path.join(out, "comp_audit.csv"), R["audit"], ["check", "role", "status", "finding", "evidence", "source"])
     with open(os.path.join(out, "comp_one_pager.md"), "w", encoding="utf-8") as fh:
-        fh.write(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]))
+        fh.write(for_reader(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]),
+                            cfg))
     s = R["att"]
     summary = {
         "plan_start": R["plan_start"].isoformat(), "window": [R["window"][0].isoformat(), R["window"][1].isoformat()],
@@ -1969,6 +2162,53 @@ def prep(a, cfg):
         raise InputError(f"could not write {a.out}: {e.strerror or e}")
 
 
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "roster": "roster file",
+    "bookings": "bookings file",
+    "comp-plan": "comp plan",
+    "potential": "territory potential file",
+}
+SETTING_WORDS = {
+    "single_deal_cap": "single-deal cap",
+    "clawback_days": "clawback days",
+    "renewal_basis": "renewal basis"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--roster", required=True, help="reps: role, segment, start and end dates, quota, OTE")
@@ -2009,6 +2249,7 @@ def run(a):
     if msg:
         raise InputError(f"config: {msg}")
     CFG = cfg
+    DATE_ORDER["set"] = cfg["date_order"]
     if a.prep:
         print(json.dumps(prep(a, cfg)))
         return 0

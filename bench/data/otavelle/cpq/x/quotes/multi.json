@@ -1,0 +1,130 @@
+{
+ "name": "Order form: Haemcraft A/S",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 48,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Haemcraft A/S",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40210",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Kaia Brosmo",
+  "billing_email": "ap@haemcraft.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Haemcraft A/S only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kaia Brosmo",
+   "email": "kaia.brosmo@haemcraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "172",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TVL-EXPRE-REPLA"
+    },
+    {
+     "quantity": "1",
+     "sku": "TVL-CLINI-SET-UP"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "172",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TVL-EXPRE-REPLA"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "172",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TVL-EXPRE-REPLA"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "172",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TVL-EXPRE-REPLA"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

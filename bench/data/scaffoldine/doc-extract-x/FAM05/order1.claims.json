@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 4,
+      "quote": "However long 120 days may seem, it is the period that the parties have agreed between the date of an invoice and the date by which it must be paid, and the shorter period shown in the Vendor's online terms is not to be used for this Client.",
+      "value": "Net 120"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service Start Date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 4,
+      "quote": "The annual fees shall increase by 5% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 5
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Total Contract Value: A$151,620.00",
+      "value": "151620.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "However long 120 days may seem, it is the period that the parties have agreed between the date of an invoice and the date by which it must be paid, and the shorter period shown in the Vendor's online terms is not to be used for this Client.",
+      "value": "Net 75"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 90 days before the period expires.",
+      "value": "90 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 19 months are added to it, and to every later period on the same footing.",
+      "value": true
+    }
+  ]
+}

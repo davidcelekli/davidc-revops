@@ -162,6 +162,20 @@ def retention_window(nums, path, period):
     return ws.pop(), ""
 
 
+def fiscal_labels(nums, path):
+    """{"quarters": "fiscal"} for the revenue files: their documented quarters are fiscal, with or without FY.
+    Nothing when a window_end in revenue_retention.csv falls outside the fiscal quarter its row is labelled with:
+    those labels follow another calendar, so they can't stand for fiscal quarters."""
+    _, rows, _ = nums.src.table(nums.rel(path))
+    start = nums.cfg["fiscal_year_start_month"]
+    for r in rows or []:
+        end = cc.row_periods(str(r.get("window_end") or ""), start) or {}
+        label = cc.row_periods(str(r.get("quarter") or ""), start) or {}
+        if end.get("quarter") and label.get("quarter") and end["quarter"] != label["quarter"]:
+            return {}
+    return {"quarters": "fiscal"}
+
+
 def retention_words(ctx, p):
     """How a sentence names the retention window, in words with no digits (a digit would be an unclaimed number)."""
     w = cc.window_key(ctx.get("retention_window"))
@@ -297,9 +311,10 @@ def collect(inputs, nums):
             rq = labels[-1] if labels else None
             ctx["period"] = rq
         ctx["revenue_period"] = rq
+        fiscal = fiscal_labels(nums, ret) if nums.cfg["fiscal_year_start_month"] != 1 else {}
 
         def csvv(name, measure, metric, kind, key, flt=None, scale=None, agg="value", pc="quarter"):
-            spec = {"file": nums.rel(os.path.join(R, name)), "period_column": pc, "agg": agg}
+            spec = {"file": nums.rel(os.path.join(R, name)), "period_column": pc, "agg": agg, **fiscal}
             if measure:
                 spec["measure"] = measure
             if flt:
@@ -343,12 +358,12 @@ def collect(inputs, nums):
         bridge = nums.rel(os.path.join(R, "revenue_arr_bridge.csv"))
         targets = nums.rel(os.path.join(R, "revenue_targets.csv"))
         nums.add("arr_attainment", "ARR vs target",
-                 {"agg": "ratio", "scale": 100,
+                 {"agg": "ratio", "scale": 100, **fiscal,
                   "numerator": {"file": bridge, "period_column": "quarter", "measure": "end", "agg": "value"},
                   "denominator": {"file": targets, "period_column": "period", "filter": {"metric": "arr"},
                                   "measure": "target", "agg": "value"}}, "pct", period=rq)
         nums.add("net_new_attainment", "net new ARR vs target",
-                 {"agg": "ratio", "scale": 100,
+                 {"agg": "ratio", "scale": 100, **fiscal,
                   "numerator": {"file": bridge, "period_column": "quarter", "measure": "net_new", "agg": "value"},
                   "denominator": {"file": targets, "period_column": "period", "filter": {"metric": "net_new_arr"},
                                   "measure": "target", "agg": "value"}}, "pct", period=rq)
@@ -423,7 +438,7 @@ def sections(ctx, gaps, commentary, brief, vals):
         resolution = first_filled(vals, [
             f"The scenario range for {p} runs from {{{{forecast_low}}}} (commit) to {{{{forecast_high}}}} (best case); "
             "the stage-weighted forecast is {{forecast_stage_weighted}}.",
-        ], "Not written: no forecast input and no commentary; add commentary.json to say what happens next.")
+        ], "Not written: there is no forecast and nobody has said what happens next.")
         s.append(("p", "**Resolution.** " + resolution, {}))
     s.append(("p", "**Recommendations.**", {}))
     recs = (commentary or {}).get("recommendations") or []
@@ -432,8 +447,7 @@ def sections(ctx, gaps, commentary, brief, vals):
             s.append(("b", f"{r.get('action', '')} ({r.get('owner', '')}, by {r.get('date', '')}). "
                            f"Expected result: {r.get('expected_result', '')}.", {"required": True}))
     else:
-        s.append(("b", "No recommendations supplied: add them to commentary.json, each with an owner, a date and "
-                       "the expected result.", {}))
+        s.append(("b", "No recommendations supplied: each needs an owner, a date and the expected result.", {}))
     s.append(("p", "**Data gaps.**", {}))
     s += [("b", g, {}) for g in gaps]
     S["summary"] = s
@@ -498,8 +512,7 @@ def sections(ctx, gaps, commentary, brief, vals):
     ]
     asks = (commentary or {}).get("asks") or []
     S["asks"] = ([("b", f"{a.get('decision', '')} ({a.get('owner', '')}, by {a.get('date', '')}).", {"required": True})
-                  for a in asks] or [("b", "No asks supplied: add decisions to commentary.json, each with an owner "
-                                           "and a date.", {})])
+                  for a in asks] or [("b", "No asks supplied: each decision needs an owner and a date.", {})])
     if brief:
         S = {k: [i for i in v if not i[2].get("detail")] for k, v in S.items()}
     return S
@@ -671,7 +684,7 @@ def deck_text(html_text, skip_appendix=True):
 
 def pack_years(md_body):
     """Years the pack's own period labels and dates name: only these may stand bare as period labels."""
-    return set(re.findall(r"\b((?:19|20)\d\d)-(?:Q[1-4]|\d\d)\b", md_body))
+    return set(re.findall(r"\b(?:FY)?((?:19|20)\d\d)-(?:Q[1-4]|\d\d)\b", md_body))
 
 
 def _gate(md_body, deck_html, claims_doc, root, cfg, labels=None, definitions=None):
@@ -875,7 +888,7 @@ def pptx_bytes(title, sub, slides, appendix_line, path):
         'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + _x(title) + "</dc:title></cp:coreProperties>")
     files["docProps/app.xml"] = (
         XML + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-        f"<Application>revops-board-deck-check</Application><Slides>{n}</Slides></Properties>")
+        f"<Application>RevOps pack</Application><Slides>{n}</Slides></Properties>")
     files["ppt/presentation.xml"] = (
         XML + f"<p:presentation {NS}>"
         '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>'
@@ -1013,8 +1026,8 @@ def build(a):
     title = ((commentary or {}).get("title") or "").strip() or (
         f"{tpl['title']}: {ctx['period']}" if ctx.get("period") else tpl["title"])
     sub = f"Data as of {ctx['as_of']}." if ctx.get("as_of") else "Data as of the dates in each source."
-    head = [f"# {title}", "", sub + " Every number in this pack comes from a source file and was recomputed by "
-            "check_claims.py before the pack was written; the appendix says where each one comes from.", ""]
+    head = [f"# {title}", "", sub + " Every number in this pack comes from a source file and was recomputed "
+            "from it before the pack was written; the appendix says where each one comes from.", ""]
     body_lines, slides = render(S, order, vals, names, failures)
     md_body, claims = resolve_markers(head + body_lines, vals)
     md_body = md_body.rstrip("\n") + "\n"
@@ -1057,11 +1070,13 @@ def build(a):
     try:
         appendix = ["", cc.STOP_LINE, f"## {names.cell(TITLES['appendix'])}", "",
                     f"Every number above, where it came from, and the check's verdict. All {len(claims)} claims are "
-                    "TRUE. Detail: claim_check.md and claims.json. To check again: `python3 check_claims.py --doc "
-                    "pack.md --claims claims.json --data <folder the source paths start from>`.", "",
+                    "TRUE. Detail: claim_check.md and claims.json.", "",
                     "| ID | As shown | Source | Verdict |", "|---|---|---|---|"]
         for r in res["claims"]:
             appendix.append(f"| {r['id']} | {cc._md(r['stated'])} | {cc._md(r['source'])} | {r['verdict']} |")
+        appendix += ["", "### For whoever rebuilds this pack", "",
+                     "To check it again: `python3 check_claims.py --doc pack.md --claims claims.json --data <folder the source "
+                     "paths start from>`. The situation, recommendations and asks come from commentary.json."]
         with open(os.path.join(stage, "pack.md"), "w", encoding="utf-8") as fh:
             fh.write(md_body + "\n".join(appendix) + "\n")
         with open(os.path.join(stage, "deck.html"), "w", encoding="utf-8") as fh:

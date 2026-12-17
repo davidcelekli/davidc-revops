@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Foupoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Prenkol",
+      "email": "mael.prenkol@foupoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Quoskdaern",
+      "email": "faro.quoskdaern@podrelle.example",
+      "title": "Studio Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "7729f7be6de3780002aceab65f7aaeb5a68e0c408709816883d14519a64409f3",
+    "document.html": "994f246af27c6042c200a9e72c495b18b53135acb553e5e741a734f617b76d28",
+    "document.pdf": "ee551d60d3ff403ab758e69b09e0f8ce58404d384c7459c9627cb9f644eb44ba"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5b13186ad7d0f3abadcd2196bf88e0dfffe79bedaed0be31a277e28c98c51f2c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

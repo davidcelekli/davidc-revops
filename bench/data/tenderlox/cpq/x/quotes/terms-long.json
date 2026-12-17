@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Shaesshaern Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Shaesshaern Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Zara Laesva",
+  "billing_email": "ap@shaesshaern.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Tenderlox",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TEND-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shaesshaern Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tenderlox",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zara Laesva",
+   "email": "zara.laesva@shaesshaern.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zuri Triavcém",
+   "email": "zuri.triavcem@tenderlox.example",
+   "title": "Defence Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TND-NETWO-LICEN-SPARE"
+  },
+  {
+   "quantity": "30",
+   "sku": "TND-ENCRY-FIELD-RADIO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "5",
+   "sku": "TND-FIELD-SUPPO-CELL"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 60
+ }
+}

@@ -1,0 +1,255 @@
+{
+  "account": "Veirkmere AG",
+  "account_id": "A00239",
+  "arr": [
+    {
+      "arr": 34200,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        34200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-17",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 90,
+      "number": "OF-2025-0313",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 34200,
+          "end": "2027-02-28",
+          "fee": 68400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1140,
+          "qty": 30,
+          "start": "2025-03-01"
+        }
+      ],
+      "product": "Clinic care plan",
+      "quote_total": 70452,
+      "recurring": 68400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Rafe Hunpylt",
+        "Joss Riandpry"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 51350
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-08-15"
+          }
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 68400,
+      "tcv_stated": "no",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          1135,
+          1066,
+          808,
+          797,
+          1332,
+          1341,
+          1021,
+          915,
+          931,
+          1841,
+          1330,
+          1282,
+          1777,
+          1029,
+          1197,
+          1732,
+          1610,
+          1206,
+          1222,
+          1918,
+          1144,
+          1612,
+          1845,
+          1445
+        ],
+        "rates": [
+          0.36,
+          0.28,
+          0.21
+        ],
+        "tops": [
+          100000,
+          300000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-12-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 8550,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Cassridge SA",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Fees": "Section 8",
+    "Freedom of Information and Announcements": "Section 6",
+    "Passing this on to somebody else": "Section 2",
+    "Rights in Work Results": "Section 5",
+    "Rights of the Court of Auditors": "Section 3",
+    "Secrecy": "Section 4",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "When you need help": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 34200,
+      "doc": "order1",
+      "end": "2027-02-28",
+      "line": "Clinic care plan",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "commission"
+}

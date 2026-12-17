@@ -24,7 +24,11 @@ named study behind its size. Every threshold can be changed in the config JSON.
   "backtest_lead_days": 120, "backtest_min_churns": 10, "backtest_auc_bar": 0.7,
   "backtest_min_tenure_months": 4,
   "burn_fast": 1.2, "burn_slow": 0.8, "burn_window_months": 3, "burn_runout_margin_days": 30,
-  "small_sample": 30
+  "fiscal_year_start_month": 1, "adoption_window_days": 30, "adoption_min_activity": 1, "adoption_onboarding_days": 90,
+  "contact_quiet_days": 60, "contact_gap_days": 90,
+  "meeting_types": ["meeting", "call", "qbr", "ebr", "business review", "check in", "kickoff", "onsite", "demo", "workshop", "training",
+    "zoom", "google meet", "teams", "webex", "event", "video", "1:1", "one on one", "sync", "site visit"],
+  "segment_rank_min_accounts": 10, "small_sample": 30, "date_order": "auto"
 }
 ```
 
@@ -37,7 +41,17 @@ exits 2.
 
 - **Columns:** one column per field, chosen once per file: the config's `columns` first, then the
   built-in names. Headers not read are listed under Data notes.
-- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates. Day/month order is decided once per file.
+- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates.
+- **Day/month order:** one order per file. Only dates that read one way (`25/03/2026`, `03/25/2026`) vote; ISO dates,
+  impossible ones (`45/13/2026`) and `03/04/2026` don't. Two thirds of the votes [pack default] decide, and the odd
+  values are left unread and listed: 2 against 1 is decided, 3 against 2 and 1 against 1 are not. A file with no vote,
+  or an undecided one, takes the order the run's other files agree on, and a note says so. When they disagree or none
+  tells, it is read month first: the assumption, the number of dates it touches and the setting stand at the top of
+  the data notes. In an undecided file a date with one reading keeps it. Only an undecided file that no other file
+  settles, with more than 5% of its rows [pack default] on a date with two readings, is withheld: a file the run needs
+  (contracts) stops it with an error that names the setting, any other file is left out and what needs it says "not
+  assessed" and why. `date_order` in the config (`dmy`: 03/04 is 3 April; `mdy`: 4 March; `auto`) always wins. A time
+  after the date (`01/02/2026, 10:15 AM`) is fine.
 - **Numbers:** `.` as the decimal point, optional `,` thousands, an optional currency sign or code
   and `%`. A prefixed dollar (A$/AU$, C$/CA$, US$, NZ$, HK$, S$/SG$, MX$, R$) names its currency; a
   bare `$` or `¥` leaves the currency to the currency column. Anything else is unreadable: the value
@@ -49,7 +63,7 @@ exits 2.
 - **Status:** only explicit renewal words mean renewed (Renewed, Renewal signed, Renewal closed,
   Renewal won, Auto renewed, Renewed early). "Signed" or "Closed won" alone could be any contract, so
   they are left to the dates and named in the Check column. Cancelled / Terminated / Churned / Not
-  renewing / Expired mean ended. Anything else is left to the dates.
+  renewing / Not renewed / Non-renewal / Did not renew / Expired mean ended. Anything else is left to the dates.
 
 - **Durations:** notice and term cells may carry units: d/day(s), wk/wks/week(s) (x7 days),
   mo/mos/mth/mths/month(s), yr/yrs/year(s) (x12 months), and "business/working days" (sets the
@@ -234,7 +248,8 @@ count as current):
   out, use the same base. The report prints the sum and each share; JSON `health.weights_sum`.
   `coverage` is the share of the total weight the account's signals carry.
 - **Bands** [pack default]: Green 80+, Yellow 60-79, Red under 60. Under `health_min_coverage` (50%)
-  of the weight, no band: "not assessed".
+  of the weight, no band: "not assessed". Accounts paying for under 4 months: no score, "not scored: new account"
+  (JSON `health.not_scored_new`; the rule is under Health matrix, New accounts).
 - **At risk:** an account with an open contract that is Red, or whose champion or sponsor left
   (`champion_left_is_risk`), or went quiet. Accounts with no open contract (already churned) are left
   out and counted.
@@ -245,7 +260,11 @@ count as current):
   Green or unscored accounts whose only signal is a quiet champion or sponsor. Which accounts are
   listed is unchanged (Red, or a champion flag); a Yellow account with no champion flag is not listed. A departed champion is
   action even on a Green account (a green score with a champion gone is the case the skill warns
-  about). Action rows come first. JSON: `at_risk` (all, as before), `at_risk_action`, `watch_list`.
+  about). When the back-test verdict is "does not separate" and no fitted matrix is used, a band alone puts no
+  account in `action` (the report tells the reader not to act on the bands yet): a champion who left or two kinds of
+  signal still do, and there each single signal under `health_red` counts as its own kind (low usage and late payment are two). Action rows come first.
+  `annual_value` adds up all the account's open contracts; when only part of it renews on `renewal_date`, the report
+  shows that part too (JSON `renewing_then`). JSON: `at_risk` (all, as before), `at_risk_action`, `watch_list`.
 
 ## Champion and sponsor flags
 
@@ -310,7 +329,7 @@ The score fitted to the business, laid out as the wiki's customer health score s
   Detected values only raise flags; they never change weights.
 - **Modes.** *Pack default*: no profile and no long signals. The score is the health score above, unchanged, and
   `renewals_summary.json`, `report.md` and `at_risk.csv` are byte-for-byte what they were before the matrix existed
-  (a test holds this). *Fitted*: a profile or a long signals file. The at-risk list, the report's `## Health matrix`
+  (a test holds this), except for accounts too new to score. *Fitted*: a profile or a long signals file. The at-risk list, the report's `## Health matrix`
   section and the summary's `health_matrix` key then use the matrix score.
 - **Catalogue** (every entry cites its wiki page and evidence in `health_matrix.md`):
 
@@ -336,8 +355,9 @@ The score fitted to the business, laid out as the wiki's customer health score s
 
   A dimension that is not stated never rules a signal out. A signal the catalogue doesn't know gets weight 10
   [pack default] and is scaled by percentile among accounts on the same date. Scales: *share* reads 0-1 or 0-100;
-  *trend* is this value against the one 20-45 days earlier, capped at 100; *percentile* ranks accounts on the same
-  date; *score* reads 0-100 or green/yellow/red. "Lower is healthier" flips the scale.
+  *trend* is this value against the one 20-45 days earlier, capped at 100; *percentile* = 100 x (accounts on the same
+  date with a lower value + half of the other accounts with the same value) / (accounts on that date - 1), so the lowest
+  is 0, the top is 100, ties share the middle of their places and a lone account is 50 (shown to 1 decimal; ranked and scored unrounded, so rounding never makes a tie); *score* reads 0-100 or green/yellow/red. "Lower is healthier" flips the scale.
 - **Flags:** *mismatch* (a scored signal that doesn't fit the profile: left out when a stated dimension rules it out,
   unless the profile weights it; only flagged when the dimension was detected); *missing* (a signal the profile
   calls for is not in the data); *predicts nothing* and *wrong direction* (from the calibration); *notes* (logins
@@ -351,8 +371,13 @@ The score fitted to the business, laid out as the wiki's customer health score s
   still holding ARR at the end with neither; one outcome per account, its first churn or contraction (as the
   back-test counts one per churn). Each signal's value is read `backtest_lead_days` (120) before the
   outcome, from the snapshots in the 92 days up to that point; new accounts and unavoidable churn are left out, as
-  in the back-test. Per signal and for the whole score: accounts, events, AUC, the event rate of the lowest-scoring
-  third over the rate of all, and a verdict:
+  in the back-test. `events` by kind counts the outcomes in the whole-score row; those on accounts too new are in
+  `excluded_new`, and those with too few signals at that date to score in `events_without_score`. Per signal and for
+  the whole score: accounts, events, AUC (over every pair of one account with the event and one without: 1 when the
+  first scored lower, 0.5 when they tie, else 0; the mean, rounded to 2 decimals, and the verdict reads the rounded
+  value), the event rate of the lowest-scoring third (a third of the accounts, rounded up) over the rate of all, and
+  a verdict. Accounts tied at the third's edge share the places left, each counting in part, so a signal that is the
+  same for everyone has lift 1:
   - *not tested*: no dated history (the champion; burn without a usage file);
   - *small sample*: under `backtest_min_churns` (10) events or `small_sample` (30) accounts;
   - *predicts nothing*: AUC within 0.5 +/- 1.96 x sqrt((events + others + 1) / (12 x events x others)), the
@@ -363,6 +388,19 @@ The score fitted to the business, laid out as the wiki's customer health score s
   use, a "score in use" row scores them on the same history and is labelled in-sample.
   Value tiers for `support_by_tier` are thirds of the accounts' total annual value [pack default]; with fewer than 6
   accounts carrying a value there is no tier signal.
+- **Which day an outcome falls on:** a churn or contraction falls on the first day of its month in the movements
+  file. An account that stayed falls on the last day of the last month in that file. The signals are read
+  `backtest_lead_days` (120) before that day: a churn in 2026-06 is read at 2026-02-01, and an account that stayed
+  in a file ending 2026-11 at 2026-08-02.
+- **New accounts:** an account paying for fewer than `backtest_min_tenure_months` (4) at the as-of date gets no score
+  and the band "not scored: new account" [company: PostHog; the wiki's spec], so no Red action follows from a score; a
+  champion who left is still listed. Since when it has paid is its first ARR month in `--arr-movements`. Without
+  movements for it, a recent first contract may be the renewal of one the file doesn't show, so the score stays and
+  the at-risk reason says when the contract started and to check (not said when a contract names the one it renews, a
+  start is missing, or a signal is over 4 months old). The same rule holds without a profile.
+- **An old customer whose first row is "new"** (an upsell booked that way in a file with no starting ARR) keeps its
+  score and band: a contract that started, or a signal dated, 4 months or more before the as-of date shows it is not
+  new.
 - **Recommended weights:** each predicting signal's AUC minus 0.5, normalised to 100; everything else 0, including a
   signal a stated profile rules out; current-only signals keep their start weight. Withheld ("history too small")
   when the whole-score row is a small sample. They are in-sample: check them on a later period. They are applied
@@ -371,6 +409,35 @@ The score fitted to the business, laid out as the wiki's customer health score s
   does as well as the whole score, the note says the simpler rule is the better tool [the spec's step 6].
 - **Support by tier:** the operator case found the smallest customers filed most tickets, so the support signal's
   direction is tested, never assumed, and `support_by_tier` ranks tickets only against accounts of similar value.
+- **Segments** (`segments` in the profile): one matrix per customer segment beside the company-wide one.
+  - *Block:* {name: keys}. A block takes `pricing`, `motion`, `segment`, `product`, `key_integrations`,
+    `success_milestones`, `signals`, `weights`, `contraction_share`, plus `labels` (the names your files use; the
+    block's own name always counts) and `bands` {green, red}. What it doesn't name comes from the profile, and the
+    bands and built-in weights from the config. `signals` merge signal by signal and key by key; lists are replaced.
+    One label in two blocks, or an unknown key, stops the run. `expansion_owner` stays company-wide.
+  - *Which segment:* a `segment`, `customer_segment`, `account_segment`, `company_segment` or `market_segment` column
+    (or the one named in the config's `columns`) on contracts, signals, long signals or contacts; case, spaces and
+    punctuation don't count. Contracts: the open ones, else the latest to start. Signals: the latest date that has a
+    label, so a customer that moved is not a conflict. Labels that don't lead to one block: "conflicting segments".
+    Blank: "no segment". One label no block has: "segment not in the profile". All three use the company-wide matrix.
+  - *Own scale:* percentiles, value tiers, detection, flags, weights, bands and calibration use that segment's
+    accounts only; outcomes are read over the whole movements file's months. The company-wide matrix uses every
+    account and is the same as without the block.
+  - *Few accounts:* when a segment has fewer than `segment_rank_min_accounts` (10) [pack default] accounts with a
+    percentile signal, that signal is ranked against the whole company, and the matrix says so. Among two accounts
+    the lower one is at 0 whatever the difference.
+  - *Small history* (the whole-score row under 10 events or 30 accounts, or no outcomes): no recommended weights;
+    `calibration.fallback` carries the company-wide score row, labelled. If the segment asks for "recommended" and the
+    company-wide history is large enough, the company-wide recommended weights are used ("recommended,
+    company-wide"), except where the block sets a weight itself or the segment's stated profile rules a signal out.
+  - *Behaves differently:* two segments, same direction setting, neither a small sample. *Opposite directions*: it
+    predicts in one and points the wrong way in the other. *Predicts in one only*: the other predicts nothing and the
+    two AUCs differ by more than 1.96 x sqrt(se1^2 + se2^2), se as in the calibration. Every pair and signal is
+    tested, so a lone "predicts in one only" among many can still be chance.
+  - *Ranking:* at_risk.csv by tier, band (Red, Yellow, not assessed, Green), one currency at a time (A to Z; accounts
+    with several last), annual value from the largest. Never by score across segments.
+  - *Limits:* today's segment is applied to the whole history; churned customers with no segment are in the
+    company-wide calibration only (`movement_accounts_without_segment` counts them).
 - **Report:** in fitted mode the `## Accounts at risk` paragraph describes the matrix score and its calibration, and
   names the pack back-test's status (still in `health.backtest`).
 
@@ -381,13 +448,15 @@ contract_id). Types are read loosely: renewal; new business / new logo; expansio
 
 - **Renewal opportunity lead time** (wiki metric: due date minus created date): every open contract renewing in the
   next 180 days (the wiki: renewals due in the next two quarters have an open renewal opportunity) is matched to a
-  renewal opportunity by contract_id, else by account. *No renewal opportunity*, or *Created late* when created fewer
+  renewal opportunity by contract_id, else by account when the opportunity names no contract (one that names another
+  contract never counts). *No renewal opportunity*, or *Created late* when created fewer
   than 120 days before the renewal date [pack default from the operator's T-120; the wiki has no lead-time
   benchmark]. Contracts with no renewal date and pay-as-you-go or self-serve contracts renew in billing and are
   skipped (the wiki: self-serve monthly plans need no opportunity).
 - **Not created at close** (failure mode renewal-not-created-at-close): new-business deals won in the last 12
   months with no linked renewal opportunity created within 1 day of the close date [operator, via the wiki's
-  how-to-check].
+  how-to-check]. Linked by contract_id; a won deal with no contract_id is linked by account, leaving out a renewal that
+  names a contract which started over 3 months before the deal closed [pack default].
 - **Expansion ownership** (failure mode unclear-expansion-ownership): open expansion opportunities. *No owner role*
   always. With no rule, *Mixed owners* when roles differ within a segment (the minority are named; a tie names
   all): the wiki finds no single right owner, so only the lack of one lane is flagged. With `expansion_owner` in the
@@ -395,6 +464,54 @@ contract_id). Types are read loosely: renewal; new business / new logo; expansio
   CSM, AM, AE or Renewals.
 - Outputs: `renewal_opportunities.csv`, `expansion_ownership.csv`, `opportunities` in the summary and a report
   section. Without `--opportunities` nothing changes.
+
+## Adoption depth, contact and churn reasons
+
+Three checks from the pack's wiki, in one report section. Each says "not assessed" when its input is missing. All look at
+customers with an open contract that has started.
+
+**Product adoption depth** (`adoption_depth.csv`, `adoption_depth` in the JSON; wiki: product-adoption-depth). Units in
+active use in the window / units bought, per account and unit.
+
+- Input `--adoption`: account, bought, and active (units in use) or activity (qualifying actions); optional date, unit
+  (seats, products, use cases, integrations, api keys; blank = seats), item, window_days, environment, onboarding. One row
+  per account and unit, or one per item, added up. With only `activity`, a row's units count as active from
+  `adoption_min_activity` (1) [pack default].
+- With no `--adoption`, `seats_used / seats_purchased` from the signals file. The file doesn't say what counts as used.
+- The latest date on or before the as-of date is used, if it is at most `adoption_window_days` (30, or 90) old; the date
+  before it gives the change in points. Rows counted over another window are not assessed.
+- Units in use above units bought count as all bought. Depth per unit is the sum in use / the sum bought over the assessed
+  accounts, with the median account beside it, one decimal. Units are never added together. For products, the share of
+  accounts using 2+, 4+ and 6+.
+- Left out: accounts whose first contract started under `adoption_onboarding_days` (90) ago [pack default] or marked
+  onboarding; rows whose environment (or API key name) says sandbox, test, staging, dev or demo.
+- Limits: a login is not adoption; no benchmark across companies exists, so read the trend.
+
+**Contact only at renewal** (`contact_gaps.csv`, `contact_only_at_renewal`; wiki: contact-only-at-renewal). Customer
+accounts with no logged meeting in the last 60 and 90 days (`contact_quiet_days`, `contact_gap_days`).
+
+- Input `--activity`: account, date, optional type and status. With a type column only `meeting_types` count, so emails
+  and chat messages don't; the types left out are listed with their counts. A conversation that didn't happen doesn't count:
+  no-show, cancelled, declined, not held, did not attend, no answer, voicemail, still planned, or an open task (Not Started, In Progress, Waiting, Deferred, Open). "Completed (rescheduled
+  from 3 May)" does. Days = as-of date - last meeting; over 90
+  is "no meeting in 90 days", 61 to 90 "no meeting in 60 days". Nothing logged counts as over 90.
+- A status no word explains counts as held and is listed (`statuses_not_known`).
+- A customer whose first contract started in the last 90 days is left out, unless met in the last 60.
+- Not assessed when the file starts less than 90 days before the as-of date: the log is too short to show a gap.
+- The share of activity rows that name a customer in the contracts is reported; with none it is not assessed. The same holds
+  for adoption depth and for the renewal opportunities file.
+- Limits: a meeting held and not logged looks like no contact; pooled contact is not a meeting.
+
+**Churn not classified** (`churn_reasons.csv`, `churn_not_classified`; wiki: churn-not-classified). Lost renewals closed in
+the 12 months to the as-of date, with a blank or catch-all reason / all of them.
+
+- Input: `churn_reason` (or loss_reason, closed_lost_reason) on renewal opportunities whose stage says lost, churned,
+  cancelled, declined or not renewed. Negated forms are read first ("Closed - Not Won", "Did not renew", "Non-Renewed"); Won,
+  Renewed, Signed, Booked and Completed are won; "Closed Won - awaiting PO" is won, "pending signature" is open; any other stage is open and, past its close date, listed by name. Also optional churn_outcome, avoidable, churn_explanation, each with its own filled share. With no lost renewal
+  there, churned rows of the ARR movements that have a churn_reason column.
+- Catch-all is a value such as "Other", "Unknown", "N/A" or "Churned", also when a remark follows ("Other - see notes").
+  "Other vendor chosen" is a reason.
+- No reason column is "not assessed", not 100% blank. `complete` is "yes" only with all four fields filled.
 
 ## Usage commitments
 
@@ -444,6 +561,9 @@ matched to that contract, else by account):
   are the amounts behind the primary figures. The two agree when no in-period account moves.
   For GRR and revenue churn an account's loss is capped at its starting ARR (expansion inside the
   period doesn't count as gross retention), so neither drops below 0% or above 100% churn.
+- **Fiscal quarters:** `fiscal_year_start_month` (1) sets where quarters start. Any other month gives quarters named by the
+  calendar year the fiscal year ends in: with 2 (February), November to January is `FY2026-Q4` and February to April
+  `FY2027-Q1`. Quarter rows and start cohorts both follow it.
 - **Month and quarter:** start = balances at the period's first month; movements summed over it.
   Quarters only partly in the file get no quarter row, and no cohort row ends in one; the notes say
   so. (A cohort can still be named after the partial quarter it started in.)
@@ -463,7 +583,8 @@ matched to that contract, else by account):
   month are "before <month>"; unknown openings are "start not found" (listed, not dropped). A cohort's
   base is its ARR at the end of its start quarter (or the start of the file); later rows add up
   expansion, contraction and churn from that base. New ARR from an account already in the cohort
-  counts as expansion.
+  counts as expansion. So a cohort row is cumulative: its rates run from that base to the end of the quarter shown
+  ("since start" in the report), unlike a quarter row, which covers one quarter.
 - **Logo churn:** accounts above 0 at the start that end the period at 0, with a 95% Wilson interval.
   **Revenue churn:** churned ARR / starting ARR. Wilson applies to the share of accounts only; GRR and
   NRR are ratios of money and get no interval.

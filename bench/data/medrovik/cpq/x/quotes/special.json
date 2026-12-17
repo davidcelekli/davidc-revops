@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Galtpre Ltd",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Galtpre Ltd",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40469",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Ines Jiabu",
+  "billing_email": "ap@galtpre.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Galtpre Ltd only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ines Jiabu",
+   "email": "ines.jiabu@galtpre.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "MDR-PUMP-FLEET-SERVI"
+  },
+  {
+   "quantity": "35",
+   "sku": "MDR-INFUS-PUMP-CONTR"
+  },
+  {
+   "sku": "CUSTOM-FEED",
+   "quantity": "1",
+   "description": "Custom data feed, nightly, agreed schema",
+   "unit_price": "21500"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Exit after the first year",
+   "text": "The customer may end this order at the end of year 1 with 60 days of written notice."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Beport Ltd",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 24,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Beport Ltd",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40580",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Alder Myga",
+  "billing_email": "ap@beport.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Beport Ltd only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Myga",
+   "email": "alder.myga@beport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "NDR-UNDER-PLATF-FEE"
+  },
+  {
+   "quantity": "60000",
+   "overage_unit_price": "2.7",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "NDR-DECID-CASE"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

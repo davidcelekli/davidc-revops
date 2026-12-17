@@ -1,0 +1,510 @@
+{
+  "account": "Brinford GmbH",
+  "account_id": "A00034",
+  "arr": [
+    {
+      "arr": 13440,
+      "date": "2022-10-01"
+    },
+    {
+      "arr": 14400,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 23400,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 36000,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        13440
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2022-09-25",
+      "discount": 30,
+      "distractors": [],
+      "end": "2025-09-30",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM02/order1.md",
+      "format": "md",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2022-0210",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 13440,
+          "end": "2025-09-30",
+          "fee": 40320,
+          "label": "Period 1",
+          "months": 36,
+          "price": 336,
+          "qty": 40,
+          "start": "2022-10-01"
+        }
+      ],
+      "product": "Global movements licence",
+      "quote_total": 36960,
+      "recurring": 36960,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Cass Troumpround",
+        "Odo Thaquaem"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 8150
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        }
+      ],
+      "start": "2022-10-01",
+      "start_event": null,
+      "tcv": 36960,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 13440,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": null
+      }
+    },
+    {
+      "annuals": [
+        14400,
+        23400,
+        36000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0220",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 14400,
+          "end": "2024-12-31",
+          "fee": 14400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 180,
+          "qty": 80,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 23400,
+          "end": "2025-12-31",
+          "fee": 23400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 180,
+          "qty": 130,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 36000,
+          "end": "2026-12-31",
+          "fee": 36000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 180,
+          "qty": 200,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Global movements licence",
+      "quote_total": 73800,
+      "recurring": 73800,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Esme Heisza",
+        "Joss Jeiskfae"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 7250
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 73800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 14400,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2025-09-30",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": "2024-01-01",
+      "start": "2022-10-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 3360,
+        "date": "2023-01-01",
+        "due": "2023-01-31",
+        "end": "2023-03-31",
+        "start": "2023-01-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2023-04-01",
+        "due": "2023-05-01",
+        "end": "2023-06-30",
+        "start": "2023-04-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2023-07-01",
+        "due": "2023-07-31",
+        "end": "2023-09-30",
+        "start": "2023-07-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2023-10-01",
+        "due": "2023-10-31",
+        "end": "2023-12-31",
+        "start": "2023-10-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 3600,
+        "date": "2024-01-01",
+        "due": "2024-02-15",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2024-04-01",
+        "due": "2024-05-16",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2024-07-01",
+        "due": "2024-08-15",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 5850,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 5850,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 5850,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 5850,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Guvpoint Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 12",
+    "Applicable Law and Place of Jurisdiction": "Section 7",
+    "Billing and Payment": "Section 16",
+    "Claims by Third Parties": "Section 8",
+    "Earlier Agreements": "Section 18",
+    "Fault Clearance on Equipment": "Section 11",
+    "Fees": "Section 14",
+    "Foreign Trade Reservation": "Section 5",
+    "Getting in touch": "Section 9",
+    "House rules": "Section 3",
+    "Nature of Generated Output": "Section 13",
+    "People who help us": "Section 10",
+    "Security of Supply": "Section 4",
+    "Special Terms": "Section 2",
+    "Talking about each other in public": "Section 10",
+    "Term and Renewal": "Section 15",
+    "Things nobody can control": "Section 6",
+    "Transferability": "Section 6",
+    "Usage": "Section 17",
+    "Who owns what": "Section 8",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 13440,
+      "doc": "order1",
+      "end": "2023-12-31",
+      "line": "Global movements licence",
+      "start": "2022-10-01"
+    },
+    {
+      "annual": 14400,
+      "doc": "order2",
+      "end": "2024-12-31",
+      "line": "Global movements licence",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 23400,
+      "doc": "order2",
+      "end": "2025-12-31",
+      "line": "Global movements licence",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 36000,
+      "doc": "order2",
+      "end": "2026-12-31",
+      "line": "Global movements licence",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "replace"
+}

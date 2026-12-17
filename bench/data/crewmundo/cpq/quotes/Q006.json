@@ -1,0 +1,62 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Tove Triavfy",
+    "billing_email": "ap@dreivale.example",
+    "company_number": "CN-13179",
+    "name": "Dreivale Inc",
+    "phone": "555-0139",
+    "po_number": "PO-9866",
+    "registered_address": "71 Example Road",
+    "tax_id": "EX-TAX-816005"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "CRW-MANAG-CREW-AGREE"
+    },
+    {
+      "quantity": "11",
+      "sku": "CRW-PICKE-SHIFT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Dreivale Inc",
+  "signatories": [
+    {
+      "email": "tove.triavfy@dreivale.example",
+      "name": "Tove Triavfy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.riaskprisk@crewmundo.example",
+      "name": "Dov Riaskprisk",
+      "role": "provider",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Dreivale Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CREW-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Crewmundo Ltd",
+    "seller_name": "Crewmundo",
+    "use_case": "Compliance for Dreivale Inc"
+  }
+}

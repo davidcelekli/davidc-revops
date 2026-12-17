@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SATE-Q007",
+      "quote_sha256": "3ed3162470ac71f31790a12b09901dc74f686d5fc40590c78c1f698038fbab88",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Liv Triatriass",
+          "email": "liv.triatriass@dasark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fenn Gethhel",
+          "email": "fenn.gethhel@satellune.example"
+        }
+      ],
+      "document_sha256": "1e423c6c719da0ed9da045b9d86ab007b95ec5246664ec9c1dd4a181c1f84846",
+      "manifest_sha256": "f0ee8daddd93024afd4e8a866a006bb0b0b71ecee518799f87fd12b0a4e9b38c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bbd07d5015ddc3d151f99a6e2f66d98c8ae4e76255796b2ba0bb9aff12cc3863"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Liv Triatriass",
+      "email": "liv.triatriass@dasark.example",
+      "signature_text": "Liv Triatriass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1e423c6c719da0ed9da045b9d86ab007b95ec5246664ec9c1dd4a181c1f84846",
+      "manifest_sha256": "f0ee8daddd93024afd4e8a866a006bb0b0b71ecee518799f87fd12b0a4e9b38c",
+      "prev_hash": "bbd07d5015ddc3d151f99a6e2f66d98c8ae4e76255796b2ba0bb9aff12cc3863",
+      "hash": "70e71ef1060db50431711db3523e07c7babd77de4240305789fc5e572144ce42"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fenn Gethhel",
+      "email": "fenn.gethhel@satellune.example",
+      "signature_text": "Fenn Gethhel",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1e423c6c719da0ed9da045b9d86ab007b95ec5246664ec9c1dd4a181c1f84846",
+      "manifest_sha256": "f0ee8daddd93024afd4e8a866a006bb0b0b71ecee518799f87fd12b0a4e9b38c",
+      "prev_hash": "70e71ef1060db50431711db3523e07c7babd77de4240305789fc5e572144ce42",
+      "hash": "3b255f30634062d9ce64b4a0f731d59b3562320c88f110b08a3f86c4090893c3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1e423c6c719da0ed9da045b9d86ab007b95ec5246664ec9c1dd4a181c1f84846",
+      "manifest_sha256": "f0ee8daddd93024afd4e8a866a006bb0b0b71ecee518799f87fd12b0a4e9b38c",
+      "prev_hash": "3b255f30634062d9ce64b4a0f731d59b3562320c88f110b08a3f86c4090893c3",
+      "hash": "0bdbdcecd2d5e60939a3a4de80a34186f5476430c2ed40af235b998551c602a2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0babc06b6189812190fefdd1dc8eccc4c62ce884a779e17efa268ae21236ed7f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1e423c6c719da0ed9da045b9d86ab007b95ec5246664ec9c1dd4a181c1f84846",
+      "manifest_sha256": "f0ee8daddd93024afd4e8a866a006bb0b0b71ecee518799f87fd12b0a4e9b38c",
+      "prev_hash": "0bdbdcecd2d5e60939a3a4de80a34186f5476430c2ed40af235b998551c602a2",
+      "hash": "2dd880fd7c9c4902527f259aca14c06e647bb8da789e69492073f8f368059a94"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "segment": "enterprise",
+ "signals": {
+  "boxes_back_on_time": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 15
+  },
+  "temperature_excursions": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "lane_validated",
+  "staff_trained"
+ ],
+ "weights": "start"
+}

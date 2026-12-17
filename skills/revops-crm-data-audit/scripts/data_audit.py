@@ -44,6 +44,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import date_order as dates_rule  # noqa: E402
 import revops_labels as rl  # noqa: E402
 
 ALIASES = {
@@ -638,7 +639,7 @@ DATE_COLUMNS = {"opportunity": ["close_date", "created_date", "last_activity", "
 
 def parse_date(v, order="mdy"):
     """ISO (with or without time), numeric day/month/year in the given order, or text like 'Mar 10, 2026'."""
-    if v is None:
+    if v is None or isinstance(v, Unread):
         return None
     s = str(v).strip()
     if not s:
@@ -668,43 +669,57 @@ def date(v):
     return parse_date(v)
 
 
-def date_style(values):
-    """Decide day-first or month-first for a column of numeric dates. Returns (order, mixed)."""
-    dmy = mdy = 0
-    for v in values:
-        m = NUMERIC_DATE.match(str(v).strip().split(" ")[0])
-        if m:
-            a, b = int(m.group(1)), int(m.group(2))
-            dmy += a > 12
-            mdy += b > 12
-    return ("dmy" if dmy > mdy else "mdy"), bool(dmy and mdy)
+class Unread(str):
+    """A date cell that can't be read in its file's day/month order: kept as written, never read again."""
 
 
-def prepare_dates(rows, kind):
+def prepare_dates(rows, kind, stated="auto", others=None):
     """Rewrite each date column to ISO in place. Day/month order is decided once per file from every date
-    column together. Values that can't be read are kept as-is and listed in rec['_unreadable_values'].
-    Returns per-column stats (parsed, failed) plus '_file': the order used and whether evidence was mixed."""
+    column together, else from the run's other files (the rule is in date_order.py). Values that can't be read are kept
+    as-is and listed in rec['_unreadable_values']. When nothing settles the order and more than 5% of the rows have a date
+    with two readings, none of the file's numeric dates are used ("withhold").
+    Returns per-column stats (parsed, failed) plus '_file': the order used, whether evidence was mixed, the check."""
     stats = {}
     cols = [c for c in DATE_COLUMNS.get(kind, []) if any(r.get(c) for r in rows)]
-    order, mixed = date_style([r[c] for r in rows for c in cols if r.get(c)])
-    other = "mdy" if order == "dmy" else "dmy"
+    check = dates_rule.check(rows, cols, kind.replace("_", " "), stated, others=others)
+    undecided = check["withhold"] and check["basis"] == "undecided"
+    order = None if undecided else check["order"]
+    if not undecided:
+        dates_rule.settle(rows, check)
+    held = cols if undecided else check["columns_withheld"]     # an order that was set can fit one column and not another
     for col in cols:
         ok = bad = 0
         for r in rows:
             if not r.get(col):
                 continue
-            # with mixed evidence, a date that can only be read one way (25/12) is read that way
-            d = parse_date(r[col], order) or (parse_date(r[col], other) if mixed else None)
+            v = str(r[col]).strip()
+            if dates_rule.NUMERIC.match(v):
+                d = dates_rule.reading(v, order)
+                if col in held:
+                    d = d or dates_rule.reading(v, None)
+                    r[col] = Unread(r[col])
+                    if d or dates_rule.two_ways(v):      # a real date, so no format issue
+                        continue
+            else:
+                d = parse_date(v)
             if d:
                 r[col] = d.isoformat()
                 ok += 1
             else:
                 r.setdefault("_unreadable_values", []).append((col, r[col]))
+                r[col] = Unread(r[col])
                 bad += 1
         stats[col] = {"parsed": ok, "failed": bad, "order": order}
     if cols:
-        stats["_file"] = {"order": order, "mixed": mixed}
+        stats["_file"] = {"order": order, "mixed": bool(check["day_votes"] and check["month_votes"]), "check": check,
+                          "held": held}
     return stats
+
+
+def says_won(text):
+    """A stage or status that ends in won ("Closed Won", "closedwon"), but not "Closed - Not Won", "closednotwon" or "Unwon"."""
+    t = " ".join(re.sub(r"[^a-z]+", " ", (text or "").lower()).split())
+    return t.endswith("won") and not re.search(r"\b((closed)?(not|un)|not |never |no )won$", t)
 
 
 def outcome(o, settings):
@@ -712,26 +727,25 @@ def outcome(o, settings):
     s = (o.get("stage") or "").strip().lower()
     if s in STAGE_VALUES:
         return STAGE_VALUES[s], "your stage_values"
-    key = re.sub(r"[^a-z]", "", s)
     st = settings.get(s)
     if st and (st.get("is_closed") or "") != "":
         if not closed_flag(st["is_closed"]):
             return "open", "stage settings"
-        won = truthy(st.get("is_won")) if (st.get("is_won") or "") != "" else key.endswith("won")
+        won = truthy(st.get("is_won")) if (st.get("is_won") or "") != "" else says_won(s)
         return ("won" if won else "lost"), "stage settings"
     if o.get("is_won") and truthy(o["is_won"]):
         return "won", "won flag"
     if o.get("is_closed"):
         if not closed_flag(o["is_closed"]):
             return "open", "closed flag"
-        return ("won" if key.endswith("won") else "lost"), "closed flag"
+        return ("won" if says_won(s) else "lost"), "closed flag"
     for v, src in ((o.get("status"), "status column"), (o.get("stage"), "stage name")):
         k = re.sub(r"[^a-z]", "", (v or "").lower())
         if not k:
             continue
-        if k.endswith("won") or k in ("won", "booked", "closedwon"):
+        if says_won(v) or k == "booked":
             return "won", src
-        if "lost" in k or k in ("closed", "dead", "disqualified"):
+        if "lost" in k or k.endswith("won") or k in ("closed", "dead", "disqualified"):
             return "lost", src
         if src == "status column" and k in ("open", "active", "inprogress", "pipeline"):
             return "open", src
@@ -755,8 +769,73 @@ def user_active(v):
     return str(v or "").strip().lower() not in INACTIVE_WORDS
 
 
+# The run's currency, set once from the config, a currency column or the signs on the amounts (resolve_currency),
+# as in pipeline-forecast and icp-scoring. With none stated, amounts are plain numbers and the report says so.
+CURRENCY = {"code": None, "mixed": False, "bare_dollar": False}
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+# a sign in front of an amount that names one currency; a bare $ names no country, so it states no currency
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+                 "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
+CURRENCY_COLUMNS = ("currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
+                    "deal_currency", "amount_currency", "account_currency")
+
+
+def norm_currency(v):
+    """A three-letter code from 'eur' or '€'; None when the text is not a currency."""
+    v = str(v or "").strip().upper()
+    return SIGN_CURRENCY.get(v) or (v if re.fullmatch(r"[A-Z]{3}", v) else None)
+
+
+def cell_currency(v):
+    """The currency an amount cell names by its sign or code ('€1,200', 'MX$900', '1200 EUR'), or None."""
+    s = str(v or "").strip().strip("()").strip()
+    if num(s) is None:
+        return None
+    mm = re.match(r"-?\s*((?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥₩])", s, re.I)
+    if mm:
+        return SIGN_CURRENCY.get(mm.group(1).upper())
+    mm = re.match(r"([A-Za-z]{3})\s*-?[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
+    return mm.group(1).upper() if mm else None
+
+
+def resolve_currency(opps, accounts, stated=""):
+    """The run's currency: the config's first, else the one the deals state (column or signs), else the one the accounts
+    state. Two or more are 'mixed': the audit adds amounts as written, so they get no sign and the report says so."""
+    def column(rows):
+        return {norm_currency(r["_raw"].get(c)) for r in rows or () for c in CURRENCY_COLUMNS} - {None}
+    own = column(opps)
+    signs = {cell_currency(o.get("amount")) for o in opps} - {None}
+    found, source = sorted(own | signs), "currency column" if own else "signs on the amounts"
+    if not found:
+        found, source = sorted(column(accounts)), "currency on the accounts"
+    bare = not found and any(re.match(r"\(?-?\s*\$", str(o.get("amount") or "").strip()) for o in opps)
+    code = norm_currency(stated)
+    if code:
+        return {"code": code, "source": "currency you gave", "found": found, "mixed": False, "bare_dollar": False}
+    return {"code": found[0] if len(found) == 1 else None, "source": source if found else "not stated", "found": found,
+            "mixed": len(found) > 1, "bare_dollar": bare}
+
+
+def currency_note(cur):
+    """The report line that says what currency the amounts are in and where that came from."""
+    others = [c for c in cur["found"] if c != cur["code"]]
+    if cur["code"]:
+        return f"Amounts are in {cur['code']} (from the {cur['source']})." + (
+            f" The export also states {', '.join(others)}: check that every amount is in {cur['code']}." if others else "")
+    if cur["mixed"]:
+        return (f"Amounts in {len(others)} currencies ({', '.join(others)}) are added as written, not converted, and shown with no "
+                "sign. Convert them to one currency before comparing amounts.")
+    if cur["bare_dollar"]:
+        return "Amounts are shown with $, as the export writes them; it does not say which dollar."
+    return "The export states no currency, so amounts are plain numbers."
+
+
 def money(x):
-    return f"${x:,.0f}"
+    """Whole units: $, € or £ as a sign, any other code before the figure, a plain number when no currency is stated."""
+    code = CURRENCY["code"]
+    if code and code not in SYMBOL:
+        return f"{code} {x:,.0f}"
+    return f"{SYMBOL.get(code) or ('$' if CURRENCY['bare_dollar'] else '')}{x:,.0f}"
 
 
 def mask_email(v):
@@ -1015,7 +1094,7 @@ class Audit:
         self.archive = []            # contacts proposed for archiving
         self.loss_reason_stats = None
         self.owner_checked = set()   # objects whose blank owners the orphan check reports
-        self.motion = (cfg.get("motion") or "sales-led", "set in the config" if cfg.get("motion") else "not detected yet")
+        self.motion = (cfg.get("motion") or "sales-led", "as you set it" if cfg.get("motion") else "not detected yet")
         self.matching_backlog = 0    # sign-up contacts with no company yet (product-led), left unlinked
         self.backlog_ids = set()     # their IDs: no rep owns an unmatched sign-up yet, so no owner isn't flagged
         data = dict(data)
@@ -1031,7 +1110,12 @@ class Audit:
         self.accounts = data.get("account") or []
         self.contacts = data.get("contact") or []
         self.cols = {k: columns(v, k) for k, v in data.items() if v is not None}
-        self.date_stats = {k: prepare_dates(v, k) for k, v in data.items() if v}
+        others = dates_rule.agreed({k: [{c: r.get(c) for c in DATE_COLUMNS.get(k, [])} for r in v] for k, v in data.items() if v})
+        self.date_stats = {k: prepare_dates(v, k, self.cfg.get("date_order") or "auto", others) for k, v in data.items() if v}
+        self.no_dates = [k for k, s in self.date_stats.items() if s.get("_file", {}).get("check", {}).get("withhold")]
+        for k in self.no_dates:         # what rests on these dates is "not assessed", with the reason, not a small number
+            self.cols[k] = self.cols[k] - set(self.date_stats[k]["_file"]["held"] if self.date_stats[k]["_file"]["check"]["basis"] == "stated"
+                                              else DATE_COLUMNS[k])
         self.acc_by_id = {a["id"]: a for a in self.accounts if a.get("id")}
         # an ID that appears twice can't be merged or rolled back by ID: those records stay out of merge groups
         self.dup_ids = {k: {i for i, n in Counter(r.get("id") for r in rows if r.get("id")).items() if n > 1}
@@ -1055,13 +1139,13 @@ class Audit:
             n_bad += bool(ambiguous)
         if style == "eu":
             self.notes.append("Amounts use a decimal comma (1.234,56), detected from the file"
-                              + (" (set by decimal_separator in the config)." if self.cfg.get("decimal_separator")
-                                 else "; set decimal_separator in the config if that's wrong."))
+                              + (" (as you set it)." if self.cfg.get("decimal_separator")
+                                 else "; say so if that's wrong."))
         if style == "mixed":
             self.notes.append(f"The amount column mixes decimal-comma and decimal-point formats ({counts.get('eu', 0)} "
                               f"look like 1.234,56 and {counts.get('us', 0)} like 1,234.56), so {n_bad} amounts with a "
-                              "separator couldn't be read safely and are listed as unreadable. Set decimal_separator "
-                              "in the config to read them one way.")
+                              "separator couldn't be read safely and are listed as unreadable. Say which format "
+                              "is right to read them one way.")
 
     def amount(self, o):
         """The parsed amount, or None if blank or unreadable."""
@@ -1079,6 +1163,10 @@ class Audit:
 
     def skip(self, check, reason):
         if check not in self.assessed:
+            if self.no_dates and re.search(r"\bdate|activity|last.modified|push", reason):
+                reason = (f"the day/month order of the dates in the {', '.join(k.replace('_', ' ') for k in self.no_dates)} "
+                          "export " + ("doesn't fit the order you set" if self.date_stats[self.no_dates[0]]["_file"]["check"]["basis"]
+                                       == "stated" else "can't be decided"))
             self.not_assessed.setdefault(check, reason)
 
     def has(self, kind, col):
@@ -1739,6 +1827,22 @@ class Audit:
                 out[st] = (v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (q - lo), len(v))
         return out
 
+    def stage_entry_from_history(self):
+        """{deal id: date it entered its latest stage} from the stage-history export, only when that stage is the one on
+        the opportunity row and the visit has no exit date: otherwise the two files disagree and neither date is used."""
+        now = {o["id"]: (o.get("stage") or "").strip().lower() for o in self.open_opps if o.get("id")}
+        visits = defaultdict(list)
+        for r in self.d.get("stage_history") or []:
+            en = date(r.get("entered"))
+            if r.get("opportunity_id") in now and en and en <= self.as_of:
+                visits[r["opportunity_id"]].append((en, (r.get("stage") or "").strip().lower(), bool(r.get("exited"))))
+        out = {}
+        for oid, v in visits.items():
+            last = max(x[0] for x in v)
+            if now[oid] and (last, now[oid], False) in v:
+                out[oid] = last
+        return out
+
     def check_timeliness(self):
         if self.has("opportunity", "close_date"):
             self.ran("past_close_date", ["opportunity"])
@@ -1754,14 +1858,18 @@ class Audit:
         if act_col == "last_modified":
             self.notes.append("No last-activity column, so staleness uses last modified date. Edits that aren't "
                               "sales activity (imports, automation) can hide stale deals.")
-        med = {}
-        if self.has("opportunity", "stage_entered"):
-            days = defaultdict(list)
+        med, hist = {}, self.d.get("stage_history") is not None
+        entry = {"opportunity row": 0, "stage history": 0, "neither": 0}
+        if self.has("opportunity", "stage_entered") or hist:
+            days, from_hist = defaultdict(list), self.stage_entry_from_history()
             for o in self.open_opps:
                 se = date(o.get("stage_entered"))
+                src = "opportunity row" if se else "stage history" if o.get("id") in from_hist else "neither"
+                entry[src] += 1
+                se = se or from_hist.get(o.get("id"))
                 if se:
-                    o["_dis"] = (self.as_of - se).days
-                    days[(o.get("stage") or "").lower()].append(o["_dis"])
+                    o["_dis"], o["_dis_from"] = (self.as_of - se).days, src
+                    days[(o.get("stage") or "").strip().lower()].append(o["_dis"])
             med = {s: statistics.median(v) for s, v in days.items() if len(v) >= self.cfg["min_deals_for_stage_median"]}
         won_med, won_n, won_lim = None, 0, None
         if self.has("opportunity", "created_date") and self.has("opportunity", "close_date"):
@@ -1776,12 +1884,19 @@ class Audit:
                 self.notes.append(f"Only {won_n} won deals have created and close dates (under "
                                   f"{self.cfg['min_won_for_age']}), so open deals weren't aged against won deals.")
         stage_p = self.won_stage_times()
-        hist = self.d.get("stage_history") is not None
+        if hist and self.open_opps:
+            n = len(self.open_opps)
+            self.notes.append(f"Time in the current stage: the entry date comes from the opportunity export for {entry['opportunity row']} "
+                              f"of {n} open deals and from the stage history for {entry['stage history']}."
+                              + (f" {entry['neither']} have no entry date in either file (or the files name different stages), "
+                                 "so their time in stage wasn't checked." if entry["neither"] else ""))
         if not hist and med is not None and any(o.get("_dis") is not None for o in self.open_opps):
             self.notes.append(f"No stage history export, so time in stage wasn't compared with the "
                               f"{self.cfg['won_stage_percentile']:g}th percentile of won deals' time in that stage "
-                              "(RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age "
-                              "is not used as a stand-in.")
+                              "(RevOps wiki, stale pipeline). Add a stage history export to check it. Stale deals here are "
+                              "judged on last activity, on days in stage against other open deals at that stage, and "
+                              "on the deal's whole age against how long won deals took to close, whichever the "
+                              "export allows.")
         if hist:
             short = sorted({o.get("stage") for o in self.open_opps if o.get("stage")
                             and o["stage"].lower() not in stage_p})
@@ -1793,6 +1908,8 @@ class Audit:
                         "median_days": won_med, "days": won_lim, "won_deals": won_n,
                         "stage_percentile": self.cfg["won_stage_percentile"], "stage_history": hist,
                         "stage_days": {s: v[0] for s, v in sorted(stage_p.items())}}
+        if hist:  # only with the export, so a run without one gives the same summary as before
+            self.won_age["stage_entry_from"] = entry
         if act_col or med or won_lim is not None or stage_p:
             self.ran("stale_deal", ["opportunity"])
             for o in self.open_opps:
@@ -1801,15 +1918,16 @@ class Audit:
                 unreadable = act_col and o.get(act_col) and last is None   # reported as a format problem
                 if act_col and not unreadable and (last is None or (self.as_of - last).days >= self.cfg["stale_days"]):
                     why.append(f"no activity for {(self.as_of - last).days} days" if last else "no activity recorded")
-                st = (o.get("stage") or "").lower()
+                st = (o.get("stage") or "").strip().lower()
                 m = med.get(st)
+                by_hist = " (entry date from the stage history)" if o.get("_dis_from") == "stage history" else ""
                 if m and o.get("_dis") is not None and o["_dis"] >= self.cfg["stage_median_multiple"] * m:
                     why.append(f"aged: {o['_dis']} days in stage, at or over {self.cfg['stage_median_multiple']:g}x "
-                               f"the stage median of {m:g} days")
+                               f"the stage median of {m:g} days{by_hist}")
                 sp = stage_p.get(st)
                 if sp and o.get("_dis") is not None and o["_dis"] > sp[0]:
                     why.append(f"aged: {o['_dis']} days in stage, past the {self.cfg['won_stage_percentile']:g}th "
-                               f"percentile of won deals' time in {o.get('stage')} ({sp[0]:g} days, {sp[1]} won deals)")
+                               f"percentile of won deals' time in {o.get('stage')} ({sp[0]:g} days, {sp[1]} won deals){by_hist}")
                 cr = date(o.get("created_date"))
                 if won_lim is not None and cr and (self.as_of - cr).days > won_lim:
                     why.append(f"aged: open {(self.as_of - cr).days} days, over "
@@ -1867,9 +1985,9 @@ class Audit:
         """(motion, how it was set). A self-serve sign-up source on contacts (sign-up, free trial, self-serve,
         in-app) marks product-led sign-ups; plg when they are at least plg_signup_share of contacts."""
         if self.cfg.get("motion"):
-            return self.cfg["motion"], "set in the config"
+            return self.cfg["motion"], "as you set it"
         if self.cfg.get("unmatched_contacts_expected"):
-            return "plg", "set in the config (unmatched_contacts_expected)"
+            return "plg", "you said contacts without an account are expected"
         if not self.contacts or not (self.has("contact", "lead_source") or self.has("contact", "signup_date")):
             return "sales-led", "assumed: no contact source or sign-up date column to detect sign-ups from"
         n = sum(1 for c in self.contacts if self.signup_contact(c))
@@ -2118,6 +2236,7 @@ class Audit:
             date(o.get("created_date")) and (self.as_of - date(o["created_date"])).days <= cfg["stage_window_days"])]
         counts = Counter((o.get("stage") or "").strip().lower() for o in window)
         total = sum(counts.values())
+        self.stage_deals = (total, len(self.open_opps), self.has("opportunity", "created_date"))
         indicative = total < cfg["min_deals_for_stage_share"]
         top = None   # highest probability so far, in stage order
         for s in stages:
@@ -2348,13 +2467,13 @@ class Audit:
         self.automation_count = len(autos)
         by_name = {a["name"].strip().lower(): a for a in autos}
         if not autos:
-            self.skip("untested_automation_change", "no automation list (--automations)")
-            self.skip("automation_departed_owner", "no automation list (--automations)")
+            self.skip("untested_automation_change", "no automation list")
+            self.skip("automation_departed_owner", "no automation list")
         else:
             self._automation_changes(autos)
             self._automation_owners(autos)
         if not runs:
-            self.skip("automation_failure", "no automation run log (--automation-runs)")
+            self.skip("automation_failure", "no automation run log")
         else:
             self._automation_runs(runs, autos, by_name)
 
@@ -2392,7 +2511,7 @@ class Audit:
     def _automation_owners(self, autos):
         status = self._user_status()
         if status is None:
-            return self.skip("automation_departed_owner", "no user list (--users) to tell who has left")
+            return self.skip("automation_departed_owner", "no user list to tell who has left")
         col = "owner" if self.has("automation", "owner") else "modified_by" if self.has("automation", "modified_by") \
             else None
         if col is None:
@@ -2578,6 +2697,7 @@ class Audit:
 
     def check_dates(self):
         any_dates = False
+        self.date_notes = []
         if self.has("opportunity", "amount"):
             any_dates = True
             self.ran("unreadable_value", ["opportunity"])
@@ -2604,19 +2724,22 @@ class Audit:
                              f"{col} '{v}' can't be read as a date (a format problem, not a missing value)", key=col)
             f = stats.get("_file")
             if f and f["mixed"]:
-                way = "day-first" if f["order"] == "dmy" else "month-first"
+                way = {"dmy": "were read day-first", "mdy": "were read month-first"}.get(f["order"], "were left unread")
                 self.add(f"{kind}.dates", "field", "unreadable_value", "medium", 0, "",
                          f"the {kind} export mixes day-first and month-first dates; dates like 03/04 are ambiguous "
-                         f"and were read {way}")
-                self.notes.append(f"The {kind} export mixes day-first and month-first dates across its date "
-                                  f"columns. Dates that can only be read one way (25/12) were read that way; "
-                                  f"ambiguous ones (03/04) were read {way}. Check them.")
+                         f"and {way}")
+                self.date_notes.append(f"The {kind} export mixes day-first and month-first dates. " + f["check"]["note"]
+                                       + (" No numeric date of this export was used, so what rests on them is not assessed."
+                                          if f["check"]["withhold"] and f["check"]["basis"] == "undecided" else ""))
+            elif f and f["check"]["note"] and (f["check"]["dates_affected"] or f["check"]["withhold"]):
+                self.date_notes.append(f"The {kind} export's dates: " + f["check"]["note"])
             for col, s in sorted(stats.items()):
                 if col == "_file":
                     continue
                 if s["failed"]:
                     self.notes.append(f"{kind} {col}: {s['failed']} of {s['parsed'] + s['failed']} values couldn't be "
                                       "read as dates.")
+        self.notes[:0] = self.date_notes       # the first thing to settle
         if not any_dates:
             self.skip("unreadable_value", "no date or amount columns found")
 
@@ -2914,8 +3037,18 @@ def text_vars(audit):
             "window_days": cfg["stage_window_days"],
             "next_from": audit.required_label("next_step", {}) or "where your process requires one",
             "amount_from": audit.required_label("amount", {}) or "where your process requires one",
-            "child_owner_fix": ("; align child owners with the parent's owner (your config says children follow "
+            "child_owner_fix": ("; align child owners with the parent's owner (you said children follow "
                                 "the parent)" if cfg.get("child_owner_follows_parent") else "")}
+
+
+def stale_why(audit):
+    """What makes the stale deals stale, from the reasons this run found: no activity, time in stage, the deal's age."""
+    text = [i["detail"] for i in audit.issues if i["check"] == "stale_deal"]
+    found = [words for words, test in (("show no recent activity", "no activity"),
+                                       ("have sat far longer than usual in their stage", "days in stage"),
+                                       ("have been open far longer than won deals took to close", "median won cycle"))
+             if any(test in t for t in text)]
+    return " or ".join(filter(None, [", ".join(found[:-1]), *found[-1:]]))
 
 
 def recommendations(audit, plan, sc):
@@ -2932,25 +3065,31 @@ def recommendations(audit, plan, sc):
         return cnt[c]["records"] if c in cnt else 0
 
     def amt(c):
-        return money(cnt[c]["open_amount"]) if c in cnt else "$0"
+        return money(cnt[c]["open_amount"] if c in cnt else 0)
 
     rec("past_close_date", "this week", f"Reps update or close the {n('past_close_date')} open deals with a past close date",
         f"they carry {amt('past_close_date')} of open pipeline that the forecast still counts",
         "open deals with a past close date, checked every Monday", "sales managers", "S")
-    inactive = sum(1 for i in audit.issues if i["check"] == "orphan" and "inactive" in i["detail"])
+    inactive = len({(i["object"], i["record_id"]) for i in audit.issues if i["check"] == "orphan" and "inactive" in i["detail"]})
     if inactive:
-        rec("orphan", "this week", f"Reassign the {inactive} records owned by inactive users",
+        rec("orphan", "this week", f"Reassign the {plural(inactive, 'record')} owned by inactive users",
             "nobody is working them, and open deals among them go unforecast", "records owned by inactive users: 0",
             "sales managers and RevOps", "S")
     acc_groups = [m for m in audit.merges if m["object"] == "account"]
     to_merge = [m for m in acc_groups if m.get("verdict") != "review"]
     to_review = len(acc_groups) - len(to_merge)
     if to_merge:
-        with_pipe = sum(1 for m in to_merge if m["open_pipeline"])
+        with_pipe = sum(1 for m in acc_groups if m["open_pipeline"])
+        holds = sum(1 for m in to_merge if m["open_pipeline"])
+        split = "which splits activity and double-counts accounts"
+        why = f"{plural(with_pipe, 'duplicate group')} {'holds' if with_pipe == 1 else 'hold'} open pipeline" + (
+            f" ({holds} to merge, {with_pipe - holds} marked review)" if with_pipe > holds else "") + f", {split}"
+        if not with_pipe:
+            why = f"the CRM holds more than one record for {len(acc_groups)} of its companies, {split}"
         rec("duplicate_account", "this week", f"Review and apply the {plural(len(to_merge), 'account merge proposal')}, "
             "largest pipeline first" + (f"; leave the {to_review} marked review, don't merge until checked"
                                         if to_review else ""),
-            f"{with_pipe} duplicate groups hold open pipeline, which splits activity and double-counts accounts",
+            why,
             f"duplicate account groups: {len(acc_groups)} → {target_for(len(acc_groups))}", "RevOps", "M")
     elif to_review:
         rec("duplicate_account", "this week", f"Review the {plural(to_review, 'account group')} marked review, "
@@ -2963,7 +3102,7 @@ def recommendations(audit, plan, sc):
         "RevOps", "S", True)
     rec("stale_deal", "this quarter", f"Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for "
         f"{audit.cfg['auto_close_days']} days, with a manager override, and warn on later stages first",
-        f"{n('stale_deal')} open deals ({amt('stale_deal')}) show no recent activity or sit far longer than usual in their stage",
+        f"{n('stale_deal')} open deals ({amt('stale_deal')}) {stale_why(audit)}",
         "stale open deals and their share of pipeline", "RevOps", "M", True)
     rec("repeat_pushes", "this quarter", f"Add a push counter that increments on each close-date push; review {tv['push_flag']}+ in the forecast call",
         f"{n('repeat_pushes')} deals have been pushed {audit.cfg['push_flag']} or more times",
@@ -3331,6 +3470,8 @@ def readiness(data, as_of=None, as_of_source=None):
         for r in rows:
             head.update(r["_raw"])
         known = {n for names in ALIASES[kind].values() for n in names}
+        if kind in ("opportunity", "account"):
+            known |= set(CURRENCY_COLUMNS)   # read by resolve_currency
         ids = Counter(r.get("id") for r in rows if r.get("id")) if "id" in ALIASES[kind] else Counter()
         dates = [date(r.get(c)) for r in rows for c in ("created_date", "close_date") if r.get(c)]
         dates = [d for d in dates if d]
@@ -3435,7 +3576,7 @@ def write_prevention(path, audit, plan):
     ]
     if cfg.get("child_owner_follows_parent"):
         rules.append(("account_hierarchy", "When a parent's owner changes, update child owners too (reparenting "
-                                           "doesn't); your config says children follow the parent's owner."))
+                                           "doesn't); you said children follow the parent's owner."))
     else:
         rules.append(("account_hierarchy", "Warn when a customer account has no ultimate parent set (ACC-001); a "
                                            "child account may keep its own owner, contract and renewal date."))
@@ -3569,6 +3710,20 @@ def reviewed_section(audit):
     return L
 
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
     L = ["# CRM data audit", "",
          f"Data as of {audit.as_of} ({AS_OF_TEXT.get(as_of_source, as_of_source)}). Read-only: nothing was changed in the CRM. Merges are "
@@ -3616,7 +3771,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         L.append(f"| {d.capitalize()} | {share_pct(x['passed'], x['records']) if x else 'not assessed'} | {x['records'] if x else '-'} | "
                  f"{'-' if x else why} |")
     L += ["", "The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they "
-          "show up in the overall score and the zero-amount check instead."]
+          "show up in the overall score and the zero-amount check instead. " + currency_note(CURRENCY)]
     L += ["", "## Change since last run", ""]
     if not change:
         L.append("First run: no earlier audit was given to compare with, so there is nothing to compare.")
@@ -3718,7 +3873,11 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         for r in comp:
             L.append(f"| {r['stage']} | {r['order'] or '-'} | {r['deals']} | {r['complete']} | {r['share']:.0%} |")
     if getattr(audit, "stage_stats", None):
-        L += ["", "## Stages", "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
+        n, every, dated = audit.stage_deals
+        last = f"created in the last {audit.cfg['stage_window_days']} days"
+        L += ["", "## Stages", "", (f"Counts all {plural(every, 'open deal')}" + (f", each {last}." if dated else ".") if n == every else
+              f"Counts the {n} of {every} open deals {last}, so a stage nobody uses any more shows as empty. "
+              "The other tables count every open deal."), "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
         for s, v in audit.stage_stats.items():
             p = "-" if v["probability"] is None else f"{v['probability']:g}%"
             L.append(f"| {s} | {v['rank'] or '-'} | {p} | {v['open_deals']} | {v['share']:.1%} |")
@@ -3739,7 +3898,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
                  f"Owner: {r['owner']}. Effort: {r['effort']}.")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(mask_email("\n".join(L)) + "\n")
+        fh.write(plain_dates(mask_email("\n".join(L))) + "\n")
 
 
 # ---------- main ----------
@@ -3777,6 +3936,8 @@ def load_config(path):
         if mo not in ("", "plg", "hybrid", "sales-led"):
             raise ValueError("motion must be plg, hybrid, sales-led or blank (detected from contact sources)")
         cfg["motion"] = mo
+        if dates_rule.problem(cfg.get("date_order")):
+            raise ValueError(dates_rule.problem(cfg["date_order"]))
         seg = str(cfg.get("segment") or "").strip().lower()
         if seg and seg not in SEGMENT_MAX_STAGES:
             raise ValueError("segment must be one of " + ", ".join(SEGMENT_MAX_STAGES))
@@ -3794,6 +3955,12 @@ SIGNUP_SOURCE = re.compile(r"\b(?:sign(?:ed)?[\s_-]?ups?|signups?|self[\s_-]?ser
 
 CLOSED_STAGE = re.compile(r"\b(closed|signed|booked|cancel+ed|dead|churned|disqualified|rejected|executed|"
                           r"won|lost|no decision|unqualified)\b")
+
+
+# Usual words for a deal still being worked. Any other word that reads as open is put to the person in --prep.
+OPEN_WORDS = re.compile(r"(?<![a-z])(?:open|active|progress|pipeline|\bnew\b|lead|prospect|qualif|discover|demo|meeting|contact|need|scop|"
+                        r"evaluat|trial|pilot|\bpoc\b|proof|propos|quot|present|negotiat|commit|contract|legal|procure|review|"
+                        r"verbal|decision|solution|validat|best case|upside|develop|appointment|stage ?\d)", re.I)
 
 
 def prep(a, kinds):
@@ -3829,10 +3996,17 @@ def prep(a, kinds):
                 mine[v] = "lost" if re.search(r"cancel|dead|churn|disqual|reject|lost|no decision|unqualified",
                                               v.lower()) else "won"
                 confirm.append(f"stage '{v}' would be assumed open; proposed {mine[v]}")
+            elif why.startswith("assumed") and not OPEN_WORDS.search(v):
+                confirm.append(f"stage '{v}' ({n} deals) is not a word the audit knows and is read as open: is it open, won or "
+                               "lost? (stage_values)")
         if mine or STAGE_VALUES:
             proposal["stage_values"] = {**STAGE_VALUES, **mine}
         sections.append(("Stages", ["How each stage reads. Open deals get the pipeline checks (next step, "
                                     "close date, stale); closed ones don't.", "", *lines]))
+    for v, n in (prof["opportunity"]["values"].get("status") or {}).items():
+        if outcome({"status": v}, {})[1].startswith("assumed") and not OPEN_WORDS.search(v) and v not in stages:
+            confirm.append(f"status '{v}' ({n} deals) is not a word the audit knows, so the stage decides and else the deal "
+                           "is read as open: what does it mean?")
     result = rl.write_prep(a.out, "revops-crm-data-audit", prof, proposal, confirm, sections)
     print(json.dumps(result, indent=1))
     return 0
@@ -3911,11 +4085,14 @@ def main(argv=None):
     else:
         ds = []
         cols = ("last_modified", "last_activity", "created_date")
-        order, mixed = date_style([o.get(c) for o in opps for c in DATE_COLUMNS["opportunity"] if o.get(c)])
-        other = "mdy" if order == "dmy" else "dmy"
+        seen = {k: [{c: r.get(c) for c in DATE_COLUMNS.get(k, [])} for r in v] for k, v in data.items() if v}   # copies
+        check = dates_rule.check(seen["opportunity"], DATE_COLUMNS["opportunity"], "opportunity", cfg.get("date_order") or "auto",
+                                 others=dates_rule.agreed(seen))
+        dates_rule.settle(seen["opportunity"], check)
+        order = None if check["withhold"] else check["order"]
         for c in cols:
-            ds += [d for d in (parse_date(o.get(c), order) or (parse_date(o.get(c), other) if mixed else None)
-                               for o in opps) if d]
+            ds += [d for d in (dates_rule.reading(o.get(c), order) if dates_rule.NUMERIC.match(str(o.get(c) or "").strip())
+                               else parse_date(o.get(c)) for o in seen["opportunity"]) if d]
         as_of = max(ds) if ds else dt.date.today()
         as_of_source = "latest date in the export; pass --as-of to set it"
 
@@ -3929,6 +4106,11 @@ def main(argv=None):
         except InputError as e:
             print(json.dumps({"error": str(e)}))
             return 1
+    stated = cfg.pop("currency", "")
+    if stated and not norm_currency(stated):
+        print(json.dumps({"error": f"config: currency '{stated}' is not a three-letter code such as USD or EUR"}))
+        return 1
+    CURRENCY.update(resolve_currency(opps, data.get("account"), stated))
     audit = Audit(data, cfg, as_of)
     audit.notes.extend(READ_NOTES + empty)
     audit.run()
@@ -3976,6 +4158,7 @@ def main(argv=None):
                "scores": sc, "not_assessed": audit.not_assessed, "notes": audit.notes,
                "motion": {"value": audit.motion[0], "source": audit.motion[1],
                           "matching_backlog_contacts": audit.matching_backlog},
+               "currency": CURRENCY["code"],
                "issue_counts": counts, "change_since_last_run": change or "first run",
                "loss_reasons": audit.loss_reason_stats,
                "duplicate_rates": duplicate_rates(audit), "stage_completeness": stage_completeness(audit),

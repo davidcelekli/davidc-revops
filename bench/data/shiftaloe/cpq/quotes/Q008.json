@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "62 Example Road",
+    "billing_contact": "Joss Deivril",
+    "billing_email": "ap@bolku.example",
+    "company_number": "CN-61363",
+    "name": "Bolku",
+    "phone": "555-0112",
+    "po_number": "PO-1517",
+    "registered_address": "77 Example Road",
+    "tax_id": "EX-TAX-663476"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SHF-POSTE-BED-UNIT"
+    }
+  ],
+  "name": "Order form: Bolku",
+  "signatories": [
+    {
+      "email": "joss.deivril@bolku.example",
+      "name": "Joss Deivril",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.trothiarn@shiftaloe.example",
+      "name": "Odo Trothiarn",
+      "role": "provider",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Bolku only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SHIF-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Shiftaloe Inc.",
+    "seller_name": "Shiftaloe",
+    "use_case": "Reporting for Bolku"
+  }
+}

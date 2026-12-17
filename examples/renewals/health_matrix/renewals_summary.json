@@ -434,6 +434,14 @@
  "opportunities": {
   "renewal_lead_days": 120,
   "renewal_horizon_days": 180,
+  "renewal_opportunities_matched": {
+   "x": 2,
+   "n": 2,
+   "pct": 100.0,
+   "low": 34.2,
+   "high": 100.0,
+   "small_sample": true
+  },
   "renewal_missing": [
    "HM-2003"
   ],
@@ -455,5 +463,66 @@
   ],
   "expansion_off_rule": [],
   "ownership_rule": null
+ },
+ "adoption_depth": {
+  "status": "assessed",
+  "accounts_matched": {
+   "x": 28,
+   "n": 40,
+   "pct": 70.0,
+   "low": 54.6,
+   "high": 81.9,
+   "small_sample": false
+  },
+  "definition": "units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract",
+  "source": "seats_used / seats_purchased in the signals file",
+  "window_days": 30,
+  "by_unit": {
+   "seats": {
+    "accounts": 28,
+    "bought": 1786.0,
+    "active": 1725.0,
+    "depth_pct": 96.6,
+    "median_depth_pct": 96.2
+   }
+  },
+  "left_out": {
+   "onboarding": 0,
+   "no_open_contract": 12,
+   "test_or_sandbox_rows": 0,
+   "unreadable_date_rows": 0,
+   "not_assessed": 0
+  },
+  "limits": [
+   "a login is not adoption: depth is only as good as the action that counts as active in your data",
+   "the signals file doesn't say over how many days a seat counts as used"
+  ]
+ },
+ "contact_only_at_renewal": {
+  "status": "not assessed: needs --activity (customer meetings: account, date, type)"
+ },
+ "churn_not_classified": {
+  "status": "assessed",
+  "source": "churn rows of the ARR movements",
+  "period": [
+   "2025-12-02",
+   "2026-12-01"
+  ],
+  "lost_renewals": 12,
+  "reason_blank": 0,
+  "reason_catch_all": 0,
+  "not_classified": {
+   "x": 0,
+   "n": 12,
+   "pct": 0.0,
+   "low": 0.0,
+   "high": 24.3,
+   "small_sample": true
+  },
+  "with_outcome": "not assessed: no such column",
+  "with_avoidable_flag": "not assessed: no such column",
+  "with_explanation": "not assessed: no such column",
+  "open_past_close_date": "not assessed: needs renewal opportunities",
+  "stages_read_as_open": {}
  }
 }

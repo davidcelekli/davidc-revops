@@ -33,6 +33,7 @@ WIKI = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-co
 # ---------------------------------------------------------------- config
 
 DEFAULTS = {
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     "period_months": 12,                # [wiki: marketing-spend-ratio, "a trailing twelve months"]
     "fiscal_year_start_month": 1,       # [pack default] calendar quarters
     "utc_offset_hours": 0,              # [pack default] timestamps with a zone are read at this offset
@@ -52,7 +53,9 @@ DEFAULTS = {
     "rejection_trigger_months": 2,      # [vendor: Rework template, two months running]
     "sal_to_opp_floor": 0.5,            # [operator: "well under half" of accepted leads qualified: check scoring]
     "cac_lag_months": 3,                # [practitioner: Clouded Judgement, S&M lagged one quarter]
-    "gross_margin": None,               # required for payback; never assumed
+    "gross_margin": None,               # for payback and lifetime value; blank: measured from --revenue, never assumed
+    "ltv_match_min": 0.9,               # [pack default] share of a cohort found in the customer revenue file
+    "ltv_min_churned": 5,               # [pack default] churned customers behind 1 / churn before a lifespan is given
     "payback_targets": {"smb": 12, "mid-market": 18, "enterprise": 24},   # [practitioner: Bessemer 2021]
     "segment_untagged_max": 0.10,       # [pack default] more untagged S&M than this: no segment payback verdict
     "spend_includes_sbc": None,         # say whether stock-based compensation is in the spend (wiki: state it)
@@ -106,8 +109,10 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     for k in ("period_months", "set_at_creation_grace_days", "influence_lookback_days", "min_closed_to_rank",
-              "small_sample", "mql_decision_hours", "rejection_trigger_months", "cac_lag_months", "pqa_window_days",
+              "ltv_min_churned", "small_sample", "mql_decision_hours", "rejection_trigger_months", "cac_lag_months", "pqa_window_days",
               "free_to_paid_months"):
         if not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or cfg[k] < 0:
             return f"{k} must be a whole number of 0 or more"
@@ -117,7 +122,7 @@ def check_config(cfg):
         return "fiscal_year_start_month must be 1 to 12"
     if not _num(cfg["utc_offset_hours"]) or not -12 <= cfg["utc_offset_hours"] <= 14:
         return "utc_offset_hours must be a number from -12 to 14"
-    for k in ("mql_acceptance_target", "rejection_trigger", "sal_to_opp_floor", "segment_untagged_max"):
+    for k in ("mql_acceptance_target", "rejection_trigger", "sal_to_opp_floor", "segment_untagged_max", "ltv_match_min"):
         if not _num(cfg[k]) or not 0 <= cfg[k] <= 1:
             return f"{k} must be a share from 0 to 1"
     gm = cfg["gross_margin"]
@@ -161,13 +166,14 @@ ALIASES = {
     "opportunities": {
         "opportunity_id": ["opportunity_id", "opp_id", "deal_id", "id", "opportunity"],
         "account": ["account", "account_name", "company"],
-        "created_date": ["created_date", "created_at", "create_date", "created", "opportunity_created_date"],
-        "close_date": ["close_date", "closed_date", "closed_at", "close"],
-        "status": ["status", "stage", "deal_stage", "outcome"],
+        "created_date": ["created_date", "created_at", "create_date", "created", "opportunity_created_date",
+                         "createdate"],
+        "close_date": ["close_date", "closed_date", "closed_at", "close", "closedate"],
+        "status": ["status", "stage", "deal_stage", "dealstage", "outcome"],
         "amount": ["amount", "acv", "arr", "new_arr", "annual_value", "value"],
         "currency": ["currency", "currency_code", "ccy"],
         "segment": ["segment", "market_segment", "size_segment"],
-        "type": ["type", "opportunity_type", "deal_type", "opp_type"],
+        "type": ["type", "opportunity_type", "deal_type", "opp_type", "dealtype"],
         "sourced_by": ["sourced_by", "source", "opportunity_source", "pipeline_source", "lead_source"],
         "original_sourced_by": ["original_sourced_by", "original_source", "source_at_creation",
                                 "sourced_by_at_creation"],
@@ -203,6 +209,17 @@ ALIASES = {
         "month": ["month", "period", "date"],
         "revenue": ["revenue", "recognised_revenue", "recognized_revenue"],
         "arr": ["arr", "ending_arr", "closing_arr"],
+        "cogs": ["cogs", "cost_of_goods_sold", "cost_of_revenue", "cost_of_sales"],
+        "subscription_revenue": ["subscription_revenue", "recurring_revenue"],
+        "subscription_cogs": ["subscription_cogs", "cost_of_subscription", "cost_of_subscription_revenue"],
+        "services_revenue": ["services_revenue", "professional_services_revenue"],
+        "services_cogs": ["services_cogs", "cost_of_services", "cost_of_services_revenue"],
+        "currency": ["currency", "currency_code", "ccy"],
+    },
+    "customer_revenue": {
+        "account": ["account", "account_name", "customer", "company"],
+        "month": ["month", "period", "date"],
+        "customer_revenue": ["customer_revenue", "revenue", "mrr", "amount", "recognised_revenue", "recognized_revenue"],
         "currency": ["currency", "currency_code", "ccy"],
     },
     "leads": {
@@ -292,21 +309,184 @@ def read_table(path, kind):
 
 NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
-CLOCK = r"[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?$"
+CLOCK = r"[T ]\s*(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2}|[ap]\.?m\.?)?$"
 ISO_TIME = re.compile(r"^(\d{4}-\d{2}-\d{2})" + CLOCK, re.I)
-LOCAL_TIME = re.compile(r"^(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})" + CLOCK, re.I)
+LOCAL_TIME = re.compile(r"^(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}),?" + CLOCK, re.I)
+
+
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
+    for v in values:
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
 
 
 def day_first_for(values):
-    day_ev = month_ev = False
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
     for v in values:
-        value = str(v).strip()
-        timestamp = LOCAL_TIME.match(value)
-        m = NUMERIC_DATE.match(timestamp.group(1) if timestamp else value)
-        if m:
-            day_ev |= int(m.group(1)) > 12
-            month_ev |= int(m.group(2)) > 12
-    return day_ev and not month_ev
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def file_order(values, name, notes):
+    """day_first_for, telling the reader (once) when the file's order is in doubt."""
+    values = list(values)
+    note, order = order_note(values), day_first_for(values)
+    note = f"{name}: {note}" if note and name else note
+    if note and note not in notes:
+        notes.append(note)
+    return order
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
 
 
 def to_moment(v, offset_hours=0, day_first=False):
@@ -321,11 +501,13 @@ def to_moment(v, offset_hours=0, day_first=False):
         day = to_date(m.group(1), day_first)
         if day is None:
             return None
+        z, hour = m.group(5), int(m.group(2))
+        if z and z[0] in "aApP":     # 10:15 PM
+            hour, z = (hour % 12 + (12 if z[0] in "pP" else 0)) if 1 <= hour <= 12 else 99, None
         try:
-            base = dt.datetime.combine(day, dt.time(int(m.group(2)), int(m.group(3)), int(m.group(4) or 0)))
+            base = dt.datetime.combine(day, dt.time(hour, int(m.group(3)), int(m.group(4) or 0)))
         except ValueError:
             return None
-        z = m.group(5)
         if z:
             if z.upper() == "Z":
                 off = 0
@@ -356,13 +538,7 @@ def to_date(v, day_first=False, offset_hours=0):
         return dt.date(int(s[:4]), int(s[5:]), 1) if 1 <= int(s[5:]) <= 12 else None
     m = NUMERIC_DATE.match(s)
     if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            return dt.date(y, month, day)
-        except ValueError:
-            return None
+        return numeric_date(*(int(x) for x in m.groups()[:3]), day_first)
     for fmt in TEXT_FORMATS + ("%b %Y", "%B %Y"):
         try:
             return dt.datetime.strptime(s, fmt).date()
@@ -514,19 +690,40 @@ def rate_text(r):
 
 # ---------------------------------------------------------------- normalising values
 
+WON = {"won", "closed won", "closedwon", "signed", "booked"}
+WON_WORDS = re.compile(r"\b(won|closedwon|signed|booked|contracted)\b")
+NOT_WON = re.compile(r"\b(lost|lose|closedlost|declined|rejected|cancell?ed|withdrawn|dead|abandoned|disqualified|unqualified|"
+                     r"duplicate)\b|\b(not|never|non|no|un|didn t|did not)( yet| be| been)? ?(win|won|closedwon|sign|signed|"
+                     r"book|booked|contracted|closed)\b|\bwon t\b")
+AFTER_WON = re.compile(r"(\b(?:won|closedwon|signed|booked|contracted)\b.*?) (?:awaiting|pending) (?!.*\b(?:sign\w*|approval|"
+                       r"decision|contract|confirmation|legal|review)\b)\w.*")   # "Closed Won - awaiting PO" is won
+WON_SOON = re.compile(r"\b(to be|awaiting|pending|expected|nearly|almost)\b")
+
+
+def won_state(text):
+    """True (won), False (says it is lost or not won) or None (an open stage, a code, or a word not known)."""
+    k = norm_key(text)
+    if NOT_WON.search(k):
+        return False
+    k = AFTER_WON.sub(r"\1", k)
+    return True if k in WON or (WON_WORDS.search(k) and not WON_SOON.search(k)) else None
+
+
 def status_of(v):
     k = norm_key(v)
     words = set(k.split())
-    if "won" in words or k in ("closedwon", "booked", "signed"):
+    state = won_state(v)
+    if state:
         return "won"
-    if "lost" in words or k in ("closedlost", "disqualified", "dead"):
+    if words & {"lost", "closedlost"} or k in ("disqualified", "dead") or (
+            state is False and re.search(r"\b(not|non|never|un) ?won\b|\bwon t\b", k) and "yet" not in words):
         return "lost"
     return "open"
 
 
 def type_of(v):
-    k = norm_key(v)
-    if "renewal" in k:
+    k = re.sub(r"\b(not|non|no)( an?)? (existing|renewals?|expansions?|upsells?)\b", "", norm_key(v))   # "new, not a renewal"
+    if re.search(r"\brenew(al|als|ed)?\b", k) or "renewal" in k:
         return "renewal"
     if any(w in k for w in ("expansion", "upsell", "up sell", "cross sell", "add on", "addon", "upgrade", "existing")):
         return "expansion"
@@ -577,7 +774,7 @@ def load_opportunities(path, cfg, mon, notes):
     for need in ("opportunity_id", "created_date", "amount"):
         if need not in cols:
             raise InputError(f"{os.path.basename(path)}: no {need} column (looked for {', '.join(ALIASES['opportunities'][need])})")
-    dfirst = day_first_for([r.get(f, "") for r in rows for f in ("created_date", "close_date")])
+    dfirst = file_order([r.get(f, "") for r in rows for f in ("created_date", "close_date")], os.path.basename(path), notes)
     seen, out, dup_conflicts = {}, [], []
     for r in rows:
         oid = r["opportunity_id"].strip()
@@ -617,7 +814,7 @@ def load_history(path, cfg, notes):
     for need in ("opportunity_id", "field", "changed_at"):
         if need not in cols:
             raise InputError(f"{os.path.basename(path)}: no {need} column")
-    dfirst = day_first_for([r.get("changed_at", "") for r in rows])
+    dfirst = file_order([r.get("changed_at", "") for r in rows], os.path.basename(path), notes)
     by = defaultdict(list)
     for r in rows:
         r["when"] = to_moment(r.get("changed_at"), cfg["utc_offset_hours"], dfirst)
@@ -667,19 +864,49 @@ def same_source(sources, a, b):
     return (ma == mb and ma in FIXED) or norm_key(a) == norm_key(b)
 
 
+CREDIT_FIELDS = ("sourced_by", "source", "opportunity_source", "pipeline_source", "lead_source")
+
+
+def field_key(v):
+    """A field's name as a CRM export may write it: its label, or its API name (Salesforce ends custom ones in __c)."""
+    return norm_key(re.sub(r"__c$", "", str(v or "").strip(), flags=re.I))
+
+
+def credit_fields():
+    """Names the sourced-by field can have in the field history: the known ones, and the user's own column name when
+    the config maps one to sourced_by (a history export names the field by that label)."""
+    return {field_key(x) for x in CREDIT_FIELDS} | {field_key(h) for h, f in rl.column_map(LABELS).items()
+                                                    if f == "sourced_by"}
+
+
+def credit_changes_status(hist_rows, opps):
+    """"assessed", or why changes of credit can't be told: no source for them, or a history that never names the field."""
+    if any((o.get("original_sourced_by") or "").strip() for o in opps) or any(
+            field_key(h.get("field")) in credit_fields() for h in hist_rows or []):
+        return "assessed"
+    if hist_rows is None:
+        return "not assessed: " + absent("--history", "needs --history (field history) or a filled original_sourced_by "
+                                         "column")
+    if not hist_rows:
+        return "not assessed: the field history has no rows"
+    seen = sorted({str(h.get("field") or "").strip() for h in hist_rows} - {""})
+    return ("not assessed: the field history names no field known as sourced-by (fields in it: "
+            f"{', '.join(seen[:6]) or 'none'}{', ...' if len(seen) > 6 else ''}); map your column to sourced_by in the "
+            "config's columns, under the name the history uses")
+
+
 def credit_at_creation(opps, history, sources, cfg):
     """For each opportunity: the sourced-by value at creation, the current value, and every change after creation.
     The value at creation comes from original_sourced_by, else from the field history, else the current value."""
     rows = []
-    src_fields = {"sourced_by", "source", "opportunity_source", "pipeline_source", "lead_source", "sourced by",
-                  "lead source", "opportunity source"}
+    src_fields = credit_fields()
     grace = dt.timedelta(days=cfg["set_at_creation_grace_days"])
     for o in opps:
         cur_raw = o.get("sourced_by", "")
         cur, _ = sources.of(cur_raw)
         orig_raw = o.get("original_sourced_by", "")
         changes = [h for h in history.get(o["opportunity_id"], [])
-                   if norm_key(h.get("field")) in {norm_key(x) for x in src_fields}]
+                   if field_key(h.get("field")) in src_fields]
         at_creation_raw, how = cur_raw, "current value (no history or original column)"
         events = []
         created = dt.datetime.combine(o["created"], dt.time()) if o["created"] else None
@@ -758,7 +985,7 @@ def load_touches(path, cfg, notes):
     rows, cols = load_simple(path, "touches", ("touched_at",), notes)
     if "account" not in cols and "opportunity_id" not in cols:
         raise InputError(f"{os.path.basename(path)}: needs an account or opportunity_id column to join touches")
-    dfirst = day_first_for([r.get("touched_at", "") for r in rows])
+    dfirst = file_order([r.get("touched_at", "") for r in rows], os.path.basename(path), notes)
     keep = {norm_key(c) for c in cfg["influence_channels"]}
     out = []
     for r in rows:
@@ -889,6 +1116,8 @@ def compare_channels(pool, leads, start, end, cfg, money_ok):
         med = statistics.median(cyc) if cyc else None
         wr = len(won) / closed if closed else None
         idx = (wr * acv / max(med, 1)) if (wr is not None and acv is not None and med is not None) else None
+        if closed and not won and money_ok:
+            idx = 0.0   # no wins: 0% x anything is 0, so the channel ranks last instead of dropping out
         return {"opps": len(os_), "pipeline": sum((o["amount_value"] or 0) for o in os_) if money_ok else None,
                 "won": len(won), "lost": len(lost), "closed": closed, "win": rate(len(won), closed, cfg["small_sample"]),
                 "avg_won": acv, "cycle": med, "raw_index": idx}
@@ -900,6 +1129,11 @@ def compare_channels(pool, leads, start, end, cfg, money_ok):
         s["leads"] = lead_n.get(c, 0)
         s["index"] = (s["raw_index"] / allst["raw_index"]) if s["raw_index"] is not None and allst["raw_index"] else None
         s["ranked"] = s["closed"] >= cfg["min_closed_to_rank"] and s["index"] is not None
+        s["why_not_ranked"] = "" if s["ranked"] else (
+            f"fewer than {cfg['min_closed_to_rank']} closed: not ranked" if s["closed"] < cfg["min_closed_to_rank"] else
+            "amounts in mixed currencies: not ranked" if not money_ok else
+            "no won deal in any channel to compare with: not ranked" if not allst["won"] else
+            "won deals without an amount or a readable cycle: not ranked")
         out.append(s)
     ranked = sorted([s for s in out if s["ranked"]], key=lambda s: (-s["index"], s["channel"]))
     for i, s in enumerate(ranked, 1):
@@ -916,20 +1150,38 @@ def compare_channels(pool, leads, start, end, cfg, money_ok):
 
 # ---------------------------------------------------------------- MQL acceptance
 
+LEAD_TIMES = ("created_at", "mql_at", "accepted_at", "rejected_at")
+
+
+ACCEPTED = {"accepted", "sal", "working", "sql", "converted"}
+REJECTED = re.compile(r"\b(reject(ed)?|declined?|disqualified|unqualified|disapproved|unaccepted|unapproved|refused)\b|"
+                      r"\b(not|never|non|un|didn t|did not)( be| been)? (accept(ed)?|approved|qualified)\b")
+
+
+def decision_of(status):
+    """"accepted", "rejected" or "" (no decision yet, or a word not known) from a lead's status. Negated forms first."""
+    k = re.sub(r"^(sales|sdr|bdr|ae|rep) ", "", norm_key(status))
+    if re.search(r"\bnot( been)?( \w+)? yet\b", k):
+        return ""
+    return "rejected" if REJECTED.search(k) else "accepted" if k in ACCEPTED else ""
+
+
 def load_leads(path, cfg, notes):
     rows, cols = load_simple(path, "leads", (), notes)
-    dates = [r.get(f, "") for r in rows for f in ("created_at", "mql_at", "accepted_at", "rejected_at")]
-    dfirst = day_first_for(dates)
+    dates = [r.get(f, "") for r in rows for f in LEAD_TIMES]
+    dfirst = file_order(dates, os.path.basename(path), notes)
     for r in rows:
-        for f in ("created_at", "mql_at", "accepted_at", "rejected_at"):
+        for f in LEAD_TIMES:
             r[f[:-3] if f.endswith("_at") else f] = to_moment(r.get(f), cfg["utc_offset_hours"], dfirst)
         r["created"] = r["created"].date() if r.get("created") else (r["mql"].date() if r.get("mql") else None)
         r["chan"] = channel_name(r.get("channel"), cfg)
-        st = norm_key(r.get("status"))
         r["decision"] = ("accepted" if r.get("accepted") else "rejected" if r.get("rejected") else
-                         "accepted" if st in ("accepted", "sal", "sales accepted", "working", "sql", "converted") else
-                         "rejected" if st in ("rejected", "disqualified", "unqualified", "sales rejected") else "")
+                         decision_of(r.get("status")))
         r["score_v"] = to_num(r.get("score"))
+    open_as = Counter(r["status"].strip() for r in rows if r.get("status") and not r["decision"] and r.get("mql"))
+    if open_as:
+        notes.append(f"{os.path.basename(path)}: statuses read as no decision yet: " + ", ".join(
+            f"{k} ({v})" for k, v in open_as.most_common(8)) + ".")
     return rows, cols
 
 
@@ -1024,7 +1276,7 @@ def score_bands(leads, opps_by_id, cfg):
 
 def load_spend(path, cfg, mon, notes):
     rows, cols = load_simple(path, "spend", ("month", "amount"), notes)
-    dfirst = day_first_for([r.get("month", "") for r in rows])
+    dfirst = file_order([r.get("month", "") for r in rows], os.path.basename(path), notes)
     mon.settle(rows, "amount", os.path.basename(path))
     out = []
     for r in rows:
@@ -1041,12 +1293,15 @@ def load_spend(path, cfg, mon, notes):
     return out, cols
 
 
+MARGIN_FIELDS = ("cogs", "subscription_revenue", "subscription_cogs", "services_revenue", "services_cogs")
+
+
 def load_revenue(path, cfg, mon, notes):
     rows, cols = load_simple(path, "revenue", ("month",), notes)
     if "revenue" not in cols and "arr" not in cols:
         raise InputError(f"{os.path.basename(path)}: needs a revenue or arr column")
-    dfirst = day_first_for([r.get("month", "") for r in rows])
-    for f in ("revenue", "arr"):
+    dfirst = file_order([r.get("month", "") for r in rows], os.path.basename(path), notes)
+    for f in ("revenue", "arr") + MARGIN_FIELDS:
         if f in cols:
             mon.settle(rows, f, os.path.basename(path) + f" ({f})")
     out = []
@@ -1081,7 +1336,7 @@ def spend_ratio(spend, revenue, rev_cols, start, end, cfg, base):
         if rv:
             out["basis"], out["denominator"] = f"ARR at {rv[-1]['m'].strftime('%Y-%m')}", rv[-1]["arr_value"]
     if not out["denominator"]:
-        out["status"] = "not assessed: no revenue or ARR for the period (give --revenue)"
+        out["status"] = "not assessed: " + absent("--revenue", "no revenue or ARR for the period (give --revenue)")
         return out
     out["marketing_ratio"] = mkt / out["denominator"]
     out["sm_ratio"] = sm / out["denominator"] if has_sales else None
@@ -1099,12 +1354,12 @@ def new_customers(opps):
     return [o for o in first.values() if o["ty"] == "new business"]
 
 
-def cac_payback(opps, spend, as_of, cfg, money_ok, spend_ok):
+def cac_payback(opps, spend, as_of, cfg, money_ok, spend_ok, margin=None):
     """Blended CAC, CAC ratio and CAC payback per complete quarter, S&M lagged cac_lag_months:
     payback = S&M(lagged) / (new-customer ARR x gross margin) x 12. Also the trailing four quarters, by segment (only
     when spend carries a segment) and a programme-only CAC by channel (not fully loaded)."""
     fs = cfg["fiscal_year_start_month"]
-    gm = cfg["gross_margin"]
+    gm = margin["value"] if margin else cfg["gross_margin"]
     lag = cfg["cac_lag_months"]
     quarters = complete_quarters(as_of, cfg)
     news = new_customers(opps)
@@ -1142,7 +1397,7 @@ def cac_payback(opps, spend, as_of, cfg, money_ok, spend_ok):
             r["blended_cac"] = round(sm / len(won), 2)
             r["cac_ratio"] = round(sm / arr, 3) if arr else None
             if gm is None:
-                r["status"] = "payback not assessed: gross_margin not given (payback is on gross profit, never revenue)"
+                r["status"] = "payback not assessed: gross_margin not given and not in the revenue file (payback is on gross profit, never revenue)"
             elif arr:
                 r["payback_months"] = round(sm / (arr * gm) * 12, 1)
         return r
@@ -1194,16 +1449,270 @@ def cac_payback(opps, spend, as_of, cfg, money_ok, spend_ok):
     opp_chans = {norm_key(o["chan"]) for o in news}
     unmatched = sorted(c for c in {r["chan"] for r in prog} if norm_key(c) not in opp_chans)
     return {"rows": rows, "segments": seg_rows, "segment_note": seg_note, "channels": chan_rows,
-            "unmatched_spend_channels": unmatched, "quarters": [quarter_label(q, fs) for q in quarters]}
+            "unmatched_spend_channels": unmatched, "quarters": [quarter_label(q, fs) for q in quarters],
+            "margin": margin, "for_period": one}
+
+
+# ---------------------------------------------------------------- gross margin, lifetime value, magic number
+
+MARGIN_KINDS = (("subscription", "subscription_revenue", "subscription_cogs"), ("services", "services_revenue", "services_cogs"),
+                ("total", "revenue", "cogs"))
+UNIT_COLS = ["measure", "basis", "scope", "period", "customers", "numerator", "denominator", "value", "small_sample", "status"]
+
+
+def unit_row(measure, basis, scope, period, status, customers="", num=None, den=None, value=None, digits=2, small=""):
+    keep = lambda x, d=2: "" if x is None else round(x, d)  # noqa: E731
+    return {"measure": measure, "basis": basis, "scope": scope, "period": period, "customers": customers, "numerator": keep(num),
+            "denominator": keep(den), "value": keep(value, digits), "small_sample": small, "status": status}
+
+
+def span(a, b):
+    return f"{a.isoformat()} to {(b - dt.timedelta(days=1)).isoformat()}"
+
+
+def gross_margins(revenue, cols, as_of, cfg):
+    """(rows, {kind: trailing margin}). Gross margin = (revenue - COGS) / revenue [wiki: gross-margin], total, subscription
+    and services apart, per complete quarter and over the trailing four."""
+    fs, rows, ttm = cfg["fiscal_year_start_month"], [], {}
+    qs = complete_quarters(as_of, cfg)
+    spans = [(quarter_label(q, fs), q, add_months(q, 3)) for q in qs] + [("trailing 4 quarters", qs[0], add_months(qs[-1], 3))]
+    both = {"revenue": ("subscription_revenue", "services_revenue"), "cogs": ("subscription_cogs", "services_cogs")}
+
+    def value(x, f):
+        v = x.get(f + "_value")
+        if v is None and f in both and f not in cols:   # no total column: the two parts add up to it
+            parts = [x.get(g + "_value") for g in both[f]]
+            return sum(parts) if None not in parts else None
+        return v
+    for kind, rf, cf in MARGIN_KINDS:
+        if not all(f in cols or (f in both and set(both[f]) <= cols) for f in (rf, cf)):
+            continue
+        for label, a, b in spans:
+            part = [x for x in revenue if a <= x["m"] < b]
+            need = 12 if label.startswith("trailing") else 3
+            got = {x["m"] for x in part if value(x, rf) is not None and value(x, cf) is not None}
+            if len(got) < need or any(value(x, rf) is None or value(x, cf) is None for x in part):
+                rows.append(unit_row("gross margin", kind, label, span(a, b),
+                                     f"not assessed: revenue and COGS for {len(got)} of {need} months"))
+                continue
+            rev, cogs = sum(value(x, rf) for x in part), sum(value(x, cf) for x in part)
+            if rev <= 0:
+                rows.append(unit_row("gross margin", kind, label, span(a, b), "not assessed: no revenue in the period"))
+                continue
+            m = (rev - cogs) / rev
+            rows.append(unit_row("gross margin", kind, label, span(a, b), "ok", num=rev - cogs, den=rev, value=m, digits=4))
+            if need == 12:
+                ttm[kind] = m
+    return rows, ttm
+
+
+def margin_in_use(ttm, cfg, notes):
+    """The margin for payback and lifetime value: the config's, else the measured subscription one, else the total."""
+    measured = next((k for k in ("subscription", "total") if ttm.get(k) is not None), None)
+    if cfg["gross_margin"] is not None:
+        if measured and abs(ttm[measured] - cfg["gross_margin"]) > 0.05:
+            notes.append(f"gross_margin in the config is {pct(cfg['gross_margin'])}, the revenue file gives {pct(ttm[measured])} "
+                         f"({measured}, trailing 4 quarters): the config's is used, so check which is right")
+        return {"value": cfg["gross_margin"], "basis": "config"}
+    if measured and ttm[measured] > 0:
+        return {"value": ttm[measured], "basis": f"{measured}, trailing 4 quarters, from the revenue file"}
+    return {"value": None, "basis": ""}
+
+
+def load_customer_revenue(path, cfg, mon, notes):
+    rows, _ = load_simple(path, "customer_revenue", ("account", "month", "customer_revenue"), notes)
+    name = os.path.basename(path)
+    dfirst = file_order([x.get("month", "") for x in rows], name, notes)
+    mon.settle(rows, "customer_revenue", name)
+    by, bad = defaultdict(lambda: defaultdict(float)), 0
+    for x in rows:
+        d, v, k = to_date(x.get("month"), dfirst), x.get("customer_revenue_value"), norm_key(x.get("account"))
+        if d is None or v is None or not k:
+            bad += 1
+            continue
+        by[k][month_start(d)] += v
+    if bad:
+        notes.append(f"{name}: {bad} row(s) without a readable account, month or amount left out of lifetime value")
+    return {k: dict(v) for k, v in by.items()}, name, rows
+
+
+def lifetime_value(by, opps, cac, margin, as_of, cfg, money_ok):
+    """Measured 12 and 24 month lifetime value per cohort of new customers, net of CAC and over it, and the lifespan
+    version beside it [wiki: customer-lifetime-value, ltv-to-cac-ratio]. Gross profit, never revenue."""
+    fs, gm, small = cfg["fiscal_year_start_month"], margin["value"], cfg["small_sample"]
+    months = sorted({m for v in by.values() for m in v if m < month_start(as_of)})
+    if not months:
+        return [], "not assessed: no complete month in the customer revenue file"
+    if gm is None:
+        return [], "not assessed: no gross margin given or measured (lifetime value is gross profit, never revenue)"
+    first, end = months[0], add_months(months[-1], 1)
+    gaps = [m for m in (add_months(first, i) for i in range(len(months) * 2)) if m < end and m not in set(months)]
+    if gaps:
+        return [], f"not assessed: the customer revenue file has no rows for {gaps[0].strftime('%Y-%m')}"
+    rows, cohorts = [], defaultdict(list)
+    for o in new_customers(opps):
+        if o["closed"] >= first:
+            cohorts[quarter_start(o["closed"], fs)].append(o)
+    for q in sorted(cohorts):
+        label, per, won = quarter_label(q, fs), span(q, add_months(q, 3)), cohorts[q]
+        if add_months(q, 3) > month_start(as_of):
+            continue
+        if q < first:
+            rows.append(unit_row("lifetime value", "12-month cohort", label, per, "not assessed: the customer revenue file "
+                                 f"starts in {first.strftime('%Y-%m')}, inside this quarter", len(won)))
+            continue
+        begin = {}
+        for o in won:
+            k = norm_key(o.get("account"))
+            paid = [m for m, v in by.get(k, {}).items() if m >= month_start(o["closed"]) and v > 0]
+            if paid:
+                begin[k] = min(paid)
+        for n in (12, 24):
+            basis = f"{n}-month cohort"
+            if not begin or len(begin) < cfg["ltv_match_min"] * len(won):
+                rows.append(unit_row("lifetime value", basis, label, per, f"not assessed: {len(begin)} of {len(won)} new customers "
+                                     "found in the customer revenue file", len(won)))
+                continue
+            if max(add_months(m, n) for m in begin.values()) > end:
+                rows.append(unit_row("lifetime value", basis, label, per, f"not assessed: under {n} months of revenue for "
+                                     "some of the cohort", len(begin)))
+                continue
+            gp = gm * sum(v for k, b in begin.items() for m, v in by[k].items() if b <= m < add_months(b, n))
+            ltv, sm = gp / len(begin), len(begin) < small
+            rows.append(unit_row("lifetime value", basis, label, per, "ok", len(begin), gp, len(begin), ltv, small=sm))
+            c = cac["for_period"](label, q, add_months(q, 3)) if cac else None
+            why = "not assessed: " + absent("--spend", "needs --spend") if not c else "" if c["blended_cac"] else \
+                (c["status"] if c["status"].startswith("not assessed") else "not assessed: no S&M in the lagged months")
+            for measure, f in (("lifetime value net of CAC", lambda a, b: a - b), ("LTV:CAC", lambda a, b: a / b)):
+                rows.append(unit_row(measure, basis, label, per, why, len(begin)) if why else
+                            unit_row(measure, basis, label, per, "ok", len(begin), ltv, c["blended_cac"], f(ltv, c["blended_cac"]),
+                                     small=sm))
+    # the lifespan version, over the last 12 months of the file
+    basis, start = "lifespan = 1 / yearly customer churn", add_months(end, -12)
+    per = span(start, end)
+    before = {k for k, v in by.items() if v.get(add_months(start, -1), 0) > 0}
+    lost = {k for k in before if by[k].get(months[-1], 0) <= 0}
+    active = sum(1 for v in by.values() for m, x in v.items() if start <= m < end and x > 0)
+    why = ("not assessed: needs 13 months of customer revenue" if add_months(start, -1) < first else
+           "not assessed: no customers at the start" if not before else
+           "not assessed: no customer churned, so the lifespan would be infinite; use the measured cohorts" if not lost else
+           f"not assessed: {len(lost)} of {len(before)} customers churned, under the {cfg['ltv_min_churned']} a lifespan needs; use "
+           "the measured cohorts" if len(lost) < cfg["ltv_min_churned"] else "")
+    if why:
+        rows.append(unit_row("lifetime value", basis, "all customers", per, why, len(before)))
+        return rows, "assessed" if any(x["status"] == "ok" for x in rows) else why
+    years = len(before) / len(lost)
+    yearly = gm * sum(x for v in by.values() for m, x in v.items() if start <= m < end) / (active / 12)
+    long = years * 12 > len(months)
+    note = "ok" + (f": assumes a {years:.1f}-year lifespan, longer than the {len(months)} months of history" if long else
+                   f": assumes a {years:.1f}-year lifespan")
+    rows.append(unit_row("lifetime value", basis, "all customers", per, note, len(before), yearly, 1 / years, yearly * years,
+                         small=len(before) < small))
+    t = next((x for x in cac["rows"] if x["grain"] == "trailing"), None) if cac else None
+    if t and t["blended_cac"]:
+        rows.append(unit_row("LTV:CAC", basis, "all customers", per, note, len(before), yearly * years, t["blended_cac"],
+                             yearly * years / t["blended_cac"], small=len(before) < small))
+    return rows, "assessed"
+
+
+# [pack default] Above this a magic number is an input error until shown otherwise: the wiki's best quartile sustains 1.5.
+MAGIC_IMPLAUSIBLE = 10
+MAGIC_CHECK = ("check the inputs: above {:g} is not plausible for sales and marketing efficiency; check that the revenue and spend "
+               "files use the same unit and currency and cover the same company").format(MAGIC_IMPLAUSIBLE)
+
+
+def magic_number(revenue, cols, spend, as_of, cfg, ok):
+    """Per complete quarter [wiki: magic-number]: net new ARR / the quarter before's S&M; with no ARR column, the change in
+    quarterly revenue x 4 / the quarter before's S&M."""
+    fs, rows = cfg["fiscal_year_start_month"], []
+    if not spend or not revenue:
+        return rows, "not assessed: " + absent("--spend", absent("--revenue", "needs --spend and --revenue (month-end ARR)"))
+    if not any(x["fn"] == "sales" for x in spend):
+        return rows, "not assessed: the spend file has no sales costs, and the magic number is on sales and marketing together"
+    if not ok:
+        return rows, "not assessed: amounts in mixed currencies"
+    use = "arr" if "arr" in cols else "subscription_revenue" if "subscription_revenue" in cols else "revenue"
+    basis = {"arr": "net new ARR", "subscription_revenue": "change in subscription revenue x 4",
+             "revenue": "change in revenue x 4 (one-time revenue not taken out)"}[use]
+    at = defaultdict(list)
+    for x in revenue:
+        at[x["m"]].append(x.get(use + "_value"))
+    total = lambda m: sum(at[m]) if at.get(m) and None not in at[m] else None  # noqa: E731
+    sm = defaultdict(float)
+    for x in spend:
+        if x["amount_value"] is not None:
+            sm[x["m"]] += x["amount_value"]
+    for q in complete_quarters(as_of, cfg):
+        label, per = quarter_label(q, fs), span(q, add_months(q, 3))
+        if use == "arr":
+            now, then = total(add_months(q, 2)), total(add_months(q, -1))
+            gain = None if None in (now, then) else now - then
+        else:
+            a, b = ([total(add_months(q, i + s)) for i in range(3)] for s in (0, -3))
+            gain = None if None in a + b else (sum(a) - sum(b)) * 4
+        prior = [add_months(q, -i) for i in (1, 2, 3)]
+        cost = sum(sm[m] for m in prior) if all(m in sm for m in prior) else None
+        why = "not assessed: ARR or revenue missing for a month it needs" if gain is None else \
+            "not assessed: the quarter before has months with no S&M" if not cost else ""
+        rows.append(unit_row("magic number", basis, label, per, why) if why else
+                    unit_row("magic number", basis, label, per, MAGIC_CHECK if gain / cost > MAGIC_IMPLAUSIBLE else "ok",
+                             num=gain, den=cost, value=gain / cost))
+    return rows, "assessed" if any(x["value"] != "" for x in rows) else rows[-1]["status"]
+
+
+def magic_against_new_customers(rows, cac, base):
+    """Why the magic number and the CAC payback can disagree: one is on all net new ARR, the other on new customers' ARR."""
+    got = [x for x in rows if x["value"] != "" and x["basis"] == "net new ARR"]
+    t = next((x for x in cac["rows"] if x["grain"] == "trailing"), None) if cac else None
+    if not got or len(got) != len(rows) or not t or not t["new_customer_arr"]:
+        return []
+    net = sum(x["numerator"] for x in got)
+    return [f"Read beside CAC payback: the magic number uses all net new ARR in the revenue file ({money(net, base)} over these "
+            f"{len(got)} quarters: new customers plus expansion, less churn); CAC payback uses only the ARR of new customers in the "
+            f"opportunities file ({money(t['new_customer_arr'], base)}). "
+            + ("The first is over three times the second, so either most growth is expansion or the two files don't cover the same "
+               "business: settle that before quoting either." if net > 3 * t["new_customer_arr"] else
+               "So the two can point different ways."), ""]
+
+
+def unit_economics_md(u, base, cac=None):
+    L = ["## Gross margin, lifetime value and magic number", ""]
+    m = u["margin_used"]
+    L += [f"Gross margin used for payback and lifetime value: {pct(m['value'])} ({m['basis']})." if m["value"] is not None else
+          "No gross margin given or measured, so payback and lifetime value are not assessed.", ""]
+    for key, title in (("gross_margin", "Gross margin = (revenue - COGS) / revenue"),
+                       ("lifetime_value", "Lifetime value (gross profit per new customer)"),
+                       ("magic_number", "Magic number = net new recurring revenue / the quarter before's S&M")):
+        L += [f"### {title}", ""]
+        rows = u[key]["rows"]
+        if not rows:
+            L += ["N" + u[key]["status"][1:] + ".", ""]
+            continue
+        fig = lambda x: "-" if x["value"] == "" else pct(x["value"]) if key == "gross_margin" else (  # noqa: E731
+            f"{x['value']:.2f}" if x["measure"] in ("LTV:CAC", "magic number") else money(x["value"], base))
+        L += table(["Measure", "Basis", "Scope", "Value", "Customers", "Status"],
+                   [[x["measure"], x["basis"], x["scope"], fig(x), x["customers"] if x["customers"] != "" else "-",
+                     x["status"] + ("; small sample" if x["small_sample"] is True else "")] for x in rows])
+        L.append("")
+        if key == "magic_number":
+            L += magic_against_new_customers(rows, cac, base)
+    if not any(x["value"] != "" for x in u["lifetime_value"]["rows"]):
+        return L
+    return L + ["Lifetime value: the 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input. The "
+                "3:1 guideline (Skok, 2013) is for whole-lifetime value, so don't hold a 12-month ratio to it.", ""]
 
 
 # ---------------------------------------------------------------- product-led
 
+SIGNUP_DATES = ("signup_date", "paid_date", "pqa_date", "contacted_at")
+
+
 def load_signups(path, cfg, notes):
     rows, cols = load_simple(path, "signups", ("account", "signup_date"), notes)
-    dfirst = day_first_for([r.get(f, "") for r in rows for f in ("signup_date", "paid_date", "pqa_date", "contacted_at")])
+    dfirst = file_order([r.get(f, "") for r in rows for f in SIGNUP_DATES],
+                        os.path.basename(path), notes)
     for r in rows:
-        for f in ("signup_date", "paid_date", "pqa_date", "contacted_at"):
+        for f in SIGNUP_DATES:
             r[f + "_d"] = to_date(r.get(f), dfirst, cfg["utc_offset_hours"])
         r["acct"] = norm_key(r.get("account"))
     return rows, cols
@@ -1337,6 +1846,12 @@ def analyse(args, cfg):
     as_of = to_date(args.as_of) if args.as_of else dt.date.today()
     if not as_of:
         raise InputError("--as-of must be a date such as 2026-12-01")
+    top = screen_dates(args, [
+        ("opportunities", "opportunities", ("created_date", "close_date"), True),
+        ("history", "history", ("changed_at",), False), ("touches", "touches", ("touched_at",), False),
+        ("leads", "leads", LEAD_TIMES, False), ("spend", "spend", ("month",), False),
+        ("revenue", "revenue", ("month",), False), ("customer_revenue", "customer_revenue", ("month",), False),
+        ("signups", "signups", SIGNUP_DATES, False)])
     sources = Sources(cfg)
     opps, opp_cols, dup_conflicts = load_opportunities(args.opportunities, cfg, mon, notes)
     opp_money_ok = os.path.basename(args.opportunities) not in mon.blocked
@@ -1360,23 +1875,42 @@ def analyse(args, cfg):
     spend_ok = not args.spend or os.path.basename(args.spend) not in mon.blocked
     revenue, rev_cols = (load_revenue(args.revenue, cfg, mon, notes) if args.revenue else ([], set()))
     ratio = spend_ratio(spend, revenue, rev_cols, start, end, cfg, mon.base) if spend else None
-    cac = cac_payback(opps, spend, as_of, cfg, opp_money_ok, spend_ok) if spend else None
+    margin_rows, ttm = gross_margins(revenue, rev_cols, as_of, cfg) if revenue else ([], {})
+    margin = margin_in_use(ttm, cfg, notes)
+    cac = cac_payback(opps, spend, as_of, cfg, opp_money_ok, spend_ok, margin) if spend else None
+    ltv_rows, ltv_status = [], "not assessed: " + absent(
+        "--customer-revenue", "needs --customer-revenue (account, month, revenue)")
+    if args.customer_revenue:
+        by_customer, cname, crows = load_customer_revenue(args.customer_revenue, cfg, mon, notes)
+        ltv_rows, ltv_status = lifetime_value(by_customer, opps, cac, margin, as_of, cfg, opp_money_ok) \
+            if cname not in mon.blocked else ([], "not assessed: amounts in mixed currencies")
+    rev_blocked = args.revenue and any(k.startswith(os.path.basename(args.revenue)) for k in mon.blocked)
+    magic_rows, magic_status = magic_number(revenue, rev_cols, spend, as_of, cfg, spend_ok and not rev_blocked)
+    unit = {"margin_used": margin,
+            "gross_margin": {"status": "assessed" if ttm or any(x["status"] == "ok" for x in margin_rows) else
+                             margin_rows[-1]["status"] if margin_rows else "not assessed: needs cogs in --revenue (or "
+                             "subscription_revenue and subscription_cogs)", "rows": margin_rows},
+            "lifetime_value": {"status": ltv_status, "rows": ltv_rows},
+            "magic_number": {"status": magic_status, "rows": magic_rows}}
     signups, sg_cols = (load_signups(args.signups, cfg, notes) if args.signups else ([], set()))
     plg = product_led(signups, sg_cols, opps, as_of, cfg) if signups else None
     motion, motion_why = detect_motion(cfg, signups, share["rows"])
     tables = [(os.path.basename(args.opportunities), opps)]
     if args.leads:
         tables.append((os.path.basename(args.leads), leads))
+    if args.customer_revenue:
+        tables.append((cname, crows))
     if args.history:
         tables.append((os.path.basename(args.history), hist_rows))
     inst = instruction_like(tables)
     return {"as_of": as_of, "start": start, "end": end, "opps": opps, "opp_cols": opp_cols, "credit": credit,
             "share": share, "attr": attr, "channels": channels, "all_channels": all_ch, "acc": acc, "runs": runs,
-            "bands": bands, "ratio": ratio, "cac": cac, "plg": plg, "notes": notes + mon.notes, "blocked": mon.blocked,
+            "bands": bands, "ratio": ratio, "cac": cac, "unit": unit, "plg": plg, "notes": assumed_first(top + notes + mon.notes), "blocked": mon.blocked,
             "base": mon.base, "motion": motion, "motion_why": motion_why, "instruction_like": inst,
             "has": {"history": bool(args.history), "touches": bool(args.touches), "leads": bool(args.leads),
                     "spend": bool(args.spend), "revenue": bool(args.revenue), "signups": bool(args.signups),
                     "original": "original_sourced_by" in opp_cols},
+            "credit_status": credit_changes_status(hist_rows if args.history else None, opps),
             "dup_conflicts": dup_conflicts, "money_ok": opp_money_ok, "lead_cols": lead_cols}
 
 
@@ -1572,7 +2106,7 @@ def write_outputs(R, F, cfg, out):
                 "win_rate_high": blank(c["win"]["high"]), "avg_won_value": round(c["avg_won"], 2) if c["avg_won"] else "",
                 "median_cycle_days": c["cycle"] if c["cycle"] is not None else "",
                 "index": round(c["index"], 3) if c["index"] is not None else "",
-                "note": "" if c["ranked"] else f"fewer than {cfg['min_closed_to_rank']} closed: not ranked"}
+                "note": c["why_not_ranked"]}
                for c in R["channels"]]
     write_csv(os.path.join(out, "channels.csv"), ch_rows, list(ch_rows[0]) if ch_rows else ["channel"])
     if R["attr"]:
@@ -1594,6 +2128,9 @@ def write_outputs(R, F, cfg, out):
         write_csv(os.path.join(out, "cac_payback.csv"), rows,
                   ["grain", "scope", "segment", "period", "spend_window", "new_customers", "new_customer_arr",
                    "sm_spend_lagged", "blended_cac", "cac_ratio", "payback_months", "target_months", "verdict", "status"])
+    unit_rows = [x for k in ("gross_margin", "lifetime_value", "magic_number") for x in R["unit"][k]["rows"]]
+    if unit_rows:
+        write_csv(os.path.join(out, "unit_economics.csv"), unit_rows, UNIT_COLS)
     cr = []
     for c in sorted(R["credit"].values(), key=lambda c: c["opportunity_id"]):
         for e in c["events"]:
@@ -1617,7 +2154,7 @@ def write_outputs(R, F, cfg, out):
         json.dump(summary, fh, indent=2, default=str)
         fh.write("\n")
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(report_md(R, F, cfg))
+        fh.write(for_reader(report_md(R, F, cfg), cfg))
     return summary
 
 
@@ -1631,11 +2168,13 @@ def summary_json(R, F, cfg):
                                 "renewals_left_out": R["share"]["renewals_left_out"]},
            "channels": [{"channel": c["channel"], "rank": c["rank"], "leads": c["leads"],
                          "index": round(c["index"], 3) if c["index"] is not None else None,
-                         "win_rate_pct": c["win"]["pct"], "closed": c["closed"]} for c in R["channels"]],
+                         "win_rate_pct": c["win"]["pct"], "closed": c["closed"],
+                         "why_not_ranked": c["why_not_ranked"]} for c in R["channels"]],
            "credit_changed_after_creation": sorted(c["opportunity_id"] for c in R["credit"].values()
                                                    if any(e["kind"] == "changed after creation" for e in c["events"])),
            "credit_set_late": sorted(c["opportunity_id"] for c in R["credit"].values()
                                      if any(e["kind"].startswith("set late") for e in c["events"])),
+           "credit_changes_status": R["credit_status"],
            "duplicates_left_out": R["dup_conflicts"], "not_assessed": not_assessed(R, cfg),
            "instruction_like": R["instruction_like"], "data_notes": R["notes"]}
     if R["attr"]:
@@ -1660,6 +2199,7 @@ def summary_json(R, F, cfg):
                                                           "verdict": s.get("verdict", "")} for s in R["cac"]["segments"]},
                               "segment_note": R["cac"]["segment_note"],
                               "unmatched_spend_channels": R["cac"]["unmatched_spend_channels"]}
+    out["unit_economics"] = R["unit"]
     if R["plg"]:
         p = R["plg"]
         out["product_led"] = {"free_to_paid": p["free_to_paid"]["overall"], "free_to_paid_status": p["free_to_paid"]["status"],
@@ -1672,20 +2212,24 @@ def summary_json(R, F, cfg):
 def not_assessed(R, cfg):
     na = []
     h = R["has"]
-    if not h["history"] and not h["original"]:
-        na.append("Credit changed after creation: needs --history (field history) or an original_sourced_by column")
+    if R["credit_status"] != "assessed":
+        na.append("Credit changed after creation: " + R["credit_status"].split(": ", 1)[1])
     if not h["touches"]:
-        na.append("Influenced pipeline and attribution models: needs --touches")
+        na.append("Influenced pipeline and attribution models: " + absent("--touches", "needs --touches"))
     if not h["leads"]:
-        na.append("MQL acceptance and lead counts by channel: needs --leads")
+        na.append("MQL acceptance and lead counts by channel: " + absent("--leads", "needs --leads"))
     if not h["spend"]:
-        na.append("Spend ratio, CAC and payback: needs --spend")
-    elif cfg["gross_margin"] is None:
-        na.append("CAC payback: needs gross_margin in the config (payback is on gross profit)")
+        na.append("Spend ratio, CAC and payback: " + absent("--spend", "needs --spend"))
+    elif R["unit"]["margin_used"]["value"] is None:
+        na.append("CAC payback: needs gross_margin in the config, or COGS in --revenue (payback is on gross profit)")
     if h["spend"] and not h["revenue"]:
-        na.append("Spend ratio: needs --revenue (revenue or ARR by month)")
+        na.append("Spend ratio: " + absent("--revenue", "needs --revenue (revenue or ARR by month)"))
+    for k, name in (("gross_margin", "Gross margin"), ("lifetime_value", "Lifetime value and LTV:CAC"),
+                    ("magic_number", "Magic number")):
+        if not R["unit"][k]["rows"]:
+            na.append(f"{name}: " + R["unit"][k]["status"].replace("not assessed: ", ""))
     if not h["signups"]:
-        na.append("Free-to-paid and PQA conversion: needs --signups (product-led and hybrid companies only)")
+        na.append("Free-to-paid and PQA conversion: " + absent("--signups", "needs --signups (product-led and hybrid companies only)"))
     for f, why in sorted(R["blocked"].items()):
         na.append(why)
     return na
@@ -1707,7 +2251,9 @@ def report_md(R, F, cfg):
               f"source: {f['threshold_source']})", f"  - Definition: {f['definition']}"]
         ev = f["evidence"][:8]
         for e in ev:
-            L.append("  - Evidence: " + "; ".join(f"{k} {v}" for k, v in e.items()))
+            L.append("  - Evidence: " + "; ".join(
+                f"{k.replace('_', ' ')}: " + (", ".join(f"{a} ({b})" for a, b in v.items()) if isinstance(v, dict) else ", ".join(map(str, v)) if isinstance(v, (list, tuple)) else f"{v}")
+                for k, v in e.items()))
         if len(f["evidence"]) > 8:
             L.append(f"  - and {len(f['evidence']) - 8} more (marketing_summary.json)")
     L.append("")
@@ -1776,7 +2322,8 @@ def report_md(R, F, cfg):
                [[c["rank"] or "not ranked", NAMES.cell(c["channel"]), c["leads"], c["opps"], rate_text(c["win"]),
                  money(c["avg_won"], base), c["cycle"] if c["cycle"] is not None else "-",
                  f"{c['index']:.2f}x" if c["index"] is not None else "-"] for c in R["channels"]])
-    L += ["", f"Channels with fewer than {cfg['min_closed_to_rank']} closed deals [pack default] are listed, not ranked.", ""]
+    L += ["", f"Channels with fewer than {cfg['min_closed_to_rank']} closed deals [pack default] are listed, not ranked. "
+          "A channel with enough closed deals and no win has an index of 0 and ranks last.", ""]
     # MQL acceptance
     if R["acc"]:
         L += ["## MQL acceptance", "",
@@ -1804,25 +2351,31 @@ def report_md(R, F, cfg):
         else:
             L += [f"- Marketing spend, trailing twelve months: {money(r['marketing_spend'], base)} = "
                   f"**{pct(r['marketing_ratio'])}** of {r['basis']} ({money(r['denominator'], base)})."]
+            if (r["sm_ratio"] if r["sm_ratio"] is not None else r["marketing_ratio"]) < 0.005:
+                L.append("- **Check the inputs:** under 0.5% is too low to be a full year's spend [pack default]. Check that the spend and "
+                         "revenue files use the same unit and currency and cover the same company.")
             if r["sm_ratio"] is not None:
                 L.append(f"- Sales and marketing: {money(r['sm_spend'], base)} = **{pct(r['sm_ratio'])}**.")
             L.append("- Stock-based compensation: " + ("included." if r["sbc"] is True else "excluded." if r["sbc"] is False
                                                        else "not stated (say which: it can move the ratio by many points)."))
             L += ["- Benchmarks, by population: private B2B SaaS median 8% of ARR on marketing (SaaS Capital, 2026, 1,000+ "
-                  "companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly $1B+ "
-                  "revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, "
+                  "companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly above "
+                  "USD 1B revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, "
                   "Datadog 28%, HubSpot 44%). Read the ratio with growth and payback, not alone.", ""]
             if cfg["stage"] == "early":
-                L += ["- Early stage: the enterprise benchmark does not apply; SaaS Capital's $3-5M ARR band also shows 8%.", ""]
+                L += ["- Early stage: the enterprise benchmark does not apply; SaaS Capital's USD 3-5M ARR band (a US figure, not "
+                      "converted) also shows 8%.", ""]
     if R["cac"]:
         c = R["cac"]
         L += ["## CAC and CAC payback (new-customer ARR)", "",
               f"New customers = accounts whose first won opportunity is new business. S&M is lagged {cfg['cac_lag_months']} "
               "months. Blended CAC = S&M / new customers. CAC ratio = S&M / new-customer ARR. Payback = S&M / "
-              "(new-customer ARR x gross margin) x 12" + (f", gross margin {pct(cfg['gross_margin'], 0)}." if cfg["gross_margin"]
-                                                         else ": not assessed without gross_margin.")
+              "(new-customer ARR x gross margin) x 12" + (
+                  ": not assessed without a gross margin." if c["margin"]["value"] is None else
+                  f", gross margin {pct(c['margin']['value'], 0)}"
+                  + ("." if c["margin"]["basis"] == "config" else f" ({c['margin']['basis']})."))
               + " This is the version on new-customer ARR; wiki metrics/cac-payback-period.md also lists the "
-              "public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the revops-dashboards "
+              "public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the dashboards' "
               "board metrics show as CAC payback (net new ARR). The two give different months for the same company.",
               ""]
         L += table(["Scope", "New customers", "New ARR", "S&M (lagged)", "Blended CAC", "CAC ratio", "Payback (months)", "Status"],
@@ -1839,7 +2392,8 @@ def report_md(R, F, cfg):
         if c["segment_note"]:
             L += [f"{c['segment_note']}.", ""]
         L += ["Targets: under 12 months SMB, 18 mid-market, 24 enterprise (Bessemer, 2021). Context: median 16 months in "
-              "a 2026 vendor dataset of 198 companies, 11 months under $5K ACV and 22 at $50-100K (Aleph x Benchmarkit).", ""]
+              "a 2026 vendor dataset of 198 companies, 11 months under USD 5K ACV and 22 at USD 50-100K (Aleph x "
+              "Benchmarkit; US figures, not converted).", ""]
         if c["channels"]:
             L += ["### By channel (programme spend only, not fully loaded)", ""]
             L += table(["Channel", "New customers", "Programme spend", "Programme CAC", "Programme payback"],
@@ -1851,6 +2405,8 @@ def report_md(R, F, cfg):
             if c["unmatched_spend_channels"]:
                 L.append(f"Spend channels with no matching opportunity channel: {', '.join(c['unmatched_spend_channels'])}.")
             L.append("")
+    if any(R["unit"][k]["rows"] for k in ("gross_margin", "lifetime_value", "magic_number")):
+        L += unit_economics_md(R["unit"], base, R["cac"])
     if R["plg"]:
         p = R["plg"]
         f2 = p["free_to_paid"]
@@ -1881,8 +2437,8 @@ def report_md(R, F, cfg):
     # credit changes
     L += ["## Pipeline credit changes", ""]
     ev = [(c, e) for c in sorted(R["credit"].values(), key=lambda c: c["opportunity_id"]) for e in c["events"]]
-    if not (R["has"]["history"] or R["has"]["original"]):
-        L += ["Not assessed: give --history or an original_sourced_by column.", ""]
+    if R["credit_status"] != "assessed":
+        L += ["N" + R["credit_status"][1:] + ".", ""]
     elif not ev:
         L += ["None.", ""]
     else:
@@ -1907,6 +2463,7 @@ def report_md(R, F, cfg):
 def prep(args, cfg, labels):
     files = {k: v for k, v in (("opportunities", args.opportunities), ("history", args.history),
                                ("touches", args.touches), ("spend", args.spend), ("revenue", args.revenue),
+                               ("customer_revenue", args.customer_revenue),
                                ("leads", args.leads), ("signups", args.signups)) if v}
     prof_all, proposed_cols = {}, {}
     for k, path in files.items():
@@ -1925,12 +2482,19 @@ def prep(args, cfg, labels):
     for v, why in sorted(unmapped.items()):
         to_confirm.append(f"sourced-by value '{v}' ({why}): which of {', '.join(FIXED)} is it? "
                           "A channel or import value can't be mapped: fix it at the source or confirm it as 'not mapped'.")
-    opp_fields = prof_all.get("opportunities", {}).get("fields", {})
+    opp = prof_all.get("opportunities", {})
+    opp_fields = set(opp.get("fields", {})) | set(opp.get("suggested", {}).values())    # read, or proposed on this page
+    for h, f in opp.get("suggested", {}).items():
+        if f in ("channel", "original_sourced_by"):
+            to_confirm.append(f"column '{h}' is proposed as {f}: is that right? Without it " +
+                              ("channels can't be compared" if f == "channel" else "credit changed after creation can't be "
+                               "checked unless you give a field history"))
     if "original_sourced_by" not in opp_fields and "history" not in files:
         to_confirm.append("no original_sourced_by column and no field history: credit changed after creation can't be checked")
     if "channel" not in opp_fields:
         to_confirm.append("no channel column on opportunities: channels can't be compared")
-    if "spend" in files and cfg["gross_margin"] is None:
+    rev_fields = set(prof_all.get("revenue", {}).get("fields", {}))
+    if "spend" in files and cfg["gross_margin"] is None and not rev_fields & {"cogs", "subscription_cogs"}:
         to_confirm.append("gross_margin is not set: payback will be 'not assessed' (ask for subscription gross margin)")
     if "spend" in files and cfg["spend_includes_sbc"] is None:
         to_confirm.append("does the spend include stock-based compensation? (spend_includes_sbc)")
@@ -1944,6 +2508,55 @@ def prep(args, cfg, labels):
 
 # ---------------------------------------------------------------- main
 
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "opportunities": "opportunities file",
+    "history": "source change history file",
+    "touches": "campaign touches file",
+    "spend": "spend file",
+    "revenue": "revenue file",
+    "customer-revenue": "customer revenue file",
+    "leads": "leads file",
+    "signups": "sign-ups file",
+}
+SETTING_WORDS = {"entry_model": "the entry model", "gross_margin": "gross margin"}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
+
 def main(argv=None):
     global LABELS, NAMES
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -1952,6 +2565,7 @@ def main(argv=None):
     ap.add_argument("--touches")
     ap.add_argument("--spend")
     ap.add_argument("--revenue")
+    ap.add_argument("--customer-revenue", help="account, month, revenue: for lifetime value")
     ap.add_argument("--leads")
     ap.add_argument("--signups")
     ap.add_argument("--as-of")
@@ -1974,6 +2588,7 @@ def main(argv=None):
         err = check_config(cfg) or rl.check(labels, FIELDS, STANDARD_NAMES)
         if err:
             raise InputError(f"config: {err}")
+        DATE_ORDER["set"] = cfg["date_order"]
         LABELS, NAMES = labels, rl.Names(labels.get("names"))
         if args.prep:
             res = prep(args, cfg, labels)

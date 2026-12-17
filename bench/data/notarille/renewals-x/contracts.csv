@@ -1,0 +1,8 @@
+account,contract_id,start,end_date,renewal_date,term_months,auto_renew,notice_days,notice_basis,annual_value,uplift_cap_pct,escalator_pct,renewal_quote,currency,owner,status,documents,renews_contract,product
+Waendlis Pty Ltd,FAM01-order,2024-08-01,2028-07-31,2028-08-01,48,yes,30,calendar,15360,8,,15360,EUR,Fia Treimbreix,Signed,OF-2024-0128,,Signature plan
+Naprour,FAM02-order1,2023-10-01,2026-09-30,2026-10-01,36,no,,,5760,,,,EUR,Mael Byndzei,Signed,OF-2023-0218,,Signature plan
+Naprour,FAM02-order2,2025-01-01,2026-12-31,2027-01-01,24,no,,,12000,,,,EUR,Nyla Prazand,Signed,OF-2025-0228,FAM02-order1,Signature plan
+Dornwell SA,FAM03-order-A,2024-03-01,2025-02-28,2025-03-01,12,no,,,6840,,,,EUR,Hollis Basfuth,Signed,OF-2024-0318,,Signature plan
+Preiltbase,FAM03-order,2025-03-01,2027-02-28,2027-03-01,24,yes,90,calendar,18240,4,,18970,EUR,Hollis Basfuth,Signed,OF-2024-0318,FAM03-order-A,Signature plan
+Thiasspeiss,FAM04-order1,2025-06-01,2027-05-31,2027-06-01,24,yes,90,calendar,9600,3,,9600,EUR,Esme Leingreim,Signed,OF-2025-0418,,Signature plan
+Thiasspeiss,FAM04-order2,2026-08-01,2028-07-31,2028-08-01,24,yes,90,calendar,6300,4,,6489,EUR,Perrin Jeiltnu,Signed,OF-2026-0428,,Analytics module

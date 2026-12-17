@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Repe plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zara Poulbraen",
+      "email": "zara.poulbraen@repe.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Siaci",
+      "email": "vale.siaci@tenderlox.example",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8f69ca0d5b7abd6aaffd26049b81b4509f34cbca41f799b91839b5c0ed06e712",
+    "document.html": "1c71f45712f53abe542e9d643915bc03f018aff0eb68ef0c9195ab815f09b652",
+    "document.pdf": "11495ceb40357205cba579eaf165914463cdb74645fa7c5a91c2816490dd67fa"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1da9f7df83dafc08fecf435c7327a67d8f224b6aa5387b540e7d0ed84c42d0a7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

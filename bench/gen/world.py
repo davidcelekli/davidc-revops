@@ -30,12 +30,15 @@ sys.path.insert(0, HERE)
 from common import (AS_OF, add_months, canon, company_name, day, display_first, fiscal_quarter, fiscal_quarter_bounds, iso,  # noqa
                     lognorm, month_key, month_start, person, pick_weighted, poisson, r2, round_amount, sha, slugify,
                     stream, syllable, ymd, LEGAL)
+import cohort3 as C3  # noqa: E402
 import events as EV  # noqa: E402
 import plants as PL  # noqa: E402
 
 GEN_VERSION = "bench-gen-1"
 FX_USD = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27, "CAD": 0.73, "AUD": 0.66, "JPY": 0.0067, "KRW": 0.00073,
-          "MXN": 0.055, "PLN": 0.25, "CHF": 1.13}
+          "MXN": 0.055, "PLN": 0.25, "CHF": 1.13, "SEK": 0.095, "NOK": 0.093, "DKK": 0.145, "SGD": 0.75,
+          "INR": 0.0119, "BRL": 0.18, "NZD": 0.6}
+ZERO_DECIMAL = ("JPY", "KRW")
 COUNTRY_CUR = {"US": "USD", "CA": "CAD", "GB": "GBP", "IE": "EUR", "DE": "EUR", "FR": "EUR", "NL": "EUR",
                "AT": "EUR", "IT": "EUR", "ES": "EUR", "PT": "EUR", "DK": "EUR", "CZ": "EUR", "JP": "JPY",
                "KR": "KRW", "TW": "USD", "MX": "MXN", "PL": "PLN", "CH": "CHF", "AU": "AUD", "IN": "USD"}
@@ -44,6 +47,12 @@ TZ = {"US": "America/Chicago", "CA": "America/Toronto", "GB": "Europe/London", "
       "IT": "Europe/Rome", "ES": "Europe/Madrid", "PT": "Europe/Lisbon", "DK": "Europe/Copenhagen",
       "CZ": "Europe/Prague", "JP": "Asia/Tokyo", "KR": "Asia/Seoul", "TW": "Asia/Taipei", "MX": "America/Mexico_City",
       "PL": "Europe/Warsaw", "CH": "Europe/Zurich", "AU": "Australia/Sydney", "IN": "Asia/Kolkata"}
+# Cohort 3 only: the first 50 worlds have accounts in some of these countries (DK and IN billed in EUR and USD, BR,
+# SE, NZ without a time zone), so their maps above stay as they are.
+COUNTRY_CUR_3 = {**COUNTRY_CUR, "DK": "DKK", "IN": "INR", "SE": "SEK", "NO": "NOK", "SG": "SGD", "BR": "BRL",
+                 "NZ": "NZD", "FI": "EUR", "BE": "EUR"}
+TZ_3 = {**TZ, "SE": "Europe/Stockholm", "NO": "Europe/Oslo", "SG": "Asia/Singapore", "BR": "America/Sao_Paulo",
+        "NZ": "Pacific/Auckland", "FI": "Europe/Helsinki", "BE": "Europe/Brussels"}
 LADDERS = {
     "default": ["Discovery", "Qualified", "Proposal", "Negotiation"],
     "enterprise": ["Discovery", "Qualified", "Solution", "Proposal", "Negotiation"],
@@ -53,9 +62,9 @@ HS_LABELS = {"Discovery": "Appointment Scheduled", "Trial": "Trial Started", "Qu
              "Solution": "Presentation Scheduled", "Proposal": "Decision Maker Bought-In",
              "Negotiation": "Contract Sent", "Closed Won": "Closed Won", "Closed Lost": "Closed Lost"}
 LOSS = ["Price", "No decision", "Competitor", "No budget", "Timing", "Missing feature", "Champion left"]
-PLG_ARCH = ("plg_usage", "plg_freemium", "marketplace")
+PLG_ARCH = ("plg_usage", "plg_freemium", "marketplace", "micro_ticket")
 ENT_ARCH = ("enterprise_saas", "legacy_hardware_service", "legacy_usage_contracts", "hardware_usage_subscription",
-            "mega_tech_sample")
+            "mega_tech_sample", "long_cycle_public", "capital_projects")
 TECH = ["warehouse-x", "crm-y", "erp-z", "billing-q", "bi-k", "ticketing-t", "payments-p", "hris-h"]
 COMPETITORS = ["Fernbrook", "Vantleigh", "Orrimoor", "Quessant", "Brightwold", "Tamberlyn"]
 
@@ -76,7 +85,14 @@ class Ctx:
         self.home = entry["home_currency"]
         self.fx = {c: r2(FX_USD[c] / FX_USD[self.home]) if FX_USD[c] / FX_USD[self.home] >= 0.01 else
                    round(FX_USD[c] / FX_USD[self.home], 6) for c in entry["currencies"]}
+        self.cohort3 = entry.get("cohort") == 3
+        if self.cohort3:   # six significant digits: two decimals would move INR and the crowns by up to 16%
+            self.fx = {c: float(f"{FX_USD[c] / FX_USD[self.home]:.6g}") for c in entry["currencies"]}
         self.fx[self.home] = 1.0
+        self.country_cur = COUNTRY_CUR_3 if self.cohort3 else COUNTRY_CUR
+        self.tz = TZ_3 if self.cohort3 else TZ
+        # how many home-currency units make up one dollar-like unit (archetypes.json acv_unit_scale)
+        self.unit_scale = arch.get("acv_unit_scale", {}).get(self.home, 1) if self.cohort3 else 1
         self.n_target = entry["target_opportunities"]
         # cp1252 exports need text outside ASCII: those companies' people keep their names' accents
         self.accented = "cp1252" in entry["messy_kinds"]
@@ -95,7 +111,11 @@ class Ctx:
         return r2(amount * self.fx.get(cur, 1.0))
 
     def from_home(self, amount, cur):
-        return r2(amount / self.fx.get(cur, 1.0))
+        return self.cents(amount / self.fx.get(cur, 1.0), cur)
+
+    def cents(self, amount, cur):
+        """Rounded to the currency's minor unit (cohort 3 writes no fractions of a yen or won)."""
+        return float(round(amount)) if self.cohort3 and cur in ZERO_DECIMAL else r2(amount)
 
 
 # ---------------------------------------------------------------- org
@@ -112,6 +132,8 @@ def build_org(c):
     for i, name in enumerate(e["departments"]):
         depts.append({"id": f"D{i + 1:02d}", "name": name, "parent_id": None if i == 0 else "D01", "head_id": None,
                       "function": fn.get(name, "other")})
+    if c.cohort3:
+        depts = C3.departments(e)
     by_fn = {}
     for d in depts:
         by_fn.setdefault(d["function"], d["id"])
@@ -137,7 +159,7 @@ def build_org(c):
     early = c.start - 400
     ceo = mk("CEO", "exec", "D01", None, early - 200, location=e["customer_profile"]["countries"][0])
     depts[0]["head_id"] = ceo["id"]
-    cro = mk(e["org_chart"]["layers"][0].split("-> ")[1], "cro", sales_d, ceo["id"], early - 100)
+    cro = mk(e["org_chart"].get("sales_head") or e["org_chart"]["layers"][0].split("-> ")[1], "cro", sales_d, ceo["id"], early - 100)
     for d in depts:
         if d["id"] == sales_d:
             d["head_id"] = cro["id"]
@@ -147,6 +169,8 @@ def build_org(c):
     n_reps = max(2, min(e["org_chart"]["quota_reps"] or 2, round(c.n_target / 32)))
     if e["slug"] in PL.TWO_REP_COMPANIES:
         n_reps = 2
+    elif c.cohort3 and e["org_chart"]["quota_reps"] <= 2:
+        n_reps = e["org_chart"]["quota_reps"]
     n_mgr = 0 if n_reps <= 4 else max(1, min(e["org_chart"]["sales_managers"] or 1, n_reps // 6))
     mgrs = [mk("Sales Manager", "sales_manager", sales_d, cro["id"], early, segment=segs[i % len(segs)])
             for i in range(n_mgr)]
@@ -171,8 +195,9 @@ def build_org(c):
             hire = leave + rng.randint(20, 60)
             reps.append(mk("Account Executive", "ae", sales_d, r["manager_id"], hire, segment=r["segment"],
                            quota_annual=r["quota_annual"], ote=r["ote"], ramp_end_date=iso(hire + 189)))
-    # every team has lost at least one rep by as-of (orphan and reassignment cases need one)
-    if not any(r["departure_date"] for r in reps):
+    # every team has lost at least one rep by as-of (orphan and reassignment cases need one), except a company
+    # whose only rep is its first
+    if not (c.cohort3 and n_reps == 1 and first_ae) and not any(r["departure_date"] for r in reps):
         elig = [r for r in reps if c.asof - day(r["hire_date"]) > 420]
         if elig:
             r = elig[0]
@@ -225,6 +250,8 @@ def build_org(c):
                       else r["id"], "created_date": r["hire_date"], "event_id": None})
         r["territory_id"] = tid
     c.w["territories"] = terrs
+    if c.cohort3:
+        C3.shape_org(c)
 
 
 def active_reps(c, dn, segment=None):
@@ -242,6 +269,8 @@ def build_catalogue(c):
     acv_lo, acv_hi = e["customer_profile"]["acv_range"]
     mid = math.sqrt(acv_lo * acv_hi)
     plat = round_amount(max(500, mid * 0.35))
+    if c.cohort3 and mid * 0.35 < 1000 * c.unit_scale:
+        plat = float(round(mid * 0.35 / (10 * c.unit_scale)) * 10 * c.unit_scale)
     seat = float(max(5, round(mid * 0.004 / 5) * 5))
     prods = [
         ("PLAT-CORE", "Core platform", "platform", plat, "year", "recurring"),
@@ -281,6 +310,10 @@ def build_catalogue(c):
     c.core_sku = c.w["products"][0]["sku"]
     c.unit_sku = c.w["products"][1]["sku"] if model == "hardware_service" else (
         "SEAT" if any(p["sku"] == "SEAT" for p in c.w["products"]) else c.w["products"][1]["sku"])
+    c.fee_sku, c.legacy_sku, c.usage_metric = "ONBOARD", "LEGACY-ADD", "usage units (thousand)"
+    if c.cohort3:
+        unit_price = round_amount(max(500, mid * 0.02)) if model == "hardware_service" else seat
+        C3.catalogue(c, plat, unit_price, [ev["params"]["sku"] for ev in e["events"] if ev["params"].get("sku")])
     c.w["price_changes"] = []
     c.w["price_rules"] = [
         {"name": "Rep discount limit", "kind": "discount_limit", "skus": [], "families": [], "priority": 0,
@@ -294,6 +327,9 @@ def build_catalogue(c):
         {"name": "Yearly uplift", "kind": "year_uplift", "skus": [], "families": [], "priority": 0, "active": True,
          "starts_on": None, "ends_on": None, "config": {"percent": "5"}},
     ]
+    if c.cohort3:
+        families = {p["family"] for p in c.w["products"]}
+        c.w["price_rules"] = [r for r in c.w["price_rules"] if set(r["families"]) <= families] + C3.extra_rules(c)
     c.w["discount_policy"] = {"tiers": [{"max_discount": 10, "approver": "none"},
                                         {"max_discount": 20, "approver": "Manager"},
                                         {"max_discount": 30, "approver": "VP Sales"},
@@ -346,8 +382,9 @@ def new_account(c, rng, dn, segment=None, source="organic"):
     a = {"id": aid, "name": f"{name} {rng.choice(LEGAL)}" if rng.random() < 0.5 else name, "domain": dom,
          "website": f"https://www.{dom}/", "parent_id": None, "duplicate_of": None, "type": "prospect",
          "segment": segment, "size_band": segment, "industry": industry, "sub_industry": None, "naics": None,
-         "employees": employees, "annual_revenue": float(round_amount(employees * rng.uniform(80000, 260000))),
-         "country": country, "state": None, "postal_code": None, "metro": None, "time_zone": TZ.get(country),
+         "employees": employees, "annual_revenue": float(round_amount(
+             employees * rng.uniform(80000, 260000) * c.unit_scale)),
+         "country": country, "state": None, "postal_code": None, "metro": None, "time_zone": c.tz.get(country),
          "funding_stage": rng.choice(["Seed", "Series A", "Series B", "Series C", "Private", "Public"]),
          "company_type": "public" if employees > 5000 and rng.random() < 0.5 else "private",
          "use_case": rng.choice(["reporting", "automation", "compliance", "operations", "analytics"]),
@@ -428,6 +465,8 @@ def season(c, dn):
     if c.arch_name == "seasonal_edu":
         m = int(iso(dn)[5:7])
         return 1.6 if m in (3, 4, 5, 6) else (0.6 if m in (11, 12, 1) else 1.0)
+    if c.g.get("season_months"):   # weight per calendar month, January first (archetypes.json)
+        return c.g["season_months"][int(iso(dn)[5:7]) - 1]
     return {1: 0.85, 2: 0.95, 3: 1.0, 4: 1.2}[q]
 
 
@@ -539,7 +578,7 @@ def plan_deal(c, rng, a, dn, kind, base_amount_home=None, term_months=12, k_old=
                                                                      c.amend_total(k_old["id"]), k_old["currency"])
     if base_amount_home is None:
         base_amount_home = c.acv_home(seg, rng) * (0.4 if kind == "expansion" else 1.0) * EV.size_multiplier(c, dn)
-    cur = COUNTRY_CUR.get(a["country"], c.home)
+    cur = c.country_cur.get(a["country"], c.home)
     if cur not in c.fx:
         cur = c.home
     # stage path
@@ -717,11 +756,13 @@ def make_terms(c, rng, o, amount_home, price_day):
     else:
         qty = max(5, int(round(max(0.0, gross - core_lp) / unit_lp)))
         lines = [(core, 1, core_lp), (unit, qty, unit_lp)]
+    if c.cohort3:
+        lines = C3.deal_lines(c, o, gross, price_day)
     items = []
     for sku, q, lp in lines:
         lp_cur = c.from_home(lp, o["currency"])
         items.append({"sku": sku, "quantity": float(q), "list_price": float(lp_cur),
-                      "net_price": r2(lp_cur * (1 - disc / 100.0)), "discount_pct": disc, "charge_type": "recurring"})
+                      "net_price": c.cents(lp_cur * (1 - disc / 100.0), o["currency"]), "discount_pct": disc, "charge_type": "recurring"})
     role = required_role(c, disc)
     approval_id = None
     close = day(o["created_date"])
@@ -839,7 +880,7 @@ def installed_base(c, rng, renew_queue):
         a = new_account(c, rng, c.start - rng.randint(200, 1100))
         if not EV.makes_contract(c, None, c.start - 1):
             continue
-        cur = COUNTRY_CUR.get(a["country"], c.home)
+        cur = c.country_cur.get(a["country"], c.home)
         cur = cur if cur in c.fx else c.home
         term = c.term_months(rng, None)
         start = add_months(month_start(c.start - rng.randint(1, 360)), 0)
@@ -1152,7 +1193,7 @@ def invoice_contract(c, rng, k):
         f = (1 + uplift / 100.0) ** year_k
         annual = (k["annual_value"] + sum(am["annual_change"] for am in c.amends.get(k["id"], [])
                                           if day(am["effective_date"]) <= t)) * f
-        amount = r2(annual * months_between(t, pe) / 12.0)
+        amount = c.cents(annual * months_between(t, pe) / 12.0, k["currency"])
         late = 0 if rng.random() < 0.85 else rng.randint(5, 60)
         status = "paid" if t + 45 < c.asof else rng.choice(["paid", "open"])
         c.w["invoices"].append({"id": c.nid("INV", 7), "contract_id": k["id"],
@@ -1170,9 +1211,9 @@ def invoice_contract(c, rng, k):
                                         "opportunity_id": k["opportunity_id"],
                                         "invoice_date": iso(min(max(bs, eff), c.asof)),
                                         "period_start": iso(bs), "period_end": iso(pe),
-                                        "amount": r2(am["annual_change"] * f * (
+                                        "amount": c.cents(am["annual_change"] * f * (
                                             contract_months(bs, pe) / 12.0 if contract_months(bs, pe)
-                                            else (pe - bs + 1) / 365.0)),
+                                            else (pe - bs + 1) / 365.0), k["currency"]),
                                         "currency": k["currency"], "status": "paid" if bs + 45 < c.asof
                                         else "open", "type": "invoice", "charge_type": "recurring",
                                         "credits_invoice_id": None, "days_late": 0})
@@ -1273,7 +1314,7 @@ def build_usage(c):
                 committed = r2(k["annual_value"] / 12.0 / 2.0)
                 q = r2(committed * rng.uniform(0.7, 1.05))
                 rows.append({"account_id": k["account_id"], "contract_id": k["id"], "month": month_key(m),
-                             "metric": "usage units (thousand)", "quantity": q, "committed": committed,
+                             "metric": c.usage_metric, "quantity": q, "committed": committed,
                              "overage_amount": 0.0})
     c.w["usage"] = rows
 
@@ -1561,6 +1602,9 @@ def build_world(entry, arch, master_seed, roster):
     c.w["company"] = company_block(c, roster)
     simulate(c)
     EV.apply_mid(c)
+    if c.cohort3:
+        C3.concentrate(c)
+        C3.habits_before_plants(c)
     plan = load_plan(entry["slug"])
     PL.apply_plants(c, plan, "early")
     build_invoices(c)
@@ -1586,6 +1630,8 @@ def build_world(entry, arch, master_seed, roster):
     build_targets_and_calls(c)
     derive_activity_dates(c)
     PL.apply_plants(c, plan, "late")
+    if c.cohort3:
+        C3.habits_after_plants(c)
     derive_activity_dates(c)
     replay_snapshots(c)
     sort_world(w)
@@ -1628,6 +1674,7 @@ MESSY_SKILLS = {"bom": ["pipeline-forecast", "data-audit", "deal-journeys"], "cp
 
 def _company_fields(c, roster, messy):
     e = c.e
+    more = {k: e[k] for k in C3.COMPANY_FIELDS} if c.cohort3 else {}
     return {
         "slug": e["slug"], "name": e["name"], "domain": e["domain"], "industry": e["industry"],
         "archetype": e["archetype"], "model": e["model"], "motion": e["motion"], "era": e["era"],
@@ -1639,7 +1686,7 @@ def _company_fields(c, roster, messy):
         "free_mail_domains": roster["designated_free_mail_domains"], "seed": c.seed,
         "backstory": e["backstory"], "customer_profile": e["customer_profile"],
         "crm": {"stage_labels": c.labels, "column_style": e["crm_style"], "own_email_domains": [e["domain"]]},
-        "messy": messy}
+        "messy": messy, **more}
 
 
 def load_plan(slug):

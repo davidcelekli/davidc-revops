@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Neixstack",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Pomtheiv",
+      "email": "ulla.pomtheiv@neixstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rafe Sheissgou",
+      "email": "rafe.sheissgou@hotelvyn.example",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "974c4ce39ed1c2e180c96e01fd6aff6e82e23193af1f5bff15cc571f0bf419eb",
+    "document.html": "2ba29ebdd988597cee7fad359846d299108539aea3a224e32a9f5938f971780e",
+    "document.pdf": "6bee3e35a89f12d1d8f5becf4ad87449f409acb8f26a16939d7f6384d9115c3d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1d7f86b6ce85fbc3c6c3aeb3a25035846f9ad3747f65f25883f2f4df0c02ee03",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

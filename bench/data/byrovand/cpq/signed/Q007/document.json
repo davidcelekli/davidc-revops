@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lessworks LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Celtbri",
+      "email": "sian.celtbri@lessworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tamsin Jeques",
+      "email": "tamsin.jeques@byrovand.example",
+      "title": "Key Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a5cb7fa748a27afab87641f8b9b1f70f7b63a09992365b9b91556d61de32108c",
+    "document.html": "6e319b342bb8e6b19524399bb8ad36f385ae46b38d673e2b329987169f3397a9",
+    "document.pdf": "c7e8316a7fe7a3def674cd2575fab3f30821025479195b2d08852bcab9c6a064"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4585dc04a02762ec86eb4ad62ea3853d51f937a6528ca23f6edd3d51e8c281d7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

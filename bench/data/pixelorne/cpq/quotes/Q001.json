@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "50 Example Road",
+    "billing_contact": "Edda Jialtleir",
+    "billing_email": "ap@shiaxstack.example",
+    "company_number": "CN-80033",
+    "name": "Shiaxstack",
+    "phone": "555-0170",
+    "po_number": "PO-1558",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-405375"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "PXL-STUDI-PLAN"
+    },
+    {
+      "quantity": "59",
+      "sku": "PXL-EDITO-SEAT"
+    }
+  ],
+  "name": "Order form: Shiaxstack",
+  "signatories": [
+    {
+      "email": "edda.jialtleir@shiaxstack.example",
+      "name": "Edda Jialtleir",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.nehex@pixelorne.example",
+      "name": "Amos Nehex",
+      "role": "provider",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Shiaxstack only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PIXE-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Pixelorne Inc.",
+    "seller_name": "Pixelorne",
+    "use_case": "Automation for Shiaxstack"
+  }
+}

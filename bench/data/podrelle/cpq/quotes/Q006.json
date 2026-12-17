@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "22 Example Road",
+    "billing_contact": "Yves Stethnyrk",
+    "billing_email": "ap@naeridge.example",
+    "company_number": "CN-27966",
+    "name": "Naeridge GmbH",
+    "phone": "555-0110",
+    "po_number": "PO-6505",
+    "registered_address": "43 Example Road",
+    "tax_id": "EX-TAX-376603"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PDR-PLANN-SUBSC"
+    },
+    {
+      "quantity": "38",
+      "sku": "PDR-MANAG-SHOW"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Naeridge GmbH",
+  "signatories": [
+    {
+      "email": "yves.stethnyrk@naeridge.example",
+      "name": "Yves Stethnyrk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "edda.culbris@podrelle.example",
+      "name": "Edda Culbris",
+      "role": "provider",
+      "title": "Brand Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Naeridge GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PODR-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Podrelle Inc.",
+    "seller_name": "Podrelle",
+    "use_case": "Compliance for Naeridge GmbH"
+  }
+}

@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Dreirnpian Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 36,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Dreirnpian Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40691",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Yara Cykosk",
+  "billing_email": "ap@dreirnpian.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Semvektra",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SEMV-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Dreirnpian Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Semvektra",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yara Cykosk",
+   "email": "yara.cykosk@dreirnpian.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Shovcia",
+   "email": "bram.shovcia@semvektra.example",
+   "title": "Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "24565",
+     "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+     "quantity": "14",
+     "sku": "SMV-DEDIC-ENDPO"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "SMV-RELEV-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "24565",
+     "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+     "quantity": "28",
+     "sku": "SMV-DEDIC-ENDPO"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "SMV-RELEV-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "24565",
+     "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+     "quantity": "42",
+     "sku": "SMV-DEDIC-ENDPO"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "SMV-RELEV-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

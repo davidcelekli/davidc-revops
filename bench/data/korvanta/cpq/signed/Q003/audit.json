@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KORV-Q003",
+      "quote_sha256": "d68ce7441721b3ae3bbb14fa755503086a5029061767b18769ceb8833706ca4a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Bethkou",
+          "email": "dov.bethkou@fysksteir.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Druvnesk",
+          "email": "nyla.druvnesk@korvanta.example"
+        }
+      ],
+      "document_sha256": "8cb17adacae36499650d7e15ec754cb52bef963cf8e5a2df61718b6e283fa836",
+      "manifest_sha256": "a0cd35b2887258e4a3b13d3915e23eb3d4878500d960faf2e5aa7d11ab4e9393",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f45ed2a2f682b7ccde12abfa4c32a4c11eca1a2dc85db2a34618de13136270de"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Bethkou",
+      "email": "dov.bethkou@fysksteir.example",
+      "signature_text": "Dov Bethkou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8cb17adacae36499650d7e15ec754cb52bef963cf8e5a2df61718b6e283fa836",
+      "manifest_sha256": "a0cd35b2887258e4a3b13d3915e23eb3d4878500d960faf2e5aa7d11ab4e9393",
+      "prev_hash": "f45ed2a2f682b7ccde12abfa4c32a4c11eca1a2dc85db2a34618de13136270de",
+      "hash": "322dd402aa0bfc692b945cfba476422fc9b0ed04f167ffdc431978e658f7b70e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Druvnesk",
+      "email": "nyla.druvnesk@korvanta.example",
+      "signature_text": "Nyla Druvnesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8cb17adacae36499650d7e15ec754cb52bef963cf8e5a2df61718b6e283fa836",
+      "manifest_sha256": "a0cd35b2887258e4a3b13d3915e23eb3d4878500d960faf2e5aa7d11ab4e9393",
+      "prev_hash": "322dd402aa0bfc692b945cfba476422fc9b0ed04f167ffdc431978e658f7b70e",
+      "hash": "fb3d732ca9315953eebd572cb4ed0b5122de298b403ac91e25f4b86505ab5d48"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8cb17adacae36499650d7e15ec754cb52bef963cf8e5a2df61718b6e283fa836",
+      "manifest_sha256": "a0cd35b2887258e4a3b13d3915e23eb3d4878500d960faf2e5aa7d11ab4e9393",
+      "prev_hash": "fb3d732ca9315953eebd572cb4ed0b5122de298b403ac91e25f4b86505ab5d48",
+      "hash": "329d11488fddeb8441ddbac1859926018ab6f75be2fecce30be3709032b18fae"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e5f39fb634f77bb4e65781849b0ef2086e7d5acc14b93c5b44cb2aad6eece196",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8cb17adacae36499650d7e15ec754cb52bef963cf8e5a2df61718b6e283fa836",
+      "manifest_sha256": "a0cd35b2887258e4a3b13d3915e23eb3d4878500d960faf2e5aa7d11ab4e9393",
+      "prev_hash": "329d11488fddeb8441ddbac1859926018ab6f75be2fecce30be3709032b18fae",
+      "hash": "023e6eaeb35be808be1c702eac7f513ef16c2a5321f992a96aa1277f46515631"
+    }
+  ]
+}

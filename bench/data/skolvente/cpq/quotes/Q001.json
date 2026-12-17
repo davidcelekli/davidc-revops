@@ -1,0 +1,59 @@
+{
+  "currency": "NOK",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Teo Trouceix",
+    "billing_email": "ap@seskloft.example",
+    "company_number": "CN-92431",
+    "name": "Seskloft",
+    "phone": "555-0164",
+    "po_number": "PO-5035",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-759318"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "SKL-SCHOO-EDITI"
+    },
+    {
+      "quantity": "10",
+      "sku": "SKL-PUPIL-LICEN"
+    }
+  ],
+  "name": "Order form: Seskloft",
+  "signatories": [
+    {
+      "email": "teo.trouceix@seskloft.example",
+      "name": "Teo Trouceix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.shevfaend@skolvente.example",
+      "name": "Liv Shevfaend",
+      "role": "provider",
+      "title": "Municipal Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NO",
+    "entities_covered": "Seskloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SKOL-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NO",
+    "seller_legal_name": "Skolvente Inc.",
+    "seller_name": "Skolvente",
+    "use_case": "Analytics for Seskloft"
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "account": "Thaetu",
+  "account_id": "A00123",
+  "arr": [
+    {
+      "arr": 734400,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 1029600,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 1440000,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 1879200,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 410400,
+      "date": "2027-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-05-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-06-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM06/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-069",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Una Droupraern",
+        "Faro Quiaskthy"
+      ],
+      "specials": [
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-06-29"
+    },
+    {
+      "annuals": [
+        734400,
+        1029600,
+        1468800
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM06/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2025-0629",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 734400,
+          "end": "2026-01-31",
+          "fee": 367200,
+          "label": "Period 1",
+          "months": 6,
+          "price": 1440,
+          "qty": 510,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 1029600,
+          "end": "2026-07-31",
+          "fee": 514800,
+          "label": "Period 2",
+          "months": 6,
+          "price": 1440,
+          "qty": 715,
+          "start": "2026-02-01"
+        },
+        {
+          "annual": 1468800,
+          "end": "2027-07-31",
+          "fee": 1468800,
+          "label": "Period 3",
+          "months": 12,
+          "price": 1440,
+          "qty": 1020,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Network access plan",
+      "quote_total": 2350800,
+      "recurring": 2350800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Pia Nythgim",
+        "Edda Weirkbund"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 440650
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-03-15"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 36750,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 2350800,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 734400,
+        "kind": "commitment",
+        "overage": 1.75,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        410400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-04-14",
+      "discount": 5,
+      "distractors": [],
+      "end": "2028-04-30",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM06/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 90,
+      "number": "OF-2026-0639",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 410400,
+          "end": "2028-04-30",
+          "fee": 820800,
+          "label": "Period 1",
+          "months": 24,
+          "price": 9120,
+          "qty": 45,
+          "start": "2026-05-01"
+        }
+      ],
+      "product": "Retired second-generation plan",
+      "quote_total": 886464,
+      "recurring": 820800,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Nell Jouthmiav",
+        "Dorin Deindkeind"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 246250
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2026-05-01",
+      "start_event": null,
+      "tcv": 820800,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 410400,
+        "kind": "drawdown",
+        "overage": 2.6,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-04-30",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2028-02-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2026-05-01",
+      "term": 24
+    }
+  },
+  "id": "FAM06",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2350800,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2027-07-31",
+        "start": "2025-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 410400,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2027-04-30",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 410400,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2028-04-30",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 6,
+  "other": "Rahub Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 8",
+    "Billing and Payment": "Section 16",
+    "Business Continuity": "Section 4",
+    "Counterparts": "Section 6",
+    "Data Protection": "Section 4",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 18",
+    "Events Beyond Control": "Section 7",
+    "Fees": "Section 14",
+    "Governing Law": "Section 8",
+    "Indemnification": "Section 9",
+    "Invalidity of Provisions": "Section 9",
+    "Liability": "Section 6",
+    "Non-Disclosure": "Section 5",
+    "Order of Precedence": "Section 11",
+    "Prevention of Bribery": "Section 3",
+    "Service of Notices": "Section 10",
+    "Special Terms": "Section 2",
+    "Sub-Contracting": "Section 12",
+    "Survival": "Section 10",
+    "Term and Renewal": "Section 15",
+    "Usage": "Section 17",
+    "Warranties": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 734400,
+      "doc": "order1",
+      "end": "2026-01-31",
+      "line": "Network access plan",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 1029600,
+      "doc": "order1",
+      "end": "2026-07-31",
+      "line": "Network access plan",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 1468800,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Network access plan",
+      "start": "2026-08-01"
+    },
+    {
+      "annual": 410400,
+      "doc": "order2",
+      "end": "2028-04-30",
+      "line": "Retired second-generation plan",
+      "start": "2026-05-01"
+    }
+  ],
+  "story": "concurrent"
+}

@@ -91,7 +91,7 @@ for (const fixture of FIXTURES as Fixture[]) {
         assert.equal(doc.suspicious.length, t.suspicious_lines);
         assert.ok(built.fields.ignored_on_instruction_like_lines > 0);
         for (const f of built.fields.fields) assert.ok(!(f.conflicts ?? []).some((c) => /Net 90|^0$/.test(String(c.value))), `${f.name} took a value from the injected line`);
-        assert.match(renderReport(doc, built.tree, built.chunks, built.fields), /Lines that read like instructions to an AI/);
+        assert.match(renderReport(doc, built.tree, built.fields), /Lines that read like instructions to an AI/);
       });
     }
     if (t.reading_order !== undefined) {

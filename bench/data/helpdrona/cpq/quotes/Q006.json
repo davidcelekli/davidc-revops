@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "7 Example Road",
+    "billing_contact": "Yara Tynthyv",
+    "billing_email": "ap@gaeloft.example",
+    "company_number": "CN-71918",
+    "name": "Gaeloft Inc",
+    "phone": "555-0113",
+    "po_number": "PO-8230",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-474072"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+      "quantity": "51",
+      "sku": "HLP-CONNE-INBOX"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Gaeloft Inc",
+  "signatories": [
+    {
+      "email": "yara.tynthyv@gaeloft.example",
+      "name": "Yara Tynthyv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.zaemei@helpdrona.example",
+      "name": "Gil Zaemei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Gaeloft Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HELP-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Helpdrona Inc.",
+    "seller_name": "Helpdrona",
+    "use_case": "Automation for Gaeloft Inc"
+  }
+}

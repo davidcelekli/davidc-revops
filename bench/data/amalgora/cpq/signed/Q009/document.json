@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Riaford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Perrin Cusshoss",
+      "email": "perrin.cusshoss@riaford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Premsei",
+      "email": "ivo.premsei@amalgora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "37dc29242a3cc8af4e1e0a8c0d7ae09ffccaec4d9ce3a59e4969ff84dda110e6",
+    "document.html": "b38765169676a42faca15e4ed520f75e26cf3d6ef431f15958c26e407983a966",
+    "document.pdf": "7d6953dd22f8e1830661b3023c56ec9a1867de0df50a6856ba45b6c11836abcc"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1cb1052a6dd4cf1db7619bb3d98a1415b839c4a77ab5f5c8997a08cb583f1065",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

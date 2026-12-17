@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-call-on-stale-data"
+   ]
+  },
+  "CPQ-Q09": {
+   "answer": "We don't know. Billing finds them one by one and changes the invoice by hand.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quote-order-mismatch"
+   ]
+  },
+  "CWH-Q02": {
+   "answer": "The desk checks every one. Last quarter it found two differences and fixed both before the invoice.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q10": {
+   "answer": "An email with the customer's name. What was promised stays with the rep.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "DMO-Q03": {
+   "answer": "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "HND-Q09": {
+   "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sla-breaches-not-tracked"
+   ]
+  },
+  "LLC-Q03": {
+   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q13": {
+   "answer": "It sits with no owner. We found ninety of them last month.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unassigned-leads"
+   ]
+  },
+  "LLC-Q18": {
+   "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q07": {
+   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q07": {
+   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q03": {
+   "answer": "Both the rep and the CSM think they do, and nobody wrote it down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-expansion-ownership"
+   ]
+  },
+  "SAL-Q04": {
+   "answer": "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q02": {
+   "answer": "If they turned up, it counts. AEs say half of them were a waste of time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sdr-handoff-without-criteria"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "Straight in production on a Friday. We found out on Monday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untested-automation-changes"
+   ]
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

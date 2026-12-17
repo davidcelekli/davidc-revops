@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "price_escalator",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 6% on top of whatever you paid in the year before.",
+      "value": 6
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 3,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": false
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Billing frequency: quarterly, in advance.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Service period 1 June 2025 through 31 May 2027 (24 months).",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer: Pamark BV",
+      "value": "Pamark BV"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Total Contract Value: GBP 30,720.00",
+      "value": "30720.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 6% on top of whatever you paid in the year before.",
+      "value": 7
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Service period 1 June 2025 through 31 May 2027 (24 months).",
+      "value": 24
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 13% on top of whatever you paid in the year before.",
+      "value": 6
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    }
+  ]
+}

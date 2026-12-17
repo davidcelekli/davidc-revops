@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Komark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Trevseim",
+      "email": "yara.trevseim@komark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bryn Wialtby",
+      "email": "bryn.wialtby@mopsworth.example",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "b282c4f342fd52cdc3efdecd62c13f67738af292af10a37d22f98c96180d63e5",
+    "document.html": "b7ee4e17a0b661f855d2a34ac2feb4ac3fa4710959ce4018a70ffd917181cef7",
+    "document.pdf": "8446822ad34d9e7a40803d40fef4b5e19b66cfd1347fa9b65ec870b4af6f8813"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "adb15923b79f917d176b12715833f132eb02a910510f91a8437c39de20725b3a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

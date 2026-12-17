@@ -1,0 +1,10 @@
+account,contract_id,start,end_date,renewal_date,term_months,auto_renew,notice_days,notice_basis,annual_value,uplift_cap_pct,escalator_pct,renewal_quote,currency,owner,status,documents,renews_contract,product
+Troufield,FAM01-order,2024-01-01,2026-12-31,2027-01-01,36,no,,,4032000,9,,4475520,USD,Juno Rivou,Signed,OF-2024-0122,,Plant service agreement
+Biapev,FAM02-order1,2022-12-01,2025-11-30,2025-12-01,36,yes,60,calendar,399600000,4,,,JPY,Hollis Stirnshys,Signed,OF-2022-0212,,Plant service agreement
+Biapev,FAM02-order2,2024-03-01,2027-02-28,2027-03-01,36,yes,90,calendar,1008000000,,7,1008000000,JPY,Zev Pouquyrk,Signed,OF-2024-0222,FAM02-order1,Plant service agreement
+Gexmere,FAM03-order1,2026-05-01,,,,evergreen,,,399840000,,,,KRW,Kit Meinjork,Signed,OF-2026-0312,,Plant service agreement
+Nanmere SA,FAM04-order-A,2024-11-01,2025-10-31,2025-11-01,12,no,,,410400000,,,,KRW,Elin Priajiask,Signed,OF-2024-0412,,Plant service agreement
+Kyxford Oy,FAM04-order,2025-11-01,2027-10-31,2027-11-01,24,no,,,1036800000,,,,KRW,Elin Priajiask,Signed,OF-2024-0412,FAM04-order-A,Plant service agreement
+Vithloft,FAM05-order1,2024-02-01,2026-01-31,2026-02-01,24,yes,3 months,calendar,403200000,,,,KRW,Ugo Gathdresk,Signed,OF-2024-0512,,Plant service agreement
+Vithloft,FAM05-renewal,2026-02-01,2027-01-31,2027-02-01,12,yes,60,calendar,427392000,,,,KRW,Calla Neltwo,Signed,OF-2026-0522,FAM05-order1,Plant service agreement
+Stawell LLC,FAM06-order1,2025-04-01,2027-03-31,2027-04-01,24,no,,,408000000,,7,436560000,KRW,Gil Vendpre,Signed,OF-2025-0612,,Plant service agreement

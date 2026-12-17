@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thipoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Viadirk",
+      "email": "xan.viadirk@thipoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Una Vaexgraes",
+      "email": "una.vaexgraes@tavolzi.example",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "files": {
+    "document.md": "31592edb3a23b7fe329c967525392f60251b73ac1a6a3e7dc31859b1d32b4782",
+    "document.html": "7d2b9b8444e6b2c7a395131075b6f6b840879d613f81e7e5ebc1c2159f48bf36",
+    "document.pdf": "b3a3236ed910d8a89a44082993ba6518416c3dbb6fe6581428be09267cb00d2d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "a45b62c1d09aa3da06b2d39d4e7f88393e2d6c2adb62957f16dbfcf2b5979a64",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

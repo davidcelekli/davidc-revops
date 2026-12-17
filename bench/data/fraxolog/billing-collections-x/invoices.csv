@@ -1,0 +1,38 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Laexworks,FAM01-order-P1,2024-06-01,2024-09-29,2024-06-01,2025-05-31,136080,PLN,invoice,recurring,paid,2024-09-29,Cass Wexshund
+B-FAM01-order-P2-001,Laexworks,FAM01-order-P2,2025-06-01,2025-09-29,2025-06-01,2026-05-31,136080,PLN,invoice,recurring,paid,2025-09-29,Cass Wexshund
+B-FAM01-order-P3-001,Laexworks,FAM01-order-P3,2026-06-01,2026-09-29,2026-06-01,2027-05-31,342720,PLN,invoice,recurring,paid,2026-09-29,Cass Wexshund
+B-FAM02-order1-P1-001,Jolstack plc,FAM02-order1-P1,2025-02-01,2025-03-03,2025-02-01,2025-04-30,3600,EUR,invoice,recurring,paid,2025-03-03,Cass Wexshund
+B-FAM02-order1-P1-002,Jolstack plc,FAM02-order1-P1,2025-05-01,2025-05-31,2025-05-01,2025-07-31,3600,EUR,invoice,recurring,paid,2025-05-31,Cass Wexshund
+B-FAM02-order1-P1-003,Jolstack plc,FAM02-order1-P1,2025-08-01,2025-08-31,2025-08-01,2025-10-31,3600,EUR,invoice,recurring,paid,2025-08-31,Cass Wexshund
+B-FAM02-order1-P1-004,Jolstack plc,FAM02-order1-P1,2025-11-01,2025-12-01,2025-11-01,2026-01-31,3600,EUR,invoice,recurring,paid,2025-12-01,Cass Wexshund
+B-FAM02-order1-P1-005,Jolstack plc,FAM02-order1-P1,2026-02-01,2026-03-03,2026-02-01,2026-04-30,3600,EUR,invoice,recurring,paid,2026-03-03,Cass Wexshund
+B-FAM02-order2-P1-001,Jolstack plc,FAM02-order2-P1,2025-11-01,2025-12-16,2025-11-01,2026-04-30,9600,EUR,invoice,recurring,paid,2025-12-16,Cass Wexshund
+B-FAM02-order2-P2-001,Jolstack plc,FAM02-order2-P2,2026-05-01,2026-06-15,2026-05-01,2026-10-31,14400,EUR,invoice,recurring,paid,2026-06-15,Cass Wexshund
+B-FAM02-order2-P3-001,Jolstack plc,FAM02-order2-P3,2026-11-01,2026-12-16,2026-11-01,2027-10-31,28800,EUR,invoice,recurring,open,,Cass Wexshund
+B-FAM03-order-P1-001,Stamridge Pty Ltd,FAM03-order-P1,2024-02-01,2024-03-17,2024-02-01,2024-04-30,3240,EUR,invoice,recurring,paid,2024-03-17,Cass Wexshund
+B-FAM03-order-P1-002,Stamridge Pty Ltd,FAM03-order-P1,2024-05-01,2024-06-15,2024-05-01,2024-07-31,3240,EUR,invoice,recurring,paid,2024-06-15,Cass Wexshund
+B-FAM03-order-P1-003,Stamridge Pty Ltd,FAM03-order-P1,2024-08-01,2024-09-15,2024-08-01,2024-10-31,3240,EUR,invoice,recurring,paid,2024-09-15,Cass Wexshund
+B-FAM03-order-P1-004,Stamridge Pty Ltd,FAM03-order-P1,2024-11-01,2024-12-16,2024-11-01,2025-01-31,3240,EUR,invoice,recurring,paid,2024-12-16,Cass Wexshund
+B-FAM03-order-P2-001,Fempi,FAM03-order-P2,2025-02-01,2025-03-18,2025-02-01,2025-04-30,5400,EUR,invoice,recurring,paid,2025-03-18,Cass Wexshund
+B-FAM03-order-P2-002,Fempi,FAM03-order-P2,2025-05-01,2025-06-15,2025-05-01,2025-07-31,5400,EUR,invoice,recurring,paid,2025-06-15,Cass Wexshund
+B-FAM03-order-P2-003,Fempi,FAM03-order-P2,2025-08-01,2025-09-15,2025-08-01,2025-10-31,5400,EUR,invoice,recurring,paid,2025-09-15,Cass Wexshund
+B-FAM03-order-P2-004,Fempi,FAM03-order-P2,2025-11-01,2025-12-16,2025-11-01,2026-01-31,5400,EUR,invoice,recurring,paid,2025-12-16,Cass Wexshund
+B-FAM03-order-P3-001,Fempi,FAM03-order-P3,2026-02-01,2026-03-18,2026-02-01,2026-04-30,5400,EUR,invoice,recurring,paid,2026-03-18,Cass Wexshund
+B-FAM03-order-P3-002,Fempi,FAM03-order-P3,2026-05-01,2026-06-15,2026-05-01,2026-07-31,5400,EUR,invoice,recurring,paid,2026-06-15,Cass Wexshund
+B-FAM03-order-P3-003,Fempi,FAM03-order-P3,2026-08-01,2026-09-15,2026-08-01,2026-10-31,5400,EUR,invoice,recurring,paid,2026-09-15,Cass Wexshund
+B-FAM03-order-P3-004,Fempi,FAM03-order-P3,2026-11-01,2026-12-16,2026-11-01,2027-01-31,5400,EUR,invoice,recurring,open,,Cass Wexshund
+B-FAM04-order1-P1-001,Tythwell BV,FAM04-order1-P1,2024-10-01,2024-11-15,2024-10-01,2024-12-31,28800,PLN,invoice,recurring,paid,2024-11-15,Cass Wexshund
+B-FAM04-order1-P1-002,Tythwell BV,FAM04-order1-P1,2025-01-01,2025-02-15,2025-01-01,2025-03-31,28800,PLN,invoice,recurring,paid,2025-02-15,Cass Wexshund
+B-FAM04-order1-P1-003,Tythwell BV,FAM04-order1-P1,2025-04-01,2025-05-16,2025-04-01,2025-06-30,28800,PLN,invoice,recurring,paid,2025-05-16,Cass Wexshund
+B-FAM04-order1-P1-004,Tythwell BV,FAM04-order1-P1,2025-07-01,2025-08-15,2025-07-01,2025-09-30,28800,PLN,invoice,recurring,paid,2025-08-15,Cass Wexshund
+B-FAM04-order1-P1-005,Tythwell BV,FAM04-order1-P1,2025-10-01,2025-11-15,2025-10-01,2025-12-31,28800,PLN,invoice,recurring,paid,2025-11-15,Cass Wexshund
+B-FAM04-order1-P1-006,Tythwell BV,FAM04-order1-P1,2026-01-01,2026-02-15,2026-01-01,2026-03-31,28800,PLN,invoice,recurring,paid,2026-02-15,Cass Wexshund
+B-FAM04-order1-P1-007,Tythwell BV,FAM04-order1-P1,2026-04-01,2026-05-16,2026-04-01,2026-06-30,28800,PLN,invoice,recurring,paid,2026-05-16,Cass Wexshund
+B-FAM04-order1-P1-008,Tythwell BV,FAM04-order1-P1,2026-07-01,2026-08-15,2026-07-01,2026-09-30,28800,PLN,invoice,recurring,paid,2026-08-15,Cass Wexshund
+B-FAM04-order1-P1-009,Tythwell BV,FAM04-order1-P1,2026-10-01,2026-11-15,2026-10-01,2026-12-31,28800,PLN,invoice,recurring,paid,2026-11-15,Cass Wexshund
+B-FAM04-order1-P2-001,Tythwell BV,FAM04-order1-P2,2024-10-01,2024-11-15,2024-10-01,2024-12-31,12300,PLN,invoice,recurring,paid,2024-11-15,Cass Wexshund
+B-FAM04-order1-P2-002,Tythwell BV,FAM04-order1-P2,2025-01-01,2025-02-15,2025-01-01,2025-03-31,12300,PLN,invoice,recurring,paid,2025-02-15,Cass Wexshund
+B-FAM04-order2-P1-001,Tythwell BV,FAM04-order2-P1,2025-04-01,2025-05-01,2025-04-01,2026-03-31,64800,PLN,invoice,recurring,paid,2025-05-01,Cass Wexshund
+B-FAM04-order2-P2-001,Tythwell BV,FAM04-order2-P2,2026-04-01,2026-05-01,2026-04-01,2027-03-31,64800,PLN,invoice,recurring,paid,2026-05-01,Cass Wexshund
+B-FAM05-order2-P1-001,Steilstia,FAM05-order2-P1,2026-08-01,2026-08-31,2026-08-01,2027-01-31,32400,PLN,invoice,recurring,paid,2026-08-31,Cass Wexshund

@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Couhub plc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Couhub plc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40321",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Faro Saernwiarn",
+  "billing_email": "ap@couhub.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Couhub plc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Faro Saernwiarn",
+   "email": "faro.saernwiarn@couhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "SHF-FACIL-MEMBE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "SHF-SAME-DAY-COVER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "44.25",
+   "sku": "SHF-POSTE-BED-UNIT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SHF-CREDE-CHECK-SET"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "SHF-SCHED-TRAIN"
+  }
+ ]
+}

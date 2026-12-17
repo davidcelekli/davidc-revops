@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TUTO-Q009",
+      "quote_sha256": "fc099f69262de3bdbbe2a348238a58366ef31b7976120f87c028183fc4c2f7e3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Jukav",
+          "email": "xan.jukav@brarkgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Bontherk",
+          "email": "rafe.bontherk@tutoriqa.example"
+        }
+      ],
+      "document_sha256": "556ee450888aab66a9f4a9ba4a62ff191aa18175c30821fbbc33fef5e5d074cc",
+      "manifest_sha256": "ee27ea60424e13e5f2426a2dc156de2491ea8f8f68412e3ca93801ed3f42e1f1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "652ef28fcf354cec270c5db7da67b4244e2f187491f334c3e0d5104487247b38"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Jukav",
+      "email": "xan.jukav@brarkgate.example",
+      "signature_text": "Xan Jukav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "556ee450888aab66a9f4a9ba4a62ff191aa18175c30821fbbc33fef5e5d074cc",
+      "manifest_sha256": "ee27ea60424e13e5f2426a2dc156de2491ea8f8f68412e3ca93801ed3f42e1f1",
+      "prev_hash": "652ef28fcf354cec270c5db7da67b4244e2f187491f334c3e0d5104487247b38",
+      "hash": "47a3646f8fc6dc3a09ff892d0b6b94764bcfeced7e609084bd337375d8f6318c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Bontherk",
+      "email": "rafe.bontherk@tutoriqa.example",
+      "signature_text": "Rafe Bontherk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "556ee450888aab66a9f4a9ba4a62ff191aa18175c30821fbbc33fef5e5d074cc",
+      "manifest_sha256": "ee27ea60424e13e5f2426a2dc156de2491ea8f8f68412e3ca93801ed3f42e1f1",
+      "prev_hash": "47a3646f8fc6dc3a09ff892d0b6b94764bcfeced7e609084bd337375d8f6318c",
+      "hash": "0b5e502b2ac69e8deacdcd1f918f0979e4eb26c9d61d90c0230f6057666d9789"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "556ee450888aab66a9f4a9ba4a62ff191aa18175c30821fbbc33fef5e5d074cc",
+      "manifest_sha256": "ee27ea60424e13e5f2426a2dc156de2491ea8f8f68412e3ca93801ed3f42e1f1",
+      "prev_hash": "0b5e502b2ac69e8deacdcd1f918f0979e4eb26c9d61d90c0230f6057666d9789",
+      "hash": "56a8284ff2aed06f8208847e986f7bece10d1509aa2af3782ad02b51e4f760b7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "db87afd0b05fa3393954f90bcaac0602a2c3bf54496f8182a37d97650496f747",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "556ee450888aab66a9f4a9ba4a62ff191aa18175c30821fbbc33fef5e5d074cc",
+      "manifest_sha256": "ee27ea60424e13e5f2426a2dc156de2491ea8f8f68412e3ca93801ed3f42e1f1",
+      "prev_hash": "56a8284ff2aed06f8208847e986f7bece10d1509aa2af3782ad02b51e4f760b7",
+      "hash": "fd80d0ca6f7f168996ce37ee22966b992cbbeb452646606047970f0d083970b9"
+    }
+  ]
+}

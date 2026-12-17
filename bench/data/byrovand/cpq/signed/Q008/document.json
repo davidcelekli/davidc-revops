@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Griford SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Hatre",
+      "email": "xan.hatre@griford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Quussstal",
+      "email": "juno.quussstal@byrovand.example",
+      "title": "Key Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "d248b1d2ca7eee26263f4cbecffd10e4d691285c418d387cd8d5243079dc7f03",
+    "document.html": "bb1239ef720b9d75057182cc1fdbd6d334ebf91564f52c648def95a1b372478c",
+    "document.pdf": "84682ececf608e78a145ffaf73c93e8c1621f4ed1c147dcc0d40fe8656740125"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "2da44cdc0cc2b4e94b06f6de1da54b1fcedf7b583fba95c38de006a5a204f84b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

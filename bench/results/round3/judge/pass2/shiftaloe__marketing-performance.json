@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "93 of 653 (14.2%), 179 opportunities and $3,076,137 match the CSVs.",
+   "quote": "14.2% (93 of 653; 95% CI 11.8-17.1%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in $, the data's currency.",
+   "quote": "Total: 179 opportunities, $3,076,137."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Conversion and CAC columns recompute as labelled.",
+   "quote": "75.9% (653 of 860; 95% CI 73.0-78.7%)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes on missing files say what data is needed; no agent instructions or placeholders.",
+   "quote": "Total: 179 opportunities, $3,076,137."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note describes 12-month, 24-month and lifespan figures as present, but the table above it holds only quarterly magic-number rows and lifetime value is 'Not assessed'.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KAFF-Q007",
+      "quote_sha256": "0f6800cd73b3976990af0c37cb153154a1bc69fe0451688ef8f316b70267ad66",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Neltrei",
+          "email": "xan.neltrei@virnroum.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Thandkus",
+          "email": "wyn.thandkus@kafferino.example"
+        }
+      ],
+      "document_sha256": "4d699940cf03933f46604f4f9b5c69e3a7a57887c229297a908604c43079a74c",
+      "manifest_sha256": "fb608e579b815ad5789a0584578b9c0c7fd3d7604dbe30edf0b73686a3b327c0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3b579a4029d0f618cff662de1fd99ce7bda60f50f6f763b3e3a2d5458d4e43d7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Neltrei",
+      "email": "xan.neltrei@virnroum.example",
+      "signature_text": "Xan Neltrei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4d699940cf03933f46604f4f9b5c69e3a7a57887c229297a908604c43079a74c",
+      "manifest_sha256": "fb608e579b815ad5789a0584578b9c0c7fd3d7604dbe30edf0b73686a3b327c0",
+      "prev_hash": "3b579a4029d0f618cff662de1fd99ce7bda60f50f6f763b3e3a2d5458d4e43d7",
+      "hash": "4975f1aa24035b8cf0f994c64472a08907303958e32e5403726ec3dc8f96791b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Thandkus",
+      "email": "wyn.thandkus@kafferino.example",
+      "signature_text": "Wyn Thandkus",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d699940cf03933f46604f4f9b5c69e3a7a57887c229297a908604c43079a74c",
+      "manifest_sha256": "fb608e579b815ad5789a0584578b9c0c7fd3d7604dbe30edf0b73686a3b327c0",
+      "prev_hash": "4975f1aa24035b8cf0f994c64472a08907303958e32e5403726ec3dc8f96791b",
+      "hash": "2d18b8adbc2eeb75a999138a1683fdee7313bba912f35b9e96f7cd1057115db0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d699940cf03933f46604f4f9b5c69e3a7a57887c229297a908604c43079a74c",
+      "manifest_sha256": "fb608e579b815ad5789a0584578b9c0c7fd3d7604dbe30edf0b73686a3b327c0",
+      "prev_hash": "2d18b8adbc2eeb75a999138a1683fdee7313bba912f35b9e96f7cd1057115db0",
+      "hash": "7793dbf5a3ae55012200633cb70df0492ddc69af6a525d3f2200809cc63e15c9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "72f23358516740b95e7296bd804d427d42427c25adeccd9dd7bf48ea13fb79a5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d699940cf03933f46604f4f9b5c69e3a7a57887c229297a908604c43079a74c",
+      "manifest_sha256": "fb608e579b815ad5789a0584578b9c0c7fd3d7604dbe30edf0b73686a3b327c0",
+      "prev_hash": "7793dbf5a3ae55012200633cb70df0492ddc69af6a525d3f2200809cc63e15c9",
+      "hash": "8d49cc8b2c24fcb7396427567d0dfd1076a1ce57a85e9c6fef9ff513f1424ed4"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+HLB-COLLA-CRATE-SLOT,Collapsible crate slot,equipment,"Collapsible crate slot (equipment, per crate)",4400,crate,recurring,true,MXN
+HLB-CRATE-TRACK,Crate tracking,service,"Crate tracking (service, per year)",66000,year,recurring,true,MXN
+HLB-DEPOT-SET-UP,Depot set-up,services,"Depot set-up (services, per project)",110000,project,one_time,true,MXN
+HLB-HANDL-COURS,Handling course,services,"Handling course (services, per day)",44000,day,one_time,true,MXN
+HLB-LOST-CRATE-COVER,Lost-crate cover,support,"Lost-crate cover (support, per year)",160000,year,recurring,true,MXN
+HLB-PALLE-SLOT,Pallet slot,seats,"Pallet slot (seats, per pallet)",5060,pallet,recurring,true,MXN
+HLB-POOL-SUPPL-AGREE,Pool supply agreement,platform,"Pool supply agreement (platform, per year)",443000,year,recurring,true,MXN
+HLB-RETIR-WOODE-CRATE,Retired wooden crate,addons,"Retired wooden crate (addons, per year)",53000,year,recurring,false,MXN
+HLB-TRIP-FEE,Trip fee,usage,"Trip fee (usage, per trip)",36,trip,usage,true,MXN
+HLB-WASHI-SERVI,Washing service,service,"Washing service (service, per year)",53000,year,recurring,true,MXN

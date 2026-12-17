@@ -30,6 +30,7 @@ SKILL = "revops-onboarding-support"
 # ---------------------------------------------------------------- config
 
 DEFAULTS = {
+    "date_order": "auto",               # dmy, mdy or auto: whether 03/04/2026 is 3 April or 4 March. auto asks each file
     "timezone": "UTC",
     "business_hours": ["09:00", "17:00"],
     "weekend": [5, 6],
@@ -98,6 +99,8 @@ def check_config(cfg):
     unknown = sorted(set(cfg) - set(DEFAULTS))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if cfg["date_order"] not in ("auto", "dmy", "mdy"):
+        return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     try:
         tz_of(cfg["timezone"])
     except Exception:
@@ -157,7 +160,7 @@ ALIASES = {
     "deals": {
         "deal_id": ["deal_id", "opportunity_id", "opp_id", "order_id", "contract_id", "id"],
         "account": ["account", "account_name", "customer", "company", "client"],
-        "close_date": ["close_date", "closed_won_date", "won_date", "closed_at", "close"],
+        "close_date": ["close_date", "closed_won_date", "won_date", "closed_at", "close", "closedate"],
         "start_date": ["start_date", "contract_start", "contract_start_date", "service_start", "start"],
         "product": ["product", "product_name", "sku"],
         "product_type": ["product_type", "offering", "product_category", "product_kind"],
@@ -167,8 +170,8 @@ ALIASES = {
         "currency": ["currency", "ccy", "currency_code"],
         "motion": ["motion", "sales_motion", "channel", "purchase_channel"],
         "pricing_model": ["pricing_model", "pricing", "price_model"],
-        "deal_type": ["deal_type", "opportunity_type", "type", "business_type"],
-        "status": ["status", "stage"],
+        "deal_type": ["deal_type", "opportunity_type", "type", "business_type", "dealtype"],
+        "status": ["status", "stage", "deal_stage", "dealstage"],
         "owner": ["owner", "rep", "opportunity_owner", "account_executive", "ae"],
     },
     "provisioning": {
@@ -275,19 +278,183 @@ def read_table(path, kind):
     return rows, set(chosen), [h for h in head if h not in used]
 
 
-NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?:[ T](.*))?$")
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?:(?:,|[ T])\s*(.*))?$")
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
 
 
-def day_first_for(values):
-    """Day/month order for one column: day first only if some value can only be read that way."""
-    day_ev = month_ev = False
+NUMERIC_LEAD = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})(?=$|[T ,])")
+
+
+def numeric_date(a, b, y, day_first):
+    """The date a/b/y means in a day-first (True) or month-first (False) file, or None. In an undecided file ("dmy" or
+    "mdy": the order its two-way dates take) a date with one possible reading keeps that reading. None reads only those."""
+    def real(day, month):
+        try:
+            return dt.date(y + 2000 if y < 100 else y, month, day)
+        except ValueError:
+            return None
+    as_day, as_month = real(a, b), real(b, a)
+    if day_first is None:
+        return (as_day or as_month) if not (as_day and as_month) or as_day == as_month else None
+    if day_first in ORDER_WORDS:
+        return as_day or as_month if day_first == "dmy" else as_month or as_day
+    return as_day if day_first else as_month
+
+
+def order_evidence(values):
+    """(day-first, month-first) counts of the dates that are real one way only. 25/03/2026 says day first, 03/25/2026
+    month first; 03/04/2026, an ISO date and an impossible date (31/31, 31/04, 00/00) say nothing."""
+    n = [0, 0]
     for v in values:
-        m = NUMERIC_DATE.match(str(v).strip())
-        if m:
-            day_ev |= int(m.group(1)) > 12
-            month_ev |= int(m.group(2)) > 12
-    return day_ev and not month_ev
+        as_day, as_month = both_readings(v)
+        n[0] += bool(as_day and not as_month)
+        n[1] += bool(as_month and not as_day)
+    return tuple(n)
+
+
+def both_readings(v):
+    """(the date read day first, the date read month first) of a numeric date; (None, None) for any other text."""
+    m = NUMERIC_LEAD.match(str(v or "").strip())
+    if not m:
+        return None, None
+    a, b, y = (int(x) for x in m.groups())
+    return numeric_date(a, b, y, True), numeric_date(a, b, y, False)
+
+
+def two_readings(v):
+    """03/04/2026 is 3 April or 4 March; 25/03/2026 and 05/05/2026 have one reading."""
+    as_day, as_month = both_readings(v)
+    return bool(as_day and as_month and as_day != as_month)
+
+
+DATE_ORDER = {"set": "auto", "run": None, "from": ""}   # date_order, and the order this run's files agree on with their names
+ORDER_WORDS = {"dmy": "day-first", "mdy": "month-first"}
+FIRST = {"dmy": "day first", "mdy": "month first"}
+
+
+def majority(values):
+    """"dmy" or "mdy" when at least two thirds of the dates that can be read one way only agree, "" when there are none,
+    None when they are split more evenly than that (1 against 1, 3 against 2): undecided."""
+    day, month = order_evidence(values)
+    if not day + month:
+        return ""
+    return None if 3 * max(day, month) < 2 * (day + month) else "dmy" if day > month else "mdy"
+
+
+def day_first_for(values):
+    """The day/month order of a file: the config's date_order, else its own majority as True (day first) or False (month
+    first). A file where no date tells takes the order the run's other files agree on, else month first. An undecided file
+    does the same for its two-way dates only: "dmy" or "mdy" (see numeric_date)."""
+    if DATE_ORDER["set"] in ORDER_WORDS:
+        return DATE_ORDER["set"] == "dmy"
+    own, other = majority(values), DATE_ORDER.get("run") or "mdy"
+    return other if own is None else (own or other) == "dmy"
+
+
+def some_of(values, n=20):
+    """The distinct values as written, each with its count when it repeats."""
+    seen = {}
+    for v in values:
+        v = str(v).strip()
+        seen[v] = seen.get(v, 0) + 1
+    out = [v + (f" ({c} times)" if c > 1 else "") for v, c in list(seen.items())[:n]]
+    return ", ".join(out) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def order_note(values):
+    """What to tell the reader about the day/month order of a file's numeric dates, or ""."""
+    values = list(values)
+    day, month = order_evidence(values)
+    order, told = day_first_for(values), DATE_ORDER["set"] in ORDER_WORDS
+    unsure = [v for v in values if two_readings(v)]
+    if not told and not majority(values):
+        if day and not unsure:
+            return (f"numeric dates show both day-first ({day}) and month-first ({month}) values; every date here has only "
+                    "one reading, so all are read")
+        if not unsure:
+            return ""
+        run = DATE_ORDER.get("run")
+        split = "" if run or not DATE_ORDER.get("from") else f" (its files disagree: {DATE_ORDER['from']})"
+        how = f"{FIRST[run]}, the order of the run's other dates ({DATE_ORDER['from']})" if run else (
+            f"month first, an assumption: nothing else in the run settles it{split}. If the day comes first, set date_order "
+            "to dmy in the config")
+        why = (f"numeric dates show both day-first ({day}) and month-first ({month}) values, too even to decide" if day else
+               "no date shows whether the day or the month comes first")
+        return f"{why}: {len(unsure)} date(s) with two readings ({some_of(unsure, 5)}) are read {how}"
+    odd = [v for v in values if (lambda d, m: (m and not d) if order else (d and not m))(*both_readings(v))]
+    if not odd:
+        return ""
+    main, few = (ORDER_WORDS["dmy"], ORDER_WORDS["mdy"]) if order else (ORDER_WORDS["mdy"], ORDER_WORDS["dmy"])
+    why = f"date_order is {DATE_ORDER['set']} in the config" if told else f"{max(day, month)} dates show it"
+    return (f"numeric dates are read {main} ({why}); {len(odd)} can only be {few} and left unread: "
+            f"{some_of(odd)}. Check them")
+
+
+def file_order(values, name, notes):
+    """day_first_for, telling the reader (once) when the file's order is in doubt."""
+    values = list(values)
+    note, order = order_note(values), day_first_for(values)
+    note = f"{name}: {note}" if note and name else note
+    if note and note not in notes:
+        notes.append(note)
+    return order
+
+
+UNREAD_MAX = 0.05   # [pack default] an undecided file with more than this share of its rows in doubt is left out
+WITHHELD = {}       # option -> why the file given with it is left out of this run
+
+
+def absent(option, text):
+    """`text`, the usual reason for a missing file, or why the file given with `option` was left out."""
+    return WITHHELD.get(option, text)
+
+
+def assumed_first(notes):
+    """The notes with any day/month order that is assumed or undecided at the top."""
+    return sorted(notes, key=lambda n: "set date_order" not in n.lower())
+
+
+def screen_dates(a, table):
+    """Learns the order the run's files agree on (each file's own majority), then looks for files that stay undecided:
+    their own dates are too evenly split and no other file settles it. When that leaves the date of more than UNREAD_MAX
+    of the rows open, an optional file is taken out of the run (what needs it says not assessed) and a file everything
+    needs stops it. `table`: (argument, kind, date fields the totals depend on, needed, other date fields). Returns the
+    notes for the top of the data notes."""
+    WITHHELD.clear()
+    DATE_ORDER.update({"run": None, "from": ""})
+    read, says = [], {}
+    for arg, kind, fields, needed, *more in table:
+        path = getattr(a, arg, None)
+        if not path:
+            continue
+        rows = read_table(path, kind)[0]
+        values = [r.get(f) or "" for r in rows for f in tuple(fields) + tuple(*more)]
+        own = majority(values)
+        read.append((arg, os.path.basename(path), rows, fields, needed, values, own))
+        if own:
+            says.setdefault(own, []).append(os.path.basename(path))
+    DATE_ORDER["from"] = "; ".join(f"{FIRST[k]} in {', '.join(v)}" for k, v in sorted(says.items()))
+    if len(says) == 1:
+        DATE_ORDER["run"] = next(iter(says))
+    if DATE_ORDER["set"] in ORDER_WORDS or DATE_ORDER["run"]:
+        return []
+    notes = []
+    for arg, name, rows, fields, needed, values, own in read:
+        lost = sum(any(two_readings(r.get(f)) for f in fields) for r in rows)
+        if own is not None or lost <= UNREAD_MAX * len(rows):
+            continue
+        day, month = order_evidence(values)
+        note = (f"{name}: numeric dates show both day-first ({day}) and month-first ({month}) values, so the day/month order "
+                f"can't be decided, and no other file settles it: {lost} of {len(rows)} rows have a date with two readings "
+                f"({some_of([v for v in values if two_readings(v)], 5)}). Set date_order in the config to dmy or mdy, or "
+                "export the dates as YYYY-MM-DD")
+        if needed:
+            raise InputError(f"{note}. Every total depends on them, so nothing is worked out")
+        notes.append(f"{note}. The file is left out and what needs it is not assessed")
+        WITHHELD["--" + arg.replace("_", "-")] = (f"the day/month order of the dates in {name} can't be decided (set "
+                                                  "date_order in the config)")
+        setattr(a, arg, None)
+    return notes
 
 
 def to_date(v, day_first=False):
@@ -319,19 +486,15 @@ def to_when(v, tz, day_first=False):
             return None
     m = NUMERIC_DATE.match(s)
     if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        y += 2000 if y < 100 else 0
-        day, month = (a, b) if day_first else (b, a)
-        try:
-            dd = dt.date(y, month, day)
-        except ValueError:
+        dd = numeric_date(*(int(x) for x in m.groups()[:3]), day_first)
+        if dd is None:
             return None
         if not m.group(4):
             return dd, False
-        t = re.fullmatch(r"(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?", m.group(4).strip(), re.I)
+        t = re.fullmatch(r"(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])?\.?(?:m\.?)?", m.group(4).strip(), re.I)
         if not t:
             return None
-        hh = int(t.group(1)) % 12 + (12 if (t.group(4) or "").lower() == "pm" else 0) if t.group(4) else int(t.group(1))
+        hh = int(t.group(1)) % 12 + (12 if (t.group(4) or "").lower() == "p" else 0) if t.group(4) else int(t.group(1))
         x = _aware(dd, hh, int(t.group(2)), int(t.group(3) or 0), None, tz)
         return (x, True) if x else None
     for fmt in TEXT_FORMATS:
@@ -585,8 +748,51 @@ AUTO = {"auto", "automatic", "autoresponder", "auto reply", "auto acknowledgemen
 AI = {"ai", "bot", "ai agent", "chatbot", "virtual agent", "fin", "assistant"}
 
 
-def dates_in(rows, fields):
-    return {f: day_first_for([r.get(f, "") for r in rows]) for f in fields}
+def dates_in(rows, fields, name, notes):
+    """One day/month order for the file, decided from all its date columns together, per field."""
+    order = file_order([r.get(f, "") for r in rows for f in fields], name, notes)
+    return {f: order for f in fields}
+
+
+GREW = re.compile(r"\b(existing( ?business)?|expansion|upsell|up sell|cross ?sell|add ?on|upgrade|installed base)\b|"
+                  r"\bcurrent (customer|client|account)s?\b")
+NEGATED_TYPE = re.compile(r"\b(not|non|no)( an?)? (existing|renewals?|expansions?|upsells?)( (customer|client|account|"
+                          r"business)s?)?\b")
+
+
+KINDS = ("new", "renewal", "expansion")
+
+
+def deal_kind(text):
+    """new, renewal or expansion. "New product for an existing customer" is an expansion. "newbusiness" and
+    "existingbusiness" are HubSpot's stored values; blank is new; any other word is kept as written and counts as
+    neither new nor renewal."""
+    k = NEGATED_TYPE.sub("", norm_key(text)).strip()
+    if not norm_key(text) or (re.match(r"(net )?new\b|new ?business\b", k) and not GREW.search(k)):
+        return "new"
+    if re.search(r"\brenew(al|als)?\b", k):
+        return "renewal"
+    if GREW.search(k):
+        return "expansion"
+    return k or norm_key(text)
+
+
+WON_WORDS = re.compile(r"\b(won|closedwon|signed|booked|contracted)\b")
+NOT_WON = re.compile(r"\b(lost|lose|closedlost|declined|rejected|cancell?ed|withdrawn|dead|abandoned|disqualified|unqualified|"
+                     r"duplicate)\b|\b(not|never|non|no|un|didn t|did not)( yet| be| been)? ?(win|won|closedwon|sign|signed|"
+                     r"book|booked|contracted|closed)\b|\bwon t\b")
+AFTER_WON = re.compile(r"(\b(?:won|closedwon|signed|booked|contracted)\b.*?) (?:awaiting|pending) (?!.*\b(?:sign\w*|approval|"
+                       r"decision|contract|confirmation|legal|review)\b)\w.*")   # "Closed Won - awaiting PO" is won
+WON_SOON = re.compile(r"\b(to be|awaiting|pending|expected|nearly|almost)\b")
+
+
+def won_state(text):
+    """True (won), False (says it is lost or not won) or None (an open stage, a code, or a word not known)."""
+    k = norm_key(text)
+    if NOT_WON.search(k):
+        return False
+    k = AFTER_WON.sub(r"\1", k)
+    return True if k in WON or (WON_WORDS.search(k) and not WON_SOON.search(k)) else None
 
 
 def load_deals(path, cfg, notes):
@@ -596,7 +802,7 @@ def load_deals(path, cfg, notes):
     for need in ("deal_id", "account", "close_date"):
         if need not in have:
             raise InputError(f"{os.path.basename(path)}: no {need} column (or map yours in the config's columns)")
-    df = dates_in(rows, ("close_date", "start_date"))
+    df = dates_in(rows, ("close_date", "start_date"), "deals", notes)
     deals, seen = [], {}
     for r in rows:
         did = r.get("deal_id", "").strip()
@@ -628,11 +834,32 @@ def load_deals(path, cfg, notes):
             "custom": bool(to_bool(r.get("custom"))), "tier": (r.get("tier") or "").strip(),
             "arr": arr, "currency": ccy, "self_serve": motion in SELF_SERVE, "motion": r.get("motion", ""),
             "usage": norm_key(r.get("pricing_model")) in USAGE_PRICING, "pricing_model": r.get("pricing_model", ""),
-            "deal_type": norm_key(r.get("deal_type")) or "new", "owner": r.get("owner", ""),
-            "status": status, "reversed": status in REVERSED, "won": status in WON or status in REVERSED
-            or "won" in status, "_row": r["_row"], "_raw": r["_raw"]})
-    return [d for d in deals if d["won"]], {"file": os.path.basename(path), "rows": len(rows),
-                                            "columns": sorted(have), "not_read": extra, "raw": rows}
+            "deal_type": deal_kind(r.get("deal_type")), "owner": r.get("owner", ""),
+            "status": status, "reversed": status in REVERSED,
+            "won": bool(status in REVERSED or won_state(status)), "_row": r["_row"], "_raw": r["_raw"]})
+    other = Counter((r.get("status") or "").strip() for r in rows
+                    if norm_key(r.get("status")) not in REVERSED and won_state(r.get("status")) is None)
+    if other:
+        shown = other.most_common(8)
+        notes.append(f"deals: {sum(other.values())} not counted as won: stages " + ", ".join(f"{k} ({v})" for k, v in shown)
+                     + (f" and {len(other) - 8} more" if len(other) > 8 else "")
+                     + " (if one of them means won, write Closed Won in the export; HubSpot's numeric stages are "
+                       "pipeline codes)")
+    won = [d for d in deals if d["won"]]
+    odd = Counter((r.get("deal_type") or "").strip() for r in rows if (r.get("deal_id") or "").strip() in {d["deal_id"] for d in won}
+                  and deal_kind(r.get("deal_type")) not in KINDS)
+    if odd:
+        shown = odd.most_common(12)
+        notes.append(f"deals: {sum(odd.values())} won deal(s) with a type this skill doesn't know, not counted as new, so out of "
+                     "the onboarding figures: " + ", ".join(f"'{k}' ({v})" for k, v in shown)
+                     + (f" and {len(odd) - 12} more" if len(odd) > 12 else "")
+                     + " (write New Business in the export for first deals)")
+    if not won:
+        notes.append(f"deals: no won deal in {os.path.basename(path)} ({len(rows)} row(s)), so provisioning, onboarding and "
+                     "handoff are not assessed")
+    return won, {"file": os.path.basename(path), "rows": len(rows),
+                                            "columns": sorted(have), "not_read": extra, "raw": rows,
+                 "unknown_types": dict(sorted(odd.items()))}
 
 
 def index_by_deal(rows, deals, kind, notes):
@@ -658,9 +885,19 @@ def index_by_deal(rows, deals, kind, notes):
             unmatched.append(f"row {r['_row']} ({r.get('account') or 'no account'}: "
                              f"{'several won deals' if cands else 'no won deal'})")
     if unmatched:
-        notes.append(f"{kind}: {len(unmatched)} row(s) match no won deal and were not used: "
+        notes.append(f"{kind}: {len(unmatched)} of {len(rows)} row(s) match no won deal and were not used: "
                      + ", ".join(unmatched[:6]) + (", ..." if len(unmatched) > 6 else ""))
     return out
+
+
+def joins(rows, deals, kind, notes):
+    """The rows, or None when the file has rows and not one belongs to a won deal: "no record" for every deal would then
+    say something about the IDs, not about the work."""
+    if rows and not index_by_deal(rows, deals, kind, []):
+        WITHHELD["--" + kind] = f"no row of the {kind} file matches a won deal (IDs or names written another way?)"
+        index_by_deal(rows, deals, kind, notes)
+        return None
+    return rows
 
 
 MILESTONE_WORDS = [
@@ -710,9 +947,10 @@ def load_onboarding(path, notes):
 def provisioning(deals, prov_rows, onb, as_of, cfg, clock, notes):
     out, findings = [], []
     sla = cfg["provision_sla_business_days"]
-    pf = dates_in(prov_rows, ("provisioned_at", "metering_live_at"))
+    pf = dates_in(prov_rows, ("provisioned_at", "metering_live_at"), "provisioning", notes)
     by_deal = index_by_deal(prov_rows, deals, "provisioning", notes) if prov_rows is not None else {}
     wwp_from = as_of - dt.timedelta(days=cfg["wwp_window_days"])
+    off_day = 0
     for d in sorted(deals, key=lambda x: (x["close"], x["deal_id"])):
         row = {"deal_id": d["deal_id"], "account": d["account"], "owner": d["owner"], "tier": d["tier"],
                "product_type": d["product_type"], "custom": "yes" if d["custom"] else "no",
@@ -733,7 +971,9 @@ def provisioning(deals, prov_rows, onb, as_of, cfg, clock, notes):
             continue
         start_ref = max(d["close"], d["start"])
         days = sla["custom" if d["custom"] else "standard"]
-        due = clock.add_bdays(start_ref, days)
+        day0 = clock.add_bdays(start_ref, 0)   # a start on a closed day counts from the next business day
+        off_day += day0 != start_ref
+        due = clock.add_bdays(day0, days)
         row.update(sla_business_days=days, due_date=due.isoformat())
         recs = by_deal.get(d["deal_id"], [])
         done, failed = [], []
@@ -748,7 +988,7 @@ def provisioning(deals, prov_rows, onb, as_of, cfg, clock, notes):
         evidence = f"deals row {d['_row']}"
         if done:
             when, r = min(done, key=lambda x: x[0])
-            ttp = clock.bdays_between(start_ref, when)
+            ttp = clock.bdays_between(day0, when)
             method = norm_key(r.get("method")) or "unspecified"
             row.update(provisioned_at=when.isoformat(), method=method, time_to_provision_bdays=ttp)
             if ttp > days:
@@ -792,6 +1032,9 @@ def provisioning(deals, prov_rows, onb, as_of, cfg, clock, notes):
             if failed:
                 row["check"] = "; ".join(failed)
         out.append(row)
+    if off_day:
+        notes.append(f"{off_day} deal(s) start on a weekend or holiday: their provisioning service level and time to "
+                     "provision count from the next business day, so a same-day level is due that day")
     inwin = [r for r in out if r["status"] in ("Won without provisioning", "provisioned", "Provisioned late",
                                                 "within service level")
              and to_date(r["close_date"]) >= wwp_from and r["due_date"] and to_date(r["due_date"]) < as_of]
@@ -819,10 +1062,12 @@ def target_for(table, product_type):
     return table.get(norm_key(product_type), table["default"])
 
 
+ONB_DATES = ("kickoff_at", "success_plan_at", "success_target_date", "first_value_at", "live_at", "exit_at")
+
+
 def onboarding(deals, onb_rows, prov, as_of, cfg, notes):
     """Per new deal: kickoff, success plan, first value, exit, against targets by product type."""
-    of = dates_in(onb_rows or [], ("kickoff_at", "success_plan_at", "success_target_date", "first_value_at",
-                                    "live_at", "exit_at"))
+    of = dates_in(onb_rows or [], ONB_DATES, "onboarding", notes)
     by_deal = index_by_deal(onb_rows or [], deals, "onboarding", notes) if onb_rows is not None else {}
     prov_on = None if prov is None else {r["deal_id"]: to_date(r["provisioned_at"]) for r in prov if r["provisioned_at"]}
     rows, findings, kick = [], [], {}
@@ -945,7 +1190,7 @@ def handoff(deals, rows, as_of, cfg, notes):
     req = cfg["handoff_required"] or {}
     part_a = req.get("part_a", list(PART_A))
     part_b = req.get("part_b", list(PART_B))
-    hf = dates_in(rows or [], ("handoff_at", "csm_assigned_at"))
+    hf = dates_in(rows or [], ("handoff_at", "csm_assigned_at"), "handoff", notes)
     by_deal = index_by_deal(rows or [], deals, "handoff", notes) if rows is not None else {}
     out, findings = [], []
     cohort_from = as_of - dt.timedelta(days=cfg["cohort_days"])
@@ -1048,12 +1293,15 @@ def load_accounts(path, deals, cfg, notes):
     return accts, "won deals (no accounts file)"
 
 
+TICKET_TIMES = ("created_at", "first_response_at", "first_human_response_at", "resolved_at")
+
+
 def load_tickets(path, cfg, clock, notes):
     rows, have, extra = read_table(path, "tickets")
     for need in ("created_at",):
         if need not in have:
             raise InputError(f"{os.path.basename(path)}: no {need} column")
-    df = dates_in(rows, ("created_at", "first_response_at", "first_human_response_at", "resolved_at"))
+    df = dates_in(rows, TICKET_TIMES, "tickets", notes)
     out, seen, excluded = [], {}, Counter()
     for r in rows:
         tid = (r.get("ticket_id") or "").strip() or f"row{r['_row']}"
@@ -1101,9 +1349,22 @@ def load_tickets(path, cfg, clock, notes):
                  "excluded": dict(excluded), "raw": rows}
 
 
+def tier_order_notes(targets):
+    """The first tier in support_targets is read as the top one. Say so when the hours contradict that order."""
+    ts = list(targets.values())
+    odd = [(a, b) for i, a in enumerate(ts) for b in ts[i + 1:] if a["clock"] == b["clock"] and b["hours"] < a["hours"]]
+    if not odd:
+        return []
+    a, b = odd[0]
+    return [f"support_targets lists {a['name']} ({a['hours']:g}h) before {b['name']} ({b['hours']:g}h), a tighter target: "
+            f"tiers are read top first, so {ts[0]['name']} is treated as the top tier in the escalation and 'top tier not "
+            "faster' checks. List them from the highest tier down if that is wrong"]
+
+
 def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
     targets = tier_targets(cfg)
     order = [norm_key(t) for t in cfg["support_targets"]]
+    notes += tier_order_notes(targets)
     if acct_src is None:   # tickets only: the accounts and tiers the tickets name, with no revenue
         acct_src = "tickets (no accounts or deals file)"
         for t in tickets:
@@ -1231,7 +1492,7 @@ def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
                 findings.append(finding("sla_breach", "high", t["ticket_id"], "first_response_time",
                                         f"{r1(t.get('late_h'))}h past target", f"{targets[order[0]]['hours']:g}h "
                                         f"({t['clock']}); escalate {cfg['escalate_after_hours']:g}h past",
-                                        "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+                                        target_source(cfg, t["tier"], targets[order[0]]),
                                         f"{t['_file']} row {t['_row']} ({t['account']})" +
                                         ("; an automatic reply came first and did not stop the clock"
                                          if t["auto_first"] else "")))
@@ -1278,6 +1539,32 @@ def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
             "unlinked_share": share(len(unlinked), total), "due_in_window": len(due_win),
             "compliance_all": share(sum(t["sla"] == "within" for t in due_win), len(due_win)),
             "features": features, "window": [start.date().isoformat(), as_of.isoformat()]}, findings
+
+
+def target_source(cfg, tier, target):
+    """Where the target a breach is judged by comes from: the settings when they differ from this pack's example."""
+    default = next((h for k, h in DEFAULTS["support_targets"].items() if norm_key(k) == norm_key(tier)), None)
+    if target["hours"] == default and target["clock"] == cfg["support_clock"]:
+        own = f"[company] PostHog's published enterprise target, {default:g}h" if norm_key(tier) == "enterprise" else \
+            "[pack default] target"
+    else:
+        own = "target from your settings"
+    after = "escalation GitLab's rule, 1h past target" if cfg["escalate_after_hours"] == 1 else "escalation time from your settings"
+    return f"{own}; {after}"
+
+
+def breach_split(breaches, findings, late):
+    """Why the findings hold fewer breaches than this section: they take the top tier's, once late enough to escalate."""
+    listed = {f["subject"] for f in findings if f["code"] == "sla_breach"}
+    rest = [b for b in breaches if b["ticket_id"] not in listed]
+    if not rest:
+        return ""
+    show = lambda bs: ", ".join(f"{b['ticket_id']} ({b['tier']}, {b['hours_late']}h late)" for b in bs[:8]) + (  # noqa: E731
+        f" and {len(bs) - 8} more" if len(bs) > 8 else "")
+    parts = [("to be escalated, but not in the top tier", [b for b in rest if b["escalate"]]),
+             ("not yet late enough to escalate", [b for b in rest if not b["escalate"]])]
+    return (f" The findings list {len(listed)} of them: the top tier's that missed {late}. Left out of the findings: "
+            + "; ".join(f"{len(bs)} {why}: {show(bs)}" for why, bs in parts if bs) + ".")
 
 
 def ai_metrics(ts, cfg):
@@ -1433,7 +1720,7 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
     # provisioning
     L += ["## Provisioning", ""]
     if pstat is None:
-        L += ["Not assessed: no provisioning file (--provisioning).", ""]
+        L += ["Not assessed: " + absent("--provisioning", "no provisioning file (--provisioning)") + ".", ""]
     else:
         L += [f"- Won without provisioning: {len(pstat['won_without_provisioning'])} of {pstat['wwp_denominator']} "
               f"deals past their service level in the last {cfg['wwp_window_days']} days ({pct(pstat['wwp_rate'])}): "
@@ -1446,7 +1733,7 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
               f"{fmt(s['p90_bdays'])} |" for s in pstat["split"]] + [""]
     L += ["## Onboarding and time to value", ""]
     if ostat is None:
-        L += ["Not assessed: no onboarding file (--onboarding).", ""]
+        L += ["Not assessed: " + absent("--onboarding", "no onboarding file (--onboarding)") + ".", ""]
     else:
         if ostat["one_target_for_all_products"]:
             L += ["One onboarding target covers every product type. Integration products look late against a "
@@ -1460,14 +1747,14 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
               f"{fmt(s['duration_median'])} | {fmt(s['duration_p90'])} |" for s in ostat["stats"]] + [""]
     L += ["## Handoff package", ""]
     if hstat is None:
-        L += ["Not assessed: no handoff file (--handoff).", ""]
+        L += ["Not assessed: " + absent("--handoff", "no handoff file (--handoff)") + ".", ""]
     else:
         L += [f"- Complete packages: {hstat['complete']} of {hstat['deals']} sales-assisted won deals "
               f"({pct(hstat['share_complete'])}); {hstat['no_record']} with no record. Missing fields per deal are in "
               "handoff.csv.", ""]
     L += ["## Support by tier", ""]
     if sup is None:
-        L += ["Not assessed: no tickets file (--tickets).", ""]
+        L += ["Not assessed: " + absent("--tickets", "no tickets file (--tickets)") + ".", ""]
     else:
         L += [f"Window {sup['window'][0]} to {sup['window'][1]}: {sup['tickets_in_window']} tickets; "
               f"{sup['unlinked']} without an account ({pct(sup['unlinked_share'])}). First-response compliance over all "
@@ -1481,8 +1768,9 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
                      f"{t['tickets']} | {pct(t['ticket_share'])} | {fmt(r1(t['tickets_per_account']))} | {tgt} | "
                      f"{fmt(t['frt_median_h'])} | {fmt(t['frt_p90_h'])} | {pct(t['sla_compliance'])} of {t['due']} |")
         esc = [b for b in sup["breaches"] if b["escalate"]]
-        L += ["", f"Breaches: {len(sup['breaches'])} in the window; {len(esc)} an hour or more past target "
-              "(escalation candidates, sla_breaches.csv).", ""]
+        late = f"by {cfg['escalate_after_hours']:g}h or more"
+        L += ["", f"Breaches: {len(sup['breaches'])} in the window, all in sla_breaches.csv; {len(esc)} of them {late}, so to be escalated."
+              + breach_split(sup["breaches"], findings, late), ""]
         ai = sup["ai"]
         L += ["### AI in support", ""]
         if ai["status"] != "assessed":
@@ -1562,6 +1850,53 @@ def prep(a, cfg):
 
 # ---------------------------------------------------------------- main
 
+
+# ---------------------------------------------------------------- plain words for the report
+
+# what each input is called in a report; the JSON and the run's own messages keep the option names
+INPUT_WORDS = {
+    "deals": "deals file",
+    "provisioning": "provisioning file",
+    "onboarding": "onboarding file",
+    "handoff": "handoff file",
+    "tickets": "tickets file",
+    "accounts": "accounts file",
+}
+SETTING_WORDS = {}
+
+
+def for_reader(text, cfg=None):
+    """A report in its reader's words: no option or setting name, no skill name, no path to a file they don't have."""
+    opt = r"--(?:%s)(?![\w-])" % "|".join(sorted(INPUT_WORDS, key=len, reverse=True))
+    text = re.sub(rf"\s*\((?:(?:give|set|with|see) )?{opt}(?:(?:,| and| or) {opt})*\)", "", text)     # "no deals file (--deals)"
+
+    def named(m):
+        lead, noun = m.group(1) or "", INPUT_WORDS[re.search(opt, m.group(0)).group(0)[2:]]
+        if lead.lower() in ("in ", "from ", "on ", "to "):
+            return f"{lead}the {noun}"
+        return lead + noun if lead else ("an " if noun[0] in "aeio" else "a ") + noun
+    text = re.sub(rf"(?i:\b(no |the |a |an |your |in |from |on |to ))?{opt}(?: file\b)?", named, text)
+    text = re.sub(r"(?<![\w-])--([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: "the " + m.group(1).replace("-", " ") + " setting", text)
+    text = re.sub(r"\s*\(see references/[\w./-]+\)", "", text)
+    text = re.sub(r"(?:the )?wiki (?:metric )?(?:[\w-]+/)+([\w-]+)\.md", lambda m: "RevOps wiki: " + " ".join(
+        w.upper() if w in ("cac", "mql", "gtm", "pqa", "sla") else w for w in m.group(1).split("-")), text)
+    text = re.sub(r"(?<![(\]/\w])https://\S+?/wiki/\S+?\.md", lambda m: f"[RevOps wiki]({m.group(0)})", text)
+    text = re.sub(r"(?<![\w/-])(?:the )?revops-([a-z]+(?:-[a-z]+)*)(')?", lambda m: f"the {m.group(1).replace('-', ' ')} review"
+                  + ("'s" if m.group(2) else ""), text)
+    text = re.sub(r"\bconfig target\b", "target in the settings", text)
+    text = re.sub(r"\(config\)", "(from the settings)", text)
+    text = re.sub(r"\b(?:in|to|from) the config's columns\b", "in the column settings", text)
+    text = re.sub(r"\bconfig's\b", "settings'", text)
+    text = re.sub(r"\bconfig\b", "settings", text)
+    text = re.sub(r" JSON\b", "", text)
+    words = {k: k.replace("_", " ") for k in DEFAULTS if "_" in k}
+    words.update({"date_order": "the date order"}, **SETTING_WORDS)
+    words.update({k: v.format(**(cfg or DEFAULTS)) for k, v in words.items() if "{" in v})
+    name = "|".join(sorted(words, key=len, reverse=True))
+    return re.sub(rf"`({name})`|(?<![\w:/.-])({name})(?![\w/]|\.\w|-\w)", lambda m: words[m.group(1) or m.group(2)], text)
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--deals", help="closed-won deals CSV/XLSX")
@@ -1611,6 +1946,7 @@ def run(a):
     problem = check_config(cfg)
     if problem:
         raise InputError(f"config: {problem}")
+    DATE_ORDER["set"] = cfg["date_order"]
     for p in (a.deals, a.provisioning, a.onboarding, a.handoff, a.tickets, a.accounts):
         if p and not os.path.isfile(p):
             raise InputError(f"{os.path.basename(p)}: file not found")
@@ -1623,7 +1959,14 @@ def run(a):
         if as_of is None:
             raise InputError(f"--as-of: '{a.as_of}' is not a date (YYYY-MM-DD)")
     clock = Clock(cfg)
-    notes, inputs, raw, findings = [], {}, [], []
+    gave = [x for x in (a.deals, a.tickets) if x]
+    notes = screen_dates(a, [
+        ("deals", "deals", ("close_date", "start_date"), False), ("provisioning", "provisioning", ("provisioned_at",), False, ("metering_live_at",)),
+        ("onboarding", "onboarding", ONB_DATES, False), ("handoff", "handoff", ("handoff_at", "csm_assigned_at"), False),
+        ("tickets", "tickets", TICKET_TIMES, False)])
+    if gave and not (a.deals or a.tickets):
+        raise InputError(" ".join(notes))
+    inputs, raw, findings = {}, [], []
     deals = []
     prov = pstat = onb = ostat = ho = hstat = sup = None
     kick = {}
@@ -1632,17 +1975,25 @@ def run(a):
         inputs["deals"] = info
         raw.append((info["file"], info["raw"]))
         prov_rows = onb_rows = None
+        if not deals:
+            for x in ("provisioning", "onboarding", "handoff"):
+                if getattr(a, x):
+                    WITHHELD["--" + x] = f"no won deal in {info['file']}"
+                    setattr(a, x, None)
         if a.provisioning:
             prov_rows, have, extra = read_table(a.provisioning, "provisioning")
             if "provisioned_at" not in have:
                 raise InputError(f"{os.path.basename(a.provisioning)}: no provisioned_at (completion date) column")
             inputs["provisioning"] = {"file": os.path.basename(a.provisioning), "rows": len(prov_rows)}
             raw.append((inputs["provisioning"]["file"], prov_rows))
+            prov_rows = joins(prov_rows, deals, "provisioning", notes)
         if a.onboarding:
             onb_rows, info = load_onboarding(a.onboarding, notes)
             inputs["onboarding"] = info
             raw.append((info["file"], onb_rows))
-            of = dates_in(onb_rows, ("kickoff_at",))
+            onb_rows = joins(onb_rows, deals, "onboarding", notes)
+        if onb_rows is not None:
+            of = dates_in(onb_rows, ONB_DATES, "onboarding", notes)
             by = index_by_deal(onb_rows, deals, "onboarding", [])
             kick = {k: {"kickoff": to_date(v[0].get("kickoff_at"), of["kickoff_at"])} for k, v in by.items()}
         if prov_rows is not None:
@@ -1652,14 +2003,15 @@ def run(a):
             onb, f, _, ostat = onboarding(deals, onb_rows, prov, as_of, cfg, notes)
             findings += f
             if prov is None:
-                notes.append("no provisioning file: onboarding start is taken as the contract start date, so time "
+                notes.append(absent("--provisioning", "no provisioning file") + ": onboarding start is taken as the contract start date, so time "
                              "to value and duration include any wait for access")
         if a.handoff:
             h_rows, have, extra = read_table(a.handoff, "handoff")
             inputs["handoff"] = {"file": os.path.basename(a.handoff), "rows": len(h_rows)}
             raw.append((inputs["handoff"]["file"], h_rows))
-            ho, f, hstat = handoff(deals, h_rows, as_of, cfg, notes)
-            findings += f
+            if joins(h_rows, deals, "handoff", notes) is not None:
+                ho, f, hstat = handoff(deals, h_rows, as_of, cfg, notes)
+                findings += f
     if a.tickets:
         accts, src = load_accounts(a.accounts, deals, cfg, notes)
         if a.accounts:
@@ -1672,6 +2024,10 @@ def run(a):
         sup, f = support(tickets, accts, src, as_of, cfg, clock, notes)
         findings += f
     flagged = instruction_like(raw)
+
+    def why(option):
+        return ": " + WITHHELD[option] if option in WITHHELD else ""
+    notes = assumed_first(notes)
     findings.sort(key=lambda x: (SEV[x["severity"]], x["code"], x["subject"]))
     os.makedirs(a.out, exist_ok=True)
     write_csv(os.path.join(a.out, "findings.csv"), findings, FINDING_COLS)
@@ -1690,8 +2046,9 @@ def run(a):
                                                       for k, v in inputs.items()},
                "findings_by_check": {c: sorted(f["subject"] for f in findings if f["code"] == c)
                                      for c in sorted({f["code"] for f in findings})},
-               "provisioning": pstat or {"status": "not assessed"},
-               "onboarding": ostat or {"status": "not assessed"}, "handoff": hstat or {"status": "not assessed"},
+               "provisioning": pstat or {"status": "not assessed" + why("--provisioning")},
+               "onboarding": ostat or {"status": "not assessed" + why("--onboarding")},
+               "handoff": hstat or {"status": "not assessed" + why("--handoff")},
                "support": {k: v for k, v in sup.items() if k not in ("features", "monthly")} if sup else
                {"status": "not assessed"}, "notes": notes, "instruction_like": flagged,
                "findings": findings}
@@ -1700,7 +2057,7 @@ def run(a):
     text = report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, notes, flagged, cfg)
     keep = {x for d in deals for x in (d["account"], d["deal_id"], d["owner"]) if x}
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text) + "\n")
+        fh.write(for_reader("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text), cfg) + "\n")
     print(json.dumps({"ok": True, "out": a.out, "as_of": as_of.isoformat(), "deals": len(deals),
                       "findings": len(findings), "by_severity": dict(Counter(f["severity"] for f in findings)),
                       "instruction_like": len(flagged)}))

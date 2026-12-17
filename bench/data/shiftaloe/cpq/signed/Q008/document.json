@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bolku",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Deivril",
+      "email": "joss.deivril@bolku.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Trothiarn",
+      "email": "odo.trothiarn@shiftaloe.example",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "7247d94f2c2235f1738889b578a795b6876bb5a49df3d75892ba0ac18b0fe405",
+    "document.html": "d42f5f8076e791490a33a3226b3c6d3de85df63a53628340260436ca22432d9c",
+    "document.pdf": "efeac876723eeccd4e6c66d0e757a8d14251c4ce388e978eb1a3ee135ab111f4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f2fa0cbbe7b2a1a7ec17174120f1e30f744dc8fd4b1d1a383376bea9ddcd2f50",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

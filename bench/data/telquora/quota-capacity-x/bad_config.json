@@ -1,0 +1,35 @@
+{
+ "columns": {
+  "Booked On": "close_date",
+  "Client": "account",
+  "Deal No": "deal_id",
+  "Function": "role",
+  "Joined": "start_date",
+  "Kind": "type",
+  "Left": "end_date",
+  "Plan Quota": "quota",
+  "Seller": "rep",
+  "Target Pay": "ote",
+  "Tier": "segment",
+  "Value": "amount"
+ },
+ "currency": "EUR",
+ "plan_start": "2026-12-01",
+ "planned_hires": [
+  {
+   "approved": "2026-12-01",
+   "count": 2,
+   "role": "AE",
+   "segment": "SMB"
+  }
+ ],
+ "quota_quarter_split": [
+  5,
+  21,
+  28,
+  46
+ ],
+ "ramp_month": 5,
+ "target": 4640000.0,
+ "win_rate": 0.25
+}

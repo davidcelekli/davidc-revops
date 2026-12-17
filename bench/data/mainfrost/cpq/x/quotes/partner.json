@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Polthub SA",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Polthub SA",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40765",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Ivo Preindnou",
+  "billing_email": "ap@polthub.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Mainfrost",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MAIN-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Polthub SA only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mainfrost",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ivo Preindnou",
+   "email": "ivo.preindnou@polthub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Thialttaern",
+   "email": "dorin.thialttaern@mainfrost.example",
+   "title": "Strategic Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "MNF-MONIT-BASE-LICEN"
+  },
+  {
+   "quantity": "15",
+   "sku": "MNF-MONIT-PARTI"
+  }
+ ]
+}

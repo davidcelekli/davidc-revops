@@ -1,0 +1,298 @@
+{
+  "account": "Jeicraft Inc",
+  "account_id": "A00036",
+  "arr": [
+    {
+      "arr": 168000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 134400,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "ES",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        168000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 90,
+      "number": "OF-2024-0414",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 168000,
+          "end": "2027-01-31",
+          "fee": 504000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 4800,
+          "qty": 35,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Rooftop lease",
+      "quote_total": 504000,
+      "recurring": 504000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Nyla Gryskfy",
+        "Amos Byme"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 3450
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 504000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 134400,
+            "price": 3840,
+            "qty": 35
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-01-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/reprice.md",
+      "format": "md",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0414-P1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Ugo Dyswun",
+        "Tamsin Kyrndia"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 84000,
+        "date": "2024-02-01",
+        "due": "2024-05-01",
+        "end": "2024-07-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 84000,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2025-01-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 67200,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Gryquur",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 16",
+    "Checking up on us": "Section 4",
+    "Fees": "Section 14",
+    "Form of Conclusion": "Section 5",
+    "House rules": "Section 2",
+    "If part of this does not hold up": "Section 11",
+    "If something goes wrong": "Section 9",
+    "Nature of Generated Output": "Section 13",
+    "People who help us": "Section 12",
+    "Special Terms": "Section 1",
+    "Talking about each other in public": "Section 10",
+    "Term and Renewal": "Section 15",
+    "Training Data and Privacy": "Section 6",
+    "Transferability": "Section 3",
+    "Transport and Liability Cover": "Section 7",
+    "Who owns what": "Section 8"
+  },
+  "segments": [
+    {
+      "annual": 168000,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Rooftop lease",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 134400,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Rooftop lease",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "reprice"
+}

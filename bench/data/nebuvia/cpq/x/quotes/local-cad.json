@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Poloft Ltée",
+ "template": "order_form",
+ "currency": "CAD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Poloft Ltée",
+  "billing_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "company_number": "REG-40395",
+  "registered_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Nell Brandwousk",
+  "billing_email": "ap@poloft.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Nebuvia",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NEBU-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Poloft Ltée only",
+  "data_region": "CA",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Nebuvia",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Nell Brandwousk",
+   "email": "nell.brandwousk@poloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Syltfiss",
+   "email": "wren.syltfiss@nebuvia.example",
+   "title": "Data Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "NBV-SINGL-STATI-LICEN"
+    },
+    {
+     "quantity": "244",
+     "discount_percent": "3.35",
+     "sku": "NBV-SOIL-PROBE-FEED"
+    },
+    {
+     "quantity": "1",
+     "sku": "NBV-STORM-DESK"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

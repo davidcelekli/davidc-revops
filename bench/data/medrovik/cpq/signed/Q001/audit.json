@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MEDR-Q001",
+      "quote_sha256": "017a4aeaf582ca5b521d5f7e7f939f0a0eed8ad64539d44167de1fba7f26a56d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kaia Braeferk",
+          "email": "kaia.braeferk@taeskvaess.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Alder Cuquei",
+          "email": "alder.cuquei@medrovik.example"
+        }
+      ],
+      "document_sha256": "b24760d6855435fa933b89a5942c210049612847f310feed4c83453c7c61398a",
+      "manifest_sha256": "e2086bf311f776ca63ceb2ebbb58e0944c1ab92657650d90325861fee93292d7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "805c3bb6ec8d60884f8f803d8507f5e2eb078797cba2a8f15720415b2ecf2846"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kaia Braeferk",
+      "email": "kaia.braeferk@taeskvaess.example",
+      "signature_text": "Kaia Braeferk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b24760d6855435fa933b89a5942c210049612847f310feed4c83453c7c61398a",
+      "manifest_sha256": "e2086bf311f776ca63ceb2ebbb58e0944c1ab92657650d90325861fee93292d7",
+      "prev_hash": "805c3bb6ec8d60884f8f803d8507f5e2eb078797cba2a8f15720415b2ecf2846",
+      "hash": "ee182be5a0aa583077525e96d9be288c338aee25cab6e8ed3b75c9165f000993"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Alder Cuquei",
+      "email": "alder.cuquei@medrovik.example",
+      "signature_text": "Alder Cuquei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b24760d6855435fa933b89a5942c210049612847f310feed4c83453c7c61398a",
+      "manifest_sha256": "e2086bf311f776ca63ceb2ebbb58e0944c1ab92657650d90325861fee93292d7",
+      "prev_hash": "ee182be5a0aa583077525e96d9be288c338aee25cab6e8ed3b75c9165f000993",
+      "hash": "3c18b1db1ba0dc131dd60ccdd56f12d012fc3e894b4983a1270192bc76fbde01"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b24760d6855435fa933b89a5942c210049612847f310feed4c83453c7c61398a",
+      "manifest_sha256": "e2086bf311f776ca63ceb2ebbb58e0944c1ab92657650d90325861fee93292d7",
+      "prev_hash": "3c18b1db1ba0dc131dd60ccdd56f12d012fc3e894b4983a1270192bc76fbde01",
+      "hash": "b028c31edf3b81b14d107afd35994b370d7ed2da31dce534c7ed640319c1311a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f3bff8a7e1fa84a80919bd3ca3b42a527511d62b7f431cadeb87e3991f6e2dbe",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b24760d6855435fa933b89a5942c210049612847f310feed4c83453c7c61398a",
+      "manifest_sha256": "e2086bf311f776ca63ceb2ebbb58e0944c1ab92657650d90325861fee93292d7",
+      "prev_hash": "b028c31edf3b81b14d107afd35994b370d7ed2da31dce534c7ed640319c1311a",
+      "hash": "141686aabbf15cb0111d7239ec8b1ef4ab40b80f9c7194bc209001544ad69508"
+    }
+  ]
+}

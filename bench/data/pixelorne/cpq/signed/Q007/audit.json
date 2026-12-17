@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PIXE-Q007",
+      "quote_sha256": "0369d87672bbc786206672ed574b904d84b967138684bec63cca66f3dfea8edd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vida Stovjaend",
+          "email": "vida.stovjaend@roline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Peixjy",
+          "email": "nyla.peixjy@pixelorne.example"
+        }
+      ],
+      "document_sha256": "b6f14d2301beb4b5bd277ebef3c9c88fd3d7bbcd36ba54e8651ce52e9a766cf6",
+      "manifest_sha256": "f2a45681d8a0eaad629e7975999a3a1deae60e69727c8b9f805228217d94a7e1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6e1bf118a857b6f193ef6811584bd01bc3dc3b0dd4f4d60d9350c0b8f82b339f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vida Stovjaend",
+      "email": "vida.stovjaend@roline.example",
+      "signature_text": "Vida Stovjaend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b6f14d2301beb4b5bd277ebef3c9c88fd3d7bbcd36ba54e8651ce52e9a766cf6",
+      "manifest_sha256": "f2a45681d8a0eaad629e7975999a3a1deae60e69727c8b9f805228217d94a7e1",
+      "prev_hash": "6e1bf118a857b6f193ef6811584bd01bc3dc3b0dd4f4d60d9350c0b8f82b339f",
+      "hash": "3d0515e17cd5cbf65c939d23537ef76e02406d845cecb4d96ce0b08c52800ca1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Peixjy",
+      "email": "nyla.peixjy@pixelorne.example",
+      "signature_text": "Nyla Peixjy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b6f14d2301beb4b5bd277ebef3c9c88fd3d7bbcd36ba54e8651ce52e9a766cf6",
+      "manifest_sha256": "f2a45681d8a0eaad629e7975999a3a1deae60e69727c8b9f805228217d94a7e1",
+      "prev_hash": "3d0515e17cd5cbf65c939d23537ef76e02406d845cecb4d96ce0b08c52800ca1",
+      "hash": "793facc5bb8c78413df46ba02e8dacecba8558a6edf1cc9a40df4e7658561ce7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b6f14d2301beb4b5bd277ebef3c9c88fd3d7bbcd36ba54e8651ce52e9a766cf6",
+      "manifest_sha256": "f2a45681d8a0eaad629e7975999a3a1deae60e69727c8b9f805228217d94a7e1",
+      "prev_hash": "793facc5bb8c78413df46ba02e8dacecba8558a6edf1cc9a40df4e7658561ce7",
+      "hash": "5f52255f3671df05d83aa7cb32a635b0a6c8d0a0c18149c83dd07079660587d5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "eef23803d24b5f30e33b733dfccf2abb20a004f017dd7f0f5ca607b3e90aecfa",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b6f14d2301beb4b5bd277ebef3c9c88fd3d7bbcd36ba54e8651ce52e9a766cf6",
+      "manifest_sha256": "f2a45681d8a0eaad629e7975999a3a1deae60e69727c8b9f805228217d94a7e1",
+      "prev_hash": "5f52255f3671df05d83aa7cb32a635b0a6c8d0a0c18149c83dd07079660587d5",
+      "hash": "5b2f2e2eccf93a893e14d5cc1ad0f96483102c9d9e260609fd889b67ee609c13"
+    }
+  ]
+}

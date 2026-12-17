@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PIXE-Q003",
+      "quote_sha256": "124aa9d74a7b8b25e9eeba97e3f104c2a684e66952b3c5512eab5776306ca40d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zara Praehound",
+          "email": "zara.praehound@thixline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Nehex",
+          "email": "amos.nehex@pixelorne.example"
+        }
+      ],
+      "document_sha256": "45e3b86fbfacdc27dfe6ee531c5ff0af345d23cf257451f58dfe6d996bc9005e",
+      "manifest_sha256": "ca96c5acdb1ef5d3b75b8bc8ac20eb896b4db73954aadc3803bb322f69b80f89",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "817a82d48f416ac319a93f14442943c8cf76b046677517b33682cd872789bd29"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zara Praehound",
+      "email": "zara.praehound@thixline.example",
+      "signature_text": "Zara Praehound",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "45e3b86fbfacdc27dfe6ee531c5ff0af345d23cf257451f58dfe6d996bc9005e",
+      "manifest_sha256": "ca96c5acdb1ef5d3b75b8bc8ac20eb896b4db73954aadc3803bb322f69b80f89",
+      "prev_hash": "817a82d48f416ac319a93f14442943c8cf76b046677517b33682cd872789bd29",
+      "hash": "1843ce36f1de47355b3049284cbbdab81960a91c02f9b68417a2fe21c1c51423"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Nehex",
+      "email": "amos.nehex@pixelorne.example",
+      "signature_text": "Amos Nehex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "45e3b86fbfacdc27dfe6ee531c5ff0af345d23cf257451f58dfe6d996bc9005e",
+      "manifest_sha256": "ca96c5acdb1ef5d3b75b8bc8ac20eb896b4db73954aadc3803bb322f69b80f89",
+      "prev_hash": "1843ce36f1de47355b3049284cbbdab81960a91c02f9b68417a2fe21c1c51423",
+      "hash": "951932d56d4723334f2dedbde92802b73cd853a1cd70657e0bcb01485d6e5b1e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "45e3b86fbfacdc27dfe6ee531c5ff0af345d23cf257451f58dfe6d996bc9005e",
+      "manifest_sha256": "ca96c5acdb1ef5d3b75b8bc8ac20eb896b4db73954aadc3803bb322f69b80f89",
+      "prev_hash": "951932d56d4723334f2dedbde92802b73cd853a1cd70657e0bcb01485d6e5b1e",
+      "hash": "eefc520bca4baedd8586a7573b7cf4ce210269dc55aecd526bc7a5805862a9d0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "75f8417b93201ea313dcd1abaecfb2acebac2c2d3a5f5e81b732ed84f3fafb9a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "45e3b86fbfacdc27dfe6ee531c5ff0af345d23cf257451f58dfe6d996bc9005e",
+      "manifest_sha256": "ca96c5acdb1ef5d3b75b8bc8ac20eb896b4db73954aadc3803bb322f69b80f89",
+      "prev_hash": "eefc520bca4baedd8586a7573b7cf4ce210269dc55aecd526bc7a5805862a9d0",
+      "hash": "8b811acc04ea7b9784b83e2d95c46c7925a5358f505619c557ab2add1e0991a4"
+    }
+  ]
+}

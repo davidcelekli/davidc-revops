@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dathvale GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Takur",
+      "email": "nell.takur@dathvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Trourkesk",
+      "email": "vero.trourkesk@semvektra.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "333fb84ed099f19364cfbf2348d99c37ac478d125319e8a584ccf7d8dacb9959",
+    "document.html": "a1b14fc5bb0b1621306460635fced2ca537e9480b32d7d4620b70b0f097ebc14",
+    "document.pdf": "f7ef4a5a5097fdd62fc42983bee047b3d2fc572df6e3bf17e195f6a708eb5bab"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "db47d802df6be44ec10b1da377d77274dc41ddeb6ac0040aa02b453ebb032bcd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

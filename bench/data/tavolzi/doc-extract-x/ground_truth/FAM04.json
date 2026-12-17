@@ -1,0 +1,640 @@
+{
+  "account": "Koultstack",
+  "account_id": "A00262",
+  "arr": [
+    {
+      "arr": 5880,
+      "date": "2024-10-01"
+    },
+    {
+      "arr": 10320,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 4200,
+      "date": "2027-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-10-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        5880
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-09-14",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-09-30",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM04/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 4200,
+          "name": "Till plan",
+          "price": 168,
+          "qty": 25
+        },
+        {
+          "annual": 1680,
+          "name": "Weekend support",
+          "price": 168,
+          "qty": 10
+        }
+      ],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2024-0416",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 5880,
+          "end": "2027-09-30",
+          "fee": 17640,
+          "label": "Period 1",
+          "months": 36,
+          "price": 168,
+          "qty": 35,
+          "start": "2024-10-01"
+        }
+      ],
+      "product": "Till plan",
+      "quote_total": 18169,
+      "recurring": 17640,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Yuki Teisyth",
+        "Yuki Vouskquern"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        }
+      ],
+      "start": "2024-10-01",
+      "start_event": null,
+      "tcv": 17640,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 5880,
+        "kind": "commitment",
+        "overage": 3.2,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        6120
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM04/order2.pdf",
+      "format": "pdf",
+      "free_months": 3,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2025-0426",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 6120,
+          "end": "2027-03-31",
+          "fee": 12240,
+          "label": "Period 1",
+          "months": 24,
+          "price": 204,
+          "qty": 30,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Weekend support",
+      "quote_total": 10281,
+      "recurring": 10710,
+      "relation": {
+        "items": "Weekend support",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Ivo Breixdon",
+        "Sian Qualtrym"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 10710,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 6120,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-09-30",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-10-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-01-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 490,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2024-10-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 490,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 490,
+        "date": "2025-01-01",
+        "due": "2025-04-01",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 490,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 490,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 490,
+        "date": "2025-04-01",
+        "due": "2025-06-30",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-07-01",
+        "due": "2025-09-29",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-10-01",
+        "due": "2025-12-30",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 350,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-01-01",
+        "due": "2026-04-01",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 350,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-04-01",
+        "due": "2027-06-30",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-07-01",
+        "due": "2027-09-29",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 350,
+        "date": "2027-10-01",
+        "due": "2027-12-30",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 4590,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2026-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 6120,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Givford",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 4",
+    "Billing and Payment": "Section 20",
+    "Confidentiality": "Section 6",
+    "Construction of Contract Documents": "Section 8",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 5",
+    "Earlier Agreements": "Section 22",
+    "Execution in Counterparts": "Section 7",
+    "Fees": "Section 18",
+    "Force Majeure": "Section 9",
+    "Intellectual Property": "Section 6",
+    "Limitation of Liability": "Section 12",
+    "Limited Warranty": "Section 17",
+    "Maintenance and Support Services": "Section 16",
+    "Maintenance of Insurance": "Section 11",
+    "Notices": "Section 13",
+    "Processing of Personal Data": "Section 8",
+    "Publicity": "Section 14",
+    "Severability": "Section 9",
+    "Special Terms": "Section 2",
+    "Subcontractors": "Section 15",
+    "Surviving Provisions": "Section 10",
+    "Term and Renewal": "Section 19",
+    "Third-Party Claims": "Section 10",
+    "Transfer of Rights": "Section 3",
+    "Usage": "Section 21"
+  },
+  "segments": [
+    {
+      "annual": 4200,
+      "doc": "order1",
+      "end": "2027-09-30",
+      "line": "Till plan",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 1680,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Weekend support",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 6120,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Weekend support",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "partial"
+}

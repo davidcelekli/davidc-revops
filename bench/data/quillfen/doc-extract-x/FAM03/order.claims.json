@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Annual Subscription Fee: £27,000.00",
+      "value": "27000.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Total Contract Value: £81,000.00",
+      "value": "81000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Muvy",
+      "value": "Muvy"
+    },
+    {
+      "field": "discount",
+      "id": "true-4",
+      "page": 4,
+      "quote": "From the amounts so calculated 25 per cent is deducted in favour of the Customer, and the remainder is the agreed price.",
+      "value": 25
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Expiry Date: 31/05/2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Annual Subscription Fee: £27,000.00",
+      "value": "29700.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Total Contract Value: £81,000.00",
+      "value": "89100.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signed On: 15/05/2024",
+      "value": "2024-05-15"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Annual Subscription Fee: £34,000.00",
+      "value": "27000.00"
+    }
+  ]
+}

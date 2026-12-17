@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stialtbase",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Calla Zidrae",
+      "email": "calla.zidrae@stialtbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Vianquor",
+      "email": "pia.vianquor@nebuvia.example",
+      "title": "Data Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a687ee1b39d3722c5aaab9338629af3845cf6cec61c01f0c9367276447e40348",
+    "document.html": "1d70e5eabca60dd6d3f400b614464ac8af68e00731dc42826d8fee91981c6f0b",
+    "document.pdf": "0f2ee6436f959bbd353ff0f77d8e8ed236a04be46d5b3dc6d5ca24f8145f6190"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "329023b3509883cbe2bb5db9ce24b2162ab99dc6e36f3fd503cd4695c762d7f3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

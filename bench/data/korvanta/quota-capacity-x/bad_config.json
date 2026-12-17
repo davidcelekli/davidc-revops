@@ -1,0 +1,29 @@
+{
+ "columns": {
+  "Booked On": "close_date",
+  "Client": "account",
+  "Deal No": "deal_id",
+  "Function": "role",
+  "Joined": "start_date",
+  "Kind": "type",
+  "Left": "end_date",
+  "Plan Quota": "quota",
+  "Quota Last Year": "prior_quota",
+  "Seller": "rep",
+  "Target Pay": "ote",
+  "Tier": "segment",
+  "Value": "amount"
+ },
+ "currency": "BRL",
+ "plan_start": "2026-12-01",
+ "planned_hires": [],
+ "quota_quarter_split": [
+  25,
+  25,
+  25,
+  25
+ ],
+ "ramp_month": 5,
+ "target": 2980000.0,
+ "win_rate": 0.25
+}

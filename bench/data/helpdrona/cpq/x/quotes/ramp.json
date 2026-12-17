@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Gaevale Pty Ltd",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 36,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Gaevale Pty Ltd",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40617",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Cora Proundpryl",
+  "billing_email": "ap@gaevale.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Gaevale Pty Ltd only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Proundpryl",
+   "email": "cora.proundpryl@gaevale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "28560",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "30",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "HLP-ESCAL-DESK"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "28560",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "60",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "HLP-ESCAL-DESK"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "28560",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "90",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "HLP-ESCAL-DESK"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

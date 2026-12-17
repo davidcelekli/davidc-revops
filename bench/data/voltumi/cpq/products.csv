@@ -1,0 +1,10 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+VLT-API-REQUE-THOUS,API requests (thousand),usage,"API requests (thousand) (usage, per request)",0.76,request,usage,true,AUD
+VLT-CONNE-CONTR,Connected controller,seats,"Connected controller (seats, per controller)",530,controller,recurring,true,AUD
+VLT-DEMAN-RESPO-EVENT,Demand-response event,usage,"Demand-response event (usage, per event)",7.6,event,usage,true,AUD
+VLT-ENERG-MANAG-TRAIN,Energy manager training,services,"Energy manager training (services, per day)",4700,day,one_time,true,AUD
+VLT-ENGIN-ON-CALL,Engineer on call,support,"Engineer on call (support, per year)",16000,year,recurring,true,AUD
+VLT-MANAG-ENERG,Managed energy,usage,"Managed energy (usage, per MWh)",3,MWh,usage,true,AUD
+VLT-RETIR-LOG-EXPOR,Retired log export,addons,"Retired log export (addons, per year)",5600,year,recurring,false,AUD
+VLT-SITE-CONNE,Site connection,services,"Site connection (services, per project)",12000,project,one_time,true,AUD
+VLT-SITE-PLATF-FEE,Site platform fee,platform,"Site platform fee (platform, per year)",46600,year,recurring,true,AUD

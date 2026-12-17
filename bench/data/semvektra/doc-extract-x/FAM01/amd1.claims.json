@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 9% of the fees in effect during the immediately preceding term.",
+      "value": 9
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: January 1, 2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Kiaford",
+      "value": "Kiaford"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 9% of the fees in effect during the immediately preceding term.",
+      "value": 10
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 16% of the fees in effect during the immediately preceding term.",
+      "value": 9
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-8",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

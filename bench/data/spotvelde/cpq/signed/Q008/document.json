@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kuline Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Vimdy",
+      "email": "kit.vimdy@kuline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Nuhask",
+      "email": "sian.nuhask@spotvelde.example",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "2dadc14213a3271dd210e33291a41490d206cd00f8cabcb7502bdfa0e9437a14",
+    "document.html": "d38052d69d33491cdf9b0a6677195a01166bf3db8426656e8382a3fed46ef7b2",
+    "document.pdf": "9949847c5737b2f44d59a8d768563c4c48baf35c7eda78555be4135124861cd9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e042250e325db1db7c94e72664fe0db38ad0611697a38b730db5ec907710ae4f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

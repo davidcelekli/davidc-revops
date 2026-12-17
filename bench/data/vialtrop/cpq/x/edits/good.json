@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "5450",
+    "billing": "recurring",
+    "currency": "EUR"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "VLT-INSUL-BOX-CONTR",
+   "currency": "EUR",
+   "set": {
+    "list_price": "7800"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price EUR",
+   "set": {
+    "config": {
+     "currency": "EUR",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "7800"
+      },
+      {
+       "from": "20",
+       "unit_price": "7020"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

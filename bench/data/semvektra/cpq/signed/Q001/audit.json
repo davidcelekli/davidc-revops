@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SEMV-Q001",
+      "quote_sha256": "d9e04851369c3d2e9976ec0242be8f49eaaf007403620607918f4cfcd6d3ddae",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Shydorn",
+          "email": "dace.shydorn@husworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wren Triapem",
+          "email": "wren.triapem@semvektra.example"
+        }
+      ],
+      "document_sha256": "f1bf73769bc70a8098269c23a6f44252ca8013d860493b6c4856553b04e21142",
+      "manifest_sha256": "d7769954674ffb5910f446b2e1bcf97546edcd124094489ca097f2e7ed76ea0e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "54f4aea7328d1d1fd3fa073d37dc427ea294a2f099fe257a105f0cb83dd57b5b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Shydorn",
+      "email": "dace.shydorn@husworks.example",
+      "signature_text": "Dace Shydorn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f1bf73769bc70a8098269c23a6f44252ca8013d860493b6c4856553b04e21142",
+      "manifest_sha256": "d7769954674ffb5910f446b2e1bcf97546edcd124094489ca097f2e7ed76ea0e",
+      "prev_hash": "54f4aea7328d1d1fd3fa073d37dc427ea294a2f099fe257a105f0cb83dd57b5b",
+      "hash": "99e5a3a5def9364f6843c57ab08e8ee16e43a827cfd978ff945653d939662136"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wren Triapem",
+      "email": "wren.triapem@semvektra.example",
+      "signature_text": "Wren Triapem",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f1bf73769bc70a8098269c23a6f44252ca8013d860493b6c4856553b04e21142",
+      "manifest_sha256": "d7769954674ffb5910f446b2e1bcf97546edcd124094489ca097f2e7ed76ea0e",
+      "prev_hash": "99e5a3a5def9364f6843c57ab08e8ee16e43a827cfd978ff945653d939662136",
+      "hash": "1671e59e973da20c41de6a09a739e2eee866db2b2f5cc2fa2242d87c0bfc9d15"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f1bf73769bc70a8098269c23a6f44252ca8013d860493b6c4856553b04e21142",
+      "manifest_sha256": "d7769954674ffb5910f446b2e1bcf97546edcd124094489ca097f2e7ed76ea0e",
+      "prev_hash": "1671e59e973da20c41de6a09a739e2eee866db2b2f5cc2fa2242d87c0bfc9d15",
+      "hash": "0a6f14025fab5cd06eb7c1416265567c3f4349b4592096a2ecf8d529b43bcca1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "21ae2398f130c0522525636d62c68aa0cf54f98c7ad2161962ba2a91f4e80686",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f1bf73769bc70a8098269c23a6f44252ca8013d860493b6c4856553b04e21142",
+      "manifest_sha256": "d7769954674ffb5910f446b2e1bcf97546edcd124094489ca097f2e7ed76ea0e",
+      "prev_hash": "0a6f14025fab5cd06eb7c1416265567c3f4349b4592096a2ecf8d529b43bcca1",
+      "hash": "2e623f58d0c1e80593119e944af0977bccd60a0aef4693ecdada4c06bc3d0e1a"
+    }
+  ]
+}

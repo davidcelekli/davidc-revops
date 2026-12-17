@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 April 2026",
+      "value": "2026-04-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "A renewal quote showing a rise above 10% is to be read as if it showed a rise of exactly 10%, and a smaller rise, or none, stays as quoted.",
+      "value": 10
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Brouvale LLC",
+      "value": "Brouvale LLC"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 April 2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "A renewal quote showing a rise above 10% is to be read as if it showed a rise of exactly 10%, and a smaller rise, or none, stays as quoted.",
+      "value": 11
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Customer: Brouvale LLC",
+      "value": "Brouvale LLC"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 8 April 2026",
+      "value": "2026-04-01"
+    }
+  ]
+}

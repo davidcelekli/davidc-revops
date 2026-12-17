@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Faro Wiabri",
+    "billing_email": "ap@quamark.example",
+    "company_number": "CN-88356",
+    "name": "Quamark",
+    "phone": "555-0120",
+    "po_number": "PO-5955",
+    "registered_address": "27 Example Road",
+    "tax_id": "EX-TAX-921616"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+      "quantity": "5",
+      "sku": "STL-ANTEN-SERVI"
+    }
+  ],
+  "name": "Order form: Quamark",
+  "signatories": [
+    {
+      "email": "faro.wiabri@quamark.example",
+      "name": "Faro Wiabri",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ines.baziath@satellune.example",
+      "name": "Ines Baziath",
+      "role": "provider",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Quamark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SATE-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Satellune Ltd",
+    "seller_name": "Satellune",
+    "use_case": "Operations for Quamark"
+  }
+}

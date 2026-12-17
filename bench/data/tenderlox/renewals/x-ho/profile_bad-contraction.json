@@ -1,0 +1,18 @@
+{
+ "contraction_share": "a lot",
+ "motion": "sales-led",
+ "product": "infrastructure",
+ "signals": {
+  "link_plan_quality": {
+   "direction": "higher",
+   "scale": "score",
+   "weight": 20
+  },
+  "radios_keyed_in_date": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Graskaer Co., Ltd.",
+ "template": "amendment",
+ "currency": "KRW",
+ "term_months": 9,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Graskaer Co., Ltd.",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40617",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Kit Muxgryrn",
+  "billing_email": "ap@graskaer.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Voxumi",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-VOXU-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Graskaer Co., Ltd. only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voxumi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Muxgryrn",
+   "email": "kit.muxgryrn@graskaer.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ada Stuvfia",
+   "email": "ada.stuvfia@voxumi.example",
+   "title": "Founding Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Rest of term",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "10575000",
+     "description": "Upgrade, rest of term",
+     "upgrade_from": {
+      "sku": "VXM-SPEEC-PLATF-FEE",
+      "quantity": "1",
+      "remaining_months": 9
+     },
+     "sku": "PLAT-PLUS"
+    }
+   ]
+  }
+ ]
+}

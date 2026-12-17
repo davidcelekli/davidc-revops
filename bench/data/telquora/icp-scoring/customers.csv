@@ -1,0 +1,173 @@
+Cust No,Fld Company,Fld Domain,Fld Industry,Fld Sub Industry,Fld NAICS,Fld Employees,Fld Country,Fld State,Fld Funding Stage,Fld Company Type,Fld Use Case,Fld Tech Stack,Fld GTM Share %,Result Flag,Fld Churn Reason,Fld ARR,Fld Lifetime Revenue,start_date,Fld Sales Cycle Days
+A00001,Cepoint,cepoint.example,Car makers,,,107,DE,,Series A,private,operations,erp-z,12.9,churned,Price,59300,,2021-11-01,
+A00002,Mavwell,mavwell.example,Utilities,,,2590,CH,,Series B,private,automation,billing-q;warehouse-x,17.52,churned,Competitor,242000,,2021-03-01,
+A00003,Zavmere,zavmere.example,Utilities,,,944,DE,,Series A,private,analytics,crm-y;erp-z;warehouse-x,15.88,churned,Missing feature,56100,,2021-12-01,
+A00004,Jouvale,jouvale.example,Car makers,,,109,DE,,Public,private,compliance,erp-z,5.9,churned,Competitor,50400,,2021-08-01,
+A00005,Saeskmere GmbH,saeskmere.example,Utilities,,,1749,DE,,Private,private,reporting,billing-q;hris-h,22,churned,Missing feature,353378.7,353378.7,2021-08-01,67
+A00006,Leihub Ltd,leihub.example,Car makers,,,131,CH,,Seed,private,automation,ticketing-t,9.47,churned,No decision,81199.99,,2021-03-01,
+A00007,Wialthiv,wialthiv.example,Utilities,,,986,DE,,Seed,private,analytics,bi-k;hris-h,20.72,churned,Timing,98114,98114,2021-06-01,72
+A00008,Quengrove Ltd,quengrove.example,Car makers,,,313,PL,,Series C,private,compliance,bi-k;crm-y,11.57,churned,Price,36096.41,36096.41,2021-02-01,41
+A00009,Breiskgrove Ltd,breiskgrove.example,Utilities,,,13945,CH,,Public,public,automation,billing-q,29.33,churned,Timing,76475.63,152760.82,2021-09-01,77
+A00010,Dorngyn,dorngyn.example,Car makers,,,3786,GB,,Private,private,reporting,warehouse-x,26.57,churned,No decision,289000,,2021-06-01,
+A00011,Japort BV,japort.example,Fleet operators,,,7196,CH,,Series C,public,automation,crm-y,19.74,churned,No budget,270000,,2021-10-01,
+A00012,Helford,helford.example,Security services,,,1027,DE,,Series A,private,compliance,bi-k;hris-h;payments-p,27.57,churned,Champion left,39600,,2021-05-01,
+A00013,Helgro,helgro.example,Utilities,,,123,PL,,Seed,private,analytics,hris-h;ticketing-t,24.12,churned,Competitor,119071.59,201805.3,2021-06-01,50
+A00014,Treingate Ltd,treingate.example,Utilities,,,2407,GB,,Series C,private,operations,hris-h;payments-p,16.84,active,,516040.37,1031922.9,2021-03-01,44
+A00015,Ziathworks Pty Ltd,ziathworks.example,Fleet operators,,,910,DE,,Seed,private,operations,billing-q,10.9,churned,Price,51500,,2021-05-01,
+A00016,Foustack,foustack.example,Car makers,,,110,CH,,Public,private,automation,erp-z;payments-p,18.17,churned,Timing,48800,,2021-11-01,
+A00017,Gelridge,gelridge.example,Car makers,,,1180,GB,,Series A,private,reporting,erp-z,23.06,churned,Missing feature,285770.36,285770.36,2021-09-01,70
+A00018,Kenstack plc,kenstack.example,Security services,,,65184,DE,,Series B,private,reporting,erp-z;payments-p,4.86,active,,1493085.93,1493085.93,2021-07-01,59
+A00019,Cicaelt,cicaelt.example,Security services,,,705,DE,,Public,private,automation,crm-y;erp-z;payments-p,6.08,active,,109412.94,318375.74,2021-06-01,45
+A00020,Saemark,saemark.example,Car makers,,,1708,DE,,Series C,private,operations,billing-q;crm-y;warehouse-x,22.01,active,,323097.6,940853.76,2021-11-01,47
+A00021,Cyscraft,cyscraft.example,Fleet operators,,,219,DE,,Series B,private,analytics,crm-y;payments-p;warehouse-x,18.79,active,,166912,318362.32,2021-06-01,39
+A00022,Gouvtar,gouvtar.example,Utilities,,,1015,CH,,Private,private,operations,ticketing-t,9.62,churned,No budget,117000,,2021-12-01,
+A00023,Wisoth,wisoth.example,Car makers,,,1173,DE,,Private,private,operations,crm-y;ticketing-t,7.6,churned,Competitor,296571.9,296571.9,2021-12-01,42
+A00024,Drisklalt,drisklalt.example,Security services,,,1032,DE,,Series A,private,analytics,bi-k,4.55,active,,97560,346897.85,2021-02-01,105
+A00025,Thouwae,thouwae.example,Utilities,,,185,DE,,Series C,private,operations,bi-k;hris-h;payments-p,15.18,churned,Timing,97200,,2021-04-01,
+A00026,Waeskpoint Pty Ltd,waeskpoint.example,Car makers,,,117,PL,,Public,private,automation,erp-z,29.06,churned,Timing,62302.8,62302.8,2021-09-01,40
+A00027,Trasgrove,trasgrove.example,Utilities,,,1832,DE,,Series B,private,operations,crm-y;ticketing-t,14.24,active,,264576,759075.66,2021-11-01,38
+A00028,Thaerloft Oy,thaerloft.example,Utilities,,,3827,CH,,Series B,private,compliance,bi-k;payments-p,23.48,active,,527398.65,1556862.69,2021-07-01,28
+A00029,Neltthi Ltd,neltthi.example,Fleet operators,,,596,DE,,Series C,private,compliance,hris-h,14.8,churned,No decision,96625,96625,2021-12-01,53
+A00030,Driskthex plc,driskthex.example,Fleet operators,,,5719,CH,,Series C,public,automation,payments-p,6.34,churned,Champion left,228295.34,228295.34,2021-02-01,59
+A00031,Pylridge,pylridge.example,Car makers,,,18034,DE,,Series C,private,reporting,payments-p,13.5,active,,1663080,4942025.5,2021-03-01,153
+A00032,Loltwou AG,loltwou.example,Car makers,,,108632,DE,,Series A,public,operations,billing-q;payments-p;warehouse-x,9.03,active,,1433398.15,2770472.99,2021-12-01,84
+A00033,Vuport,vuport.example,Utilities,,,2364,DE,,Private,private,operations,billing-q;payments-p,16.7,churned,Competitor,201515.17,201515.17,2021-11-01,53
+A00034,Droridge Oy,droridge.example,Fleet operators,,,8191,DE,,Private,public,compliance,bi-k;erp-z;hris-h,3.77,churned,Champion left,189648.05,374053.05,2021-03-01,106
+A00035,Pyltpoint AG,pyltpoint.example,Car makers,,,512,GB,,Series A,private,operations,ticketing-t,10.62,churned,Champion left,45500,,2021-07-01,
+A00036,Thilbase,thilbase.example,Car makers,,,13058,DE,,Series C,private,compliance,payments-p;ticketing-t,6.13,churned,No budget,212796.85,211868.22,2021-06-01,55
+A00037,Styxdrass,styxdrass.example,Utilities,,,157,PL,,Private,private,operations,bi-k;billing-q,11.17,churned,No decision,80300,23548.08,2021-07-01,109
+A00038,Piaria SA,piaria.example,Car makers,,,362,CH,,Series B,private,operations,bi-k;crm-y;warehouse-x,15.21,churned,No budget,96625.01,182331.4,2021-07-01,51
+A00039,Hithmark Inc,hithmark.example,Utilities,,,189,DE,,Series A,private,automation,bi-k;ticketing-t,22.6,active,,102400,276833.66,2021-03-01,105
+A00040,Shaegate,shaegate.example,Utilities,,,1765,DE,,Private,private,automation,billing-q;erp-z,27.64,active,,367312,1102141.6,2021-12-01,55
+A00041,Toufield,toufield.example,Security services,,,267,DE,,Public,private,compliance,billing-q;erp-z;hris-h,5.28,churned,Missing feature,52200,,2021-07-01,
+A00042,Noport,noport.example,Utilities,,,231,GB,,Series B,private,operations,billing-q;erp-z;warehouse-x,10.57,churned,Missing feature,69300,,2021-08-01,
+A00043,Daethford,daethford.example,Security services,,,220,GB,,Series C,private,operations,billing-q;payments-p,6.85,churned,Price,55600,,2021-10-01,
+A00044,Praeltfield Pty Ltd,praeltfield.example,Security services,,,649,DE,,Series A,private,reporting,crm-y;erp-z;warehouse-x,27.86,churned,No decision,88605.1,88605.1,2021-03-01,100
+A00045,Gorkstack,gorkstack.example,Car makers,,,1027,DE,,Public,private,analytics,billing-q;hris-h,22.72,churned,No decision,60400,30777.34,2021-09-01,28
+A00046,Faendport,faendport.example,Security services,,,1598,DE,,Public,private,operations,erp-z,3.18,active,,346953.84,902456.83,2021-02-01,102
+A00047,Gumere,gumere.example,Security services,,,6161,GB,,Private,private,analytics,billing-q;hris-h;warehouse-x,23.5,active,,365217.08,1742750.14,2021-12-01,62
+A00048,Cocraft,cocraft.example,Fleet operators,,,3415,DE,,Series C,private,reporting,billing-q,21.03,active,,421728.8,1157942.78,2021-12-01,36
+A00049,Brufield Ltd,brufield.example,Utilities,,,6404,GB,,Seed,public,analytics,billing-q,24.28,active,,329336.24,947308.21,2022-01-01,103
+A00050,Pysha SA,pysha.example,Car makers,,,5489,GB,,Public,private,analytics,ticketing-t,13.84,active,,362295.48,737936.01,2021-07-01,95
+A00051,Vuvgrove GmbH,vuvgrove.example,Fleet operators,,,12669,DE,,Public,public,operations,crm-y;erp-z;payments-p,28.66,churned,Competitor,298614.5,310411.64,2021-10-01,129
+A00052,Waestack SA,waestack.example,Car makers,,,137371,CH,,Series A,public,analytics,billing-q;crm-y;hris-h,28.75,active,,1926851.43,7436603.62,2021-02-01,107
+A00053,Souspoint Inc,souspoint.example,Security services,,,3108,GB,,Series B,private,operations,hris-h,9.05,churned,No decision,299121.22,583913.66,2021-11-01,71
+A00054,Diaford,diaford.example,Fleet operators,,,5209,DE,,Series C,private,operations,bi-k;billing-q,22.25,churned,No budget,173971.72,342701.72,2022-01-01,107
+A00055,Troline Oy,troline.example,Security services,,,6625,PL,,Series B,private,automation,billing-q,22.61,active,,313010.23,916556.1,2022-01-01,47
+A00056,Wiamark LLC,wiamark.example,Security services,,,255,DE,,Series A,private,compliance,crm-y,7.36,active,,72014.36,158699.15,2021-12-01,47
+A00057,Soxloft,soxloft.example,Security services,,,90,GB,,Series B,private,compliance,erp-z,2.79,churned,Price,22900,,2021-05-01,
+A00058,Gruskhub BV,gruskhub.example,Utilities,,,124801,DE,,Private,private,automation,billing-q;ticketing-t,10.66,active,,2974089.6,8611526.35,2021-12-01,33
+A00059,Thaexstack BV,thaexstack.example,Utilities,,,174,PL,,Series B,private,compliance,billing-q;ticketing-t,28.67,churned,No budget,44700,,2021-07-01,
+A00060,Druwell,druwell.example,Fleet operators,,,318,DE,,Public,private,automation,hris-h;payments-p,7.82,churned,Champion left,74318.34,74318.34,2021-06-01,73
+A00061,Treisshou BV,treisshou.example,Security services,,,81308,DE,,Private,public,analytics,bi-k;erp-z;hris-h,6.84,active,,1249752,2440178.16,2021-09-01,35
+A00062,Messsen Pty Ltd,messsen.example,Car makers,,,180,DE,,Series C,private,automation,crm-y;hris-h,12.42,churned,Missing feature,43600,,2021-08-01,
+A00063,Digate,digate.example,Utilities,,,88,GB,,Series A,private,automation,crm-y,19.68,churned,No decision,96625,96625,2021-02-01,91
+A00064,Norquaern,norquaern.example,Fleet operators,,,3819,PL,,Series C,private,compliance,crm-y,4.46,churned,Missing feature,399675.04,399675.04,2021-11-01,57
+A00065,Shiassbase,shiassbase.example,Utilities,,,99,PL,,Series C,private,reporting,erp-z;ticketing-t,26.04,churned,Missing feature,82131.25,82131.25,2021-07-01,66
+A00066,Govgrove Ltd,govgrove.example,Utilities,,,1332,CH,,Seed,private,reporting,crm-y;payments-p,26.84,churned,Missing feature,120000,,2021-01-01,
+A00067,Taethdiav,taethdiav.example,Car makers,,,3762,PL,,Series B,private,automation,hris-h,12.77,active,,336086.01,968524.71,2021-04-01,110
+A00068,Sheiwell,sheiwell.example,Car makers,,,769,CH,,Private,private,compliance,bi-k;payments-p,3.64,churned,No decision,56700,,2021-03-01,
+A00069,Tryrklith BV,tryrklith.example,Utilities,,,311,PL,,Seed,private,operations,ticketing-t,19.76,churned,No decision,31000,,2021-08-01,
+A00070,Keirfield,keirfield.example,Car makers,,,165,PL,,Series B,private,compliance,erp-z;ticketing-t,18.34,churned,Price,58100,,2021-10-01,
+A00071,Lessteir,lessteir.example,Car makers,,,431,PL,,Series B,private,compliance,bi-k;billing-q;erp-z,16.13,churned,Timing,56400,,2021-07-01,
+A00072,Ceiltpoint Ltd,ceiltpoint.example,Car makers,,,17328,DE,,Public,private,analytics,erp-z;payments-p;ticketing-t,24.23,active,,641456,1863050.01,2021-08-01,27
+A00073,Proussvale,proussvale.example,Utilities,,,178448,DE,,Series C,private,operations,bi-k;crm-y;payments-p,15.63,active,,1697068.12,4438298.28,2021-04-01,90
+A00074,Viaxbrour,viaxbrour.example,Car makers,,,9331,DE,,Series B,private,operations,billing-q;erp-z;ticketing-t,25.54,active,,519850,1014670.41,2021-03-01,78
+A00075,Thiahei Inc,thiahei.example,Utilities,,,224,DE,,Seed,private,reporting,bi-k;erp-z;warehouse-x,13.85,churned,Timing,114152.36,312036.14,2021-07-01,91
+A00076,Trultstack,trultstack.example,Security services,,,1159,CH,,Private,private,analytics,ticketing-t,15.37,churned,Timing,548000,,2021-05-01,
+A00077,Kournline Ltd,kournline.example,Car makers,,,103327,DE,,Seed,private,reporting,hris-h,14.82,active,,1983657.9,5835169.54,2021-07-01,58
+A00078,Graendridge,graendridge.example,Utilities,,,966,GB,,Public,private,compliance,hris-h;ticketing-t,24.68,active,,96625,282401.84,2021-09-01,52
+A00079,Haestoult Pty Ltd,haestoult.example,Security services,,,92,DE,,Series C,private,operations,ticketing-t,1.04,churned,Champion left,96625,96625,2021-07-01,90
+A00080,Grugate,grugate.example,Utilities,,,2614,DE,,Seed,private,analytics,ticketing-t,23.58,active,,373898.7,1986790.1,2021-01-01,56
+A00081,Dorkpoint,dorkpoint.example,Security services,,,1025,PL,,Series C,private,analytics,billing-q;hris-h,9.75,churned,No budget,59900,,2021-04-01,
+A00082,Drawound LLC,drawound.example,Car makers,,,25073,CH,,Series C,private,analytics,erp-z;hris-h,18.77,active,,1657047.87,6810831.93,2022-06-06,155
+A00088,Kantael Oy,kantael.example,Car makers,,,7174,PL,,Series C,public,analytics,crm-y,8.45,active,,527920.7,1416577.06,2022-07-14,179
+A00090,Grirnridge plc,grirnridge.example,Fleet operators,,,20812,DE,,Series C,public,automation,payments-p;ticketing-t,16.57,active,,1854921.8,7239408.12,2022-04-06,71
+A00091,Gruzae,gruzae.example,Security services,,,143,CH,,Series C,private,automation,billing-q;crm-y,4.64,churned,Competitor,84932.93,169286.58,2022-06-02,123
+A00094,Nouxbase,nouxbase.example,Car makers,,,8126,DE,,Public,public,automation,hris-h,9.31,active,,196333.2,976321.48,2022-04-15,63
+A00095,Pindstack,pindstack.example,Utilities,,,332,PL,,Series A,private,reporting,bi-k;billing-q,3.42,churned,Missing feature,78942.62,78942.62,2022-04-01,34
+A00097,Briaskba,briaskba.example,Utilities,,,14419,DE,,Series B,public,analytics,payments-p,17.38,active,,276407.48,769401.77,2022-07-27,138
+A00098,Gaelvysk Ltd,gaelvysk.example,Utilities,,,726,GB,,Series C,private,automation,billing-q;erp-z;ticketing-t,18.66,churned,No budget,87152.65,170153.53,2022-05-26,69
+A00105,Fernwell,fernwell.example,Utilities,,,13821,DE,,Seed,public,automation,bi-k;crm-y,13.79,active,,158288,459028.04,2022-08-24,131
+A00106,Laxdi,laxdi.example,Car makers,,,1139,DE,,Series C,private,operations,erp-z;payments-p;ticketing-t,24.63,active,,126463.43,569643.83,2023-01-03,256
+A00109,Wassshol AG,wassshol.example,Fleet operators,,,1237,DE,,Series C,private,compliance,ticketing-t,4.4,churned,Timing,282482.37,282482.37,2022-11-14,172
+A00118,Tiandstia BV,tiandstia.example,Fleet operators,,,130413,DE,,Series B,private,automation,billing-q;ticketing-t,7.09,active,,848598.66,2505751.92,2023-03-31,278
+A00121,Heicraft,heicraft.example,Utilities,,,895,CH,,Private,private,compliance,crm-y,3.93,active,,112540.08,319211.5,2022-09-24,83
+A00122,Fazer plc,fazer.example,Fleet operators,,,58283,DE,,Seed,public,compliance,ticketing-t,22.53,active,,2329200,6852514.12,2023-01-18,186
+A00123,Thaetu,thaetu.example,Utilities,,,22411,GB,,Seed,private,operations,crm-y,23.32,active,,1263979.69,3660280.52,2022-10-14,85
+A00133,Baeport Oy,baeport.example,Car makers,,,204,DE,,Series B,private,automation,billing-q;warehouse-x,19.67,churned,Timing,88122,88122,2023-01-04,50
+A00136,Cisshub plc,cisshub.example,Fleet operators,,,1249,CH,,Series B,private,compliance,bi-k;erp-z;ticketing-t,4.33,churned,Champion left,372591.68,372591.68,2023-03-15,102
+A00137,Vyridge,vyridge.example,Security services,,,8457,CH,,Series C,public,compliance,bi-k;erp-z;ticketing-t,15.51,churned,Champion left,350434.58,350434.58,2023-06-28,202
+A00142,Teinport,teinport.example,Utilities,,,11616,PL,,Series B,private,automation,erp-z,5.12,active,,263825.02,528139.3,2023-03-24,93
+A00153,Jussbase,jussbase.example,Car makers,,,134,DE,,Public,private,automation,crm-y;erp-z,17.29,active,,116949.6,228204.6,2023-05-16,98
+A00154,Zouloft,zouloft.example,Utilities,,,13491,DE,,Public,public,operations,payments-p;warehouse-x,7.63,churned,No decision,302490,302490,2023-03-27,46
+A00155,Thouvgrav,thouvgrav.example,Car makers,,,1234,PL,,Seed,private,compliance,bi-k,7.98,active,,154566,455139.97,2023-06-22,132
+A00161,Briaryn,briaryn.example,Car makers,,,6110,DE,,Private,public,operations,billing-q;erp-z,5.6,churned,No budget,287174.16,560424.15,2023-07-31,124
+A00163,Miaport Pty Ltd,miaport.example,Utilities,,,123,DE,,Series A,private,operations,hris-h,26.96,churned,Price,99760,196385,2023-06-10,70
+A00165,Haeskmark SA,haeskmark.example,Utilities,,,387,DE,,Public,private,compliance,hris-h,17.22,churned,Competitor,96625,96625,2023-07-03,90
+A00171,Manpoint,manpoint.example,Utilities,,,953,GB,,Series A,private,operations,crm-y;hris-h,25.1,active,,110100,388677.98,2023-07-05,58
+A00174,Figrove,figrove.example,Car makers,,,900,PL,,Series B,private,automation,hris-h,5.04,churned,No budget,96625,179142.75,2023-09-08,102
+A00175,Maemford,maemford.example,Utilities,,,2924,CH,,Public,private,compliance,ticketing-t,17.48,active,,387095.88,1529066.66,2023-11-01,132
+A00187,Goumthylt,goumthylt.example,Utilities,,,118289,DE,,Series B,private,compliance,bi-k,15.53,active,,1804500,3608655,2024-01-19,142
+A00188,Vialtstae Ltd,vialtstae.example,Car makers,,,1709,DE,,Seed,private,analytics,erp-z,7.49,active,,317136.3,1162634.57,2023-11-12,74
+A00195,Caeskcraft SA,caeskcraft.example,Fleet operators,,,109,DE,,Public,private,automation,erp-z;warehouse-x,1.51,active,,101850,101850,2024-01-14,83
+A00199,Taexgru plc,taexgru.example,Car makers,,,1671,DE,,Private,private,analytics,billing-q;crm-y,5.64,active,,359674.06,359674.06,2023-12-28,46
+A00200,Nesport,nesport.example,Fleet operators,,,197,PL,,Series A,private,automation,billing-q;warehouse-x,2.15,churned,No decision,78556.13,78556.13,2024-04-14,149
+A00201,Jaridge Pty Ltd,jaridge.example,Security services,,,1125,CH,,Series C,private,operations,bi-k,29.92,churned,Timing,250899.99,250899.99,2024-01-19,60
+A00202,Pirkae,pirkae.example,Utilities,,,41656,PL,,Series C,private,reporting,billing-q;ticketing-t;warehouse-x,11.29,active,,1092906.77,2133991.37,2024-04-02,134
+A00203,Weindnark,weindnark.example,Car makers,,,262,PL,,Private,private,compliance,crm-y,14.25,churned,Missing feature,96625,96625,2023-12-30,38
+A00204,Laelru Ltd,laelru.example,Fleet operators,,,216,GB,,Public,private,automation,ticketing-t,3.71,active,,77976.39,77976.39,2024-01-26,62
+A00213,Ryrncraft,ryrncraft.example,Security services,,,795,DE,,Seed,private,analytics,bi-k,24.67,active,,91882.69,94039.2,2024-04-09,101
+A00215,Styfian,styfian.example,Car makers,,,1687,DE,,Series B,private,reporting,bi-k;crm-y,15.09,active,,327590,327590,2024-04-16,98
+A00216,Zuline,zuline.example,Utilities,,,13388,DE,,Seed,public,compliance,billing-q,13.27,active,,284725,284725,2024-04-16,96
+A00217,Shondwell Ltd,shondwell.example,Car makers,,,41402,CH,,Series C,private,automation,ticketing-t,17.41,active,,1265055.66,4196612.55,2024-06-07,147
+A00226,Jyxvale,jyxvale.example,Car makers,,,369,PL,,Series A,private,compliance,crm-y;erp-z,7.91,active,,80604.15,158870.4,2024-04-28,60
+A00229,Peincraft Pty Ltd,peincraft.example,Utilities,,,4033,GB,,Series C,private,analytics,billing-q;crm-y;erp-z,27.89,active,,269219.72,260449.76,2024-05-10,65
+A00232,Grirvae SA,grirvae.example,Security services,,,281,DE,,Series C,private,analytics,payments-p;warehouse-x,2.41,active,,113098.2,309596.2,2024-06-07,85
+A00236,Vouridge,vouridge.example,Utilities,,,490,CH,,Series C,private,analytics,ticketing-t;warehouse-x,13.53,churned,No decision,96625.01,96625.01,2024-08-15,139
+A00240,Dripoint Oy,dripoint.example,Security services,,,4010,PL,,Seed,private,reporting,bi-k;payments-p;ticketing-t,24.62,active,,599297.11,982477.5,2024-06-11,55
+A00241,Kaegrove,kaegrove.example,Utilities,,,735,PL,,Seed,private,compliance,ticketing-t;warehouse-x,6.58,active,,102400,219791.39,2024-06-27,60
+A00247,Couport,couport.example,Car makers,,,808,GB,,Private,private,reporting,bi-k;crm-y;hris-h,14.04,active,,102603.81,301628.81,2024-07-21,57
+A00249,Werkhub LLC,werkhub.example,Utilities,,,320,DE,,Series A,private,operations,bi-k;erp-z,7.23,churned,Price,90726.4,174983.4,2024-09-27,121
+A00261,Divale,divale.example,Car makers,,,8046,DE,,Public,public,analytics,crm-y;erp-z,24.01,active,,420300,816430.8,2025-01-13,147
+A00265,Mexpoint Pty Ltd,mexpoint.example,Car makers,,,629,CH,,Seed,private,automation,billing-q;warehouse-x,17.79,active,,102399.98,276452.56,2024-11-15,70
+A00269,Russford GmbH,russford.example,Utilities,,,867,PL,,Private,private,operations,crm-y;warehouse-x,9.93,active,,81954.48,81954.48,2025-02-06,150
+A00270,Drygrove GmbH,drygrove.example,Utilities,,,370,PL,,Private,private,analytics,billing-q;crm-y;erp-z,23.98,churned,No budget,71502.5,71502.5,2024-10-24,45
+A00273,Tripoint,tripoint.example,Fleet operators,,,389,DE,,Seed,private,analytics,crm-y;warehouse-x,12.48,active,,140716.2,239464.8,2024-11-18,60
+A00277,Paeford,paeford.example,Car makers,,,8552,DE,,Seed,private,reporting,erp-z,4.52,active,,273655.2,534358.04,2025-01-19,91
+A00282,Selline,selline.example,Utilities,,,15968,CH,,Public,private,operations,bi-k;hris-h,22.88,active,,1215438.15,1215438.15,2025-05-24,205
+A00283,Haenhub,haenhub.example,Car makers,,,110,GB,,Seed,private,reporting,warehouse-x,16.94,active,,87638.85,87638.85,2025-01-07,67
+A00291,Ledourk,ledourk.example,Utilities,,,176,PL,,Series A,private,compliance,crm-y,17.97,active,,76913.5,76913.5,2025-03-30,94
+A00295,Bumgeind,bumgeind.example,Security services,,,9611,DE,,Series C,public,operations,ticketing-t;warehouse-x,27.98,active,,218146.65,218146.65,2025-03-26,79
+A00297,Rufield,rufield.example,Car makers,,,823,GB,,Series C,private,compliance,billing-q,6.04,churned,Champion left,75947.27,75947.27,2025-03-23,61
+A00298,Denfi SA,denfi.example,Fleet operators,,,17558,DE,,Series B,private,reporting,hris-h;ticketing-t,17.63,active,,1452595.3,1452595.3,2025-07-15,174
+A00304,Boline AG,boline.example,Utilities,,,129386,CH,,Series C,private,operations,bi-k,17.4,active,,1530231.03,3048446.18,2025-07-20,153
+A00306,Kiascraft,kiascraft.example,Utilities,,,101333,DE,,Private,private,reporting,crm-y,7.62,active,,1741400,3483176.4,2025-08-27,185
+A00307,Fuskmu Ltd,fuskmu.example,Utilities,,,626,DE,,Series B,private,compliance,billing-q;erp-z,26.76,active,,92569.6,92569.6,2025-06-02,98
+A00310,Tharkloft Pty Ltd,tharkloft.example,Security services,,,1079,GB,,Series A,private,reporting,bi-k;ticketing-t,19.4,active,,89907.21,89907.21,2025-05-15,64
+A00319,Ceimline SA,ceimline.example,Utilities,,,6163,DE,,Public,private,automation,billing-q,19.29,active,,335660,335660,2026-03-15,315
+A00324,Biavale,biavale.example,Car makers,,,4467,CH,,Series A,private,operations,erp-z;payments-p;ticketing-t,19.37,active,,249640.83,492355.21,2025-07-18,42
+A00325,Steiridge,steiridge.example,Utilities,,,3390,CH,,Seed,private,automation,erp-z;payments-p,22.99,active,,382453.09,382453.09,2026-01-12,215
+A00327,Shyford BV,shyford.example,Utilities,,,1212,CH,,Private,private,operations,bi-k;erp-z;payments-p,15.44,active,,124861.9,255647.81,2025-11-23,146
+A00330,Nermark SA,nermark.example,Utilities,,,4926,CH,,Series C,private,analytics,bi-k;ticketing-t,11.43,active,,198430.74,391102.19,2025-10-28,96
+A00341,Koloft GmbH,koloft.example,Car makers,,,260,PL,,Public,private,automation,bi-k;billing-q;payments-p,3.52,active,,175658.18,175658.18,2025-10-11,27
+A00344,Bindcou Oy,bindcou.example,Car makers,,,310,DE,,Private,private,reporting,bi-k;billing-q;warehouse-x,8.28,active,,71168,71168,2026-02-08,131
+A00358,Grishu LLC,grishu.example,Car makers,,,1510,DE,,Series C,private,compliance,bi-k;billing-q,18.29,active,,204680.1,204680.1,2026-03-21,125
+A00365,Steiltridge Oy,steiltridge.example,Car makers,,,604,DE,,Series A,private,compliance,billing-q;ticketing-t,21.04,active,,114456,114456,2026-01-30,47
+A00366,Myvpry,myvpry.example,Car makers,,,1324,GB,,Private,private,operations,bi-k;crm-y,15.11,active,,284300.02,284300.02,2026-08-09,227
+A00370,Terkgate Pty Ltd,terkgate.example,Fleet operators,,,600,CH,,Series A,private,reporting,crm-y;hris-h;payments-p,17.55,active,,82534.36,82534.36,2026-07-31,198
+A00373,Thuford SA,thuford.example,Car makers,,,4053,CH,,Public,private,compliance,crm-y;warehouse-x,14.27,active,,286833.11,286833.11,2026-05-09,110
+A00374,Vaeskport,vaeskport.example,Utilities,,,103,PL,,Seed,private,operations,payments-p;ticketing-t;warehouse-x,20.6,active,,76185.61,76185.61,2026-05-27,127
+A00381,Styrkvale,styrkvale.example,Car makers,,,667,DE,,Series C,private,reporting,erp-z;warehouse-x,23.33,active,,106800,106800,2026-05-12,94
+A00385,Zeimere,zeimere.example,Car makers,,,9299,DE,,Seed,public,analytics,erp-z;payments-p,20.35,active,,247208.6,247208.6,2026-06-19,97
+A00388,Kandloft,kandloft.example,Utilities,,,552,GB,,Public,private,automation,billing-q;erp-z;ticketing-t,13.85,active,,83438.82,83438.82,2026-06-07,69
+A00392,Brysy,brysy.example,Car makers,,,131,DE,,Series C,private,reporting,bi-k;crm-y,5.49,active,,82534.4,82534.4,2026-05-11,36
+A00398,Traltport,traltport.example,Utilities,,,12012,GB,,Seed,public,analytics,hris-h;payments-p;warehouse-x,24.8,active,,269600.03,269600.03,2026-08-22,130
+A00399,Wothhub,wothhub.example,Utilities,,,15035,DE,,Series B,public,operations,crm-y,28.6,active,,1061231.5,1061231.5,2026-09-09,143
+A00400,Westack BV,westack.example,Fleet operators,,,13567,DE,,Series A,private,operations,crm-y;erp-z,21.07,active,,247079.7,247079.7,2026-07-28,88
+A00405,Weissvale Inc,weissvale.example,Utilities,,,352,DE,,Public,private,operations,payments-p;warehouse-x,28.07,active,,85708.8,85708.8,2026-08-02,76
+A00406,Voltloft LLC,voltloft.example,Utilities,,,103,PL,,Series C,private,operations,bi-k;warehouse-x,3.75,active,,82534.4,82534.4,2026-08-25,92
+A00421,Benwell Pty Ltd,benwell.example,Car makers,,,5630,DE,,Private,public,analytics,hris-h;ticketing-t,17.89,active,,261900,261900,2026-10-03,58
+A00423,Kaedae plc,kaedae.example,Car makers,,,23910,GB,,Seed,private,automation,crm-y;payments-p;warehouse-x,23.26,active,,,1383595.57,2026-11-10,90
+A00581,Steiltridge Oy.,steiltridge.example,Car makers,,,604,DE,,Series A,private,compliance,billing-q;ticketing-t,21.04,active,,,,2026-01-30,
+A00583,Tripoint Europe,tripoint-europe.example,Fleet operators,,,389,FR,,Seed,private,analytics,crm-y;warehouse-x,12.48,active,,,,2024-11-18,

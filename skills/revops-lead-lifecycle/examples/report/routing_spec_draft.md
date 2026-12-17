@@ -1,6 +1,6 @@
 # Lead and account routing spec (draft)
 
-Drafted by revops-lead-lifecycle from your files, in the shape of the wiki's routing spec template. Blanks (___) are decisions for your team; nothing here was agreed by anyone yet.
+Drafted by the lead lifecycle review from your files, in the shape of the wiki's routing spec template. Blanks (___) are decisions for your team; nothing here was agreed by anyone yet.
 
 ## 1. Scope and owner
 
@@ -48,7 +48,7 @@ Rules that can never fire, from your spec: R06 (under R05)
 | SDR East | Avery Lane, Blake Moreno, Casey Ortiz, Jordan Pike | round robin weighted by capacity | ___ | on leave, over cap, ramping (3 months) |
 | SDR West | Devon Price, Emery Shah, Finley Ruiz | round robin weighted by capacity | ___ | on leave, over cap, ramping (3 months) |
 
-## 6. Service levels (copied from this run's config)
+## 6. Service levels (copied from this run's settings)
 
 | Lead tier | Routed within | First touch within | Accept or reject within | Outcome within |
 |---|---|---|---|---|
@@ -67,5 +67,5 @@ Business hours: 09:00-17:00 (America/New_York), days [0, 1, 2, 3, 4]; out-of-hou
 ## 8. Logging and testing
 
 - Every routed record stores the rule ID that fired: 100% (285/286).
-- Before release, replay the last ___ weeks of leads through the new rules and compare owners (this skill does that with --routing-rules).
+- Before release, replay the last ___ weeks of leads through the new rules and compare owners (this check does that when it gets the rules).
 - Changes go through change control.

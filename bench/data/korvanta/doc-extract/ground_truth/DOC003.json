@@ -1,0 +1,74 @@
+{
+  "account_id": "A00020",
+  "contract_id": "K000073",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 200022.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Lisspoint"
+    },
+    "discount": {
+      "page": 1,
+      "value": 7.5
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2023-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 216240.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 200022.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-05-29"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 200022.0
+    }
+  },
+  "file": "documents/DOC003.txt",
+  "format": "txt",
+  "hazard": "none",
+  "instruction_like_lines": 1,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Lisspoint"
+}

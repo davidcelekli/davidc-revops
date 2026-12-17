@@ -18,9 +18,9 @@ None in the next 14 days.
 
 Score from the health matrix, fitted to your profile (see the Health matrix section below and health_matrix.md): each signal on 0-100, weighted api_keys_active 56 (56.0%), commitment_burn 44 (44.0%) (weights used: recommended), over the signals each account has. Green 80+, Yellow 60-79, Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went quiet for more than 60 days [pack default].
 
-Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.98 (predicts), and with the recommended weights now in use AUC 1.00 (in-sample: it flatters them). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. api_keys_active alone (AUC 1.00) does as well as the whole score (AUC 0.98): the simpler rule is the better tool. The pack's back-test of the built-in signals alone: tested: does not separate (renewals_summary.json, health.backtest).
+Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.98 (predicts), and with the recommended weights now in use AUC 1.00 (in-sample: it flatters them). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. api_keys_active alone (AUC 1.00) does as well as the whole score (AUC 0.98): the simpler rule is the better tool. The pack's back-test of the built-in signals alone: tested: does not separate.
 
-Needing action (3): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise.
+Needing action (3): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise. Annual value adds up all the account's open contracts; Renewal is the first of them.
 
 | Account | Score | Band | Reasons | Renewal | Bucket | Notice window | Annual value |
 |---|---|---|---|---|---|---|---|
@@ -138,9 +138,9 @@ Amounts in USD.
 | 2026-Q2 | $595,000 | 83.4% | 83.4% | 6 of 40 (15.0%, 95% CI 7.1%-29.1%) | 16.6% | ok |
 | 2026-Q3 | $496,000 | 83.5% | 83.5% | 6 of 34 (17.6%, 95% CI 8.3%-33.5%) | 16.5% | ok |
 
-By start cohort (latest quarter each):
+By start cohort, the quarter in which an account's first ARR was added. These rates run from the cohort's start to the end of the quarter shown, not over one quarter like the table above. ARR at start is what the cohort held at the end of its first quarter or, for accounts already there when the file begins, at the beginning of the file.
 
-| Cohort | Quarter | Starting | NRR | GRR | Logos left | Status |
+| Cohort | Up to the end of | ARR at start | NRR since start | GRR since start | Logos lost since start | Status |
 |---|---|---|---|---|---|---|
 | before 2025-06 | 2026-Q3 | $595,000 | 69.6% | 69.6% | 12 of 40 | ok |
 
@@ -202,6 +202,44 @@ Expansion ownership (5 open expansion opportunities; no written rule given, so o
 |---|---|---|---|---|---|---|
 | X-3 | Eskdale | Mid-market | Ben Okoro | AE | Mixed owners | Mid-market expansion is owned by 2 CSM, 1 AE: decide one lane and write it down |
 | X-4 | Felsham | Mid-market | Dev Mehta |  | No owner role | no owner role: say whether CS, account management or sales owns it, and write the lane down |
+
+## Adoption depth, contact and churn reasons
+
+### Product adoption depth
+
+Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; it doesn't state a window, so each figure is taken as covering 30 days. Left out: 0 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
+
+| Unit | Accounts | Bought | In active use | Depth | Median account |
+|---|---|---|---|---|---|
+| seats | 28 | 1786 | 1725 | 96.6% | 96.2% |
+
+Lowest depth:
+
+| Account | Unit | Depth | Bought | In use | Change (points) | Renewal |
+|---|---|---|---|---|---|---|
+| Marchetti | seats | 90.2% | 41 | 37 | -4.9 | 2027-03-01 |
+| Quarrel Digital | seats | 90.7% | 43 | 39 | -4.7 | 2027-06-01 |
+| Nettleham | seats | 93.8% | 65 | 61 | 0.0 | 2027-06-01 |
+| Orleton | seats | 93.9% | 66 | 62 | -4.5 | 2027-06-01 |
+| Rillaton | seats | 94.2% | 69 | 65 | -1.4 | 2027-06-01 |
+| Bewdley | seats | 94.9% | 78 | 74 | -1.3 | 2027-06-01 |
+| Halloway | seats | 95.0% | 40 | 38 | 5.0 | 2027-03-01 |
+| Ilsington | seats | 95.0% | 60 | 57 | -3.3 | 2027-06-01 |
+| Jevington | seats | 95.1% | 61 | 58 | -1.6 | 2027-06-01 |
+| Langtoft | seats | 95.2% | 63 | 60 | -1.6 | 2027-06-01 |
+
+Limits: a login is not adoption: depth is only as good as the action that counts as active in your data; the signals file doesn't say over how many days a seat counts as used. No benchmark across companies exists.
+
+### Contact only at renewal
+
+Not assessed: needs a customer activity file (customer meetings: account, date, type).
+
+### Churn reasons
+
+Lost renewals 2025-12-02 to 2026-12-01 (churn rows of the ARR movements): 12. Blank or catch-all reason: 0.0% (0 of 12; 95% CI 0.0-24.3%; small sample) (0 blank, 0 catch-all).
+- Churn outcome filled: not assessed: no such column
+- Avoidable or unavoidable flag filled: not assessed: no such column
+- Written explanation filled: not assessed: no such column
 
 ## Data notes
 

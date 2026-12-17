@@ -1,0 +1,125 @@
+CUST NO, Fld Company ,Fld_Domain,Fld Industry:,FLD SUB INDUSTRY, Fld NAICS ,Fld_Employees,Fld Country:,FLD STATE, Fld Funding Stage ,Fld_Company_Type,Fld Use Case:,FLD TECH STACK, Fld GTM Share % ,Result_Flag,Fld Churn Reason:,FLD ARR, Fld Lifetime Revenue ,start_date,Fld Sales Cycle Days:
+A00057,Houworks,houworks.example,Car dealers,,,105,CA,,Series C,private,analytics,bi-k;erp-z;payments-p,13.9,active,,,52260.26,2022-01-27,18
+A00058,Fiabase Inc,fiabase.example,Car dealers,,,28,CA,,Series A,private,automation,erp-z;payments-p,25.27,active,,99919.9,342998.52,2022-01-24,11
+A00060,Bialtmark AG,bialtmark.example,Car dealers,,,9,CA,,Series A,private,compliance,bi-k;billing-q,26.48,churned,No budget,20805.9,37899.5,2022-03-13,42
+A00061,Piscraft,piscraft.example,Furniture retail,,,10,CA,,Seed,private,analytics,billing-q;payments-p,15.44,churned,Missing feature,53440,106958.59,2022-03-09,28
+A00062,Dryspoint AG,dryspoint.example,Furniture retail,,,24,CA,,Series A,private,reporting,billing-q,24.71,churned,Price,59851.75,147691.63,2022-03-28,46
+A00063,Reimask,reimask.example,Furniture retail,,,17,CA,,Private,private,reporting,billing-q,26.42,active,,,26150.8,2022-04-22,37
+A00064,Vouwoul,vouwoul.example,Event promoters,,,18,CA,,Series C,private,operations,billing-q;warehouse-x,1.6,active,,,29186.3,2022-04-11,23
+A00065,Jiskcy SA,jiskcy.example,Furniture retail,,,459,CA,,Series B,private,analytics,bi-k;hris-h;ticketing-t,4.67,active,,274296.08,765895.48,2022-05-18,56
+A00070,Lovale Oy,lovale.example,Car dealers,,,418,CA,,Series C,private,compliance,ticketing-t;warehouse-x,25.91,active,,,57860.88,2022-05-28,34
+A00072,Droumark,droumark.example,Local government,,,1380,CA,,Seed,private,compliance,billing-q,18.6,active,,456698.04,1844217.36,2022-07-02,57
+A00073,Louvford,louvford.example,Car dealers,,,15,CA,,Public,private,reporting,hris-h,7.32,churned,No budget,33307,65746.2,2022-06-01,15
+A00074,Weford,weford.example,Local government,,,15,CA,,Series B,private,operations,payments-p,6.06,active,,,20984.3,2022-07-02,39
+A00075,Teifield plc,teifield.example,Local government,,,54,CA,,Private,private,reporting,billing-q,12.43,churned,No decision,24926.08,48666.08,2022-06-18,24
+A00076,Shamark,shamark.example,Car dealers,,,92,CA,,Series A,private,operations,billing-q;crm-y;payments-p,14.45,active,,,71980,2022-06-19,24
+A00079,Bruvess AG,bruvess.example,Event promoters,,,7938,CA,,Series B,private,compliance,bi-k;hris-h,7.57,active,,159467.56,819091.32,2022-10-16,89
+A00080,Woloft Oy,woloft.example,Furniture retail,,,16,CA,,Series C,private,compliance,hris-h,26.51,active,,,22300,2022-10-04,72
+A00081,Tousswel BV,tousswel.example,Furniture retail,,,40,CA,,Series C,private,automation,crm-y;payments-p;ticketing-t,27.69,active,,,28789.88,2022-10-12,78
+A00082,Cathstack Oy,cathstack.example,Car dealers,,,491,CA,,Public,private,compliance,billing-q;erp-z;ticketing-t,15.04,churned,Missing feature,39736.68,39736.68,2022-10-17,82
+A00086,Steirnpoint Inc,steirnpoint.example,Car dealers,,,240,CA,,Series B,private,operations,hris-h;warehouse-x,20.4,active,,,32640.3,2022-10-02,42
+A00088,Pryfi,pryfi.example,Event promoters,,,62,CA,,Private,private,automation,erp-z,29.5,churned,Competitor,23414.85,54957.39,2022-10-17,45
+A00090,Cultceilt,cultceilt.example,Car dealers,,,28,CA,,Public,private,analytics,bi-k;erp-z,19.13,churned,Champion left,21337.82,21337.82,2022-10-10,20
+A00091,Brecraft SA,brecraft.example,Furniture retail,,,11,CA,,Series B,private,analytics,crm-y,3.93,active,,,24375.12,2022-10-14,22
+A00092,Tistou,tistou.example,Car dealers,,,574,CA,,Seed,private,analytics,billing-q;payments-p,20.55,active,,,107443.1,2022-11-13,46
+A00093,Fyrpoint,fyrpoint.example,Car dealers,,,8,CA,,Series C,private,reporting,payments-p;ticketing-t,21.82,churned,Timing,21686.56,60800.76,2022-10-27,23
+A00094,Priacraft,priacraft.example,Car dealers,,,2467,CA,,Seed,private,analytics,erp-z,4.1,active,,,113764,2023-02-18,120
+A00096,Cournpath GmbH,cournpath.example,Car dealers,,,8930,CA,,Public,public,automation,bi-k;billing-q;crm-y,6.18,active,,198670.79,592093.61,2023-01-15,73
+A00101,Deinworks,deinworks.example,Local government,,,258,CA,,Public,private,operations,bi-k;crm-y;payments-p,12.27,active,,,54940,2022-12-25,24
+A00103,Dendfi,dendfi.example,Car dealers,,,96,CA,,Series B,private,reporting,hris-h;warehouse-x,28.2,active,,106608.5,386897.24,2023-01-13,39
+A00104,Zoltvale,zoltvale.example,Car dealers,,,22,CA,,Seed,private,operations,bi-k,14.64,active,,46167.94,171527.33,2022-12-30,22
+A00106,Houpoint Pty Ltd,houpoint.example,Local government,,,5429,CA,,Private,private,operations,billing-q;crm-y;erp-z,2.19,active,,196891.24,590513.12,2023-02-05,55
+A00107,Diacraft,diacraft.example,Car dealers,,,691,CA,,Private,private,reporting,hris-h,11.65,active,,,140525,2023-01-13,25
+A00110,Quyrnport,quyrnport.example,Car dealers,,,66,CA,,Series C,private,reporting,bi-k;payments-p,9.51,churned,Missing feature,19958.5,23418.82,2023-03-11,19
+A00116,Truxbri,truxbri.example,Local government,,,14,CA,,Series A,private,analytics,payments-p,6.14,churned,Timing,19713.2,35793.2,2023-04-08,24
+A00118,Feisros,feisros.example,Car dealers,,,2676,CA,,Series B,private,operations,payments-p,17.79,active,,190220.4,740874.22,2023-07-14,94
+A00119,Gruthquas Oy,gruthquas.example,Car dealers,,,64,CA,,Seed,private,reporting,billing-q;hris-h;ticketing-t,28.07,active,,,27186,2023-05-16,30
+A00120,Laempoint LLC,laempoint.example,Furniture retail,,,29,CA,,Private,private,automation,billing-q;crm-y;payments-p,5.4,active,,,27859.2,2023-05-06,18
+A00121,Heithtril Inc,heithtril.example,Event promoters,,,1108,CA,,Private,private,compliance,ticketing-t,24.09,active,,251068.14,938649.26,2023-07-12,74
+A00123,Cikourk,cikourk.example,Car dealers,,,865,CA,,Private,private,reporting,crm-y;ticketing-t,14.68,active,,81026.3,234610.34,2023-07-12,68
+A00124,Praenbase Oy,praenbase.example,Local government,,,270,CA,,Seed,private,automation,hris-h,23.26,active,,,59730.44,2023-06-27,51
+A00126,Workgrove AG,workgrove.example,Car dealers,,,26,CA,,Series A,private,operations,billing-q;ticketing-t,22.23,active,,,23068.76,2023-06-24,23
+A00129,Braskgu Pty Ltd,braskgu.example,Furniture retail,,,5,CA,,Series A,private,analytics,erp-z,15.12,churned,Champion left,21538.76,21538.76,2023-07-25,21
+A00130,Maworks,maworks.example,Car dealers,,,1729,CA,,Series A,private,automation,erp-z,19.06,active,,249088.62,946672.82,2023-10-07,81
+A00133,Kussciax,kussciax.example,Car dealers,,,1566,CA,,Series A,private,operations,crm-y;ticketing-t,13.44,active,,,160840,2023-10-09,64
+A00134,Thiastack Oy,thiastack.example,Furniture retail,,,198,CA,,Series C,private,automation,billing-q;crm-y,17.63,active,,52661.34,160338.94,2023-10-27,79
+A00135,Garnsol,garnsol.example,Car dealers,,,7,CA,,Series A,private,reporting,billing-q;crm-y;hris-h,9.76,churned,Price,22246.22,43431.22,2023-10-17,57
+A00137,Lyxgate Inc,lyxgate.example,Furniture retail,,,1469,CA,,Seed,private,compliance,bi-k;ticketing-t,27.29,active,,369453.86,974993.88,2023-11-23,89
+A00138,Cerkstack plc,cerkstack.example,Car dealers,,,4223,CA,,Seed,private,operations,crm-y;hris-h,20.38,active,,,160437.04,2023-10-11,37
+A00140,Tribase GmbH,tribase.example,Event promoters,,,102,CA,,Series A,private,automation,hris-h;ticketing-t;warehouse-x,23.25,active,,127689.94,492304.96,2023-10-21,37
+A00142,Treirnbei Oy,treirnbei.example,Car dealers,,,2646,CA,,Series C,private,analytics,ticketing-t;warehouse-x,21.09,active,,164608.2,335458.2,2024-05-04,223
+A00146,Dialprym GmbH,dialprym.example,Furniture retail,,,30,CA,,Public,private,operations,billing-q,8.38,churned,No decision,0,22944.8,2023-11-12,19
+A00148,Bygrove LLC,bygrove.example,Furniture retail,,,890,CA,,Seed,private,operations,bi-k;billing-q,29.63,active,,,67144,2024-01-11,70
+A00149,Moulgrove,moulgrove.example,Car dealers,,,705,CA,,Series B,private,analytics,billing-q,23.18,active,,50196.4,227969.57,2023-12-09,36
+A00150,Wamere,wamere.example,Furniture retail,,,36,CA,,Series B,private,compliance,billing-q,21.81,active,,,28880,2023-12-27,47
+A00151,Thavale,thavale.example,Event promoters,,,41,CA,,Series C,private,compliance,erp-z,5.54,churned,Competitor,33100,33100,2024-01-02,33
+A00153,Shouloft Oy,shouloft.example,Car dealers,,,1908,CA,,Series C,private,reporting,bi-k;billing-q;crm-y,18.99,active,,,117320.5,2024-02-16,55
+A00157,Priassbase GmbH,priassbase.example,Furniture retail,,,14,CA,,Series B,private,automation,billing-q;crm-y;hris-h,29.24,active,,,27541.48,2024-03-27,36
+A00161,Foworks,foworks.example,Car dealers,,,181,CA,,Series B,private,automation,ticketing-t,15.43,active,,,28620.64,2024-04-16,37
+A00162,Wisgrove,wisgrove.example,Car dealers,,,11,CA,,Series A,private,automation,crm-y;payments-p,15.37,active,,24021,84795.14,2024-03-31,11
+A00163,Tiaxgate,tiaxgate.example,Furniture retail,,,755,CA,,Series B,private,automation,crm-y,4.52,churned,Timing,58033,58033,2024-05-01,37
+A00165,Gossgate Inc,gossgate.example,Local government,,,296,CA,,Series A,private,analytics,crm-y;hris-h,19.98,active,,,67005.18,2024-05-11,45
+A00168,Huthprouss Pty Ltd,huthprouss.example,Furniture retail,,,5301,CA,,Series C,private,compliance,billing-q;payments-p,9.67,active,,195827.2,563532.44,2024-07-11,58
+A00169,Dystack LLC,dystack.example,Car dealers,,,46,CA,,Series B,private,operations,bi-k;payments-p,3.17,active,,29004,56908.3,2024-07-16,57
+A00171,Dralmark,dralmark.example,Furniture retail,,,133,CA,,Series A,private,reporting,erp-z,14.61,active,,69649.28,203044.92,2024-07-22,57
+A00173,Hasline Ltd,hasline.example,Car dealers,,,14,CA,,Seed,private,automation,payments-p;ticketing-t,10.78,active,,21325.15,62292.11,2024-06-25,23
+A00179,Deford,deford.example,Event promoters,,,15,CA,,Series A,private,compliance,warehouse-x,5.86,churned,Missing feature,26140,26140,2024-07-31,20
+A00180,Pacraft,pacraft.example,Event promoters,,,42,CA,,Private,private,automation,ticketing-t,7.67,active,,,22300,2024-10-21,98
+A00182,Thaepoint,thaepoint.example,Event promoters,,,11,CA,,Series B,private,analytics,bi-k,1.04,churned,Missing feature,24940,24940,2024-10-10,80
+A00183,Dygate plc,dygate.example,Furniture retail,,,831,CA,,Series A,private,operations,erp-z;hris-h,23.25,active,,,42664.6,2024-10-20,70
+A00185,Pryraex,pryraex.example,Local government,,,160,CA,,Series A,private,operations,billing-q;hris-h;warehouse-x,18.74,active,,72677.8,161316.77,2024-10-04,42
+A00186,Fejiv Ltd,fejiv.example,Car dealers,,,174,CA,,Series C,private,compliance,bi-k,8.82,active,,,75280,2024-10-05,39
+A00190,Wuridge,wuridge.example,Event promoters,,,43,CA,,Public,private,analytics,warehouse-x,12.46,active,,,43900,2024-10-23,21
+A00191,Brugrove,brugrove.example,Furniture retail,,,38,CA,,Seed,private,reporting,crm-y,8.45,active,,,22300,2024-10-16,8
+A00192,Standbase,standbase.example,Car dealers,,,48,CA,,Seed,private,compliance,ticketing-t;warehouse-x,17.49,churned,Timing,34237.42,34237.42,2024-10-25,17
+A00193,Brancraft,brancraft.example,Furniture retail,,,320,CA,,Series A,private,reporting,billing-q;ticketing-t,20.81,churned,Missing feature,39946.4,39946.4,2024-11-13,31
+A00195,Tralworks Pty Ltd,tralworks.example,Car dealers,,,1983,CA,,Series A,private,compliance,hris-h;payments-p,8.46,churned,Missing feature,424348.96,424348.96,2024-12-04,50
+A00201,Valoft,valoft.example,Car dealers,,,28,CA,,Private,private,reporting,crm-y;payments-p,22.73,active,,28063.8,54771.3,2025-01-10,48
+A00204,Stiathline Pty Ltd,stiathline.example,Event promoters,,,19,CA,,Series C,private,automation,billing-q,2.73,active,,38782.72,75777.44,2025-01-11,22
+A00206,Nissworks,nissworks.example,Furniture retail,,,170,CA,,Series A,private,compliance,crm-y;payments-p,25.94,active,,53578.2,125878.93,2025-02-27,25
+A00207,Quaemweiv,quaemweiv.example,Furniture retail,,,209,CA,,Private,private,operations,bi-k;billing-q,9.13,active,,,100563.6,2025-04-13,69
+A00208,Rorlou LLC,rorlou.example,Furniture retail,,,48,CA,,Seed,private,analytics,bi-k;payments-p,8.98,active,,27131.9,27131.9,2025-03-10,23
+A00211,Prialthub,prialthub.example,Furniture retail,,,750,CA,,Series A,private,reporting,hris-h,5.66,active,,89682.92,83336.92,2025-04-08,38
+A00215,Jendwell Ltd,jendwell.example,Event promoters,,,178,CA,,Seed,private,analytics,crm-y;warehouse-x,15.82,active,,,72820,2025-05-16,28
+A00216,Geindma Ltd,geindma.example,Car dealers,,,939,CA,,Seed,private,compliance,bi-k;crm-y,28.69,active,,387330.96,387330.96,2025-07-02,62
+A00218,Kaeka,kaeka.example,Furniture retail,,,51,CA,,Seed,private,reporting,erp-z,15.85,active,,22122.8,43508.5,2025-05-18,12
+A00219,Pehei plc,pehei.example,Event promoters,,,51,CA,,Series A,private,operations,crm-y;payments-p;ticketing-t,4.32,active,,21020.15,41201.65,2025-07-20,71
+A00225,Muskfield,muskfield.example,Car dealers,,,105,CA,,Series C,private,reporting,ticketing-t,24.68,active,,125360.89,263225.74,2025-07-28,23
+A00226,Kousline SA,kousline.example,Furniture retail,,,357,CA,,Seed,private,reporting,payments-p,11.61,active,,,78518.96,2025-10-17,102
+A00227,Wundgro,wundgro.example,Furniture retail,,,97,CA,,Series B,private,automation,crm-y;ticketing-t,6.69,active,,47227.25,91064.33,2025-10-06,89
+A00231,Traethworks,traethworks.example,Car dealers,,,9,CA,,Series A,private,analytics,bi-k;hris-h,10.71,active,,41172,80406.1,2025-10-08,72
+A00235,Beithridge,beithridge.example,Furniture retail,,,1593,CA,,Series B,private,reporting,bi-k;crm-y;ticketing-t,12.68,active,,326289.36,652668.58,2025-10-24,80
+A00239,Greimford,greimford.example,Furniture retail,,,90,CA,,Public,private,operations,payments-p;ticketing-t;warehouse-x,6.52,active,,,70535.46,2025-11-04,59
+A00240,Foutaend,foutaend.example,Local government,,,54,CA,,Seed,private,operations,ticketing-t,11.14,active,,22200.6,47233.48,2025-10-20,41
+A00242,Fathgrove Pty Ltd,fathgrove.example,Furniture retail,,,6,CA,,Public,private,reporting,hris-h;warehouse-x,10.74,active,,22926.48,45190.03,2025-10-27,33
+A00243,Grothbilt Pty Ltd,grothbilt.example,Event promoters,,,3077,CA,,Private,private,compliance,billing-q;crm-y,19.08,active,,257682.3,257682.3,2026-01-15,113
+A00244,Lugyss,lugyss.example,Car dealers,,,9,CA,,Seed,private,operations,erp-z,10.82,active,,32212.21,66010.39,2025-11-02,30
+A00247,Vindjou,vindjou.example,Car dealers,,,235,CA,,Series B,private,analytics,billing-q;hris-h,16.36,active,,79523.76,162930.56,2025-12-18,42
+A00250,Prixjourn,prixjourn.example,Furniture retail,,,53,CA,,Private,private,analytics,billing-q;crm-y,26.36,active,,,22592,2026-01-29,58
+A00252,Geiltbase AG,geiltbase.example,Local government,,,10691,CA,,Private,private,automation,bi-k;payments-p,6.17,active,,157455,157455,2026-02-07,64
+A00255,Kuline Ltd,kuline.example,Furniture retail,,,25,CA,,Series C,private,reporting,billing-q;payments-p,21.15,active,,19964.45,19964.45,2026-01-07,18
+A00256,Quuskridge,quuskridge.example,Furniture retail,,,170,CA,,Series A,private,analytics,ticketing-t,13.22,active,,40251.76,40251.76,2026-01-22,19
+A00259,Wawell Oy,wawell.example,Furniture retail,,,11,CA,,Private,private,reporting,bi-k,12.11,active,,24468,24468,2026-03-11,43
+A00260,Quuline,quuline.example,Furniture retail,,,234,CA,,Series C,private,operations,bi-k;payments-p,24.95,active,,50779.35,50779.35,2026-04-08,70
+A00262,Kemaer,kemaer.example,Furniture retail,,,1393,CA,,Series C,private,compliance,erp-z,8.3,active,,137112,137112,2026-05-12,96
+A00263,Baehub Oy,baehub.example,Event promoters,,,7,CA,,Seed,private,automation,crm-y;payments-p;ticketing-t,12.83,active,,,36378.72,2026-03-22,37
+A00267,Bryxwarn,bryxwarn.example,Car dealers,,,6,CA,,Series B,private,analytics,billing-q,16.82,active,,19049.5,19049.5,2026-03-29,11
+A00271,Tiandford Pty Ltd,tiandford.example,Car dealers,,,17,CA,,Private,private,compliance,bi-k,5.98,active,,32264,32264,2026-04-29,28
+A00274,Quaessloft LLC,quaessloft.example,Car dealers,,,254,CA,,Series B,private,automation,billing-q;hris-h,11.79,active,,,62896.42,2026-07-01,63
+A00275,Dosa,dosa.example,Event promoters,,,40,CA,,Series A,private,compliance,hris-h,12.61,active,,23460,23460,2026-05-26,25
+A00279,Niavbru,niavbru.example,Event promoters,,,570,CA,,Series C,private,reporting,billing-q,10.25,active,,25980,25980,2026-06-21,17
+A00281,Goju AG,goju.example,Car dealers,,,28,CA,,Series C,private,analytics,crm-y;erp-z,17.2,active,,19964.45,19964.45,2026-07-07,21
+A00282,Droport,droport.example,Event promoters,,,10,CA,,Public,private,reporting,warehouse-x,6.53,active,,,20973.25,2026-06-30,13
+A00283,Hustack AG,hustack.example,Car dealers,,,206,CA,,Seed,private,reporting,billing-q;payments-p;ticketing-t,18.33,active,,77227.37,77227.37,2026-07-08,20
+A00285,Liarngrove,liarngrove.example,Local government,,,14,CA,,Series A,private,analytics,billing-q;hris-h;ticketing-t,23.65,active,,32171.58,32171.58,2026-07-23,24
+A00286,Ceiford GmbH,ceiford.example,Car dealers,,,18,CA,,Private,private,reporting,hris-h,6.77,active,,,26653,2026-10-09,99
+A00287,Saelthub,saelthub.example,Local government,,,15,CA,,Series A,private,compliance,billing-q;ticketing-t;warehouse-x,18.06,active,,,34114.44,2026-10-01,75
+A00290,Mourkford GmbH,mourkford.example,Local government,,,64,CA,,Series C,private,analytics,billing-q,18.63,active,,31212,31212,2026-07-31,11
+A00292,Keimere plc,keimere.example,Car dealers,,,6898,CA,,Public,private,reporting,payments-p;ticketing-t,6.51,active,,133099.96,133099.96,2026-10-22,71
+A00293,Treinjaex,treinjaex.example,Furniture retail,,,1863,CA,,Private,private,operations,bi-k;warehouse-x,12.51,active,,,73266.15,2026-11-28,99
+A00295,Quodalt plc,quodalt.example,Local government,,,8,CA,,Series A,private,analytics,billing-q;hris-h,2.78,active,,17782.7,17782.7,2026-10-19,41
+A00303,Neipei LLC,neipei.example,Car dealers,,,7,CA,,Private,private,reporting,warehouse-x,3.39,active,,,23125.26,2026-11-09,26
+A00305,Tracraft Inc,tracraft.example,Car dealers,,,280,CA,,Series A,private,compliance,bi-k;erp-z,23.34,active,,,64140.2,2026-11-23,27
+A00398,Hasline  Ltd,hasline.example,Car dealers,,,14,CA,,Seed,private,automation,payments-p;ticketing-t,10.78,active,,,,2024-06-25,
+A00399,Cerkstack plc,cerkstack-us.example,Car dealers,,,4223,US,,Seed,private,operations,crm-y;hris-h,20.38,active,,,,2023-10-11,
+A00400,Ceiford Europe,ceiford-europe.example,Car dealers,,,18,DE,,Private,private,reporting,hris-h,6.77,active,,,,2026-10-09,

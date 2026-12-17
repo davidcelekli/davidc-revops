@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Waford Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Waford Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40506",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Dace Bovov",
+  "billing_email": "ap@waford.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Mainfrost",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MAIN-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Waford Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mainfrost",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dace Bovov",
+   "email": "dace.bovov@waford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Thialttaern",
+   "email": "dorin.thialttaern@mainfrost.example",
+   "title": "Strategic Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "MNF-MONIT-BASE-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "MNF-ROUND-CLOCK-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "MNF-MONIT-PARTI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MNF-AGENT-INSTA"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "15 Example Road",
+    "billing_contact": "Bea Mouwo",
+    "billing_email": "ap@bouport.example",
+    "company_number": "CN-62327",
+    "name": "Bouport",
+    "phone": "555-0198",
+    "po_number": "PO-4450",
+    "registered_address": "87 Example Road",
+    "tax_id": "EX-TAX-419401"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+      "quantity": "53",
+      "sku": "TTR-STUDE-SEAT"
+    }
+  ],
+  "name": "Order form: Bouport",
+  "signatories": [
+    {
+      "email": "bea.mouwo@bouport.example",
+      "name": "Bea Mouwo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wilf.jelly@tutoriqa.example",
+      "name": "Wilf Jelly",
+      "role": "provider",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Bouport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TUTO-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Tutoriqa Inc.",
+    "seller_name": "Tutoriqa",
+    "use_case": "Compliance for Bouport"
+  }
+}

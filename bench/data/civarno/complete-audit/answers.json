@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q01": {
+   "answer": "Typed from the order form. One in ten has a different quantity from the quote.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quote-order-mismatch"
+   ]
+  },
+  "BIL-Q03": {
+   "answer": "The meter writes the line at the contract rate, and finance samples ten a month.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q02": {
+   "answer": "The desk checks every one. Last quarter it found two differences and fixed both before the invoice.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q08": {
+   "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q07": {
+   "answer": "The same way: the signed amount, spread over the months. We were 40% out last year.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "usage-forecast-as-bookings"
+   ]
+  },
+  "FIN-Q06": {
+   "answer": "It is everything signed, so the board uses it as next year's revenue.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "rpo-read-as-forecast"
+   ]
+  },
+  "HND-Q11": {
+   "answer": "Same queue as everything else, about a day and a half. We never chose a target.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "slow-untiered-lead-response"
+   ]
+  },
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q06": {
+   "answer": "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q11": {
+   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ONB-Q01": {
+   "answer": "A name and a start date. The CSM asks the customer why they bought.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q05": {
+   "answer": "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q06": {
+   "answer": "It depends on the report. Some leave out the no-decisions, some divide by everything opened.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undefined-win-rate"
+   ]
+  },
+  "PLN-Q05": {
+   "answer": "Equal heads per region. One region has four times the accounts of another.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unbalanced-territories"
+   ]
+  },
+  "REN-Q05": {
+   "answer": "Nothing. The renewal is created by hand when someone remembers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewal-not-created-at-close"
+   ]
+  },
+  "SDR-Q02": {
+   "answer": "If they turned up, it counts. AEs say half of them were a waste of time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sdr-handoff-without-criteria"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  }
+ }
+}

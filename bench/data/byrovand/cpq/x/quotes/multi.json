@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Pozex AB",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 24,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Pozex AB",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40210",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Dace Jendcy",
+  "billing_email": "ap@pozex.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pozex AB only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dace Jendcy",
+   "email": "dace.jendcy@pozex.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "BYR-FRAME-RETAI"
+    },
+    {
+     "quantity": "123",
+     "sku": "BYR-ARCHI-DAY"
+    },
+    {
+     "quantity": "1",
+     "sku": "BYR-COURI-SECUR-STORA"
+    },
+    {
+     "quantity": "1",
+     "sku": "BYR-PILOT-DIGIT-PROJE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "BYR-FRAME-RETAI"
+    },
+    {
+     "quantity": "123",
+     "sku": "BYR-ARCHI-DAY"
+    },
+    {
+     "quantity": "1",
+     "sku": "BYR-COURI-SECUR-STORA"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

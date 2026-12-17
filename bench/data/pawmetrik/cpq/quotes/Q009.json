@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Rhea Stirnquourn",
+    "billing_email": "ap@cultgrove.example",
+    "company_number": "CN-14358",
+    "name": "Cultgrove SA",
+    "phone": "555-0128",
+    "po_number": "PO-9474",
+    "registered_address": "58 Example Road",
+    "tax_id": "EX-TAX-915919"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "55",
+      "sku": "PWM-VET-LICEN"
+    }
+  ],
+  "name": "Order form: Cultgrove SA",
+  "signatories": [
+    {
+      "email": "rhea.stirnquourn@cultgrove.example",
+      "name": "Rhea Stirnquourn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.wagei@pawmetrik.example",
+      "name": "Zev Wagei",
+      "role": "provider",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Cultgrove SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Automation for Cultgrove SA"
+  }
+}

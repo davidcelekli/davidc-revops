@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VIAL-Q001",
+      "quote_sha256": "b31be80a8e899244165ad399f1eb483bfe9e38bac5ff21ed0545b14484b935da",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ines Dagrov",
+          "email": "ines.dagrov@fonford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Bofouss",
+          "email": "cora.bofouss@vialtrop.example"
+        }
+      ],
+      "document_sha256": "fab919d44d678cc9bc9ab3a56fe3315dd8c1884e65a29c858bd1d109d8ebdc1d",
+      "manifest_sha256": "9e18b3107d82185972566c86cfe2f90e3730e910b1492279f9cccc5b4e7bbe8c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "73f1e2b57a7038d14c26ff1215c1e74c49ac528149a0c6f90f6275e1ae281cf2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ines Dagrov",
+      "email": "ines.dagrov@fonford.example",
+      "signature_text": "Ines Dagrov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fab919d44d678cc9bc9ab3a56fe3315dd8c1884e65a29c858bd1d109d8ebdc1d",
+      "manifest_sha256": "9e18b3107d82185972566c86cfe2f90e3730e910b1492279f9cccc5b4e7bbe8c",
+      "prev_hash": "73f1e2b57a7038d14c26ff1215c1e74c49ac528149a0c6f90f6275e1ae281cf2",
+      "hash": "c0d69f21926687f57a94bd4ef24a3814000ae5cc275193b177bc0fbd5e0e431c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Bofouss",
+      "email": "cora.bofouss@vialtrop.example",
+      "signature_text": "Cora Bofouss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fab919d44d678cc9bc9ab3a56fe3315dd8c1884e65a29c858bd1d109d8ebdc1d",
+      "manifest_sha256": "9e18b3107d82185972566c86cfe2f90e3730e910b1492279f9cccc5b4e7bbe8c",
+      "prev_hash": "c0d69f21926687f57a94bd4ef24a3814000ae5cc275193b177bc0fbd5e0e431c",
+      "hash": "f40e03af2e4ff906a9f486072b2ba866d8d269f72aa632a751369b3e8175a487"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fab919d44d678cc9bc9ab3a56fe3315dd8c1884e65a29c858bd1d109d8ebdc1d",
+      "manifest_sha256": "9e18b3107d82185972566c86cfe2f90e3730e910b1492279f9cccc5b4e7bbe8c",
+      "prev_hash": "f40e03af2e4ff906a9f486072b2ba866d8d269f72aa632a751369b3e8175a487",
+      "hash": "f2bcbe14319b44b1ac38d4d1c9665f855dfae865de88963eb10eb7fd8cde9aaf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c9563729c6445910cac3270d6e81c0503cfadadef0367bc9025e166394d446c4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fab919d44d678cc9bc9ab3a56fe3315dd8c1884e65a29c858bd1d109d8ebdc1d",
+      "manifest_sha256": "9e18b3107d82185972566c86cfe2f90e3730e910b1492279f9cccc5b4e7bbe8c",
+      "prev_hash": "f2bcbe14319b44b1ac38d4d1c9665f855dfae865de88963eb10eb7fd8cde9aaf",
+      "hash": "69625dbe17ea813f847284bce1dc71105ea133b6a22280f208eac89103692544"
+    }
+  ]
+}

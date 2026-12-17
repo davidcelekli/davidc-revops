@@ -1,0 +1,356 @@
+{
+  "account": "Meirngrae",
+  "account_id": "A00047",
+  "arr": [
+    {
+      "arr": 5400,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 7200,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 10800,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 16200,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-011",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Yves Fycux",
+        "Zuri Zytrar"
+      ],
+      "specials": [
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-12"
+    },
+    {
+      "annuals": [
+        5400,
+        9000,
+        14400
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-15",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2024-0121",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 5400,
+          "end": "2025-01-31",
+          "fee": 5400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 360,
+          "qty": 15,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 9000,
+          "end": "2026-01-31",
+          "fee": 9000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 360,
+          "qty": 25,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 14400,
+          "end": "2027-01-31",
+          "fee": 14400,
+          "label": "Year 3",
+          "months": 12,
+          "price": 360,
+          "qty": 40,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Grant writer seat",
+      "quote_total": 29664,
+      "recurring": 28800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Dorin Geizo",
+        "Hale Giaraerk"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 8150
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 28800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "add": {
+        "annual": 1800,
+        "end": "2027-01-31",
+        "fee": 4350,
+        "months": 29,
+        "price": 360,
+        "qty": 5,
+        "start": "2024-09-01"
+      },
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": 1800,
+          "what": "add"
+        }
+      ],
+      "date": "2024-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dorin Geizo",
+        "Noor Vesy"
+      ],
+      "specials": [],
+      "start": "2024-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 60,
+          "what": "net_days"
+        },
+        {
+          "value": [
+            30,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "date": "2025-02-15",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.txt",
+      "format": "txt",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dorin Geizo",
+        "Dorin Stussli"
+      ],
+      "specials": [],
+      "start": "2025-03-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-01-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 28800,
+        "date": "2024-02-01",
+        "due": "2024-04-01",
+        "end": "2027-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 4350,
+        "date": "2024-09-01",
+        "due": "2024-10-31",
+        "end": "2027-01-31",
+        "start": "2024-09-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Hiwell Sa",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 12",
+    "Billing and Payment": "Section 4",
+    "Counterparts": "Section 7",
+    "Data Protection": "Section 8",
+    "Definitions and Interpretation": "Section 1",
+    "Export Control": "Section 9",
+    "Fees": "Section 2",
+    "Governing Law": "Section 10",
+    "Insurance": "Section 11",
+    "Non-Disclosure": "Section 6",
+    "Special Terms": "Section 5",
+    "Sub-Contracting": "Section 13",
+    "Term and Renewal": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 5400,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Grant writer seat",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 9000,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Grant writer seat",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 14400,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Grant writer seat",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 1800,
+      "doc": "amd1",
+      "end": "2027-01-31",
+      "line": "added",
+      "start": "2024-09-01"
+    }
+  ],
+  "story": "amend"
+}

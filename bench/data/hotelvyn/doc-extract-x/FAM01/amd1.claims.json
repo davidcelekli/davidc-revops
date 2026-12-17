@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Theinwell",
+      "value": "Theinwell"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 2%.",
+      "value": 2
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Theinwell",
+      "value": "Theinwell Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 9%.",
+      "value": 2
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-8",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    }
+  ]
+}

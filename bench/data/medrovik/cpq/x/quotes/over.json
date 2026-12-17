@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Sexbase AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Sexbase AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40321",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Alder Foumvael",
+  "billing_email": "ap@sexbase.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Sexbase AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Foumvael",
+   "email": "alder.foumvael@sexbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "MDR-PUMP-FLEET-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "MDR-24-HOUR-CLINI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "2419",
+   "sku": "MDR-INFUS-PUMP-CONTR"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MDR-INSTA-ACCEP-TEST"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "MDR-NURSE-TRAIN"
+  }
+ ]
+}

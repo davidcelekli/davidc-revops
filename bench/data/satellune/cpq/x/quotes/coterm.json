@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Jirline GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 30,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Jirline GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40247",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Gil Gyndgi",
+  "billing_email": "ap@jirline.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Satellune",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SATE-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jirline GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Satellune",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Gil Gyndgi",
+   "email": "gil.gyndgi@jirline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Esme Loskdrov",
+   "email": "esme.loskdrov@satellune.example",
+   "title": "Programme Sales Director"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+     "quantity": "40",
+     "sku": "STL-ANTEN-SERVI"
+    },
+    {
+     "quantity": "32",
+     "starts_on": "2027-09-15",
+     "sku": "STL-ANTEN-SERVI"
+    },
+    {
+     "quantity": "2",
+     "sku": "STL-OPERA-CERTI"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+     "quantity": "72",
+     "sku": "STL-ANTEN-SERVI"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+     "quantity": "72",
+     "sku": "STL-ANTEN-SERVI"
+    }
+   ]
+  }
+ ]
+}

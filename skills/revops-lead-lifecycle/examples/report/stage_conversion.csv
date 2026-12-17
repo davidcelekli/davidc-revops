@@ -1,0 +1,18 @@
+step,source,converted,entered,conversion_rate,window_days,small_sample,status,dated_before,not_passed_dated_before
+MQL->SAL,all,150,190,0.7895,30,no,assessed,0,0
+MQL->SAL,Demo request,35,44,0.7955,30,no,assessed,0,0
+MQL->SAL,Ebook,6,6,1.0,30,yes,assessed,0,0
+MQL->SAL,Paid search,34,44,0.7727,30,no,assessed,0,0
+MQL->SAL,Partner referral,34,44,0.7727,30,no,assessed,0,0
+MQL->SAL,Webinar,41,52,0.7885,30,no,assessed,0,0
+SAL->SQL,all,53,150,0.3533,30,no,assessed,0,0
+SAL->SQL,Demo request,15,35,0.4286,30,no,assessed,0,0
+SAL->SQL,Ebook,0,6,0.0,30,yes,assessed,0,0
+SAL->SQL,Paid search,10,34,0.2941,30,no,assessed,0,0
+SAL->SQL,Partner referral,15,34,0.4412,30,no,assessed,0,0
+SAL->SQL,Webinar,13,41,0.3171,30,no,assessed,0,0
+SQL->SQO,all,33,50,0.66,30,no,assessed,0,0
+SQL->SQO,Demo request,10,14,0.7143,30,yes,assessed,0,0
+SQL->SQO,Paid search,9,9,1.0,30,yes,assessed,0,0
+SQL->SQO,Partner referral,10,14,0.7143,30,yes,assessed,0,0
+SQL->SQO,Webinar,4,13,0.3077,30,yes,assessed,0,0

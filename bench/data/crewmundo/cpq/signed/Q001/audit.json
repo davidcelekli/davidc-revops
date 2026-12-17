@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CREW-Q001",
+      "quote_sha256": "98427431c7e479f9f16951cb714d1634520c591573e7795062ed643a51be111c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ugo Briarzou",
+          "email": "ugo.briarzou@gyhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Rethdria",
+          "email": "bram.rethdria@crewmundo.example"
+        }
+      ],
+      "document_sha256": "393646d506d9aec08d80cbbae01b0169cba0db79a6112d0c12a9bca6fd39a59f",
+      "manifest_sha256": "071f1b775e9b3070698af6e4664e342e91b213c0f7ac8762a6361aa3f1e820a6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b9f6de8b4c656db60f3fffc21ac749842781acba84aebf85e1d9b658dcc9361e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ugo Briarzou",
+      "email": "ugo.briarzou@gyhub.example",
+      "signature_text": "Ugo Briarzou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "393646d506d9aec08d80cbbae01b0169cba0db79a6112d0c12a9bca6fd39a59f",
+      "manifest_sha256": "071f1b775e9b3070698af6e4664e342e91b213c0f7ac8762a6361aa3f1e820a6",
+      "prev_hash": "b9f6de8b4c656db60f3fffc21ac749842781acba84aebf85e1d9b658dcc9361e",
+      "hash": "ae07c5f9aad0f5bed11eb416ddfb542b4a59c213386c089ab91527dabeb5632d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Rethdria",
+      "email": "bram.rethdria@crewmundo.example",
+      "signature_text": "Bram Rethdria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "393646d506d9aec08d80cbbae01b0169cba0db79a6112d0c12a9bca6fd39a59f",
+      "manifest_sha256": "071f1b775e9b3070698af6e4664e342e91b213c0f7ac8762a6361aa3f1e820a6",
+      "prev_hash": "ae07c5f9aad0f5bed11eb416ddfb542b4a59c213386c089ab91527dabeb5632d",
+      "hash": "18c624205e70569822622336a3c5c4a089b083cd4ea34778d423f46a4bea2dab"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "393646d506d9aec08d80cbbae01b0169cba0db79a6112d0c12a9bca6fd39a59f",
+      "manifest_sha256": "071f1b775e9b3070698af6e4664e342e91b213c0f7ac8762a6361aa3f1e820a6",
+      "prev_hash": "18c624205e70569822622336a3c5c4a089b083cd4ea34778d423f46a4bea2dab",
+      "hash": "d026b0a107b6d71a11006ff1acdc13689105d72c27501c3404a26e9c2a617a9c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7383735ed9da76bbbb411c7a7db0b5526523272bbd4909dbd5ca5e3931065c57",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "393646d506d9aec08d80cbbae01b0169cba0db79a6112d0c12a9bca6fd39a59f",
+      "manifest_sha256": "071f1b775e9b3070698af6e4664e342e91b213c0f7ac8762a6361aa3f1e820a6",
+      "prev_hash": "d026b0a107b6d71a11006ff1acdc13689105d72c27501c3404a26e9c2a617a9c",
+      "hash": "c921a729c6f75ada54706606bf946c8bf0368c6fd86f32e4dad864948135b432"
+    }
+  ]
+}

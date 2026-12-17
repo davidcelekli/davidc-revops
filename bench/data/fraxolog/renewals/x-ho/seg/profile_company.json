@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "empty_mile_alerts_ignored": {
+   "direction": "lower",
+   "label": "empty mile alerts ignored",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

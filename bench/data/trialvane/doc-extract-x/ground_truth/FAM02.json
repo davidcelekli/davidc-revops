@@ -1,0 +1,465 @@
+{
+  "account": "Merhub Ltd",
+  "account_id": "A00141",
+  "arr": [
+    {
+      "arr": 154560,
+      "date": "2022-08-01"
+    },
+    {
+      "arr": 144000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 216000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 360000,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        154560
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2022-07-15",
+      "discount": 30,
+      "distractors": [],
+      "end": "2025-07-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 90,
+      "number": "OF-2022-0215",
+      "one_time": 38600,
+      "one_time_name": "Installation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 154560,
+          "end": "2025-07-31",
+          "fee": 463680,
+          "label": "Period 1",
+          "months": 36,
+          "price": 672,
+          "qty": 230,
+          "start": "2022-08-01"
+        }
+      ],
+      "product": "Study management retainer",
+      "quote_total": 463640,
+      "recurring": 425040,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Perrin Trossjound",
+        "Wren Lilvi"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 12450,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 6250
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        }
+      ],
+      "start": "2022-08-01",
+      "start_event": null,
+      "tcv": 463640,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        144000,
+        216000,
+        360000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 45,
+      "number": "OF-2024-0225",
+      "one_time": 21600,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 144000,
+          "end": "2025-01-31",
+          "fee": 144000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 7200,
+          "qty": 20,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 216000,
+          "end": "2026-01-31",
+          "fee": 216000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 7200,
+          "qty": 30,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 360000,
+          "end": "2027-01-31",
+          "fee": 360000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 7200,
+          "qty": 50,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Study management retainer",
+      "quote_total": 741600,
+      "recurring": 720000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Vero Stiandtrei",
+        "Tove Geistourn"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 11550,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-10-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 741600,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2025-07-31",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2024-02-01",
+      "start": "2022-08-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 38640,
+        "date": "2022-08-01",
+        "due": "2022-10-30",
+        "end": "2023-01-31",
+        "start": "2022-08-01"
+      },
+      {
+        "amount": 77280,
+        "date": "2023-02-01",
+        "due": "2023-05-02",
+        "end": "2023-07-31",
+        "start": "2023-02-01"
+      },
+      {
+        "amount": 77280,
+        "date": "2023-08-01",
+        "due": "2023-10-30",
+        "end": "2024-01-31",
+        "start": "2023-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 72000,
+        "date": "2024-02-01",
+        "due": "2024-03-17",
+        "end": "2024-07-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2024-08-01",
+        "due": "2024-09-15",
+        "end": "2025-01-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 180000,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 180000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Prafield",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 17",
+    "Assignment": "Section 7",
+    "Billing and Payment": "Section 3",
+    "Data Protection": "Section 10",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 4",
+    "Export Control": "Section 11",
+    "Fees": "Section 1",
+    "Governing Law": "Section 12",
+    "Insurance": "Section 13",
+    "Invalidity of Provisions": "Section 18",
+    "Liability": "Section 15",
+    "Non-Disclosure": "Section 9",
+    "Order of Precedence": "Section 16",
+    "Prevention of Bribery": "Section 6",
+    "Proprietary Rights": "Section 14",
+    "Records and Inspection": "Section 8",
+    "Restrictions on Use": "Section 6",
+    "Special Terms": "Section 5",
+    "Sub-Contracting": "Section 19",
+    "Support": "Section 20",
+    "Survival": "Section 21",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 154560,
+      "doc": "order1",
+      "end": "2024-01-31",
+      "line": "Study management retainer",
+      "start": "2022-08-01"
+    },
+    {
+      "annual": 144000,
+      "doc": "order2",
+      "end": "2025-01-31",
+      "line": "Study management retainer",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 216000,
+      "doc": "order2",
+      "end": "2026-01-31",
+      "line": "Study management retainer",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 360000,
+      "doc": "order2",
+      "end": "2027-01-31",
+      "line": "Study management retainer",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "replace"
+}

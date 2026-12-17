@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gouxmere GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wren Hiasou",
+      "email": "wren.hiasou@gouxmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Shaeltsteis",
+      "email": "cora.shaeltsteis@solanque.example",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "files": {
+    "document.md": "5910bb2394db9088d42decac55a7397bcdbb94ad6fc57b599a8cb485415bf7e8",
+    "document.html": "94c8172709ebb11d7db69ae8b25afdf7ac820dfdcb9e16450ec9ee455bd84a3e",
+    "document.pdf": "9680b9dad7cf9a23e3e3c77c9a0890d081d124859f15033e24a54f1c0c02cb02"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "52f7e7d7a71e9a767573eb440dee296efddf0f1c36d90ca0e508a16953765a52",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

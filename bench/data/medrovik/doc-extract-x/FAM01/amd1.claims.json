@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Initial Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "An adjustment by more than 6 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 6
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Quastess GmbH",
+      "value": "Quastess GmbH"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End date: 31 May 2028",
+      "value": "2028-05-31"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Initial Term: 36 months",
+      "value": 48
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "An adjustment by more than 6 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 7
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "End date: 31 May 2028",
+      "value": "2028-05-31"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Initial Term: 43 months",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

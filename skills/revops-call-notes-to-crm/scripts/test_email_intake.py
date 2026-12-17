@@ -417,7 +417,9 @@ class SampleRun(unittest.TestCase):
         folder = os.path.join(self.out, "attachments")
         self.assertEqual(sorted(os.listdir(folder)), sorted(NAME(n, e) for n, e in ((1, "pdf"), (2, "pdf"), (4, "docx"), (5, "html"))))
         stem = NAME(1, "pdf")[:-4]
-        self.assertIn(f"node scripts/parse.ts --in <out>/attachments/{stem}.pdf --out <out>/attachments/{stem}-extract/", self.report)
+        self.assertIn(f"`attachments/{stem}.pdf`", self.report)     # the command is for whoever runs it: summary.json has it
+        self.assertIn(f"node scripts/parse.ts --in <out>/attachments/{stem}.pdf --out <out>/attachments/{stem}-extract/",
+                      [x["command"] for x in self.summary["email"]["attachments"] if x.get("command")])
         self.assertEqual(self.stdout["attachments_dir"], folder)
         self.assertIn("setup.exe", self.report)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "tmp")))

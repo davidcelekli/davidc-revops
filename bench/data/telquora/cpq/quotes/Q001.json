@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "13 Example Road",
+    "billing_contact": "Alder Starcoult",
+    "billing_email": "ap@tripoint.example",
+    "company_number": "CN-27827",
+    "name": "Tripoint",
+    "phone": "555-0154",
+    "po_number": "PO-6165",
+    "registered_address": "50 Example Road",
+    "tax_id": "EX-TAX-137821"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "25",
+      "sku": "TLQ-ACTIV-DEVIC"
+    }
+  ],
+  "name": "Order form: Tripoint",
+  "signatories": [
+    {
+      "email": "alder.starcoult@tripoint.example",
+      "name": "Alder Starcoult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.maelgraern@telquora.example",
+      "name": "Vale Maelgraern",
+      "role": "provider",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Tripoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Analytics for Tripoint"
+  }
+}

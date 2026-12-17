@@ -1,0 +1,22 @@
+{
+ "motion": "sales-led",
+ "segment": "smb",
+ "signals": {
+  "cleaning_overdue_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "output_vs_forecast": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  }
+ },
+ "success_milestones": [
+  "panels_fitted",
+  "grid_meter_connected",
+  "app_paired"
+ ],
+ "weights": "recommended"
+}

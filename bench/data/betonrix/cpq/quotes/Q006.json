@@ -1,0 +1,62 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "50 Example Road",
+    "billing_contact": "Liv Vadalt",
+    "billing_email": "ap@gocia.example",
+    "company_number": "CN-65873",
+    "name": "Gocia Ltd",
+    "phone": "555-0154",
+    "po_number": "PO-3394",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-254506"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "16",
+      "sku": "BTN-STAND-SLAB"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Gocia Ltd",
+  "signatories": [
+    {
+      "email": "liv.vadalt@gocia.example",
+      "name": "Liv Vadalt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.fivprarn@betonrix.example",
+      "name": "Wren Fivprarn",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Gocia Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Operations for Gocia Ltd"
+  }
+}

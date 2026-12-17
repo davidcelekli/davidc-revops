@@ -230,7 +230,7 @@ def stage_jump(current, new, stages, meanings=None, ordered=True):
     if mean(to) == "lost" and mean(cur or "") != "won":
         return None  # closed lost: from any open stage
     if not ordered:
-        return f"The stage order isn't known (no stages list in the config), so a skip or a backward move can't be ruled out. {API_BYPASS}"
+        return f"The stage order isn't known, so a skip or a backward move can't be ruled out. {API_BYPASS}"
     if cur is None:
         return f"The current stage is blank or not one of your stages, so the move to {to} can't be checked for a skip. {API_BYPASS}"
     if mean(cur) == "won":
@@ -283,7 +283,7 @@ def amount_points(s, start, end, text):
     """Score one figure in a sentence as the yearly deal amount. Above zero: it reads as the yearly amount."""
     before, after = s[:start].lower(), s[end:].lower()
     # "quoted us €971,000": a currency sign the figure doesn't carry still belongs to it, not to the words before.
-    before = re.sub(r"[€£¥]\s?\Z", "", before)
+    before = re.sub(r"[€£¥₩₹₺₽]\s?\Z", "", before)
     yearly = bool(RE_YEARLY_AFTER.search(after))
     if not text.startswith("$") and not yearly:
         return None
@@ -497,7 +497,7 @@ def rule_extract(record, note, call_date, stages, meanings=None, skip=None):
         + str((vendor or {}).get("value") or "").lower().split()
         + [m.group(1).lower() for m in RE_GONE_VENDOR.finditer(note)]
         + [m.group(1).lower() for m in RE_OUT_VENDOR.finditer(note)]
-        + [w for s in stages for w in s.lower().split()]) if w)
+        + [w for s in stages for w in s.lower().split() + re.split(r"[^\w'’]+", s.lower())]) if w)
     everyone = [p["name"] for s in lst for p in people_in(s, excluded, note)]
 
     def named(name, quote, extra=None):

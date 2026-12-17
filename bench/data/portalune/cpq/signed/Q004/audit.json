@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PORT-Q004",
+      "quote_sha256": "e562eb097c8500a65d3f2f20c7a4e3625f34381c48de147408a4aaaca7e222ec",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ines Poumstyth",
+          "email": "ines.poumstyth@zovridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pell Fydia",
+          "email": "pell.fydia@portalune.example"
+        }
+      ],
+      "document_sha256": "21c40cbdae7a105a91298559da45927e2b9e67cd98d6cd4d0d66ee78580b320a",
+      "manifest_sha256": "46d3e35ab79ebe68a486437fe52782198564acc51b35670b9182f7977cae4c1e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fd9b3cc22fa2b82ff6623ad1b1d9fbabd52a85970d5eeb3ca1ccc50b23e4cc50"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ines Poumstyth",
+      "email": "ines.poumstyth@zovridge.example",
+      "signature_text": "Ines Poumstyth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "21c40cbdae7a105a91298559da45927e2b9e67cd98d6cd4d0d66ee78580b320a",
+      "manifest_sha256": "46d3e35ab79ebe68a486437fe52782198564acc51b35670b9182f7977cae4c1e",
+      "prev_hash": "fd9b3cc22fa2b82ff6623ad1b1d9fbabd52a85970d5eeb3ca1ccc50b23e4cc50",
+      "hash": "fe4d676e6fed287ceadc901b1fd176a67dfd7efd2b75d4b7e49d7ed61a8cbdf1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pell Fydia",
+      "email": "pell.fydia@portalune.example",
+      "signature_text": "Pell Fydia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21c40cbdae7a105a91298559da45927e2b9e67cd98d6cd4d0d66ee78580b320a",
+      "manifest_sha256": "46d3e35ab79ebe68a486437fe52782198564acc51b35670b9182f7977cae4c1e",
+      "prev_hash": "fe4d676e6fed287ceadc901b1fd176a67dfd7efd2b75d4b7e49d7ed61a8cbdf1",
+      "hash": "f52ccf3741068bc750b3688656a74c3d73b11098eac7dffbd28fc415086f54e1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21c40cbdae7a105a91298559da45927e2b9e67cd98d6cd4d0d66ee78580b320a",
+      "manifest_sha256": "46d3e35ab79ebe68a486437fe52782198564acc51b35670b9182f7977cae4c1e",
+      "prev_hash": "f52ccf3741068bc750b3688656a74c3d73b11098eac7dffbd28fc415086f54e1",
+      "hash": "9ee629b32c3e067d1910c59adef2280cf5c4b002d82cdb8025dfcc47076ffcf4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bb7df68eeac483b85752d35b40ab6172e84d3195f1a6879d8f5c1b87b17dca2c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21c40cbdae7a105a91298559da45927e2b9e67cd98d6cd4d0d66ee78580b320a",
+      "manifest_sha256": "46d3e35ab79ebe68a486437fe52782198564acc51b35670b9182f7977cae4c1e",
+      "prev_hash": "9ee629b32c3e067d1910c59adef2280cf5c4b002d82cdb8025dfcc47076ffcf4",
+      "hash": "69e2f1cf9fc15d1539f414147b6692a91b35a8bc4277c0ca40b17369ebe1fbd1"
+    }
+  ]
+}

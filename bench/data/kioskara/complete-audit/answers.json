@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q01": {
+   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CPQ-Q01": {
+   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CPQ-Q07": {
+   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q03": {
+   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q10": {
+   "answer": "An email with the customer's name. What was promised stays with the rep.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "DDK-Q09": {
+   "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "custom-deal-without-feasibility-check"
+   ]
+  },
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "HND-Q09": {
+   "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sla-breaches-not-tracked"
+   ]
+  },
+  "LLC-Q01": {
+   "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undefined-lifecycle-stages"
+   ]
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q18": {
+   "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q10": {
+   "answer": "It waits in a shared inbox until someone looks, usually two days.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "slow-untiered-lead-response"
+   ]
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q03": {
+   "answer": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unenforced-stage-requirements"
+   ]
+  },
+  "PLN-Q07": {
+   "answer": "The same rate on everything, automatic renewals included. The best paid rep opened no new account this year.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "comp-pays-wrong-behaviour"
+   ]
+  },
+  "PSC-Q03": {
+   "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q10": {
+   "answer": "We know the total. The reason is blank on most of them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "churn-not-classified"
+   ]
+  },
+  "RPT-Q03": {
+   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "onboarding-implementation": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

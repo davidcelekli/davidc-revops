@@ -1,0 +1,13 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Long-term deal,term_discount,PRT-SINGL-PORT-LICEN,,0,true,,,"{""discount_pct"": ""5"", ""min_months"": 36}"
+Platform sites,volume_tier,PRT-SINGL-PORT-LICEN,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""5670""}, {""from"": ""5"", ""unit_price"": ""6300""}]}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""5"", ""skus"": [""PRT-SINGL-PORT-LICEN"", ""PARTNER-X""]}"
+Meter bands,volume_tier,PRT-FEED-QUERY-THOUS,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""from"": ""500"", ""unit_price"": ""2.7""}]}"
+Training limit,discount_limit,,trainings,0,true,,,"{""max_percent"": ""10""}"
+Seat volume,volume_tier,PRT-NAMED-ANALY,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""207""}, {""from"": ""100"", ""unit_price"": ""144.9""}]}"
+Add-on base,requires,SSO-AUDIT,,0,true,,,"{""all_of"": [""PRT-GLOBA-MOVEM-LICEN""]}"
+Add-on bar,excludes,SSO-AUDIT,,0,true,,,"{""skus"": [""PRT-GLOBA-MOVEM-LICEN""]}"
+Reporting pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""PRT-SINGL-PORT-LICEN""}, {""quantity"": ""1"", ""sku"": ""OLD-REPORTS""}]}"
+Launch offer,term_discount,PRT-GLOBA-MOVEM-LICEN,,0,true,2027-03-01,2027-01-31,"{""discount_percent"": ""5"", ""min_months"": 12}"
+Summer promotion,term_discount,PRT-SINGL-PORT-LICEN,,0,true,2026-06-01,2026-11-29,"{""discount_percent"": ""8"", ""min_months"": 12}"

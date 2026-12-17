@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "discount",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Discount: 30%",
+      "value": 30
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Consumption in excess of the contracted allowance shall be charged, in addition to the subscription fee, at the rate of S$2.10 per seat so consumed.",
+      "value": "2.10"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 3,
+      "quote": "The total fees payable under this Order Form for the entire Term are S$756,000.00, exclusive of taxes.",
+      "value": "756000.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End Date: 30 June 2025",
+      "value": "2025-06-30"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: 1 July 2022",
+      "value": "2022-07-01"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Discount: 30%",
+      "value": 31
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 48
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Gixworks Inc",
+      "value": "Gixworks Inc"
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Discount: 37%",
+      "value": 30
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    }
+  ]
+}

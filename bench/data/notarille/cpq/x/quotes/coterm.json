@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Provale Oy",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 15,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Provale Oy",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40247",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Soren Grussfou",
+  "billing_email": "ap@provale.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Notarille",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NOTA-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Provale Oy only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Notarille",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Soren Grussfou",
+   "email": "soren.grussfou@provale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Basfuth",
+   "email": "hollis.basfuth@notarille.example",
+   "title": "Customer Advisor"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "NTR-SIGNA-PLAN"
+    },
+    {
+     "quantity": "32",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "22",
+     "starts_on": "2028-02-01",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "NTR-SIGNA-PLAN"
+    },
+    {
+     "quantity": "54",
+     "sku": "SEAT"
+    }
+   ]
+  }
+ ]
+}

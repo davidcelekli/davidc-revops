@@ -1,0 +1,62 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "32 Example Road",
+    "billing_contact": "Xan Quynurk",
+    "billing_email": "ap@hummark.example",
+    "company_number": "CN-69621",
+    "name": "Hummark",
+    "phone": "555-0107",
+    "po_number": "PO-9277",
+    "registered_address": "45 Example Road",
+    "tax_id": "EX-TAX-991167"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SCF-PROJE-PLAN"
+    },
+    {
+      "quantity": "23",
+      "sku": "SCF-SITE-USER"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Hummark",
+  "signatories": [
+    {
+      "email": "xan.quynurk@hummark.example",
+      "name": "Xan Quynurk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.preilirn@scaffoldine.example",
+      "name": "Lene Preilirn",
+      "role": "provider",
+      "title": "Partner Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Hummark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SCAF-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Scaffoldine Inc.",
+    "seller_name": "Scaffoldine",
+    "use_case": "Analytics for Hummark"
+  }
+}

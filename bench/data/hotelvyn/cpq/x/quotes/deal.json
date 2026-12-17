@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Jaeford AG",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Jaeford AG",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40506",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Vale Draepia",
+  "billing_email": "ap@jaeford.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Hotelvyn",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-HOTE-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jaeford AG only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Hotelvyn",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vale Draepia",
+   "email": "vale.draepia@jaeford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Soren Cymkys",
+   "email": "soren.cymkys@hotelvyn.example",
+   "title": "Hotel Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "HTL-INN-EDITI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "HTL-SEASO-OPENI-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "HTL-ROOM-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "HTL-BOOKI-DATA-IMPOR"
+  }
+ ]
+}

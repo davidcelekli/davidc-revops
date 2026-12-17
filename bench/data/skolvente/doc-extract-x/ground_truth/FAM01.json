@@ -1,0 +1,401 @@
+{
+  "account": "Reinfia",
+  "account_id": "A00032",
+  "arr": [
+    {
+      "arr": 120000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 144000,
+      "date": "2024-10-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "NO",
+  "currency": "NOK",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-28",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-017",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Otto Preiltqui",
+        "Yves Gyxtraerk"
+      ],
+      "specials": [
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2024-01-28"
+    },
+    {
+      "annuals": [
+        120000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-24",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.txt",
+      "format": "txt",
+      "free_months": 3,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2024-0127",
+      "one_time": 12000,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 120000,
+          "end": "2027-02-28",
+          "fee": 360000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 960,
+          "qty": 125,
+          "start": "2024-03-01"
+        }
+      ],
+      "product": "School edition",
+      "quote_total": 342000,
+      "recurring": 330000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Lark Drouda",
+        "Yves Catrou"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 6050,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 342000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "add": {
+        "annual": 24000,
+        "end": "2027-02-28",
+        "fee": 58000,
+        "months": 29,
+        "price": 960,
+        "qty": 25,
+        "start": "2024-10-01"
+      },
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": 24000,
+          "what": "add"
+        }
+      ],
+      "date": "2024-09-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Edda Jiasia",
+        "Pia Jendzeim"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2024-10-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 90,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-03-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.docx",
+      "format": "docx",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lene Sabra",
+        "Soren Famster"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        }
+      ],
+      "start": "2025-04-01"
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            120,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "date": "2025-10-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Calla Greirkquoss",
+        "Cora Cavcum"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 2,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 330000,
+        "date": "2024-03-01",
+        "due": "2024-05-30",
+        "end": "2027-02-28",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 58000,
+        "date": "2024-10-01",
+        "due": "2024-12-30",
+        "end": "2027-02-28",
+        "start": "2024-10-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Draevvale BV",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 13",
+    "Billing and Payment": "Section 4",
+    "Declarations and Contact Persons": "Section 14",
+    "Fees": "Section 2",
+    "If we cannot agree": "Section 12",
+    "Integrity Clause": "Section 7",
+    "Personal data": "Section 11",
+    "Responsible Use of Models": "Section 6",
+    "Rights of the Court of Auditors": "Section 8",
+    "Secrecy": "Section 9",
+    "Signing": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 15",
+    "What carries on afterwards": "Section 16"
+  },
+  "segments": [
+    {
+      "annual": 120000,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "School edition",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 24000,
+      "doc": "amd1",
+      "end": "2027-02-28",
+      "line": "added",
+      "start": "2024-10-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Billing frequency: quarterly, in advance.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Vianerk",
+      "value": "Vianerk"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 60 days or more before the period we are in runs out.",
+      "value": "60 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Please make sure that we have your money within 30 days of that date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: 26/12/2023",
+      "value": "2023-12-26"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Renewal uplift not to exceed 5%.",
+      "value": 5
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Billing frequency: quarterly, in advance.",
+      "value": "m in o"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Client: Vianerk",
+      "value": "Vianerk Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 January 2024 and are used up on 31 December 2026.",
+      "value": 36
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 67 days or more before the period we are in runs out.",
+      "value": "60 days"
+    }
+  ]
+}

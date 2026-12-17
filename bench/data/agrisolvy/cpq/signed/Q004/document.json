@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Routhilt",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Perrin Nerncoth",
+      "email": "perrin.nerncoth@routhilt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Stuthraerk",
+      "email": "ulla.stuthraerk@agrisolvy.example",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "57faa508febf79392c6c7ce44485722c0affb77a9d71d5ca5d6a9e888aa374a8",
+    "document.html": "0be9d7c1e315f2a292994265c3e0dfd2e7828baea0a0c9c91787ca861fb87faa",
+    "document.pdf": "8911fdc6872bfc9b11d946edbda50fbd2342a37f5b29ae1ea2403383bac9744a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0b655930510f7243b168d62cd1d77debb38610b5d9297b81b0e9a7b80cdd592d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

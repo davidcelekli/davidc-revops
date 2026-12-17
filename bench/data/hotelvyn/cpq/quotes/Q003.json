@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Edda Pebirk",
+    "billing_email": "ap@lavgend.example",
+    "company_number": "CN-58272",
+    "name": "Lavgend GmbH",
+    "phone": "555-0103",
+    "po_number": "PO-3884",
+    "registered_address": "82 Example Road",
+    "tax_id": "EX-TAX-713658"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "HTL-HOUSE-EDITI"
+    },
+    {
+      "quantity": "21",
+      "sku": "HTL-ROOM-LICEN"
+    }
+  ],
+  "name": "Order form: Lavgend GmbH",
+  "signatories": [
+    {
+      "email": "edda.pebirk@lavgend.example",
+      "name": "Edda Pebirk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.quagra@hotelvyn.example",
+      "name": "Zuri Quagra",
+      "role": "provider",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Lavgend GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HOTE-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Hotelvyn Ltd",
+    "seller_name": "Hotelvyn",
+    "use_case": "Compliance for Lavgend GmbH"
+  }
+}

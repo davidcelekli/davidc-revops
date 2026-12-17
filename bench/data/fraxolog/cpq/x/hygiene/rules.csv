@@ -1,0 +1,13 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Platform sites,volume_tier,FRX-START-EDITI,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""23400""}, {""from"": ""5"", ""unit_price"": ""26000""}]}"
+Meter bands,volume_tier,API-CALLS,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""from"": ""500"", ""unit_price"": ""2.4""}]}"
+Summer promotion,term_discount,FRX-START-EDITI,,0,true,2026-06-01,2026-11-29,"{""discount_percent"": ""8"", ""min_months"": 12}"
+Add-on base,requires,SSO-AUDIT,,0,true,,,"{""all_of"": [""FRX-GROWT-EDITI""]}"
+Add-on bar,excludes,SSO-AUDIT,,0,true,,,"{""skus"": [""FRX-GROWT-EDITI""]}"
+Seat volume,volume_tier,FRX-DISPA-SEAT,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""730""}, {""from"": ""100"", ""unit_price"": ""511""}]}"
+Long-term deal,term_discount,FRX-START-EDITI,,0,true,,,"{""discount_pct"": ""5"", ""min_months"": 36}"
+Reporting pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""FRX-START-EDITI""}, {""quantity"": ""1"", ""sku"": ""OLD-REPORTS""}]}"
+Launch offer,term_discount,FRX-GROWT-EDITI,,0,true,2027-03-01,2027-01-31,"{""discount_percent"": ""5"", ""min_months"": 12}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""5"", ""skus"": [""FRX-START-EDITI"", ""PARTNER-X""]}"
+Training limit,discount_limit,,trainings,0,true,,,"{""max_percent"": ""10""}"

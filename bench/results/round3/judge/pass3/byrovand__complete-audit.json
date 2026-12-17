@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, question id, quoted answer and proof metric of findings 1-5 all match report.json; 279 planned, 19 answered, 260 unanswered and 6 high / 4 medium recount correctly.",
+   "quote": "279 questions planned for this profile, 19 answered, 260 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount or currency sign appears anywhere; the report says no answer gave a money figure.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means and finding counts recompute from the area levels and findings; the double counting across stages is explained under the table; the 11 proof metrics count correctly.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki page paths are citations announced in the opening paragraph; no agent instruction, SKILL.md note or unfilled text found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Renewals and expansion is scored 0, described as having 'No renewal opportunities', but finding #2 quotes the company saying the renewal 'is created by hand when someone remembers', which is the report's own wording for level 1 ('Renewal opportunities are created by hand'). The mismatch is not flagged anywhere.",
+   "quote": "Renewals are found when the invoice is due or the customer cancels. No renewal opportunities; churn counted from billing, if at all."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "fail",
+   "reason": "Findings 1-3 each cite a question id and an answer, but recommendation #2 rests on conflicting evidence that the report does not name: the renewals area was scored level 0, 'No renewal opportunities', while the answer says the renewal is created by hand when someone remembers. No fact is given to settle which is right.",
+   "quote": "Nothing. The renewal is created by hand when someone remembers."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown and said to be; step one sizes every finding by value, customers and next deadline by day 7 and re-orders. Why medium #4 goes before the four high ones is explained, and #5 waits for #1.",
+   "quote": "Then move up any finding whose deadline comes before its place in this plan."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing and baseline: RevOps leader, day 7. #1 head of customer success, #2 and #4 RevOps leader, each with a concrete deliverable due day 30; RevOps is named for the template build that #1 depends on.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase action #1 is proved by time to value against a day-7 baseline. Finding #5's own text says there is no first-value milestone, so time to value has no end point to measure; the day-7 baseline falls due weeks before any milestone is defined, and nothing in the report warns of it.",
+   "quote": "Proof: Time to value measured on new customers who started in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 279 answered, says all 10 findings rest on one answer, tells the reader to ask a second person or check records before spending, and says unassessed areas are not healthy.",
+   "quote": "These areas are not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Finding #7 uses an outside statistic, 45% not ready for AI, without saying who was surveyed, how many or when. Also, action #3 for this services-heavy professional services firm lists only data-product and API-product parameters, with no services equivalent or applicability warning.",
+   "quote": "CRM data isn't ready; 45% said theirs wasn't ready for AI in one vendor survey."
+  }
+ ]
+}

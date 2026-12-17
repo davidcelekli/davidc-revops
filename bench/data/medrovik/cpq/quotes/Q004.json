@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "4 Example Road",
+    "billing_contact": "Sian Tiasmix",
+    "billing_email": "ap@ciandvale.example",
+    "company_number": "CN-33575",
+    "name": "Ciandvale Ltd",
+    "phone": "555-0169",
+    "po_number": "PO-9673",
+    "registered_address": "40 Example Road",
+    "tax_id": "EX-TAX-475174"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "59",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+  ],
+  "name": "Order form: Ciandvale Ltd",
+  "signatories": [
+    {
+      "email": "sian.tiasmix@ciandvale.example",
+      "name": "Sian Tiasmix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.jiasi@medrovik.example",
+      "name": "Sian Jiasi",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Ciandvale Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Automation for Ciandvale Ltd"
+  }
+}

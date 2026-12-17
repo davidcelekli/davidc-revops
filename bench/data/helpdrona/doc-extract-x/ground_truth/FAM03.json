@@ -1,0 +1,341 @@
+{
+  "account": "Praestack SA",
+  "account_id": "A00119",
+  "arr": [
+    {
+      "arr": 53760,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 43200,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        53760
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-26",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2024-0316",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 53760,
+          "end": "2027-03-31",
+          "fee": 161280,
+          "label": "Period 1",
+          "months": 36,
+          "price": 672,
+          "qty": 80,
+          "start": "2024-04-01"
+        }
+      ],
+      "product": "Agent platform fee",
+      "quote_total": 166118,
+      "recurring": 161280,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Otto Cithsher",
+        "Esme Steitho"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2250
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 350
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-12-15"
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 161280,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 43200,
+            "price": 540,
+            "qty": 80
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-03-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.txt",
+      "format": "txt",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0316-P1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Sian Brouhe",
+        "Wyn Tharkzae"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2450
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2025-04-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-01-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 13440,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 13440,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 13440,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 13440,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Bougrove",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 15",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 8",
+    "Fault Clearance on Equipment": "Section 14",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 11",
+    "Form of Conclusion": "Section 10",
+    "House rules": "Section 6",
+    "Nature of Generated Output": "Section 16",
+    "No favours": "Section 7",
+    "Ranking of the Tender Documents": "Section 12",
+    "Security of Supply": "Section 9",
+    "Special Terms": "Section 5",
+    "Talking about each other in public": "Section 13",
+    "Term and Renewal": "Section 3",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 53760,
+      "doc": "order",
+      "end": "2025-03-31",
+      "line": "Agent platform fee",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 43200,
+      "doc": "order",
+      "end": "2027-03-31",
+      "line": "Agent platform fee",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "reprice"
+}

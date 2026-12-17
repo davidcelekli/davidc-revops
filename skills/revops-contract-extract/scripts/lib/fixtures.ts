@@ -85,7 +85,7 @@ export function orderFormPages(): PageSpec[] {
 }
 
 const ORDER_FORM_FIELDS: Record<string, FieldTruth> = {
-  customer_name: { value: "Northwind Analytics Ltd", page: 1 },
+  customer_name: { value: "Northwind Analytics Ltd.", page: 1 },
   order_date: { value: "2026-03-03", page: 1 },
   start_date: { value: "2026-04-01", page: 1 },
   end_date: { value: "2029-03-31", page: 1 },
@@ -494,7 +494,7 @@ export const FIXTURES: Fixture[] = [
       status: "ok",
       exit: 0,
       fields: {
-        customer_name: { value: "Northwind Analytics Ltd", page: 1 },
+        customer_name: { value: "Northwind Analytics Ltd.", page: 1 },
         net_price: { value: "56000.00", page: 1 },
         term_length: { value: 36, page: 2 },
         price_uplift_cap: { value: 7, page: 2 },
@@ -513,7 +513,7 @@ export const FIXTURES: Fixture[] = [
       status: "ok",
       exit: 0,
       fields: {
-        customer_name: { value: "Northwind Analytics Ltd", page: 1 },
+        customer_name: { value: "Northwind Analytics Ltd.", page: 1 },
         start_date: { value: "2026-04-01", page: 1 },
         net_price: { value: "48000.00", page: 1 },
         term_length: { value: 36, page: 2 },

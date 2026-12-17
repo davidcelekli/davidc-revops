@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ceissgy GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Soren Corksa",
+      "email": "soren.corksa@ceissgy.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Baedun",
+      "email": "greer.baedun@byrovand.example",
+      "title": "Key Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "149552a51bc1d1f0b555ee60180d219ef2adc3ca2f0e7e90abdc569bada91ef3",
+    "document.html": "0804b4496d32efbed32759c054a888e1eb800e75ac3c96af9ffdfc219d782efa",
+    "document.pdf": "e468332df60b8dd5f06995535574a572f401252e3800e5ee52664bda6402efcd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5b0368295b84afaa08f3b8ec825259e6b425ffbcf3af61b5af528e2b91ab3e41",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

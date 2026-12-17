@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Nobody owns it. We notice when cash is short.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "overdue-invoices-not-chased"
+   ]
+  },
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-call-on-stale-data"
+   ]
+  },
+  "CAD-Q05": {
+   "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "CPQ-Q01": {
+   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q08": {
+   "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ENB-Q02": {
+   "answer": "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Two managers are always 30% high. We take it off in our heads.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q13": {
+   "answer": "It sits with no owner. We found ninety of them last month.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unassigned-leads"
+   ]
+  },
+  "LLC-Q14": {
+   "answer": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "uneven-lead-distribution"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q01": {
+   "answer": "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q03": {
+   "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q11": {
+   "answer": "We put the commitment in the month it was signed, like any booking, and call that the revenue.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "usage-forecast-as-bookings"
+   ]
+  },
+  "SAL-Q01": {
+   "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q02": {
+   "answer": "If they turned up, it counts. AEs say half of them were a waste of time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sdr-handoff-without-criteria"
+   ]
+  },
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SUP-Q02": {
+   "answer": "Everyone waits in one queue; the biggest customers wait as long as the free ones.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untiered-support-load"
+   ]
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "cpq-quoting": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  }
+ }
+}

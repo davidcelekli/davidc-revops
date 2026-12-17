@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "You pay for a month only once you have had it.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Drego",
+      "value": "Drego"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Commencement Date: 1 March 2026",
+      "value": "2026-03-01"
+    },
+    {
+      "field": "usage_commitment",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Minimum spend commitment: €108,000.00 per contract year.",
+      "value": "108000.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "60 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "You pay for a month only once you have had it.",
+      "value": "m in o"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer Name: Drego",
+      "value": "Drego Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Commencement Date: 8 March 2026",
+      "value": "2026-03-01"
+    }
+  ]
+}

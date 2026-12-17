@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: $456,000.00",
+      "value": "456000.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signed On: September 25, 2025",
+      "value": "2025-09-25"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual fee escalator: 6%, applied on each anniversary of the Start Date.",
+      "value": 6
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "End Date: September 30, 2026",
+      "value": "2026-09-30"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 60 days.",
+      "value": "60 days"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: October 1, 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: $456,000.00",
+      "value": "501600.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signed On: September 25, 2025",
+      "value": "2025-10-25"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: $463,000.00",
+      "value": "456000.00"
+    }
+  ]
+}

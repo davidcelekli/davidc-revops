@@ -1,0 +1,463 @@
+{
+  "account": "Wendbase Inc",
+  "account_id": "A00175",
+  "arr": [
+    {
+      "arr": 528000,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 1536000,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "IN",
+  "currency": "INR",
+  "docs": [
+    {
+      "annuals": [
+        528000,
+        864000,
+        1344000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 60,
+      "number": "OF-2024-0218",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 528000,
+          "end": "2025-07-31",
+          "fee": 528000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 9600,
+          "qty": 55,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 864000,
+          "end": "2026-07-31",
+          "fee": 864000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 9600,
+          "qty": 90,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 1344000,
+          "end": "2027-07-31",
+          "fee": 1344000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 9600,
+          "qty": 140,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Campus plan",
+      "quote_total": 2736000,
+      "recurring": 2736000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Sable Veirnky",
+        "Gale Gaba"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 2736000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 528000,
+        "kind": "commitment",
+        "overage": 2.6,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        1536000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2025-07-09",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 96000,
+      "net_days": 90,
+      "number": "OF-2025-0228",
+      "one_time": 230400,
+      "one_time_name": "Onboarding Fee",
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 1536000,
+          "end": "2027-07-31",
+          "fee": 3072000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 76800,
+          "qty": 20,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Campus plan",
+      "quote_total": 3302400,
+      "recurring": 3072000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Gale Hiakoun",
+        "Dov Trorngrylt"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 2304050
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 3302400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 1536000,
+        "kind": "commitment",
+        "overage": 3.2,
+        "rollover": 10
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2025-08-01",
+      "start": "2024-08-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 132000,
+        "date": "2024-08-01",
+        "due": "2024-09-30",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 132000,
+        "date": "2024-11-01",
+        "due": "2024-12-31",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 132000,
+        "date": "2025-02-01",
+        "due": "2025-04-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 132000,
+        "date": "2025-05-01",
+        "due": "2025-06-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 384000,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 384000,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Fobase AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 8",
+    "Anti-Corruption": "Section 9",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 12",
+    "Construction of Contract Documents": "Section 18",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 6",
+    "Execution in Counterparts": "Section 11",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 13",
+    "Law and Jurisdiction": "Section 14",
+    "Limitation of Liability": "Section 17",
+    "Limited Warranty": "Section 22",
+    "Maintenance and Support Services": "Section 21",
+    "Maintenance of Insurance": "Section 16",
+    "Processing of Personal Data": "Section 8",
+    "Publicity": "Section 19",
+    "Special Terms": "Section 7",
+    "Subcontractors": "Section 20",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 15",
+    "Transfer of Rights": "Section 10",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 528000,
+      "doc": "order1",
+      "end": "2025-07-31",
+      "line": "Campus plan",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 1536000,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "Campus plan",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "replace"
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Bram Thirnbraern",
+    "billing_email": "ap@nabase.example",
+    "company_number": "CN-25342",
+    "name": "Nabase",
+    "phone": "555-0171",
+    "po_number": "PO-3005",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-857787"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "26",
+      "sku": "MLG-OFFIC-USER"
+    }
+  ],
+  "name": "Order form: Nabase",
+  "signatories": [
+    {
+      "email": "bram.thirnbraern@nabase.example",
+      "name": "Bram Thirnbraern",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.wirntoux@amalgora.example",
+      "name": "Esme Wirntoux",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Nabase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Compliance for Nabase"
+  }
+}

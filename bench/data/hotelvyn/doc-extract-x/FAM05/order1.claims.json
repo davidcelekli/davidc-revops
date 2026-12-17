@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 12.960,00",
+      "value": "12960.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Invoices are issued monthly after the month has closed.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": false
+    },
+    {
+      "field": "discount",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Discount: 10%",
+      "value": 10
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-6",
+      "page": 1,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of EUR 540,00.",
+      "value": "540.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 12.960,00",
+      "value": "14256.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Invoices are issued monthly after the month has closed.",
+      "value": "m in o"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 19.960,00",
+      "value": "12960.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    }
+  ]
+}

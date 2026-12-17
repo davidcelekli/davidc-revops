@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "109 of 212 (51%) and the $966,732 median of the three methods match the outputs.",
+   "quote": "Point estimate: **$966,732**, the median of 3 model method(s); they span $902,273 to $1,086,917."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in $, the data's currency.",
+   "quote": "The rep call is $189,251 below the model point."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The list is labelled 'Commit deals driving the gap', the gap being a call $189,251 below the model. Its figures are expected shortfalls totalling $29,332, which lower the model and so cannot cause a call below it.",
+   "quote": "Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability))"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read in full: no agent instructions or placeholders.",
+   "quote": "Get a fresh call before comparing it with anything."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The call, the won total and the model point are the same wherever they appear.",
+   "quote": "rep call $777,481 vs model $966,732."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "It says outright that the call is below bookings already won, so stale or wrong.",
+   "quote": "**The rep call ($777,481) is below what has already closed won this quarter ($794,368).**"
+  }
+ ]
+}

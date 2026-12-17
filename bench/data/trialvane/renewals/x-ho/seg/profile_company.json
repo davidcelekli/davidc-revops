@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "signals": {
+  "protocol_deviations": {
+   "direction": "lower",
+   "label": "protocol deviations",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

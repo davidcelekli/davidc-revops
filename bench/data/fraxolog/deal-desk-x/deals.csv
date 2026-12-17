@@ -1,0 +1,10 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Laexworks,Cass Wexshund,Enterprise,won,2024-05-20,Growth edition FAM01r,135,1440,1008,30.00%,36,net 45,2024-06-01,2024-06-01,benchmarking;ramp;swap_rights;termination_for_convenience,CFO,competitive,2024-05-18,PLN
+FAM02-order1,Jolstack plc,Esme Ciamheiss,Enterprise,won,2025-01-26,Growth edition FAM021,15,960,960,0.00%,36,net 30,2025-02-01,2025-02-01,benchmarking;swap_rights;termination_for_convenience,,,,EUR
+FAM02-order2,Jolstack plc,Noor Jyndgaess,Enterprise,won,2025-10-20,Growth edition FAM022,20,1200,960,20.00%,24,net 45,2025-11-01,2025-11-01,exclusivity;mfn;ramp;swap_rights;termination_for_convenience,Manager,competitive,2025-10-18,EUR
+FAM03-order,Stamridge Pty Ltd,Lene Povgro,Enterprise,won,2024-01-20,Growth edition FAM03r,15,960,864,10.00%,36,net 45,2024-02-01,2024-02-01,liquidated_damages;ramp;swap_rights;termination_for_convenience,Manager,competitive,2024-01-18,EUR
+FAM04-order1,Tythwell BV,Ilse Dreigryrn,Enterprise,won,2024-09-08,Growth edition FAM041,685,240,240,0.00%,36,net 45,2024-10-01,2024-10-01,liquidated_damages;swap_rights;termination_for_convenience,,,,PLN
+FAM04-order2,Tythwell BV,Hana Remolt,Enterprise,won,2025-03-23,Starter edition FAM042,90,960,720,25.00%,24,net 30,2025-04-01,2025-04-01,exclusivity;ramp;swap_rights;termination_for_convenience,CFO,competitive,2025-03-21,PLN
+FAM05-order1,Steilstia,Wren Larnwei,Enterprise,won,2025-07-26,Growth edition FAM051,130,1440,1296,10.00%,24,net 45,2025-08-01,2025-08-01,free_months:3;source_escrow;swap_rights;termination_for_convenience,,competitive,,PLN
+FAM05-order2,Steilstia,Rook Joundtys,Enterprise,won,2026-07-15,Network edition FAM052,45,1440,1440,0.00%,12,net 30,2026-08-01,2026-08-01,exclusivity;swap_rights;termination_for_convenience,,,,PLN
+CONTROL-1,Control account,Cass Wexshund,Enterprise,won,2026-06-26,Growth edition FAM01r,135,1440,1440,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,PLN

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Birkti Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Bymnaer",
+      "email": "fenn.bymnaer@birkti.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Jyskte",
+      "email": "jory.jyskte@kafferino.example",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "files": {
+    "document.md": "74a6e813fedc053182e8e9b918ad12ddda73a743af1b346033a9a0edd187e7d8",
+    "document.html": "248473e9729b9933649d9f057b082a2f46e62a493d1a2fefb569223f3a75be0c",
+    "document.pdf": "0418a2e2c7eba298574f2840db47f90dd9d930d37123952ab31f9b21e95a0013"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "8f61c999bbc3f7fa07e343531227a99545a5c2cb5597043fc03b257ce4d689f1",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

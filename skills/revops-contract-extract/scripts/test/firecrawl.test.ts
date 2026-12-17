@@ -25,7 +25,7 @@ test("pages come from pageNumber; values are flagged ocr_source and never above 
   assert.equal(built.fields.fields.find((f) => f.name === "payment_terms")?.page, 2);
   const [r] = verifyClaims(doc, [{ id: "p", field: "payment_terms", value: "Net 45", page: 2, quote: "Payment terms: Net 45 from the invoice date." }], built.fields.schema);
   assert.equal(r?.pass, true, r?.reason);
-  assert.match(renderReport(doc, built.tree, built.chunks, built.fields), /OCR/);
+  assert.match(renderReport(doc, built.tree, built.fields), /OCR/);
 });
 
 test("a bare Document (no envelope) is accepted, and missing page numbers are not assessed", async () => {

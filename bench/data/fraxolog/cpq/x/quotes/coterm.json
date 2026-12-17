@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Vurkworks Oy",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 15,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Vurkworks Oy",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40247",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Yuki Liasknouv",
+  "billing_email": "ap@vurkworks.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Fraxolog",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-FRAX-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vurkworks Oy only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Fraxolog",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Liasknouv",
+   "email": "yuki.liasknouv@vurkworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Jyndgaess",
+   "email": "noor.jyndgaess@fraxolog.example",
+   "title": "Account Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "FRX-START-EDITI"
+    },
+    {
+     "quantity": "32",
+     "sku": "FRX-DISPA-SEAT"
+    },
+    {
+     "quantity": "32",
+     "starts_on": "2027-09-15",
+     "sku": "FRX-DISPA-SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "FRX-DISPA-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "FRX-START-EDITI"
+    },
+    {
+     "quantity": "64",
+     "sku": "FRX-DISPA-SEAT"
+    }
+   ]
+  }
+ ]
+}

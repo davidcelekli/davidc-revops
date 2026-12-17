@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "clerk_training_hours": {
+   "direction": "higher",
+   "label": "clerk training hours",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

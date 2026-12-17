@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Multgrove Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Moss Neijyrk",
+      "email": "moss.neijyrk@multgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Thaedem",
+      "email": "cass.thaedem@otavelle.example",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "df6342f5c7419c1dadd982cb7a6c1e27e8abc9351dcc5a92a151cf717aceb6f0",
+    "document.html": "1545d86bb0b1e772b0a9b6056df4ca859b4a00c49cd28969d3fd0ea50ee88b22",
+    "document.pdf": "53a6d481bd540b2c3e1dc7d63b955e47ac99008faf9e7437ddbfbaa07e5ba816"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "fd78c9f05f1c82872c9bed31aa465105fc1e8b0e6c7783640d87a49dda5bdd09",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

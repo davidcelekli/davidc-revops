@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Edda Beiram",
+    "billing_email": "ap@sirkloft.example",
+    "company_number": "CN-18632",
+    "name": "Sirkloft BV",
+    "phone": "555-0109",
+    "po_number": "PO-3438",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-447307"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+      "quantity": "39",
+      "sku": "TTR-STUDE-SEAT"
+    }
+  ],
+  "name": "Order form: Sirkloft BV",
+  "signatories": [
+    {
+      "email": "edda.beiram@sirkloft.example",
+      "name": "Edda Beiram",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rook.theiskju@tutoriqa.example",
+      "name": "Rook Theiskju",
+      "role": "provider",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Sirkloft BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TUTO-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Tutoriqa Inc.",
+    "seller_name": "Tutoriqa",
+    "use_case": "Automation for Sirkloft BV"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: 03/26/2024",
+      "value": "2024-03-26"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 03/31/2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: $161,280.00",
+      "value": "161280.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Praestack SA",
+      "value": "Praestack SA"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: 03/26/2024",
+      "value": "2024-04-26"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: 03/31/2027",
+      "value": "2027-04-30"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 60 days before the current term ends.",
+      "value": "60 days"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signature Date: 10/26/2024",
+      "value": "2024-03-26"
+    }
+  ]
+}

@@ -44,7 +44,7 @@ cite the primary source when available, and separate public findings from client
 | The document | To check | Markdown or plain text. Export a deck, Word file or PDF to text first. |
 | `claims.json` | To check | You write it from the document (format below). |
 | Data folder | To check | The files the numbers should come from: CSV exports, or the other skills' output folders (`pipeline_summary.json`, `deal_desk_summary.json`, ...). Claim paths are relative to it. |
-| Skill outputs | To build | Any of: `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-crm-data-audit`, `revops-icp-scoring`, `revops-territories` and `revops-renewals` output folders, and a folder with the revenue CSVs (`revenue_retention.csv`, `revenue_arr_bridge.csv`, `revenue_targets.csv`, `revenue_at_risk.csv`). |
+| Skill outputs | To build | Any of: `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-crm-data-audit`, `revops-icp-scoring`, `revops-territories` and `revops-renewals` output folders, and a folder with the revenue CSVs (`revenue_retention.csv`, `revenue_arr_bridge.csv`, `revenue_targets.csv`, `revenue_at_risk.csv`). Their quarters are fiscal quarters, with or without FY. |
 | `commentary.json` | Optional, to build | The narrative, written with the user: situation, findings, resolution, recommendations, asks. Numbers only as `{{placeholders}}`. |
 | Config | Optional | Tolerance, fiscal year start, your column and section names (below). |
 | `definitions.json` | Optional | `--definitions` on either script: `{"definitions": [{"name", "aliases", "formula", "window", "owner", "basis", "caveat"}]}`. Adds metrics or overrides the built-in ones (below). |
@@ -88,7 +88,7 @@ One config file serves both scripts; each uses the keys that apply to it.
 | `columns` | `{"Close Date (UTC)": "close_date"}`: read your header as that name in claim specs. |
 | `names` | Your words in the reports: verdicts (`{"FALSE": "Wrong"}`) in `claim_check.md`, section titles (`{"Risks": "Watch list"}`) in the pack. JSON and CSV keep the standard names. |
 | `percent_tolerance_pt` | The most a percent may be off and still be TRUE; the written precision can tighten it. Default 0.5 points [pack default]. |
-| `fiscal_year_start_month` | 1 to 12; default 1. A fiscal year is named for the year it ends in. |
+| `fiscal_year_start_month` | 1 to 12; default 1. A fiscal year is named for the year it ends in. When it isn't 1, a source that writes fiscal quarters without FY needs `"quarters": "fiscal"` (see `references/method.md`). |
 | `small_sample_n` | Rates under this many deals are marked "small sample". Default 30 [pack default]. |
 | `currency_symbol`, `summary_word_limit` | Builder only: `$`, `€` or `£`; executive summary limit, default 475 words [pack default]. |
 
@@ -186,7 +186,7 @@ Check whether the performance claim matches the strength of the evidence. Keep m
 coverage, unclaimed numbers, instruction-like lines), `claim_results.csv` (one row per claim, with the
 window the data states), `claim_check_summary.json`.
 
-`build_pack.py`: `pack.md` (the pack, with the appendix "Where each number comes from"), `deck.html`
+`build_pack.py`: `pack.md` (the pack, with the appendix "Where each number comes from" and, last, how to check it again), `deck.html`
 (the slides), `claims.json`, `claim_check.md`, `claim_results.csv`, `claim_check_summary.json`,
 `pack_summary.json` (inputs, data gaps, numbers not shown and why) and, with `--pptx`, `pack.pptx`
 (plain text slides). On failure: `build_failures.md` and `build_failures.json` only.

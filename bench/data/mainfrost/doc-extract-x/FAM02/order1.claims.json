@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 2,
+      "quote": "The annual quota is tied to its contract year.",
+      "value": false
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: November 25, 2022",
+      "value": "2022-11-25"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Commencement Date: December 1, 2022",
+      "value": "2022-12-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Non-renewal must be notified in writing 45 business days or more ahead of term end (working days only; weekends and bank holidays are not counted).",
+      "value": "45 business days"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 8%.",
+      "value": 8
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "From the date printed on an invoice the Client has 30 days in which to pay it.",
+      "value": "Net 30"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "The annual quota is tied to its contract year.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: November 25, 2022",
+      "value": "2022-12-25"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: November 32, 2022",
+      "value": "2022-11-25"
+    }
+  ]
+}

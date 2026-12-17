@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Greiltstack Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Seimmae",
+      "email": "xan.seimmae@greiltstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Gesdros",
+      "email": "zev.gesdros@firmadello.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8db2d10a2356243a3a0cf9eded99a9b7d1a08fb9c9246dd2711587b132b4c8e5",
+    "document.html": "4b96e47f96cda1101531be58317a12391130a5cb2e08e72e9463954da37ee63e",
+    "document.pdf": "ec8d7875f338ade8c75479fe99391a4b13747d434aaac7b8102927f256b9d760"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "18b3829f794e4f469709ddba448254e30030fb98954833af5a639b91b9848bbf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

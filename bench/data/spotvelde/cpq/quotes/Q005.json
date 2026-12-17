@@ -1,0 +1,57 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Kaia Jezym",
+    "billing_email": "ap@geiltbase.example",
+    "company_number": "CN-63671",
+    "name": "Geiltbase AG",
+    "phone": "555-0163",
+    "po_number": "PO-8645",
+    "registered_address": "27 Example Road",
+    "tax_id": "EX-TAX-557844"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "40",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Geiltbase AG",
+  "signatories": [
+    {
+      "email": "kaia.jezym@geiltbase.example",
+      "name": "Kaia Jezym",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.hawim@spotvelde.example",
+      "name": "Orin Hawim",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Geiltbase AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Automation for Geiltbase AG"
+  }
+}

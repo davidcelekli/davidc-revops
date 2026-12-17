@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "38 Example Road",
+    "billing_contact": "Xan Storncou",
+    "billing_email": "ap@wuspoint.example",
+    "company_number": "CN-26037",
+    "name": "Wuspoint",
+    "phone": "555-0136",
+    "po_number": "PO-9562",
+    "registered_address": "14 Example Road",
+    "tax_id": "EX-TAX-166714"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "TVL-TILL-PLAN"
+    },
+    {
+      "quantity": "19",
+      "sku": "TVL-LEASE-TILL"
+    }
+  ],
+  "name": "Order form: Wuspoint",
+  "signatories": [
+    {
+      "email": "xan.storncou@wuspoint.example",
+      "name": "Xan Storncou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.kaskhy@tavolzi.example",
+      "name": "Fia Kaskhy",
+      "role": "provider",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Wuspoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVO-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavolzi Inc.",
+    "seller_name": "Tavolzi",
+    "use_case": "Compliance for Wuspoint"
+  }
+}

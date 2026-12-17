@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Provider receives NZ$8,160.00 as remuneration for its services.",
+      "value": "8160.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 March 2027, which makes 12 months in all.",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Charges shall accrue from day to day and shall be invoiced monthly in arrear, each invoice relating to the calendar month last ended.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 2,
+      "quote": "The maintenance charge for a given year is accordingly the charge for the year before it plus 6%, and neither party may ask for a larger or smaller step.",
+      "value": 6
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "90 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Invoices fall due for payment upon expiry of 45 days, the period beginning on the date of the invoice.",
+      "value": "Net 45"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Provider receives NZ$8,160.00 as remuneration for its services.",
+      "value": "8976.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 March 2027, which makes 12 months in all.",
+      "value": "2027-04-30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "The Provider receives NZ$15,160.00 as remuneration for its services.",
+      "value": "8160.00"
+    }
+  ]
+}

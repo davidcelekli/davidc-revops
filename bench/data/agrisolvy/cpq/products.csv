@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+GRS-ANALY-HECTA,Analysed hectares,usage,"Analysed hectares (usage, per hectare)",3.3,hectare,usage,true,NZD
+GRS-BATTE-SET,Battery set,consumables,"Battery set (consumables, per set)",3700,set,recurring,true,NZD
+GRS-DRONE-LEASE,Drone lease,seats,"Drone lease (seats, per drone)",710,drone,recurring,true,NZD
+GRS-FIELD-COMMI,Field commissioning,services,"Field commissioning (services, per project)",16000,project,one_time,true,NZD
+GRS-FLIGH-COVER,Flight cover,support,"Flight cover (support, per year)",22000,year,recurring,true,NZD
+GRS-PILOT-TRAIN,Pilot training,services,"Pilot training (services, per day)",6200,day,one_time,true,NZD
+GRS-PROPE-KIT,Propeller kit,consumables,"Propeller kit (consumables, per kit)",930,kit,recurring,true,NZD
+GRS-RETIR-CAMER-POD,Retired camera pod,addons,"Retired camera pod (addons, per year)",7500,year,recurring,false,NZD
+GRS-SCOUT-PLAN,Scouting plan,platform,"Scouting plan (platform, per year)",62100,year,recurring,true,NZD
+GRS-YEARL-AIRWO-SERVI,Yearly airworthiness service,service,"Yearly airworthiness service (service, per drone)",5000,drone,recurring,true,NZD
+SPRAY-MAP,Spray Map,platform,"Spray Map (platform, per year)",62100,year,recurring,true,NZD

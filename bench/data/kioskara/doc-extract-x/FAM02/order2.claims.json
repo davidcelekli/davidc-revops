@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Start Date: 1 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Overage rate: JPY 140 per seat above the included volume.",
+      "value": "140"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-4",
+      "page": 3,
+      "quote": "The transfer is limited in amount to 10 per cent of the annual quota, and a residual quota beyond that expires without compensation.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: 23 May 2025",
+      "value": "2025-05-23"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Start Date: 1 June 2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Overage rate: JPY 140 per seat above the included volume.",
+      "value": "154"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "End Date: 31 May 2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Start Date: 8 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}
