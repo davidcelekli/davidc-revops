@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 match report.json on severity, effort, score and answers (6, 6, 6, 4, 4); 278/19/259 and 2 high/8 medium reconcile.",
+   "quote": "10 failure modes found: 2 high, 8 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no amount of money and no currency sign or code appears; value is left to the sizing step.",
+   "quote": "The order comes from severity and effort, not from what a finding costs."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (4.0 and 3.0) and finding tags (3, 4, 1, 2, 0, 3) recompute from the area table and findings; proof columns say what share of which group is counted.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder; wiki paths are citations explained at the top.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Under #2 the report says Forecast accuracy can't be read until day 60. But #2 itself rests on accuracy already read: the week-three call was a quarter above the result in each of the last four quarters. The summary says #2 already holds a number to start from, and #2's day-7 proof needs each person's past error.",
+   "quote": "Forecast accuracy can't be read yet: it needs one written rule for commit (#1)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (commit has no shared meaning), #2 (four quarters of over-calling) and #3 (overage typed by hand, never compared with the contract rate) each quote a coded answer; the SDR level clash is named with a deciding count.",
+   "quote": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "No fix starts in the first 30 days, but exposure is unknown and the first step sizes the high findings first, by day 7, and moves up any with an earlier deadline. #2 waits for #1 as a stated dependency.",
+   "quote": "beside each one, the high ones first, write what it is worth, how many customers or deals it touches, the next deadline it could hurt"
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "The two first-phase steps, sizing and baseline, each have the RevOps leader, a concrete output and day 7. The ticket-queue answer shows a weak mandate, not that this person lacks authority to size findings.",
+   "quote": "Answers for it: the RevOps leader. Due 2026-12-06 (day 7)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "The first phase holds only sizing and the baseline step; it names the shares and metrics to collect by day 7 and dates those that must wait. The first fixes then have populations and day-90 checks.",
+   "quote": "Take a baseline before changing anything: the first proof of each fix (the share named in its step below) and these metrics:"
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 278 coverage, marks all ten findings as single-answer, tells the reader to check records before spending, and says unanswered is not healthy.",
+   "quote": "259 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Works with commitments, overage and contract rates for a usage-priced enterprise seller, and leaves the unknown fiscal year and the unit to be settled first.",
+   "quote": "the first step has to settle which unit the figures use (for example usage revenue or committed spend)."
+  }
+ ]
+}

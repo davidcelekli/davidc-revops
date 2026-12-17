@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score and answers for findings 1-5 equal report.json; 282 planned, 19 answered, 263 open also match, and the topic table sums to 263.",
+   "quote": "- 282 questions planned for this profile, 19 answered, 263 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount or currency sign is shown; value is left to the sizing step.",
+   "quote": "Change the order once the plan's first step has put a figure and a deadline beside each."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the printed severity x effort rule, the sales stage mean of 1.0 is the mean of four areas at level 1, and proof shares say what is counted among what.",
+   "quote": "This audit's own rule: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Only explained wiki citations and evidence labels; no agent instruction, SKILL.md note or placeholder found.",
+   "quote": "A code such as SAL-Q01 is the number of an interview question."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The one visible clash, SDR level 2 'tiered response targets' against an answer of a day and a half with no target, is flagged with the count to settle it. CPQ level 1 agrees with #9, and windows, owners and metrics agree throughout.",
+   "quote": "They did find a clash on the level of Business development (SDR/BDR) against #6"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 cite the question number and an answer showing the mechanism, for example leavers and promotions missing from the SDR plan and the team six short by June.",
+   "quote": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Order is by severity, effort and causal links (#4 after #2, #5 after #1). It says cost is unknown, sizes value and deadlines by day 7, and says to move up any high finding that can't wait, so #7 does not outrank a documented urgent risk.",
+   "quote": "write what it is worth, how many customers or deals it touches, the next deadline it could hurt (a renewal, a quarter end, an audit) and the name of the one person who answers for it"
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 is the head of customer success, #2 and #7 the RevOps leader, each with a first deliverable due day 30; finance and recruiting are named as contributors to #2, not co-owners.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps with finance and recruiting). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1, #2 and #7 have a share, a population, a day-7 baseline and a day-60 check; #2's share counts positions that carry a ramp and leaver rate, which is the missing thing. The sizing and baseline steps are themselves the day-7 collection step.",
+   "quote": "Proof: the share entered with a start date, a ramp-up period and an expected leaver rate, measured on positions in the capacity plan, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States coverage (19 of 282), single-answer support for all ten findings, the next check, and that unanswered areas are not assessed.",
+   "quote": "263 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Uses day windows because the fiscal year is unknown, makes the revenue unit (fees billed or signed work) a first-step question, and ties signed work to staffing. Lead-response times from other companies are named and labelled as published examples, not used as a score.",
+   "quote": "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters"
+  }
+ ]
+}

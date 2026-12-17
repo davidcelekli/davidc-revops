@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five high findings match findings.csv; Priority is 29 of 34 = 85.3% and 3 of 32 deals = 9.4%.",
+   "quote": "high,sla_below_goal,Priority,SLA compliance rate,85.3% of 34,95.0% within 4h (calendar)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows revenue as shares only, so no currency sign appears; the tier data behind it is GBP.",
+   "quote": "Priority,13,0.125,2013555.12,GBP,0.3854,34,0.2267"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Shares, time-to-value counts and compliance recompute as labelled, e.g. 140 of 147 due = 95.2%.",
+   "quote": "First-response compliance over all tiers 95.2% of 147 due (goal 95.0%)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill-file note or placeholder found; 'TBD' is quoted from a handoff record.",
+   "quote": "Read-only. Every finding names its metric, the threshold with its source, and the rows behind it (findings.csv)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Seven breaches, six to escalate, five in the findings, and the report accounts for the two left out.",
+   "quote": "Breaches: 7 in the window, all in sla_breaches.csv; 6 of them by 1h or more, so to be escalated."
+  }
+ ]
+}

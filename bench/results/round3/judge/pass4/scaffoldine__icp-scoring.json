@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The attribute strengths and ratios (employees 0.41, use case 0.14, funding stage 0.14, industry 0.11) and tier counts match icp_model.json and scored_prospects.csv.",
+   "quote": "| employees | 0.41 | 5,000+ (1.9x), 1,000-4,999 (1.8x) | 50-199 (2.4x), 1-49 (2.0x) |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in AUD and the report says where that comes from.",
+   "quote": "- Amounts are in AUD (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Group counts add up: churn reasons 8+39+8 = 55 and lost reasons 45+125+35 = 205, as labelled; top 26 of 66 active is 40%.",
+   "quote": "churn:partial_fit 8, churn:situational 39, churn:unknown 8, lost:partial_fit 45, lost:situational 125, lost:unknown 35."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill note or placeholder; gaps are explained to the reader.",
+   "quote": "To fix: give each one a group in your reason map, then score again."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The weak-model verdict matches the inconclusive backtest and the advice not to route on the tiers.",
+   "quote": "**The model is weak:** the backtest did not pass (it is inconclusive)."
+  }
+ ]
+}

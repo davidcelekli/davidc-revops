@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Customer, loss and tier counts match icp_model.json and scored_prospects.csv.",
+   "quote": "Customers: 85 active, 55 churned. Lost deals: 129."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Tier values are in pounds only.",
+   "quote": "Tier 1 £111,193, Tier 2 £71,484, Tier 3 £27,667"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The ratio label matches how the ratios recompute from the good-fit and poor-fit shares.",
+   "quote": "Ratios read as \"N times more common among good-fit (or poor-fit) accounts\"."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder found.",
+   "quote": "*Generated from your files.*"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The failed backtest is stated and the rest of the report treats the model as unproven.",
+   "quote": "- **Backtest: NOT passed.** Retention can't be tested"
+  }
+ ]
+}

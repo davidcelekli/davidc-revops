@@ -1,11 +1,11 @@
 {
  "baseline": {
-  "data_fingerprint": "829311d21a03be07974ad216349338171957c9e1e8ab2743cbe5911d2362e331",
+  "data_fingerprint": "0850d82f4cbb561e67a21511c00f96a968e401a21fa23becfaafe6ca11cebfb6",
   "expected_mismatch": [],
-  "fingerprints_match": false,
+  "fingerprints_match": true,
   "found": true,
-  "keys_fingerprint": "d7a6fb1f9725fbecd393e7a962f9a57ab4adb18d96d5c44cd22febd6c965da95",
-  "sha": "0a5ae306e59702e573c6c620013fa809ec53af87"
+  "keys_fingerprint": "f416c670ad1e529ab050e6e7a417102c6615b838a53d65dfd99443b1ab40141d",
+  "sha": "nogit-0fcf36849b05"
  },
  "data_fingerprint": "0850d82f4cbb561e67a21511c00f96a968e401a21fa23becfaafe6ca11cebfb6",
  "decoy_fp": {
@@ -13,7 +13,7 @@
   "baseline_fp": 0,
   "candidate": 0.0,
   "candidate_fp": 0,
-  "paired_decoys": 2309
+  "paired_decoys": 41191
  },
  "dropped_cases": [],
  "failing_cases": [
@@ -45,8 +45,8 @@
    "crashes": 0,
    "jobs": 1099,
    "nonzero_exit": 18,
-   "runtime_max_s": 1.766,
-   "runtime_p50_s": 0.363,
+   "runtime_max_s": 3.556,
+   "runtime_p50_s": 0.586,
    "skipped": 0
   },
   "call-notes": {
@@ -54,8 +54,8 @@
    "crashes": 0,
    "jobs": 378,
    "nonzero_exit": 0,
-   "runtime_max_s": 2.765,
-   "runtime_p50_s": 0.6,
+   "runtime_max_s": 7.494,
+   "runtime_p50_s": 1.159,
    "skipped": 0
   },
   "claim-check": {
@@ -63,8 +63,8 @@
    "crashes": 0,
    "jobs": 554,
    "nonzero_exit": 68,
-   "runtime_max_s": 1.79,
-   "runtime_p50_s": 0.547,
+   "runtime_max_s": 2.936,
+   "runtime_p50_s": 0.548,
    "skipped": 0
   },
   "complete-audit": {
@@ -72,8 +72,8 @@
    "crashes": 0,
    "jobs": 415,
    "nonzero_exit": 24,
-   "runtime_max_s": 2.549,
-   "runtime_p50_s": 0.313,
+   "runtime_max_s": 7.741,
+   "runtime_p50_s": 0.562,
    "skipped": 0
   },
   "cpq": {
@@ -81,8 +81,8 @@
    "crashes": 0,
    "jobs": 2598,
    "nonzero_exit": 24,
-   "runtime_max_s": 33.977,
-   "runtime_p50_s": 4.082,
+   "runtime_max_s": 76.52,
+   "runtime_p50_s": 5.615,
    "skipped": 0
   },
   "dashboards": {
@@ -90,8 +90,8 @@
    "crashes": 0,
    "jobs": 1385,
    "nonzero_exit": 26,
-   "runtime_max_s": 2.447,
-   "runtime_p50_s": 0.784,
+   "runtime_max_s": 6.06,
+   "runtime_p50_s": 0.502,
    "skipped": 0
   },
   "data-audit": {
@@ -99,8 +99,8 @@
    "crashes": 0,
    "jobs": 404,
    "nonzero_exit": 0,
-   "runtime_max_s": 5.294,
-   "runtime_p50_s": 0.599,
+   "runtime_max_s": 9.039,
+   "runtime_p50_s": 1.147,
    "skipped": 0
   },
   "deal-desk": {
@@ -108,8 +108,8 @@
    "crashes": 0,
    "jobs": 631,
    "nonzero_exit": 0,
-   "runtime_max_s": 9.202,
-   "runtime_p50_s": 0.518,
+   "runtime_max_s": 13.777,
+   "runtime_p50_s": 1.117,
    "skipped": 0
   },
   "deal-journeys": {
@@ -117,8 +117,8 @@
    "crashes": 0,
    "jobs": 470,
    "nonzero_exit": 0,
-   "runtime_max_s": 12.348,
-   "runtime_p50_s": 0.524,
+   "runtime_max_s": 23.689,
+   "runtime_p50_s": 1.165,
    "skipped": 0
   },
   "doc-extract": {
@@ -126,8 +126,8 @@
    "crashes": 0,
    "jobs": 2490,
    "nonzero_exit": 144,
-   "runtime_max_s": 15.256,
-   "runtime_p50_s": 3.642,
+   "runtime_max_s": 32.898,
+   "runtime_p50_s": 5.156,
    "skipped": 0
   },
   "icp-scoring": {
@@ -135,8 +135,8 @@
    "crashes": 0,
    "jobs": 308,
    "nonzero_exit": 0,
-   "runtime_max_s": 14.962,
-   "runtime_p50_s": 0.506,
+   "runtime_max_s": 24.351,
+   "runtime_p50_s": 1.056,
    "skipped": 0
   },
   "lead-lifecycle": {
@@ -144,8 +144,8 @@
    "crashes": 0,
    "jobs": 700,
    "nonzero_exit": 50,
-   "runtime_max_s": 6.139,
-   "runtime_p50_s": 0.372,
+   "runtime_max_s": 12.845,
+   "runtime_p50_s": 0.73,
    "skipped": 0
   },
   "marketing-performance": {
@@ -153,8 +153,8 @@
    "crashes": 0,
    "jobs": 600,
    "nonzero_exit": 50,
-   "runtime_max_s": 1.929,
-   "runtime_p50_s": 0.446,
+   "runtime_max_s": 3.481,
+   "runtime_p50_s": 0.736,
    "skipped": 0
   },
   "onboarding-support": {
@@ -162,8 +162,8 @@
    "crashes": 0,
    "jobs": 468,
    "nonzero_exit": 0,
-   "runtime_max_s": 0.826,
-   "runtime_p50_s": 0.345,
+   "runtime_max_s": 2.042,
+   "runtime_p50_s": 0.532,
    "skipped": 0
   },
   "pipeline-forecast": {
@@ -171,8 +171,8 @@
    "crashes": 0,
    "jobs": 880,
    "nonzero_exit": 0,
-   "runtime_max_s": 30.497,
-   "runtime_p50_s": 0.48,
+   "runtime_max_s": 53.942,
+   "runtime_p50_s": 1.01,
    "skipped": 0
   },
   "quota-capacity": {
@@ -180,8 +180,8 @@
    "crashes": 0,
    "jobs": 603,
    "nonzero_exit": 50,
-   "runtime_max_s": 0.597,
-   "runtime_p50_s": 0.309,
+   "runtime_max_s": 1.514,
+   "runtime_p50_s": 0.438,
    "skipped": 0
   },
   "renewals": {
@@ -189,8 +189,8 @@
    "crashes": 0,
    "jobs": 1792,
    "nonzero_exit": 300,
-   "runtime_max_s": 23.995,
-   "runtime_p50_s": 0.55,
+   "runtime_max_s": 21.937,
+   "runtime_p50_s": 1.086,
    "skipped": 0
   },
   "territories": {
@@ -198,8 +198,8 @@
    "crashes": 0,
    "jobs": 658,
    "nonzero_exit": 36,
-   "runtime_max_s": 33.578,
-   "runtime_p50_s": 0.4,
+   "runtime_max_s": 69.353,
+   "runtime_p50_s": 0.852,
    "skipped": 0
   },
   "win-loss": {
@@ -207,8 +207,8 @@
    "crashes": 0,
    "jobs": 871,
    "nonzero_exit": 64,
-   "runtime_max_s": 1.021,
-   "runtime_p50_s": 0.362,
+   "runtime_max_s": 3.035,
+   "runtime_p50_s": 0.603,
    "skipped": 0
   }
  },
@@ -216,8 +216,8 @@
   "crash_rate": 0.0,
   "crashes": 0,
   "jobs": 17304,
-  "runtime_max_s": 33.977,
-  "runtime_p50_s": 0.66
+  "runtime_max_s": 76.52,
+  "runtime_p50_s": 1.145
  },
  "keys_fingerprint": "f416c670ad1e529ab050e6e7a417102c6615b838a53d65dfd99443b1ab40141d",
  "known_gap": {
@@ -256,7 +256,7 @@
    "rate": 1.0
   }
  },
- "pack_sha": "nogit-0fcf36849b05",
+ "pack_sha": "nogit-c8c9f7c86506",
  "per_skill": {
   "billing-collections": {
    "cases": 12905,
@@ -867,12 +867,12 @@
    }
   }
  },
- "run_dir": "bench/out/f200",
- "run_id": "f200",
+ "run_dir": "bench/out/f300",
+ "run_id": "f300",
  "runtime": {
-  "report_wall_s": 9565.253,
-  "run_skills_wall_s": 4216.133,
-  "total_s": 13781.386
+  "report_wall_s": 16185.526,
+  "run_skills_wall_s": 7004.859,
+  "total_s": 23190.385
  },
  "schema": "revops-bench.scorecard.v1",
  "slices": {
@@ -1599,8 +1599,8 @@
   "candidate_missing": 0,
   "candidate_unscorable": 0,
   "improved": 0,
-  "paired": 14228,
+  "paired": 203059,
   "regressed": 0,
-  "unpaired": 188831
+  "unpaired": 0
  }
 }

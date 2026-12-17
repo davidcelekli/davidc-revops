@@ -11,11 +11,11 @@ Fifty more simulated companies joined the benchmark, and every skill is now test
 | Gated checks | 14,228 | 199,758 |
 | Passed | 14,228 | 199,755 |
 | Checks on the original 50 companies | 14,228 / 14,228 | 14,228 / 14,228 |
-| Skill tests | 2,173 | 4,787 |
+| Skill tests | 2,173 | 4,832 |
 | Wiki metric pages tested from data | not counted | 80 of 80 |
 | Wiki failure-mode pages tested from data | not counted | 61 of 66 |
 
-The run covered commit `6975d6cc` (17,304 jobs, no crashes). Gradia's comparison with the earlier frozen baseline found **0 of 14,228 paired checks worse**, and none of the 41,191 look-alikes was wrongly flagged. The gate refused that comparison as a formal pass, as it is built to, because the data and keys have changed since; a new baseline of all 100 companies is frozen from this run as `nogit-0fcf36849b05`, the hash of the skills folder the run used. Scores: [scorecard.json](results/round3/scorecard.json).
+The run covered commit `120e23c2` (17,304 jobs, no crashes). Against the frozen baseline of all 100 companies (`nogit-0fcf36849b05`, from the run before the fixes that followed judge pass 3), Gradia found **0 of 199,758 checks worse** on the same data and keys, and the gate passed. None of the 41,191 look-alikes was wrongly flagged. Scores: [scorecard.json](results/round3/scorecard.json).
 
 ### First look, blind score and final score
 
@@ -57,22 +57,39 @@ Rewriting first did not make wrong answers rarer, so the skill tells the agent t
 
 ### LLM-as-judge review of the reports
 
-| | Pass 1 | Pass 2 | Pass 3 |
-|---|---|---|---|
-| Reports | 72 (18 skills, 4 companies) | 95 (19 skills, 5 companies) | 46 (complete audits of 10 companies, the other 18 skills at 2) |
-| Criteria passed | 328 of 400 | 405 of 525 | 268 of 298 |
-| Main figures match the data | 72 / 72 | 95 / 95 | 46 / 46 |
+| | Pass 1 | Pass 2 | Pass 3 | Pass 4 |
+|---|---|---|---|---|
+| Reports | 72 (18 skills, 4 companies) | 95 (19 skills, 5 companies) | 46 (complete audits of 10 companies, the other 18 skills at 2) | 69 (the same 46, plus 5 more audits and the other 18 skills at a third company) |
+| Criteria passed | 328 of 400 | 405 of 525 | 268 of 298 | 424 of 447 |
+| Main figures match the data | 72 / 72 | 95 / 95 | 46 / 46 | 69 / 69 |
 
-Pass 2 ran after the fixes from pass 1, with judges told to recompute figures and read each report as its reader would. Pass 3 used fresh judges with the same brief, after the fixes from pass 2. The fair comparison is the complete audit on the same five companies: 30 of 55 criteria passed in pass 2 and 43 of 55 in pass 3. On five companies no judge had seen, 45 of 55 passed. The other 18 skills passed 180 of 188 at two unseen companies.
+Each pass ran after the fixes from the one before. Judges from pass 2 on were told to recompute figures and read each report as its reader would, and passes 3 and 4 each used fresh judges. Pass 4 failed 22 criteria and left one undecided.
 
-The 30 failures of pass 3 are **open**: the skills were not changed after this run. The main ones:
+The fair comparisons between pass 3 and pass 4:
 
-- **Complete audit, proof of a fix (7 of 10 reports).** Some fixes are proved by a metric that has no agreed definition yet, so the first and the last figure can't be compared.
-- **Complete audit, contradictions (6 of 10).** A maturity level sometimes clashes with a finding in the same area, and the "Levels to check" section misses it.
-- **Complete audit, fit to the business (3).** Firms selling services or physical goods still get some advice meant for data and API products.
-- **Data audit (both companies).** One fix retires the nearly empty next-step field while another tells reps to fill it in. Until this is fixed, read the field list before retiring anything.
-- **ICP scoring (1).** "Backtest: passed" is printed although one of its tests had too little data.
-- **Dashboards, quota, renewals and win-loss (5 in all).** Two sentences in one report that don't agree, or a percentage whose base isn't stated.
+| | Pass 3 | Pass 4 |
+|---|---|---|
+| The same 46 reports | 268 of 298 | 285 of 298 |
+| Complete audit, the same 10 companies | 88 of 110 | 101 of 110 |
+| The other 18 skills, the same 2 companies | 180 of 188 | 184 of 188 |
+| Complete audit, 5 companies no judge had seen at the time | 45 of 55 | 50 of 55 |
+| Complete audit, the plan says how each fix is proved | 3 of 10 | 15 of 15 |
+
+The other 18 skills at a company no judge had seen passed 89 of 94, with one undecided.
+
+One judge was not fully independent: by accident it ran another judge's script and saw part of that judge's reasoning, then changed one verdict (the complete audit of shiftaloe) from pass to fail. The stricter verdict is kept.
+
+**The 22 failures of pass 4 are open.** The skills were not changed after this run. They are:
+
+- **Complete audit, a plan that disagrees with itself (6 reports).** Five plans say a metric can't be read until day 60 although the same check is counted by day 7, or a figure is already held. One says each first proof is due by day 90 although two are due on day 120.
+- **Complete audit, a benchmark that doesn't fit (2 reports, 4 criteria).** A survey norm for firms "under $1M ARR", with no period, is quoted to two firms whose data has no dollar amounts; one of them is an enterprise.
+- **Complete audit, other (4).** A high maturity level for handoffs isn't checked against the top finding; one sentence says the wiki names no owner where another names two; a forecast fix ignores subscription revenue; and one fix depends on a later one.
+- **Quota capacity (2, one company).** The team table shows 0.0 fully ramped sellers for a team with three when the median seller booked nothing. Credited bookings leave out renewals without saying so.
+- **Billing (1).** The line "revenue + change in deferred" doesn't say that it leaves out the change in unbilled revenue.
+- **Dashboards (2).** A coverage tile says "No target set" above "Target already met".
+- **Renewals (1).** "Cap allows" shows 0 where no price cap is on file.
+- **Stage conversion (1).** The "closed won" milestone counts new business only, without saying so.
+- **Marketing (1).** The report says three attribution models are shown side by side, but shows none.
 
 The judges are AI agents, not practitioners. Verdicts and quotes are in [results/round3/judge](results/round3/judge).
 
@@ -96,6 +113,9 @@ Corrections that change numbers:
 
 Corrections to advice:
 
+- **ICP scoring:** a backtest with a part that had too little data is now "inconclusive". It used to say "passed".
+- **Data audit:** no longer tells you to retire a field that another fix asks reps to fill in.
+- **Complete audit, after judge pass 3:** each fix is proved by a metric with an agreed definition, and advice fits firms that sell services or physical goods.
 - **Complete audit:** starts with sizing each finding, names one role to answer for each fix, the group its metric is measured on and a check date, and shows where a high maturity level clashes with a high finding.
 - **Territories:** a need for more than 1.5 times today's team is shown as a gap to check, not as a hiring plan.
 - **Renewals:** when the back-test says the health score does not separate churners, the score alone no longer puts an account on the action list.

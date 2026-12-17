@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01-F05 (NZD 35,010.37 at 60 days, AUD 145,329.03 at 91, AUD 302,529.10 at 60, AUD 149,066.96 at 152, NZD 65,200.00 at 16) match findings.csv and ar_ageing.csv.",
+   "quote": "NZD 35,010.37 open, 60 days past due (due 2026-10-01)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount carries AUD or NZD, the two currencies in the contracts and invoices; the two are kept apart.",
+   "quote": "AUD 302,529.10 open, 60 days past due (due 2026-10-01)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "DSO, burn ratio, RPO and reconciliation-gap labels recompute: e.g. Meixwell 61,874.15 / 50,300 = 123.0% and 123.0/83.3 = 1.48.",
+   "quote": "AUD 61,874.15 of AUD 50,300.00 used (123.0%) with 83.3% of the period 2026-01-01 to 2026-12-31 gone by 2026-10-31; burn ratio 1.48"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The text is written for finance; no agent instruction, skill-file note or unfilled placeholder found.",
+   "quote": "Read-only: nothing was sent, chased or changed. Not accounting advice"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Findings agree with the detail tables below them (ageing buckets, usage billing, commitment burn, DSO).",
+   "quote": "countback DSO 67.1 days at 2026-10-31 (simple 94.5); AR AUD 1,462,061.91"
+  }
+ ]
+}

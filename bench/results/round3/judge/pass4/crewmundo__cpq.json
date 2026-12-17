@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "16,400 less 10% is 14,760, plus 22 x 190 = 4,180, gives 18,940, as in priced_quote.json.",
+   "quote": "\"tcv\": \"£18,940.00\""
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The order form states GBP and uses the pound sign throughout.",
+   "quote": "| **Currency** | GBP |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Quantity x unit price less discount gives each line total, as the headings say.",
+   "quote": "| SKU | Item | Quantity | Unit price | Discount | Total |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No field was left unfilled. The bracketed signature tags are the anchors where each party signs, and the HTML renders them as signature blocks.",
+   "quote": "\"missing_values\": []"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "List 20,580 less discount 1,640 equals the net total shown.",
+   "quote": "|  |  |  |  | **Net total** | **£18,940.00** |"
+  }
+ ]
+}

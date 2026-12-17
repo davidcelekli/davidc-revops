@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings, the first-touch breaches L-00064, L-00236, L-00237, L-00271 and L-00277 (221.0 and 78.0 business days, 97 min, 3.8 h, 39.0 business days), match findings.csv F-001 to F-005.",
+   "quote": "Hand-raiser from Pricing request: 97 min of business time to the first touch (SLA 30 business min; owner Sable Shiabelt) (leads.csv row 238)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "SDR pipeline is shown by ISO code for BRL, INR and USD, each on its own.",
+   "quote": "| Sable Shiabelt | no | 49 | 43 | 1 | 4 | 1 | 88% (43/49) | 1.0 | BRL 13,601; INR 428,550; USD 14,968 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Rates show their own counts and recompute: 230/308 is 75%, 79/81 is 98%, human-booked conversion 49/58 is 84%; acceptance says it counts hand-raisers too.",
+   "quote": "Counts every lead passed to sales: hand-raisers as well as the other MQLs."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Row references and thresholds are evidence for the reader; no agent instruction or placeholder.",
+   "quote": "Every finding names its metric, the metric's definition and the evidence row."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Source rows add to the tier totals (79 of 81 and 227 of 230), monthly rejections add to 78 of 308, and 49 + 256 + 9 account matches make 314.",
+   "quote": "Routed to the account's owner: 49. Routed elsewhere: 0. Not matched: no account with this domain (256), personal email domain: send to review, not matched by name (9)."
+  }
+ ]
+}

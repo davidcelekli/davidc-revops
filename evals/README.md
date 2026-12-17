@@ -151,21 +151,21 @@ numbers, which is right within one company; the answer key says so.
 
 ## Results
 
-`python3 tools/check_eval_data.py` on the generated data, rerun on 11 December 2026 against the current
+`python3 tools/check_eval_data.py` on the generated data, rerun on 17 December 2026 against the current
 skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 
 | Skill | Findings checked | Pass | Fail | Datasets run |
 |---|---|---|---|---|
 | revops-pipeline-health-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
 | revops-crm-data-audit | 98 | 98 | 0 | 6 |
-| revops-icp-scoring | 27 | 26 | 1 | 6 |
+| revops-icp-scoring | 27 | 27 | 0 | 6 |
 | revops-deal-desk | 42 | 42 | 0 | 6 |
 | revops-territories | 18 | 18 | 0 | 6 (plants in 3) |
 | revops-dashboards | 6 | 6 | 0 | 6 |
 | revops-cpq | 6 | 6 | 0 | 3 |
 | revops-contract-extract | 4 | 4 | 0 | 2 |
 
-231 of 232 checked findings pass.
+All 232 checked findings pass.
 
 ### Mismatches
 

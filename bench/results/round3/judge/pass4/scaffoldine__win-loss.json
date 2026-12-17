@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The four findings (Vantleigh 7 deals, 4 battlecards, 1 unnamed competitor, 48 single-reason losses) match win_loss_summary.json and competitors.csv.",
+   "quote": "Vantleigh is on 7 deals since FY2026-Q4 (6 closed, 1 open) and has no battlecard."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Deals are in AUD and NZD, so the report declines to add amounts and shows no money under a wrong sign.",
+   "quote": "by value not assessed (several currencies)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The stated definition is followed: 18 / (18 + 46 + 6) = 26% broad and 18 / 64 = 28% narrow.",
+   "quote": "- Won 18, lost 46, no decision 6."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, skill note or placeholder found.",
+   "quote": "Duplicate, junk and unqualified records are left out."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "52 losses include the 6 no-decisions, matching 46 + 6; the one small difference between recent deal counts for Vantleigh (7 and 6) is explained.",
+   "quote": "- Losses in the window: 52 (no-decisions among them: 6)."
+  }
+ ]
+}

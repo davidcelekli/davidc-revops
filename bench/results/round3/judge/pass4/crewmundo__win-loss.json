@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "There are three findings and all match the data: 9 of 29 losses = 31%, Vantleigh on 5 recent deals with no card, two old cards.",
+   "quote": "Vantleigh,3,1,2,0,too few (under 10),,,,,,True,False,,0,0.3333,3,,not tested: too few,5,,,no battlecard"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The single money figure is in pounds and the data is GBP.",
+   "quote": "- Losses above £25,000 without written detail: 0 of 19."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Win rates follow the stated definition: 28 / 57 = 49% broad, 28 / 53 = 53% narrow; the reason shares name their base.",
+   "quote": "The shares in the table below are of all 29 losses."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder found.",
+   "quote": "- The CRM reason is never overwritten: interviews_compare.csv keeps both, so the truth rate can be tracked."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The apparent clash between Vantleigh's 5 deals and the table's 3 is explained where it arises.",
+   "quote": "The Competitors table's recent n (3) counts only deals closed in the window."
+  }
+ ]
+}

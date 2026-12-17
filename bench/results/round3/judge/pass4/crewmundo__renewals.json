@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The missed window and the four notices due match renewal_calendar.csv; deadlines recompute as renewal date less notice days.",
+   "quote": "K000305,Ceiline,Faro Nathvo,open,2027-02-01,renewal date (contracts.csv row 304),63,T-90,yes,60,calendar,2026-12-03,computed,3,51375.6,GBP"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in pounds or under a GBP column, as in the data.",
+   "quote": "| T-90 | GBP | 5 | 219,779 | 10,307 | 0 (0) |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Uplift, at-stake and retention columns recompute; the report warns that dividing period totals gives a different bridge figure.",
+   "quote": "| Over cap | Nouthbase | K000234 | £34,638 | £37,409 | 8.0% | 5% | - | £1,039 | - | £1,732 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or placeholder found.",
+   "quote": "As of 2026-11-30. Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary counts equal the tables: 68 open = 5 + 63, 1 missed, 4 due, 2 needing action, 53 watched, 1 over cap.",
+   "quote": "Summary: 68 open contracts; 1 missed notice window (1 auto-renewing); 4 notices due in the next 14 days; 2 accounts needing action and 53 on the watch list; 1 renewal quote over its uplift cap."
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Shuport, the only open contract past its notice deadline, is in the first section, before the Renewal calendar.",
+   "quote": "| K000299 | Shuport | 2027-02-01 | 2026-11-10 | 20 | yes | £17,350 |"
+  }
+ ]
+}
