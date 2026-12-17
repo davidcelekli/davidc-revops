@@ -6,7 +6,7 @@ Read-only. Every finding names its metric, the threshold with its source, and th
 
 - deals: deals.csv (46 rows)
 - provisioning: provisioning.csv (24 rows)
-- onboarding: onboarding.csv (25 rows)
+- onboarding: onboarding.csv (107 rows, one per milestone: 25 onboardings)
 - handoff: handoff.csv (27 rows)
 - accounts: accounts.csv (45 rows)
 - tickets: tickets.csv (440 rows)

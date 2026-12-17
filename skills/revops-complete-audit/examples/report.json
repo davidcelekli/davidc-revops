@@ -2559,7 +2559,8 @@
   }
  ],
  "calendar": [
-  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or usage revenue)."
+  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or usage revenue).",
+  "Customers can sign up and pay without a seller, so wherever a fix counts deals, count self-serve accounts too, apart from them."
  ],
  "plan_30_60_90": [
   {
@@ -2595,10 +2596,6 @@
       {
        "path": "references/wiki/metrics/stage-field-completeness.md",
        "title": "Stage field completeness"
-      },
-      {
-       "path": "references/wiki/metrics/forecast-category-conversion.md",
-       "title": "Forecast category conversion"
       },
       {
        "path": "references/wiki/metrics/time-to-provision.md",
@@ -2658,6 +2655,13 @@
        "needs": "stages with written entry and exit rules",
        "rank": 2,
        "step": 2,
+       "due": "2027-02-08 (day 60)"
+      },
+      {
+       "metric": "Forecast category conversion",
+       "needs": "one written rule for commit",
+       "rank": 4,
+       "step": 1,
        "due": "2027-02-08 (day 60)"
       },
       {

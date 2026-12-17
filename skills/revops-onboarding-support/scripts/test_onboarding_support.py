@@ -337,6 +337,8 @@ class Onboarding(Workdir):
         self.assertEqual((o["D1"]["time_to_value_days"], o["D1"]["onboarding_days"], o["D1"]["success_plan"]),
                          ("20", "30", "complete"))
         self.assertTrue(any("'Lunch'" in n for n in s["notes"]))
+        info = s["inputs"]["onboarding"]
+        self.assertEqual((info["rows"], info["rows_in_file"]), (1, 5))   # the report cites file rows, so it says how many there are
 
     def test_kickoff_late_and_missing(self):
         s, _ = self.go([deal("D1", close="2026-10-01"), deal("D2", "B", close="2026-10-01"),

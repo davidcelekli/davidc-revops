@@ -37,8 +37,8 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 
 | From | To | Kind | Moves | Share |
 |---|---|---|---|---|
-| Discovery | Qualified | forward | 1118 | 82% |
-| Discovery | Lost | end | 254 | 18% |
+| Discovery | Qualified | forward | 1118 | 81% |
+| Discovery | Lost | end | 254 | 19% |
 | Qualified | Solution | forward | 795 | 71% |
 | Qualified | Proposal | skip | 110 | 10% |
 | Qualified | Lost | end | 199 | 18% |
@@ -46,7 +46,7 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 | Solution | Proposal | forward | 664 | 80% |
 | Solution | Lost | end | 150 | 18% |
 | Solution | Open | end | 16 | 2% |
-| Proposal | Solution | back | 35 | 4% |
+| Proposal | Solution | back | 35 | 5% |
 | Proposal | Negotiation | forward | 432 | 56% |
 | Proposal | Lost | end | 274 | 35% |
 | Proposal | Open | end | 33 | 4% |

@@ -116,8 +116,8 @@ class ZeroProductivity(Base):
     def test_the_report_says_which_bookings_count(self):
         self.go(THREE, THREE_BOOKED + [bk("A", "2026-04-01", 300000, "Renewal", deal="7"),
                                        bk("A", "2025-04-01", 900000, "Renewal", deal="8")])   # before the window
-        self.assertIn("count new business and expansion only (the quota types in the settings). Left out, all sellers last "
-                      "year: renewals $300,000.", self.report)
+        self.assertIn("count new business and expansion only (the quota types in the settings). This is how the report measures output; "
+                      "what the comp plan pays on is listed apart. Left out, all sellers last year: renewals $300,000.", self.report)
         self.go(THREE, THREE_BOOKED)
         self.assertNotIn("Left out, all sellers", self.report)
 

@@ -87,7 +87,7 @@ PINNED = {
     # changed; the report before it hashes to 959a26eb...). Again the same day, with the summary above: no dollar sign
     # when no currency is stated, one sentence and a "currency" key saying so, and a stale reason that names only what
     # was found (every figure is the same).
-    "report.md": "d20e4582624c5eb36ae630fd30b698b39fc5d1f6e18c7d92ead7b38d08c1a7bc",
+    "report.md": "cc066f12eba17bcaa6602cc50f34871aeb189ddc903acd532768f6cab7e3ef07",
 }
 
 

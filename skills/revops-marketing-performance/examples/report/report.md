@@ -216,7 +216,7 @@ Targets: under 12 months SMB, 18 mid-market, 24 enterprise (Bessemer, 2021). Con
 | Partner referral | 11 | $260,192 | $23,654 | 4.8 |
 | Webinar | 8 | $287,840 | $35,980 | 13.0 |
 
-These leave out people and tools, so they are lower than fully loaded CAC; compare channels with each other, never with a benchmark.
+These leave out people and tools, so they are lower than fully loaded CAC; compare channels with each other, never with a benchmark. New customers here are first wins that closed in the trailing four quarters. The win rates under Channels compared follow the deals of another period, so the two counts can differ.
 
 ## Gross margin, lifetime value and magic number
 

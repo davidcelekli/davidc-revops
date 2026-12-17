@@ -100,11 +100,13 @@ NEEDS_FIRST = {
     "competitive-win-rate": (("undefined-win-rate",), "one written definition of win rate", 0),
     "crm-update-cutoff-compliance": (("forecast-call-on-stale-data",), "a weekly cutoff for updates", 0),
     "deal-profile-by-segment": (("icp-not-in-data",), "the customer-fit fields on each account", 1),
+    "forecast-category-conversion": (("forecast-without-category-rules",), "one written rule for commit", 0),
     "first-response-time": (("untiered-support-load",), "support tiers with a target each", 0),
     "forecast-accuracy": (("forecast-without-category-rules",), "one written rule for commit", 0),
     "health-score-churn-lift": (("health-score-not-validated",), "a stored score for each account", 1),
     "lead-disposition-coverage": (("stage-and-status-mixed",), "a working status kept apart from the stage", 0),
     "lead-stage-conversion-rate": (("undefined-lifecycle-stages", "stage-and-status-mixed"), "lead stages everyone counts the same way", 1),
+    "mql-acceptance-rate": (("undefined-lifecycle-stages",), "one written definition of a qualified lead", 0),
     "non-standard-deal-share": (("side-terms-outside-deal-desk",), "every non-standard term logged at the deal desk", 0),
     "onboarding-duration": (("onboarding-without-success-criteria",), "a first-value milestone that says when onboarding is done", 2),
     "opportunity-stage-conversion": (("seller-activity-stages",), "stages with written entry and exit rules", 1),
@@ -112,7 +114,7 @@ NEEDS_FIRST = {
     "pipeline-per-sdr": (("sdr-handoff-without-criteria",), "a recorded yes or no from the account executive on each handed-over meeting", 1),
     "pqa-to-opportunity-rate": (("self-serve-and-sales-split",), "a written rule for which online accounts go to sales", 1),
     "recycled-lead-reactivation-rate": (("no-recycle-path",), "a nurture status with a reason and a return date", 0),
-    "renewal-opportunity-lead-time": (("renewal-not-created-at-close",), "a renewal record for every contract", 0),
+    "renewal-opportunity-lead-time": (("renewal-not-created-at-close",), "a renewal record for every contract, which takes a one-time load for contracts already signed, since the fix only covers new deals", 0),
     "sla-compliance-rate": (("sla-breaches-not-tracked",), "a recorded start time and answer time for each handed-over item", 0),
     "sourced-pipeline-share": (("pipeline-credit-disputed",), "one source per opportunity that can't be overwritten", 0),
     "territory-potential-balance": (("unbalanced-territories",), "an agreed estimate of each territory's potential", 0),
@@ -390,6 +392,11 @@ _BOTH = {"recurring": "Forecast subscription fees and charges that vary with use
 BOTH_IN = {"rpo-read-as-forecast", "usage-forecast-as-bookings"}
 
 
+# failure mode: (step, segments, an example that fits a product paid by use better than the wiki's own)
+PAID_BY_USE = ("onboarding-without-success-criteria", 2, {"usage-based", "api-product"},
+               "For a product paid by use, that is for example the first live use in the customer's own product, not a share of licences.")
+
+
 def second_stream(failure, slugs):
     """A sentence for the firm's other kind of revenue, where the fix is worded for one kind only."""
     if failure not in BOTH_IN:
@@ -428,6 +435,7 @@ UNITS = (("marketplace", ("gross sales through the marketplace", "fees earned"))
          ("transactional", ("order value",)), ("usage-based", ("usage revenue", "committed spend")), ("hybrid-pricing", ("ARR", "usage revenue")),
          ("seat-subscription", ("ARR", "contract value")))
 COUNT_APART = (
+    ("plg", "Customers can sign up and pay without a seller, so wherever a fix counts deals, count self-serve accounts too, apart from them."),
     ("partner-channel", "Part of the selling is done by partners, so count partner deals and direct deals apart in every baseline, and say for each fix "
                         "whether partners have to follow it too."),
     ("marketplace", "A marketplace has two sides, so count buyers and sellers apart in every baseline."),

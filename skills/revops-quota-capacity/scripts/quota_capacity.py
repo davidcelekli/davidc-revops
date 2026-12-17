@@ -1158,7 +1158,7 @@ def counted_types(bookings, cfg, w0, w1, ccy):
             out[b["type"]] = out.get(b["type"], 0.0) + b["amount"]
     left = ", ".join(f"{name(t)} {money(out[t], ccy)}" for t in BOOKING_TYPES if out.get(t))
     return ("Credited bookings, attainment, productivity and capacity count " +
-            " and ".join(name(t) for t in cfg["quota_types"]) + " only (the quota types in the settings)." +
+            " and ".join(name(t) for t in cfg["quota_types"]) + " only (the quota types in the settings). This is how the report measures output; what the comp plan pays on is listed apart." +
             (f" Left out, all sellers last year: {left}. If the plan pays on these, add them to the quota types and use quotas that include them."
              if left else ""))
 
@@ -1444,7 +1444,7 @@ def comp_audit(plan, bookings, cfg, plan_start, w0, w1, lens, measured_double):
                     "consumed revenue", f"quota_measure '{r.get('quota_measure', '')}'; usage bookings present",
                     "wiki PLN-Q15; MongoDB case: every usage crediting rule has a side effect")
     if not any_retention:
-        add("retention_measure", "all", "flag", "no role is credited on renewal or expansion",
+        add("retention_measure", "all", "flag", "the comp plan pays no role on renewal or expansion",
             "no credit rate above 0 for renewal or expansion", "comp one-pager pitfall; WorldatWork: 10+ quarters "
             "of rising churn when AEs owning renewals were paid only on new bookings")
     dc = plan.get("double_credit_pct")

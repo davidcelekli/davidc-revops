@@ -478,6 +478,11 @@ def as_found(description, heard_answers):
     return description
 
 
+def as_asked(text):
+    """The question as the company heard it, without the bank's note to the auditor, such as "(Ask PLN-Q01 instead when ...)"."""
+    return re.sub(r"\s*\([^()]*\b[A-Z]{2,4}-Q\d+[^()]*\)", "", text)
+
+
 def fit_steps(steps, failure, slugs):
     """The fix steps in words that fit the company's business: each adapted step says so and drops the page's own sources."""
     new, out = rules.fitted(failure, slugs), []
@@ -487,6 +492,9 @@ def fit_steps(steps, failure, slugs):
             st = {"text": new[i], "unsourced": False, "evidence": [],
                   "adapted": "in words for %s" % rules.FIRM[kind] if kind != "other" else "in general words"}
         out.append(st)
+    name, at, segments, example = rules.PAID_BY_USE
+    if failure == name and segments & slugs and rules.firm_kind(slugs) == "other" and at < len(out):
+        out[at] = dict(out[at], text="%s %s" % (out[at]["text"].rstrip(), example))
     also = rules.second_stream(failure, slugs)
     if also and out:
         out[0] = dict(out[0], text="%s %s" % (out[0]["text"].rstrip(), also))
@@ -520,7 +528,7 @@ def level_conflicts(kit, maturity, answers, findings, scoped_stages):
                     ok = [q for q in rules.PRACTICE.get(f, ()) if not fd and clean(answers, q)
                           and (not wording or wording.search(answers[q]["answer"]))]
                     if ok:
-                        row = {"question": ok[0], "asked": kit.q[ok[0]]["text"], "answer": answers[ok[0]]["answer"]}
+                        row = {"question": ok[0], "asked": as_asked(kit.q[ok[0]]["text"]), "answer": answers[ok[0]]["answer"]}
                 elif fd:
                     heard = [h for h in fd["heard_in"] if (not asked or h["id"] in asked) and (not wording or wording.search(h["answer"]))]
                     if heard:
@@ -551,7 +559,7 @@ def answer_conflicts(kit, answers, findings):
         for q in rules.PRACTICE.get(f, ()):
             if q not in heard and clean(answers, q):
                 out.append({"rank": fd["rank"], "finding": fd["title"], "answer": fd["heard_in"][0]["answer"],
-                            "other_question": q, "other_asked": kit.q[q]["text"], "other_answer": answers[q]["answer"], "settle": settle_fact(f)})
+                            "other_question": q, "other_asked": as_asked(kit.q[q]["text"]), "other_answer": answers[q]["answer"], "settle": settle_fact(f)})
                 break
     return out
 
@@ -617,7 +625,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
             "severity": f["severity"], "effort": f["effort"], "score": sev_w * eff_w,
             "stages": [{"path": wiki_ref(s), "title": kit.title(s)} for s in f["stages"]],
             "areas": [{"path": wiki_ref(a["path"]), "title": a["title"]} for a in f["occurs_in"]],
-            "heard_in": [{"id": q, "page": wiki_ref(kit.q[q]["page"]), "question": kit.q[q]["text"],
+            "heard_in": [{"id": q, "page": wiki_ref(kit.q[q]["page"]), "question": as_asked(kit.q[q]["text"]),
                           "answer": answers[q]["answer"], "evidence": answers[q]["evidence"]}
                          for q in heard[p]],
             "fix": fix,
@@ -967,7 +975,8 @@ def render_to_settle_md(r):
            "This report says what is wrong and in what order to look at it. It can't settle the following: the first step of the "
            "plan below does.\n\n"]
     out.append("- **Who answers for each action.** The owners are roles from the wiki, not people in this company"
-               + ("; for %d of %d it names more than one role, for the fix or for its area, so the plan picks one to answer: the first that is one person" % (
+               + ("; for %d of %d the wiki names more than one role for the fix (or for its area, where it names none for the fix), so the plan picks one to "
+                  "answer: the first that is one person" % (
                    len(shared), n) if shared else "")
                + ". For every action name one person in that role and the first deliverable; the plan gives the date it is due.\n")
     clash = answer_conflict_lines(r) + conflict_lines(r)

@@ -233,7 +233,7 @@ class ToSettle(Report):
         self.assertIn("first deliverable", part)
         shared = [f["rank"] for f in self.json["findings"] if run_audit.shared_owner(f["owner"])]
         self.assertIn(1, shared)                                        # "RevOps and sales managers."
-        self.assertIn(f"for {len(shared)} of {len(self.json['findings'])} it names more than one role, for the fix or for its area, so the plan picks one", part)
+        self.assertIn(f"for {len(shared)} of {len(self.json['findings'])} the wiki names more than one role for the fix (or for its area, where it names none for the fix), so the plan picks one", part)
         self.assertFalse(run_audit.shared_owner("RevOps.[operator: operator]"))
         self.assertFalse(run_audit.shared_owner("Head of sales operations."))
         self.assertTrue(run_audit.shared_owner("RevOps or the CRM administrator builds it; the renewal owner checks"))
@@ -526,6 +526,40 @@ class JudgePass4(Report):
                 self.assertNotRegex(r["text"], r"[$€£]\s?\d|the norm for")
         for f in kit["failure_modes"]:
             self.assertNotIn("relatively common", (f["owner"] or {}).get("text", ""))
+
+
+class JudgePass5(Report):
+    """Found by the second round of judges on 17 December 2026."""
+
+    def test_the_role_count_is_the_fixes_own(self):
+        self.report()
+        rows = run_audit.to_settle(self.json)["actions"]
+        for fd, x in zip(self.json["findings"], rows):
+            self.assertEqual(x["shared_owner"], run_audit.shared_owner(fd["owner"]) if fd["owner"] else len(fd["owner_roles"]) > 1)
+
+    def test_a_note_to_the_auditor_is_not_part_of_the_question(self):
+        self.assertEqual(run_audit.as_asked("Did it start from both? (Ask PLN-Q01 instead when auditing planning in full.)"), "Did it start from both?")
+        self.assertEqual(run_audit.as_asked("Who owns it (a name)?"), "Who owns it (a name)?")
+        text = self.report({"ICP-Q11": {"answer": "From the target.", "heard": ["quota-without-capacity"]}})
+        self.assertNotIn("instead when auditing", text)
+
+    def test_metrics_that_share_a_missing_definition_wait_together(self):
+        needs = run_audit.rules.NEEDS_FIRST
+        self.assertEqual(needs["forecast-category-conversion"][:2], needs["commit-slip-rate"][:2])
+        self.assertIn("undefined-lifecycle-stages", needs["mql-acceptance-rate"][0])
+        self.report({"FCS-Q01": {"answer": "Commit differs by team.", "heard": ["forecast-without-category-rules"]}})
+        base = self.json["plan_30_60_90"][0]["steps"][1]
+        self.assertNotIn("Forecast category conversion", [m["title"] for m in base["metrics"]])
+
+    def test_the_renewal_fix_says_what_to_do_for_contracts_already_signed(self):
+        self.assertIn("contracts already signed", run_audit.rules.NEEDS_FIRST["renewal-opportunity-lead-time"][1])
+
+    def test_a_product_paid_by_use_gets_an_example_that_fits(self):
+        step = {"text": "A share of licences in use.", "unsourced": False, "evidence": []}
+        fit = lambda slugs: run_audit.fit_steps([step] * 3, "onboarding-without-success-criteria", slugs)  # noqa: E731
+        self.assertIn("first live use", fit({"api-product", "usage-based", "plg"})[2]["text"])
+        self.assertNotIn("first live use", fit({"horizontal-saas", "seat-subscription"})[2]["text"])
+        self.assertIn("self-serve accounts", dict(run_audit.rules.COUNT_APART)["plg"])
 
 
 if __name__ == "__main__":

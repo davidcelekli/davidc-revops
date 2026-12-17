@@ -2023,7 +2023,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L.append(f"- Best customers landing in Tier 1-2: {cap:.0%} (flag under {flag:.0%} [pack default], after MadKudu's "
                  f"recall scale [vendor]){' **flagged**' if cap < flag else ''}. All won deals: {pc(bt['wins_captured_tier12'])}.")
     if has_lost:
-        L.append(win_rate_line("Win rate, leaving out situational losses (competitor, timing)", bt.get("fit_win_rate_gap"),
+        L.append(win_rate_line("Win rate, leaving out losses that say nothing about fit (a competitor involved, timing or another situational reason)", bt.get("fit_win_rate_gap"),
                                bc["retention_margin"]))
         L.append(raw_win_sentence(bt.get("raw_win_rate_gap"), bc["retention_margin"]))
     else:

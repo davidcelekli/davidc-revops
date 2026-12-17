@@ -175,6 +175,18 @@ class Pipeline(Base):
             s["waterfall"].update(lost=900.0, new=100.0)
         self.assertIn("what is left has to cover the quarter", self.widget(self.edited(edit), "pipeline-movement")["so_what"])
 
+    def test_movement_counts_everything_that_added_pipeline(self):
+        def edit(s):
+            s["waterfall"].update(lost=900.0, new=800.0, pulled_in=150.0, increased=50.0)
+        so = self.widget(self.edited(edit), "pipeline-movement")["so_what"]
+        self.assertNotIn("more than", so)                        # 900 lost is more than new deals alone, not than the 1,000 added
+        self.assertIn("lost deals took out $900", so)
+
+    def test_movement_says_so_when_more_was_lost_than_added(self):
+        def edit(s):
+            s["waterfall"].update(lost=1100.0, new=800.0, pulled_in=150.0, increased=50.0)
+        self.assertIn("more than the $1.0k that new, pulled-in and larger deals added", self.widget(self.edited(edit), "pipeline-movement")["so_what"])
+
     def test_a_rep_call_under_what_has_closed_is_flagged(self):
         nm = lambda k, d: d  # noqa: E731
         c = type("C", (), {"money": staticmethod(lambda v: f"{v:,.0f}")})()

@@ -734,17 +734,18 @@ def pipeline(c):
         wq = wf.get("period") or g(s, "current_quarter") or (periods[0]["period"] if periods else "this quarter")
         facts["wq"] = wq
         wq_met = any(p.get("target_met") for p in periods if p.get("period") == wq)
+        added = sum(wf.get(k) or 0 for k in ("new", "pulled_in", "increased"))
         c.add(type="waterfall", id="pipeline-movement",
               title=f"Pipeline closing in {wq} fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
                     if (wf.get("end") or 0) < wf["start"] else
                     f"Pipeline closing in {wq} grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
               data=data, x="step", y="amount", totals=["Start", "End"], format=c.mfmt,
               subtitle=f"Open deals due to close in {wq}: what added and took away, {wf.get('from')} to {wf.get('to')} ({c.unit})",
-              so_what=(f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(wf.get('new'))} added: "
+              so_what=((f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(added)} that new, pulled-in and larger deals added: "
+                        if (wf.get("lost") or 0) > added else
+                        f"New, pulled-in and larger deals added {c.money(added)}; lost deals took out {c.money(wf.get('lost'))}: ")
                        + (f"{wq}'s target is already met, so what is left comes on top →" if wq_met else
-                          "what is left has to cover the quarter →")
-                       if (wf.get("lost") or 0) > (wf.get("new") or 0) else
-                       f"New pipeline of {c.money(wf.get('new'))} outran the {c.money(wf.get('lost'))} lost →"),
+                          "what is left has to cover the quarter →")),
               position={"sizeX": 6, "sizeY": 7})
 
     pipeline_losses(c)
@@ -2449,7 +2450,7 @@ def deal_desk_measures(c):
 def pipeline_measures(c):
     pr, rows = g(c.s, "slippage", "push_rate") or {}, []
     if pr.get("push_rate") is not None and pr.get("open_deals"):
-        rows.append(["Open deals pushed to a later period", f"{pr['push_rate'] * 100:.1f}%",
+        rows.append(["Open deals pushed to a later month or quarter", f"{pr['push_rate'] * 100:.1f}%",
                      f"{pr['pushed_later_period']} of {pr['open_deals']}"])
     sc = g(c.s, "sales_cycle") or {}
     if sc.get("won_median") is not None and sc.get("won_n"):

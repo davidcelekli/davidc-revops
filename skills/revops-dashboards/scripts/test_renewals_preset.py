@@ -143,7 +143,7 @@ class MoreMeasures(Base):
             s["slippage"]["push_rate"] = {"open_deals": 8, "pushed_later_period": 2, "push_rate": 0.25}
             s.pop("sales_cycle", None)
         self.assertEqual(self.rows("pipeline", "pipeline_summary.json", edit),
-                         {"Open deals pushed to a later period": ("25.0%", "2 of 8")})
+                         {"Open deals pushed to a later month or quarter": ("25.0%", "2 of 8")})
 
 
 if __name__ == "__main__":

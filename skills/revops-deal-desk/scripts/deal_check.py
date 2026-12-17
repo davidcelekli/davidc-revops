@@ -2315,7 +2315,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     L += ["## Data check", "",
           *[f"- **Dates:** {c['note']}" for c in notes.get("date_check") or []],
           f"- Deals file: {len(lines)} rows, {len(deals)} deals"
-          + (f", closed {min(dates)} to {max(dates)}" if dates else ", no readable close dates") + ".",
+          + (f", close dates {min(dates)} to {max(dates)}" + (" (planned dates for open deals)" if opened else "") if dates else ", no readable close dates") + ".",
           f"- Expected columns missing: {', '.join(missing) or 'none'}."
           + ("" if "status" in dcols else " No status column, so every deal is treated as won."),
           f"- Duplicate deal and product lines: {dup}."]

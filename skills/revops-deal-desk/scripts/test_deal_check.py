@@ -1324,6 +1324,8 @@ class EndToEnd(unittest.TestCase):
             self.assertIn("late billing start", checks)
             text = report(out)
             self.assertIn("Not legal, tax or accounting advice", text)
+            self.assertIn("deals, close dates ", text)
+            self.assertNotIn("deals, closed 20", text)                # open deals have a planned date, not a closed one
             for needle in ("[pack default]", "## Data check", "Week of quarter", "By product"):
                 self.assertIn(needle, text)
 

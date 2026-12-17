@@ -919,6 +919,7 @@ def milestone_field(name):
 
 def load_onboarding(path, notes):
     rows, have, extra = read_table(path, "onboarding")
+    in_file = len(rows)
     if "milestone" in have:
         pivot, unknown = {}, Counter()
         for r in rows:
@@ -939,7 +940,10 @@ def load_onboarding(path, notes):
         if unknown:
             notes.append("onboarding: milestone names not read: " + ", ".join(f"'{k}' ({n})" for k, n in unknown.items()))
         rows = list(pivot.values())
-    return rows, {"file": os.path.basename(path), "rows": len(rows), "columns": sorted(have), "not_read": extra}
+    info = {"file": os.path.basename(path), "rows": len(rows), "columns": sorted(have), "not_read": extra}
+    if in_file != len(rows):
+        info["rows_in_file"] = in_file   # one row per milestone, joined into one per customer
+    return rows, info
 
 
 # ---------------------------------------------------------------- provisioning
@@ -1705,7 +1709,8 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
     L = [f"# Onboarding and support check, as of {as_of}", "",
          "Read-only. Every finding names its metric, the threshold with its source, and the rows behind it "
          "(findings.csv). Sections without an input file say \"not assessed\".", ""]
-    L += ["## Inputs", ""] + [f"- {k}: {v['file']} ({v['rows']} rows)" for k, v in inputs.items()] + [""]
+    L += ["## Inputs", ""] + [f"- {k}: {v['file']} ({v['rows']} rows)" if "rows_in_file" not in v else
+                              f"- {k}: {v['file']} ({v['rows_in_file']} rows, one per milestone: {v['rows']} onboardings)" for k, v in inputs.items()] + [""]
     by = defaultdict(list)
     for f in findings:
         by[f["code"]].append(f)
