@@ -1,0 +1,572 @@
+{
+  "account": "Thothmark GmbH",
+  "account_id": "A00243",
+  "arr": [
+    {
+      "arr": 5040,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 5760,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 6480,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-10-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-019",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Hale Shaenus",
+        "Quin Reimlou"
+      ],
+      "specials": [
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-10-12"
+    },
+    {
+      "annuals": [
+        5040,
+        5760,
+        6480
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2024-0129",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 5040,
+          "end": "2025-10-31",
+          "fee": 5040,
+          "label": "Year 1",
+          "months": 12,
+          "price": 336,
+          "qty": 15,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 5760,
+          "end": "2026-10-31",
+          "fee": 5760,
+          "label": "Year 2",
+          "months": 12,
+          "price": 384,
+          "qty": 15,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 6480,
+          "end": "2027-10-31",
+          "fee": 6480,
+          "label": "Year 3",
+          "months": 12,
+          "price": 432,
+          "qty": 15,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Studio plan",
+      "quote_total": 15379,
+      "recurring": 17280,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Joss Drirkpra",
+        "Cora Thimu"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 17280,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 6,
+          "what": "cap"
+        },
+        {
+          "value": 90,
+          "what": "net_days"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2025-05-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.md",
+      "format": "md",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Amos Nehex",
+        "Kit Jedrei"
+      ],
+      "specials": [],
+      "start": "2025-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            120,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "customer": "Surnfield AG",
+      "date": "2026-06-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.docx",
+      "format": "docx",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "prev_number": "OF-2024-9019",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lark Meirkzei",
+        "Orin Trygork"
+      ],
+      "specials": [],
+      "start": "2026-07-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 6,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 420,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-01-01",
+        "due": "2025-04-01",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-04-01",
+        "due": "2025-06-30",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-07-01",
+        "due": "2025-09-29",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-10-01",
+        "due": "2025-12-30",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 420,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 480,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-01-01",
+        "due": "2026-04-01",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 480,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 540,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-04-01",
+        "due": "2027-06-30",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-07-01",
+        "due": "2027-09-29",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-10-01",
+        "due": "2027-12-30",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 540,
+        "date": "2027-11-01",
+        "due": "2028-01-30",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Surnfield AG",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 8",
+    "Billing and Payment": "Section 16",
+    "Countries and people we cannot serve": "Section 5",
+    "Extent of Liability": "Section 9",
+    "Fees": "Section 14",
+    "If someone sues you because of us": "Section 7",
+    "If we cannot agree": "Section 6",
+    "Passing this on to somebody else": "Section 2",
+    "Personal data": "Section 4",
+    "Safeguarding Clause": "Section 10",
+    "Secrecy": "Section 3",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 15",
+    "Use of Third Parties in Performance": "Section 11",
+    "What carries on afterwards": "Section 12",
+    "What you can expect from us": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 5040,
+      "doc": "order",
+      "end": "2025-10-31",
+      "line": "Studio plan",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 5760,
+      "doc": "order",
+      "end": "2026-10-31",
+      "line": "Studio plan",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 6480,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Studio plan",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "amend"
+}

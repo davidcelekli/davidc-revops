@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grafield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Vialtleith",
+      "email": "joss.vialtleith@grafield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Perrin Bondbiax",
+      "email": "perrin.bondbiax@pixelorne.example",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "files": {
+    "document.md": "8acbc720a014d85ca5d4a8992d6ef22c9dffc2c05cd7964fbea7d1c842240c12",
+    "document.html": "a22856721eff4002f159c109ff44d57e88a9648adad0ed1df779e97bd8379c8a",
+    "document.pdf": "dd7dbc8107e95b7cbfccc3a7b45b2902f34d1a42963c633acd28bd85e4d3e4f2"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7490914f80011c96c00139e2efea793e1dccbefb5ef390c4e6fcd2c06366a759",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

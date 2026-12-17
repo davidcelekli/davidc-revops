@@ -1,0 +1,475 @@
+{
+  "account": "Quulwell",
+  "account_id": "A00173",
+  "arr": [
+    {
+      "arr": 38400,
+      "date": "2023-05-01"
+    },
+    {
+      "arr": 38880,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 60480,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 95040,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        38400
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-04-14",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-04-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2023-0217",
+      "one_time": 9600,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 38400,
+          "end": "2026-04-30",
+          "fee": 115200,
+          "label": "Period 1",
+          "months": 36,
+          "price": 480,
+          "qty": 80,
+          "start": "2023-05-01"
+        }
+      ],
+      "product": "Territory licence",
+      "quote_total": 111072,
+      "recurring": 115200,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Alder Kisbisk",
+        "Rafe Traesto"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3150,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2023-05-01",
+      "start_event": null,
+      "tcv": 124800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        38880,
+        60480,
+        95040
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2024-0227",
+      "one_time": 9700,
+      "one_time_name": "Installation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 38880,
+          "end": "2025-10-31",
+          "fee": 38880,
+          "label": "Year 1",
+          "months": 12,
+          "price": 864,
+          "qty": 45,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 60480,
+          "end": "2026-10-31",
+          "fee": 60480,
+          "label": "Year 2",
+          "months": 12,
+          "price": 864,
+          "qty": 70,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 95040,
+          "end": "2027-10-31",
+          "fee": 95040,
+          "label": "Year 3",
+          "months": 12,
+          "price": 864,
+          "qty": 110,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Territory licence",
+      "quote_total": 210223,
+      "recurring": 194400,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Perrin Galshiark",
+        "Ulla Laedrar"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1950,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 204100,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2026-04-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2024-11-01",
+      "start": "2023-05-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-10-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 19200,
+        "date": "2023-05-01",
+        "due": "2023-05-31",
+        "end": "2023-10-31",
+        "start": "2023-05-01"
+      },
+      {
+        "amount": 19200,
+        "date": "2023-11-01",
+        "due": "2023-12-01",
+        "end": "2024-04-30",
+        "start": "2023-11-01"
+      },
+      {
+        "amount": 19200,
+        "date": "2024-05-01",
+        "due": "2024-05-31",
+        "end": "2024-10-31",
+        "start": "2024-05-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 9720,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 9720,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 9720,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 9720,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 15120,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 15120,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 15120,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 15120,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 23760,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 23760,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 23760,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 23760,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Trissworks",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 16",
+    "Assignment": "Section 7",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 9",
+    "Data Protection": "Section 11",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 4",
+    "Fees": "Section 1",
+    "Governing Law": "Section 11",
+    "Insurance": "Section 12",
+    "Invalidity of Provisions": "Section 17",
+    "Liability": "Section 14",
+    "Non-Disclosure": "Section 10",
+    "Order of Precedence": "Section 15",
+    "Prevention of Bribery": "Section 7",
+    "Proprietary Rights": "Section 13",
+    "Records and Inspection": "Section 8",
+    "Restrictions on Use": "Section 6",
+    "Special Terms": "Section 5",
+    "Sub-Contracting": "Section 16",
+    "Support": "Section 19",
+    "Survival": "Section 17",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 20"
+  },
+  "segments": [
+    {
+      "annual": 38400,
+      "doc": "order1",
+      "end": "2024-10-31",
+      "line": "Territory licence",
+      "start": "2023-05-01"
+    },
+    {
+      "annual": 38880,
+      "doc": "order2",
+      "end": "2025-10-31",
+      "line": "Territory licence",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 60480,
+      "doc": "order2",
+      "end": "2026-10-31",
+      "line": "Territory licence",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 95040,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Territory licence",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "replace"
+}

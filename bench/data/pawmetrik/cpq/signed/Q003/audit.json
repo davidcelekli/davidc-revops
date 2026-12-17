@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PAWM-Q003",
+      "quote_sha256": "40f8edc7b5e344b2c774f81cb716ae8d4e95e64727b34adc92ce4e95660c82bd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dorin Couskquae",
+          "email": "dorin.couskquae@naeltpirk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lark Quetu",
+          "email": "lark.quetu@pawmetrik.example"
+        }
+      ],
+      "document_sha256": "c3e8a7016c5ec080c727e509b43361de91702114570ab9cca7dad52f0db5d90f",
+      "manifest_sha256": "cff5fc99f6ee1cb8b7dfd4339bb6b21d95eb85c968ab48b28e401408aeb11f21",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d979682d47411507792c11ad7911013eeb65d2312d4809c3bf55df14462ca59c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dorin Couskquae",
+      "email": "dorin.couskquae@naeltpirk.example",
+      "signature_text": "Dorin Couskquae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c3e8a7016c5ec080c727e509b43361de91702114570ab9cca7dad52f0db5d90f",
+      "manifest_sha256": "cff5fc99f6ee1cb8b7dfd4339bb6b21d95eb85c968ab48b28e401408aeb11f21",
+      "prev_hash": "d979682d47411507792c11ad7911013eeb65d2312d4809c3bf55df14462ca59c",
+      "hash": "2fc2c7ce8019d4977c51ee6ace4d0366485b8f7d5efe1130489cf8bf66e033c5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lark Quetu",
+      "email": "lark.quetu@pawmetrik.example",
+      "signature_text": "Lark Quetu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c3e8a7016c5ec080c727e509b43361de91702114570ab9cca7dad52f0db5d90f",
+      "manifest_sha256": "cff5fc99f6ee1cb8b7dfd4339bb6b21d95eb85c968ab48b28e401408aeb11f21",
+      "prev_hash": "2fc2c7ce8019d4977c51ee6ace4d0366485b8f7d5efe1130489cf8bf66e033c5",
+      "hash": "6e2052f553597ce00e615cac36245c9a82a2ed2a6591e4aac7dcad66c15a8e93"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c3e8a7016c5ec080c727e509b43361de91702114570ab9cca7dad52f0db5d90f",
+      "manifest_sha256": "cff5fc99f6ee1cb8b7dfd4339bb6b21d95eb85c968ab48b28e401408aeb11f21",
+      "prev_hash": "6e2052f553597ce00e615cac36245c9a82a2ed2a6591e4aac7dcad66c15a8e93",
+      "hash": "45a6c5f0d119c557a0178b464c2547f5f6b14b7bbdd450fc03ebc0372fa9b260"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f92bf20ed14a61214329dd77d3d10f7b54665d439b8be5fe76c3551daa6c3425",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c3e8a7016c5ec080c727e509b43361de91702114570ab9cca7dad52f0db5d90f",
+      "manifest_sha256": "cff5fc99f6ee1cb8b7dfd4339bb6b21d95eb85c968ab48b28e401408aeb11f21",
+      "prev_hash": "45a6c5f0d119c557a0178b464c2547f5f6b14b7bbdd450fc03ebc0372fa9b260",
+      "hash": "c2e08004fc97298840b0e24c8b09996506f1adac5da2cd622e8a1f2a7a5c7acc"
+    }
+  ]
+}

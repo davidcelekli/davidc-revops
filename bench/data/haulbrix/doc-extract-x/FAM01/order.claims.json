@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "A renewal quote showing a rise above 3% is to be read as if it showed a rise of exactly 3%, and a smaller rise, or none, stays as quoted.",
+      "value": 3
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: MX$11,232,000.00",
+      "value": "11232000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Cithbase",
+      "value": "Cithbase"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "75 days"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "A renewal quote showing a rise above 3% is to be read as if it showed a rise of exactly 3%, and a smaller rise, or none, stays as quoted.",
+      "value": 4
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Non-renewal notice: 67 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    }
+  ]
+}

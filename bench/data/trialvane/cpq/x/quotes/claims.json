@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Shiathno Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Shiathno Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40617",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Rhea Quiarnourk",
+  "billing_email": "ap@shiathno.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Trialvane",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TRIA-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Rollout with Act now savings for the field teams",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shiathno Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Trialvane",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rhea Quiarnourk",
+   "email": "rhea.quiarnourk@shiathno.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Pell Drianstyss",
+   "email": "pell.drianstyss@trialvane.example",
+   "title": "Account Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TRL-STUDY-MANAG-RETAI"
+  },
+  {
+   "quantity": "20",
+   "sku": "TRL-NURSE-VISIT"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "87 Example Road",
+    "billing_contact": "Teo Troumque",
+    "billing_email": "ap@viahub.example",
+    "company_number": "CN-72094",
+    "name": "Viahub Pty Ltd",
+    "phone": "555-0125",
+    "po_number": "PO-6800",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-381448"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "37",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Viahub Pty Ltd",
+  "signatories": [
+    {
+      "email": "teo.troumque@viahub.example",
+      "name": "Teo Troumque",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dace.pigirn@fraxolog.example",
+      "name": "Dace Pigirn",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CZ",
+    "entities_covered": "Viahub Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Compliance for Viahub Pty Ltd"
+  }
+}

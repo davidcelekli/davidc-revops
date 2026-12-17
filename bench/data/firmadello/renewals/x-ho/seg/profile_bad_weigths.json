@@ -1,0 +1,61 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "data",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "support": {
+     "weight": 14
+    }
+   },
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "stale_record_share": {
+     "weight": 30
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "weights": "recommended",
+   "weigths": "start"
+  }
+ },
+ "signals": {
+  "stale_record_share": {
+   "direction": "lower",
+   "label": "stale record share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

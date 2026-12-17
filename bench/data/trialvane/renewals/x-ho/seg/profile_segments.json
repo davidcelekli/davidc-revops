@@ -1,0 +1,46 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "protocol_deviations": {
+     "weight": 30
+    }
+   }
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "protocol_deviations": {
+   "direction": "lower",
+   "label": "protocol deviations",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

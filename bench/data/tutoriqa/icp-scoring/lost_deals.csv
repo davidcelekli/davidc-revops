@@ -1,0 +1,150 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000001,Kygy Inc,kygy.example,Engineering colleges,,,23,SG,,Series C,private,automation,billing-q,11.97,Competitor,Tamberlyn,898564.77
+O000002,Nouxridge,nouxridge.example,Engineering colleges,,,10289,IN,,Series A,private,automation,billing-q;payments-p,4.02,Competitor,Tamberlyn,3849012.72
+O000003,Fusoss,fusoss.example,Exam centres,,,56,IN,,Seed,private,analytics,bi-k;billing-q;crm-y,5.83,Price,,493331.45
+O000004,Haedral,haedral.example,Exam centres,,,29,IN,,Public,private,operations,ticketing-t;warehouse-x,20.49,Missing feature,Quessant,497915.25
+O000009,Dryltworks AG,dryltworks.example,Private universities,,,48,IN,,Seed,private,reporting,crm-y,6.18,Competitor,Tamberlyn,663265.85
+O000010,Stouthstilt Ltd,stouthstilt.example,Exam centres,,,24,IN,,Series A,private,reporting,crm-y;warehouse-x,16.54,Price,Orrimoor,1059856.44
+O000011,Caeltdriv plc,caeltdriv.example,Exam centres,,,204,IN,,Private,private,operations,crm-y,12.65,No decision,,1258208.33
+O000013,Kiarkport,kiarkport.example,Private universities,,,4928,SG,,Series B,private,reporting,erp-z;warehouse-x,5.77,Competitor,Orrimoor,4083528.76
+O000016,Jarhub,jarhub.example,Engineering colleges,,,3155,IN,,Public,private,analytics,payments-p;ticketing-t;warehouse-x,26.57,Champion left,,6447390
+O000021,Risei BV,risei.example,Private universities,,,809,IN,,Series A,private,operations,bi-k;billing-q;crm-y,9.79,Competitor,Vantleigh,1904863.6
+O000022,Thenport Inc,thenport.example,Exam centres,,,42,IN,,Public,private,operations,bi-k;crm-y;ticketing-t,3.63,Timing,,825599.96
+O000023,Taendgrove Pty Ltd,taendgrove.example,Exam centres,,,25,SG,,Seed,private,reporting,payments-p,10.78,Champion left,,661525.1
+O000024,Trytren LLC,trytren.example,Engineering colleges,,,22,IN,,Seed,private,analytics,billing-q;hris-h;payments-p,23.03,,Fernbrook,382174.35
+O000025,Dundworks SA,dundworks.example,Exam centres,,,2648,IN,,Series C,private,compliance,erp-z,23.23,Champion left,Brightwold,5129605
+O000027,Provwell Pty Ltd,provwell.example,Exam centres,,,399,IN,,Private,private,operations,billing-q;erp-z;ticketing-t,3.42,Timing,,1189716.84
+O000029,Mivwell LLC,mivwell.example,Engineering colleges,,,178,SG,,Series B,private,reporting,bi-k;payments-p,7.97,No decision,,1284780.05
+O000030,Prolshiath plc,prolshiath.example,Exam centres,,,10138,IN,,Private,public,operations,bi-k;payments-p,28.01,No budget,Vantleigh,5785767.76
+O000032,Baessbase,baessbase.example,Exam centres,,,5637,IN,,Private,private,automation,erp-z;hris-h;payments-p,14.01,Champion left,,6035367.48
+O000034,Huskworks,huskworks.example,Private universities,,,128,IN,,Series C,private,compliance,hris-h,26.57,,Orrimoor,496196.35
+O000035,Grornfield plc,grornfield.example,Engineering colleges,,,26,IN,,Series B,private,operations,erp-z,27.08,Champion left,,736722.24
+O000036,Rusfield,rusfield.example,Private universities,,,34,SG,,Public,private,reporting,crm-y;erp-z;hris-h,2.43,,,485307.91
+O000037,Hostack plc,hostack.example,Engineering colleges,,,37,IN,,Series A,private,reporting,hris-h,11.18,Price,,532682.15
+O000039,Daethaesk AG,daethaesk.example,Exam centres,,,886,SG,,Seed,private,reporting,ticketing-t;warehouse-x,11.22,,,1375632.13
+O000041,Dagrove Pty Ltd,dagrove.example,Exam centres,,,67,IN,,Series A,private,analytics,bi-k;crm-y,5.15,Champion left,,534012.7
+O000042,Hiammark,hiammark.example,Private universities,,,47,SG,,Series B,private,operations,erp-z;payments-p,24.76,Price,,507652.86
+O000043,Caeltport Oy,caeltport.example,Engineering colleges,,,167,IN,,Public,private,operations,crm-y,12.73,Champion left,,524845.1
+O000048,Grialworks,grialworks.example,Exam centres,,,434,SG,,Private,private,operations,billing-q;ticketing-t,16.4,No decision,,1086700.04
+O000049,Jinfield SA,jinfield.example,Engineering colleges,,,239,SG,,Private,private,analytics,warehouse-x,10.68,No budget,,2662493.27
+O000054,Neiwell Pty Ltd,neiwell.example,Private universities,,,74,IN,,Series C,private,reporting,crm-y;erp-z,1.54,Price,,511723.77
+O000063,Journbase,journbase.example,Engineering colleges,,,25,IN,,Series B,private,automation,ticketing-t,23.59,No decision,,548337.05
+O000064,Troulcraft,troulcraft.example,Private universities,,,793,IN,,Private,private,automation,billing-q,24.79,Price,,1285015.22
+O000065,Seimark,seimark.example,Engineering colleges,,,112,IN,,Private,private,analytics,bi-k;warehouse-x,15.25,Timing,,572975
+O000066,Ceiskwell Inc,ceiskwell.example,Private universities,,,1946,IN,,Seed,private,analytics,warehouse-x,16.88,Price,Orrimoor,8589925
+O000069,Douline,douline.example,Exam centres,,,92,SG,,Public,private,analytics,erp-z,27.57,Price,Brightwold,535729.96
+O000071,Vaworks,vaworks.example,Engineering colleges,,,1149,IN,,Series B,private,operations,warehouse-x,20.67,,,2671592.72
+O000074,Raesfark Inc,raesfark.example,Engineering colleges,,,4839,IN,,Series C,private,analytics,billing-q,16.06,Price,,4543970
+O000075,Priavmark Oy,priavmark.example,Exam centres,,,1221,IN,,Series A,private,compliance,crm-y;erp-z,4.1,Missing feature,,1569060
+O000076,Bindgrae Pty Ltd,bindgrae.example,Exam centres,,,3564,SG,,Series C,private,compliance,billing-q;hris-h,10.12,No decision,,6880921.17
+O000077,Bruvmark GmbH,bruvmark.example,Exam centres,,,692,IN,,Seed,private,automation,crm-y;ticketing-t,8.49,No decision,,1924195.84
+O000079,Joumark,joumark.example,Engineering colleges,,,50,IN,,Seed,private,operations,payments-p;warehouse-x,25.75,,,572975
+O000080,Zaernvale Pty Ltd,zaernvale.example,Exam centres,,,7168,IN,,Public,public,compliance,billing-q;crm-y;erp-z,20.52,Missing feature,,4075375
+O000081,Shezae GmbH,shezae.example,Exam centres,,,310,IN,,Series B,private,analytics,hris-h,11.42,,Brightwold,1596181.6
+O000083,Quaerkgrove Pty Ltd,quaerkgrove.example,Engineering colleges,,,100,SG,,Series B,private,operations,crm-y;erp-z,8.12,Missing feature,Quessant,572973.44
+O000084,Trumdryx,trumdryx.example,Private universities,,,177,SG,,Private,private,operations,bi-k;warehouse-x,22.23,No budget,,1616279.99
+O000093,Treissze SA,treissze.example,Private universities,,,1707,IN,,Private,private,operations,payments-p;warehouse-x,26.49,No budget,Orrimoor,2818763.56
+O000095,Kondworks Ltd,kondworks.example,Private universities,,,512,IN,,Seed,private,operations,erp-z;warehouse-x,27.94,,,1406280
+O000096,Feilford Oy,feilford.example,Exam centres,,,104,IN,,Series C,private,reporting,crm-y;hris-h;ticketing-t,8.27,Competitor,Orrimoor,524272.15
+O000098,Zaehub,zaehub.example,Exam centres,,,1388,IN,,Public,private,automation,payments-p,22.28,,Brightwold,906713.86
+O000100,Wiarkbra Ltd,wiarkbra.example,Engineering colleges,,,108,SG,,Private,private,reporting,erp-z;ticketing-t;warehouse-x,14.67,Missing feature,,470982.91
+O000101,Noxmem,noxmem.example,Engineering colleges,,,898,IN,,Series C,private,compliance,bi-k,4.77,No decision,,1450818.57
+O000103,Seirnport,seirnport.example,Exam centres,,,39,IN,,Public,private,reporting,hris-h,12.23,Price,,524845.1
+O000104,Giathcraft,giathcraft.example,Private universities,,,1302,SG,,Public,private,operations,hris-h;payments-p;warehouse-x,18.82,Price,,1728418.21
+O000105,Voundhub,voundhub.example,Engineering colleges,,,35,IN,,Public,private,compliance,erp-z;hris-h,25.53,,Brightwold,517969.4
+O000109,Drilfu Inc,drilfu.example,Engineering colleges,,,5233,IN,,Public,private,analytics,billing-q;hris-h,3.81,Missing feature,,4913323.61
+O000112,Jithworks Pty Ltd,jithworks.example,Exam centres,,,622,IN,,Series C,private,automation,billing-q;crm-y;hris-h,29.85,,,1777095.15
+O000114,Solsu AG,solsu.example,Private universities,,,40,SG,,Public,private,analytics,crm-y;erp-z;warehouse-x,4.65,,Brightwold,592293.81
+O000115,Murnloft,murnloft.example,Engineering colleges,,,41,IN,,Seed,private,operations,bi-k;billing-q,4.63,,,502499.1
+O000117,Granji,granji.example,Engineering colleges,,,135,IN,,Private,private,analytics,crm-y;warehouse-x,17.7,,,572975
+O000118,Laltfield,laltfield.example,Exam centres,,,920,IN,,Private,private,compliance,bi-k;erp-z;hris-h,4.63,Missing feature,,1625055
+O000121,Grarlem AG,grarlem.example,Private universities,,,74,SG,,Series C,private,operations,bi-k;billing-q,6.5,Price,,507652.86
+O000122,Stiania Ltd,stiania.example,Private universities,,,136,IN,,Private,private,reporting,bi-k;erp-z;payments-p,28.04,Competitor,Brightwold,523677.75
+O000126,Pruzae,pruzae.example,Engineering colleges,,,11450,IN,,Series C,private,automation,crm-y;erp-z,9.48,Timing,,4166000
+O000127,Quiapoint AG,quiapoint.example,Engineering colleges,,,20,SG,,Seed,private,reporting,crm-y,11.86,Timing,,572973.44
+O000129,Diastack AG,diastack.example,Private universities,,,667,IN,,Series C,private,operations,hris-h,23.22,,Orrimoor,2420544.94
+O000131,Kaeport,kaeport.example,Exam centres,,,310,SG,,Private,private,automation,billing-q;crm-y;payments-p,24.53,,Vantleigh,1850041.72
+O000133,Quiaford,quiaford.example,Exam centres,,,20,IN,,Series A,private,operations,bi-k;payments-p,26.2,No decision,Fernbrook,662207.31
+O000137,Faeworks,faeworks.example,Engineering colleges,,,6420,IN,,Series C,public,analytics,hris-h,28.87,Price,,5634894
+O000138,Tandfield,tandfield.example,Engineering colleges,,,135,SG,,Series C,private,compliance,crm-y;erp-z;warehouse-x,6.07,No budget,,678284.14
+O000140,Teiskport,teiskport.example,Private universities,,,495,IN,,Seed,private,analytics,billing-q;hris-h,29.86,Champion left,,1571834.8
+O000143,Zaford Ltd,zaford.example,Exam centres,,,9196,IN,,Public,public,analytics,billing-q;payments-p,15.36,,,5803541.57
+O000146,Gorkvale,gorkvale.example,Engineering colleges,,,1827,SG,,Series B,private,compliance,payments-p,7.29,,,5246830.88
+O000147,Miste AG,miste.example,Engineering colleges,,,291,IN,,Seed,private,reporting,erp-z,5.39,Timing,,1566177.6
+O000148,Faelfield plc,faelfield.example,Engineering colleges,,,6732,IN,,Private,private,automation,crm-y;payments-p;ticketing-t,8.37,Champion left,Vantleigh,3599003.76
+O000149,Malgate,malgate.example,Private universities,,,1352,IN,,Series C,private,operations,erp-z;warehouse-x,23.19,Timing,,1143929.25
+O000150,Tabase AG,tabase.example,Exam centres,,,92,SG,,Series C,private,analytics,bi-k;payments-p,17.43,No decision,,593972.17
+O000151,Hyvale BV,hyvale.example,Engineering colleges,,,6850,IN,,Series A,public,analytics,crm-y;hris-h,26,,,6524653.37
+O000153,Greipoint,greipoint.example,Private universities,,,9311,IN,,Series B,private,automation,crm-y,3.01,Missing feature,,4176085.82
+O000156,Vythford,vythford.example,Engineering colleges,,,52,IN,,Series B,private,automation,crm-y;hris-h,15.43,,,500207.15
+O000157,Sewell GmbH,sewell.example,Engineering colleges,,,37,SG,,Series A,private,compliance,crm-y;warehouse-x,10.2,No decision,,632652
+O000160,Piltridge GmbH,piltridge.example,Engineering colleges,,,149,SG,,Series C,private,reporting,hris-h,4.51,No budget,Fernbrook,532291.93
+O000161,Jystiand GmbH,jystiand.example,Engineering colleges,,,260,IN,,Seed,private,compliance,erp-z,15.57,Competitor,Brightwold,1572938.72
+O000164,Lassport BV,lassport.example,Exam centres,,,10997,IN,,Series A,private,operations,hris-h;warehouse-x,17.21,Price,,5473994.4
+O000174,Veiwell plc,veiwell.example,Private universities,,,266,IN,,Seed,private,analytics,erp-z;warehouse-x,8.72,,Brightwold,1694270
+O000175,Souridge,souridge.example,Exam centres,,,56,SG,,Private,private,analytics,ticketing-t,3.25,,,688208.71
+O000176,Wonstack Oy,wonstack.example,Exam centres,,,68,IN,,Series B,private,analytics,billing-q,28.89,,Quessant,512239.65
+O000177,Touport,touport.example,Engineering colleges,,,144,IN,,Private,private,reporting,erp-z;ticketing-t;warehouse-x,20.94,Competitor,Orrimoor,550628.95
+O000179,Cixloft LLC,cixloft.example,Engineering colleges,,,27,IN,,Series A,private,reporting,hris-h,27.83,Price,,504218
+O000180,Breistack GmbH,breistack.example,Private universities,,,80,IN,,Private,private,analytics,bi-k;billing-q,6.59,Timing,,572975
+O000182,Troloft LLC,troloft.example,Engineering colleges,,,793,IN,,Series A,private,analytics,warehouse-x,29.3,No decision,,1744746.05
+O000183,Stymweilt Inc,stymweilt.example,Engineering colleges,,,5682,SG,,Seed,public,analytics,erp-z,18.4,Price,Vantleigh,3756040.37
+O000184,Prilcraft SA,prilcraft.example,Exam centres,,,175,IN,,Series C,private,operations,billing-q;ticketing-t,11.9,Competitor,Brightwold,1673793.06
+O000186,Ciarkwell SA,ciarkwell.example,Exam centres,,,123,IN,,Seed,private,compliance,bi-k;hris-h;ticketing-t,19.01,Champion left,,520834.3
+O000187,Trebu,trebu.example,Engineering colleges,,,555,SG,,Series B,private,operations,erp-z;hris-h;ticketing-t,14.7,Price,,2127854.91
+O000192,Prevale SA,prevale.example,Exam centres,,,412,IN,,Public,private,analytics,erp-z;hris-h,6.49,No decision,,1623604.4
+O000193,Hirnridge,hirnridge.example,Exam centres,,,610,IN,,Series B,private,automation,erp-z;ticketing-t,24.98,No decision,,1160362.48
+O000195,Bousou GmbH,bousou.example,Private universities,,,49,IN,,Public,private,analytics,ticketing-t,2.25,No decision,,524845.1
+O000199,Lymark BV,lymark.example,Exam centres,,,7063,IN,,Seed,public,analytics,payments-p;warehouse-x,22.75,,,4568830
+O000200,Priasshub,priasshub.example,Engineering colleges,,,101,IN,,Seed,private,analytics,billing-q,10.76,Champion left,,508741.6
+O000201,Steirkstack,steirkstack.example,Private universities,,,47,IN,,Private,private,operations,bi-k;billing-q,3.01,Timing,,536304.6
+O000202,Pecraft Ltd,pecraft.example,Engineering colleges,,,551,IN,,Public,private,automation,crm-y;payments-p,13.89,No decision,,1066430
+O000204,Tiawell,tiawell.example,Engineering colleges,,,58,IN,,Series A,private,reporting,bi-k;erp-z,16.06,No budget,Orrimoor,572975
+O000207,Naethport,naethport.example,Engineering colleges,,,2520,IN,,Private,private,automation,billing-q;warehouse-x,28.65,,,3207736
+O000208,Kouloft,kouloft.example,Exam centres,,,382,IN,,Seed,private,automation,bi-k;billing-q;hris-h,9.41,Competitor,Brightwold,2186726.3
+O000211,Mosstack,mosstack.example,Exam centres,,,76,IN,,Series B,private,reporting,warehouse-x,14.92,No budget,,1034313.83
+O000219,Syskwo SA,syskwo.example,Engineering colleges,,,246,IN,,Series B,private,automation,billing-q;payments-p,27.86,Competitor,Vantleigh,747087.16
+O000221,Luger,luger.example,Engineering colleges,,,2657,IN,,Seed,private,compliance,billing-q;erp-z,16.13,,Vantleigh,8424553.28
+O000226,Neirwell plc,neirwell.example,Private universities,,,63,IN,,Series C,private,automation,hris-h,3.28,No budget,,530574.85
+O000227,Paeltfield,paeltfield.example,Exam centres,,,949,IN,,Private,private,reporting,crm-y,11.89,Price,,2286963.94
+O000228,Queinfield plc,queinfield.example,Engineering colleges,,,517,SG,,Series C,private,compliance,ticketing-t,3.98,Timing,,1371032.55
+O000229,Thepraem LLC,thepraem.example,Exam centres,,,96,IN,,Public,private,analytics,crm-y,20.25,No decision,,621695.58
+O000230,Staeline,staeline.example,Exam centres,,,8431,IN,,Series A,public,analytics,hris-h,28.53,,,5601759.36
+O000231,Gymcou,gymcou.example,Engineering colleges,,,82,IN,,Series C,private,automation,bi-k;billing-q;warehouse-x,9.61,Missing feature,,512812.65
+O000246,Stiamere,stiamere.example,Engineering colleges,,,205,IN,,Seed,private,analytics,billing-q,12.27,No budget,,1961400
+O000250,Thaloft,thaloft.example,Exam centres,,,22,IN,,Series C,private,compliance,crm-y;hris-h,27.29,No decision,,956328.4
+O000257,Brevpoint GmbH,brevpoint.example,Exam centres,,,38,IN,,Series A,private,operations,billing-q,25.7,Missing feature,Orrimoor,606870.4
+O000258,Paequiass,paequiass.example,Exam centres,,,81,IN,,Private,private,compliance,payments-p,29.94,Competitor,Quessant,679043.4
+O000265,Kourkridge,kourkridge.example,Exam centres,,,474,SG,,Series C,private,reporting,bi-k;billing-q;ticketing-t,5.54,Champion left,,2792331.49
+O000266,Huskvale,huskvale.example,Exam centres,,,47,IN,,Series C,private,automation,bi-k;erp-z;payments-p,21.05,Timing,,558810
+O000267,Prounpoint,prounpoint.example,Engineering colleges,,,1883,IN,,Public,private,operations,bi-k;crm-y;hris-h,5.38,Missing feature,,4767403.2
+O000271,Thommere,thommere.example,Exam centres,,,64,IN,,Private,private,operations,billing-q;erp-z;hris-h,8.33,,,568260
+O000280,Sumbrarn,sumbrarn.example,Exam centres,,,585,IN,,Series C,private,operations,payments-p,12.94,Timing,,1090616.8
+O000281,Queiltford Oy,queiltford.example,Engineering colleges,,,1345,IN,,Seed,private,operations,billing-q,19.04,Timing,,1110434.4
+O000282,Peiltkou plc,peiltkou.example,Private universities,,,34,IN,,Private,private,compliance,bi-k;erp-z;hris-h,6.74,Missing feature,,815442
+O000285,Stornthia Oy,stornthia.example,Private universities,,,43,SG,,Series C,private,operations,warehouse-x,6.82,Competitor,Brightwold,563217.77
+O000291,Stiaford,stiaford.example,Exam centres,,,44,SG,,Series B,private,compliance,crm-y;payments-p;warehouse-x,18.9,Price,,645421.54
+O000292,Kovale GmbH,kovale.example,Engineering colleges,,,45,IN,,Series C,private,compliance,erp-z,17.75,No budget,,518584
+O000302,Droultpil,droultpil.example,Engineering colleges,,,6981,IN,,Series C,public,analytics,billing-q;crm-y;ticketing-t,11.6,Competitor,Tamberlyn,5590675.8
+O000305,Vundgate,vundgate.example,Exam centres,,,197,SG,,Series C,private,compliance,payments-p,4.24,No budget,,1028892.69
+O000306,Shanworks Inc,shanworks.example,Private universities,,,357,IN,,Seed,private,compliance,hris-h;warehouse-x,10.21,Missing feature,,1302125
+O000309,Kemere Oy,kemere.example,Engineering colleges,,,851,IN,,Private,private,automation,bi-k;hris-h,28.02,Timing,,965640
+O000310,Gernpoint SA,gernpoint.example,Engineering colleges,,,80,IN,,Seed,private,analytics,billing-q;warehouse-x,20.64,No budget,,608580
+O000312,Vianpoint,vianpoint.example,Private universities,,,52,IN,,Public,private,compliance,hris-h,7.31,,,577080
+O000313,Jiaxgate,jiaxgate.example,Private universities,,,926,IN,,Series B,private,analytics,bi-k;warehouse-x,20.53,Champion left,,1646064
+O000314,Munstack GmbH,munstack.example,Private universities,,,29,IN,,Series C,private,operations,bi-k;billing-q,1.12,Missing feature,,769800
+O000329,Toulgrove Ltd,toulgrove.example,Exam centres,,,379,IN,,Series A,private,reporting,warehouse-x,29.84,Timing,,2079835.2
+O000331,Gemark,gemark.example,Engineering colleges,,,901,IN,,Public,private,operations,bi-k;billing-q;payments-p,13.82,Champion left,,1148400
+O000339,Mosci,mosci.example,Exam centres,,,304,IN,,Series A,private,reporting,billing-q;hris-h,4.29,Missing feature,,1438955.2
+O000340,Viarkpoint,viarkpoint.example,Engineering colleges,,,455,IN,,Public,private,analytics,payments-p;ticketing-t,27.91,Competitor,Orrimoor,1406000
+O000343,Ceimridge LLC,ceimridge.example,Engineering colleges,,,1347,IN,,Public,private,compliance,hris-h,14.6,Champion left,,932452.8
+O000353,Keskpun BV,keskpun.example,Private universities,,,299,IN,,Series B,private,reporting,crm-y,3.72,Price,,1206864
+O000355,Zeiste LLC,zeiste.example,Exam centres,,,1097,IN,,Series A,private,analytics,bi-k;erp-z,8.43,Timing,,1689256.8
+O000356,Thandbase Inc,thandbase.example,Engineering colleges,,,8243,IN,,Series A,public,compliance,billing-q;hris-h,13.81,,Fernbrook,3449679.2
+O000358,Shouskkyrn Oy,shouskkyrn.example,Exam centres,,,237,IN,,Seed,private,reporting,billing-q;erp-z,28.24,No budget,,2135296
+O000359,Brondjund Inc,brondjund.example,Exam centres,,,274,IN,,Series C,private,automation,bi-k,21.07,,,1506624
+O000360,Neicraft,neicraft.example,Exam centres,,,73,IN,,Series C,private,compliance,erp-z,8.94,Price,Fernbrook,540540
+O000361,Vanstack,vanstack.example,Engineering colleges,,,46,IN,,Public,private,automation,erp-z,25.37,Price,,636800
+O000364,Feizi,feizi.example,Engineering colleges,,,30,IN,,Series B,private,operations,crm-y;ticketing-t,5.39,Competitor,Orrimoor,570780
+O000370,Grourline Inc,grourline.example,Engineering colleges,,,21,IN,,Series A,private,automation,crm-y,23.59,,,555660
+O000374,Styxloft,styxloft.example,Exam centres,,,53,IN,,Series A,private,operations,crm-y;warehouse-x,11.19,No budget,,630000

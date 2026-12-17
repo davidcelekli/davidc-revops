@@ -1,0 +1,19 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "per head",
+ "segment": "smb",
+ "signals": {
+  "airtime_booked_vs_agreement": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 15
+  },
+  "spots_rejected": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

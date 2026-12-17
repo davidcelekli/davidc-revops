@@ -1,0 +1,445 @@
+{
+  "account": "Wouwell",
+  "account_id": "A00027",
+  "arr": [
+    {
+      "arr": 4800,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 9600,
+      "date": "2026-10-01"
+    },
+    {
+      "arr": 4800,
+      "date": "2027-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-10-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        4800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 120,
+      "number": "OF-2025-0419",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 4800,
+          "end": "2027-07-31",
+          "fee": 9600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 480,
+          "qty": 10,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Studio plan",
+      "quote_total": 9600,
+      "recurring": 9600,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Joss Drirkpra",
+        "Faro Fepein"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 450,
+            "metric": "a net promoter score above 45"
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 9600,
+      "tcv_stated": "plain",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        4800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-09-25",
+      "discount": 0,
+      "distractors": [],
+      "end": "2028-09-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2026-0429",
+      "one_time": 700,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 4800,
+          "end": "2028-09-30",
+          "fee": 9600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 480,
+          "qty": 10,
+          "start": "2026-10-01"
+        }
+      ],
+      "product": "Priority queue",
+      "quote_total": 10300,
+      "recurring": 9600,
+      "relation": {
+        "prev": "order1",
+        "slot": "entire_agreement"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Joss Drirkpra",
+        "Zara Kandbre"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2026-10-01",
+      "start_event": null,
+      "tcv": 10300,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-09-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2026-10-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1200,
+        "date": "2025-08-01",
+        "due": "2025-11-29",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 1200,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2027-07-01",
+        "due": "2027-08-15",
+        "end": "2027-09-30",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2027-10-01",
+        "due": "2027-11-15",
+        "end": "2027-12-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2028-01-01",
+        "due": "2028-02-15",
+        "end": "2028-03-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2028-04-01",
+        "due": "2028-05-16",
+        "end": "2028-06-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2028-07-01",
+        "due": "2028-08-15",
+        "end": "2028-09-30",
+        "start": "2028-07-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Tharford BV",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 8",
+    "Declarations and Contact Persons": "Section 10",
+    "Earlier Agreements": "Section 4",
+    "Fees": "Section 1",
+    "Freedom of Information and Announcements": "Section 9",
+    "If someone sues you because of us": "Section 7",
+    "Integrity Clause": "Section 6",
+    "Personal data": "Section 6",
+    "Rights in Work Results": "Section 9",
+    "Signing": "Section 7",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Use of Third Parties in Performance": "Section 10",
+    "What carries on afterwards": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 4800,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Studio plan",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 4800,
+      "doc": "order2",
+      "end": "2028-09-30",
+      "line": "Priority queue",
+      "start": "2026-10-01"
+    }
+  ],
+  "story": "lookalike"
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Reiford Pty Ltd",
+      "value": "Reiford Pty Ltd"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Non-renewal must be notified in writing 45 business days or more ahead of term end (working days only; weekends and bank holidays are not counted).",
+      "value": "45 business days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 June 2025, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 May 2027.",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The Authority requires the Services for 24 months.",
+      "value": 24
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "It is NOK 342,000.00: every fee for every year of the term is contained in that sum.",
+      "value": "342000.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer Name: Reiford Pty Ltd",
+      "value": "Reiford Pty Ltd Holdings"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signature Date: 23 May 2025",
+      "value": "2025-05-23"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Non-renewal must be notified in writing 52 business days or more ahead of term end (working days only; weekends and bank holidays are not counted).",
+      "value": "45 business days"
+    }
+  ]
+}

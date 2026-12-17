@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "69 Example Road",
+    "billing_contact": "Wren Paethmeth",
+    "billing_email": "ap@troxvou.example",
+    "company_number": "CN-96325",
+    "name": "Troxvou AG",
+    "phone": "555-0114",
+    "po_number": "PO-9370",
+    "registered_address": "61 Example Road",
+    "tax_id": "EX-TAX-264890"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "MPS-TERRI-LICEN"
+    },
+    {
+      "quantity": "28",
+      "sku": "MPS-VAN-BRAND"
+    }
+  ],
+  "name": "Order form: Troxvou AG",
+  "signatories": [
+    {
+      "email": "wren.paethmeth@troxvou.example",
+      "name": "Wren Paethmeth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.shaerntheiv@mopsworth.example",
+      "name": "Odo Shaerntheiv",
+      "role": "provider",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Troxvou AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MOPS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mopsworth Inc.",
+    "seller_name": "Mopsworth",
+    "use_case": "Operations for Troxvou AG"
+  }
+}

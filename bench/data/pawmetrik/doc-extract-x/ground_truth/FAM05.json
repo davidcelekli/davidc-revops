@@ -1,0 +1,626 @@
+{
+  "account": "Woulcraft plc",
+  "account_id": "A00198",
+  "arr": [
+    {
+      "arr": 18000,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 26160,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 18000,
+      "date": "2027-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        18000
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 60,
+      "number": "OF-2025-0514",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 18000,
+          "end": "2027-07-31",
+          "fee": 36000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 720,
+          "qty": 25,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 37080,
+      "recurring": 36000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Zara Drimtheind",
+        "Soren Draenask"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 36050
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "volume_discount_tiers",
+          "vals": {
+            "t1_pct": 6,
+            "t1_qty": "50",
+            "t2_pct": 14,
+            "t2_qty": "100"
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 36000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        8160
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-03-15",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM05/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2026-0524",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 8160,
+          "end": "2027-03-31",
+          "fee": 8160,
+          "label": "Year 1",
+          "months": 12,
+          "price": 408,
+          "qty": 20,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Hospital edition",
+      "quote_total": 8160,
+      "recurring": 8160,
+      "relation": {
+        "prev": "order1",
+        "slot": "entire_agreement"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Bram Thendfe",
+        "Wren Puxtry"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 750,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2026-04-01",
+      "start_event": null,
+      "tcv": 8160,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-01-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-04-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1500,
+        "date": "2025-09-01",
+        "due": "2025-10-31",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2025-10-01",
+        "due": "2025-11-30",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2025-12-01",
+        "due": "2026-01-30",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-01-01",
+        "due": "2026-03-02",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-02-01",
+        "due": "2026-04-02",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-03-01",
+        "due": "2026-04-30",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-04-01",
+        "due": "2026-05-31",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-05-01",
+        "due": "2026-06-30",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-06-01",
+        "due": "2026-07-31",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-07-01",
+        "due": "2026-08-30",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-08-01",
+        "due": "2026-09-30",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-09-01",
+        "due": "2026-10-31",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-10-01",
+        "due": "2026-11-30",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-11-01",
+        "due": "2026-12-31",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2026-12-01",
+        "due": "2027-01-30",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-01-01",
+        "due": "2027-03-02",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-02-01",
+        "due": "2027-04-02",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-03-01",
+        "due": "2027-04-30",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-04-01",
+        "due": "2027-05-31",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-05-01",
+        "due": "2027-06-30",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-06-01",
+        "due": "2027-07-31",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-07-01",
+        "due": "2027-08-30",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 1500,
+        "date": "2027-08-01",
+        "due": "2027-09-30",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 680,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 680,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 680,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 680,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 680,
+        "date": "2027-03-01",
+        "due": "2027-04-15",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 680,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Shyrngeilt",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 3",
+    "Audit Rights": "Section 7",
+    "Billing and Payment": "Section 4",
+    "Confidentiality": "Section 5",
+    "Construction of Contract Documents": "Section 14",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 8",
+    "Earlier Agreements": "Section 5",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 9",
+    "Intellectual Property": "Section 13",
+    "Law and Jurisdiction": "Section 10",
+    "Limited Warranty": "Section 17",
+    "Maintenance and Support Services": "Section 16",
+    "Maintenance of Insurance": "Section 12",
+    "Notices": "Section 9",
+    "Processing of Personal Data": "Section 6",
+    "Severability": "Section 15",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 11",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 11",
+    "Transfer of Rights": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 18000,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Practice edition",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 8160,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Hospital edition",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "lookalike"
+}

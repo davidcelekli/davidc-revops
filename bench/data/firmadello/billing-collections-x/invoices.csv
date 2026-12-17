@@ -1,0 +1,57 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Thuvbase AG,FAM01-order-P1,2024-11-01,2024-12-16,2024-11-01,2025-04-30,7200,USD,invoice,recurring,paid,2024-12-16,Pia Lidrum
+B-FAM01-order-P2-001,Thuvbase AG,FAM01-order-P2,2025-05-01,2025-06-15,2025-05-01,2026-04-30,14400,USD,invoice,recurring,paid,2025-06-15,Pia Lidrum
+B-FAM01-order-P3-001,Thuvbase AG,FAM01-order-P3,2025-06-01,2025-07-16,2025-06-01,2027-10-31,17400,USD,invoice,recurring,paid,2025-07-16,Pia Lidrum
+B-FAM01-order-P4-001,Thuvbase AG,FAM01-order-P4,2026-05-01,2026-06-15,2026-05-01,2027-04-30,28800,USD,invoice,recurring,paid,2026-06-15,Pia Lidrum
+B-FAM02-order2-P1-001,Brornja Oy,FAM02-order2-P1,2025-02-01,2025-03-03,2025-02-01,2025-04-30,3240,USD,invoice,recurring,paid,2025-03-03,Pia Lidrum
+B-FAM02-order2-P1-002,Brornja Oy,FAM02-order2-P1,2025-05-01,2025-05-31,2025-05-01,2025-07-31,3240,USD,invoice,recurring,paid,2025-05-31,Pia Lidrum
+B-FAM02-order2-P1-003,Brornja Oy,FAM02-order2-P1,2025-08-01,2025-08-31,2025-08-01,2025-10-31,3240,USD,invoice,recurring,paid,2025-08-31,Pia Lidrum
+B-FAM02-order2-P1-004,Brornja Oy,FAM02-order2-P1,2025-11-01,2025-12-01,2025-11-01,2026-01-31,3240,USD,invoice,recurring,paid,2025-12-01,Pia Lidrum
+B-FAM02-order2-P2-001,Brornja Oy,FAM02-order2-P2,2026-02-01,2026-03-03,2026-02-01,2026-04-30,3240,USD,invoice,recurring,paid,2026-03-03,Pia Lidrum
+B-FAM02-order2-P2-002,Brornja Oy,FAM02-order2-P2,2026-05-01,2026-05-31,2026-05-01,2026-07-31,3240,USD,invoice,recurring,paid,2026-05-31,Pia Lidrum
+B-FAM02-order2-P2-003,Brornja Oy,FAM02-order2-P2,2026-08-01,2026-08-31,2026-08-01,2026-10-31,3240,USD,invoice,recurring,paid,2026-08-31,Pia Lidrum
+B-FAM02-order2-P2-004,Brornja Oy,FAM02-order2-P2,2026-11-01,2026-12-01,2026-11-01,2027-01-31,3240,USD,invoice,recurring,open,,Pia Lidrum
+B-FAM03-order1-P1-001,Grumford,FAM03-order1-P1,2025-04-01,2025-07-30,2025-04-01,2025-06-30,5700,USD,invoice,recurring,paid,2025-07-30,Pia Lidrum
+B-FAM03-order1-P1-002,Grumford,FAM03-order1-P1,2025-07-01,2025-10-29,2025-07-01,2025-09-30,5700,USD,invoice,recurring,paid,2025-10-29,Pia Lidrum
+B-FAM03-order1-P1-003,Grumford,FAM03-order1-P1,2025-10-01,2026-01-29,2025-10-01,2025-12-31,5700,USD,invoice,recurring,paid,2026-01-29,Pia Lidrum
+B-FAM03-order1-P1-004,Grumford,FAM03-order1-P1,2026-01-01,2026-05-01,2026-01-01,2026-03-31,5700,USD,invoice,recurring,paid,2026-05-01,Pia Lidrum
+B-FAM03-order1-P1-005,Grumford,FAM03-order1-P1,2026-04-01,2026-07-30,2026-04-01,2026-06-30,5700,USD,invoice,recurring,paid,2026-07-30,Pia Lidrum
+B-FAM03-order1-P1-006,Grumford,FAM03-order1-P1,2026-07-01,2026-10-29,2026-07-01,2026-09-30,5700,USD,invoice,recurring,paid,2026-10-29,Pia Lidrum
+B-FAM03-order1-P1-007,Grumford,FAM03-order1-P1,2026-10-01,2027-01-29,2026-10-01,2026-12-31,5700,USD,invoice,recurring,open,,Pia Lidrum
+BV-FAM03-order1-P1-001,Grumford,FAM03-order1-P1,2025-05-01,2025-08-29,2025-04-01,2025-04-30,1367,USD,invoice,usage,paid,2025-08-29,Pia Lidrum
+BV-FAM03-order1-P1-002,Grumford,FAM03-order1-P1,2025-06-01,2025-09-29,2025-05-01,2025-05-31,515,USD,invoice,usage,paid,2025-09-29,Pia Lidrum
+BV-FAM03-order1-P1-003,Grumford,FAM03-order1-P1,2025-07-01,2025-10-29,2025-06-01,2025-06-30,1160,USD,invoice,usage,paid,2025-10-29,Pia Lidrum
+BV-FAM03-order1-P1-004,Grumford,FAM03-order1-P1,2025-08-01,2025-11-29,2025-07-01,2025-07-31,680,USD,invoice,usage,paid,2025-11-29,Pia Lidrum
+BV-FAM03-order1-P1-005,Grumford,FAM03-order1-P1,2025-09-01,2025-12-30,2025-08-01,2025-08-31,1017,USD,invoice,usage,paid,2025-12-30,Pia Lidrum
+BV-FAM03-order1-P1-006,Grumford,FAM03-order1-P1,2025-10-01,2026-01-29,2025-09-01,2025-09-30,548,USD,invoice,usage,paid,2026-01-29,Pia Lidrum
+BV-FAM03-order1-P1-007,Grumford,FAM03-order1-P1,2025-11-01,2026-03-01,2025-10-01,2025-10-31,469,USD,invoice,usage,paid,2026-03-01,Pia Lidrum
+BV-FAM03-order1-P1-008,Grumford,FAM03-order1-P1,2025-12-01,2026-03-31,2025-11-01,2025-11-30,607,USD,invoice,usage,paid,2026-03-31,Pia Lidrum
+BV-FAM03-order1-P1-009,Grumford,FAM03-order1-P1,2026-01-01,2026-05-01,2025-12-01,2025-12-31,837,USD,invoice,usage,paid,2026-05-01,Pia Lidrum
+BV-FAM03-order1-P1-010,Grumford,FAM03-order1-P1,2026-02-01,2026-06-01,2026-01-01,2026-01-31,1195,USD,invoice,usage,paid,2026-06-01,Pia Lidrum
+BV-FAM03-order1-P1-011,Grumford,FAM03-order1-P1,2026-03-01,2026-06-29,2026-02-01,2026-02-28,777,USD,invoice,usage,paid,2026-06-29,Pia Lidrum
+BV-FAM03-order1-P1-012,Grumford,FAM03-order1-P1,2026-04-01,2026-07-30,2026-03-01,2026-03-31,875,USD,invoice,usage,paid,2026-07-30,Pia Lidrum
+BV-FAM03-order1-P1-013,Grumford,FAM03-order1-P1,2026-05-01,2026-08-29,2026-04-01,2026-04-30,594,USD,invoice,usage,paid,2026-08-29,Pia Lidrum
+BV-FAM03-order1-P1-014,Grumford,FAM03-order1-P1,2026-06-01,2026-09-29,2026-05-01,2026-05-31,1313,USD,invoice,usage,paid,2026-09-29,Pia Lidrum
+BV-FAM03-order1-P1-015,Grumford,FAM03-order1-P1,2026-07-01,2026-10-29,2026-06-01,2026-06-30,1215,USD,invoice,usage,paid,2026-10-29,Pia Lidrum
+BV-FAM03-order1-P1-016,Grumford,FAM03-order1-P1,2026-08-01,2026-11-29,2026-07-01,2026-07-31,676,USD,invoice,usage,paid,2026-11-29,Pia Lidrum
+BV-FAM03-order1-P1-017,Grumford,FAM03-order1-P1,2026-09-01,2026-12-30,2026-08-01,2026-08-31,1164,USD,invoice,usage,open,,Pia Lidrum
+BV-FAM03-order1-P1-018,Grumford,FAM03-order1-P1,2026-10-01,2027-01-29,2026-09-01,2026-09-30,906,USD,invoice,usage,open,,Pia Lidrum
+BV-FAM03-order1-P1-019,Grumford,FAM03-order1-P1,2026-11-01,2027-03-01,2026-10-01,2026-10-31,944,USD,invoice,usage,open,,Pia Lidrum
+B-FAM04-order1-P1-001,Zygate BV,FAM04-order1-P1,2025-02-01,2025-05-02,2025-02-01,2025-04-30,3600,USD,invoice,recurring,paid,2025-05-02,Pia Lidrum
+B-FAM04-order1-P1-002,Zygate BV,FAM04-order1-P1,2025-05-01,2025-07-30,2025-05-01,2025-07-31,3600,USD,invoice,recurring,paid,2025-07-30,Pia Lidrum
+B-FAM04-order1-P1-003,Zygate BV,FAM04-order1-P1,2025-08-01,2025-10-30,2025-08-01,2025-10-31,3600,USD,invoice,recurring,paid,2025-10-30,Pia Lidrum
+B-FAM04-order1-P1-004,Zygate BV,FAM04-order1-P1,2025-11-01,2026-01-30,2025-11-01,2026-01-31,3600,USD,invoice,recurring,paid,2026-01-30,Pia Lidrum
+B-FAM04-order1-P1-005,Zygate BV,FAM04-order1-P1,2026-02-01,2026-05-02,2026-02-01,2026-04-30,3600,USD,invoice,recurring,paid,2026-05-02,Pia Lidrum
+B-FAM04-order1-P1-006,Zygate BV,FAM04-order1-P1,2026-05-01,2026-07-30,2026-05-01,2026-07-31,3600,USD,invoice,recurring,paid,2026-07-30,Pia Lidrum
+B-FAM04-order1-P1-007,Zygate BV,FAM04-order1-P1,2026-08-01,2026-10-30,2026-08-01,2026-10-31,3600,USD,invoice,recurring,paid,2026-10-30,Pia Lidrum
+B-FAM04-order1-P1-008,Zygate BV,FAM04-order1-P1,2026-11-01,2027-01-30,2026-11-01,2027-01-31,3600,USD,invoice,recurring,open,,Pia Lidrum
+B-FAM04-order1-P2-001,Zygate BV,FAM04-order1-P2,2025-02-01,2025-05-02,2025-02-01,2025-04-30,900,USD,invoice,recurring,paid,2025-05-02,Pia Lidrum
+B-FAM04-order1-P2-002,Zygate BV,FAM04-order1-P2,2025-05-01,2025-07-30,2025-05-01,2025-07-31,900,USD,invoice,recurring,paid,2025-07-30,Pia Lidrum
+B-FAM04-order2-P1-001,Zygate BV,FAM04-order2-P1,2025-08-01,2025-10-30,2025-08-01,2025-10-31,2400,USD,invoice,recurring,paid,2025-10-30,Pia Lidrum
+B-FAM04-order2-P1-002,Zygate BV,FAM04-order2-P1,2025-11-01,2026-01-30,2025-11-01,2026-01-31,2400,USD,invoice,recurring,paid,2026-01-30,Pia Lidrum
+B-FAM04-order2-P1-003,Zygate BV,FAM04-order2-P1,2026-02-01,2026-05-02,2026-02-01,2026-04-30,2400,USD,invoice,recurring,paid,2026-05-02,Pia Lidrum
+B-FAM04-order2-P1-004,Zygate BV,FAM04-order2-P1,2026-05-01,2026-07-30,2026-05-01,2026-07-31,2400,USD,invoice,recurring,paid,2026-07-30,Pia Lidrum
+B-FAM04-order2-P1-005,Zygate BV,FAM04-order2-P1,2026-08-01,2026-10-30,2026-08-01,2026-10-31,2400,USD,invoice,recurring,paid,2026-10-30,Pia Lidrum
+B-FAM04-order2-P1-006,Zygate BV,FAM04-order2-P1,2026-11-01,2027-01-30,2026-11-01,2027-01-31,2400,USD,invoice,recurring,open,,Pia Lidrum
+B-FAM05-order1-P1-001,Quyskmere GmbH,FAM05-order1-P1,2025-01-01,2025-02-15,2025-01-01,2025-12-31,72000,USD,invoice,recurring,paid,2025-02-15,Pia Lidrum
+B-FAM05-order1-P1-002,Quyskmere GmbH,FAM05-order1-P1,2026-01-01,2026-02-15,2026-01-01,2026-12-31,72000,USD,invoice,recurring,paid,2026-02-15,Pia Lidrum

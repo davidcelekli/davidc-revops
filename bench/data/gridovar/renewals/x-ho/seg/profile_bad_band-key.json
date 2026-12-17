@@ -1,0 +1,39 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "amber": 60,
+    "green": 80
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "plant_visits": {
+     "weight": 30
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "plant_visits": {
+   "direction": "higher",
+   "label": "plant visits",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

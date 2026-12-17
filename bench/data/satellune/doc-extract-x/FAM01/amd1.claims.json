@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 2% of the fees in effect during the immediately preceding term.",
+      "value": 2
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Bistack BV",
+      "value": "Bistack BV"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 October 2024",
+      "value": "2024-10-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 2% of the fees in effect during the immediately preceding term.",
+      "value": 3
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Bistack BV",
+      "value": "Bistack BV Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 9% of the fees in effect during the immediately preceding term.",
+      "value": 2
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-8",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

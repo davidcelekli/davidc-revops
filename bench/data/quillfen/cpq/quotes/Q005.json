@@ -1,0 +1,53 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Lark Stovfuv",
+    "billing_email": "ap@trouxpoint.example",
+    "company_number": "CN-31846",
+    "name": "Trouxpoint",
+    "phone": "555-0125",
+    "po_number": "PO-1400",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-280348"
+  },
+  "lines": [
+    {
+      "quantity": "14",
+      "sku": "QLL-CALIB-INSTR-YEAR"
+    }
+  ],
+  "name": "Order form: Trouxpoint",
+  "signatories": [
+    {
+      "email": "lark.stovfuv@trouxpoint.example",
+      "name": "Lark Stovfuv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.diaxpria@quillfen.example",
+      "name": "Dov Diaxpria",
+      "role": "provider",
+      "title": "Managing Partner"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Trouxpoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUIL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Quillfen Ltd",
+    "seller_name": "Quillfen",
+    "use_case": "Compliance for Trouxpoint"
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "kitchen_screen",
+  "delivery_orders"
+ ],
+ "motion": "hybrid",
+ "pricing": "per head",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "card_payments": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 15
+  },
+  "refund_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

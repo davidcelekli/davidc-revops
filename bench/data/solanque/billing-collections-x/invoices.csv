@@ -1,0 +1,33 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Trousstiam BV,FAM01-order-P1,2024-03-01,2024-04-15,2024-03-01,2024-08-31,7560,EUR,invoice,recurring,paid,2024-04-15,Fenn Drymmyth
+B-FAM01-order-P2-001,Trousstiam BV,FAM01-order-P2,2024-09-01,2024-10-16,2024-09-01,2025-02-28,7560,EUR,invoice,recurring,paid,2024-10-16,Fenn Drymmyth
+B-FAM01-order-P2-002,Trousstiam BV,FAM01-order-P2,2025-03-01,2025-04-15,2025-03-01,2025-08-31,7560,EUR,invoice,recurring,paid,2025-04-15,Fenn Drymmyth
+B-FAM01-order-P3-001,Trousstiam BV,FAM01-order-P3,2025-09-01,2025-10-16,2025-09-01,2026-02-28,11340,EUR,invoice,recurring,paid,2025-10-16,Fenn Drymmyth
+B-FAM01-order-P3-002,Trousstiam BV,FAM01-order-P3,2026-03-01,2026-04-15,2026-03-01,2026-08-31,11340,EUR,invoice,recurring,paid,2026-04-15,Fenn Drymmyth
+B-FAM01-order-P4-001,Trousstiam BV,FAM01-order-P4,2026-09-01,2026-10-16,2026-09-01,2027-02-28,17640,EUR,invoice,recurring,paid,2026-10-16,Fenn Drymmyth
+B-FAM02-order1-P1-001,Gargrove plc,FAM02-order1-P1,2024-09-01,2024-10-01,2024-09-01,2024-11-30,24000,EUR,invoice,recurring,paid,2024-10-01,Fenn Drymmyth
+B-FAM02-order1-P1-002,Gargrove plc,FAM02-order1-P1,2024-12-01,2024-12-31,2024-12-01,2025-02-28,24000,EUR,invoice,recurring,paid,2024-12-31,Fenn Drymmyth
+B-FAM02-order1-P1-003,Gargrove plc,FAM02-order1-P1,2025-03-01,2025-03-31,2025-03-01,2025-05-31,24000,EUR,invoice,recurring,paid,2025-03-31,Fenn Drymmyth
+B-FAM02-order1-P1-004,Gargrove plc,FAM02-order1-P1,2025-06-01,2025-07-01,2025-06-01,2025-08-31,24000,EUR,invoice,recurring,paid,2025-07-01,Fenn Drymmyth
+B-FAM02-order1-P1-005,Gargrove plc,FAM02-order1-P1,2025-09-01,2025-10-01,2025-09-01,2025-11-30,24000,EUR,invoice,recurring,paid,2025-10-01,Fenn Drymmyth
+B-FAM02-order2-P1-001,Gargrove plc,FAM02-order2-P1,2025-06-01,2025-07-16,2025-06-01,2025-11-30,86400,EUR,invoice,recurring,paid,2025-07-16,Fenn Drymmyth
+B-FAM02-order2-P2-001,Gargrove plc,FAM02-order2-P2,2025-12-01,2026-01-15,2025-12-01,2026-05-31,122400,EUR,invoice,recurring,paid,2026-01-15,Fenn Drymmyth
+B-FAM02-order2-P3-001,Gargrove plc,FAM02-order2-P3,2026-06-01,2026-07-16,2026-06-01,2027-05-31,244800,EUR,invoice,recurring,paid,2026-07-16,Fenn Drymmyth
+B-FAM03-order-P1-001,Shugate,FAM03-order-P1,2024-11-01,2024-12-16,2024-11-01,2025-01-31,2520,EUR,invoice,recurring,paid,2024-12-16,Fenn Drymmyth
+B-FAM03-order-P1-002,Shugate,FAM03-order-P1,2025-02-01,2025-03-18,2025-02-01,2025-04-30,2520,EUR,invoice,recurring,paid,2025-03-18,Fenn Drymmyth
+B-FAM03-order-P1-003,Shugate,FAM03-order-P1,2025-05-01,2025-06-15,2025-05-01,2025-07-31,2520,EUR,invoice,recurring,paid,2025-06-15,Fenn Drymmyth
+B-FAM03-order-P1-004,Shugate,FAM03-order-P1,2025-08-01,2025-09-15,2025-08-01,2025-10-31,2520,EUR,invoice,recurring,paid,2025-09-15,Fenn Drymmyth
+B-FAM03-order-P2-001,Grynmark,FAM03-order-P2,2025-11-01,2025-12-16,2025-11-01,2026-01-31,3780,EUR,invoice,recurring,paid,2025-12-16,Fenn Drymmyth
+B-FAM03-order-P2-002,Grynmark,FAM03-order-P2,2026-02-01,2026-03-18,2026-02-01,2026-04-30,3780,EUR,invoice,recurring,paid,2026-03-18,Fenn Drymmyth
+B-FAM03-order-P2-003,Grynmark,FAM03-order-P2,2026-05-01,2026-06-15,2026-05-01,2026-07-31,3780,EUR,invoice,recurring,paid,2026-06-15,Fenn Drymmyth
+B-FAM03-order-P2-004,Grynmark,FAM03-order-P2,2026-08-01,2026-09-15,2026-08-01,2026-10-31,3780,EUR,invoice,recurring,paid,2026-09-15,Fenn Drymmyth
+B-FAM03-order-P3-001,Grynmark,FAM03-order-P3,2026-11-01,2026-12-16,2026-11-01,2027-01-31,3780,EUR,invoice,recurring,open,,Fenn Drymmyth
+B-FAM04-order-P1-001,Jeicraft Inc,FAM04-order-P1,2024-02-01,2024-05-01,2024-02-01,2024-07-31,84000,EUR,invoice,recurring,paid,2024-05-01,Fenn Drymmyth
+B-FAM04-order-P1-002,Jeicraft Inc,FAM04-order-P1,2024-08-01,2024-10-30,2024-08-01,2025-01-31,84000,EUR,invoice,recurring,paid,2024-10-30,Fenn Drymmyth
+B-FAM04-order-P2-001,Jeicraft Inc,FAM04-order-P2,2025-02-01,2025-05-02,2025-02-01,2025-07-31,84000,EUR,invoice,recurring,paid,2025-05-02,Fenn Drymmyth
+B-FAM04-order-P2-002,Jeicraft Inc,FAM04-order-P2,2025-08-01,2025-10-30,2025-08-01,2026-01-31,84000,EUR,invoice,recurring,paid,2025-10-30,Fenn Drymmyth
+B-FAM04-order-P2-003,Jeicraft Inc,FAM04-order-P2,2026-02-01,2026-05-02,2026-02-01,2026-07-31,84000,EUR,invoice,recurring,paid,2026-05-02,Fenn Drymmyth
+B-FAM04-order-P2-004,Jeicraft Inc,FAM04-order-P2,2026-08-01,2026-10-30,2026-08-01,2027-01-31,84000,EUR,invoice,recurring,paid,2026-10-30,Fenn Drymmyth
+B-FAM05-order1-P1-001,Stiamere,FAM05-order1-P1,2025-04-01,2025-05-01,2025-04-01,2026-03-31,135360,EUR,invoice,recurring,paid,2025-05-01,Fenn Drymmyth
+B-FAM05-order1-P2-001,Stiamere,FAM05-order1-P2,2026-04-01,2026-05-01,2026-04-01,2027-03-31,135360,EUR,invoice,recurring,paid,2026-05-01,Fenn Drymmyth
+B-FAM05-order2-P1-001,Stiamere,FAM05-order2-P1,2025-12-01,2026-03-01,2025-12-01,2027-11-30,171360,EUR,invoice,recurring,paid,2026-03-01,Fenn Drymmyth

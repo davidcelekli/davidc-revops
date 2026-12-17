@@ -1,0 +1,59 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "85 Example Road",
+    "billing_contact": "Bea Zaergriath",
+    "billing_email": "ap@parkport.example",
+    "company_number": "CN-78304",
+    "name": "Parkport Ltd",
+    "phone": "555-0153",
+    "po_number": "PO-4351",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-606854"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "54",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Parkport Ltd",
+  "signatories": [
+    {
+      "email": "bea.zaergriath@parkport.example",
+      "name": "Bea Zaergriath",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.nygrael@otavelle.example",
+      "name": "Cass Nygrael",
+      "role": "provider",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Parkport Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Compliance for Parkport Ltd"
+  }
+}

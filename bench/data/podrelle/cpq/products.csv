@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+PDR-BOOKI-COMMI-100,Booking commission (per 100 booked),commission,"Booking commission (per 100 booked) (commission, per booking)",2,booking,usage,true,USD
+PDR-BRAND-SAFET-SESSI,Brand safety session,services,"Brand safety session (services, per day)",580,day,one_time,true,USD
+PDR-CAMPA-DESK,Campaign desk,support,"Campaign desk (support, per year)",2000,year,recurring,true,USD
+PDR-CAMPA-LAUNC,Campaign launch,services,"Campaign launch (services, per project)",1400,project,one_time,true,USD
+PDR-HOST-READ-SURCH,Host-read surcharge (per 100 booked),commission,"Host-read surcharge (per 100 booked) (commission, per booking)",0.5,booking,usage,true,USD
+PDR-MANAG-SHOW,Managed show,seats,"Managed show (seats, per show)",65,show,recurring,true,USD
+PDR-PLANN-SUBSC,Planner subscription,platform,"Planner subscription (platform, per year)",5800,year,recurring,true,USD
+PDR-RETIR-BANNE-SLOT,Retired banner slot,addons,"Retired banner slot (addons, per year)",700,year,recurring,false,USD
+PDR-TRANS-ALERT,Transcript alerts,modules,"Transcript alerts (modules, per year)",1200,year,recurring,true,USD
+PLANNER,Planner,platform,"Planner (platform, per year)",5800,year,recurring,true,USD

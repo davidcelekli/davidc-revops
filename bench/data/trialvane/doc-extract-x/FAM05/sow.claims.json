@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 02/19/2025",
+      "value": "2025-02-19"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "End Date: 11/30/2025",
+      "value": "2025-11-30"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Kovwell BV",
+      "value": "Kovwell BV"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Fees: $560,000.00",
+      "value": "560000.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: 03/01/2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 02/19/2025",
+      "value": "2025-03-19"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Payment Terms: Net 97",
+      "value": "Net 90"
+    }
+  ]
+}

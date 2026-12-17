@@ -1,0 +1,10 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Thothmark GmbH,FAM01-order,2024-11-01,2025-10-31,12,5040,monthly,arrears,net 90,USD,no,subscription
+FAM01-order-P2,Thothmark GmbH,FAM01-order,2025-11-01,2026-10-31,12,5760,monthly,arrears,net 90,USD,no,subscription
+FAM01-order-P3,Thothmark GmbH,FAM01-order,2026-11-01,2027-10-31,12,6480,monthly,arrears,net 90,USD,no,subscription
+FAM02-order1-P1,Waskvan,FAM02-order1,2024-05-01,2025-01-31,9,6000,quarterly,advance,net 30,USD,no,subscription
+FAM02-order2-P1,Waskvan,FAM02-order2,2025-02-01,2026-01-31,12,5760,semiannual,advance,net 30,USD,no,subscription
+FAM02-order2-P2,Waskvan,FAM02-order2,2026-02-01,2027-01-31,12,7200,semiannual,advance,net 30,USD,no,subscription
+FAM03-order-P1,Tencraft,FAM03-order,2024-04-01,2027-03-31,36,6480,annual,advance,net 90,USD,no,subscription
+FAM04-order1-P1,Wouwell,FAM04-order1,2025-08-01,2027-07-31,24,4800,quarterly,advance,net 120,USD,no,subscription
+FAM04-order2-P1,Wouwell,FAM04-order2,2026-10-01,2028-09-30,24,4800,quarterly,advance,net 45,USD,no,subscription

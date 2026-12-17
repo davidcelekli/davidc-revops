@@ -1,0 +1,55 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Joss Cevsou",
+    "billing_email": "ap@kouvdrun.example",
+    "company_number": "CN-88568",
+    "name": "Kouvdrun",
+    "phone": "555-0146",
+    "po_number": "PO-7190",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-110070"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "20",
+      "sku": "QLL-CALIB-INSTR-YEAR"
+    }
+  ],
+  "name": "Order form: Kouvdrun",
+  "signatories": [
+    {
+      "email": "joss.cevsou@kouvdrun.example",
+      "name": "Joss Cevsou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.diaxpria@quillfen.example",
+      "name": "Dov Diaxpria",
+      "role": "provider",
+      "title": "Managing Partner"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Kouvdrun only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUIL-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Quillfen Ltd",
+    "seller_name": "Quillfen",
+    "use_case": "Reporting for Kouvdrun"
+  }
+}

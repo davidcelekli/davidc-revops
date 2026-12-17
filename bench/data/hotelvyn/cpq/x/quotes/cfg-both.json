@@ -1,0 +1,62 @@
+{
+ "name": "Order form: Gunmere GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Gunmere GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40654",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Hana Quaesaes",
+  "billing_email": "ap@gunmere.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Hotelvyn",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-HOTE-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Gunmere GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Hotelvyn",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Quaesaes",
+   "email": "hana.quaesaes@gunmere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Soren Cymkys",
+   "email": "soren.cymkys@hotelvyn.example",
+   "title": "Hotel Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "HTL-INN-EDITI"
+  },
+  {
+   "quantity": "1",
+   "sku": "HTL-HOUSE-EDITI"
+  },
+  {
+   "quantity": "40",
+   "sku": "HTL-ROOM-LICEN"
+  }
+ ]
+}

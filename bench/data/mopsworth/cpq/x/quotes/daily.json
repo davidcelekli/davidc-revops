@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Zuline Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 18,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Zuline Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40691",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Bryn Zoundges",
+  "billing_email": "ap@zuline.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Mopsworth",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MOPS-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zuline Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mopsworth",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bryn Zoundges",
+   "email": "bryn.zoundges@zuline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Lushe",
+   "email": "noor.lushe@mopsworth.example",
+   "title": "Franchise Sales Consultant"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MPS-TERRI-LICEN"
+    },
+    {
+     "quantity": "20",
+     "sku": "MPS-VAN-BRAND"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-06-02",
+     "sku": "MPS-VAN-BRAND"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MPS-TERRI-LICEN"
+    },
+    {
+     "quantity": "45",
+     "sku": "MPS-VAN-BRAND"
+    }
+   ]
+  }
+ ]
+}

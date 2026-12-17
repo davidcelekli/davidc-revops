@@ -1,0 +1,49 @@
+{
+ "changes": [
+  {
+   "action": "set_years",
+   "count": 3
+  },
+  {
+   "action": "add_lines",
+   "lines": [
+    {
+     "sku": "SSO-AUDIT",
+     "quantity": "2"
+    }
+   ]
+  },
+  {
+   "action": "set_discount",
+   "year": "Year 2",
+   "sku": "BTN-YEARL-CASTI-AGREE",
+   "discount_percent": "12"
+  },
+  {
+   "action": "set_line_total",
+   "year": "Year 1",
+   "sku": "BTN-STAND-SLAB",
+   "total": "61110"
+  },
+  {
+   "action": "remove_line",
+   "year": "Year 3",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "action": "set_billing",
+   "billing": {
+    "frequency": "semiannual",
+    "timing": "arrears",
+    "net_days": 14
+   }
+  },
+  {
+   "action": "set_values",
+   "values": {
+    "payment_terms": null,
+    "billing_frequency": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-call-on-stale-data"
+   ]
+  },
+  "CWH-Q02": {
+   "answer": "Nobody does. Finance finds one when the customer complains about the invoice.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "booked-deal-differs-from-contract"
+   ]
+  },
+  "CWH-Q04": {
+   "answer": "Support reads the contract and types it into the admin screen, in a day or a week.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "manual-provisioning-after-close"
+   ]
+  },
+  "DMO-Q08": {
+   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undocumented-crm-fields"
+   ]
+  },
+  "ENB-Q02": {
+   "answer": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-playbooks-and-battlecards"
+   ]
+  },
+  "HND-Q09": {
+   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q04": {
+   "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "redlines-on-every-deal"
+   ]
+  },
+  "REN-Q01": {
+   "answer": "About two weeks before, when the invoice is due. The same for every account.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewals-worked-late"
+   ]
+  },
+  "REN-Q10": {
+   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q11": {
+   "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RPT-Q03": {
+   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SAL-Q03": {
+   "answer": "On the first call, usually before anyone asks. It gets the next meeting.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "early-discounting"
+   ]
+  },
+  "SUP-Q02": {
+   "answer": "Everyone waits in one queue; the biggest customers wait as long as the free ones.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untiered-support-load"
+   ]
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "cpq-quoting": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

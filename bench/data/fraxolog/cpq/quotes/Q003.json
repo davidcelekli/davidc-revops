@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "78 Example Road",
+    "billing_contact": "Moss Kaernquath",
+    "billing_email": "ap@hebou.example",
+    "company_number": "CN-12214",
+    "name": "Hebou",
+    "phone": "555-0192",
+    "po_number": "PO-2601",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-276887"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "50",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Hebou",
+  "signatories": [
+    {
+      "email": "moss.kaernquath@hebou.example",
+      "name": "Moss Kaernquath",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pell.vundshaex@fraxolog.example",
+      "name": "Pell Vundshaex",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Hebou only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Compliance for Hebou"
+  }
+}

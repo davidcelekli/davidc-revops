@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Prygrove Inc",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Prygrove Inc",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40321",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Mael Trianwerk",
+  "billing_email": "ap@prygrove.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Solanque",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SOLA-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Prygrove Inc only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Solanque",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Mael Trianwerk",
+   "email": "mael.trianwerk@prygrove.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Odo Biàxstir",
+   "email": "odo.biaxstir@solanque.example",
+   "title": "Installer Channel Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "SLN-ROOFT-LEASE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "SLN-OUTPU-GUARA"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "128.03",
+   "sku": "SLN-LEASE-PANEL"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SLN-ROOF-SURVE"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "SLN-OWNER-BRIEF"
+  }
+ ]
+}

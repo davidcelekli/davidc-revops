@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shothgate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Griamte",
+      "email": "yara.griamte@shothgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yara Soju",
+      "email": "yara.soju@portalune.example",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "d54b90f1b7269d479181627894907bd966aaa0b03c2c4b0c1c6678ae7ad882a5",
+    "document.html": "c89bea10e2335cbece62b4384c65348e684a654031259ee63be18c29bc4bbd2c",
+    "document.pdf": "1dad8fc08faf2ad922171b1256964b62addae0508c4264810b1c0f4b5077d30c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "fed98a9a5578afc571fe5f1549f877ada981f5f0398f868590aadce0d5e9de7b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

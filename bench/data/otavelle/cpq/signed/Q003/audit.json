@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OTAV-Q003",
+      "quote_sha256": "0edcb3e516bbdc03a6f0c57e26319304b1c5d3bbb8de08010518446e7756a464",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Greer Quessgro",
+          "email": "greer.quessgro@waenfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Bresssturk",
+          "email": "edda.bresssturk@otavelle.example"
+        }
+      ],
+      "document_sha256": "fb13e0984d257b2f1ed454ee283b29842983480c258bd08a434cdf7b59c95858",
+      "manifest_sha256": "bb0592ce36d46cecd1fe0408fb281824af075b419c55f276a03b679c1c83343b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "18d6a850d3a81be07bed1c0349492a436d15a47245516e6e71bfd0375d2dc20b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Greer Quessgro",
+      "email": "greer.quessgro@waenfield.example",
+      "signature_text": "Greer Quessgro",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fb13e0984d257b2f1ed454ee283b29842983480c258bd08a434cdf7b59c95858",
+      "manifest_sha256": "bb0592ce36d46cecd1fe0408fb281824af075b419c55f276a03b679c1c83343b",
+      "prev_hash": "18d6a850d3a81be07bed1c0349492a436d15a47245516e6e71bfd0375d2dc20b",
+      "hash": "27cc09945ac561b87da7c91c48bcc4fa2e4e8358740296c2f0a67f91069a892f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Bresssturk",
+      "email": "edda.bresssturk@otavelle.example",
+      "signature_text": "Edda Bresssturk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fb13e0984d257b2f1ed454ee283b29842983480c258bd08a434cdf7b59c95858",
+      "manifest_sha256": "bb0592ce36d46cecd1fe0408fb281824af075b419c55f276a03b679c1c83343b",
+      "prev_hash": "27cc09945ac561b87da7c91c48bcc4fa2e4e8358740296c2f0a67f91069a892f",
+      "hash": "ab244a84510842cd5bcf62d82f3d75965db490cd7f6769236653747d523967bb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fb13e0984d257b2f1ed454ee283b29842983480c258bd08a434cdf7b59c95858",
+      "manifest_sha256": "bb0592ce36d46cecd1fe0408fb281824af075b419c55f276a03b679c1c83343b",
+      "prev_hash": "ab244a84510842cd5bcf62d82f3d75965db490cd7f6769236653747d523967bb",
+      "hash": "39b8ae793479385de6d0719d719e7b0445c0f1dce6290f6df1b5ad004d7a250b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b90158c774eab5459c65c24c10f788e8ba3df108a3db3baffddb0783c4fb7f1b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fb13e0984d257b2f1ed454ee283b29842983480c258bd08a434cdf7b59c95858",
+      "manifest_sha256": "bb0592ce36d46cecd1fe0408fb281824af075b419c55f276a03b679c1c83343b",
+      "prev_hash": "39b8ae793479385de6d0719d719e7b0445c0f1dce6290f6df1b5ad004d7a250b",
+      "hash": "313d05984bd41a18e9867bab4cf1ac9e7f6a9102239b1844ef26fc9de52fd5ba"
+    }
+  ]
+}

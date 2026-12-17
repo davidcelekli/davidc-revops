@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NOTA-Q001",
+      "quote_sha256": "13c26e9717ec26df406e020ccbb54b1489551a7785cd4abe83721a2e3834910a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Priady",
+          "email": "milo.priady@ruport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Prazand",
+          "email": "nyla.prazand@notarille.example"
+        }
+      ],
+      "document_sha256": "86b6c71b8e31e521eeb35b177a15f7747021436d718b7eecfbee98aa004c6db1",
+      "manifest_sha256": "1dc4a48ae49baa57f2295c7c638c9e9c4f1be0e90d1c978e5928506ede294ca9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3da3000f9a5a11c2c9c3904370f61366b5b4909103dfa86761c85c26a9c8e936"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Priady",
+      "email": "milo.priady@ruport.example",
+      "signature_text": "Milo Priady",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "86b6c71b8e31e521eeb35b177a15f7747021436d718b7eecfbee98aa004c6db1",
+      "manifest_sha256": "1dc4a48ae49baa57f2295c7c638c9e9c4f1be0e90d1c978e5928506ede294ca9",
+      "prev_hash": "3da3000f9a5a11c2c9c3904370f61366b5b4909103dfa86761c85c26a9c8e936",
+      "hash": "50813311aa720482a9856d3a473aa9acce609ced34e8d5734a745f3a3d09081e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Prazand",
+      "email": "nyla.prazand@notarille.example",
+      "signature_text": "Nyla Prazand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "86b6c71b8e31e521eeb35b177a15f7747021436d718b7eecfbee98aa004c6db1",
+      "manifest_sha256": "1dc4a48ae49baa57f2295c7c638c9e9c4f1be0e90d1c978e5928506ede294ca9",
+      "prev_hash": "50813311aa720482a9856d3a473aa9acce609ced34e8d5734a745f3a3d09081e",
+      "hash": "06e8dae718603ee3a643d4574fe40d6cb370dc6a38974f84bb518aa01825e1ff"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "86b6c71b8e31e521eeb35b177a15f7747021436d718b7eecfbee98aa004c6db1",
+      "manifest_sha256": "1dc4a48ae49baa57f2295c7c638c9e9c4f1be0e90d1c978e5928506ede294ca9",
+      "prev_hash": "06e8dae718603ee3a643d4574fe40d6cb370dc6a38974f84bb518aa01825e1ff",
+      "hash": "d2f3c161644ab9a54ac99868d804b3b10b11ef993bf853a25218b78aa3056291"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3ca478bc610be8a3882bcc96443833b4aa20de83e60a3e543cc217a4dc867133",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "86b6c71b8e31e521eeb35b177a15f7747021436d718b7eecfbee98aa004c6db1",
+      "manifest_sha256": "1dc4a48ae49baa57f2295c7c638c9e9c4f1be0e90d1c978e5928506ede294ca9",
+      "prev_hash": "d2f3c161644ab9a54ac99868d804b3b10b11ef993bf853a25218b78aa3056291",
+      "hash": "2db3c2a3813c4b10c7f96ae8e647e7128bfed3c7175125aca3ca98ffcb7a59ff"
+    }
+  ]
+}

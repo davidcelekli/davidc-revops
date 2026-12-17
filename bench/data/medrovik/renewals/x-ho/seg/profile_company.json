@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "signals": {
+  "repair_days_open": {
+   "direction": "lower",
+   "label": "repair days open",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

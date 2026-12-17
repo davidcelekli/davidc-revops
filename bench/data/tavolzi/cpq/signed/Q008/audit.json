@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVO-Q008",
+      "quote_sha256": "329437a95f73b8e9c3e5309e2441efa2ad560a895f967077b9242f20ca811680",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Maegu",
+          "email": "dov.maegu@tounwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Jaerind",
+          "email": "ivo.jaerind@tavolzi.example"
+        }
+      ],
+      "document_sha256": "4eec3f7a165ec3a941a7c303c14ccfd0f42f419c8f99288ce928bba59f20890c",
+      "manifest_sha256": "74904997ac16938daf0dcf56fca7ab55e2aff9b52b20e190a5ae024dcc2f3646",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bb90486a1ee33d0bf38ecb4e337e975a586072ae949ab4310d5a68f82b7a7997"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Maegu",
+      "email": "dov.maegu@tounwell.example",
+      "signature_text": "Dov Maegu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4eec3f7a165ec3a941a7c303c14ccfd0f42f419c8f99288ce928bba59f20890c",
+      "manifest_sha256": "74904997ac16938daf0dcf56fca7ab55e2aff9b52b20e190a5ae024dcc2f3646",
+      "prev_hash": "bb90486a1ee33d0bf38ecb4e337e975a586072ae949ab4310d5a68f82b7a7997",
+      "hash": "5181c990791486e8df4246fada6354ae332347b746b5e72d6d00dc109a6d281a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Jaerind",
+      "email": "ivo.jaerind@tavolzi.example",
+      "signature_text": "Ivo Jaerind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4eec3f7a165ec3a941a7c303c14ccfd0f42f419c8f99288ce928bba59f20890c",
+      "manifest_sha256": "74904997ac16938daf0dcf56fca7ab55e2aff9b52b20e190a5ae024dcc2f3646",
+      "prev_hash": "5181c990791486e8df4246fada6354ae332347b746b5e72d6d00dc109a6d281a",
+      "hash": "bed2b010adcf23b2da0834c9289e6a3f3529390bffc376cc34839bc7e7916378"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4eec3f7a165ec3a941a7c303c14ccfd0f42f419c8f99288ce928bba59f20890c",
+      "manifest_sha256": "74904997ac16938daf0dcf56fca7ab55e2aff9b52b20e190a5ae024dcc2f3646",
+      "prev_hash": "bed2b010adcf23b2da0834c9289e6a3f3529390bffc376cc34839bc7e7916378",
+      "hash": "58bfeb1adc3d9df3c6fe3ed91cb7d66690cafc30d224b3133f4379494080b67f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8ccb8e7202200cc871fe35362568ec6cabe290b60f5cc0d5f639c9ce05e91379",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4eec3f7a165ec3a941a7c303c14ccfd0f42f419c8f99288ce928bba59f20890c",
+      "manifest_sha256": "74904997ac16938daf0dcf56fca7ab55e2aff9b52b20e190a5ae024dcc2f3646",
+      "prev_hash": "58bfeb1adc3d9df3c6fe3ed91cb7d66690cafc30d224b3133f4379494080b67f",
+      "hash": "bda6291bec84579cbfe99a345dbb973354d6dbd9f9accaf57da01b8c32185622"
+    }
+  ]
+}

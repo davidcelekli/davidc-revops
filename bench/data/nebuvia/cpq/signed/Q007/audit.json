@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NEBU-Q007",
+      "quote_sha256": "f2e3291d08697c99b917bd0a1ee9240a23eed9667fe09f0335856a6c2f5a3664",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Soren Cutur",
+          "email": "soren.cutur@kouhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Gourkcou",
+          "email": "rafe.gourkcou@nebuvia.example"
+        }
+      ],
+      "document_sha256": "df74e01a6e1b9556b927a222022c7e0f02151fb54f53c5b2f7ab98c88da02eb4",
+      "manifest_sha256": "9f55ae1b8c8db2eae4b278ab8a516d477fb6e8fe277cfe5e043f1f4e79eecb6a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c80f0526b87e94428ab1beadb4f34c9cbbc2557d27a8d7c2dc08a779cf465913"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Soren Cutur",
+      "email": "soren.cutur@kouhub.example",
+      "signature_text": "Soren Cutur",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "df74e01a6e1b9556b927a222022c7e0f02151fb54f53c5b2f7ab98c88da02eb4",
+      "manifest_sha256": "9f55ae1b8c8db2eae4b278ab8a516d477fb6e8fe277cfe5e043f1f4e79eecb6a",
+      "prev_hash": "c80f0526b87e94428ab1beadb4f34c9cbbc2557d27a8d7c2dc08a779cf465913",
+      "hash": "38b102360b38f32e576707c5b7f4086b0ea31bda9148ebbfc19dc77136c74fb9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Gourkcou",
+      "email": "rafe.gourkcou@nebuvia.example",
+      "signature_text": "Rafe Gourkcou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "df74e01a6e1b9556b927a222022c7e0f02151fb54f53c5b2f7ab98c88da02eb4",
+      "manifest_sha256": "9f55ae1b8c8db2eae4b278ab8a516d477fb6e8fe277cfe5e043f1f4e79eecb6a",
+      "prev_hash": "38b102360b38f32e576707c5b7f4086b0ea31bda9148ebbfc19dc77136c74fb9",
+      "hash": "46c30364a28ef5a1f79127024f4d3c5a0320d4608e3933b84607e3960dbe4dec"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "df74e01a6e1b9556b927a222022c7e0f02151fb54f53c5b2f7ab98c88da02eb4",
+      "manifest_sha256": "9f55ae1b8c8db2eae4b278ab8a516d477fb6e8fe277cfe5e043f1f4e79eecb6a",
+      "prev_hash": "46c30364a28ef5a1f79127024f4d3c5a0320d4608e3933b84607e3960dbe4dec",
+      "hash": "b2dbcc9eacff18bd07b6d0494cacefac211fbd75de8d0196c6a739981ca43ce3"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ee9bcd50c110f57535a7ca43b8f2e132304ba3042d168ffc7eca42c33d5f30ed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "df74e01a6e1b9556b927a222022c7e0f02151fb54f53c5b2f7ab98c88da02eb4",
+      "manifest_sha256": "9f55ae1b8c8db2eae4b278ab8a516d477fb6e8fe277cfe5e043f1f4e79eecb6a",
+      "prev_hash": "b2dbcc9eacff18bd07b6d0494cacefac211fbd75de8d0196c6a739981ca43ce3",
+      "hash": "d0326d71007bc5a116e7a3928e8dec828da1de3c6aa3dc23afa387a60d6f5687"
+    }
+  ]
+}

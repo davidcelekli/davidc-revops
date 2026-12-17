@@ -1,0 +1,27 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": "billing",
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segment": "enterprise",
+ "signals": {
+  "crane_waiting_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 15
+  },
+  "pours_on_schedule": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "seat_utilisation": {
+   "weight": 12
+  }
+ },
+ "success_milestones": [
+  "drawings_signed",
+  "first_pour_passed"
+ ],
+ "weights": "start"
+}

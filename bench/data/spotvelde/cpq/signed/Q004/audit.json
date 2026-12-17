@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SPOT-Q004",
+      "quote_sha256": "2fe82452239a7d79ac9a388fa1b4f7c442f4e987f1c578296bda7e1107cd02d8",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bryn Gornthy",
+          "email": "bryn.gornthy@vostath.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Towiask",
+          "email": "xan.towiask@spotvelde.example"
+        }
+      ],
+      "document_sha256": "cee34660fc29319c18f54d642ed407d00ef9fc1aa968e58a69a444913ad30d99",
+      "manifest_sha256": "29c9a5b5ab5e1c0e92d271020c169e7a97f1d7506e4459bbc4d8a367d836b0ec",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5af483eac137d99b0f39baff2187c170e8c12524977c18ab1ab7cd8a4094dca4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bryn Gornthy",
+      "email": "bryn.gornthy@vostath.example",
+      "signature_text": "Bryn Gornthy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cee34660fc29319c18f54d642ed407d00ef9fc1aa968e58a69a444913ad30d99",
+      "manifest_sha256": "29c9a5b5ab5e1c0e92d271020c169e7a97f1d7506e4459bbc4d8a367d836b0ec",
+      "prev_hash": "5af483eac137d99b0f39baff2187c170e8c12524977c18ab1ab7cd8a4094dca4",
+      "hash": "3f2b57847ac5a9615085bb7880b8b65de1402cc84326d4d972f2256ce1d1b589"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Towiask",
+      "email": "xan.towiask@spotvelde.example",
+      "signature_text": "Xan Towiask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cee34660fc29319c18f54d642ed407d00ef9fc1aa968e58a69a444913ad30d99",
+      "manifest_sha256": "29c9a5b5ab5e1c0e92d271020c169e7a97f1d7506e4459bbc4d8a367d836b0ec",
+      "prev_hash": "3f2b57847ac5a9615085bb7880b8b65de1402cc84326d4d972f2256ce1d1b589",
+      "hash": "cb9733f1b23c954b825d448f432bb91a58d7b0b43aaf480dd41a6d993d0301e5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cee34660fc29319c18f54d642ed407d00ef9fc1aa968e58a69a444913ad30d99",
+      "manifest_sha256": "29c9a5b5ab5e1c0e92d271020c169e7a97f1d7506e4459bbc4d8a367d836b0ec",
+      "prev_hash": "cb9733f1b23c954b825d448f432bb91a58d7b0b43aaf480dd41a6d993d0301e5",
+      "hash": "6b0f4bd10d7e2205b38234af6b3597c201ef3adb03822faa816b8191c1583d6e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "89ee4832cccbe41fc24304b24a3ef90830ff44db178f153aa1f949ee63766080",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cee34660fc29319c18f54d642ed407d00ef9fc1aa968e58a69a444913ad30d99",
+      "manifest_sha256": "29c9a5b5ab5e1c0e92d271020c169e7a97f1d7506e4459bbc4d8a367d836b0ec",
+      "prev_hash": "6b0f4bd10d7e2205b38234af6b3597c201ef3adb03822faa816b8191c1583d6e",
+      "hash": "4fa8403658faa62de1de71e38be21c5fdfa8e0b13401ad61a1ea8efe52161fd8"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRAN-Q009",
+      "quote_sha256": "9d8cf204d49ee3337d6379f60bb7b019b9c0de4ce9a75ea6d59ab6bc5e81c445",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Rouki",
+          "email": "bea.rouki@tehub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Soren Tytyx",
+          "email": "soren.tytyx@grantolio.example"
+        }
+      ],
+      "document_sha256": "176e0a41b66ffd4039f002dbeeee81a160d36c6973d1f286eb19d004d4897ea3",
+      "manifest_sha256": "801d3ff5c08e4f2208bb62dc8bd3dc467471742a787538bddf36d2474dcfbf5c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e7421cd967d41b36686ca9fba6d5ef4ae15a36f72bfc595f70db3268ea3955f9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Rouki",
+      "email": "bea.rouki@tehub.example",
+      "signature_text": "Bea Rouki",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "176e0a41b66ffd4039f002dbeeee81a160d36c6973d1f286eb19d004d4897ea3",
+      "manifest_sha256": "801d3ff5c08e4f2208bb62dc8bd3dc467471742a787538bddf36d2474dcfbf5c",
+      "prev_hash": "e7421cd967d41b36686ca9fba6d5ef4ae15a36f72bfc595f70db3268ea3955f9",
+      "hash": "0bdb7489105046b81f4a63ec0def554e6136eb2831deb7164dc30c70df1821d3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Soren Tytyx",
+      "email": "soren.tytyx@grantolio.example",
+      "signature_text": "Soren Tytyx",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "176e0a41b66ffd4039f002dbeeee81a160d36c6973d1f286eb19d004d4897ea3",
+      "manifest_sha256": "801d3ff5c08e4f2208bb62dc8bd3dc467471742a787538bddf36d2474dcfbf5c",
+      "prev_hash": "0bdb7489105046b81f4a63ec0def554e6136eb2831deb7164dc30c70df1821d3",
+      "hash": "07ca21e34f6c2701ac83dc073684c68021671684f0d7473363f2b2109583ccee"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "176e0a41b66ffd4039f002dbeeee81a160d36c6973d1f286eb19d004d4897ea3",
+      "manifest_sha256": "801d3ff5c08e4f2208bb62dc8bd3dc467471742a787538bddf36d2474dcfbf5c",
+      "prev_hash": "07ca21e34f6c2701ac83dc073684c68021671684f0d7473363f2b2109583ccee",
+      "hash": "eb85bbb3ed7061ff5f6f28d1c3b18d0f598b1edeece1702c5237b9df9b6762ad"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a090fdd1599e03aaad0782913f6c9a4708ad341d9ab45993165aee3dd880d0d7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "176e0a41b66ffd4039f002dbeeee81a160d36c6973d1f286eb19d004d4897ea3",
+      "manifest_sha256": "801d3ff5c08e4f2208bb62dc8bd3dc467471742a787538bddf36d2474dcfbf5c",
+      "prev_hash": "eb85bbb3ed7061ff5f6f28d1c3b18d0f598b1edeece1702c5237b9df9b6762ad",
+      "hash": "091f0c2d41f7678638f20de9fdf3dcb239578a775c7b8aeaf83906d98f8fc02b"
+    }
+  ]
+}

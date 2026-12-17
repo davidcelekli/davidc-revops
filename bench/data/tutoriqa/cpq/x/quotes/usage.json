@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Droworks Pvt Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 24,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Droworks Pvt Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40580",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Zuri Zeithviax",
+  "billing_email": "ap@droworks.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Tutoriqa",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-TUTO-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Droworks Pvt Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tutoriqa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zuri Zeithviax",
+   "email": "zuri.zeithviax@droworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Giaskdoss",
+   "email": "fia.giaskdoss@tutoriqa.example",
+   "title": "Campus Partnerships Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TTR-CAMPU-PLAN"
+  },
+  {
+   "quantity": "250000",
+   "overage_unit_price": "170",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "TTR-EXTRA-TUTOR-CREDI"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

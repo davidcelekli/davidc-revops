@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: 29 June 2025",
+      "value": "2025-06-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Seiwell BV",
+      "value": "Seiwell BV"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: 29 June 2025",
+      "value": "2025-07-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Seiwell BV",
+      "value": "Seiwell BV Holdings"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Customer: Seiwell BV",
+      "value": "Seiwell BV"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 36 June 2025",
+      "value": "2025-06-29"
+    }
+  ]
+}

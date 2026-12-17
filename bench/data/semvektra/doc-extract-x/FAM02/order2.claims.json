@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "End Date: October 31, 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Order Date: October 20, 2025",
+      "value": "2025-10-20"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: $61,560.00",
+      "value": "61560.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further thousand events costing $2.10.",
+      "value": "2.10"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Unused credits roll over to the next Contract Year, limited to 10% of the credits bought for the year.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: October 31, 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Order Date: October 20, 2025",
+      "value": "2025-11-20"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "End Date: October 38, 2027",
+      "value": "2027-10-31"
+    }
+  ]
+}

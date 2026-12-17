@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "45 Example Road",
+    "billing_contact": "Ulla Stolour",
+    "billing_email": "ap@cournpath.example",
+    "company_number": "CN-95382",
+    "name": "Cournpath GmbH",
+    "phone": "555-0110",
+    "po_number": "PO-6411",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-696246"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "15",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Cournpath GmbH",
+  "signatories": [
+    {
+      "email": "ulla.stolour@cournpath.example",
+      "name": "Ulla Stolour",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.custund@spotvelde.example",
+      "name": "Amos Custund",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Cournpath GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Automation for Cournpath GmbH"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "monthly_fee",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Managed service retainer: $9,600.00 / month, plus applicable taxes.",
+      "value": "9600.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 3,
+      "quote": "You will have access from January 1, 2024.",
+      "value": "2024-01-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 3,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 90 days before the period expires.",
+      "value": "90 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Priassdroul AG",
+      "value": "Priassdroul AG"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 3,
+      "quote": "The last day covered by what you are paying for is December 31, 2026, which makes 36 months in all.",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 3,
+      "quote": "The last day covered by what you are paying for is December 31, 2026, which makes 36 months in all.",
+      "value": 36
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Managed service retainer: $9,600.00 / month, plus applicable taxes.",
+      "value": "10560.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "You will have access from January 1, 2024.",
+      "value": "2024-02-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Managed service retainer: $16,600.00 / month, plus applicable taxes.",
+      "value": "9600.00"
+    }
+  ]
+}

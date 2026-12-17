@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "hybrid",
+ "product": "application",
+ "signals": {
+  "edits_undone": {
+   "direction": "lower",
+   "label": "edits undone",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

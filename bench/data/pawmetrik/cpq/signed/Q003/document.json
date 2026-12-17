@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Naeltpirk",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dorin Couskquae",
+      "email": "dorin.couskquae@naeltpirk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lark Quetu",
+      "email": "lark.quetu@pawmetrik.example",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4f149d01af597c605616c09efbdfc08e7928eecd57f7cc9049a04d83b56cf810",
+    "document.html": "7d2e36923d498d783ad197ba19bfad181db938ff1632e57bdf09c8fd36b6d645",
+    "document.pdf": "c3e8a7016c5ec080c727e509b43361de91702114570ab9cca7dad52f0db5d90f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "fa2d5f5c06df427cee0894bd712ac31f2d39e8d3dd8f09186fa797a701d6f44c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

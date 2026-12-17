@@ -1,0 +1,94 @@
+{
+ "claims": [
+  {
+   "id": "c0",
+   "metric": "bookings",
+   "period": "2027-Q1",
+   "segment": "",
+   "source": {
+    "agg": "value",
+    "file": "figures.csv",
+    "filter": {
+     "metric": "bookings"
+    },
+    "measure": "value",
+    "period_column": "period"
+   },
+   "text": "Bookings for 2027-Q1 came to 60.",
+   "unit": "count",
+   "value": "60"
+  },
+  {
+   "id": "c1",
+   "metric": "pilot conversion",
+   "period": "2027-Q1",
+   "segment": "",
+   "source": {
+    "agg": "value",
+    "file": "figures.csv",
+    "filter": {
+     "metric": "pilot conversion"
+    },
+    "measure": "value",
+    "period_column": "period"
+   },
+   "text": "Pilot conversion for 2027-Q1 came to 69.",
+   "unit": "count",
+   "value": "69"
+  },
+  {
+   "id": "c2",
+   "metric": "activation rate",
+   "period": "2027-Q1",
+   "segment": "",
+   "source": {
+    "agg": "value",
+    "file": "figures.csv",
+    "filter": {
+     "metric": "activation rate"
+    },
+    "measure": "value",
+    "period_column": "period"
+   },
+   "text": "Activation rate for 2027-Q1 came to 34.",
+   "unit": "count",
+   "value": "34"
+  },
+  {
+   "id": "c3",
+   "metric": "partner coverage",
+   "period": "2027-Q1",
+   "segment": "",
+   "source": {
+    "agg": "value",
+    "file": "figures.csv",
+    "filter": {
+     "metric": "partner coverage"
+    },
+    "measure": "value",
+    "period_column": "period"
+   },
+   "text": "Partner coverage for 2027-Q1 came to 73.",
+   "unit": "count",
+   "value": "73"
+  },
+  {
+   "id": "c4",
+   "metric": "bookings",
+   "period": "2027-Q1",
+   "segment": "",
+   "source": {
+    "agg": "value",
+    "file": "figures.csv",
+    "filter": {
+     "metric": "bookings"
+    },
+    "measure": "value",
+    "period_column": "period"
+   },
+   "text": "Bookings for 2027-Q1 came to 60, as said above.",
+   "unit": "count",
+   "value": "60"
+  }
+ ]
+}

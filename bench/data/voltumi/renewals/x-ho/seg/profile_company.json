@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "manual_override_share": {
+   "direction": "lower",
+   "label": "manual override share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

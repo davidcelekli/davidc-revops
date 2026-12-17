@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Jogrove SA",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Jogrove SA",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40469",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Tove Preiltstond",
+  "billing_email": "ap@jogrove.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Hotelvyn",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-HOTE-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jogrove SA only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Hotelvyn",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tove Preiltstond",
+   "email": "tove.preiltstond@jogrove.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Soren Cymkys",
+   "email": "soren.cymkys@hotelvyn.example",
+   "title": "Hotel Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "HTL-INN-EDITI"
+  },
+  {
+   "quantity": "35",
+   "sku": "HTL-ROOM-LICEN"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "900"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Service credit",
+   "text": "Each month under the agreed service level gives a credit of 5 percent of that month's fees."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shothhub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bea Farntrae",
+      "email": "bea.farntrae@shothhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gale Gouxbound",
+      "email": "gale.gouxbound@tradozzle.example",
+      "title": "Machine Broker"
+    }
+  ],
+  "files": {
+    "document.md": "5a7874446f53a96bdd43bb3802bfaf1426ec7a84297ded9fd4618838c06bf699",
+    "document.html": "a9335703bd8db4c82739a74bacf878dd65555d1d9a5e7b0000571eeb76527a11",
+    "document.pdf": "fe3f7b50cde8e3456b1cd92c374c484b30b5b74e9dc130ab8dbc08687571059c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6b27038239b8d3dafe7aea8c5734453235e607bf2b79566858a61712101a5479",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

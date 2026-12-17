@@ -1,0 +1,359 @@
+{
+  "account": "Nanmere SA",
+  "account_id": "A00004",
+  "arr": [
+    {
+      "arr": 410400000,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 648000000,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 1036800000,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "KR",
+  "currency": "KRW",
+  "docs": [
+    {
+      "annuals": [
+        410400000,
+        648000000,
+        1036800000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-26",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 30,
+      "number": "OF-2024-0412",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 410400000,
+          "end": "2025-10-31",
+          "fee": 410400000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 4320000,
+          "qty": 95,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 648000000,
+          "end": "2026-10-31",
+          "fee": 648000000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 4320000,
+          "qty": 150,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 1036800000,
+          "end": "2027-10-31",
+          "fee": 1036800000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 4320000,
+          "qty": 240,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 2158056000,
+      "recurring": 2095200000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Joss Bosthae",
+        "Ilse Wildou"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 4105000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 20525000,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 2095200000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Kyxford Oy",
+          "what": "party"
+        }
+      ],
+      "date": "2025-10-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Mael Dreibin",
+        "Hale Faemia"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        }
+      ],
+      "start": "2025-11-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 102600000,
+        "date": "2024-11-01",
+        "due": "2024-12-01",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 102600000,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 102600000,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 102600000,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 162000000,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 162000000,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 162000000,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 162000000,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 259200000,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 259200000,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 259200000,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 259200000,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "moved_on": 20393,
+  "n": 4,
+  "new_party": "Kyxford Oy",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 5",
+    "Billing and Payment": "Section 3",
+    "Confidentiality": "Section 6",
+    "Fees": "Section 1",
+    "Law and Jurisdiction": "Section 7",
+    "Maintenance and Support Services": "Section 10",
+    "Publicity": "Section 8",
+    "Severability": "Section 9",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 410400000,
+      "doc": "order",
+      "end": "2025-10-31",
+      "line": "Plant service agreement",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 648000000,
+      "doc": "order",
+      "end": "2026-10-31",
+      "line": "Plant service agreement",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 1036800000,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Plant service agreement",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "novation"
+}

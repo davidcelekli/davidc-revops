@@ -1,0 +1,62 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Cora Daeposk",
+    "billing_email": "ap@recraft.example",
+    "company_number": "CN-27242",
+    "name": "Recraft",
+    "phone": "555-0189",
+    "po_number": "PO-9207",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-432740"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "42",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Recraft",
+  "signatories": [
+    {
+      "email": "cora.daeposk@recraft.example",
+      "name": "Cora Daeposk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.sithy@gridovar.example",
+      "name": "Gil Sithy",
+      "role": "provider",
+      "title": "Project Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Recraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Reporting for Recraft"
+  }
+}

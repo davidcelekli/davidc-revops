@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Teipoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Stythlo",
+      "email": "alder.stythlo@teipoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Jofei",
+      "email": "wilf.jofei@agrisolvy.example",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "95388641c9544ce3cdd83db79140d73a94806d0a24ab8194672143fdec36752e",
+    "document.html": "35f3097e4034394e0e6d9430e2356743b2781bcbcbf645871b0be7218032b689",
+    "document.pdf": "2cc29bcbaa32c7e291e479126266d78e6405a62091b683d9295f671c0069b803"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f50a232dd1dea515c2e5a57a52b9182d4a484cbb1595af80f94ac3337c38629f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

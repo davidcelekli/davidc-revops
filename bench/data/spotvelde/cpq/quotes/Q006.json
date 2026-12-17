@@ -1,0 +1,62 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "78 Example Road",
+    "billing_contact": "Ines Stussrou",
+    "billing_email": "ap@stiathline.example",
+    "company_number": "CN-46304",
+    "name": "Stiathline Pty Ltd",
+    "phone": "555-0127",
+    "po_number": "PO-3903",
+    "registered_address": "60 Example Road",
+    "tax_id": "EX-TAX-851756"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SPT-STAND-SPOT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Stiathline Pty Ltd",
+  "signatories": [
+    {
+      "email": "ines.stussrou@stiathline.example",
+      "name": "Ines Stussrou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lark.giltposs@spotvelde.example",
+      "name": "Lark Giltposs",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Stiathline Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Automation for Stiathline Pty Ltd"
+  }
+}

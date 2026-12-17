@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "1310",
+    "billing": "recurring",
+    "currency": "GBP"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "CRW-PICKE-SHIFT",
+   "currency": "GBP",
+   "set": {
+    "list_price": "380"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price GBP",
+   "set": {
+    "config": {
+     "currency": "GBP",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "380"
+      },
+      {
+       "from": "20",
+       "unit_price": "342"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thithgate Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Pousthia",
+      "email": "ada.pousthia@thithgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Zorkthi",
+      "email": "bram.zorkthi@pawmetrik.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "9bf5edb15668ddc074fbb89cb094e6d29899a5992ba93b947664ba3559cc4fa4",
+    "document.html": "3bd476ce316f65005b7d79309dd1f3613458ac8e95e222ef4c71a5068b514841",
+    "document.pdf": "1373a3aff44d2c1b54312b57c7883dab18c5493f5b3d5de7de16ff5cb15390aa"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c7cd67285e0a068179c04e6bb6d1e9e659592650777256a34e28e3e03b51fc34",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

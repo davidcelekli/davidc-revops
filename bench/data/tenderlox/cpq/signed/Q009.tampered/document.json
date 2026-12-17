@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wouloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Daeboth",
+      "email": "sian.daeboth@wouloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Triavcém",
+      "email": "zuri.triavcem@tenderlox.example",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "83e489e08e92840da03d947fd4f4b97378cbb5dd848f550513f7bc55de35ef87",
+    "document.html": "359d223459d05bbd47e78500c1e67d068c42e878665504ff06fb8dde25b7b302",
+    "document.pdf": "9afd4a0cb9f022c15dd4ebe3b0ca6cef2fc81739522244491b3a7fff9ac50b51"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0484cf98ce6c9a375e619ec431c20476213a73cc8bd557ddb19def3bb3cfae02",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

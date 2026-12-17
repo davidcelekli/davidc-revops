@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Teo Vaerndra",
+    "billing_email": "ap@jibase.example",
+    "company_number": "CN-84999",
+    "name": "Jibase GmbH",
+    "phone": "555-0107",
+    "po_number": "PO-8028",
+    "registered_address": "13 Example Road",
+    "tax_id": "EX-TAX-462315"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MPS-TERRI-LICEN"
+    },
+    {
+      "quantity": "12",
+      "sku": "MPS-VAN-BRAND"
+    }
+  ],
+  "name": "Order form: Jibase GmbH",
+  "signatories": [
+    {
+      "email": "teo.vaerndra@jibase.example",
+      "name": "Teo Vaerndra",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.shaerntheiv@mopsworth.example",
+      "name": "Odo Shaerntheiv",
+      "role": "provider",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jibase GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MOPS-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mopsworth Inc.",
+    "seller_name": "Mopsworth",
+    "use_case": "Analytics for Jibase GmbH"
+  }
+}

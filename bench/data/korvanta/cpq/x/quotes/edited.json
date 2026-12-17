@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Duskloft Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Duskloft Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40728",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Dov Dreibriss",
+  "billing_email": "ap@duskloft.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Duskloft Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dov Dreibriss",
+   "email": "dov.dreibriss@duskloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "KRV-SEED-BAG"
+  },
+  {
+   "quantity": "1",
+   "sku": "KRV-SEASO-SUPPL-AGREE"
+  }
+ ]
+}

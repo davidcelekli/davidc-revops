@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "signals": {
+  "credit_line_used": {
+   "direction": "lower",
+   "label": "credit line used",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

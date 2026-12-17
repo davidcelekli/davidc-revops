@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Tialport GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Tialport GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40321",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Sable Stousspyr",
+  "billing_email": "ap@tialport.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tialport GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sable Stousspyr",
+   "email": "sable.stousspyr@tialport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "VLT-COLD-CHAIN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "VLT-ROUTE-EMERG-LINE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "2301",
+   "sku": "VLT-INSUL-BOX-CONTR"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "VLT-ROUTE-VALID"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "VLT-PACKI-COURS"
+  }
+ ]
+}

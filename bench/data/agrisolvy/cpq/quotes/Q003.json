@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "45 Example Road",
+    "billing_contact": "Ivo Helurk",
+    "billing_email": "ap@wamark.example",
+    "company_number": "CN-98088",
+    "name": "Wamark SA",
+    "phone": "555-0120",
+    "po_number": "PO-2495",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-573134"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "GRS-SCOUT-PLAN"
+    },
+    {
+      "quantity": "12",
+      "sku": "GRS-DRONE-LEASE"
+    }
+  ],
+  "name": "Order form: Wamark SA",
+  "signatories": [
+    {
+      "email": "ivo.helurk@wamark.example",
+      "name": "Ivo Helurk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.courpuv@agrisolvy.example",
+      "name": "Gil Courpuv",
+      "role": "provider",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Wamark SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AGRI-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Agrisolvy Inc.",
+    "seller_name": "Agrisolvy",
+    "use_case": "Compliance for Wamark SA"
+  }
+}

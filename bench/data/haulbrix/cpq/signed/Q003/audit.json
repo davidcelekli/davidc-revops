@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HAUL-Q003",
+      "quote_sha256": "dd149316525476e7db16686820bd7add05f7d96342dde65d3b72e68f43f40994",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yuki Prirkwou",
+          "email": "yuki.prirkwou@priloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Stesskiar",
+          "email": "ivo.stesskiar@haulbrix.example"
+        }
+      ],
+      "document_sha256": "e337c06501e723c505800f244689ed4556d3057b6bed8a76a577cc550ba71942",
+      "manifest_sha256": "1cf9338f0c354b7a9a3b02a83c2af8973d7eae22fa1e00d44d812a75aac6957e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dc4defd3abf9dc8af558af2af6a8bdceb8217731c59f18370fffd46d33d99727"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yuki Prirkwou",
+      "email": "yuki.prirkwou@priloft.example",
+      "signature_text": "Yuki Prirkwou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e337c06501e723c505800f244689ed4556d3057b6bed8a76a577cc550ba71942",
+      "manifest_sha256": "1cf9338f0c354b7a9a3b02a83c2af8973d7eae22fa1e00d44d812a75aac6957e",
+      "prev_hash": "dc4defd3abf9dc8af558af2af6a8bdceb8217731c59f18370fffd46d33d99727",
+      "hash": "257ee805e738bc19f9eaf75e6d43b315d26504586c917b0e70b7f6ebf4d04b72"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Stesskiar",
+      "email": "ivo.stesskiar@haulbrix.example",
+      "signature_text": "Ivo Stesskiar",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e337c06501e723c505800f244689ed4556d3057b6bed8a76a577cc550ba71942",
+      "manifest_sha256": "1cf9338f0c354b7a9a3b02a83c2af8973d7eae22fa1e00d44d812a75aac6957e",
+      "prev_hash": "257ee805e738bc19f9eaf75e6d43b315d26504586c917b0e70b7f6ebf4d04b72",
+      "hash": "b1f290c3837ccc53e79f6c11ed5df4b4e95677656208e61223fc044f0c5d7a52"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e337c06501e723c505800f244689ed4556d3057b6bed8a76a577cc550ba71942",
+      "manifest_sha256": "1cf9338f0c354b7a9a3b02a83c2af8973d7eae22fa1e00d44d812a75aac6957e",
+      "prev_hash": "b1f290c3837ccc53e79f6c11ed5df4b4e95677656208e61223fc044f0c5d7a52",
+      "hash": "b542a2becda5cf062fffc4e87cf214f3006ebb44dee7ff23282094ce6825ee49"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6dabff23c26d567988d020e43f3cf0f92a16564b53519257a15dd76743bbd7a2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e337c06501e723c505800f244689ed4556d3057b6bed8a76a577cc550ba71942",
+      "manifest_sha256": "1cf9338f0c354b7a9a3b02a83c2af8973d7eae22fa1e00d44d812a75aac6957e",
+      "prev_hash": "b542a2becda5cf062fffc4e87cf214f3006ebb44dee7ff23282094ce6825ee49",
+      "hash": "5451b88fef9e84ed2b82eb13855980c9ae63a9e08eede231529cb3458cb3bcb2"
+    }
+  ]
+}

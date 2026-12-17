@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kevale BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Lojo",
+      "email": "noor.lojo@kevale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Joss Tandstaén",
+      "email": "joss.tandstaen@quillfen.example",
+      "title": "Sales and Service Representative"
+    }
+  ],
+  "files": {
+    "document.md": "665df09b7f874b8921baf9bd45d6cb7845ed2ab0422681094413f623f5be1cbb",
+    "document.html": "c8a0dc6831da07f1e89e9a4cf20a60e0bc71f620d935c15783587b19e650f7a6",
+    "document.pdf": "51c3ff67dc97782f30ebf57ad611881c3b20a15207bb449de0f3fa37f450c4ab"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "76f84374e1d3584b7ba3084f10e62842d918cbce745273989a0d50f3c2ed457f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

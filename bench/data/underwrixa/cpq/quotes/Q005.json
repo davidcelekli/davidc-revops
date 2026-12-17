@@ -1,0 +1,57 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Una Deisquiav",
+    "billing_email": "ap@meilposs.example",
+    "company_number": "CN-96154",
+    "name": "Meilposs plc",
+    "phone": "555-0103",
+    "po_number": "PO-6070",
+    "registered_address": "42 Example Road",
+    "tax_id": "EX-TAX-118422"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "39",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Meilposs plc",
+  "signatories": [
+    {
+      "email": "una.deisquiav@meilposs.example",
+      "name": "Una Deisquiav",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.meirdeith@underwrixa.example",
+      "name": "Wyn Meirdeith",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Meilposs plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Compliance for Meilposs plc"
+  }
+}

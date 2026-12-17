@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signed On: 23/03/2025",
+      "value": "2025-03-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 7,
+      "quote": "The fees for each Contract Year shall be invoiced in a single sum upon the commencement of the Contract Year to which they relate.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 6,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": "30 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Tythwell BV",
+      "value": "Tythwell BV"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 6,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 April 2025, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 March 2027.",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 6,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signed On: 23/03/2025",
+      "value": "2025-04-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 7,
+      "quote": "The fees for each Contract Year shall be invoiced in a single sum upon the commencement of the Contract Year to which they relate.",
+      "value": "m in o"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 7,
+      "quote": "The Authority requires the Services for 24 months.",
+      "value": 24
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signed On: 30/03/2025",
+      "value": "2025-03-23"
+    }
+  ]
+}

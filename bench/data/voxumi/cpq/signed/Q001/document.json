@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Findbrark GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Dirthyrn",
+      "email": "fia.dirthyrn@findbrark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Proskvind",
+      "email": "kit.proskvind@voxumi.example",
+      "title": "Co-founder and CEO"
+    }
+  ],
+  "files": {
+    "document.md": "937e04337913e872b2f6ac65d53293d1e194d183a7eaca6d60142e90e9563314",
+    "document.html": "3c5f4edd3c0636c67c713cabef01041dc082fa80ff8bcfee8b1028f94870d2c9",
+    "document.pdf": "389560073043928b7047da73ddde3d0a9564fbe4fad2dbf703931be26c645721"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "87464e5b69a5e0302e19620c3cf4cf068b526b2e24b45aac2467893c78466a95",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

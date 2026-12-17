@@ -1,0 +1,10 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Rasbraesk SA,FAM01-order,2024-11-01,2025-04-30,6,6000,upfront,advance,net 90,USD,no,subscription
+FAM01-order-P2,Rasbraesk SA,FAM01-order,2025-05-01,2026-04-30,12,9600,upfront,advance,net 90,USD,no,subscription
+FAM01-order-P3,Rasbraesk SA,FAM01-order,2026-05-01,2027-04-30,12,12000,upfront,advance,net 90,USD,no,subscription
+FAM02-order1-P1,Ciandline Oy,FAM02-order1,2024-05-01,2025-01-31,9,6480,quarterly,advance,net 90,USD,no,subscription
+FAM02-order2-P1,Ciandline Oy,FAM02-order2,2025-02-01,2027-01-31,24,8640,quarterly,advance,net 30,USD,no,subscription
+FAM03-order1-P1,Myltworks,FAM03-order1,2026-01-01,,,8160,monthly,arrears,net 30,USD,yes,subscription
+FAM04-order1-P1,Styskhub GmbH,FAM04-order1,2025-08-01,2026-01-31,6,5760,semiannual,advance,net 90,USD,no,subscription
+FAM04-order1-P2,Styskhub GmbH,FAM04-order1,2026-02-01,2026-07-31,6,7680,semiannual,advance,net 90,USD,no,subscription
+FAM04-order1-P3,Styskhub GmbH,FAM04-order1,2026-08-01,2027-07-31,12,11520,semiannual,advance,net 90,USD,no,subscription

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: 23 July 2024",
+      "value": "2024-07-23"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 August 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 July 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2024-08-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 August 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 July 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 36
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 60 days before the current term ends.",
+      "value": "60 days"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at €30,720.00.",
+      "value": "30720.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Cover for a contract year does not begin on credit.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: 23 July 2024",
+      "value": "2024-08-23"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "This Order Form takes effect on 1 August 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 July 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2024-09-01"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Date Signed: 30 July 2024",
+      "value": "2024-07-23"
+    }
+  ]
+}

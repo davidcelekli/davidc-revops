@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Quin Heisksaeth",
+    "billing_email": "ap@saemstack.example",
+    "company_number": "CN-33674",
+    "name": "Saemstack LLC",
+    "phone": "555-0159",
+    "po_number": "PO-1788",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-324480"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "21",
+      "sku": "KRV-SEED-BAG"
+    }
+  ],
+  "name": "Order form: Saemstack LLC",
+  "signatories": [
+    {
+      "email": "quin.heisksaeth@saemstack.example",
+      "name": "Quin Heisksaeth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.burnfylt@korvanta.example",
+      "name": "Tove Burnfylt",
+      "role": "provider",
+      "title": "Field Agronomist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Saemstack LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Compliance for Saemstack LLC"
+  }
+}

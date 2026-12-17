@@ -1,0 +1,71 @@
+{
+  "account_id": "A00017",
+  "contract_id": "K000042",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 1533927153.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Jirngrialt"
+    },
+    "discount": {
+      "page": 1,
+      "value": 5.2
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-02-28"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 1618066617.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 1533927153.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-01-16"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-03-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 3067854306.0
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Jirngrialt"
+}

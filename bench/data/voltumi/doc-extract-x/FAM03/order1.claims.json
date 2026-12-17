@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 6,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 6,
+      "quote": "The term of the licence granted hereunder shall commence on 1 August 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 July 2027.",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 5,
+      "quote": "Total Contract Value: A$48,960.00",
+      "value": "48960.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signature Date: 9 July 2025",
+      "value": "2025-07-09"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-5",
+      "page": 5,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of A$2,040.00.",
+      "value": "2040.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 6,
+      "quote": "The term of the licence granted hereunder shall commence on 1 August 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 July 2027.",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 6,
+      "quote": "The term of the licence granted hereunder shall commence on 1 August 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 July 2027.",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 7,
+      "quote": "From the date printed on an invoice the Client has 45 days in which to pay it.",
+      "value": "Net 45"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 6,
+      "quote": "The term of the licence granted hereunder shall commence on 8 August 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on 31 July 2027.",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 6,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "residents_app",
+  "property_system"
+ ],
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "infrastructure",
+ "segment": "mid-market",
+ "signals": {
+  "doors_online": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  },
+  "lockout_calls": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

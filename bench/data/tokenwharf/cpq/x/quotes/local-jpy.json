@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Githa K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 24,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Githa K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40432",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Inès Morkstoux",
+  "billing_email": "ap@githa.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Githa K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Inès Morkstoux",
+   "email": "ines.morkstoux@githa.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "106",
+     "discount_percent": "3.35",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TKN-PRIOR-ROUTI-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "106",
+     "discount_percent": "3.35",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TKN-PRIOR-ROUTI-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

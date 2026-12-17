@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tounwell plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Maegu",
+      "email": "dov.maegu@tounwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Jaerind",
+      "email": "ivo.jaerind@tavolzi.example",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "files": {
+    "document.md": "a94663fcd800a46422d4899bb17a7dd456c2b91ce90f5957bc7a60f485840311",
+    "document.html": "c9f617eadd51cc5db7fe65e48ef9e7c10ab5f1281c0227eedb7cb4a80d7a7f19",
+    "document.pdf": "4eec3f7a165ec3a941a7c303c14ccfd0f42f419c8f99288ce928bba59f20890c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "249d83ffd4a5a1c801adb5c9d80d8d35ef98b41f7f3437fe3de40301bc204994",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

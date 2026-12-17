@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NEBU-Q009",
+      "quote_sha256": "69c30aded725018d7f0e624cf1262051370deb65c892bff42a0e6347247667a6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Calla Zidrae",
+          "email": "calla.zidrae@stialtbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Vianquor",
+          "email": "pia.vianquor@nebuvia.example"
+        }
+      ],
+      "document_sha256": "0f2ee6436f959bbd353ff0f77d8e8ed236a04be46d5b3dc6d5ca24f8145f6190",
+      "manifest_sha256": "a14557e94be4c0b6c5e79f4c1f1b16527224d8f9d2ce997fb18ed9150717cb97",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d9586aeee6bcc75e35e557db58452d39244c42be6011e1121de64ca697416854"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Calla Zidrae",
+      "email": "calla.zidrae@stialtbase.example",
+      "signature_text": "Calla Zidrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0f2ee6436f959bbd353ff0f77d8e8ed236a04be46d5b3dc6d5ca24f8145f6190",
+      "manifest_sha256": "a14557e94be4c0b6c5e79f4c1f1b16527224d8f9d2ce997fb18ed9150717cb97",
+      "prev_hash": "d9586aeee6bcc75e35e557db58452d39244c42be6011e1121de64ca697416854",
+      "hash": "6c824e3d8fd771d29e98010aff3dd56a2ff7d8665dd4f553681c955dbe37c322"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Vianquor",
+      "email": "pia.vianquor@nebuvia.example",
+      "signature_text": "Pia Vianquor",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0f2ee6436f959bbd353ff0f77d8e8ed236a04be46d5b3dc6d5ca24f8145f6190",
+      "manifest_sha256": "a14557e94be4c0b6c5e79f4c1f1b16527224d8f9d2ce997fb18ed9150717cb97",
+      "prev_hash": "6c824e3d8fd771d29e98010aff3dd56a2ff7d8665dd4f553681c955dbe37c322",
+      "hash": "46687770467a0e17f32e648b4ba7e3708be665beeb53ac4b387c1e2a60a9c36b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0f2ee6436f959bbd353ff0f77d8e8ed236a04be46d5b3dc6d5ca24f8145f6190",
+      "manifest_sha256": "a14557e94be4c0b6c5e79f4c1f1b16527224d8f9d2ce997fb18ed9150717cb97",
+      "prev_hash": "46687770467a0e17f32e648b4ba7e3708be665beeb53ac4b387c1e2a60a9c36b",
+      "hash": "d4472122d2c3cc092c7d781ae7c758a50f59ab5e44a3d772d1e10d135adcc00d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7f8a87acb0ab4608fa950e66379d387e1106ba0ce62689bc7a3a13d8b124c3f8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0f2ee6436f959bbd353ff0f77d8e8ed236a04be46d5b3dc6d5ca24f8145f6190",
+      "manifest_sha256": "a14557e94be4c0b6c5e79f4c1f1b16527224d8f9d2ce997fb18ed9150717cb97",
+      "prev_hash": "d4472122d2c3cc092c7d781ae7c758a50f59ab5e44a3d772d1e10d135adcc00d",
+      "hash": "2f13d9ba3fd81728f5e5dc32ac14c8ba2b2a568905699c240c6155bd0ac52ed6"
+    }
+  ]
+}

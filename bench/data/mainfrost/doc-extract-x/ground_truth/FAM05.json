@@ -1,0 +1,412 @@
+{
+  "account": "Binmi LLC",
+  "account_id": "A00238",
+  "arr": [
+    {
+      "arr": 907200,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 1363200,
+      "date": "2025-10-01"
+    },
+    {
+      "arr": 907200,
+      "date": "2026-10-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        907200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-15",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 90,
+      "number": "OF-2025-0517",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 907200,
+          "end": "2027-01-31",
+          "fee": 1814400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 6720,
+          "qty": 135,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Monitoring base licence",
+      "quote_total": 1959552,
+      "recurring": 1814400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Greer Drilaend",
+        "Teo Sythjourn"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 453650
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 1814400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 907200,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        456000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-09-25",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-09-30",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM05/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2025-0527",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 456000,
+          "end": "2026-09-30",
+          "fee": 456000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 4800,
+          "qty": 95,
+          "start": "2025-10-01"
+        }
+      ],
+      "product": "Retired tape monitor",
+      "quote_total": 469680,
+      "recurring": 456000,
+      "relation": {
+        "prev": "order1",
+        "slot": "precedence_order"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Zev Jethnaen",
+        "Ilse Zeskgru"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 228050
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "start_event": null,
+      "tcv": 456000,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": {
+        "commitment": 456000,
+        "kind": "commitment",
+        "overage": 1.75,
+        "rollover": 10
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-09-30",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-08-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-10-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 907200,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 907200,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 228000,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2026-03-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 228000,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-09-30",
+        "start": "2026-04-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Steigate SA",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 8",
+    "Billing and Payment": "Section 16",
+    "Declarations and Contact Persons": "Section 9",
+    "Earlier Agreements": "Section 18",
+    "Extent of Liability": "Section 7",
+    "Fees": "Section 14",
+    "Freedom of Information and Announcements": "Section 10",
+    "If someone sues you because of us": "Section 6",
+    "If we cannot agree": "Section 7",
+    "Integrity Clause": "Section 3",
+    "Passing this on to somebody else": "Section 4",
+    "Personal data": "Section 4",
+    "Responsible Use of Models": "Section 2",
+    "Safeguarding Clause": "Section 10",
+    "Secrecy": "Section 5",
+    "Signing": "Section 6",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 15",
+    "Usage": "Section 17",
+    "Use of Third Parties in Performance": "Section 11",
+    "What carries on afterwards": "Section 12",
+    "What you can expect from us": "Section 13",
+    "When the worst happens": "Section 2",
+    "When you need help": "Section 11",
+    "Which page to follow": "Section 8"
+  },
+  "segments": [
+    {
+      "annual": 907200,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Monitoring base licence",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 456000,
+      "doc": "order2",
+      "end": "2026-09-30",
+      "line": "Retired tape monitor",
+      "start": "2025-10-01"
+    }
+  ],
+  "story": "lookalike"
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 244.800,00",
+      "value": "244800.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 14 September 2024",
+      "value": "2024-09-14"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 3,
+      "quote": "The term of the licence granted hereunder shall commence on 1 October 2024 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 36 months so as to expire on 30 September 2027.",
+      "value": "2027-09-30"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Unused volume rollover: up to 25% of the annual commitment carries into the next Contract Year.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 3,
+      "quote": "The term of the licence granted hereunder shall commence on 1 October 2024 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 36 months so as to expire on 30 September 2027.",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 3,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 244.800,00",
+      "value": "269280.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 14 September 2024",
+      "value": "2024-10-14"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Nothing is payable per thousand events as long as consumption stays within the bundle.",
+      "value": "2.10"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 251.800,00",
+      "value": "244800.00"
+    }
+  ]
+}

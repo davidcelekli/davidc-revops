@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+ENT-ROUTE,Ent Route,platform,"Ent Route (platform, per year)",6400,year,recurring,true,USD
+TKN-CACHE-TOKEN-MILLI,Cached tokens (million),usage,"Cached tokens (million) (usage, per million)",5,million,usage,true,USD
+TKN-COST-WORKS,Cost workshop,services,"Cost workshop (services, per day)",590,day,one_time,true,USD
+TKN-DEVEL-SEAT,Developer seat,seats,"Developer seat (seats, per user)",70,user,recurring,true,USD
+TKN-GATEW-PLATF-FEE,Gateway platform fee,platform,"Gateway platform fee (platform, per year)",6400,year,recurring,true,USD
+TKN-INPUT-TOKEN-MILLI,Input tokens (million),usage,"Input tokens (million) (usage, per million)",2,million,usage,true,USD
+TKN-KEY-MIGRA,Key migration,services,"Key migration (services, per project)",1500,project,one_time,true,USD
+TKN-OUTPU-TOKEN-MILLI,Output tokens (million),usage,"Output tokens (million) (usage, per million)",0.5,million,usage,true,USD
+TKN-PRIOR-ROUTI-SUPPO,Priority routing support,support,"Priority routing support (support, per year)",2300,year,recurring,true,USD
+TKN-RETIR-PROMP-LOG,Retired prompt log,addons,"Retired prompt log (addons, per year)",710,year,recurring,false,USD

@@ -303,34 +303,34 @@ python3 tools/check_eval_data.py                                # the six-compan
 python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals   # the wiki eval set
 ```
 
-Last updated 15 December 2026 (Python 3, Node 24):
+Last updated 17 December 2026 (Python 3, Node 24):
 
 | Suite | Tests | Result |
 |---|---|---|
-| revops-billing-collections | 95 | pass |
-| revops-board-deck-check | 154 | pass |
-| revops-call-notes-to-crm | 236 | pass |
-| revops-complete-audit | 85 | pass |
-| revops-contract-extract (Node) | 398 | pass |
-| revops-cpq (Node) | 219 | pass |
-| revops-crm-data-audit | 279 | pass |
-| revops-dashboards | 379 | pass |
-| revops-deal-desk | 247 | pass |
-| revops-icp-scoring | 130 | pass |
-| revops-lead-lifecycle | 108 | pass |
-| revops-marketing-performance | 99 | pass |
-| revops-onboarding-support | 98 | pass |
-| revops-pipeline-health-forecast | 237 | pass |
-| revops-quota-capacity | 95 | pass |
-| revops-renewals | 208 | pass |
-| revops-stage-conversion | 134 | pass |
-| revops-territories | 179 | pass |
-| revops-win-loss | 96 | pass |
-| **all skills** | **3,476** | **pass** |
+| revops-billing-collections | 153 | pass |
+| revops-board-deck-check | 168 | pass |
+| revops-call-notes-to-crm | 249 | pass |
+| revops-complete-audit | 107 | pass |
+| revops-contract-extract (Node) | 771 | pass |
+| revops-cpq (Node) | 329 | pass |
+| revops-crm-data-audit | 331 | pass |
+| revops-dashboards | 440 | pass |
+| revops-deal-desk | 344 | pass |
+| revops-icp-scoring | 179 | pass |
+| revops-lead-lifecycle | 144 | pass |
+| revops-marketing-performance | 143 | pass |
+| revops-onboarding-support | 133 | pass |
+| revops-pipeline-health-forecast | 309 | pass |
+| revops-quota-capacity | 119 | pass |
+| revops-renewals | 292 | pass |
+| revops-stage-conversion | 199 | pass |
+| revops-territories | 242 | pass |
+| revops-win-loss | 135 | pass |
+| **all skills** | **4,787** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
-| `bench/tests` | 276 | pass |
+| `bench/tests` | 476 | pass |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 CI runs the same script on every push and pull request, on the oldest supported
@@ -345,18 +345,27 @@ The [blind paired retrieval evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md) compar
 synthetic scenarios. GPT-6.2 Sol with live skill and wiki retrieval passed 291 of 300 rubric checks.
 The baseline passed 229 of 300. A separate blinded model judged the reports, and practitioner ratings are pending.
 
-`bench/` tests the first twelve skills (under their current names) against 50 simulated companies of different sizes, industries, eras
-and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and
-transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
-document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
-and messy exports planted on purpose. Each plant's expected answer is computed from the world model
-when it is planted. The 11 December 2026 regrade passed 14,228 of 14,228 candidate checks, including 2,309 decoys.
-The comparison gate rejected the historical baseline because two documented corrections changed its data and key
-fingerprints and removed one capacity-gap case. See [benchmark results](bench/RESULTS.md) and the
-[benchmark guide](bench/README.md).
-The separate [open scenario suite](bench/README.md#open-scenarios-for-seven-more-skills) exercises lead lifecycle,
-quota and capacity, billing and collections, onboarding and support, marketing performance, win/loss and the
-complete audit. Together the two cohorts exercise all 19 skills. The open scenarios run in CI with reformatted exports.
+`bench/` tests all 19 skills against 100 simulated companies of different sizes, industries, eras and sales
+motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and transactional; AI-native
+start-ups through legacy firms), from 12 people to large groups, in 17 currencies. Each company's CRM, GTM, billing,
+call and document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys and messy
+exports planted on purpose. Each plant's expected answer is computed from the world model when it is planted. The 50
+companies added in December 2026 also bring long contracts with standard and unusual terms: ramps, discounts, caps,
+billing schedules, and papers that replace, amend or run beside earlier ones.
+
+| 17 December 2026 | Result |
+|---|---|
+| Gated checks passed | 199,755 of 199,758, with no crashes |
+| The original 50 companies | 14,228 of 14,228, as before |
+| Blind score on 25 new companies kept aside until the fixes were made | contracts 98.62%, CPQ 98.27%, the other 17 skills 99.62% |
+| First look at the same 25, before any fix | contracts 94.23%, the other 17 skills 99.06% |
+| Wiki metric pages tested from data | 80 of 80 |
+
+The last score is after fixes, so read it as a regression check; the blind score says more about new data. The three
+misses, the results on deliberately hard contract wording, the AI judges' findings and the limits are in
+[benchmark results](bench/RESULTS.md). How it works is in the [benchmark guide](bench/README.md).
+The separate [open scenario suite](bench/README.md#open-scenarios-for-seven-more-skills) exercises seven of the skills
+with reformatted exports and runs in CI.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six simulated companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
@@ -366,7 +375,7 @@ cases that checks each skill's output against the RevOps wiki's sourced definiti
 above).
 
 ```bash
-python3 bench/gen/world.py --all       # generate the 50 worlds (deterministic)
+python3 bench/gen/world.py --all       # generate the 100 worlds (deterministic)
 python3 bench/gen/export_all.py        # each skill's inputs and the answer keys
 python3 bench/audit_world.py           # check the data before any skill runs
 python3 bench/coverage.py              # every finding type across every slice

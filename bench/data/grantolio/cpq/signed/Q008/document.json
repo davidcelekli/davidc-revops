@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Myssridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Tryquuv",
+      "email": "noor.tryquuv@myssridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Tytyx",
+      "email": "soren.tytyx@grantolio.example",
+      "title": "Founder and CEO"
+    }
+  ],
+  "files": {
+    "document.md": "346b8d125b2509447476276a4b042b30ee1115fa5215d47aa22b4e739d8b961a",
+    "document.html": "3d1f77c727d37e7edeedd2096a55dc0be772bc3f3ba35c6fb98316bde246faad",
+    "document.pdf": "df83e8d504e4b0b646c2e25ade69fbb1e60714b7c1b0ed6aa3897c25c8bb2232"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7fa6275b13935d9653af935bb8e7a979dc68b62dfcdc78986a4b6e322b017280",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "overage_rate",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Usage above plan is billed at DKK 1,75 / seat.",
+      "value": "1.75"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The annual fees shall increase by 5% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 5
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Subscription End Date: 31/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Of that yearly stock, 10% at most can be saved for the year that follows, with hours left over in excess of this being lost.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: DKK 1.884.000,00",
+      "value": "1884000.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Usage above plan is billed at DKK 1,75 / seat.",
+      "value": "2.75"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The annual fees shall increase by 5% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 6
+    },
+    {
+      "field": "overage_rate",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Usage above plan is billed at DKK 8,75 / seat.",
+      "value": "1.75"
+    }
+  ]
+}

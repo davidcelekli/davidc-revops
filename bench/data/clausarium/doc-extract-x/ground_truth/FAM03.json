@@ -1,0 +1,273 @@
+{
+  "account": "Humere SA",
+  "account_id": "A00067",
+  "arr": [
+    {
+      "arr": 10800,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        10800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-15",
+      "discount": 25,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2025-0312",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 10800,
+          "end": "2026-12-31",
+          "fee": 21600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 540,
+          "qty": 20,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Legal team plan",
+      "quote_total": 19224,
+      "recurring": 21600,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Zara Fernbeisk",
+        "Ugo Graerkgrous"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-08-15",
+            "feature": "the offline mode"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 16250
+          }
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 21600,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          585,
+          484,
+          412,
+          339,
+          480,
+          389,
+          278,
+          386,
+          307,
+          516,
+          275,
+          279,
+          221,
+          548,
+          448,
+          472,
+          231,
+          489,
+          532,
+          584,
+          306,
+          579,
+          589,
+          417
+        ],
+        "rates": [
+          0.24,
+          0.19,
+          0.13
+        ],
+        "tops": [
+          50000,
+          150000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2700,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 2700,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Sheibeilt AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Applicable Law and Place of Jurisdiction": "Section 9",
+    "Billing and Payment": "Section 4",
+    "Fees": "Section 2",
+    "Form of Conclusion": "Section 7",
+    "If part of this does not hold up": "Section 13",
+    "If something goes wrong": "Section 11",
+    "Ranking of the Tender Documents": "Section 12",
+    "Security of Supply": "Section 6",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 8",
+    "Transport and Liability Cover": "Section 10",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 10800,
+      "doc": "order1",
+      "end": "2026-12-31",
+      "line": "Legal team plan",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "commission"
+}

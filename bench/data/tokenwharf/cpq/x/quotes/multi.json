@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Nosthem plc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Nosthem plc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Juno Dazo",
+  "billing_email": "ap@nosthem.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Tokenwharf",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TOKE-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Nosthem plc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tokenwharf",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Juno Dazo",
+   "email": "juno.dazo@nosthem.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Doulttria",
+   "email": "hale.doulttria@tokenwharf.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "67",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TKN-PRIOR-ROUTI-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "TKN-KEY-MIGRA"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+     "quantity": "67",
+     "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TKN-PRIOR-ROUTI-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "upfront",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

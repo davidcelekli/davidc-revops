@@ -1,0 +1,7 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Legacy pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""GRN-GRANT-WRITE-SEAT""}, {""quantity"": ""1"", ""sku"": ""GRN-RETIR-TEMPL-PACK""}]}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""8"", ""skus"": [""GRN-GRANT-WRITE-SEAT"", ""PARTNER-AUDIT""]}"
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Unit minimum,minimum,GRN-GRANT-WRITE-SEAT,,0,true,,,"{""min_quantity"": ""5""}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""5""}"

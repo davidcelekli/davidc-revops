@@ -1,0 +1,27 @@
+{
+ "key_integrations": [
+  "help_desk",
+  "order_system"
+ ],
+ "motion": "hybrid",
+ "pricing": "usage",
+ "pricng": "seat",
+ "product": "application",
+ "segment": "mid-market",
+ "signals": {
+  "resolution_disputes": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 10
+  },
+  "seat_utilisation": {
+   "weight": 12
+  },
+  "tickets_resolved_alone": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

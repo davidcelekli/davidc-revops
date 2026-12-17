@@ -1,0 +1,74 @@
+{
+  "account_id": "A00131",
+  "contract_id": "K000128",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 226070.48
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Quilpoint Oy"
+    },
+    "discount": {
+      "page": 1,
+      "value": 4.9
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 237718.7
+    },
+    "net_price": {
+      "page": 1,
+      "value": 226070.48
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 77
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-01-11"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 678211.44
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Quilpoint Oy"
+}

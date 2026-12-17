@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shaworks AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Perrin Drebria",
+      "email": "perrin.drebria@shaworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Brianhialt",
+      "email": "odo.brianhialt@medrovik.example",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "files": {
+    "document.md": "c903780a4c530e8c71e511e260db3c87e411029ce85e5a403fcc2f96319a8359",
+    "document.html": "a8e108a12ac960f70caa0d5055675a54f0e34cf8ad6d675e58bca8360c0afaee",
+    "document.pdf": "796af3586fe3e651952073fe320179f02f4924a2ae990bcf1a50cb7ba0dbde18"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6ddafc2899fb37c4169fec09071af3fdd154d602407e8a360d48812f619cb67d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

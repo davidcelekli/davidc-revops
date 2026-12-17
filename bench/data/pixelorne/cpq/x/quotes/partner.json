@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Stoumhei Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Stoumhei Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40765",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Vero Reirtha",
+  "billing_email": "ap@stoumhei.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Pixelorne",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PIXE-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Stoumhei Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pixelorne",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vero Reirtha",
+   "email": "vero.reirtha@stoumhei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Nehex",
+   "email": "amos.nehex@pixelorne.example",
+   "title": "Studio Sales Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PXL-STUDI-PLAN"
+  },
+  {
+   "quantity": "15",
+   "sku": "PXL-EDITO-SEAT"
+  }
+ ]
+}

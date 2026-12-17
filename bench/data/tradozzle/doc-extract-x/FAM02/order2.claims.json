@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Vexmere LLC",
+      "value": "Vexmere LLC"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Billing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 4% on top of whatever you paid in the year before.",
+      "value": 4
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 4,800,000",
+      "value": "4800000"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signature Date: 23 March 2025",
+      "value": "2025-03-23"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Vexmere LLC",
+      "value": "Vexmere LLC Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 36
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Runs For: 31 months",
+      "value": 24
+    }
+  ]
+}

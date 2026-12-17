@@ -1,0 +1,55 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "38 Example Road",
+    "billing_contact": "Keld Dydrend",
+    "billing_email": "ap@dreirkbork.example",
+    "company_number": "CN-16139",
+    "name": "Dreirkbork plc",
+    "phone": "555-0132",
+    "po_number": "PO-3792",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-102386"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "56",
+      "sku": "GRN-GRANT-WRITE-SEAT"
+    }
+  ],
+  "name": "Order form: Dreirkbork plc",
+  "signatories": [
+    {
+      "email": "keld.dydrend@dreirkbork.example",
+      "name": "Keld Dydrend",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.geizo@grantolio.example",
+      "name": "Dorin Geizo",
+      "role": "provider",
+      "title": "First Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Dreirkbork plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRAN-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grantolio Inc.",
+    "seller_name": "Grantolio",
+    "use_case": "Reporting for Dreirkbork plc"
+  }
+}

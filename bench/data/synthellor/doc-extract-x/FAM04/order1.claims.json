@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer shall pay a recurring fee of GBP 720.00 per month for the Services throughout the Term.",
+      "value": "720.00"
+    },
+    {
+      "field": "discount",
+      "id": "true-3",
+      "page": 1,
+      "quote": "For each product ordered the Reseller is charged what remains of the list price once 10% of it has been taken away.",
+      "value": 10
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: 9 May 2025",
+      "value": "2025-05-09"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Tryport",
+      "value": "Tryport"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer shall pay a recurring fee of GBP 720.00 per month for the Services throughout the Term.",
+      "value": "792.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "From the date printed on an invoice the Client has 60 days in which to pay it.",
+      "value": "Net 60"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Service Start Date: 8 June 2025",
+      "value": "2025-06-01"
+    }
+  ]
+}

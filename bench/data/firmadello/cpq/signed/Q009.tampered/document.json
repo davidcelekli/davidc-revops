@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Drixgate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Culu",
+      "email": "alder.culu@drixgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Furkthi",
+      "email": "wilf.furkthi@firmadello.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4fa22dadf52cd48932b106ba6b6c8ffad113a585377655e1bd4b265a062dc2f6",
+    "document.html": "7aa795aa7e56f6549417354faaefbe9da2c537f05a60f9db3c14d9d5238f2fe2",
+    "document.pdf": "9ed1ee3dee90d0d47bc437461e50124132d7c36e7f2f827c98ab966475b332d9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "8af7425a7da5ac8fd45800cf5173a6cba148c118475e5ff655b61a6528b93ffd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

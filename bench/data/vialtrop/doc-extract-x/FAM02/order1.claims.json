@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Expiry Date: 31 August 2025",
+      "value": "2025-08-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 5,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 5,
+      "quote": "The annual fees shall increase by 7% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 7
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 6,
+      "quote": "No quarter is served before it has been invoiced.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Order Date: 9 August 2022",
+      "value": "2022-08-09"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Expiry Date: 31 August 2025",
+      "value": "2025-09-30"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 5,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "75 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 6,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Expiry Date: 38 August 2025",
+      "value": "2025-08-31"
+    }
+  ]
+}

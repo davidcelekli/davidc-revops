@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 31 October 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: 15 October 2025",
+      "value": "2025-10-15"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Prithmere Pty Ltd",
+      "value": "Prithmere Pty Ltd"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 881,820.00",
+      "value": "881820.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: 31 October 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "When the term is over, it is over.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Payment Terms: Net 127",
+      "value": "Net 120"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

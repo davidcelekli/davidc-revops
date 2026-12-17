@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Order Date: 9 March 2024",
+      "value": "2024-03-09"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Billing: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 90 days before the period expires.",
+      "value": "90 days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Expiry Date: 31 March 2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Order Date: 9 March 2024",
+      "value": "2024-04-09"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Bruvale",
+      "value": "Bruvale"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Due date: invoice date plus 37 days.",
+      "value": "Net 30"
+    }
+  ]
+}

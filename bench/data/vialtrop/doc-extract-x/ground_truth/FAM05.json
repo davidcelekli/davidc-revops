@@ -1,0 +1,286 @@
+{
+  "account": "Queiltsuss",
+  "account_id": "A00022",
+  "arr": [
+    {
+      "arr": 247680,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        247680
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 90,
+      "number": "OF-2025-0516",
+      "one_time": 61900,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 247680,
+          "end": "2027-01-31",
+          "fee": 495360,
+          "label": "Period 1",
+          "months": 24,
+          "price": 576,
+          "qty": 430,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Cold-chain service agreement",
+      "quote_total": 495961,
+      "recurring": 495360,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Ulla Vente",
+        "Cora Jure"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2550
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 557260,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-03-22",
+      "distractors": [],
+      "end": "2025-12-31",
+      "fee": 495000,
+      "file": "doc-extract-x/FAM05/sow.pdf",
+      "format": "pdf",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 123750,
+          "due": "2025-04-30",
+          "name": "Signature of this order",
+          "pct": 25
+        },
+        {
+          "amount": 247500,
+          "due": "2025-09-30",
+          "name": "Delivery",
+          "pct": 50
+        },
+        {
+          "amount": 123750,
+          "due": "2025-12-31",
+          "name": "Final acceptance",
+          "pct": 25
+        }
+      ],
+      "net_days": 90,
+      "number": "SOW-2025-506",
+      "one_time": 495000,
+      "pages": 8,
+      "periods": [],
+      "product": "Cold-chain service agreement",
+      "quote_total": 534600,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Dace Dassstaer",
+        "Ulla Fialtgroul"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 5050
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 19850
+          }
+        }
+      ],
+      "split": [
+        40,
+        60
+      ],
+      "start": "2025-04-01",
+      "tcv": 495000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 247680,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 247680,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Stourridge Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Fault Clearance on Equipment": "Section 16",
+    "Fees": "Section 1",
+    "Form of Conclusion": "Section 9",
+    "Getting in touch": "Section 12",
+    "House rules": "Section 5",
+    "Keeping things private": "Section 8",
+    "No favours": "Section 6",
+    "People who help us": "Section 15",
+    "Ranking of the Tender Documents": "Section 13",
+    "Security of Supply": "Section 7",
+    "Special Terms": "Section 4",
+    "Talking about each other in public": "Section 14",
+    "Term and Renewal": "Section 2",
+    "Things nobody can control": "Section 11",
+    "Training Data and Privacy": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 247680,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Cold-chain service agreement",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "sow"
+}

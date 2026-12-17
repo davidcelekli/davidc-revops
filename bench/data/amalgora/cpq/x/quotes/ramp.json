@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Hiathcraft. Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 36,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Hiathcraft. Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40691",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Rhea Bryndgre",
+  "billing_email": "ap@hiathcraft.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hiathcraft. Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rhea Bryndgre",
+   "email": "rhea.bryndgre@hiathcraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "11220",
+     "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+     "quantity": "34",
+     "sku": "MLG-OFFIC-USER"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "MLG-EXTEN-HOURS-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "11220",
+     "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+     "quantity": "68",
+     "sku": "MLG-OFFIC-USER"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "MLG-EXTEN-HOURS-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "11220",
+     "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+     "quantity": "102",
+     "sku": "MLG-OFFIC-USER"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "MLG-EXTEN-HOURS-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

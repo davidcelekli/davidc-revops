@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Varidge",
+      "value": "Varidge"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 120 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 120 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "120 days"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 November 2026",
+      "value": "2026-11-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Varidge",
+      "value": "Varidge Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 120 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": false
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 127 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    }
+  ]
+}

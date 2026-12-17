@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PORT-Q003",
+      "quote_sha256": "76f29528f260905830fe2815e98d8a427c9707f87533e68a8d99b73eb2aeebfe",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Elin Quegiam",
+          "email": "elin.quegiam@tyrcraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Sysnaev",
+          "email": "ulla.sysnaev@portalune.example"
+        }
+      ],
+      "document_sha256": "ccfc8e5ef0dd38b08983dded2f4f2e10792bc7c502dccacb9bf97617ed4856e7",
+      "manifest_sha256": "f253627350010fe47d7c2c3388a39c6a3570c62f268555d61d1eafa1666d0d01",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0b46918bee98219756c05daf7e4c90ad37f83872cd0b89118ffceb5c64e529a5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Elin Quegiam",
+      "email": "elin.quegiam@tyrcraft.example",
+      "signature_text": "Elin Quegiam",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ccfc8e5ef0dd38b08983dded2f4f2e10792bc7c502dccacb9bf97617ed4856e7",
+      "manifest_sha256": "f253627350010fe47d7c2c3388a39c6a3570c62f268555d61d1eafa1666d0d01",
+      "prev_hash": "0b46918bee98219756c05daf7e4c90ad37f83872cd0b89118ffceb5c64e529a5",
+      "hash": "c55d9c87192ae820f3b7abb39677667a130417cf4c52932e4fc7d95968b6d331"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Sysnaev",
+      "email": "ulla.sysnaev@portalune.example",
+      "signature_text": "Ulla Sysnaev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ccfc8e5ef0dd38b08983dded2f4f2e10792bc7c502dccacb9bf97617ed4856e7",
+      "manifest_sha256": "f253627350010fe47d7c2c3388a39c6a3570c62f268555d61d1eafa1666d0d01",
+      "prev_hash": "c55d9c87192ae820f3b7abb39677667a130417cf4c52932e4fc7d95968b6d331",
+      "hash": "33ed2051f5ad06d86eb5854dc62209152cb550ee3342a4302adb14e44f2a9078"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ccfc8e5ef0dd38b08983dded2f4f2e10792bc7c502dccacb9bf97617ed4856e7",
+      "manifest_sha256": "f253627350010fe47d7c2c3388a39c6a3570c62f268555d61d1eafa1666d0d01",
+      "prev_hash": "33ed2051f5ad06d86eb5854dc62209152cb550ee3342a4302adb14e44f2a9078",
+      "hash": "a013a50c6eac2afdbf3c684123de0f55a528fee2be58633f8551f962ccab0d9e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e1ab1fa37f2ae4dbac6b183b70f693521c25c76c36fe8ad0501b0c9a55391919",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ccfc8e5ef0dd38b08983dded2f4f2e10792bc7c502dccacb9bf97617ed4856e7",
+      "manifest_sha256": "f253627350010fe47d7c2c3388a39c6a3570c62f268555d61d1eafa1666d0d01",
+      "prev_hash": "a013a50c6eac2afdbf3c684123de0f55a528fee2be58633f8551f962ccab0d9e",
+      "hash": "a0955eed281383f57763b8f62e63a6fee5be936f3d8b53a7c4cb4f2e6f6cd3f6"
+    }
+  ]
+}

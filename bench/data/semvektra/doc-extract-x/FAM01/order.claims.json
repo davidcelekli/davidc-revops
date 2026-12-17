@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Expiry Date: 05/31/2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Usage above plan is billed at $1.40 / thousand events.",
+      "value": "1.40"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: $221,760.00",
+      "value": "221760.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: 05/15/2024",
+      "value": "2024-05-15"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 60 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Expiry Date: 05/31/2027",
+      "value": "2027-06-30"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Usage above plan is billed at $1.40 / thousand events.",
+      "value": "2.40"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Commencement Date: 06/01/2024",
+      "value": "2024-06-01"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Expiry Date: 12/31/2027",
+      "value": "2027-05-31"
+    }
+  ]
+}

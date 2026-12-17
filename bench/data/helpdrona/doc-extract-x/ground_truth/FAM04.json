@@ -1,0 +1,447 @@
+{
+  "account": "Vaethou Inc",
+  "account_id": "A00064",
+  "arr": [
+    {
+      "arr": 61200,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 95400,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 123960,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 89760,
+      "date": "2027-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        61200,
+        89760
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-09",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2025-0416",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 61200,
+          "end": "2026-07-31",
+          "fee": 61200,
+          "label": "Year 1",
+          "months": 12,
+          "price": 816,
+          "qty": 75,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 89760,
+          "end": "2027-07-31",
+          "fee": 89760,
+          "label": "Year 2",
+          "months": 12,
+          "price": 816,
+          "qty": 110,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Agent platform fee",
+      "quote_total": 150960,
+      "recurring": 150960,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Jory Teprae",
+        "Lark Zaerzou"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 30650
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "USD"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 150960,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 61200,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        34200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-12-20",
+      "discount": 5,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.docx",
+      "format": "docx",
+      "free_months": 3,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 60,
+      "number": "OF-2026-0426",
+      "one_time": 5100,
+      "one_time_name": "Installation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 34200,
+          "end": "2026-12-31",
+          "fee": 34200,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1368,
+          "qty": 25,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Retired macro pack",
+      "quote_total": 30750,
+      "recurring": 25650,
+      "relation": {
+        "prev": "order1",
+        "slot": "precedence_order"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Odo Draevjyn",
+        "Ilse Briassraess"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 20550
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-05-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 250
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2026-01-01",
+      "start_event": "completion of data migration",
+      "tcv": 30750,
+      "tcv_stated": "unusual",
+      "term": 12,
+      "usage": {
+        "commitment": 34200,
+        "kind": "drawdown",
+        "overage": 1.75,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-01-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 30600,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 30600,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 44880,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 44880,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-07-31",
+        "start": "2027-02-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 8550,
+        "date": "2026-04-01",
+        "due": "2026-05-31",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-07-01",
+        "due": "2026-08-30",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 8550,
+        "date": "2026-10-01",
+        "due": "2026-11-30",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Brathvale SA",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Applicable Law and Place of Jurisdiction": "Section 16",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 10",
+    "Claims by Third Parties": "Section 6",
+    "Earlier Agreements": "Section 6",
+    "Fault Clearance on Equipment": "Section 10",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 14",
+    "Form of Conclusion": "Section 13",
+    "Getting in touch": "Section 20",
+    "House rules": "Section 8",
+    "If part of this does not hold up": "Section 21",
+    "If something goes wrong": "Section 19",
+    "Keeping things private": "Section 12",
+    "Nature of Generated Output": "Section 22",
+    "No favours": "Section 9",
+    "People who help us": "Section 9",
+    "Security of Supply": "Section 11",
+    "Special Terms": "Section 7",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 15",
+    "Transport and Liability Cover": "Section 17",
+    "Usage": "Section 5",
+    "Who owns what": "Section 18",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 61200,
+      "doc": "order1",
+      "end": "2026-07-31",
+      "line": "Agent platform fee",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 89760,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Agent platform fee",
+      "start": "2026-08-01"
+    },
+    {
+      "annual": 34200,
+      "doc": "order2",
+      "end": "2026-12-31",
+      "line": "Retired macro pack",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "lookalike"
+}

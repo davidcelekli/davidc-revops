@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jexmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kaia Weitri",
+      "email": "kaia.weitri@jexmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Dysspei",
+      "email": "dorin.dysspei@tenderlox.example",
+      "title": "Founder and CEO"
+    }
+  ],
+  "files": {
+    "document.md": "bde702be94a89aa3846f3de659bf7d0480d121e2e6b2a8b5564100a2e1435a66",
+    "document.html": "9b9d01fadffec8566d794a098f6b1cc654a74dc63ab9f2e9b3c6a9e8f12e551b",
+    "document.pdf": "249a3fd8ef29822d5b284791ffc3c5de4c1b56b551f21bf9e7d99911e15d5d7f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "371fb197345fa7c360e7ca09adad85a2db4a395a0fb63b35250c760dc06a7b43",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FRAX-Q007",
+      "quote_sha256": "f29a740693b0cbe4dd410ed9dc26ca8b29e589e1c3f72889c91911e664b8c179",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Hunce",
+          "email": "ulla.hunce@trugate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ilse Dreigryrn",
+          "email": "ilse.dreigryrn@fraxolog.example"
+        }
+      ],
+      "document_sha256": "859ef0dc67da225b856e5657aa8f33bacabc3a48e32f564425c0a14969be485a",
+      "manifest_sha256": "08a9d9d0ed42ae310cd38f2a3dc4b829d4811ab20caca91829c3e04d9d989678",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "331f268ec252be14cc738d6cd91a5180b2dbcbeab4ef3078df6cc50083625a68"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Hunce",
+      "email": "ulla.hunce@trugate.example",
+      "signature_text": "Ulla Hunce",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "859ef0dc67da225b856e5657aa8f33bacabc3a48e32f564425c0a14969be485a",
+      "manifest_sha256": "08a9d9d0ed42ae310cd38f2a3dc4b829d4811ab20caca91829c3e04d9d989678",
+      "prev_hash": "331f268ec252be14cc738d6cd91a5180b2dbcbeab4ef3078df6cc50083625a68",
+      "hash": "80a9a771e2f917df7d8d4da8fcfcb2feb129e98a846492fcb948bce1d93f3e2c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ilse Dreigryrn",
+      "email": "ilse.dreigryrn@fraxolog.example",
+      "signature_text": "Ilse Dreigryrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "859ef0dc67da225b856e5657aa8f33bacabc3a48e32f564425c0a14969be485a",
+      "manifest_sha256": "08a9d9d0ed42ae310cd38f2a3dc4b829d4811ab20caca91829c3e04d9d989678",
+      "prev_hash": "80a9a771e2f917df7d8d4da8fcfcb2feb129e98a846492fcb948bce1d93f3e2c",
+      "hash": "7d715da7c53c86acd36c97fc203c79263b249b11697f473023791e74f3cf50bf"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "859ef0dc67da225b856e5657aa8f33bacabc3a48e32f564425c0a14969be485a",
+      "manifest_sha256": "08a9d9d0ed42ae310cd38f2a3dc4b829d4811ab20caca91829c3e04d9d989678",
+      "prev_hash": "7d715da7c53c86acd36c97fc203c79263b249b11697f473023791e74f3cf50bf",
+      "hash": "c4a1955cb8f0cdc9c3f033654133a28077f47163682bcb56e4e4e1eec670de50"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "94484f7080f95695f2dfbd2223e62a1ff56779f929bf273fd2c0a8785a4dc6ad",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "859ef0dc67da225b856e5657aa8f33bacabc3a48e32f564425c0a14969be485a",
+      "manifest_sha256": "08a9d9d0ed42ae310cd38f2a3dc4b829d4811ab20caca91829c3e04d9d989678",
+      "prev_hash": "c4a1955cb8f0cdc9c3f033654133a28077f47163682bcb56e4e4e1eec670de50",
+      "hash": "de9aa13bf597160e375517d9bc8203567bdf75ed170152d408d780bd61ea2a77"
+    }
+  ]
+}

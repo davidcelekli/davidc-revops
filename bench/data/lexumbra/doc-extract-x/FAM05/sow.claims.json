@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: 22 May 2025",
+      "value": "2025-05-22"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Fees: INR 3,000,000.00",
+      "value": "3000000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Nida",
+      "value": "Nida"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End Date: 28 February 2026",
+      "value": "2026-02-28"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Signature Date: 22 May 2025",
+      "value": "2025-06-22"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "End Date: 28 February 2026",
+      "value": "2026-02-28"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Signature Date: 29 May 2025",
+      "value": "2025-05-22"
+    }
+  ]
+}

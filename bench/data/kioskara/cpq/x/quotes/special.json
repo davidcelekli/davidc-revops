@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Delbolt K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Delbolt K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40469",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Noor Maeljul",
+  "billing_email": "ap@delbolt.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Kioskara",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-KIOS-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Delbolt K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kioskara",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Noor Maeljul",
+   "email": "noor.maeljul@delbolt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ivo Shendtriand",
+   "email": "ivo.shendtriand@kioskara.example",
+   "title": "Site Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KSK-FREEZ-FLEET-PLAN"
+  },
+  {
+   "quantity": "35",
+   "sku": "KSK-LEASE-FREEZ"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "1750000"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Service credit",
+   "text": "Each month under the agreed service level gives a credit of 5 percent of that month's fees."
+  }
+ ]
+}

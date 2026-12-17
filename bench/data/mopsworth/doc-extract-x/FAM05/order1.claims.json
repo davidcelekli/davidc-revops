@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Service period August 1, 2025 through July 31, 2027 (24 months).",
+      "value": 24
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service period August 1, 2025 through July 31, 2027 (24 months).",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 4 percent over the annual fee for the preceding Contract Year.",
+      "value": 4
+    },
+    {
+      "field": "arr",
+      "id": "true-5",
+      "page": 1,
+      "quote": "For every year that you are with us you pay CA$30,600.00.",
+      "value": "30600.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 2,
+      "quote": "You get one invoice a year from us.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Service period August 1, 2025 through July 31, 2027 (24 months).",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 45 days after the date thereof.",
+      "value": "Net 45"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Service period August 8, 2025 through July 31, 2027 (24 months).",
+      "value": 24
+    }
+  ]
+}

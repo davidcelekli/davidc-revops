@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 4,
+      "quote": "The last day covered by what you are paying for is July 31, 2027, which makes 24 months in all.",
+      "value": 24
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 4,
+      "quote": "No quarter is served before it has been invoiced.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 4,
+      "quote": "You will have access from August 1, 2025.",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Annual Recurring Fee: $8,640.00",
+      "value": "8640.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: July 15, 2025",
+      "value": "2025-07-15"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Zomstack",
+      "value": "Zomstack"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "The last day covered by what you are paying for is July 31, 2027, which makes 24 months in all.",
+      "value": 36
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "No quarter is served before it has been invoiced.",
+      "value": "m in o"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Total Contract Value: $17,280.00",
+      "value": "17280.00"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "The last day covered by what you are paying for is July 38, 2027, which makes 24 months in all.",
+      "value": 24
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

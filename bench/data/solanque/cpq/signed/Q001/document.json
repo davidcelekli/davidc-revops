@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Motriar BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cora Buskpia",
+      "email": "cora.buskpia@motriar.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Otto Triaxhou",
+      "email": "otto.triaxhou@solanque.example",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "files": {
+    "document.md": "7534221f110aa7eaf5ef508268ca4776fabe8a5b59a3440e268ed34bec9e77f1",
+    "document.html": "88d91d8b6f89f0fa82b1d755aac328942dd0396ddea3ddd74dafbf169aa8065c",
+    "document.pdf": "b7e4afd757157a0c0bb84b8b78aa0873dd4d45a2acedde85addae9242cc09c09"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "2c20ddaa0fe68823b220c0c06a7d0b8f944b656c1946c71e6744356a4465d686",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

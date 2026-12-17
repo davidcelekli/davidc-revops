@@ -1,0 +1,13 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Training limit,discount_limit,,trainings,0,true,,,"{""max_percent"": ""10""}"
+Reporting pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""NBV-SINGL-STATI-LICEN""}, {""quantity"": ""1"", ""sku"": ""OLD-REPORTS""}]}"
+Add-on base,requires,SSO-AUDIT,,0,true,,,"{""all_of"": [""NBV-REGIO-FOREC-LICEN""]}"
+Add-on bar,excludes,SSO-AUDIT,,0,true,,,"{""skus"": [""NBV-REGIO-FOREC-LICEN""]}"
+Long-term deal,term_discount,NBV-SINGL-STATI-LICEN,,0,true,,,"{""discount_pct"": ""5"", ""min_months"": 36}"
+Launch offer,term_discount,NBV-REGIO-FOREC-LICEN,,0,true,2027-03-01,2027-01-31,"{""discount_percent"": ""5"", ""min_months"": 12}"
+Platform sites,volume_tier,NBV-SINGL-STATI-LICEN,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""3600""}, {""from"": ""5"", ""unit_price"": ""4000""}]}"
+Meter bands,volume_tier,NBV-EXTRA-FOREC-CALL,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""from"": ""500"", ""unit_price"": ""1.9""}]}"
+Seat volume,volume_tier,NBV-SOIL-PROBE-FEED,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""155""}, {""from"": ""100"", ""unit_price"": ""108.5""}]}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""5"", ""skus"": [""NBV-SINGL-STATI-LICEN"", ""PARTNER-X""]}"
+Summer promotion,term_discount,NBV-SINGL-STATI-LICEN,,0,true,2026-06-01,2026-11-29,"{""discount_percent"": ""8"", ""min_months"": 12}"

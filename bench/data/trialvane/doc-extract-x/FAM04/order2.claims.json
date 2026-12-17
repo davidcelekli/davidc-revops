@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Non-renewal notice: 90 days prior to expiry, in writing, by either party",
+      "value": "90 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Please make sure that we have your money within 45 days of that date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: $929,460.00",
+      "value": "929460.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Beworks",
+      "value": "Beworks"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Service End Date: 07/31/2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Service Start Date: 08/01/2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Non-renewal notice: 90 days prior to expiry, in writing, by either party",
+      "value": "105 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Please make sure that we have your money within 45 days of that date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 3% of it.",
+      "value": 3
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Non-renewal notice: 97 days prior to expiry, in writing, by either party",
+      "value": "90 days"
+    }
+  ]
+}

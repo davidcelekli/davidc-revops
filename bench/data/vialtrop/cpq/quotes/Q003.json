@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Cass Vaelfourk",
+    "billing_email": "ap@queiltsuss.example",
+    "company_number": "CN-42286",
+    "name": "Queiltsuss",
+    "phone": "555-0131",
+    "po_number": "PO-3485",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-234577"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+      "quantity": "54",
+      "sku": "VLT-INSUL-BOX-CONTR"
+    }
+  ],
+  "name": "Order form: Queiltsuss",
+  "signatories": [
+    {
+      "email": "cass.vaelfourk@queiltsuss.example",
+      "name": "Cass Vaelfourk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "jory.ceisjel@vialtrop.example",
+      "name": "Jory Ceisjel",
+      "role": "provider",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Queiltsuss only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VIAL-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Vialtrop Ltd",
+    "seller_name": "Vialtrop",
+    "use_case": "Reporting for Queiltsuss"
+  }
+}

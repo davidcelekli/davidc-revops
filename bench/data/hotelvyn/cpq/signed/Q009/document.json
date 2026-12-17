@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Reipreind",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sable Founzam",
+      "email": "sable.founzam@reipreind.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Wivia",
+      "email": "wilf.wivia@hotelvyn.example",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8318759bfd03aaad10c77fdca5e2be7d612034540688b12dbd4eff2a5259d5f2",
+    "document.html": "e2f661e7daf609cdb260aee53e3618f5b794ecd4cbd5d3186b29d57a5ba74927",
+    "document.pdf": "5f942234b84188d5cd9d89892f0a31347a04efe189af0e0cd7ff6a6ff53ea74d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5f7768460393e1463c337a3373134abf6305aff7a8d9f6b62d71e3ae39ea54f0",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

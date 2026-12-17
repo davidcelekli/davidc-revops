@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Troxdan SA",
+      "value": "Troxdan SA"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: June 1, 2026",
+      "value": "2026-06-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Troxdan SA",
+      "value": "Troxdan SA Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Amendment Effective Date: June 8, 2026",
+      "value": "2026-06-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-9",
+      "page": 1,
+      "quote": "Neither party needs to cancel in order to bring this order to an end on its final day; it is only continuation that takes an act of both parties, namely a signed renewal order.",
+      "value": true
+    }
+  ]
+}

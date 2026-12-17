@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Priaridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Wounbraerk",
+      "email": "tamsin.wounbraerk@priaridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Treimbreix",
+      "email": "fia.treimbreix@notarille.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "c9c0fabbbd2b03e556ca3a034f30cfced89bb7dac631da405e35c64c47a607e7",
+    "document.html": "c1c9a3ba49decef58001b23413af6aad647c2c071b4bc9c4dfa8457f47b6295e",
+    "document.pdf": "fdba9a70458f9d3bdd5b7ce0fdb184dde1234476bfbdde42cdea8ed75a99a1bb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c1c05270bc5cbc0c268ece5f2340b20dce555e73b9b9c006ee284a5ead330168",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

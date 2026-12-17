@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Heixprei Oy",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 24,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Heixprei Oy",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40432",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Lene Durkbia",
+  "billing_email": "ap@heixprei.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Tutoriqa",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-TUTO-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Heixprei Oy only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tutoriqa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Lene Durkbia",
+   "email": "lene.durkbia@heixprei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Giaskdoss",
+   "email": "fia.giaskdoss@tutoriqa.example",
+   "title": "Campus Partnerships Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+     "quantity": "108",
+     "discount_percent": "3.35",
+     "sku": "TTR-STUDE-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TTR-FACUL-HELP-DESK"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+     "quantity": "108",
+     "discount_percent": "3.35",
+     "sku": "TTR-STUDE-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TTR-FACUL-HELP-DESK"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

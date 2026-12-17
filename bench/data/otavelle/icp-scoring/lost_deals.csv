@@ -1,0 +1,151 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000009,Tuvridge plc,tuvridge.example,Care homes,,,808,DE,,Series C,private,reporting,bi-k;billing-q,19.91,Price,,3668416.14
+O000014,Reiprund plc,reiprund.example,Care homes,,,227,DK,,Seed,private,compliance,billing-q;erp-z;ticketing-t,26.89,Timing,,591746.08
+O000015,Basswuss,basswuss.example,Optical chains,,,393,DK,,Seed,private,automation,hris-h,18.22,Timing,Tamberlyn,299240
+O000016,Starnmark,starnmark.example,Audiology clinics,,,4,NL,,Seed,private,reporting,billing-q,10.01,Competitor,Fernbrook,333952.72
+O000017,Graesfield Pty Ltd,graesfield.example,Care homes,,,6,DK,,Private,private,compliance,billing-q;crm-y;payments-p,29.9,Price,Fernbrook,364864.61
+O000018,Teihub,teihub.example,Audiology clinics,,,18,DK,,Public,private,operations,billing-q;payments-p,22.2,,,347942.4
+O000022,Praelmark,praelmark.example,Audiology clinics,,,15,SE,,Public,private,analytics,payments-p;ticketing-t,14.51,Missing feature,Orrimoor,265124.33
+O000024,Zultbase,zultbase.example,Care homes,,,7,SE,,Public,private,reporting,warehouse-x,2.18,,,272150.42
+O000026,Corkmere,corkmere.example,Care homes,,,9,NL,,Series A,private,reporting,billing-q;crm-y,27.28,No decision,Vantleigh,299796.1
+O000027,Praenfei plc,praenfei.example,Audiology clinics,,,208,DK,,Seed,private,automation,crm-y;warehouse-x,23.07,No budget,,329996.16
+O000032,Wiaridge plc,wiaridge.example,Optical chains,,,300,DK,,Public,private,operations,crm-y,6.38,,,870178.53
+O000034,Moucraft,moucraft.example,Care homes,,,8,SE,,Series C,private,compliance,warehouse-x,6.15,Champion left,,330666.22
+O000039,Thulthub,thulthub.example,Care homes,,,136,SE,,Series B,private,compliance,billing-q,26.16,No decision,,478657.07
+O000041,Tralbase,tralbase.example,Audiology clinics,,,9,NL,,Series C,private,automation,payments-p,21.27,,,472077.57
+O000043,Jaloft,jaloft.example,Care homes,,,32,DK,,Series B,private,automation,crm-y;hris-h;warehouse-x,21.27,Price,Orrimoor,409542.66
+O000045,Jusport Ltd,jusport.example,Audiology clinics,,,254,DK,,Series B,private,automation,ticketing-t;warehouse-x,3.85,Competitor,Vantleigh,662469.26
+O000047,Bekoult,bekoult.example,Audiology clinics,,,196,DK,,Private,private,operations,payments-p,25.83,Competitor,Tamberlyn,775932.1
+O000049,Preiline GmbH,preiline.example,Optical chains,,,18,DK,,Public,private,automation,bi-k,25.3,Price,,323123.59
+O000050,Beisport BV,beisport.example,Audiology clinics,,,32,DK,,Series A,private,compliance,billing-q,15.19,Price,,208076.1
+O000053,Gilstack plc,gilstack.example,Care homes,,,986,DK,,Series B,private,compliance,ticketing-t,18.91,Price,,2162666.61
+O000057,Hiford,hiford.example,Audiology clinics,,,434,SE,,Seed,private,operations,crm-y;hris-h,27.35,Price,,518962.59
+O000060,Quiquirk plc,quiquirk.example,Audiology clinics,,,75,SE,,Series C,private,compliance,billing-q;payments-p,22.4,Price,,1432171.01
+O000061,Priamere,priamere.example,Optical chains,,,1440,DK,,Series B,private,compliance,billing-q;erp-z;warehouse-x,8.24,Price,,1597995.63
+O000062,Syssworks Ltd,syssworks.example,Audiology clinics,,,1115,DK,,Seed,private,analytics,payments-p;warehouse-x,25.08,No budget,,1028524.77
+O000063,Vougi Oy,vougi.example,Care homes,,,2729,DK,,Series A,private,operations,crm-y,15.17,Timing,,1313748.8
+O000064,Cialoft,cialoft.example,Optical chains,,,60,DK,,Private,private,reporting,crm-y,4.55,Timing,Brightwold,1203792.01
+O000065,Staernridge,staernridge.example,Care homes,,,9,SE,,Series A,private,compliance,bi-k;hris-h;payments-p,7.75,Timing,,210483.15
+O000066,Fihend Pty Ltd,fihend.example,Optical chains,,,9,DE,,Seed,private,analytics,hris-h,24.43,Champion left,,245518.99
+O000069,Hogate,hogate.example,Audiology clinics,,,15,DK,,Private,private,analytics,billing-q;hris-h,18.4,No decision,,356244.35
+O000070,Vyvline Inc,vyvline.example,Audiology clinics,,,475,DK,,Series A,private,automation,warehouse-x,10.7,No decision,Fernbrook,698360
+O000071,Raegen LLC,raegen.example,Care homes,,,237,DK,,Public,private,analytics,crm-y,9,Price,,1406808
+O000073,Shegrove Ltd,shegrove.example,Audiology clinics,,,6,DK,,Series B,private,analytics,erp-z,29.27,Price,,209680.8
+O000074,Haemcraft,haemcraft.example,Optical chains,,,5,DE,,Public,private,analytics,bi-k;payments-p,26.27,Champion left,,267450.01
+O000075,Fivwell LLC,fivwell.example,Audiology clinics,,,14,DK,,Series B,private,analytics,bi-k;hris-h,24.19,Champion left,,267450
+O000076,Muford LLC,muford.example,Audiology clinics,,,1213,DK,,Series A,private,reporting,bi-k;erp-z;payments-p,11.45,Missing feature,,1565298.9
+O000077,Zufield,zufield.example,Optical chains,,,20,SE,,Series C,private,compliance,erp-z;ticketing-t;warehouse-x,28.72,Timing,Vantleigh,246856.37
+O000078,Tyvloft,tyvloft.example,Care homes,,,497,DK,,Public,private,operations,bi-k;billing-q,13.15,,,708254.3
+O000081,Shiabase Inc,shiabase.example,Audiology clinics,,,113,DK,,Private,private,reporting,billing-q;ticketing-t;warehouse-x,5.36,No decision,,675900
+O000082,Besstryl Pty Ltd,besstryl.example,Optical chains,,,106,SE,,Series C,private,automation,hris-h,15.06,,Tamberlyn,1010409.55
+O000083,Trouford BV,trouford.example,Optical chains,,,10,DK,,Public,private,compliance,payments-p;ticketing-t,28.19,Price,,415874.1
+O000089,Hylle,hylle.example,Audiology clinics,,,133,NL,,Public,private,operations,hris-h,4.76,Timing,,742451.18
+O000090,Diaswouv,diaswouv.example,Audiology clinics,,,16,NL,,Private,private,analytics,crm-y;warehouse-x,23.54,No decision,,232035.67
+O000091,Prianmark,prianmark.example,Audiology clinics,,,166,NL,,Public,private,compliance,payments-p;warehouse-x,21.27,No decision,,640260.93
+O000094,Fusshou,fusshou.example,Audiology clinics,,,10,DE,,Series B,private,operations,bi-k;ticketing-t,16.07,No budget,,253007.79
+O000095,Staexneir,staexneir.example,Optical chains,,,249,DK,,Series A,private,compliance,payments-p;warehouse-x,20.22,Missing feature,Brightwold,534465.86
+O000096,Zilline,zilline.example,Care homes,,,1271,NL,,Series B,private,operations,crm-y;hris-h;warehouse-x,11.97,No budget,Orrimoor,964693.7
+O000097,Progate BV,progate.example,Audiology clinics,,,27,NL,,Series A,private,analytics,billing-q;payments-p;ticketing-t,25.18,Timing,Vantleigh,249263.62
+O000098,Bestack,bestack.example,Audiology clinics,,,21,NL,,Seed,private,automation,erp-z;hris-h;warehouse-x,13.27,Competitor,Vantleigh,508207.47
+O000101,Shyshur Oy,shyshur.example,Optical chains,,,96,DK,,Public,private,analytics,crm-y,8.44,No budget,,463970
+O000103,Ressduth GmbH,ressduth.example,Optical chains,,,9,DK,,Seed,private,reporting,ticketing-t,5.25,No budget,Quessant,230209.92
+O000105,Shexbyr Ltd,shexbyr.example,Audiology clinics,,,2512,DK,,Series A,private,reporting,crm-y,25.27,Price,Orrimoor,1338840
+O000107,Kaevle Oy,kaevle.example,Optical chains,,,3044,SE,,Series A,private,analytics,warehouse-x,8.12,Champion left,,1447524.5
+O000109,Riloft,riloft.example,Audiology clinics,,,254,NL,,Private,private,operations,payments-p;warehouse-x,4.23,Price,,784734.54
+O000112,Cymgry BV,cymgry.example,Care homes,,,19,SE,,Series C,private,reporting,crm-y,16.57,Missing feature,Fernbrook,353871.99
+O000114,Proulvale,proulvale.example,Audiology clinics,,,61,DK,,Series B,private,operations,bi-k;payments-p,7.85,No decision,,650230.98
+O000115,Feicraft,feicraft.example,Optical chains,,,17,DK,,Public,private,reporting,bi-k;ticketing-t,28.78,Timing,Orrimoor,527550
+O000116,Memwous AG,memwous.example,Audiology clinics,,,476,SE,,Series C,private,analytics,crm-y;warehouse-x,7.7,Champion left,,576632.27
+O000117,Murnridge BV,murnridge.example,Care homes,,,508,DK,,Series A,private,operations,crm-y;warehouse-x,23.95,No decision,,300613.62
+O000119,Baworks,baworks.example,Audiology clinics,,,3191,DK,,Public,private,analytics,bi-k,15.97,Timing,,1892456.06
+O000123,Queport AG,queport.example,Optical chains,,,80,DK,,Series A,private,analytics,warehouse-x,20.84,Competitor,Tamberlyn,694605.28
+O000130,Peiline plc,peiline.example,Audiology clinics,,,60,DK,,Series A,private,compliance,erp-z;payments-p;warehouse-x,20.86,Timing,,570386.46
+O000131,Toworks,toworks.example,Audiology clinics,,,4827,DK,,Private,private,reporting,bi-k;hris-h,25.7,Price,Vantleigh,1757084.45
+O000132,Tharkshult,tharkshult.example,Audiology clinics,,,7,DK,,Series B,private,reporting,bi-k;erp-z;payments-p,19.1,Price,,232948.95
+O000139,Traskloft,traskloft.example,Optical chains,,,348,SE,,Public,private,automation,bi-k;hris-h;ticketing-t,17.62,Champion left,,1258029.08
+O000143,Doltfield,doltfield.example,Optical chains,,,7,DK,,Series C,private,operations,hris-h,15.57,Competitor,Tamberlyn,310755.04
+O000145,Ciarkloft,ciarkloft.example,Audiology clinics,,,5,DK,,Public,private,analytics,payments-p,7.88,,Vantleigh,293460
+O000149,Pysscraft Ltd,pysscraft.example,Optical chains,,,5,NL,,Public,private,reporting,billing-q,7.14,Timing,,265896.67
+O000151,Nydrurk Ltd,nydrurk.example,Optical chains,,,1418,DK,,Public,private,analytics,hris-h;payments-p;warehouse-x,9.1,Champion left,Fernbrook,1478530
+O000152,Tiamwell,tiamwell.example,Optical chains,,,2931,SE,,Public,private,reporting,bi-k,23.08,No decision,,752507.12
+O000158,Rybase,rybase.example,Optical chains,,,38,DK,,Series C,private,automation,bi-k,26.57,Missing feature,,303751.6
+O000159,Golridge Pty Ltd,golridge.example,Audiology clinics,,,4363,DK,,Series A,private,compliance,bi-k;ticketing-t,5.08,Price,,1671539
+O000164,Prerncraft BV,prerncraft.example,Care homes,,,26,DK,,Seed,private,analytics,warehouse-x,16.36,Timing,Vantleigh,324142.2
+O000172,Viport plc,viport.example,Optical chains,,,18,DE,,Private,private,compliance,billing-q;hris-h;ticketing-t,28.71,Competitor,Brightwold,394087.15
+O000175,Thysscam,thysscam.example,Audiology clinics,,,8,NL,,Seed,private,reporting,billing-q;ticketing-t;warehouse-x,24.94,Missing feature,,311076.22
+O000177,Driskgrove BV,driskgrove.example,Care homes,,,32,NL,,Private,private,operations,payments-p;warehouse-x,9.15,Competitor,Fernbrook,358736.65
+O000178,Koworks SA,koworks.example,Optical chains,,,1818,DE,,Series A,private,operations,crm-y;hris-h,4.23,No decision,,2850521.26
+O000180,Tuvhub AG,tuvhub.example,Care homes,,,27,DK,,Series C,private,compliance,payments-p,20.74,Price,,250065.75
+O000184,Drianhia AG,drianhia.example,Optical chains,,,180,SE,,Series A,private,analytics,hris-h;payments-p,23.25,Timing,,975496.73
+O000191,Quirnbo,quirnbo.example,Optical chains,,,21,DK,,Series C,private,automation,hris-h;warehouse-x,10.59,Timing,,233751.3
+O000192,Paernwell AG,paernwell.example,Care homes,,,41,DE,,Series B,private,operations,hris-h;payments-p,5.16,Champion left,,232414.04
+O000193,Ruvale LLC,ruvale.example,Audiology clinics,,,30,DK,,Seed,private,reporting,bi-k;hris-h;payments-p,5.25,Missing feature,Quessant,307645.82
+O000197,Grundyx,grundyx.example,Care homes,,,1008,DK,,Seed,private,reporting,bi-k;billing-q;payments-p,8.31,Champion left,Quessant,2915026.52
+O000198,Gendstack LLC,gendstack.example,Optical chains,,,42,SE,,Series C,private,operations,bi-k;crm-y,3.39,Champion left,,246321.48
+O000200,Kaeworks,kaeworks.example,Care homes,,,12,DK,,Public,private,automation,bi-k,2.59,Missing feature,,315182.8
+O000201,Kormark,kormark.example,Audiology clinics,,,6,DK,,Seed,private,automation,bi-k;crm-y,11.87,Champion left,,472640
+O000205,Felquae AG,felquae.example,Optical chains,,,181,DK,,Series C,private,automation,crm-y;erp-z;ticketing-t,13.47,Champion left,,1223380
+O000206,Sheloft BV,sheloft.example,Optical chains,,,563,DE,,Series A,private,analytics,bi-k;billing-q,14.68,Champion left,,1870237.86
+O000209,Pindpoint,pindpoint.example,Care homes,,,6,DE,,Seed,private,reporting,hris-h,7.46,Competitor,Tamberlyn,441345.97
+O000210,Paport,paport.example,Optical chains,,,35,NL,,Series B,private,operations,erp-z,18.48,No budget,,331529.65
+O000216,Ciaridge,ciaridge.example,Audiology clinics,,,43,SE,,Series A,private,compliance,bi-k,26.86,Competitor,Brightwold,267450.02
+O000225,Fyncraft,fyncraft.example,Audiology clinics,,,11,DK,,Series A,private,reporting,bi-k,15.13,Missing feature,,257554.35
+O000226,Miasworks SA,miasworks.example,Care homes,,,21,NL,,Private,private,compliance,crm-y;ticketing-t;warehouse-x,22.91,Price,,280512.58
+O000228,Bemere,bemere.example,Care homes,,,5484,SE,,Public,public,analytics,ticketing-t,1.17,No budget,,1375863.25
+O000229,Wonport,wonport.example,Optical chains,,,52,DK,,Private,private,automation,erp-z,14.46,Timing,,1308106.8
+O000231,Weirgrove,weirgrove.example,Care homes,,,8,SE,,Seed,private,analytics,billing-q;erp-z,7.2,No budget,,473591.64
+O000232,Sociask Inc,sociask.example,Audiology clinics,,,756,DE,,Series A,private,reporting,hris-h,27.51,Timing,,1433258
+O000238,Jaeport,jaeport.example,Optical chains,,,5,DK,,Series B,private,operations,payments-p;warehouse-x,28.95,Competitor,Brightwold,279000.36
+O000239,Cewo Inc,cewo.example,Optical chains,,,17,DK,,Private,private,compliance,billing-q;erp-z;warehouse-x,4.77,Competitor,Tamberlyn,392230
+O000240,Dryport Ltd,dryport.example,Care homes,,,5,DK,,Public,private,reporting,bi-k;payments-p;warehouse-x,27.5,Timing,,222518.4
+O000246,Riaxridge plc,riaxridge.example,Care homes,,,34,DE,,Private,private,reporting,warehouse-x,24.11,Competitor,Brightwold,319770.53
+O000247,Trurgrove plc,trurgrove.example,Audiology clinics,,,4,DK,,Private,private,reporting,bi-k;crm-y;warehouse-x,18.16,Price,,410788.28
+O000251,Pissnaelt,pissnaelt.example,Care homes,,,314,NL,,Series C,private,operations,hris-h;payments-p;ticketing-t,28.93,Price,Vantleigh,691443.87
+O000253,Hoxgate,hoxgate.example,Care homes,,,79,NL,,Series B,private,automation,billing-q;ticketing-t;warehouse-x,14.16,Price,,515460.3
+O000254,Meiti Oy,meiti.example,Optical chains,,,500,DK,,Private,private,compliance,bi-k;crm-y;hris-h,22.67,,,684069.36
+O000255,Cyxga,cyxga.example,Audiology clinics,,,24,DK,,Private,private,analytics,bi-k;ticketing-t,8.67,Missing feature,,374379.2
+O000257,Thiaxpoint SA,thiaxpoint.example,Optical chains,,,4,DK,,Series B,private,reporting,bi-k,26.96,Missing feature,Fernbrook,267450
+O000264,Kirkriarn,kirkriarn.example,Optical chains,,,42,DK,,Public,private,compliance,erp-z;payments-p;ticketing-t,24.26,No decision,,303114.92
+O000265,Kaemere GmbH,kaemere.example,Care homes,,,3897,DK,,Seed,private,analytics,bi-k,8.22,Competitor,Fernbrook,2462494.89
+O000266,Geskbase,geskbase.example,Optical chains,,,127,DK,,Series A,private,compliance,billing-q,10.52,,,506938.64
+O000268,Thiavbase Oy,thiavbase.example,Care homes,,,189,DK,,Public,private,operations,crm-y;hris-h;warehouse-x,19.54,No budget,,633022.86
+O000273,Quylwo,quylwo.example,Optical chains,,,25,SE,,Series A,private,analytics,hris-h;warehouse-x,23.71,,,347000.13
+O000274,Gendvess BV,gendvess.example,Care homes,,,40,DK,,Seed,private,reporting,hris-h,27.74,Champion left,,401583.93
+O000275,Dreisshub,dreisshub.example,Care homes,,,11,NL,,Private,private,compliance,payments-p;warehouse-x,3.15,Timing,,275950.06
+O000276,Groussmere Inc,groussmere.example,Optical chains,,,1949,DE,,Series B,private,reporting,bi-k;ticketing-t;warehouse-x,10.61,Champion left,,1028531.35
+O000277,Lifield plc,lifield.example,Audiology clinics,,,13,NL,,Series B,private,reporting,billing-q;hris-h;warehouse-x,8.16,Missing feature,,340445.91
+O000283,Wisgrou BV,wisgrou.example,Optical chains,,,21,DK,,Seed,private,operations,billing-q;erp-z,18.14,Competitor,Tamberlyn,337402.8
+O000285,Leitheisk,leitheisk.example,Audiology clinics,,,18,NL,,Public,private,analytics,erp-z;payments-p;warehouse-x,3.11,Champion left,,434756.48
+O000287,Cadun,cadun.example,Optical chains,,,284,SE,,Private,private,compliance,crm-y;payments-p,8.66,Price,,836100.57
+O000288,Shonmia,shonmia.example,Audiology clinics,,,24,DK,,Series A,private,compliance,erp-z;ticketing-t;warehouse-x,10.25,No decision,,278637.3
+O000289,Broxgate SA,broxgate.example,Care homes,,,6,DK,,Seed,private,operations,billing-q,10.97,No budget,Vantleigh,325357.22
+O000290,Peiwell Ltd,peiwell.example,Audiology clinics,,,2254,DK,,Series C,private,operations,billing-q;hris-h;warehouse-x,23.82,Missing feature,,1585738.66
+O000297,Tossgrove,tossgrove.example,Care homes,,,5405,DK,,Private,private,reporting,billing-q;crm-y;ticketing-t,5.41,Price,,2368872.9
+O000299,Cassridge SA,cassridge.example,Care homes,,,14,DE,,Public,private,reporting,bi-k,16.54,Missing feature,,370866.55
+O000304,Fymere,fymere.example,Care homes,,,33,NL,,Series B,private,automation,erp-z;ticketing-t,26.65,Champion left,Fernbrook,251938.96
+O000306,Jounmark LLC,jounmark.example,Care homes,,,344,SE,,Public,private,compliance,ticketing-t;warehouse-x,18.7,Competitor,Tamberlyn,1075410.94
+O000316,Widrei Inc,widrei.example,Audiology clinics,,,163,DE,,Public,private,analytics,payments-p;ticketing-t,22.24,Price,Orrimoor,392015.86
+O000321,Lexworks,lexworks.example,Optical chains,,,5,SE,,Series B,private,operations,payments-p;ticketing-t,28.28,Champion left,,382150.09
+O000323,Broskmark LLC,broskmark.example,Audiology clinics,,,20,DK,,Series C,private,reporting,bi-k;crm-y;payments-p,26.31,,,236158.35
+O000324,Siathstack,siathstack.example,Optical chains,,,35,NL,,Public,private,analytics,hris-h;payments-p;warehouse-x,11.41,No budget,,404113.21
+O000325,Stouline GmbH,stouline.example,Care homes,,,6,DK,,Seed,private,analytics,bi-k;warehouse-x,28.58,Price,,244678.2
+O000332,Meivprael,meivprael.example,Care homes,,,6,DE,,Public,private,automation,billing-q,5.71,Timing,,254879.69
+O000333,Loundfield BV,loundfield.example,Audiology clinics,,,63,NL,,Public,private,automation,payments-p,10.14,Price,,1149406.21
+O000340,Thoucraft,thoucraft.example,Optical chains,,,10,DK,,Series A,private,reporting,warehouse-x,5.92,Champion left,,230541.9
+O000341,Herfield,herfield.example,Audiology clinics,,,456,DE,,Series B,private,reporting,hris-h,16.87,No budget,Orrimoor,531362.16
+O000346,Jumark,jumark.example,Care homes,,,66,DK,,Seed,private,reporting,crm-y;hris-h,21.84,No budget,Tamberlyn,733508.1
+O000349,Verkbry GmbH,verkbry.example,Care homes,,,84,DK,,Series C,private,automation,ticketing-t,8.22,Price,Vantleigh,427665.02
+O000352,Drouford,drouford.example,Audiology clinics,,,196,SE,,Private,private,analytics,billing-q;erp-z;warehouse-x,16.12,Competitor,Fernbrook,712200.9
+O000358,Grutre BV,grutre.example,Audiology clinics,,,87,DE,,Series A,private,analytics,crm-y,11.27,No decision,,998988.41
+O000360,Grunworks AG,grunworks.example,Optical chains,,,7,DE,,Seed,private,automation,hris-h;warehouse-x,21.69,No decision,,579258.84
+O000361,Rovloft Pty Ltd,rovloft.example,Audiology clinics,,,10,NL,,Private,private,operations,payments-p;ticketing-t,14.1,No decision,,254997.75
+O000362,Hibase Inc,hibase.example,Optical chains,,,3802,DK,,Private,private,automation,erp-z;ticketing-t,5.8,Champion left,Orrimoor,2499211.25
+O000363,Girworks Oy,girworks.example,Care homes,,,140,DE,,Private,private,analytics,crm-y;erp-z;ticketing-t,12.98,,,698644.2
+O000366,Hialthub Oy,hialthub.example,Optical chains,,,32,DK,,Series C,private,operations,payments-p,11.41,Competitor,Orrimoor,237228.15
+O000369,Posgrove,posgrove.example,Audiology clinics,,,18,NL,,Seed,private,reporting,ticketing-t,7.88,Champion left,,239457.81
+O000370,Giarnloft,giarnloft.example,Optical chains,,,1889,DK,,Public,private,reporting,billing-q;payments-p;warehouse-x,4.08,No decision,Quessant,2353723.14
+O000371,Hiltcraft BV,hiltcraft.example,Audiology clinics,,,95,DK,,Private,private,reporting,billing-q;ticketing-t;warehouse-x,23.57,Missing feature,Vantleigh,701413.52
+O000378,Draetrialt Oy,draetrialt.example,Care homes,,,20,DE,,Seed,private,operations,billing-q;ticketing-t,27.08,Timing,,398303.25
+O000379,Weiltford,weiltford.example,Optical chains,,,45,DK,,Public,private,operations,ticketing-t,10.67,,,213508.6
+O000380,Maevfield AG,maevfield.example,Audiology clinics,,,619,DE,,Private,private,operations,erp-z,20.99,,Fernbrook,941834.41
+O000385,Sonworks plc,sonworks.example,Care homes,,,56,DK,,Series C,private,compliance,bi-k;ticketing-t,25.88,Competitor,Brightwold,435528.48

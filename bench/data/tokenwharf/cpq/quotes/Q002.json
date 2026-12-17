@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Ugo Thuskrei",
+    "billing_email": "ap@canci.example",
+    "company_number": "CN-62396",
+    "name": "Canci",
+    "phone": "555-0146",
+    "po_number": "PO-3034",
+    "registered_address": "18 Example Road",
+    "tax_id": "EX-TAX-683811"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "29",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Canci",
+  "signatories": [
+    {
+      "email": "ugo.thuskrei@canci.example",
+      "name": "Ugo Thuskrei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gale.jiaxgreim@tokenwharf.example",
+      "name": "Gale Jiaxgreim",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Canci only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Reporting for Canci"
+  }
+}

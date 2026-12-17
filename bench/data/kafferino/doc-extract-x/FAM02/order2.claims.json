@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Order Date: 15/07/2025",
+      "value": "2025-07-15"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The Service Charge shall be R$9,360.00 for each calendar month during which the Services are provided, with part months charged on a daily pro rata basis.",
+      "value": "9360.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: R$196,560.00",
+      "value": "196560.00"
+    },
+    {
+      "field": "free_months",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The Hirer has use of the equipment throughout the hire period but is not asked to pay for all of it: at the start of the Initial Term, hire is waived for 3 months.",
+      "value": 3
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "90 days"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Order Date: 15/07/2025",
+      "value": "2025-08-15"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The Service Charge shall be R$9,360.00 for each calendar month during which the Services are provided, with part months charged on a daily pro rata basis.",
+      "value": "10296.00"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Order Date: 22/07/2025",
+      "value": "2025-07-15"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "application",
+ "signals": {
+  "referral_overrides": {
+   "direction": "lower",
+   "label": "referral overrides",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

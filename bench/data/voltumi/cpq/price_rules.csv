@@ -1,0 +1,9 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Legacy pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""VLT-SITE-PLATF-FEE""}, {""quantity"": ""1"", ""sku"": ""VLT-RETIR-LOG-EXPOR""}]}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""8"", ""skus"": [""VLT-SITE-PLATF-FEE"", ""PARTNER-AUDIT""]}"
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""max_percent"": ""10""}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Unit minimum,minimum,VLT-CONNE-CONTR,,0,true,,,"{""min_quantity"": ""5""}"
+Volume steps,volume_tier,VLT-MANAG-ENERG,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""discount_percent"": ""0"", ""from"": ""0""}, {""discount_percent"": ""8"", ""from"": ""10000""}, {""discount_percent"": ""15"", ""from"": ""100000""}]}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""5""}"

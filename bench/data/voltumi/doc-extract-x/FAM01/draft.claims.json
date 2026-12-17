@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 October 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Kyxvale",
+      "value": "Kyxvale"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 10%.",
+      "value": 10
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 October 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Kyxvale",
+      "value": "Kyxvale Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: 8 October 2025",
+      "value": "2025-10-01"
+    }
+  ]
+}

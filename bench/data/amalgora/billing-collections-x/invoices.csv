@@ -1,0 +1,61 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Tiafield BV,FAM01-order-P1,2024-04-01,2024-07-30,2024-04-01,2024-09-30,28800,GBP,invoice,recurring,paid,2024-07-30,Gale Trornfyth
+B-FAM01-order-P1-002,Tiafield BV,FAM01-order-P1,2024-10-01,2025-01-29,2024-10-01,2025-03-31,28800,GBP,invoice,recurring,paid,2025-01-29,Gale Trornfyth
+B-FAM01-order-P2-001,Tiafield BV,FAM01-order-P2,2025-04-01,2025-07-30,2025-04-01,2025-09-30,32640,GBP,invoice,recurring,paid,2025-07-30,Gale Trornfyth
+B-FAM01-order-P2-002,Tiafield BV,FAM01-order-P2,2025-10-01,2026-01-29,2025-10-01,2026-03-31,32640,GBP,invoice,recurring,paid,2026-01-29,Gale Trornfyth
+B-FAM01-order-P3-001,Tiafield BV,FAM01-order-P3,2026-04-01,2026-07-30,2026-04-01,2026-09-30,32640,GBP,invoice,recurring,paid,2026-07-30,Gale Trornfyth
+B-FAM01-order-P3-002,Tiafield BV,FAM01-order-P3,2026-10-01,2027-01-29,2026-10-01,2027-03-31,32640,GBP,invoice,recurring,open,,Gale Trornfyth
+B-FAM02-order1-P1-001,Foxworks,FAM02-order1-P1,2024-12-01,2024-12-31,2024-11-01,2024-11-30,570,GBP,invoice,recurring,paid,2024-12-31,Gale Trornfyth
+B-FAM02-order1-P1-002,Foxworks,FAM02-order1-P1,2025-01-01,2025-01-31,2024-12-01,2024-12-31,570,GBP,invoice,recurring,paid,2025-01-31,Gale Trornfyth
+B-FAM02-order1-P1-003,Foxworks,FAM02-order1-P1,2025-02-01,2025-03-03,2025-01-01,2025-01-31,570,GBP,invoice,recurring,paid,2025-03-03,Gale Trornfyth
+B-FAM02-order1-P1-004,Foxworks,FAM02-order1-P1,2025-03-01,2025-03-31,2025-02-01,2025-02-28,570,GBP,invoice,recurring,paid,2025-03-31,Gale Trornfyth
+B-FAM02-order1-P1-005,Foxworks,FAM02-order1-P1,2025-04-01,2025-05-01,2025-03-01,2025-03-31,570,GBP,invoice,recurring,paid,2025-05-01,Gale Trornfyth
+B-FAM02-order1-P1-006,Foxworks,FAM02-order1-P1,2025-05-01,2025-05-31,2025-04-01,2025-04-30,570,GBP,invoice,recurring,paid,2025-05-31,Gale Trornfyth
+B-FAM02-order1-P1-007,Foxworks,FAM02-order1-P1,2025-06-01,2025-07-01,2025-05-01,2025-05-31,570,GBP,invoice,recurring,paid,2025-07-01,Gale Trornfyth
+B-FAM02-order1-P1-008,Foxworks,FAM02-order1-P1,2025-07-01,2025-07-31,2025-06-01,2025-06-30,570,GBP,invoice,recurring,paid,2025-07-31,Gale Trornfyth
+B-FAM02-order1-P1-009,Foxworks,FAM02-order1-P1,2025-08-01,2025-08-31,2025-07-01,2025-07-31,570,GBP,invoice,recurring,paid,2025-08-31,Gale Trornfyth
+B-FAM02-order1-P1-010,Foxworks,FAM02-order1-P1,2025-09-01,2025-10-01,2025-08-01,2025-08-31,570,GBP,invoice,recurring,paid,2025-10-01,Gale Trornfyth
+B-FAM02-order1-P1-011,Foxworks,FAM02-order1-P1,2025-10-01,2025-10-31,2025-09-01,2025-09-30,570,GBP,invoice,recurring,paid,2025-10-31,Gale Trornfyth
+B-FAM02-order2-P1-001,Foxworks,FAM02-order2-P1,2025-08-01,2025-09-30,2025-08-01,2025-10-31,5175,GBP,invoice,recurring,paid,2025-09-30,Gale Trornfyth
+B-FAM02-order2-P1-002,Foxworks,FAM02-order2-P1,2025-11-01,2025-12-31,2025-11-01,2026-01-31,5175,GBP,invoice,recurring,paid,2025-12-31,Gale Trornfyth
+B-FAM02-order2-P1-003,Foxworks,FAM02-order2-P1,2026-02-01,2026-04-02,2026-02-01,2026-04-30,5175,GBP,invoice,recurring,paid,2026-04-02,Gale Trornfyth
+B-FAM02-order2-P1-004,Foxworks,FAM02-order2-P1,2026-05-01,2026-06-30,2026-05-01,2026-07-31,5175,GBP,invoice,recurring,paid,2026-06-30,Gale Trornfyth
+B-FAM02-order2-P1-005,Foxworks,FAM02-order2-P1,2026-08-01,2026-09-30,2026-08-01,2026-10-31,5175,GBP,invoice,recurring,paid,2026-09-30,Gale Trornfyth
+B-FAM02-order2-P1-006,Foxworks,FAM02-order2-P1,2026-11-01,2026-12-31,2026-11-01,2027-01-31,5175,GBP,invoice,recurring,open,,Gale Trornfyth
+B-FAM03-order1-P1-001,Farridge Pty Ltd,FAM03-order1-P1,2025-05-01,2025-05-31,2025-04-01,2025-04-30,1080,USD,invoice,recurring,paid,2025-05-31,Gale Trornfyth
+B-FAM03-order1-P1-002,Farridge Pty Ltd,FAM03-order1-P1,2025-06-01,2025-07-01,2025-05-01,2025-05-31,1080,USD,invoice,recurring,paid,2025-07-01,Gale Trornfyth
+B-FAM03-order1-P1-003,Farridge Pty Ltd,FAM03-order1-P1,2025-07-01,2025-07-31,2025-06-01,2025-06-30,1080,USD,invoice,recurring,paid,2025-07-31,Gale Trornfyth
+B-FAM03-order1-P1-004,Farridge Pty Ltd,FAM03-order1-P1,2025-08-01,2025-08-31,2025-07-01,2025-07-31,1080,USD,invoice,recurring,paid,2025-08-31,Gale Trornfyth
+B-FAM03-order1-P1-005,Farridge Pty Ltd,FAM03-order1-P1,2025-09-01,2025-10-01,2025-08-01,2025-08-31,1080,USD,invoice,recurring,paid,2025-10-01,Gale Trornfyth
+B-FAM03-order1-P1-006,Farridge Pty Ltd,FAM03-order1-P1,2025-10-01,2025-10-31,2025-09-01,2025-09-30,1080,USD,invoice,recurring,paid,2025-10-31,Gale Trornfyth
+B-FAM03-order1-P1-007,Farridge Pty Ltd,FAM03-order1-P1,2025-11-01,2025-12-01,2025-10-01,2025-10-31,1080,USD,invoice,recurring,paid,2025-12-01,Gale Trornfyth
+B-FAM03-order1-P1-008,Farridge Pty Ltd,FAM03-order1-P1,2025-12-01,2025-12-31,2025-11-01,2025-11-30,1080,USD,invoice,recurring,paid,2025-12-31,Gale Trornfyth
+B-FAM03-order1-P1-009,Farridge Pty Ltd,FAM03-order1-P1,2026-01-01,2026-01-31,2025-12-01,2025-12-31,1080,USD,invoice,recurring,paid,2026-01-31,Gale Trornfyth
+B-FAM03-order1-P1-010,Farridge Pty Ltd,FAM03-order1-P1,2026-02-01,2026-03-03,2026-01-01,2026-01-31,1080,USD,invoice,recurring,paid,2026-03-03,Gale Trornfyth
+B-FAM03-order1-P1-011,Farridge Pty Ltd,FAM03-order1-P1,2026-03-01,2026-03-31,2026-02-01,2026-02-28,1080,USD,invoice,recurring,paid,2026-03-31,Gale Trornfyth
+B-FAM03-order1-P1-012,Farridge Pty Ltd,FAM03-order1-P1,2026-04-01,2026-05-01,2026-03-01,2026-03-31,1080,USD,invoice,recurring,paid,2026-05-01,Gale Trornfyth
+B-FAM03-order1-P1-013,Farridge Pty Ltd,FAM03-order1-P1,2026-05-01,2026-05-31,2026-04-01,2026-04-30,1080,USD,invoice,recurring,paid,2026-05-31,Gale Trornfyth
+B-FAM03-order1-P1-014,Farridge Pty Ltd,FAM03-order1-P1,2026-06-01,2026-07-01,2026-05-01,2026-05-31,1080,USD,invoice,recurring,paid,2026-07-01,Gale Trornfyth
+B-FAM03-order1-P1-015,Farridge Pty Ltd,FAM03-order1-P1,2026-07-01,2026-07-31,2026-06-01,2026-06-30,1080,USD,invoice,recurring,paid,2026-07-31,Gale Trornfyth
+B-FAM03-order1-P1-016,Farridge Pty Ltd,FAM03-order1-P1,2026-08-01,2026-08-31,2026-07-01,2026-07-31,1080,USD,invoice,recurring,paid,2026-08-31,Gale Trornfyth
+B-FAM03-order1-P1-017,Farridge Pty Ltd,FAM03-order1-P1,2026-09-01,2026-10-01,2026-08-01,2026-08-31,1080,USD,invoice,recurring,paid,2026-10-01,Gale Trornfyth
+B-FAM03-order1-P1-018,Farridge Pty Ltd,FAM03-order1-P1,2026-10-01,2026-10-31,2026-09-01,2026-09-30,1080,USD,invoice,recurring,paid,2026-10-31,Gale Trornfyth
+B-FAM03-order1-P1-019,Farridge Pty Ltd,FAM03-order1-P1,2026-11-01,2026-12-01,2026-10-01,2026-10-31,1080,USD,invoice,recurring,open,,Gale Trornfyth
+B-FAM04-order-P1-001,Trutheim,FAM04-order-P1,2024-03-01,2024-04-15,2024-03-01,2024-05-31,2400,GBP,invoice,recurring,paid,2024-04-15,Gale Trornfyth
+B-FAM04-order-P1-002,Trutheim,FAM04-order-P1,2024-06-01,2024-07-16,2024-06-01,2024-08-31,2400,GBP,invoice,recurring,paid,2024-07-16,Gale Trornfyth
+B-FAM04-order-P1-003,Trutheim,FAM04-order-P1,2024-09-01,2024-10-16,2024-09-01,2024-11-30,2400,GBP,invoice,recurring,paid,2024-10-16,Gale Trornfyth
+B-FAM04-order-P1-004,Trutheim,FAM04-order-P1,2024-12-01,2025-01-15,2024-12-01,2025-02-28,2400,GBP,invoice,recurring,paid,2025-01-15,Gale Trornfyth
+B-FAM04-order-P2-001,Trutheim,FAM04-order-P2,2025-03-01,2025-04-15,2025-03-01,2025-05-31,3600,GBP,invoice,recurring,paid,2025-04-15,Gale Trornfyth
+B-FAM04-order-P2-002,Trutheim,FAM04-order-P2,2025-06-01,2025-07-16,2025-06-01,2025-08-31,3600,GBP,invoice,recurring,paid,2025-07-16,Gale Trornfyth
+B-FAM04-order-P2-003,Trutheim,FAM04-order-P2,2025-09-01,2025-10-16,2025-09-01,2025-11-30,3600,GBP,invoice,recurring,paid,2025-10-16,Gale Trornfyth
+B-FAM04-order-P2-004,Trutheim,FAM04-order-P2,2025-12-01,2026-01-15,2025-12-01,2026-02-28,3600,GBP,invoice,recurring,paid,2026-01-15,Gale Trornfyth
+B-FAM04-order-P3-001,Praessveix SA,FAM04-order-P3,2026-03-01,2026-04-15,2026-03-01,2026-05-31,3600,GBP,invoice,recurring,paid,2026-04-15,Gale Trornfyth
+B-FAM04-order-P3-002,Praessveix SA,FAM04-order-P3,2026-06-01,2026-07-16,2026-06-01,2026-08-31,3600,GBP,invoice,recurring,paid,2026-07-16,Gale Trornfyth
+B-FAM04-order-P3-003,Praessveix SA,FAM04-order-P3,2026-09-01,2026-10-16,2026-09-01,2026-11-30,3600,GBP,invoice,recurring,paid,2026-10-16,Gale Trornfyth
+B-FAM05-order1-P1-001,Pamark BV,FAM05-order1-P1,2025-06-01,2025-07-01,2025-06-01,2025-08-31,2400,GBP,invoice,recurring,paid,2025-07-01,Gale Trornfyth
+B-FAM05-order1-P1-002,Pamark BV,FAM05-order1-P1,2025-09-01,2025-10-01,2025-09-01,2025-11-30,2400,GBP,invoice,recurring,paid,2025-10-01,Gale Trornfyth
+B-FAM05-order1-P2-001,Pamark BV,FAM05-order1-P2,2025-12-01,2025-12-31,2025-12-01,2026-02-28,3360,GBP,invoice,recurring,paid,2025-12-31,Gale Trornfyth
+B-FAM05-order1-P2-002,Pamark BV,FAM05-order1-P2,2026-03-01,2026-03-31,2026-03-01,2026-05-31,3360,GBP,invoice,recurring,paid,2026-03-31,Gale Trornfyth
+B-FAM05-order1-P3-001,Pamark BV,FAM05-order1-P3,2026-06-01,2026-07-01,2026-06-01,2026-08-31,3360,GBP,invoice,recurring,paid,2026-07-01,Gale Trornfyth
+B-FAM05-order1-P3-002,Pamark BV,FAM05-order1-P3,2026-09-01,2026-10-01,2026-09-01,2026-11-30,3360,GBP,invoice,recurring,paid,2026-10-01,Gale Trornfyth
+B-FAM05-order2-P1-001,Pamark BV,FAM05-order2-P1,2026-06-01,2026-08-30,2026-06-01,2027-05-31,5400,GBP,invoice,recurring,paid,2026-08-30,Gale Trornfyth

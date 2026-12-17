@@ -1,0 +1,59 @@
+{
+  "currency": "NOK",
+  "customer": {
+    "billing_address": "58 Example Road",
+    "billing_contact": "Dov Jouhia",
+    "billing_email": "ap@thoridge.example",
+    "company_number": "CN-71405",
+    "name": "Thoridge",
+    "phone": "555-0133",
+    "po_number": "PO-6118",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-943362"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SKL-SCHOO-EDITI"
+    },
+    {
+      "quantity": "10",
+      "sku": "SKL-PUPIL-LICEN"
+    }
+  ],
+  "name": "Order form: Thoridge",
+  "signatories": [
+    {
+      "email": "dov.jouhia@thoridge.example",
+      "name": "Dov Jouhia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "jory.breimtun@skolvente.example",
+      "name": "Jory Breimtun",
+      "role": "provider",
+      "title": "School Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NO",
+    "entities_covered": "Thoridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SKOL-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NO",
+    "seller_legal_name": "Skolvente Inc.",
+    "seller_name": "Skolvente",
+    "use_case": "Compliance for Thoridge"
+  }
+}

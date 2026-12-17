@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "23 Example Road",
+    "billing_contact": "Yves Meilpryrk",
+    "billing_email": "ap@ciasline.example",
+    "company_number": "CN-14589",
+    "name": "Ciasline",
+    "phone": "555-0130",
+    "po_number": "PO-9996",
+    "registered_address": "45 Example Road",
+    "tax_id": "EX-TAX-174300"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+      "quantity": "26",
+      "sku": "TND-ENCRY-FIELD-RADIO"
+    }
+  ],
+  "name": "Order form: Ciasline",
+  "signatories": [
+    {
+      "email": "yves.meilpryrk@ciasline.example",
+      "name": "Yves Meilpryrk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.dorgrae@tenderlox.example",
+      "name": "Bram Dorgrae",
+      "role": "provider",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Ciasline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TEND-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tenderlox Inc.",
+    "seller_name": "Tenderlox",
+    "use_case": "Analytics for Ciasline"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "key_integrations": [
+  "calendar_sync",
+  "letting_portal"
+ ],
+ "motion": "plg",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "site_visits": {
+   "weigth": 10
+  }
+ },
+ "weights": "start"
+}

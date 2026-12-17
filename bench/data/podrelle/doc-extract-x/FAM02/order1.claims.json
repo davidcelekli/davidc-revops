@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 90 days before the current term ends.",
+      "value": "90 days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 2,
+      "quote": "The last day covered by what you are paying for is April 30, 2027, which makes 36 months in all.",
+      "value": "2027-04-30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: 04/08/2024",
+      "value": "2024-04-08"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Ciandline Oy",
+      "value": "Ciandline Oy"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 2,
+      "quote": "You will have access from May 1, 2024.",
+      "value": "2024-05-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 2,
+      "quote": "The last day covered by what you are paying for is April 30, 2027, which makes 36 months in all.",
+      "value": 36
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 90 days before the current term ends.",
+      "value": "105 days"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "The last day covered by what you are paying for is April 30, 2027, which makes 36 months in all.",
+      "value": "2027-05-30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 97 days before the current term ends.",
+      "value": "90 days"
+    }
+  ]
+}

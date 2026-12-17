@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Varidge",
+      "value": "Varidge"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 20 February 2025",
+      "value": "2025-02-20"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "You will have access from 1 March 2025.",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Charges shall accrue from day to day and shall be invoiced monthly in arrear, each invoice relating to the calendar month last ended.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Managed service retainer: R$24,570.00 / month, plus applicable taxes.",
+      "value": "24570.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Client: Varidge",
+      "value": "Varidge Holdings"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 20 February 2025",
+      "value": "2025-03-20"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "All invoices are due and payable within 45 days of the invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: 27 February 2025",
+      "value": "2025-02-20"
+    }
+  ]
+}

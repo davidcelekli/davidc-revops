@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Notwithstanding Vendor's standard payment terms, Customer shall pay each invoice under this Order Form within 120 days of the invoice date.",
+      "value": "Net 120"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 March 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Gossstack",
+      "value": "Gossstack"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": "90 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Notwithstanding Vendor's standard payment terms, Customer shall pay each invoice under this Order Form within 120 days of the invoice date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 March 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term.",
+      "value": "90 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Notwithstanding Vendor's standard payment terms, Customer shall pay each invoice under this Order Form within 127 days of the invoice date.",
+      "value": "Net 120"
+    }
+  ]
+}

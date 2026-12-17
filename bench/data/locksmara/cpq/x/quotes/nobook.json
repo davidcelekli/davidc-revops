@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Tibase BV",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Tibase BV",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40469",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Sian Lumshum",
+  "billing_email": "ap@tibase.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Locksmara",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-LOCK-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Tibase BV only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Locksmara",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sian Lumshum",
+   "email": "sian.lumshum@tibase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Tamsin Drissym",
+   "email": "tamsin.drissym@locksmara.example",
+   "title": "Property Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "LCK-BUILD-ACCES-PLAN"
+  },
+  {
+   "quantity": "25",
+   "sku": "LCK-CONNE-DOOR"
+  }
+ ]
+}

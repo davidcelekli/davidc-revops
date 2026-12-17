@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Waenfield Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Greer Quessgro",
+      "email": "greer.quessgro@waenfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Bresssturk",
+      "email": "edda.bresssturk@otavelle.example",
+      "title": "Clinic Acquisition Manager"
+    }
+  ],
+  "files": {
+    "document.md": "65565322cbfb33cdf34b4f2c411acc656073186e5ab43b8549f3f6036aa489e4",
+    "document.html": "c388178fdf15cfcf90e5a06f6f542a5f548ef2fd8a2c5d67cc2a8caee22f0578",
+    "document.pdf": "fb13e0984d257b2f1ed454ee283b29842983480c258bd08a434cdf7b59c95858"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ea1f885b59ce732d015970ab8a28d0e40c7c0f95546591a04ed48f84affb8d35",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

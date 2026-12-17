@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "54 Example Road",
+    "billing_contact": "Dov Moulia",
+    "billing_email": "ap@neirbor.example",
+    "company_number": "CN-54956",
+    "name": "Neirbor",
+    "phone": "555-0177",
+    "po_number": "PO-8838",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-315609"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "32",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Neirbor",
+  "signatories": [
+    {
+      "email": "dov.moulia@neirbor.example",
+      "name": "Dov Moulia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "noor.jyndgaess@fraxolog.example",
+      "name": "Noor Jyndgaess",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CZ",
+    "entities_covered": "Neirbor only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Analytics for Neirbor"
+  }
+}

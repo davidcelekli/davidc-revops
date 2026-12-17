@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: June 1, 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $1,008,060.00",
+      "value": "1008060.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Zivwell",
+      "value": "Zivwell"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Effective Date: June 1, 2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Annual Subscription Fee: $1,008,060.00",
+      "value": "1108866.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Customer Name: Zivwell",
+      "value": "Zivwell"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Effective Date: June 8, 2025",
+      "value": "2025-06-01"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TUTO-Q008",
+      "quote_sha256": "0940130bafc4471319c11eedfec1513edf1bfd575972c17b5a0d47a857993176",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Drornvurk",
+          "email": "yara.drornvurk@quishou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Veirnky",
+          "email": "sable.veirnky@tutoriqa.example"
+        }
+      ],
+      "document_sha256": "dda20920bf40094070f2c7a7577e78d098d047f83ea20276a5fa46acd079f1fd",
+      "manifest_sha256": "a65d09fb1078b04e18de4cdf62af498b1b01b57c6ce4d0fdbf388f2f6c96eb37",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6286198ac22b22cc3a5f15fd26c9a13e8b69bfe967746f68aa0c7abf754eb9d6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Drornvurk",
+      "email": "yara.drornvurk@quishou.example",
+      "signature_text": "Yara Drornvurk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "dda20920bf40094070f2c7a7577e78d098d047f83ea20276a5fa46acd079f1fd",
+      "manifest_sha256": "a65d09fb1078b04e18de4cdf62af498b1b01b57c6ce4d0fdbf388f2f6c96eb37",
+      "prev_hash": "6286198ac22b22cc3a5f15fd26c9a13e8b69bfe967746f68aa0c7abf754eb9d6",
+      "hash": "dec227847526f332328d7e350034b698b385931e2b15b24e31589b74321ca914"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Veirnky",
+      "email": "sable.veirnky@tutoriqa.example",
+      "signature_text": "Sable Veirnky",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dda20920bf40094070f2c7a7577e78d098d047f83ea20276a5fa46acd079f1fd",
+      "manifest_sha256": "a65d09fb1078b04e18de4cdf62af498b1b01b57c6ce4d0fdbf388f2f6c96eb37",
+      "prev_hash": "dec227847526f332328d7e350034b698b385931e2b15b24e31589b74321ca914",
+      "hash": "04c63496c5acc5f1546ef1749595cd6e6c29c89262f1427aca95c726976d9b74"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dda20920bf40094070f2c7a7577e78d098d047f83ea20276a5fa46acd079f1fd",
+      "manifest_sha256": "a65d09fb1078b04e18de4cdf62af498b1b01b57c6ce4d0fdbf388f2f6c96eb37",
+      "prev_hash": "04c63496c5acc5f1546ef1749595cd6e6c29c89262f1427aca95c726976d9b74",
+      "hash": "87b6f92bcd74353c3cb30cec0243b0bcc38b283899ca6afdb0559a10ce37c9b0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "27990bd904ed9d9d61c30e4bfd2bcb50cf6d337b03db1c784df95c5e69413f60",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dda20920bf40094070f2c7a7577e78d098d047f83ea20276a5fa46acd079f1fd",
+      "manifest_sha256": "a65d09fb1078b04e18de4cdf62af498b1b01b57c6ce4d0fdbf388f2f6c96eb37",
+      "prev_hash": "87b6f92bcd74353c3cb30cec0243b0bcc38b283899ca6afdb0559a10ce37c9b0",
+      "hash": "0fbf690ab66866722106e12ed202ccb744100f83739b63a7049ffb374c35dd57"
+    }
+  ]
+}

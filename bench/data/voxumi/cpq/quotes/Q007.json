@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "44 Example Road",
+    "billing_contact": "Otto Shyme",
+    "billing_email": "ap@reiloft.example",
+    "company_number": "CN-17806",
+    "name": "Reiloft",
+    "phone": "555-0179",
+    "po_number": "PO-9221",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-882010"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "VXM-SPEEC-PLATF-FEE"
+    },
+    {
+      "quantity": "44",
+      "sku": "VXM-CONCU-STREA"
+    }
+  ],
+  "name": "Order form: Reiloft",
+  "signatories": [
+    {
+      "email": "otto.shyme@reiloft.example",
+      "name": "Otto Shyme",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.stuvfia@voxumi.example",
+      "name": "Ada Stuvfia",
+      "role": "provider",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Reiloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOXU-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Voxumi Inc.",
+    "seller_name": "Voxumi",
+    "use_case": "Operations for Reiloft"
+  }
+}

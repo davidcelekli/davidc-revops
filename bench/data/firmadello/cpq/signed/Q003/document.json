@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Toltport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Una Nyskhia",
+      "email": "una.nyskhia@toltport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Lothqui",
+      "email": "sable.lothqui@firmadello.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0aca076a80bd468f7c89d1b53739844fa5d984004af75b2df3f5ffaf2078f91b",
+    "document.html": "3e4d3943e591e1432294fb27f6611b6ab00f88c3d3d747c150f2c194bb6e6066",
+    "document.pdf": "44b784767051143836e75d37f23ffb5263fbc49959148ae4cdc48d8301eb7fee"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "8a3588c97c44a8af2a379e52b3c49ba123b2a4d5bc7a5e567d991c1ca4560039",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

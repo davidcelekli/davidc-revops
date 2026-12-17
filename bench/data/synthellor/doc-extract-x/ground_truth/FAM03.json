@@ -1,0 +1,422 @@
+{
+  "account": "Quyquerk",
+  "account_id": "A00130",
+  "arr": [
+    {
+      "arr": 6000,
+      "date": "2026-01-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        6000
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-12-20",
+      "discount": 0,
+      "distractors": [],
+      "end": null,
+      "escalator": null,
+      "evergreen": true,
+      "file": "doc-extract-x/FAM03/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2026-0311",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 6000,
+          "end": null,
+          "fee": 17500,
+          "label": "Period 1",
+          "months": 35,
+          "price": 240,
+          "qty": 25,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Standard dataset licence",
+      "quote_total": 5760,
+      "recurring": 6000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "co35",
+      "signers": [
+        "Gale Treiga",
+        "Rhea Fyvrys"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.9"
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-08-15",
+            "feature": "the audit log export"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2026-01-01",
+      "start_event": null,
+      "tcv": 6000,
+      "tcv_stated": "no",
+      "term": null,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2028-11-30",
+      "escalator": null,
+      "evergreen": true,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-01-01",
+      "term": 35
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 500,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 500,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-09-01",
+        "due": "2027-10-01",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-11-01",
+        "due": "2027-12-01",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 500,
+        "date": "2027-12-01",
+        "due": "2027-12-31",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-01-01",
+        "due": "2028-01-31",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-02-01",
+        "due": "2028-03-02",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-03-01",
+        "due": "2028-03-31",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-04-01",
+        "due": "2028-05-01",
+        "end": "2028-03-31",
+        "start": "2028-03-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-05-01",
+        "due": "2028-05-31",
+        "end": "2028-04-30",
+        "start": "2028-04-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-06-01",
+        "due": "2028-07-01",
+        "end": "2028-05-31",
+        "start": "2028-05-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-07-01",
+        "due": "2028-07-31",
+        "end": "2028-06-30",
+        "start": "2028-06-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-08-01",
+        "due": "2028-08-31",
+        "end": "2028-07-31",
+        "start": "2028-07-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-09-01",
+        "due": "2028-10-01",
+        "end": "2028-08-31",
+        "start": "2028-08-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-10-01",
+        "due": "2028-10-31",
+        "end": "2028-09-30",
+        "start": "2028-09-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-11-01",
+        "due": "2028-12-01",
+        "end": "2028-10-31",
+        "start": "2028-10-01"
+      },
+      {
+        "amount": 500,
+        "date": "2028-12-01",
+        "due": "2028-12-31",
+        "end": "2028-11-30",
+        "start": "2028-11-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Douport",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 14",
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 11",
+    "Disruption of Deliveries": "Section 12",
+    "Extent of Liability": "Section 16",
+    "Fees": "Section 1",
+    "Freedom of Information and Announcements": "Section 18",
+    "If we cannot agree": "Section 13",
+    "Integrity Clause": "Section 5",
+    "Personal data": "Section 10",
+    "Rights in Work Results": "Section 15",
+    "Rights of the Court of Auditors": "Section 6",
+    "Safeguarding Clause": "Section 19",
+    "Secrecy": "Section 8",
+    "Signing": "Section 9",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "What carries on afterwards": "Section 20",
+    "When the worst happens": "Section 7",
+    "Which page to follow": "Section 17"
+  },
+  "segments": [
+    {
+      "annual": 6000,
+      "doc": "order1",
+      "end": "2028-11-30",
+      "line": "Standard dataset licence",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "evergreen"
+}

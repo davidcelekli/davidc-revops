@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Vuwell",
+      "value": "Vuwell"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 23/07/2024",
+      "value": "2024-07-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The fact that the fee is quoted by the month in the price table does not mean it is invoiced by the month.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Service End Date: 31/07/2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Vuwell",
+      "value": "Vuwell Holdings"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 23/07/2024",
+      "value": "2024-08-23"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Date Signed: 30/07/2024",
+      "value": "2024-07-23"
+    }
+  ]
+}

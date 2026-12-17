@@ -1,0 +1,82 @@
+{
+  "account_id": "A00163",
+  "contract_id": "K000201",
+  "date_style": "long_eu",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 7
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 321046.6
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Graessloft Ltd"
+    },
+    "discount": {
+      "page": 1,
+      "value": 39.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 533300.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 321046.6
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-07-29"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 963139.8
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Graessloft Ltd"
+}

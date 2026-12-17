@@ -1,0 +1,620 @@
+{
+  "account": "Drelthub plc",
+  "account_id": "A00014",
+  "arr": [
+    {
+      "arr": 216000,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 345600,
+      "date": "2025-05-01"
+    },
+    {
+      "arr": 432000,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 518400,
+      "date": "2027-05-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-09-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-014",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Joss Brameilt",
+        "Una Shusjos"
+      ],
+      "specials": [
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "start": "2024-09-29"
+    },
+    {
+      "annuals": [
+        216000,
+        345600,
+        432000,
+        518400
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-15",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 30,
+      "number": "OF-2024-0124",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 216000,
+          "end": "2025-04-30",
+          "fee": 108000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 8640,
+          "qty": 25,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 345600,
+          "end": "2026-04-30",
+          "fee": 345600,
+          "label": "Period 2",
+          "months": 12,
+          "price": 8640,
+          "qty": 40,
+          "start": "2025-05-01"
+        },
+        {
+          "annual": 432000,
+          "end": "2027-04-30",
+          "fee": 432000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 8640,
+          "qty": 50,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 518400,
+          "end": "2027-10-31",
+          "fee": 259200,
+          "label": "Period 4",
+          "months": 6,
+          "price": 8640,
+          "qty": 60,
+          "start": "2027-05-01"
+        }
+      ],
+      "product": "County edition",
+      "quote_total": 1099008,
+      "recurring": 1144800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Ilse Quourngrend",
+        "Faro Suvgru"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 1144800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": 120,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-05-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dov Limcurk",
+        "Wilf Besur"
+      ],
+      "specials": [],
+      "start": "2025-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 3,
+          "what": "cap"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2025-11-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Esme Teistri",
+        "Yves Nina"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        }
+      ],
+      "start": "2025-12-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 3,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 18000,
+        "date": "2024-12-01",
+        "due": "2025-03-31",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 18000,
+        "date": "2025-01-01",
+        "due": "2025-05-01",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 18000,
+        "date": "2025-02-01",
+        "due": "2025-06-01",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 18000,
+        "date": "2025-03-01",
+        "due": "2025-06-29",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 18000,
+        "date": "2025-04-01",
+        "due": "2025-07-30",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 18000,
+        "date": "2025-05-01",
+        "due": "2025-08-29",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-06-01",
+        "due": "2025-09-29",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-07-01",
+        "due": "2025-10-29",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-08-01",
+        "due": "2025-11-29",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-09-01",
+        "due": "2025-12-30",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-10-01",
+        "due": "2026-01-29",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2025-12-01",
+        "due": "2026-03-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-01-01",
+        "due": "2026-05-01",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-03-01",
+        "due": "2026-06-29",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-04-01",
+        "due": "2026-07-30",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-06-01",
+        "due": "2026-09-29",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-07-01",
+        "due": "2026-10-29",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-09-01",
+        "due": "2026-12-30",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-10-01",
+        "due": "2027-01-29",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2026-12-01",
+        "due": "2027-03-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2027-01-01",
+        "due": "2027-05-01",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2027-03-01",
+        "due": "2027-06-29",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2027-04-01",
+        "due": "2027-07-30",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 36000,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 43200,
+        "date": "2027-06-01",
+        "due": "2027-09-29",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 43200,
+        "date": "2027-07-01",
+        "due": "2027-10-29",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 43200,
+        "date": "2027-08-01",
+        "due": "2027-11-29",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 43200,
+        "date": "2027-09-01",
+        "due": "2027-12-30",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 43200,
+        "date": "2027-10-01",
+        "due": "2028-01-29",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 43200,
+        "date": "2027-11-01",
+        "due": "2028-02-29",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Drurkridge Pty Ltd",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": true,
+  "section_names": {
+    "Audit Rights": "Section 5",
+    "Billing and Payment": "Section 3",
+    "Confidentiality": "Section 7",
+    "Disaster Recovery": "Section 6",
+    "Fees": "Section 1",
+    "Force Majeure": "Section 8",
+    "Maintenance and Support Services": "Section 12",
+    "Notices": "Section 9",
+    "Publicity": "Section 10",
+    "Special Terms": "Section 4",
+    "Subcontractors": "Section 11",
+    "Surviving Provisions": "Section 13",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 216000,
+      "doc": "order",
+      "end": "2025-04-30",
+      "line": "County edition",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 345600,
+      "doc": "order",
+      "end": "2026-04-30",
+      "line": "County edition",
+      "start": "2025-05-01"
+    },
+    {
+      "annual": 432000,
+      "doc": "order",
+      "end": "2027-04-30",
+      "line": "County edition",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 518400,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "County edition",
+      "start": "2027-05-01"
+    }
+  ],
+  "story": "amend"
+}

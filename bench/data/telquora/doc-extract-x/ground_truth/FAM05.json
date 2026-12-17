@@ -1,0 +1,445 @@
+{
+  "account": "Brysy",
+  "account_id": "A00392",
+  "arr": [
+    {
+      "arr": 81600,
+      "date": "2024-10-01"
+    },
+    {
+      "arr": 85200,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 103200,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 52800,
+      "date": "2027-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-10-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        81600
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-09-14",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-09-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 52800,
+          "name": "Network access plan",
+          "price": 960,
+          "qty": 55
+        },
+        {
+          "annual": 28800,
+          "name": "Network operations line",
+          "price": 960,
+          "qty": 30
+        }
+      ],
+      "list_price": 1200,
+      "net_days": 45,
+      "number": "OF-2024-0519",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 81600,
+          "end": "2027-09-30",
+          "fee": 244800,
+          "label": "Period 1",
+          "months": 36,
+          "price": 960,
+          "qty": 85,
+          "start": "2024-10-01"
+        }
+      ],
+      "product": "Network access plan",
+      "quote_total": 244800,
+      "recurring": 244800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Rafe Seimthia",
+        "Dorin Tagaeth"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 49050
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2024-10-01",
+      "start_event": null,
+      "tcv": 244800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 81600,
+        "kind": "commitment",
+        "overage": 2.1,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        32400,
+        50400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2025-03-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 120,
+      "number": "OF-2025-0529",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 32400,
+          "end": "2026-03-31",
+          "fee": 32400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 720,
+          "qty": 45,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 50400,
+          "end": "2027-03-31",
+          "fee": 50400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 720,
+          "qty": 70,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Network operations line",
+      "quote_total": 82800,
+      "recurring": 82800,
+      "relation": {
+        "items": "Network operations line",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Ivo Songoss",
+        "Gale Stipre"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 16250
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.9"
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 82800,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 32400,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-09-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-07-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-10-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2027-03-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 40800,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2025-03-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-09-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2026-03-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-09-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2027-03-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 26400,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-09-30",
+        "start": "2027-04-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 32400,
+        "date": "2025-04-01",
+        "due": "2025-07-30",
+        "end": "2026-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 50400,
+        "date": "2026-04-01",
+        "due": "2026-07-30",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Quorngi",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 13",
+    "Assignment": "Section 9",
+    "Billing and Payment": "Section 20",
+    "Business Continuity": "Section 6",
+    "Counterparts": "Section 7",
+    "Data Protection": "Section 8",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 22",
+    "Events Beyond Control": "Section 10",
+    "Export Control": "Section 9",
+    "Fees": "Section 18",
+    "Governing Law": "Section 11",
+    "Invalidity of Provisions": "Section 14",
+    "Liability": "Section 15",
+    "Prevention of Bribery": "Section 4",
+    "Records and Inspection": "Section 5",
+    "Restrictions on Use": "Section 3",
+    "Service of Notices": "Section 12",
+    "Special Terms": "Section 2",
+    "Sub-Contracting": "Section 15",
+    "Support": "Section 19",
+    "Survival": "Section 16",
+    "Term and Renewal": "Section 19",
+    "Usage": "Section 21",
+    "Warranties": "Section 17"
+  },
+  "segments": [
+    {
+      "annual": 52800,
+      "doc": "order1",
+      "end": "2027-09-30",
+      "line": "Network access plan",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 28800,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Network operations line",
+      "start": "2024-10-01"
+    },
+    {
+      "annual": 32400,
+      "doc": "order2",
+      "end": "2026-03-31",
+      "line": "Network operations line",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 50400,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Network operations line",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "partial"
+}

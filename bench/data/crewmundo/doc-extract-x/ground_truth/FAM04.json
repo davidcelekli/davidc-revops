@@ -1,0 +1,244 @@
+{
+  "account": "Couthheil BV",
+  "account_id": "A00204",
+  "arr": [
+    {
+      "arr": 52800,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        52800
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 45,
+      "number": "OF-2024-0419",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 52800,
+          "end": "2027-10-31",
+          "fee": 158400,
+          "label": "Period 1",
+          "months": 36,
+          "price": 960,
+          "qty": 55,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Managed crew agreement",
+      "quote_total": 140976,
+      "recurring": 158400,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Faro Nathvo",
+        "Soren Tethgran"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4250,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 158400,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Kournline",
+          "what": "party"
+        }
+      ],
+      "date": "2026-10-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Bram Rethdria",
+        "Dorin Rouwiath"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2026-11-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 52800,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-10-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 52800,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-10-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 52800,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-10-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "moved_on": 20758,
+  "n": 4,
+  "new_party": "Kournline",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 20",
+    "Disruption of Deliveries": "Section 10",
+    "Fees": "Section 18",
+    "If we cannot agree": "Section 11",
+    "Integrity Clause": "Section 3",
+    "Passing this on to somebody else": "Section 4",
+    "Personal data": "Section 9",
+    "Rights in Work Results": "Section 12",
+    "Rights of the Court of Auditors": "Section 5",
+    "Safeguarding Clause": "Section 14",
+    "Secrecy": "Section 7",
+    "Signing": "Section 8",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 19",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 15",
+    "What you can expect from us": "Section 17",
+    "When the worst happens": "Section 6",
+    "When you need help": "Section 16",
+    "Which page to follow": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 52800,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Managed crew agreement",
+      "start": "2024-11-01"
+    }
+  ],
+  "story": "novation"
+}

@@ -1,0 +1,278 @@
+{
+  "account": "Leido AG",
+  "account_id": "A00029",
+  "arr": [
+    {
+      "arr": 1382400,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "annuals": [
+        1382400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 30,
+      "number": "OF-2025-0314",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 1382400,
+          "end": "2027-07-31",
+          "fee": 2764800,
+          "label": "Period 1",
+          "months": 24,
+          "price": 7680,
+          "qty": 180,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Building access plan",
+      "quote_total": 2764800,
+      "recurring": 2764800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Gale Wopria",
+        "Jory Shoucelt"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 110650,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 6950
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 2764800,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          69628,
+          67288,
+          63598,
+          57916,
+          61478,
+          60651,
+          74596,
+          47213,
+          67157,
+          67732,
+          65991,
+          80840,
+          32084,
+          49915,
+          36364,
+          65759,
+          57220,
+          54136,
+          66578,
+          79999,
+          33073,
+          63057,
+          69461,
+          57496
+        ],
+        "rates": [
+          0.24,
+          0.19,
+          0.13
+        ],
+        "tops": [
+          50000,
+          200000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 345600,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 345600,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Vegys AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 13",
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "Foreign Trade Reservation": "Section 8",
+    "Getting in touch": "Section 11",
+    "Keeping things private": "Section 6",
+    "No favours": "Section 5",
+    "Special Terms": "Section 4",
+    "Talking about each other in public": "Section 12",
+    "Term and Renewal": "Section 2",
+    "Things nobody can control": "Section 9",
+    "Training Data and Privacy": "Section 7",
+    "Transport and Liability Cover": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 1382400,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Building access plan",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "commission"
+}

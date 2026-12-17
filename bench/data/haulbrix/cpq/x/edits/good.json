@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "35400",
+    "billing": "recurring",
+    "currency": "MXN"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "HLB-PALLE-SLOT",
+   "currency": "MXN",
+   "set": {
+    "list_price": "10120"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price MXN",
+   "set": {
+    "config": {
+     "currency": "MXN",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "10120"
+      },
+      {
+       "from": "20",
+       "unit_price": "9108"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "8 Example Road",
+    "billing_contact": "Cora Buskpia",
+    "billing_email": "ap@motriar.example",
+    "company_number": "CN-51587",
+    "name": "Motriar BV",
+    "phone": "555-0123",
+    "po_number": "PO-1740",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-794523"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SLN-ROOFT-LEASE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SLN-LEASE-PANEL"
+    }
+  ],
+  "name": "Order form: Motriar BV",
+  "signatories": [
+    {
+      "email": "cora.buskpia@motriar.example",
+      "name": "Cora Buskpia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "otto.triaxhou@solanque.example",
+      "name": "Otto Triaxhou",
+      "role": "provider",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "ES",
+    "entities_covered": "Motriar BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SOLA-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, ES",
+    "seller_legal_name": "Solanque Ltd",
+    "seller_name": "Solanque",
+    "use_case": "Operations for Motriar BV"
+  }
+}

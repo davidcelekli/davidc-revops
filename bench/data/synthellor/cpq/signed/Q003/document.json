@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vougrove Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Prerjia",
+      "email": "juno.prerjia@vougrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Mael Quaejurk",
+      "email": "mael.quaejurk@synthellor.example",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "files": {
+    "document.md": "4f033deb989ebbdf10ed2f0ba162a70ae7e94548c7874d8094d1e8e9030b1388",
+    "document.html": "1097537e5c8e747d21408a68da8a42f96f738778f5d74da740e8a3c83d7995de",
+    "document.pdf": "6866532cb2485f6e1676bd48ce77181a04771366bd68fa683d26a293667d6b9c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "5a6ba90e76bd6b9c0cfb2f8fa2d35bd2f1902ba663085532aebbb98915693204",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shoumark Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Miagrult",
+      "email": "mael.miagrult@shoumark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rafe Gourkcou",
+      "email": "rafe.gourkcou@nebuvia.example",
+      "title": "Data Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "214db8c6da7d26a257dc88bd099cc80c0dd8ac8a04671f5c44b0b0c3f46da72d",
+    "document.html": "4bd085e83cabe6c1e9c59040714df874f320dcfffa4a66efb41e84cbd085e68b",
+    "document.pdf": "942b6630a5ef3ad34766cd637c1c085e13405286b7c5162c40dce08554691fcd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "467fccc4205e3960fb2c3b1a06c2100fe486173e2a44c7e5a971ed9d98ac0952",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

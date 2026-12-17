@@ -1,0 +1,486 @@
+{
+  "account": "Quiavloft",
+  "account_id": "A00206",
+  "arr": [
+    {
+      "arr": 530400,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 744600,
+      "date": "2025-07-01"
+    },
+    {
+      "arr": 1063800,
+      "date": "2025-10-01"
+    },
+    {
+      "arr": 1380000,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 319200,
+      "date": "2027-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-10-01"
+    }
+  ],
+  "country": "MX",
+  "currency": "MXN",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-11-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM05/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-051",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Xan Grenelt",
+        "Vero Treirnka"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2024-11-29"
+    },
+    {
+      "annuals": [
+        530400,
+        744600,
+        1060800
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-23",
+      "discount": 15,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 30,
+      "number": "OF-2025-0521",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 530400,
+          "end": "2025-06-30",
+          "fee": 265200,
+          "label": "Period 1",
+          "months": 6,
+          "price": 2040,
+          "qty": 260,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 744600,
+          "end": "2025-12-31",
+          "fee": 372300,
+          "label": "Period 2",
+          "months": 6,
+          "price": 2040,
+          "qty": 365,
+          "start": "2025-07-01"
+        },
+        {
+          "annual": 1060800,
+          "end": "2026-12-31",
+          "fee": 1060800,
+          "label": "Period 3",
+          "months": 12,
+          "price": 2040,
+          "qty": 520,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Pool supply agreement",
+      "quote_total": 1834164,
+      "recurring": 1698300,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Calla Shiathgia",
+        "Vida Dosga"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 795650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 25
+          }
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 1698300,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        319200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-09-22",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-09-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 45,
+      "number": "OF-2025-0531",
+      "one_time": 47900,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 319200,
+          "end": "2027-09-30",
+          "fee": 638400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 9120,
+          "qty": 35,
+          "start": "2025-10-01"
+        }
+      ],
+      "product": "Retired wooden crate",
+      "quote_total": 741204,
+      "recurring": 638400,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Ilse Muthhou",
+        "Noor Stusswei"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 638450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "start_event": null,
+      "tcv": 686300,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-12-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-09-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-10-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1698300,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2026-12-31",
+        "start": "2025-01-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 79800,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 79800,
+        "date": "2027-07-01",
+        "due": "2027-08-15",
+        "end": "2027-09-30",
+        "start": "2027-07-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Feisfield GmbH",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 9",
+    "Billing and Payment": "Section 16",
+    "Countries and people we cannot serve": "Section 6",
+    "Declarations and Contact Persons": "Section 10",
+    "Disruption of Deliveries": "Section 7",
+    "Earlier Agreements": "Section 17",
+    "Extent of Liability": "Section 11",
+    "Fees": "Section 14",
+    "Freedom of Information and Announcements": "Section 11",
+    "If someone sues you because of us": "Section 7",
+    "If we cannot agree": "Section 8",
+    "Integrity Clause": "Section 3",
+    "Responsible Use of Models": "Section 3",
+    "Rights in Work Results": "Section 10",
+    "Rights of the Court of Auditors": "Section 4",
+    "Safeguarding Clause": "Section 13",
+    "Signing": "Section 5",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 15",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 12",
+    "When the worst happens": "Section 4",
+    "When you need help": "Section 13",
+    "Which page to follow": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 530400,
+      "doc": "order1",
+      "end": "2025-06-30",
+      "line": "Pool supply agreement",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 744600,
+      "doc": "order1",
+      "end": "2025-12-31",
+      "line": "Pool supply agreement",
+      "start": "2025-07-01"
+    },
+    {
+      "annual": 1060800,
+      "doc": "order1",
+      "end": "2026-12-31",
+      "line": "Pool supply agreement",
+      "start": "2026-01-01"
+    },
+    {
+      "annual": 319200,
+      "doc": "order2",
+      "end": "2027-09-30",
+      "line": "Retired wooden crate",
+      "start": "2025-10-01"
+    }
+  ],
+  "story": "concurrent"
+}

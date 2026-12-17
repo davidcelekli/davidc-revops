@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "29 Example Road",
+    "billing_contact": "Vero Marshiark",
+    "billing_email": "ap@praemere.example",
+    "company_number": "CN-50819",
+    "name": "Praemere plc",
+    "phone": "555-0158",
+    "po_number": "PO-2094",
+    "registered_address": "66 Example Road",
+    "tax_id": "EX-TAX-919406"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "HTL-HOUSE-EDITI"
+    },
+    {
+      "quantity": "42",
+      "sku": "HTL-ROOM-LICEN"
+    }
+  ],
+  "name": "Order form: Praemere plc",
+  "signatories": [
+    {
+      "email": "vero.marshiark@praemere.example",
+      "name": "Vero Marshiark",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.droucern@hotelvyn.example",
+      "name": "Tove Droucern",
+      "role": "provider",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Praemere plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HOTE-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Hotelvyn Ltd",
+    "seller_name": "Hotelvyn",
+    "use_case": "Reporting for Praemere plc"
+  }
+}

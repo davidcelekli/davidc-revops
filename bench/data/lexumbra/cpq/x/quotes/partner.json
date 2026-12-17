@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Miwell Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Miwell Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40765",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Soren Bundbern",
+  "billing_email": "ap@miwell.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Lexumbra",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-LEXU-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Miwell Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Lexumbra",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Soren Bundbern",
+   "email": "soren.bundbern@miwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ines Jybreil",
+   "email": "ines.jybreil@lexumbra.example",
+   "title": "Client Partner"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "LXM-REVIE-RETAI"
+  },
+  {
+   "quantity": "15",
+   "sku": "LXM-REVIE-DAY"
+  }
+ ]
+}

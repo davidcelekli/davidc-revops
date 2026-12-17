@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Jebase LLC",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Jebase LLC",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40765",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Rook Priandbaesk",
+  "billing_email": "ap@jebase.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Portalune",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-PORT-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jebase LLC only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Portalune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rook Priandbaesk",
+   "email": "rook.priandbaesk@jebase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Soju",
+   "email": "yara.soju@portalune.example",
+   "title": "Data Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PRT-SINGL-PORT-LICEN"
+  },
+  {
+   "quantity": "15",
+   "sku": "PRT-NAMED-ANALY"
+  }
+ ]
+}

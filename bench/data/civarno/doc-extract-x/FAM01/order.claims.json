@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 5% of the fees in effect during the immediately preceding term.",
+      "value": 5
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Drelthub plc",
+      "value": "Drelthub plc"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Billing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "This Order Form takes effect on November 1, 2024 and remains in force for a period of 36 months, expiring at the end of the day on October 31, 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "All invoices are due and payable within 30 days of the invoice date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": false
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 5% of the fees in effect during the immediately preceding term.",
+      "value": 6
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 19 months are added to it, and to every later period on the same footing.",
+      "value": true
+    }
+  ]
+}

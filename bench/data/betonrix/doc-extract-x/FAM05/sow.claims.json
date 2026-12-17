@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: 21 September 2025",
+      "value": "2025-09-21"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 30 June 2026",
+      "value": "2026-06-30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Fees: PLN 542.000,00",
+      "value": "542000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Gocia Ltd",
+      "value": "Gocia Ltd"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Signature Date: 21 September 2025",
+      "value": "2025-10-21"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: 30 June 2026",
+      "value": "2026-07-30"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Signature Date: 28 September 2025",
+      "value": "2025-09-21"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "60 open contracts (1+4+7+48), the six missed notices and 15 + 27 accounts match the calendar and at-risk files.",
+   "quote": "| K000284 | Prismere | 2026-12-01 | 2026-11-01 | 29 | no | AUD 77,138 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Each contract is shown in its own AUD or NZD; none is converted or foreign.",
+   "quote": "| K000289 | Wiasmark BV | 2027-01-01 | 2026-10-03 | 58 | yes | NZD 121,738 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings and their one-line definitions fit the rows, including Past renewals as renewed or ended contracts.",
+   "quote": "Renewed or ended contracts, for the record; nothing here needs a notice."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholders.",
+   "quote": "As of 2026-11-30. Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report says '60 scored account(s)' have no open contract and names Bamhy Inc, Boumark, Brynline and Ciloft among them. Its health matrix marks 41 of those 60 'not assessed' (12 have no signals and no score at all, Boumark and Brynline included); only 19 have a band.",
+   "quote": "60 scored account(s) have no open contract, so they are left out of this list: Bamhy Inc, Boumark, Braeford Pty Ltd, Bryfield AG, Brynline, Bylult, Ciloft, Daekia, ...."
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Missed notice windows is the first section, ahead of notices due soon and the renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

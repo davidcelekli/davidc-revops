@@ -1,0 +1,74 @@
+{
+  "account_id": "A00117",
+  "contract_id": "K000115",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 16327580.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Cessbase LLC"
+    },
+    "discount": {
+      "page": 1,
+      "value": 8.9
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 17922700.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 16327580.0
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 90
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-07-15"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 32655160.0
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Cessbase LLC"
+}

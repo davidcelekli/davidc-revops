@@ -1,0 +1,262 @@
+{
+  "account": "Griamkein BV",
+  "account_id": "A00265",
+  "arr": [
+    {
+      "arr": 214200,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "MX",
+  "currency": "MXN",
+  "docs": [
+    {
+      "annuals": [
+        214200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 90,
+      "number": "OF-2025-0311",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 214200,
+          "end": "2027-03-31",
+          "fee": 428400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1020,
+          "qty": 210,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Pool supply agreement",
+      "quote_total": 462672,
+      "recurring": 428400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Pia Grovi",
+        "Sable Bernbouv"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 321350
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 428400,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "share",
+        "monthly": [
+          10394,
+          6083,
+          6372,
+          6582,
+          4643,
+          5122,
+          4360,
+          5093,
+          10747,
+          6782,
+          6896,
+          8501,
+          5742,
+          8666,
+          8984,
+          12604,
+          9332,
+          11012,
+          10901,
+          10253,
+          8941,
+          4869,
+          12239,
+          8810
+        ],
+        "rates": [
+          9,
+          7,
+          5.5
+        ],
+        "tops": [
+          100000,
+          400000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 53550,
+        "date": "2025-04-01",
+        "due": "2025-06-30",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2025-07-01",
+        "due": "2025-09-29",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2025-10-01",
+        "due": "2025-12-30",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2026-01-01",
+        "due": "2026-04-01",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 53550,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Faeltmark",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 5",
+    "Billing and Payment": "Section 10",
+    "Extent of Liability": "Section 6",
+    "Fees": "Section 8",
+    "Integrity Clause": "Section 2",
+    "Rights of the Court of Auditors": "Section 3",
+    "Secrecy": "Section 4",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "When you need help": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 214200,
+      "doc": "order1",
+      "end": "2027-03-31",
+      "line": "Pool supply agreement",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "commission"
+}

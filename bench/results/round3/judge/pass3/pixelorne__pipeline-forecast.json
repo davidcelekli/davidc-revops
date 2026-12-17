@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Deal counts, win rates, loss rows, coverage and the $10,832 point estimate match pipeline_summary.json and forecast.csv.",
+   "quote": "2026-Q4,point estimate,10832.5,,median of 3 model method(s),,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data's currency column holds only USD, and $ is used throughout.",
+   "quote": "- Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Reached, Entered, To next and the pushed and aged counts follow the definitions printed beside them.",
+   "quote": "'Reached' counts deals that entered the stage or any later one"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Data-readiness notes address the reader; no agent instruction or placeholder.",
+   "quote": "Not assessed (input missing):"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "6 pushed (5 out of the quarter) and 6 aged deals agree between their sections, the action list and the recommendations.",
+   "quote": "4. **Aged and pushed deals:** aged 6; pushed 6."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "Both reps whose call is below their own closed won are flagged, as in the JSON (6,093 vs 6,811; 963 vs 1,163).",
+   "quote": "- Rep calls below their own closed won this quarter (stale or wrong calls): Amos Nehex called $6,093 with $6,811 already won; Perrin Bondbiax called $963 with $1,163 already won."
+  }
+ ]
+}

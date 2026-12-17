@@ -1,0 +1,422 @@
+{
+  "account": "Quiavsheis LLC",
+  "account_id": "A00038",
+  "arr": [
+    {
+      "arr": 66120,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 100320,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 105600,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "AU",
+  "currency": "AUD",
+  "docs": [
+    {
+      "annuals": [
+        66120,
+        100320
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-20",
+      "discount": 5,
+      "distractors": [],
+      "end": "2025-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 60,
+      "number": "OF-2024-0413",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 66120,
+          "end": "2024-12-31",
+          "fee": 66120,
+          "label": "Year 1",
+          "months": 12,
+          "price": 456,
+          "qty": 145,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 100320,
+          "end": "2025-12-31",
+          "fee": 100320,
+          "label": "Year 2",
+          "months": 12,
+          "price": 456,
+          "qty": 220,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Site platform fee",
+      "quote_total": 166440,
+      "recurring": 166440,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Vida Quaedy",
+        "Cass Soupy"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 39750
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 99250
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 166440,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 66120,
+        "kind": "commitment",
+        "overage": 3.2,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        105600
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-12-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/renewal.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2026-0423",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 105600,
+          "end": "2026-12-31",
+          "fee": 105600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 220,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Site platform fee",
+      "quote_total": 105600,
+      "recurring": 105600,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Bea Thialtcae",
+        "Hana Tibaen"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 63450
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1150
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2026-01-01",
+      "start_event": null,
+      "tcv": 105600,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": {
+        "commitment": 105600,
+        "kind": "drawdown",
+        "overage": 2.6,
+        "rollover": 10
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2025-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2025-11-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-11-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-01-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 66120,
+        "date": "2024-01-01",
+        "due": "2024-03-01",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 100320,
+        "date": "2025-01-01",
+        "due": "2025-03-02",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 105600,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Leidav SA",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 17",
+    "Assignment": "Section 8",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 6",
+    "Data Protection": "Section 7",
+    "Earlier Agreements": "Section 5",
+    "Export Control": "Section 10",
+    "Fees": "Section 1",
+    "Indemnification": "Section 11",
+    "Insurance": "Section 12",
+    "Liability": "Section 14",
+    "Non-Disclosure": "Section 9",
+    "Order of Precedence": "Section 16",
+    "Proprietary Rights": "Section 13",
+    "Restrictions on Use": "Section 7",
+    "Service of Notices": "Section 15",
+    "Special Terms": "Section 6",
+    "Survival": "Section 18",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 66120,
+      "doc": "order1",
+      "end": "2024-12-31",
+      "line": "Site platform fee",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 100320,
+      "doc": "order1",
+      "end": "2025-12-31",
+      "line": "Site platform fee",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 105600,
+      "doc": "renewal",
+      "end": "2026-12-31",
+      "line": "Site platform fee",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "renew"
+}

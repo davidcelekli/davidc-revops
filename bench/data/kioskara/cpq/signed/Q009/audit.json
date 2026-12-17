@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KIOS-Q009",
+      "quote_sha256": "b2e6c8fcdba814a9947a810c13cdbc9a52e40d27b9418ca9369568d7061ba21c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bryn Corisk",
+          "email": "bryn.corisk@shusszom.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Bindtyv",
+          "email": "edda.bindtyv@kioskara.example"
+        }
+      ],
+      "document_sha256": "adc10605d12dc7fef8d22e055deba06742d4626285036e3db44b130a6a72ea77",
+      "manifest_sha256": "a59580e25730163f898adcedea5a1d6975303cef080670c6a435278e39e4319a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0e8fdb517c18e7ea0a3a5909fb2bb3d308fd34c04812c431f54e72cfa9089d1a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bryn Corisk",
+      "email": "bryn.corisk@shusszom.example",
+      "signature_text": "Bryn Corisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "adc10605d12dc7fef8d22e055deba06742d4626285036e3db44b130a6a72ea77",
+      "manifest_sha256": "a59580e25730163f898adcedea5a1d6975303cef080670c6a435278e39e4319a",
+      "prev_hash": "0e8fdb517c18e7ea0a3a5909fb2bb3d308fd34c04812c431f54e72cfa9089d1a",
+      "hash": "f9606abd4ac82340ab06fd97be0b204770cd69a41630d690ad7391fda2962a51"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Bindtyv",
+      "email": "edda.bindtyv@kioskara.example",
+      "signature_text": "Edda Bindtyv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "adc10605d12dc7fef8d22e055deba06742d4626285036e3db44b130a6a72ea77",
+      "manifest_sha256": "a59580e25730163f898adcedea5a1d6975303cef080670c6a435278e39e4319a",
+      "prev_hash": "f9606abd4ac82340ab06fd97be0b204770cd69a41630d690ad7391fda2962a51",
+      "hash": "dbd3dba9d1e7e3974b8e78ba98f2d353f022f7834e4007ba011d8ccff28191f1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "adc10605d12dc7fef8d22e055deba06742d4626285036e3db44b130a6a72ea77",
+      "manifest_sha256": "a59580e25730163f898adcedea5a1d6975303cef080670c6a435278e39e4319a",
+      "prev_hash": "dbd3dba9d1e7e3974b8e78ba98f2d353f022f7834e4007ba011d8ccff28191f1",
+      "hash": "b356a0b131cdfbb1854525dc87de534704317ffbfa7415e3f2aa4da84916444b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "93aba7ba97e0d570187a0a93b7ed8c9cad3be006a24fbb91a79b502fbdfa1997",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "adc10605d12dc7fef8d22e055deba06742d4626285036e3db44b130a6a72ea77",
+      "manifest_sha256": "a59580e25730163f898adcedea5a1d6975303cef080670c6a435278e39e4319a",
+      "prev_hash": "b356a0b131cdfbb1854525dc87de534704317ffbfa7415e3f2aa4da84916444b",
+      "hash": "2e157dcad939aacd25e1556431e6cad414feb9b0a61ce546b2da912fcf654de9"
+    }
+  ]
+}

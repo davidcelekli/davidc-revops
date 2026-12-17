@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Hire is agreed as a yearly sum, but the Hirer is spared from paying it in one go.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Nanmere SA",
+      "value": "Nanmere SA"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Service End Date: 31 October 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Subscription Term: 36 months",
+      "value": 48
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Hire is agreed as a yearly sum, but the Hirer is spared from paying it in one go.",
+      "value": "m in o"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Total Contract Value: KRW 2,095,200,000",
+      "value": "2095200000"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription Term: 43 months",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

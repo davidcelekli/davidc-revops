@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Dilzei Pte. Ltd.",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 0,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Dilzei Pte. Ltd.",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40802",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Noor Durquim",
+  "billing_email": "ap@dilzei.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Portalune",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-PORT-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Dilzei Pte. Ltd. only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Portalune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Noor Durquim",
+   "email": "noor.durquim@dilzei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Soju",
+   "email": "yara.soju@portalune.example",
+   "title": "Data Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PRT-SINGL-PORT-LICEN"
+  },
+  {
+   "quantity": "20",
+   "sku": "PRT-NAMED-ANALY"
+  }
+ ]
+}

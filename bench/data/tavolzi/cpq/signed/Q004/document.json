@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Givford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Proudiav",
+      "email": "otto.proudiav@givford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Pougre",
+      "email": "calla.pougre@tavolzi.example",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "files": {
+    "document.md": "00bcff79047738a5dd37a9a97b8a8da9ea1eb2b25aa29ff32c7896180fd03a77",
+    "document.html": "da21dbfd9593964b46869bb44324b0855069bc884b0353db12776408c29ea82b",
+    "document.pdf": "fd51f1ffde8f69e7ca081c5ed0f69015d4b2aa5649dbb24ab50166d06b97568f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "30103c0319d55952ff72f575ece3cbeffc564e5adef105458cf72f88524c0e85",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

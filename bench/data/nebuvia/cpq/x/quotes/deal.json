@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Folstack GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Folstack GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40506",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Ulla Welou",
+  "billing_email": "ap@folstack.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Nebuvia",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NEBU-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Folstack GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Nebuvia",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ulla Welou",
+   "email": "ulla.welou@folstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Syltfiss",
+   "email": "wren.syltfiss@nebuvia.example",
+   "title": "Data Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "NBV-SINGL-STATI-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "NBV-STORM-DESK"
+  },
+  {
+   "quantity": "60",
+   "sku": "NBV-SOIL-PROBE-FEED"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "NBV-STATI-PLACE"
+  }
+ ]
+}

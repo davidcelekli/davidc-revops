@@ -1,0 +1,48 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "clerk_training_hours": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended",
+   "weigths": "start"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "clerk_training_hours": {
+   "direction": "higher",
+   "label": "clerk training hours",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

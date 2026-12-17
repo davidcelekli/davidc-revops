@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Quiswi AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 18,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Quiswi AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40247",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Perrin Riardrax",
+  "billing_email": "ap@quiswi.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quiswi AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Perrin Riardrax",
+   "email": "perrin.riardrax@quiswi.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "33",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+     "quantity": "33",
+     "starts_on": "2027-11-01",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+     "quantity": "2",
+     "sku": "MDR-NURSE-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "66",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+   ]
+  }
+ ]
+}

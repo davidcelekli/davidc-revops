@@ -1,0 +1,501 @@
+{
+  "account": "Tythwom Inc",
+  "account_id": "A00013",
+  "arr": [
+    {
+      "arr": 68400,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 102600,
+      "date": "2024-07-01"
+    },
+    {
+      "arr": 136800,
+      "date": "2025-07-01"
+    },
+    {
+      "arr": 165300,
+      "date": "2026-07-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-01-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-11-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-013",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Fia Vunsas",
+        "Moss Jarnjy"
+      ],
+      "specials": [
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2023-11-29"
+    },
+    {
+      "annuals": [
+        68400,
+        102600,
+        136800,
+        165300
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-15",
+      "discount": 5,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 30,
+      "number": "OF-2024-0123",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 68400,
+          "end": "2024-06-30",
+          "fee": 34200,
+          "label": "Period 1",
+          "months": 6,
+          "price": 1140,
+          "qty": 60,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 102600,
+          "end": "2025-06-30",
+          "fee": 102600,
+          "label": "Period 2",
+          "months": 12,
+          "price": 1140,
+          "qty": 90,
+          "start": "2024-07-01"
+        },
+        {
+          "annual": 136800,
+          "end": "2026-06-30",
+          "fee": 136800,
+          "label": "Period 3",
+          "months": 12,
+          "price": 1140,
+          "qty": 120,
+          "start": "2025-07-01"
+        },
+        {
+          "annual": 165300,
+          "end": "2026-12-31",
+          "fee": 82650,
+          "label": "Period 4",
+          "months": 6,
+          "price": 1140,
+          "qty": 145,
+          "start": "2026-07-01"
+        }
+      ],
+      "product": "Regional forecast licence",
+      "quote_total": 384750,
+      "recurring": 356250,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Vida Priscask",
+        "Kaia Griathgrund"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 120
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 356250,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 68400,
+        "kind": "drawdown",
+        "overage": 2.6,
+        "rollover": 25
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": 9,
+          "what": "cap"
+        },
+        {
+          "value": {
+            "end": "2027-12-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-07-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.txt",
+      "format": "txt",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Juno Peiheirk",
+        "Soren Kivmo"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2024-08-01"
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dov Biskhaex",
+        "Hale Keshy"
+      ],
+      "specials": [],
+      "start": "2025-02-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Shilvale",
+      "date": "2025-08-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.docx",
+      "format": "docx",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "prev_number": "OF-2024-9013",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lark Drefeirn",
+        "Vale Jesquusk"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2025-09-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 9,
+      "end": "2027-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 17100,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 17100,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 25650,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 25650,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 25650,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 25650,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 34200,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 34200,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 34200,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 34200,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 41325,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 41325,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 41325,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 41325,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 41325,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-09-30",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 41325,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-12-31",
+        "start": "2027-10-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Shilvale",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 17",
+    "Assignment": "Section 8",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 10",
+    "Counterparts": "Section 11",
+    "Export Control": "Section 12",
+    "Fees": "Section 1",
+    "Governing Law": "Section 13",
+    "Insurance": "Section 14",
+    "Invalidity of Provisions": "Section 18",
+    "Liability": "Section 15",
+    "Order of Precedence": "Section 16",
+    "Prevention of Bribery": "Section 7",
+    "Records and Inspection": "Section 9",
+    "Restrictions on Use": "Section 6",
+    "Special Terms": "Section 5",
+    "Sub-Contracting": "Section 19",
+    "Support": "Section 20",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "Warranties": "Section 21"
+  },
+  "segments": [
+    {
+      "annual": 68400,
+      "doc": "order",
+      "end": "2024-06-30",
+      "line": "Regional forecast licence",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 102600,
+      "doc": "order",
+      "end": "2025-06-30",
+      "line": "Regional forecast licence",
+      "start": "2024-07-01"
+    },
+    {
+      "annual": 136800,
+      "doc": "order",
+      "end": "2026-06-30",
+      "line": "Regional forecast licence",
+      "start": "2025-07-01"
+    },
+    {
+      "annual": 165300,
+      "doc": "order",
+      "end": "2027-12-31",
+      "line": "Regional forecast licence",
+      "start": "2026-07-01"
+    }
+  ],
+  "story": "amend"
+}

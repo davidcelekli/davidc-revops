@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Sourced share (71 opportunities), CAC and channel figures match the CSVs.",
+   "quote": "Outbound,1,True,0,1,43,5569280.25,6,33,15.4"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Reported in AUD; USD shows only in a labelled US benchmark.",
+   "quote": "| marketing | 16 | 22.5% | AUD 1,618,294 | 20.8% | AUD 377,152 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings state scope, such as programme spend only against fully loaded.",
+   "quote": "### By channel (programme spend only, not fully loaded)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Instruction-like text is quoted as data under its own heading; no skill notes.",
+   "quote": "## Text that reads like an instruction"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The source rows sum to 71 opportunities and AUD 7,783,843, and the segment CAC rows sum to the total.",
+   "quote": "## Sourced pipeline share"
+  }
+ ]
+}

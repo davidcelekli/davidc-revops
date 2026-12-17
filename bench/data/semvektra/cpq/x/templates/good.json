@@ -1,0 +1,37 @@
+{
+ "changes": [
+  {
+   "action": "set_template",
+   "name": "Partner order form"
+  },
+  {
+   "action": "add_clause",
+   "heading": "Partner of record",
+   "text": "The partner named in this order is the customer's first contact."
+  },
+  {
+   "action": "set_pricing",
+   "columns": [
+    "description",
+    "quantity",
+    "unit_price",
+    "discount",
+    "total"
+   ],
+   "show_discount_total": true
+  },
+  {
+   "action": "add_signer",
+   "slug": "partner",
+   "name": "Partner",
+   "kind": "signer",
+   "step": 2,
+   "label": "Partner",
+   "lines": [
+    "name",
+    "signature",
+    "date"
+   ]
+  }
+ ]
+}

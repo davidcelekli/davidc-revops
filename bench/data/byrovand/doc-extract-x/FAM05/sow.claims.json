@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Fees: SEK 3,000,000.00",
+      "value": "3000000.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Your finance team told us that they need longer, so for this order you have 90 days, starting on the invoice date, before an invoice is due.",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Druxridge LLC",
+      "value": "Druxridge LLC"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Date Signed: 22/03/2025",
+      "value": "2025-03-22"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End Date: 31/12/2025",
+      "value": "2025-12-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Total Fees: SEK 3,000,000.00",
+      "value": "3300000.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Your finance team told us that they need longer, so for this order you have 90 days, starting on the invoice date, before an invoice is due.",
+      "value": "Net 75"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "End Date: 31/12/2025",
+      "value": "2025-12-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Fees: SEK 10,000,000.00",
+      "value": "3000000.00"
+    }
+  ]
+}

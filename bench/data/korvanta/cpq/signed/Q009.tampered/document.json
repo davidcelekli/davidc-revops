@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vaxgate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cora Wouzerk",
+      "email": "cora.wouzerk@vaxgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Teivsherk",
+      "email": "hollis.teivsherk@korvanta.example",
+      "title": "Field Agronomist"
+    }
+  ],
+  "files": {
+    "document.md": "8346272a951d014fb4874cec9d049d6391c6cc344ffbeb96766097a52f6c61cc",
+    "document.html": "0d9908483a841f5add47d0f323e716c2e4661116f4250c8eb546c34a2541da55",
+    "document.pdf": "a5d321c7da87126152db87104cb2f0669e4edf42491e66c393a462a2c8e10e8d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f06108cb6c96253e82fe7993f3067e91bdd3e2575d38d530bca4c116a52ec0ac",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

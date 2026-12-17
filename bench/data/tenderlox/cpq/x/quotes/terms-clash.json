@@ -1,0 +1,62 @@
+{
+ "name": "Order form: Laekeir Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Laekeir Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40617",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Juno Shahaelt",
+  "billing_email": "ap@laekeir.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Tenderlox",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TEND-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Laekeir Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tenderlox",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 75"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Juno Shahaelt",
+   "email": "juno.shahaelt@laekeir.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zuri Triavcém",
+   "email": "zuri.triavcem@tenderlox.example",
+   "title": "Defence Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TND-NETWO-LICEN-SPARE"
+  },
+  {
+   "quantity": "30",
+   "sku": "TND-ENCRY-FIELD-RADIO"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

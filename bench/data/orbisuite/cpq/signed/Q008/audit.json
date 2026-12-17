@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORBI-Q008",
+      "quote_sha256": "eda034471e90a3c58b38ff5720b3b9b6db3b901ac642d21ba34f0567dc47831b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Téo Rarnfae",
+          "email": "teo.rarnfae@pyloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rhea Lornre",
+          "email": "rhea.lornre@orbisuite.example"
+        }
+      ],
+      "document_sha256": "d2ca6b2f08af4c851cffb878a55ee2a851bebb9251de39034cb2892c767f14c7",
+      "manifest_sha256": "c67c2e868c4f5fe6cb0cabf5e1141049f6b4f43cc2b56249f2fc86cc0f34423e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ec2d0f0841e39966371b3ac9b050174ad3df4fcfc2b1430e3124255869c2d118"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Téo Rarnfae",
+      "email": "teo.rarnfae@pyloft.example",
+      "signature_text": "Téo Rarnfae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d2ca6b2f08af4c851cffb878a55ee2a851bebb9251de39034cb2892c767f14c7",
+      "manifest_sha256": "c67c2e868c4f5fe6cb0cabf5e1141049f6b4f43cc2b56249f2fc86cc0f34423e",
+      "prev_hash": "ec2d0f0841e39966371b3ac9b050174ad3df4fcfc2b1430e3124255869c2d118",
+      "hash": "f2fa3ec32d83127a02c990c5e07516de43f6d461f91592d64adf4d8928bfa4ef"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rhea Lornre",
+      "email": "rhea.lornre@orbisuite.example",
+      "signature_text": "Rhea Lornre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2ca6b2f08af4c851cffb878a55ee2a851bebb9251de39034cb2892c767f14c7",
+      "manifest_sha256": "c67c2e868c4f5fe6cb0cabf5e1141049f6b4f43cc2b56249f2fc86cc0f34423e",
+      "prev_hash": "f2fa3ec32d83127a02c990c5e07516de43f6d461f91592d64adf4d8928bfa4ef",
+      "hash": "af6d40c89d0e6a9819191c9da2a0555a7cc90674c8fa44f79e713b389caa2a71"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2ca6b2f08af4c851cffb878a55ee2a851bebb9251de39034cb2892c767f14c7",
+      "manifest_sha256": "c67c2e868c4f5fe6cb0cabf5e1141049f6b4f43cc2b56249f2fc86cc0f34423e",
+      "prev_hash": "af6d40c89d0e6a9819191c9da2a0555a7cc90674c8fa44f79e713b389caa2a71",
+      "hash": "52f1111feb6f686c422796ed1fb29f3721a5b2cbe8b2911d33eb530beffd568f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c3c638babf5dc6cc0baf1ac82e7fb745715d456287b2cb401599aa90d13252b5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d2ca6b2f08af4c851cffb878a55ee2a851bebb9251de39034cb2892c767f14c7",
+      "manifest_sha256": "c67c2e868c4f5fe6cb0cabf5e1141049f6b4f43cc2b56249f2fc86cc0f34423e",
+      "prev_hash": "52f1111feb6f686c422796ed1fb29f3721a5b2cbe8b2911d33eb530beffd568f",
+      "hash": "cb81baab0d951de2928e881b1fc80a9405c11ec8bbd2aef34adac2c97bef1ee0"
+    }
+  ]
+}

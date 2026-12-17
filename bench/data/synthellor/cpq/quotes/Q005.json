@@ -1,0 +1,57 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Calla Zurnmi",
+    "billing_email": "ap@miwell.example",
+    "company_number": "CN-85609",
+    "name": "Miwell Pty Ltd",
+    "phone": "555-0151",
+    "po_number": "PO-9364",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-869133"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SYN-STAND-DATAS-LICEN"
+    },
+    {
+      "quantity": "50",
+      "sku": "SYN-NAMED-DATA-SCIEN"
+    }
+  ],
+  "name": "Order form: Miwell Pty Ltd",
+  "signatories": [
+    {
+      "email": "calla.zurnmi@miwell.example",
+      "name": "Calla Zurnmi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.drezal@synthellor.example",
+      "name": "Xan Drezal",
+      "role": "provider",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Miwell Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SYNT-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Synthellor Ltd",
+    "seller_name": "Synthellor",
+    "use_case": "Compliance for Miwell Pty Ltd"
+  }
+}

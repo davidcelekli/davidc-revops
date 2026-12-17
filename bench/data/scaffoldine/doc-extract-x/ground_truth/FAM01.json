@@ -1,0 +1,406 @@
+{
+  "account": "Seiwell BV",
+  "account_id": "A00135",
+  "arr": [
+    {
+      "arr": 71280,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-08-01"
+    }
+  ],
+  "country": "AU",
+  "currency": "AUD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-06-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-014",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Ivo Veirhae",
+        "Lene Woultprix"
+      ],
+      "specials": [
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-06-29"
+    },
+    {
+      "annuals": [
+        71280
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-09",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 30,
+      "number": "OF-2025-0124",
+      "one_time": 7100,
+      "one_time_name": "Onboarding Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 71280,
+          "end": "2027-07-31",
+          "fee": 142560,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1296,
+          "qty": 55,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Project plan",
+      "quote_total": 161632,
+      "recurring": 142560,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Pell Quiraem",
+        "Cass Drojy"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 450
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 149660,
+      "tcv_stated": "plain",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": 120,
+          "what": "net_days"
+        }
+      ],
+      "date": "2026-02-21",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.txt",
+      "format": "txt",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Xan Fynquoult",
+        "Mael Jindtrurk"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2026-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "end": "2028-07-31",
+            "months": 36
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2026-08-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Xan Toufiav",
+        "Soren Vouthsti"
+      ],
+      "specials": [],
+      "start": "2026-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            120,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "date": "2027-03-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.docx",
+      "format": "docx",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Yara Quoto",
+        "Juno Saetrerk"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        }
+      ],
+      "start": "2027-04-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 2,
+      "end": "2028-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2028-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 17820,
+        "date": "2025-08-01",
+        "due": "2025-11-29",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2027-08-01",
+        "due": "2027-11-29",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2027-11-01",
+        "due": "2028-02-29",
+        "end": "2028-01-31",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2028-02-01",
+        "due": "2028-05-31",
+        "end": "2028-04-30",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 17820,
+        "date": "2028-05-01",
+        "due": "2028-08-29",
+        "end": "2028-07-31",
+        "start": "2028-05-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Jikei",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 3",
+    "Billing and Payment": "Section 13",
+    "Compliance with Export Laws": "Section 6",
+    "Confidentiality": "Section 5",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 4",
+    "Fees": "Section 11",
+    "Force Majeure": "Section 7",
+    "Intellectual Property": "Section 9",
+    "Limitation of Liability": "Section 10",
+    "Maintenance of Insurance": "Section 8",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 71280,
+      "doc": "order",
+      "end": "2028-07-31",
+      "line": "Project plan",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Weivmere SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Southdrass",
+      "email": "teo.southdrass@weivmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Doulttria",
+      "email": "hale.doulttria@tokenwharf.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bae4c441da0218529b71e58637a118ab52ec9017372fdcad1c88634dc473d3c0",
+    "document.html": "daddb181a65180efa7fbc95ea721a0a6f82812d70ff56c2cd01abd34e1f91d9e",
+    "document.pdf": "22fce726622efa0527b204b78c636185428f09d3cadc972c5d4697eb48808041"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "903fde9a66004efc7e4c74e82bda194fe2f52ad02b17c490abcbc32b62c13c0c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

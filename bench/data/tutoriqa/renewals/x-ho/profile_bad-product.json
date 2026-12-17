@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "campus_login",
+  "gradebook"
+ ],
+ "motion": "plg",
+ "pricing": "hybrid",
+ "product": "gadget",
+ "segment": "smb",
+ "signals": {
+  "exams_finished": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 8
+  },
+  "tutor_answer_rating": {
+   "direction": "higher",
+   "scale": "score",
+   "weight": 10
+  }
+ },
+ "weights": "start"
+}

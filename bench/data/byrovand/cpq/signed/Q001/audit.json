@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BYRO-Q001",
+      "quote_sha256": "3063514e8c26ff94feb9fa4812fc812745249cd7f7e473915618585585abc4f6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Tarkste",
+          "email": "pell.tarkste@tylwir.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Moss Bolaend",
+          "email": "moss.bolaend@byrovand.example"
+        }
+      ],
+      "document_sha256": "7a3f947d9f93111513e2385d5192c97af77a71205df7a5704361aa6cdd8be43f",
+      "manifest_sha256": "ffb727394be0aaae39d56205889d5d1cd2a57a3eb6280c356d9580cb8b1d3d38",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "168bf93d9ff594b6c3d985a219472f6d26bc089cd3841c6a6455d5395c1d394d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Tarkste",
+      "email": "pell.tarkste@tylwir.example",
+      "signature_text": "Pell Tarkste",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7a3f947d9f93111513e2385d5192c97af77a71205df7a5704361aa6cdd8be43f",
+      "manifest_sha256": "ffb727394be0aaae39d56205889d5d1cd2a57a3eb6280c356d9580cb8b1d3d38",
+      "prev_hash": "168bf93d9ff594b6c3d985a219472f6d26bc089cd3841c6a6455d5395c1d394d",
+      "hash": "2064375610177591b1baed7bf339566f8f6ca2c4c19b14a5d36367e199f0b80d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Moss Bolaend",
+      "email": "moss.bolaend@byrovand.example",
+      "signature_text": "Moss Bolaend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7a3f947d9f93111513e2385d5192c97af77a71205df7a5704361aa6cdd8be43f",
+      "manifest_sha256": "ffb727394be0aaae39d56205889d5d1cd2a57a3eb6280c356d9580cb8b1d3d38",
+      "prev_hash": "2064375610177591b1baed7bf339566f8f6ca2c4c19b14a5d36367e199f0b80d",
+      "hash": "256deb982e01884e602c5ce7728ece85c3b5a31d39b41caa2e495c30ea23d427"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7a3f947d9f93111513e2385d5192c97af77a71205df7a5704361aa6cdd8be43f",
+      "manifest_sha256": "ffb727394be0aaae39d56205889d5d1cd2a57a3eb6280c356d9580cb8b1d3d38",
+      "prev_hash": "256deb982e01884e602c5ce7728ece85c3b5a31d39b41caa2e495c30ea23d427",
+      "hash": "bf09744776b99db77c483d116ed2afe107eda3ae5a2e4d22202a895c0bb2cb8d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c7ce8862862f739eb6aaec793ac05f365b6c1ad1da34c7c73fe7d751e1001497",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7a3f947d9f93111513e2385d5192c97af77a71205df7a5704361aa6cdd8be43f",
+      "manifest_sha256": "ffb727394be0aaae39d56205889d5d1cd2a57a3eb6280c356d9580cb8b1d3d38",
+      "prev_hash": "bf09744776b99db77c483d116ed2afe107eda3ae5a2e4d22202a895c0bb2cb8d",
+      "hash": "d44cf6232c2b181206d5ae2d5516e09ffbcc65fdbe7f268183c7405c4e38f932"
+    }
+  ]
+}

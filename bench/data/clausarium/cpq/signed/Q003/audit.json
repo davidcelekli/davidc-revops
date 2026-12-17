@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CLAU-Q003",
+      "quote_sha256": "63458c87778f02f0e65d42bc8c2f8997d0dabe12b23682c069826c9a752f0cb7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Wousu",
+          "email": "dace.wousu@briagrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nell Zostass",
+          "email": "nell.zostass@clausarium.example"
+        }
+      ],
+      "document_sha256": "ca6b0b0ad6b81e15e4c880beaf34bbadb9b6a73627619e807d2f008278b29e5e",
+      "manifest_sha256": "e8e911d4c4f4ff75d125e5a4a9bb0d59a3b14d1093c8fd2dd9764d4a5d384335",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "648d95b354b176a0f05adccc14c1a1d3dac5cf890832cc6793310f67f4162d03"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Wousu",
+      "email": "dace.wousu@briagrove.example",
+      "signature_text": "Dace Wousu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ca6b0b0ad6b81e15e4c880beaf34bbadb9b6a73627619e807d2f008278b29e5e",
+      "manifest_sha256": "e8e911d4c4f4ff75d125e5a4a9bb0d59a3b14d1093c8fd2dd9764d4a5d384335",
+      "prev_hash": "648d95b354b176a0f05adccc14c1a1d3dac5cf890832cc6793310f67f4162d03",
+      "hash": "4fef90a913154987895ad0d7b0e157aab0a76b6fd56220173159e41170fa1f17"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nell Zostass",
+      "email": "nell.zostass@clausarium.example",
+      "signature_text": "Nell Zostass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca6b0b0ad6b81e15e4c880beaf34bbadb9b6a73627619e807d2f008278b29e5e",
+      "manifest_sha256": "e8e911d4c4f4ff75d125e5a4a9bb0d59a3b14d1093c8fd2dd9764d4a5d384335",
+      "prev_hash": "4fef90a913154987895ad0d7b0e157aab0a76b6fd56220173159e41170fa1f17",
+      "hash": "dd50311e3f947a4144cdbf7e7eeb815d8c73cf44bcf4e86eae28c7b1c83c796e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca6b0b0ad6b81e15e4c880beaf34bbadb9b6a73627619e807d2f008278b29e5e",
+      "manifest_sha256": "e8e911d4c4f4ff75d125e5a4a9bb0d59a3b14d1093c8fd2dd9764d4a5d384335",
+      "prev_hash": "dd50311e3f947a4144cdbf7e7eeb815d8c73cf44bcf4e86eae28c7b1c83c796e",
+      "hash": "6ebc62d9efe84afdf812d7a2a1ed983fe15165c0ba4332e0a759b7c68586c264"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "caf570b65c6d93966a442a413b155dc42b80ffaa913a4225af5d6e9e4de61a2a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca6b0b0ad6b81e15e4c880beaf34bbadb9b6a73627619e807d2f008278b29e5e",
+      "manifest_sha256": "e8e911d4c4f4ff75d125e5a4a9bb0d59a3b14d1093c8fd2dd9764d4a5d384335",
+      "prev_hash": "6ebc62d9efe84afdf812d7a2a1ed983fe15165c0ba4332e0a759b7c68586c264",
+      "hash": "a9953c7f7912cf0e61ebbdf3d36c4917f98d705211713fa6f162c37de2de48bd"
+    }
+  ]
+}

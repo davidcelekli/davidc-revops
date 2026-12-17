@@ -1,0 +1,130 @@
+{
+ "name": "Order form: Coutouss Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 48,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Coutouss Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Wyn Jouvdo",
+  "billing_email": "ap@coutouss.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Coutouss Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wyn Jouvdo",
+   "email": "wyn.jouvdo@coutouss.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "144",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "sku": "HLP-ESCAL-DESK"
+    },
+    {
+     "quantity": "1",
+     "sku": "HLP-KNOWL-IMPOR"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "144",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "sku": "HLP-ESCAL-DESK"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "144",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "sku": "HLP-ESCAL-DESK"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+     "quantity": "144",
+     "sku": "HLP-CONNE-INBOX"
+    },
+    {
+     "quantity": "1",
+     "sku": "HLP-ESCAL-DESK"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "upfront",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

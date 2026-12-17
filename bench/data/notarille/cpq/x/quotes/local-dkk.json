@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Pavialt BV",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Pavialt BV",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40395",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Rafe Munol",
+  "billing_email": "ap@pavialt.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Notarille",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NOTA-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pavialt BV only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Notarille",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rafe Munol",
+   "email": "rafe.munol@pavialt.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Basfuth",
+   "email": "hollis.basfuth@notarille.example",
+   "title": "Customer Advisor"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "NTR-SIGNA-PLAN"
+    },
+    {
+     "quantity": "67",
+     "discount_percent": "3.35",
+     "sku": "SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "SUP-PREM"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

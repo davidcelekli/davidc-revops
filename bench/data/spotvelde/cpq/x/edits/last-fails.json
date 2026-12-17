@@ -1,0 +1,20 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "1780",
+    "billing": "recurring",
+    "currency": "CAD"
+   }
+  },
+  {
+   "action": "remove_rule",
+   "name": "No such rule"
+  }
+ ]
+}

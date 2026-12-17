@@ -1,0 +1,364 @@
+{
+  "account": "Raemark Oy",
+  "account_id": "A00222",
+  "arr": [
+    {
+      "arr": 16800,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 19200,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 21600,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-01-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-12-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-019",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Hale Zahilt",
+        "Liv Gothtreim"
+      ],
+      "specials": [
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2023-12-12"
+    },
+    {
+      "annuals": [
+        16800,
+        19200,
+        21600
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2024-0129",
+      "one_time": 2500,
+      "one_time_name": "Implementation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 16800,
+          "end": "2024-12-31",
+          "fee": 16800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 672,
+          "qty": 25,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 19200,
+          "end": "2025-12-31",
+          "fee": 19200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 768,
+          "qty": 25,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 21600,
+          "end": "2026-12-31",
+          "fee": 21600,
+          "label": "Year 3",
+          "months": 12,
+          "price": 864,
+          "qty": 25,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Managed crew agreement",
+      "quote_total": 57696,
+      "recurring": 57600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Tamsin Laeprourk",
+        "Vida Meivox"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1350,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-11-15",
+            "feature": "the audit log export"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 60100,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": {
+            "end": "2027-12-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-07-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.html",
+      "format": "html",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Ines Triaskvae",
+        "Wren Maefys"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2024-08-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-08-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dov Riaskprisk",
+        "Lene Thurkcoum"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        }
+      ],
+      "start": "2025-09-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 16800,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 19200,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 21600,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 21600,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-12-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Jyzous",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 9",
+    "Billing and Payment": "Section 3",
+    "Declarations and Contact Persons": "Section 11",
+    "Disruption of Deliveries": "Section 7",
+    "Fees": "Section 1",
+    "Freedom of Information and Announcements": "Section 13",
+    "If we cannot agree": "Section 8",
+    "Integrity Clause": "Section 5",
+    "Rights in Work Results": "Section 10",
+    "Safeguarding Clause": "Section 14",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Use of Third Parties in Performance": "Section 15",
+    "What you can expect from us": "Section 16",
+    "When the worst happens": "Section 6",
+    "Which page to follow": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 16800,
+      "doc": "order",
+      "end": "2024-12-31",
+      "line": "Managed crew agreement",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 19200,
+      "doc": "order",
+      "end": "2025-12-31",
+      "line": "Managed crew agreement",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 21600,
+      "doc": "order",
+      "end": "2027-12-31",
+      "line": "Managed crew agreement",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "amend"
+}

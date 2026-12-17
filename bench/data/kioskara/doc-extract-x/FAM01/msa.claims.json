@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: 10 February 2024",
+      "value": "2024-02-10"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Thiarkford Oy",
+      "value": "Thiarkford Oy"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: 10 February 2024",
+      "value": "2024-03-10"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Client: Thiarkford Oy",
+      "value": "Thiarkford Oy Holdings"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Client: Thiarkford Oy",
+      "value": "Thiarkford Oy"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 17 February 2024",
+      "value": "2024-02-10"
+    }
+  ]
+}

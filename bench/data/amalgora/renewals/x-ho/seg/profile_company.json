@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "duplicate_logins": {
+   "direction": "lower",
+   "label": "duplicate logins",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

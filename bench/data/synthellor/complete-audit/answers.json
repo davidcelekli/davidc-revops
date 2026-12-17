@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q03": {
+   "answer": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unbilled-usage"
+   ]
+  },
+  "BIL-Q06": {
+   "answer": "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q02": {
+   "answer": "The desk checks every one. Last quarter it found two differences and fixed both before the invoice.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DDK-Q09": {
+   "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "custom-deal-without-feasibility-check"
+   ]
+  },
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q03": {
+   "answer": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-scoring-model"
+   ]
+  },
+  "LLC-Q07": {
+   "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q01": {
+   "answer": "We count leads, but the target and the bonus are on pipeline that sales accepted.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q05": {
+   "answer": "Sales and marketing each claim the same deals; the last campaign import overwrote the source.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "pipeline-credit-disputed"
+   ]
+  },
+  "ONB-Q01": {
+   "answer": "A name and a start date. The CSM asks the customer why they bought.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q03": {
+   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q06": {
+   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q01": {
+   "answer": "It started from the board's number, divided by the reps we have. Nobody asked if they could carry it.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quota-without-capacity"
+   ]
+  },
+  "REN-Q05": {
+   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q07": {
+   "answer": "Seven say Other. We'd have to ask the CSM, and two of those have left.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unreliable-loss-reasons"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RTD-Q07": {
+   "answer": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
+  },
+  "SYS-Q06": {
+   "answer": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "opaque-routing-rules"
+   ]
+  }
+ },
+ "maturity": {
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

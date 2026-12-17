@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Wuloft Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Wuloft Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40580",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Vale Driathei",
+  "billing_email": "ap@wuloft.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Semvektra",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SEMV-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Wuloft Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Semvektra",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vale Driathei",
+   "email": "vale.driathei@wuloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Shovcia",
+   "email": "bram.shovcia@semvektra.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SMV-COMMI-PLATF-PLAN"
+  },
+  {
+   "quantity": "250000",
+   "sku": "SMV-EXTRA-MODEL-CALL"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

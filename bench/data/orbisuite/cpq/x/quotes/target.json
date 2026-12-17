@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Novvale Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Novvale Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40358",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Cora Jondsyx",
+  "billing_email": "ap@novvale.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Novvale Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Jondsyx",
+   "email": "cora.jondsyx@novvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "RBS-FINAN-SUITE-PLAN"
+  },
+  {
+   "quantity": "82",
+   "total": "78400",
+   "sku": "RBS-SUITE-USER"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

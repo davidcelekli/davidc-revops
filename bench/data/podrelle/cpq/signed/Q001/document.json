@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Myltworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ilse Fumia",
+      "email": "ilse.fumia@myltworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Niavjuss",
+      "email": "sable.niavjuss@podrelle.example",
+      "title": "Studio Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "613bf7ea05d3ca876cf0bbea8e6f121cb1e541121a18bcc6be012651f51fc79c",
+    "document.html": "94bb0e00ae7e2d81b635346c5d933feb22b4ee3bfba8d648d16ec0b50281e3be",
+    "document.pdf": "fa323bd0ae005fda92eabb24a16717cf546e207582551fa136643a7797ef58c0"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "30d23ddda977cf1192c3a637d4089c4539196772bc4ba9a3c3c030c1093b2662",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

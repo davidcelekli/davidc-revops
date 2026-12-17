@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Loumford Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Loumford Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40506",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Cora Jurnbren",
+  "billing_email": "ap@loumford.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Loumford Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Jurnbren",
+   "email": "cora.jurnbren@loumford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SCF-PROJE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SCF-RESEL-SUPPO-LINE"
+  },
+  {
+   "quantity": "60",
+   "sku": "SCF-SITE-USER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SCF-ACCOU-LINK-SET"
+  }
+ ]
+}

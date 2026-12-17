@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KAFF-Q001",
+      "quote_sha256": "6aa693ee2c2171fc810287253c76a780d7f1fc040fb372153c1627b663a9e34d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Hympru",
+          "email": "alder.hympru@raltmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dace Zéilmia",
+          "email": "dace.zeilmia@kafferino.example"
+        }
+      ],
+      "document_sha256": "3c3d4504f1259d1a24a0f815622e85a40923b1111686bd7ae35361b634b82746",
+      "manifest_sha256": "7d16b60e764019dbc8449279c3cee99ef8943e54f02e11332734dcf07da94575",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "aa8b959841d7d83a9eeeb7d9d73779997d3aca2973113a79b706b400874bad58"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Hympru",
+      "email": "alder.hympru@raltmere.example",
+      "signature_text": "Alder Hympru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3c3d4504f1259d1a24a0f815622e85a40923b1111686bd7ae35361b634b82746",
+      "manifest_sha256": "7d16b60e764019dbc8449279c3cee99ef8943e54f02e11332734dcf07da94575",
+      "prev_hash": "aa8b959841d7d83a9eeeb7d9d73779997d3aca2973113a79b706b400874bad58",
+      "hash": "880e756947f28d06af78602633e43524a0a3766e84dd44f2b5da5ae955daa18f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dace Zéilmia",
+      "email": "dace.zeilmia@kafferino.example",
+      "signature_text": "Dace Zéilmia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3c3d4504f1259d1a24a0f815622e85a40923b1111686bd7ae35361b634b82746",
+      "manifest_sha256": "7d16b60e764019dbc8449279c3cee99ef8943e54f02e11332734dcf07da94575",
+      "prev_hash": "880e756947f28d06af78602633e43524a0a3766e84dd44f2b5da5ae955daa18f",
+      "hash": "1840b24e45947807ef60d0d0729cdc04d6f3ec832762292ce9becbfc7a9b0f98"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3c3d4504f1259d1a24a0f815622e85a40923b1111686bd7ae35361b634b82746",
+      "manifest_sha256": "7d16b60e764019dbc8449279c3cee99ef8943e54f02e11332734dcf07da94575",
+      "prev_hash": "1840b24e45947807ef60d0d0729cdc04d6f3ec832762292ce9becbfc7a9b0f98",
+      "hash": "74bb856aa47e31a01b3cee1d00d4353ad4a5024bb01dd52c81d2b5e63bef303c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2a6806cc227e544df21bab36955b71ae4db951291319e9b7fb629361fccfd9dd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3c3d4504f1259d1a24a0f815622e85a40923b1111686bd7ae35361b634b82746",
+      "manifest_sha256": "7d16b60e764019dbc8449279c3cee99ef8943e54f02e11332734dcf07da94575",
+      "prev_hash": "74bb856aa47e31a01b3cee1d00d4353ad4a5024bb01dd52c81d2b5e63bef303c",
+      "hash": "183eb2ef319dd9e87020a3e8d973aa5bfe31d4e86744a25007cd8b92fa777267"
+    }
+  ]
+}

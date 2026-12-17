@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-call-on-stale-data"
+   ]
+  },
+  "CAD-Q05": {
+   "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "CSM-Q09": {
+   "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "owned-account-leads-misrouted"
+   ]
+  },
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q03": {
+   "answer": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "account-hierarchy-missing"
+   ]
+  },
+  "FCS-Q04": {
+   "answer": "Two managers are always 30% high. We take it off in our heads.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "FIN-Q07": {
+   "answer": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "comp-pays-wrong-behaviour"
+   ]
+  },
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q04": {
+   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q01": {
+   "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undefined-lifecycle-stages"
+   ]
+  },
+  "LLC-Q04": {
+   "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q18": {
+   "answer": "It doesn't. Signups live in the product database, and sales finds out when the customer mentions it.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "self-serve-and-sales-split"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q10": {
+   "answer": "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q11": {
+   "answer": "We put the commitment in the month it was signed, like any booking, and call that the revenue.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "usage-forecast-as-bookings"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SAL-Q03": {
+   "answer": "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SUP-Q02": {
+   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "customer-success": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  }
+ }
+}

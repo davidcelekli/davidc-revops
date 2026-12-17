@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Zithbase Oy",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Zithbase Oy",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40469",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Cora Citrusk",
+  "billing_email": "ap@zithbase.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zithbase Oy only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Citrusk",
+   "email": "cora.citrusk@zithbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "VLT-COLD-CHAIN-SERVI"
+  },
+  {
+   "quantity": "35",
+   "sku": "VLT-INSUL-BOX-CONTR"
+  },
+  {
+   "sku": "CUSTOM-CONNECT",
+   "quantity": "1",
+   "description": "Connector to the customer's own order system",
+   "unit_price": "20400"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Roadmap commitment",
+   "text": "The provider delivers the regional export module before the end of the second quarter."
+  }
+ ]
+}

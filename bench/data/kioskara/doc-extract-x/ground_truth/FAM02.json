@@ -1,0 +1,539 @@
+{
+  "account": "Riasgate",
+  "account_id": "A00012",
+  "arr": [
+    {
+      "arr": 2688000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 4224000,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 5400000,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 7650000,
+      "date": "2025-12-01"
+    },
+    {
+      "arr": 10800000,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "annuals": [
+        2688000,
+        4224000,
+        6720000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2024-02-24",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 90,
+      "number": "OF-2024-0215",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 2688000,
+          "end": "2025-02-28",
+          "fee": 2688000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 38400,
+          "qty": 70,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 4224000,
+          "end": "2026-02-28",
+          "fee": 4224000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 38400,
+          "qty": 110,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 6720000,
+          "end": "2027-02-28",
+          "fee": 6720000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 38400,
+          "qty": 175,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Freezer fleet plan",
+      "quote_total": 13086720,
+      "recurring": 13632000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Soren Dyrdrirk",
+        "Tove Riagi"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 135000,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 13632000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 2688000,
+        "kind": "commitment",
+        "overage": 260,
+        "rollover": null
+      }
+    },
+    {
+      "annuals": [
+        5400000,
+        7650000,
+        10800000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-05-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 120000,
+      "net_days": 30,
+      "number": "OF-2025-0225",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 5400000,
+          "end": "2025-11-30",
+          "fee": 2700000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 90000,
+          "qty": 60,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 7650000,
+          "end": "2026-05-31",
+          "fee": 3825000,
+          "label": "Period 2",
+          "months": 6,
+          "price": 90000,
+          "qty": 85,
+          "start": "2025-12-01"
+        },
+        {
+          "annual": 10800000,
+          "end": "2027-05-31",
+          "fee": 10800000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 90000,
+          "qty": 120,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Freezer fleet plan",
+      "quote_total": 17325000,
+      "recurring": 17325000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Faro Guzaelt",
+        "Bram Pamcem"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 35000
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 17325000,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 5400000,
+        "kind": "commitment",
+        "overage": 140,
+        "rollover": 10
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": "2025-06-01",
+      "start": "2024-03-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 672000,
+        "date": "2024-03-01",
+        "due": "2024-05-30",
+        "end": "2024-05-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 672000,
+        "date": "2024-06-01",
+        "due": "2024-08-30",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 672000,
+        "date": "2024-09-01",
+        "due": "2024-11-30",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 672000,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 1056000,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 1350000,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 1912500,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 1912500,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 2700000,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 2700000,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 2700000,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 2700000,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Soussworks BV",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 11",
+    "Declarations and Contact Persons": "Section 17",
+    "Disruption of Deliveries": "Section 12",
+    "Earlier Agreements": "Section 6",
+    "Extent of Liability": "Section 16",
+    "Fees": "Section 2",
+    "If someone sues you because of us": "Section 14",
+    "If we cannot agree": "Section 13",
+    "Integrity Clause": "Section 8",
+    "Passing this on to somebody else": "Section 9",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 2",
+    "Rights in Work Results": "Section 15",
+    "Safeguarding Clause": "Section 18",
+    "Special Terms": "Section 7",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Usage": "Section 5",
+    "Use of Third Parties in Performance": "Section 19",
+    "What carries on afterwards": "Section 21",
+    "What you can expect from us": "Section 22",
+    "When you need help": "Section 20"
+  },
+  "segments": [
+    {
+      "annual": 2688000,
+      "doc": "order1",
+      "end": "2025-02-28",
+      "line": "Freezer fleet plan",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 4224000,
+      "doc": "order1",
+      "end": "2025-05-31",
+      "line": "Freezer fleet plan",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 5400000,
+      "doc": "order2",
+      "end": "2025-11-30",
+      "line": "Freezer fleet plan",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 7650000,
+      "doc": "order2",
+      "end": "2026-05-31",
+      "line": "Freezer fleet plan",
+      "start": "2025-12-01"
+    },
+    {
+      "annual": 10800000,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Freezer fleet plan",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "replace"
+}

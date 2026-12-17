@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ruxtouv SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wilf Beltthysk",
+      "email": "wilf.beltthysk@ruxtouv.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Liv Meishaev",
+      "email": "liv.meishaev@betonrix.example",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "files": {
+    "document.md": "261239b51c72d2473528b11023cb5115a97517b05045a858816d4527593cd3d0",
+    "document.html": "a4f41524353304a7f2c49c9524a582e8905e28ecdb416e29da715f3df83c541a",
+    "document.pdf": "062f3d068d7fda2961071d4b3b5cf8f56e0222eba61be65201ae76528f3e710c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d3bbe5e392b6acdcb2781ce8e0081aff02ad7b5f2b5a525a64c6c76472525b49",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

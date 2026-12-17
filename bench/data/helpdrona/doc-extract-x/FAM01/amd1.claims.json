@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 06/01/2026",
+      "value": "2026-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Misstack GmbH",
+      "value": "Misstack GmbH"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 9% of the fees in effect during the immediately preceding term.",
+      "value": 9
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 06/01/2026",
+      "value": "2026-07-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Misstack GmbH",
+      "value": "Misstack GmbH Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: 13/01/2026",
+      "value": "2026-06-01"
+    }
+  ]
+}

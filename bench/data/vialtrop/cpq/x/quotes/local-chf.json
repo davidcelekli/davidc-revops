@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Grupoint plc",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Grupoint plc",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40395",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Ilse Jyltbroux",
+  "billing_email": "ap@grupoint.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Grupoint plc only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ilse Jyltbroux",
+   "email": "ilse.jyltbroux@grupoint.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "93",
+     "discount_percent": "3.35",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ROUTE-EMERG-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

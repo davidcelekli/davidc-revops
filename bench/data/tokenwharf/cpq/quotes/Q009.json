@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "13 Example Road",
+    "billing_contact": "Inès Theitix",
+    "billing_email": "ap@citark.example",
+    "company_number": "CN-36666",
+    "name": "Citark GmbH",
+    "phone": "555-0178",
+    "po_number": "PO-6889",
+    "registered_address": "10 Example Road",
+    "tax_id": "EX-TAX-108753"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "59",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Citark GmbH",
+  "signatories": [
+    {
+      "email": "ines.theitix@citark.example",
+      "name": "Inès Theitix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.grounass@tokenwharf.example",
+      "name": "Tove Grounass",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Citark GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Reporting for Citark GmbH"
+  }
+}

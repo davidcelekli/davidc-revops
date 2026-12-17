@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "reindex_lag": {
+   "direction": "lower",
+   "label": "reindex lag",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

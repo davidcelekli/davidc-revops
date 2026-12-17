@@ -1,0 +1,354 @@
+{
+  "account": "Troxdan SA",
+  "account_id": "A00032",
+  "arr": [
+    {
+      "arr": 183600,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-10-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-015",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Hana Thylstae",
+        "Hollis Polveisk"
+      ],
+      "specials": [
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2025-10-12"
+    },
+    {
+      "annuals": [
+        183600
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2025-10-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2025-0125",
+      "one_time": 45900,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 183600,
+          "end": "2027-10-31",
+          "fee": 367200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 720,
+          "qty": 255,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Study management retainer",
+      "quote_total": 413100,
+      "recurring": 367200,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Pell Drianstyss",
+        "Ines Reinzaess"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 9250,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 413100,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2026-05-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Vero Cyltnurn",
+        "Dov Cuba"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2026-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "date": "2027-06-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.docx",
+      "format": "docx",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Pell Drianstyss",
+        "Bram Cerkthox"
+      ],
+      "specials": [],
+      "start": "2027-07-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 45900,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 45900,
+        "date": "2027-08-01",
+        "due": "2027-11-29",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Piavcraft Pty Ltd",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Assignment": "Section 6",
+    "Billing and Payment": "Section 4",
+    "Data Protection": "Section 7",
+    "Definitions and Interpretation": "Section 1",
+    "Fees": "Section 2",
+    "Governing Law": "Section 8",
+    "Order of Precedence": "Section 10",
+    "Other Provisions": "Section 11",
+    "Service of Notices": "Section 9",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 183600,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Study management retainer",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "amend"
+}

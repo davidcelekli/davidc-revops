@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Guloft plc",
+      "value": "Guloft plc"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 December 2026",
+      "value": "2026-12-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 75 days after the date thereof.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer Name: Guloft plc",
+      "value": "Guloft plc Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 December 2026",
+      "value": "2027-01-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 75 days after the date thereof.",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 8 December 2026",
+      "value": "2026-12-01"
+    }
+  ]
+}

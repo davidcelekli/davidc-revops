@@ -1,0 +1,13 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Add-on base,requires,SSO-AUDIT,,0,true,,,"{""all_of"": [""PLAT-PLUS""]}"
+Add-on bar,excludes,SSO-AUDIT,,0,true,,,"{""skus"": [""PLAT-PLUS""]}"
+Seat volume,volume_tier,TRD-LISTE-MACHI,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""9600""}, {""from"": ""100"", ""unit_price"": ""6720""}]}"
+Platform sites,volume_tier,TRD-DEALE-MEMBE,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""756000""}, {""from"": ""5"", ""unit_price"": ""840000""}]}"
+Meter bands,volume_tier,TRD-SALE-COMMI-100,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""from"": ""500"", ""unit_price"": ""300""}]}"
+Reporting pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""TRD-DEALE-MEMBE""}, {""quantity"": ""1"", ""sku"": ""OLD-REPORTS""}]}"
+Launch offer,term_discount,PLAT-PLUS,,0,true,2027-03-01,2027-01-31,"{""discount_percent"": ""5"", ""min_months"": 12}"
+Long-term deal,term_discount,TRD-DEALE-MEMBE,,0,true,,,"{""discount_pct"": ""5"", ""min_months"": 36}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""5"", ""skus"": [""TRD-DEALE-MEMBE"", ""PARTNER-X""]}"
+Summer promotion,term_discount,TRD-DEALE-MEMBE,,0,true,2026-06-01,2026-11-29,"{""discount_percent"": ""8"", ""min_months"": 12}"
+Training limit,discount_limit,,trainings,0,true,,,"{""max_percent"": ""10""}"

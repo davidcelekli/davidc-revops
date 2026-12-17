@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Luja AG",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Luja AG",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40358",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Alder Kaedy",
+  "billing_email": "ap@luja.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Luja AG only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Kaedy",
+   "email": "alder.kaedy@luja.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "NDR-UNDER-PLATF-FEE"
+  },
+  {
+   "quantity": "85",
+   "total": "106000",
+   "sku": "NDR-UNDER-SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

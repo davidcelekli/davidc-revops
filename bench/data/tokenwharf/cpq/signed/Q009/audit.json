@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TOKE-Q009",
+      "quote_sha256": "38ee80c59127fa261dd719df8df0d6863657d077a5ef1b4d5a27dbf59473bbfb",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Inès Theitix",
+          "email": "ines.theitix@citark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Grounass",
+          "email": "tove.grounass@tokenwharf.example"
+        }
+      ],
+      "document_sha256": "36d7016048cd4f08d0d4fc2a3efce68de04d3a111f3be2b93b39cf3a69cb5f2b",
+      "manifest_sha256": "96fa945fb8d81458f0ad085689451f8e359ac89bdcf9803130045b4a35530a7d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f4b50b38f429c6556317df50c83eec052d08249468eb4e1255829a0a0b2f45ff"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Inès Theitix",
+      "email": "ines.theitix@citark.example",
+      "signature_text": "Inès Theitix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "36d7016048cd4f08d0d4fc2a3efce68de04d3a111f3be2b93b39cf3a69cb5f2b",
+      "manifest_sha256": "96fa945fb8d81458f0ad085689451f8e359ac89bdcf9803130045b4a35530a7d",
+      "prev_hash": "f4b50b38f429c6556317df50c83eec052d08249468eb4e1255829a0a0b2f45ff",
+      "hash": "da31c6a233558509fec098cd64be22dfffd140744cbbd70bd7c1c06370eb333e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Grounass",
+      "email": "tove.grounass@tokenwharf.example",
+      "signature_text": "Tove Grounass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "36d7016048cd4f08d0d4fc2a3efce68de04d3a111f3be2b93b39cf3a69cb5f2b",
+      "manifest_sha256": "96fa945fb8d81458f0ad085689451f8e359ac89bdcf9803130045b4a35530a7d",
+      "prev_hash": "da31c6a233558509fec098cd64be22dfffd140744cbbd70bd7c1c06370eb333e",
+      "hash": "ad6d050444783f903f21cb3d4477197e2dbe8447f1f1e57937e71fe7c3e1573f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "36d7016048cd4f08d0d4fc2a3efce68de04d3a111f3be2b93b39cf3a69cb5f2b",
+      "manifest_sha256": "96fa945fb8d81458f0ad085689451f8e359ac89bdcf9803130045b4a35530a7d",
+      "prev_hash": "ad6d050444783f903f21cb3d4477197e2dbe8447f1f1e57937e71fe7c3e1573f",
+      "hash": "ba3f092328d3528467178d2222fb119a2810384c7e9e9836deee5c5366739fdf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1eee59f86a605bf81bf4f2c584554c7068d64de26ffd2a55468be86270236510",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "36d7016048cd4f08d0d4fc2a3efce68de04d3a111f3be2b93b39cf3a69cb5f2b",
+      "manifest_sha256": "96fa945fb8d81458f0ad085689451f8e359ac89bdcf9803130045b4a35530a7d",
+      "prev_hash": "ba3f092328d3528467178d2222fb119a2810384c7e9e9836deee5c5366739fdf",
+      "hash": "b44cdbb6b36dca4d69cac8e6eb5b7620ea9e5ce327ee53e0267009fb64894aed"
+    }
+  ]
+}

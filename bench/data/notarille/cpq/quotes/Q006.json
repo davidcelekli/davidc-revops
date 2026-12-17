@@ -1,0 +1,58 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Hollis Breltkei",
+    "billing_email": "ap@faline.example",
+    "company_number": "CN-84363",
+    "name": "Faline",
+    "phone": "555-0191",
+    "po_number": "PO-8793",
+    "registered_address": "75 Example Road",
+    "tax_id": "EX-TAX-118689"
+  },
+  "lines": [
+    {
+      "quantity": "48",
+      "sku": "NTR-SIGNA-PLAN"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Faline",
+  "signatories": [
+    {
+      "email": "hollis.breltkei@faline.example",
+      "name": "Hollis Breltkei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.someiv@notarille.example",
+      "name": "Faro Someiv",
+      "role": "provider",
+      "title": "Customer Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Faline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NOTA-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Notarille Ltd",
+    "seller_name": "Notarille",
+    "use_case": "Operations for Faline"
+  }
+}

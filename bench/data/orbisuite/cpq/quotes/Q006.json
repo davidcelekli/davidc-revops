@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Tove Tiarnrae",
+    "billing_email": "ap@pruvport.example",
+    "company_number": "CN-97335",
+    "name": "Pruvport",
+    "phone": "555-0102",
+    "po_number": "PO-1020",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-608997"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "42",
+      "sku": "RBS-SUITE-USER"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Pruvport",
+  "signatories": [
+    {
+      "email": "tove.tiarnrae@pruvport.example",
+      "name": "Tove Tiarnrae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "alder.biamrouss@orbisuite.example",
+      "name": "Alder Biamrouss",
+      "role": "provider",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Pruvport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Operations for Pruvport"
+  }
+}

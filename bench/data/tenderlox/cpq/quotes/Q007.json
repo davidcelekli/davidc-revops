@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Kaia Weitri",
+    "billing_email": "ap@jexmark.example",
+    "company_number": "CN-64876",
+    "name": "Jexmark",
+    "phone": "555-0156",
+    "po_number": "PO-3176",
+    "registered_address": "19 Example Road",
+    "tax_id": "EX-TAX-904643"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+      "quantity": "51",
+      "sku": "TND-ENCRY-FIELD-RADIO"
+    }
+  ],
+  "name": "Order form: Jexmark",
+  "signatories": [
+    {
+      "email": "kaia.weitri@jexmark.example",
+      "name": "Kaia Weitri",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.dysspei@tenderlox.example",
+      "name": "Dorin Dysspei",
+      "role": "provider",
+      "title": "Founder and CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jexmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TEND-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tenderlox Inc.",
+    "seller_name": "Tenderlox",
+    "use_case": "Automation for Jexmark"
+  }
+}

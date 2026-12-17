@@ -1,0 +1,59 @@
+{
+ "name": "Order form: Hummark Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Hummark Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40543",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Xan Quynurk",
+  "billing_email": "ap@hummark.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hummark Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Xan Quynurk",
+   "email": "xan.quynurk@hummark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SCF-PROJE-PLAN"
+  },
+  {
+   "quantity": "55",
+   "sku": "SCF-SITE-USER"
+  }
+ ]
+}

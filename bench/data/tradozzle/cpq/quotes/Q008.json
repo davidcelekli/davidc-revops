@@ -1,0 +1,59 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Bea Farntrae",
+    "billing_email": "ap@shothhub.example",
+    "company_number": "CN-71729",
+    "name": "Shothhub",
+    "phone": "555-0197",
+    "po_number": "PO-2319",
+    "registered_address": "25 Example Road",
+    "tax_id": "EX-TAX-280641"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "5",
+      "sku": "TRD-LISTE-MACHI"
+    }
+  ],
+  "name": "Order form: Shothhub",
+  "signatories": [
+    {
+      "email": "bea.farntrae@shothhub.example",
+      "name": "Bea Farntrae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gale.gouxbound@tradozzle.example",
+      "name": "Gale Gouxbound",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Shothhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Compliance for Shothhub"
+  }
+}

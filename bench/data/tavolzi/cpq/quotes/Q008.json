@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "85 Example Road",
+    "billing_contact": "Dov Maegu",
+    "billing_email": "ap@tounwell.example",
+    "company_number": "CN-40979",
+    "name": "Tounwell plc",
+    "phone": "555-0155",
+    "po_number": "PO-1355",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-967429"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "TVL-TILL-PLAN"
+    },
+    {
+      "quantity": "5",
+      "sku": "TVL-LEASE-TILL"
+    }
+  ],
+  "name": "Order form: Tounwell plc",
+  "signatories": [
+    {
+      "email": "dov.maegu@tounwell.example",
+      "name": "Dov Maegu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.jaerind@tavolzi.example",
+      "name": "Ivo Jaerind",
+      "role": "provider",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Tounwell plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVO-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavolzi Inc.",
+    "seller_name": "Tavolzi",
+    "use_case": "Compliance for Tounwell plc"
+  }
+}

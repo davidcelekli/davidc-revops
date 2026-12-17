@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Total Contract Value: $16,200.00",
+      "value": "16200.00"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on April 1, 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on March 31, 2027.",
+      "value": 24
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on April 1, 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 24 months so as to expire on March 31, 2027.",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Siltwell",
+      "value": "Siltwell"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Order Date: March 20, 2025",
+      "value": "2025-03-20"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Total Contract Value: $16,200.00",
+      "value": "17820.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "The fact that the fee is quoted by the month in the price table does not mean it is invoiced by the month.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Total Contract Value: $23,200.00",
+      "value": "16200.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

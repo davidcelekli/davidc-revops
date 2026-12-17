@@ -1,0 +1,47 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "crane_waiting_share": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "pricng": "seat",
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "crane_waiting_share": {
+   "direction": "lower",
+   "label": "crane waiting share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

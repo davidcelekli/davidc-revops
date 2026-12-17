@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VIAL-Q004",
+      "quote_sha256": "e939ef76bbfea9cd8ac289ed0ed609c36b720ec2927bf00da3e9602654b8acf0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Hisgro",
+          "email": "ulla.hisgro@shouthridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Liv Priasstiv",
+          "email": "liv.priasstiv@vialtrop.example"
+        }
+      ],
+      "document_sha256": "233150d275a208f1417ea4c83d08d91a8b8e92e0b76033cf302db4746ded0063",
+      "manifest_sha256": "b41b4a49a21420ec6816174f11065d0af7c10a9a2c6908569c6ef201e7ff62fb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5000637973970fa0edf3f91b396dc04a5fd5cab02cddc4857a45733efaa9eb89"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Hisgro",
+      "email": "ulla.hisgro@shouthridge.example",
+      "signature_text": "Ulla Hisgro",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "233150d275a208f1417ea4c83d08d91a8b8e92e0b76033cf302db4746ded0063",
+      "manifest_sha256": "b41b4a49a21420ec6816174f11065d0af7c10a9a2c6908569c6ef201e7ff62fb",
+      "prev_hash": "5000637973970fa0edf3f91b396dc04a5fd5cab02cddc4857a45733efaa9eb89",
+      "hash": "192565da047f9de6c20280289c2eee2c59fd37965eb0c2c93ee9985040ec069b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Liv Priasstiv",
+      "email": "liv.priasstiv@vialtrop.example",
+      "signature_text": "Liv Priasstiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "233150d275a208f1417ea4c83d08d91a8b8e92e0b76033cf302db4746ded0063",
+      "manifest_sha256": "b41b4a49a21420ec6816174f11065d0af7c10a9a2c6908569c6ef201e7ff62fb",
+      "prev_hash": "192565da047f9de6c20280289c2eee2c59fd37965eb0c2c93ee9985040ec069b",
+      "hash": "5f22c3e967335ba58cc224df50e08d4f53579ce401fbe8a04b66a4120f9df183"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "233150d275a208f1417ea4c83d08d91a8b8e92e0b76033cf302db4746ded0063",
+      "manifest_sha256": "b41b4a49a21420ec6816174f11065d0af7c10a9a2c6908569c6ef201e7ff62fb",
+      "prev_hash": "5f22c3e967335ba58cc224df50e08d4f53579ce401fbe8a04b66a4120f9df183",
+      "hash": "74de7d5635093feece44d908234712adfc5ad57002a94a52ac4219d6726ec3c3"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5a6a22dfbca75bf4a8475e364865d222c992f126bbbd767cf96a198251a528a6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "233150d275a208f1417ea4c83d08d91a8b8e92e0b76033cf302db4746ded0063",
+      "manifest_sha256": "b41b4a49a21420ec6816174f11065d0af7c10a9a2c6908569c6ef201e7ff62fb",
+      "prev_hash": "74de7d5635093feece44d908234712adfc5ad57002a94a52ac4219d6726ec3c3",
+      "hash": "e52826b48a0b45a18306a0fe804f5b2fac1fd95d31db5ad69a4002b4f3845cc3"
+    }
+  ]
+}

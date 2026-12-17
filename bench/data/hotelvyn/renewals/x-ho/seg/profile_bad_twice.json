@@ -1,0 +1,61 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "support": {
+     "weight": 14
+    }
+   },
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "SMB",
+    "Starter accounts",
+    "municipal"
+   ],
+   "segment": "smb",
+   "signals": {
+    "double_bookings": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  }
+ },
+ "signals": {
+  "double_bookings": {
+   "direction": "lower",
+   "label": "double bookings",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

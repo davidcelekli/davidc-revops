@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: February 24, 2024",
+      "value": "2024-02-24"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 2,
+      "quote": "It ends on February 28, 2027 without any declaration being necessary, the 36-month period having been calculated from March 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Such part of the annual entitlement as remains unconsumed at the close of a Contract Year, not exceeding 10 percent of that entitlement, shall be added to the entitlement for the next succeeding Contract Year.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 60 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 2,
+      "quote": "It ends on February 28, 2027 without any declaration being necessary, the 36-month period having been calculated from March 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 36
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 3% of the fees in effect during the immediately preceding term.",
+      "value": 3
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: February 24, 2024",
+      "value": "2024-03-24"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "It ends on February 28, 2027 without any declaration being necessary, the 36-month period having been calculated from March 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2027-03-28"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signature Date: February 31, 2024",
+      "value": "2024-02-24"
+    }
+  ]
+}

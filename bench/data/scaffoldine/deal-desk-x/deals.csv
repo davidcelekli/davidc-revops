@@ -1,0 +1,10 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Seiwell BV,Faro Melhym,Enterprise,won,2025-07-09,Project plan FAM01r,55,1440,1296,10.00%,24,net 30,2025-08-01,2025-08-01,liquidated_damages;swap_rights;termination_for_convenience,Manager,competitive,2025-07-07,AUD
+FAM02-order1,Raessford SA,Dorin Dydreiv,Enterprise,won,2023-06-08,Project plan FAM021,90,720,612,15.00%,36,net 30,2023-07-01,2023-07-01,ramp;swap_rights;termination_for_convenience,,competitive,,NZD
+FAM02-order2,Raessford SA,Cora Quismuth,Enterprise,won,2024-12-23,Project plan FAM022,415,480,384,20.00%,24,net 45,2025-01-01,2025-01-01,swap_rights;termination_for_convenience,Manager,competitive,2024-12-21,NZD
+FAM03-order1,Lanport,Juno Waerntrylt,Enterprise,won,2025-07-09,Project plan FAM031,105,1200,1020,15.00%,,net 90,2025-08-01,2025-08-01,exclusivity;roadmap;swap_rights,VP Sales,competitive,2025-07-07,NZD
+FAM04-order1,Theivale,Rhea Lixkias,Enterprise,won,2024-11-22,Project plan FAM041,25,2400,2280,5.00%,36,net 90,2024-12-01,2024-12-01,exclusivity;side_letter;swap_rights;termination_for_convenience,,competitive,,AUD
+FAM04-order2,Theivale,Bram Bendzouss,Enterprise,won,2025-05-23,Site user FAM042,45,960,672,30.00%,24,net 90,2025-06-01,2025-06-01,free_months:3;swap_rights;termination_for_convenience,CFO,competitive,2025-05-21,AUD
+FAM05-order1,Mendford,Lark Stystol,Enterprise,won,2025-10-09,Project plan FAM051,265,240,228,5.00%,24,net 120,2025-11-01,2025-11-01,ramp;side_letter;swap_rights;termination_for_convenience,,competitive,,AUD
+FAM05-order2,Mendford,Lene Preilirn,Enterprise,won,2026-04-22,Reseller support line FAM052,15,2400,2160,10.00%,12,net 30,2026-05-01,2026-05-01,benchmarking;liquidated_damages;swap_rights;termination_for_convenience,,competitive,,AUD
+CONTROL-1,Control account,Faro Melhym,Enterprise,won,2026-06-26,Project plan FAM01r,55,1440,1440,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,AUD

@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "plans_out_of_date": {
+   "direction": "lower",
+   "label": "plans out of date",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

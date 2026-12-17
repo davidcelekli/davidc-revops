@@ -1,0 +1,59 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "55 Example Road",
+    "billing_contact": "Alder Brinyrn",
+    "billing_email": "ap@brirvale.example",
+    "company_number": "CN-27161",
+    "name": "Brirvale plc",
+    "phone": "555-0184",
+    "po_number": "PO-1000",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-294634"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "36",
+      "sku": "TRD-LISTE-MACHI"
+    }
+  ],
+  "name": "Order form: Brirvale plc",
+  "signatories": [
+    {
+      "email": "alder.brinyrn@brirvale.example",
+      "name": "Alder Brinyrn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hale.prirquae@tradozzle.example",
+      "name": "Hale Prirquae",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Brirvale plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Reporting for Brirvale plc"
+  }
+}

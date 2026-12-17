@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Annual Subscription Fee: SEK 2,620,800.00",
+      "value": "2620800.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Geskhub SA",
+      "value": "Geskhub SA"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Effective Date: 1 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Annual Subscription Fee: SEK 2,620,800.00",
+      "value": "2882880.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Geskhub SA",
+      "value": "Geskhub SA Holdings"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Annual Subscription Fee: SEK 9,620,800.00",
+      "value": "2620800.00"
+    }
+  ]
+}

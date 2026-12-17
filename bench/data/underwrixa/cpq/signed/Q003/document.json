@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stysfiam GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yuki Praltniav",
+      "email": "yuki.praltniav@stysfiam.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Una Rydi",
+      "email": "una.rydi@underwrixa.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a47025928669184aa8c96912f1ffc58e52c658942a4535d5dc609c8f06503825",
+    "document.html": "cf4d423e709697fc8ff34af72715b64c0cbe63c574a0a30e9955fee5b5ce2be8",
+    "document.pdf": "5851a0fe30eafb02db5d2d4ccf60501e641e6f0fd3414cad9697136041bead0a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1c7fea860ef35faa664c890876afc79780ffb42afc3707227f81cf9e3e26986d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

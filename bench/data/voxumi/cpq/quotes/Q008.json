@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "71 Example Road",
+    "billing_contact": "Kaia Thahou",
+    "billing_email": "ap@vundhub.example",
+    "company_number": "CN-97901",
+    "name": "Vundhub Inc",
+    "phone": "555-0138",
+    "po_number": "PO-7972",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-668077"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "VXM-SPEEC-PLATF-FEE"
+    },
+    {
+      "quantity": "5",
+      "sku": "VXM-CONCU-STREA"
+    }
+  ],
+  "name": "Order form: Vundhub Inc",
+  "signatories": [
+    {
+      "email": "kaia.thahou@vundhub.example",
+      "name": "Kaia Thahou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "moss.grourho@voxumi.example",
+      "name": "Moss Grourho",
+      "role": "provider",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Vundhub Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOXU-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Voxumi Inc.",
+    "seller_name": "Voxumi",
+    "use_case": "Automation for Vundhub Inc"
+  }
+}

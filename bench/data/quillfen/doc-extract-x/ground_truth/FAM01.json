@@ -1,0 +1,616 @@
+{
+  "account": "Jawell BV",
+  "account_id": "A00066",
+  "arr": [
+    {
+      "arr": 10200,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 13260,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-12-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-010",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Ilse Jusloss",
+        "Yara Saethhum"
+      ],
+      "specials": [
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "start": "2024-12-12"
+    },
+    {
+      "annuals": [
+        10200
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-15",
+      "discount": 15,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0120",
+      "one_time": 1500,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 10200,
+          "end": "2026-12-31",
+          "fee": 20400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 204,
+          "qty": 50,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Retired postal service",
+      "quote_total": 21900,
+      "recurring": 20400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Wilf Drerntraex",
+        "Vida Toulend"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 21900,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "add": {
+        "annual": 3060,
+        "end": "2026-12-31",
+        "fee": 4335,
+        "months": 17,
+        "price": 204,
+        "qty": 15,
+        "start": "2025-08-01"
+      },
+      "changes": [
+        {
+          "value": [
+            90,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 3060,
+          "what": "add"
+        }
+      ],
+      "date": "2025-07-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 3,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dov Diaxpria",
+        "Kaia Buthand"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        }
+      ],
+      "start": "2025-08-01"
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            45,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "date": "2026-01-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Wilf Drerntraex",
+        "Gil Treiswei"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4850,
+            "metric": "a net promoter score above 45"
+          }
+        }
+      ],
+      "start": "2026-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 8,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-11-17",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 850,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 255,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 255,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 255,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 850,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 255,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 850,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 255,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 850,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 255,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Troumport plc",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Disaster Recovery": "Section 7",
+    "Execution in Counterparts": "Section 8",
+    "Fees": "Section 1",
+    "Maintenance of Insurance": "Section 9",
+    "Severability": "Section 10",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Transfer of Rights": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 10200,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "Retired postal service",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 3060,
+      "doc": "amd1",
+      "end": "2026-12-31",
+      "line": "added",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "amend"
+}

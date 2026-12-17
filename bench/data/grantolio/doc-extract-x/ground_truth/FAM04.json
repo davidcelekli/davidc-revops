@@ -1,0 +1,504 @@
+{
+  "account": "Vaethford",
+  "account_id": "A00009",
+  "arr": [
+    {
+      "arr": 7560,
+      "date": "2024-07-01"
+    },
+    {
+      "arr": 10200,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 5400,
+      "date": "2027-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-07-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        7560
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-06-14",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-06-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 5400,
+          "name": "Grant writer seat",
+          "price": 216,
+          "qty": 25
+        },
+        {
+          "annual": 2160,
+          "name": "Retired template pack",
+          "price": 216,
+          "qty": 10
+        }
+      ],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0411",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 7560,
+          "end": "2027-06-30",
+          "fee": 22680,
+          "label": "Period 1",
+          "months": 36,
+          "price": 216,
+          "qty": 35,
+          "start": "2024-07-01"
+        }
+      ],
+      "product": "Grant writer seat",
+      "quote_total": 22680,
+      "recurring": 22680,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Soren Tytyx",
+        "Vero Zouskgess"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2024-07-01",
+      "start_event": null,
+      "tcv": 22680,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        4800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM04/order2.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2025-0421",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 4800,
+          "end": "2026-12-31",
+          "fee": 9600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 480,
+          "qty": 10,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Retired template pack",
+      "quote_total": 9600,
+      "recurring": 9600,
+      "relation": {
+        "items": "Retired template pack",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Yves Fycux",
+        "Wren Cidex"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "volume_discount_tiers",
+          "vals": {
+            "t1_pct": 6,
+            "t1_qty": "20",
+            "t2_pct": 14,
+            "t2_qty": "40"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 9600,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-06-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-07-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-11-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1890,
+        "date": "2024-07-01",
+        "due": "2024-08-15",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 1890,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 1350,
+        "date": "2027-04-01",
+        "due": "2027-05-16",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 1200,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 1200,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Laloft",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 8",
+    "Assignment": "Section 5",
+    "Billing and Payment": "Section 3",
+    "Counterparts": "Section 7",
+    "Data Protection": "Section 8",
+    "Earlier Agreements": "Section 4",
+    "Export Control": "Section 9",
+    "Fees": "Section 1",
+    "Insurance": "Section 7",
+    "Invalidity of Provisions": "Section 9",
+    "Non-Disclosure": "Section 6",
+    "Special Terms": "Section 5",
+    "Support": "Section 10",
+    "Survival": "Section 11",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 5400,
+      "doc": "order1",
+      "end": "2027-06-30",
+      "line": "Grant writer seat",
+      "start": "2024-07-01"
+    },
+    {
+      "annual": 2160,
+      "doc": "order1",
+      "end": "2024-12-31",
+      "line": "Retired template pack",
+      "start": "2024-07-01"
+    },
+    {
+      "annual": 4800,
+      "doc": "order2",
+      "end": "2026-12-31",
+      "line": "Retired template pack",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "partial"
+}

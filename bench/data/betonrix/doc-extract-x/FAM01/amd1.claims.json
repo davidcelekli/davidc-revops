@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 48 months begin on 1 June 2024 and are used up on 31 May 2028.",
+      "value": "2028-05-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Trusia",
+      "value": "Trusia"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 48 months begin on 1 June 2024 and are used up on 31 May 2028.",
+      "value": 48
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Non-renewal notice: 90 days prior to expiry, in writing, by either party",
+      "value": "90 days"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 48 months begin on 1 June 2024 and are used up on 31 May 2028.",
+      "value": "2028-06-30"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Trusia",
+      "value": "Trusia Holdings"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Non-renewal notice: 90 days prior to expiry, in writing, by either party",
+      "value": "90 days"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 55 months begin on 1 June 2024 and are used up on 31 May 2028.",
+      "value": "2028-05-31"
+    }
+  ]
+}

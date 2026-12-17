@@ -1,0 +1,464 @@
+{
+  "account": "Zalvale Pty Ltd",
+  "account_id": "A00274",
+  "arr": [
+    {
+      "arr": 496800,
+      "date": "2023-11-01"
+    },
+    {
+      "arr": 799200,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 974700,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 1362300,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 1949400,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "MX",
+  "currency": "MXN",
+  "docs": [
+    {
+      "annuals": [
+        496800,
+        799200,
+        1252800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-10-09",
+      "discount": 10,
+      "distractors": [],
+      "end": "2026-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2023-0211",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 496800,
+          "end": "2024-10-31",
+          "fee": 496800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 4320,
+          "qty": 115,
+          "start": "2023-11-01"
+        },
+        {
+          "annual": 799200,
+          "end": "2025-10-31",
+          "fee": 799200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 4320,
+          "qty": 185,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 1252800,
+          "end": "2026-10-31",
+          "fee": 1252800,
+          "label": "Year 3",
+          "months": 12,
+          "price": 4320,
+          "qty": 290,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Pool supply agreement",
+      "quote_total": 2446848,
+      "recurring": 2548800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Sian Drernfylt",
+        "Soren Dorkneir"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 993650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2023-11-01",
+      "start_event": null,
+      "tcv": 2548800,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        974700,
+        1362300,
+        1949400
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-01-26",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 30,
+      "number": "OF-2025-0221",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 974700,
+          "end": "2025-07-31",
+          "fee": 487350,
+          "label": "Period 1",
+          "months": 6,
+          "price": 1140,
+          "qty": 855,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 1362300,
+          "end": "2026-01-31",
+          "fee": 681150,
+          "label": "Period 2",
+          "months": 6,
+          "price": 1140,
+          "qty": 1195,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 1949400,
+          "end": "2027-01-31",
+          "fee": 1949400,
+          "label": "Period 3",
+          "months": 12,
+          "price": 1140,
+          "qty": 1710,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Pool supply agreement",
+      "quote_total": 3117900,
+      "recurring": 3117900,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "mid",
+      "signers": [
+        "Sable Meige",
+        "Pia Reindpal"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 1949450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 3117900,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2026-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2025-02-01",
+      "start": "2023-11-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-11-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 124200,
+        "date": "2023-11-01",
+        "due": "2023-12-01",
+        "end": "2024-01-31",
+        "start": "2023-11-01"
+      },
+      {
+        "amount": 124200,
+        "date": "2024-02-01",
+        "due": "2024-03-02",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 124200,
+        "date": "2024-05-01",
+        "due": "2024-05-31",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 124200,
+        "date": "2024-08-01",
+        "due": "2024-08-31",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 199800,
+        "date": "2024-11-01",
+        "due": "2024-12-01",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 487350,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 681150,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 974700,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 974700,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Durridge LLC",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 10",
+    "Disruption of Deliveries": "Section 11",
+    "Earlier Agreements": "Section 5",
+    "Fees": "Section 2",
+    "If we cannot agree": "Section 12",
+    "Integrity Clause": "Section 7",
+    "Passing this on to somebody else": "Section 8",
+    "Responsible Use of Models": "Section 7",
+    "Rights of the Court of Auditors": "Section 8",
+    "Safeguarding Clause": "Section 13",
+    "Special Terms": "Section 6",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "What carries on afterwards": "Section 14",
+    "When the worst happens": "Section 9",
+    "When you need help": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 496800,
+      "doc": "order1",
+      "end": "2024-10-31",
+      "line": "Pool supply agreement",
+      "start": "2023-11-01"
+    },
+    {
+      "annual": 799200,
+      "doc": "order1",
+      "end": "2025-01-31",
+      "line": "Pool supply agreement",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 974700,
+      "doc": "order2",
+      "end": "2025-07-31",
+      "line": "Pool supply agreement",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 1362300,
+      "doc": "order2",
+      "end": "2026-01-31",
+      "line": "Pool supply agreement",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 1949400,
+      "doc": "order2",
+      "end": "2027-01-31",
+      "line": "Pool supply agreement",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "replace"
+}

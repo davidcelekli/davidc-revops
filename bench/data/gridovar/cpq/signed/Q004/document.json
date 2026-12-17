@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kingate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Maeprem",
+      "email": "orin.maeprem@kingate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Diasslour",
+      "email": "greer.diasslour@gridovar.example",
+      "title": "Project Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "9f94a2c6eb679d213efc8b68f24e9fb48818550442b3b7c566f435ba869897ce",
+    "document.html": "b40e157e8a9851e081de42c935014d5a7312cc5aa194558456a82f8b56c868f3",
+    "document.pdf": "4d3d2c43a8c2570252630186753d5e15d4b68d9966f490e7a4c8a041c46e2555"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ed355a6db1d206ca4338d7902ea7a418c0744a8dca5a4f6d178ade5f3a9dbd08",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

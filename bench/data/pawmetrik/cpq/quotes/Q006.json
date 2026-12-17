@@ -1,0 +1,62 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "35 Example Road",
+    "billing_contact": "Jory Teiro",
+    "billing_email": "ap@beigrove.example",
+    "company_number": "CN-20800",
+    "name": "Beigrove AG",
+    "phone": "555-0120",
+    "po_number": "PO-8354",
+    "registered_address": "57 Example Road",
+    "tax_id": "EX-TAX-811719"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "41",
+      "sku": "PWM-VET-LICEN"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Beigrove AG",
+  "signatories": [
+    {
+      "email": "jory.teiro@beigrove.example",
+      "name": "Jory Teiro",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.diancult@pawmetrik.example",
+      "name": "Odo Diancult",
+      "role": "provider",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Beigrove AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Analytics for Beigrove AG"
+  }
+}

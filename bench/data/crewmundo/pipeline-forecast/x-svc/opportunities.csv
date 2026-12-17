@@ -1,0 +1,581 @@
+opportunity_id,account,owner,segment,type,amount,currency,stage,status,forecast_category,created_date,close_date,original_close_date,next_step,next_step_date,last_activity_date,loss_reason
+O000001,Naford Inc,Fenn Beibri,SMB,renewal,16048.75,GBP,Closed Lost,lost,omitted,2022-01-01,2022-01-31,2022-01-22,,,2022-01-10,No budget
+O000002,Brundworks,Fenn Beibri,Mid-market,renewal,37375.52,GBP,Closed Lost,lost,omitted,2022-01-01,2022-01-19,2022-01-14,,,2022-01-15,Missing feature
+O000003,Briasto Inc,Fenn Beibri,SMB,renewal,17350.00,GBP,Closed Won,won,closed,2022-01-01,2022-01-31,2022-01-20,,,2022-01-04,
+O000004,Tialpoint,Bryn Zoufaend,Enterprise,renewal,94991.13,GBP,Closed Won,won,closed,2022-01-01,2022-04-13,2022-04-11,,,2022-02-16,
+O000005,Vywell,Fenn Geirdre,Mid-market,renewal,32966.40,GBP,Closed Won,won,closed,2022-01-01,2022-04-01,2022-04-11,,,2022-01-03,
+O000006,Gruxcraft Ltd,Fenn Beibri,SMB,renewal,29596.96,GBP,Closed Lost,lost,omitted,2022-01-01,2022-02-15,2022-01-26,,,2022-01-02,Competitor
+O000007,Briaridge Inc,Dov Riaskprisk,Mid-market,renewal,46789.24,GBP,Closed Won,won,closed,2022-01-01,2022-04-20,2022-04-17,,,2022-01-23,
+O000008,Geixpoint Inc,Fenn Beibri,Enterprise,renewal,110253.28,GBP,Closed Won,won,closed,2022-01-01,2022-04-02,2022-03-08,,,2022-02-20,
+O000009,Lewell,Fenn Beibri,SMB,renewal,17350.00,GBP,Closed Lost,lost,omitted,2022-01-01,2022-01-27,2022-02-04,,,2022-01-13,Timing
+O000010,Gaemark,Fenn Beibri,SMB,renewal,20740.00,GBP,Closed Won,won,closed,2022-01-01,2022-04-14,2022-02-23,,,2022-01-25,
+O000011,Shousszus Ltd,Dorin Brasknaev,Mid-market,renewal,57062.70,GBP,Closed Won,won,closed,2022-01-01,2022-04-11,2022-04-10,,,2022-01-07,
+O000012,Noumym Ltd,Keld Hoprei,Enterprise,new,97022.03,GBP,Closed Won,won,closed,2022-01-26,2022-04-25,2022-03-16,,,2022-02-02,
+O000013,Waline,Bryn Zoufaend,Enterprise,new,96580.00,GBP,Closed Won,won,closed,2022-01-29,2022-04-18,2022-03-11,,,2022-04-08,
+O000014,Draerkstyl SA,Faro Nathvo,Mid-market,new,43651.20,GBP,Closed Lost,lost,omitted,2022-01-30,2022-02-13,2022-02-10,,,2022-02-03,Missing feature
+O000015,Griarkridge Oy,Fenn Beibri,SMB,renewal,19464.90,GBP,Closed Lost,lost,omitted,2022-01-30,2022-03-23,2022-02-27,,,2022-02-03,Competitor
+O000016,Moulond Ltd,Fenn Beibri,Enterprise,renewal,172064.88,GBP,Closed Won,won,closed,2022-01-30,2022-04-24,2022-04-25,,,2022-02-17,
+O000017,Thogate Oy,Hana Sindmyv,SMB,renewal,28754.18,GBP,Closed Won,won,closed,2022-01-30,2022-04-05,2022-03-25,,,2022-02-24,
+O000018,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,84992.44,GBP,Closed Won,won,closed,2022-01-30,2022-04-18,2022-04-22,,,2022-01-30,
+O000019,Cythline GmbH,Faro Nathvo,Mid-market,new,75933.39,GBP,Closed Won,won,closed,2022-02-06,2022-04-06,2022-04-14,,,2022-03-03,
+O000020,Thiaford BV,Tamsin Foudro,SMB,new,20457.36,GBP,Closed Lost,lost,omitted,2022-02-08,2022-02-19,2022-02-16,,,2022-02-10,Price
+O000021,Shiastack,Dorin Giskstourn,SMB,new,24299.25,GBP,Closed Lost,lost,omitted,2022-02-08,2022-02-26,2022-02-22,,,2022-02-11,Timing
+O000022,Querkcraft,Hale Zahilt,SMB,new,28598.40,GBP,Closed Won,won,closed,2022-02-16,2022-04-12,2022-04-12,,,2022-02-27,
+O000023,Vywell,Fenn Geirdre,Mid-market,expansion,8200.00,GBP,Closed Lost,lost,omitted,2022-02-16,2022-03-01,2022-02-25,,,2022-02-21,Timing
+O000024,Ceiku,Hale Zahilt,SMB,new,19166.60,GBP,Closed Lost,lost,omitted,2022-02-23,2022-04-25,2022-04-23,,,2022-03-30,Missing feature
+O000025,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,new,53139.20,GBP,Closed Won,won,closed,2022-02-24,2022-04-15,2022-04-12,,,2022-02-26,
+O000026,Jeskworks,Vero Rurza,Mid-market,new,82857.06,GBP,Closed Lost,lost,omitted,2022-02-26,2022-04-06,2022-04-15,,,2022-03-11,Competitor
+O000027,Hozu,Fenn Beibri,Enterprise,renewal,144004.80,GBP,Closed Won,won,closed,2022-03-02,2022-05-21,2022-05-24,,,2022-03-04,
+O000028,Tofield LLC,Fenn Beibri,SMB,renewal,44609.82,GBP,Closed Lost,lost,omitted,2022-03-02,2022-05-04,2022-05-12,,,2022-03-07,Missing feature
+O000029,Quulmere,Dorin Giskstourn,SMB,renewal,16447.80,GBP,Closed Won,won,closed,2022-03-02,2022-05-24,2022-04-27,,,2022-03-21,
+O000030,Dabase SA,Faro Nathvo,Mid-market,renewal,69878.69,GBP,Closed Won,won,closed,2022-03-02,2022-04-19,2022-04-16,,,2022-03-05,
+O000031,Rindvale,Bryn Zoufaend,Enterprise,new,183340.00,GBP,Closed Won,won,closed,2022-03-13,2022-05-18,2022-04-27,,,2022-03-14,
+O000032,Prirmere BV,Tamsin Foudro,SMB,new,39724.30,GBP,Closed Won,won,closed,2022-03-14,2022-05-12,2022-05-14,,,2022-04-26,
+O000033,Poungrove,Tamsin Foudro,SMB,new,20886.12,GBP,Closed Lost,lost,omitted,2022-03-18,2022-03-31,2022-03-27,,,2022-03-19,No decision
+O000034,Shoskfield LLC,Fenn Beibri,Mid-market,expansion,23750.00,GBP,Closed Won,won,closed,2022-03-20,2022-04-07,2022-04-03,,,2022-03-31,
+O000035,Rouskworks,Fenn Beibri,SMB,expansion,13225.52,GBP,Closed Won,won,closed,2022-03-21,2022-04-17,2022-04-10,,,2022-03-23,
+O000036,Fircraft LLC,Hana Sindmyv,SMB,new,16829.50,GBP,Closed Lost,lost,omitted,2022-03-25,2022-04-28,2022-04-30,,,2022-04-05,Timing
+O000037,Tiarngym,Faro Nathvo,Mid-market,new,69076.80,GBP,Closed Lost,lost,omitted,2022-03-28,2022-06-11,2022-06-06,,,2022-04-19,Timing
+O000038,Shoxquousk,Fenn Beibri,Mid-market,renewal,54477.87,GBP,Closed Lost,lost,omitted,2022-04-01,2022-05-10,2022-05-15,,,2022-04-06,Missing feature
+O000039,Duxquyl,Fenn Beibri,Mid-market,renewal,26665.76,GBP,Closed Won,won,closed,2022-04-01,2022-06-23,2022-07-02,,,2022-06-12,
+O000040,Shathhub AG,Fenn Beibri,Mid-market,renewal,49191.48,GBP,Closed Won,won,closed,2022-04-01,2022-06-11,2022-06-21,,,2022-04-23,
+O000041,Truford Ltd,Fenn Beibri,SMB,renewal,24630.90,GBP,Closed Won,won,closed,2022-04-01,2022-05-11,2022-05-14,,,2022-04-01,
+O000042,Bromark,Bram Rethdria,SMB,new,27610.00,GBP,Closed Lost,lost,omitted,2022-04-07,2022-05-07,2022-04-27,,,2022-04-08,Competitor
+O000043,Dyskmere,Bram Rethdria,SMB,new,48609.75,GBP,Closed Lost,lost,omitted,2022-04-10,2022-04-26,2022-04-21,,,2022-04-21,No budget
+O000044,Sheiskvale AG,Hana Sindmyv,SMB,new,26256.52,GBP,Closed Lost,lost,omitted,2022-04-21,2022-04-28,2022-05-07,,,2022-04-22,No budget
+O000045,Pugate AG,Faro Nathvo,Mid-market,new,56894.34,GBP,Closed Won,won,closed,2022-04-29,2022-07-01,2022-07-01,,,2022-05-05,
+O000046,Stuthford SA,Fenn Beibri,Mid-market,renewal,49082.88,GBP,Closed Won,won,closed,2022-05-02,2022-07-22,2022-07-21,,,2022-05-29,
+O000047,Rouskworks,Fenn Beibri,SMB,renewal,20420.40,GBP,Closed Won,won,closed,2022-05-02,2022-07-04,2022-06-24,,,2022-05-07,
+O000048,Wossford,Fenn Beibri,Enterprise,renewal,171180.00,GBP,Closed Won,won,closed,2022-05-02,2022-07-08,2022-06-25,,,2022-05-05,
+O000049,Dythpoint,Dorin Giskstourn,SMB,renewal,16291.65,GBP,Closed Won,won,closed,2022-05-02,2022-07-07,2022-07-06,,,2022-05-17,
+O000050,Breivale,Fenn Beibri,Enterprise,renewal,160607.75,GBP,Closed Won,won,closed,2022-05-02,2022-06-20,2022-06-19,,,2022-05-08,
+O000051,Neiltcraft,Fenn Beibri,SMB,renewal,16551.90,GBP,Closed Won,won,closed,2022-05-02,2022-06-19,2022-05-30,,,2022-05-07,
+O000052,Brialcraft BV,Dorin Giskstourn,SMB,new,19956.78,GBP,Closed Won,won,closed,2022-05-17,2022-07-11,2022-06-18,,,2022-05-26,
+O000053,Triaskmark,Hana Sindmyv,SMB,new,31030.00,GBP,Closed Won,won,closed,2022-05-20,2022-07-30,2022-08-07,,,2022-05-31,
+O000054,Viarworks LLC,Kaia Zupys,Enterprise,new,150870.00,GBP,Closed Lost,lost,omitted,2022-06-02,2022-08-16,2022-08-17,,,2022-06-05,Missing feature
+O000055,Draemline,Fenn Beibri,Mid-market,renewal,54696.25,GBP,Closed Lost,lost,omitted,2022-06-02,2022-06-28,2022-06-26,,,2022-06-15,Champion left
+O000056,Faeskpoint,Fenn Beibri,SMB,renewal,16725.15,GBP,Closed Won,won,closed,2022-06-02,2022-07-27,2022-07-10,,,2022-06-05,
+O000057,Joudult BV,Fenn Beibri,Mid-market,renewal,86542.56,GBP,Closed Won,won,closed,2022-06-02,2022-07-22,2022-07-11,,,2022-06-02,
+O000058,Peilford LLC,Hana Sindmyv,SMB,renewal,14643.40,GBP,Closed Won,won,closed,2022-06-02,2022-08-02,2022-08-12,,,2022-06-16,
+O000059,Stethtror plc,Fenn Beibri,SMB,renewal,31043.16,GBP,Closed Won,won,closed,2022-06-02,2022-07-31,2022-07-02,,,2022-06-06,
+O000060,Zyloft,Bram Rethdria,SMB,new,28516.32,GBP,Closed Won,won,closed,2022-06-13,2022-07-18,2022-07-06,,,2022-06-24,
+O000061,Giasscraft BV,Fenn Beibri,SMB,expansion,7436.87,GBP,Closed Won,won,closed,2022-06-13,2022-07-08,2022-07-10,,,2022-06-23,
+O000062,Jaeworks,Hale Zahilt,SMB,new,40896.00,GBP,Closed Lost,lost,omitted,2022-06-16,2022-06-24,2022-06-28,,,2022-06-17,No decision
+O000063,Braxhub,Tamsin Foudro,SMB,new,17350.00,GBP,Closed Won,won,closed,2022-07-02,2022-08-10,2022-08-07,,,2022-07-14,
+O000064,Brubase,Fenn Beibri,Mid-market,renewal,59843.72,GBP,Closed Won,won,closed,2022-07-02,2022-08-14,2022-08-24,,,2022-07-17,
+O000065,Ligroult,Fenn Beibri,SMB,renewal,17851.28,GBP,Closed Won,won,closed,2022-07-02,2022-09-08,2022-08-12,,,2022-08-01,
+O000066,Jyzous,Fenn Beibri,Mid-market,renewal,41690.00,GBP,Closed Won,won,closed,2022-07-02,2022-09-06,2022-08-19,,,2022-07-22,
+O000067,Zisgrove,Hana Sindmyv,SMB,renewal,15979.35,GBP,Closed Won,won,closed,2022-07-02,2022-08-19,2022-07-29,,,2022-08-15,
+O000068,Nerknu,Tamsin Foudro,SMB,renewal,16118.15,GBP,Closed Lost,lost,omitted,2022-07-02,2022-08-02,2022-08-03,,,2022-07-14,Timing
+O000069,Zandgrove,Fenn Beibri,Enterprise,expansion,56300.03,GBP,Closed Lost,lost,omitted,2022-07-04,2022-08-14,2022-08-11,,,2022-07-05,No budget
+O000070,Larkloft LLC,Hale Zahilt,SMB,new,17350.00,GBP,Closed Won,won,closed,2022-07-10,2022-07-26,2022-07-23,,,2022-07-13,
+O000071,Douquo AG,Bram Rethdria,SMB,new,18130.00,GBP,Closed Lost,lost,omitted,2022-07-10,2022-08-05,2022-08-06,,,2022-07-15,No decision
+O000072,Truteth,Dorin Giskstourn,SMB,new,20848.95,GBP,Closed Lost,lost,omitted,2022-07-16,2022-08-08,2022-08-15,,,2022-07-23,Champion left
+O000073,Trifield,Hale Zahilt,SMB,new,22081.90,GBP,Closed Won,won,closed,2022-07-23,2022-08-29,2022-08-27,,,2022-07-25,
+O000074,Hozu,Fenn Beibri,Enterprise,expansion,40551.32,GBP,Closed Lost,lost,omitted,2022-07-30,2022-09-09,2022-08-20,,,2022-08-15,No decision
+O000075,Rasloft Inc,Fenn Beibri,SMB,renewal,18630.37,GBP,Closed Lost,lost,omitted,2022-08-02,2022-09-04,2022-09-09,,,2022-08-07,Champion left
+O000076,Zandgrove,Fenn Beibri,Enterprise,renewal,265567.75,GBP,Closed Won,won,closed,2022-08-02,2022-09-24,2022-09-29,,,2022-08-23,
+O000077,Dythpoint,Dorin Giskstourn,SMB,expansion,7570.00,GBP,Closed Lost,lost,omitted,2022-08-05,2022-08-30,2022-08-29,,,2022-08-20,Price
+O000078,Brergov BV,Tamsin Foudro,SMB,new,18545.76,GBP,Closed Won,won,closed,2022-08-15,2022-09-17,2022-09-22,,,2022-08-18,
+O000079,Pugate AG,Faro Nathvo,Mid-market,expansion,24890.00,GBP,Closed Lost,lost,omitted,2022-08-18,2022-09-11,2022-09-11,,,2022-09-02,No decision
+O000080,Figate,Fenn Beibri,SMB,renewal,22673.40,GBP,Closed Lost,lost,omitted,2022-09-01,2022-11-09,2022-11-15,,,2022-09-11,Timing
+O000081,Trounwian,Fenn Beibri,Enterprise,renewal,115442.32,GBP,Closed Won,won,closed,2022-09-01,2022-10-28,2022-11-03,,,2022-09-02,
+O000082,Quiamgrove,Dov Riaskprisk,Mid-market,renewal,55730.21,GBP,Closed Won,won,closed,2022-09-01,2022-11-03,2022-11-13,,,2022-10-10,
+O000083,Giasscraft BV,Fenn Beibri,SMB,renewal,24376.38,GBP,Closed Won,won,closed,2022-09-01,2022-10-18,2022-10-20,,,2022-10-05,
+O000084,Suvhub,Keld Hoprei,Enterprise,renewal,126770.70,GBP,Closed Won,won,closed,2022-09-01,2022-10-14,2022-10-13,,,2022-09-24,
+O000085,Nyxmark GmbH,Tamsin Foudro,SMB,renewal,15846.80,GBP,Closed Lost,lost,omitted,2022-09-01,2022-10-03,2022-09-24,,,2022-09-03,No budget
+O000086,Reithvale LLC,Bram Rethdria,SMB,new,15597.65,GBP,Closed Won,won,closed,2022-09-06,2022-09-30,2022-09-23,,,2022-09-12,
+O000087,Grirwell,Bryn Zoufaend,Enterprise,new,102219.54,GBP,Closed Lost,lost,omitted,2022-10-02,2022-11-25,2022-11-06,,,2022-10-05,Price
+O000088,Vaerkstack SA,Fenn Beibri,SMB,renewal,15892.60,GBP,Closed Lost,lost,omitted,2022-10-02,2022-12-02,2022-11-18,,,2022-11-13,Price
+O000089,Report,Bram Rethdria,SMB,new,15881.66,GBP,Closed Lost,lost,omitted,2022-10-20,2022-11-18,2022-11-16,,,2022-10-24,Price
+O000090,Tronport,Fenn Geirdre,Mid-market,new,83246.08,GBP,Closed Won,won,closed,2022-10-25,2023-01-16,2023-01-26,,,2022-10-26,
+O000091,Tialpoint,Bryn Zoufaend,Enterprise,expansion,46684.21,GBP,Closed Won,won,closed,2022-10-30,2022-11-18,2022-11-19,,,2022-11-09,
+O000092,Nyxlei,Dorin Giskstourn,SMB,new,32577.18,GBP,Closed Won,won,closed,2022-11-02,2023-01-12,2023-01-19,,,2022-12-20,
+O000093,Briasto Inc,Fenn Beibri,SMB,renewal,17820.30,GBP,Closed Lost,lost,omitted,2022-11-02,2022-12-10,2022-12-12,,,2022-11-23,Price
+O000094,Vywell,Fenn Geirdre,Mid-market,renewal,33892.56,GBP,Closed Lost,lost,omitted,2022-11-02,2022-12-02,2022-11-19,,,2022-11-15,No decision
+O000095,Tialpoint,Bryn Zoufaend,Enterprise,renewal,99780.00,GBP,Closed Won,won,closed,2022-11-02,2023-01-13,2022-12-19,,,2022-11-25,
+O000096,Fougate GmbH,Dorin Brasknaev,Mid-market,new,54280.80,GBP,Closed Won,won,closed,2022-11-05,2022-11-27,2022-11-20,,,2022-11-07,
+O000097,Daltstir,Dorin Brasknaev,Mid-market,new,43141.46,GBP,Closed Won,won,closed,2022-11-15,2023-02-04,2023-02-12,,,2022-12-20,
+O000098,Voulwell Pty Ltd,Faro Nathvo,Mid-market,new,38535.48,GBP,Closed Won,won,closed,2022-11-15,2023-01-22,2023-01-31,,,2022-12-26,
+O000099,Draesworks,Dorin Brasknaev,Mid-market,new,62675.20,GBP,Closed Lost,lost,omitted,2022-11-19,2022-12-12,2022-12-14,,,2022-11-22,No budget
+O000100,Gramil AG,Dov Riaskprisk,Mid-market,new,43964.58,GBP,Closed Lost,lost,omitted,2022-11-25,2022-12-16,2022-12-12,,,2022-12-02,Timing
+O000101,Thirnmere,Hale Zahilt,SMB,new,15632.35,GBP,Closed Won,won,closed,2022-11-27,2023-02-03,2023-02-13,,,2022-12-19,
+O000102,Briaridge Inc,Dov Riaskprisk,Mid-market,renewal,46724.16,GBP,Closed Won,won,closed,2022-11-30,2023-01-10,2023-01-12,,,2022-12-02,
+O000103,Sesmark Oy,Hana Sindmyv,SMB,new,20924.41,GBP,Closed Lost,lost,omitted,2022-12-08,2023-01-10,2023-01-17,,,2022-12-09,Price
+O000104,Brialcraft BV,Dorin Giskstourn,SMB,expansion,6195.14,GBP,Closed Lost,lost,omitted,2022-12-11,2022-12-21,2022-12-18,,,2022-12-17,Champion left
+O000105,Trouridge,Hale Zahilt,SMB,new,20851.20,GBP,Closed Lost,lost,omitted,2022-12-16,2023-01-06,2023-01-01,,,2022-12-30,No decision
+O000106,Quaefield,Dov Riaskprisk,Mid-market,new,31892.57,GBP,Closed Lost,lost,omitted,2022-12-25,2023-01-17,2023-01-23,,,2023-01-15,Missing feature
+O000107,Wossford,Fenn Beibri,Enterprise,expansion,42717.83,GBP,Closed Lost,lost,omitted,2022-12-29,2023-03-07,2023-03-15,,,2023-01-03,No budget
+O000108,Trybase,Fenn Beibri,SMB,renewal,22200.00,GBP,Closed Lost,lost,omitted,2022-12-31,2023-02-22,2023-02-26,,,2023-01-09,Price
+O000109,Geixpoint Inc,Fenn Beibri,Enterprise,renewal,113553.12,GBP,Closed Won,won,closed,2022-12-31,2023-02-22,2023-02-10,,,2023-01-07,
+O000110,Shousszus Ltd,Dorin Brasknaev,Mid-market,renewal,57060.00,GBP,Closed Lost,lost,omitted,2022-12-31,2023-02-27,2023-02-26,,,2023-01-04,Competitor
+O000111,Gaemark,Fenn Beibri,SMB,renewal,21762.20,GBP,Closed Won,won,closed,2022-12-31,2023-03-14,2023-02-11,,,2023-01-14,
+O000112,Dabase SA,Faro Nathvo,Mid-market,expansion,15537.60,GBP,Closed Lost,lost,omitted,2023-01-15,2023-02-07,2023-01-29,,,2023-01-18,No decision
+O000113,Wossford,Fenn Beibri,Enterprise,expansion,45530.00,GBP,Closed Lost,lost,omitted,2023-01-23,2023-03-31,2023-04-08,,,2023-02-16,No budget
+O000114,Saford,Hale Zahilt,SMB,new,38292.15,GBP,Closed Lost,lost,omitted,2023-01-25,2023-02-13,2023-02-03,,,2023-02-08,No decision
+O000115,Thogate Oy,Hana Sindmyv,SMB,renewal,28770.93,GBP,Closed Won,won,closed,2023-01-30,2023-03-24,2023-03-13,,,2023-01-30,
+O000116,Cythline GmbH,Faro Nathvo,Mid-market,renewal,75952.38,GBP,Closed Won,won,closed,2023-01-30,2023-03-26,2023-03-04,,,2023-03-06,
+O000117,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,25020.00,GBP,Closed Won,won,closed,2023-01-30,2023-05-16,2023-04-06,,,2023-02-08,
+O000118,Querkcraft,Hale Zahilt,SMB,renewal,28671.00,GBP,Closed Won,won,closed,2023-01-30,2023-03-28,2023-04-06,,,2023-03-09,
+O000119,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,renewal,54740.32,GBP,Closed Won,won,closed,2023-01-30,2023-05-07,2023-05-07,,,2023-02-28,
+O000120,Rouskworks,Fenn Beibri,SMB,renewal,16309.00,GBP,Closed Lost,lost,omitted,2023-01-30,2023-02-20,2023-02-25,,,2023-02-02,No budget
+O000121,Waline,Bryn Zoufaend,Enterprise,renewal,99557.25,GBP,Closed Won,won,closed,2023-01-30,2023-03-18,2023-03-21,,,2023-02-02,
+O000122,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,87560.00,GBP,Closed Won,won,closed,2023-01-30,2023-03-24,2023-03-05,,,2023-02-02,
+O000123,Moulond Ltd,Fenn Beibri,Enterprise,renewal,172136.05,GBP,Closed Won,won,closed,2023-01-30,2023-03-22,2023-03-25,,,2023-02-28,
+O000124,Thoumark LLC,Hana Sindmyv,SMB,new,27235.20,GBP,Closed Lost,lost,omitted,2023-02-01,2023-02-25,2023-02-24,,,2023-02-04,Price
+O000125,Zandgrove,Fenn Beibri,Enterprise,expansion,23090.00,GBP,Closed Lost,lost,omitted,2023-02-01,2023-03-28,2023-03-31,,,2023-02-15,Price
+O000126,Geixpoint Inc,Fenn Beibri,Enterprise,expansion,26610.00,GBP,Closed Won,won,closed,2023-02-04,2023-04-24,2023-05-04,,,2023-03-05,
+O000127,Haehosk plc,Hana Sindmyv,SMB,new,21277.20,GBP,Closed Lost,lost,omitted,2023-02-07,2023-02-20,2023-02-15,,,2023-02-08,Price
+O000128,Bumark,Dorin Brasknaev,Mid-market,new,85358.11,GBP,Closed Lost,lost,omitted,2023-02-08,2023-02-21,2023-02-21,,,2023-02-11,No budget
+O000129,Feiskport,Hale Zahilt,SMB,new,20311.76,GBP,Closed Won,won,closed,2023-03-02,2023-03-22,2023-03-27,,,2023-03-10,
+O000130,Dabase SA,Faro Nathvo,Mid-market,renewal,69800.40,GBP,Closed Won,won,closed,2023-03-02,2023-05-21,2023-04-27,,,2023-03-14,
+O000131,Prirmere BV,Tamsin Foudro,SMB,renewal,41720.00,GBP,Closed Lost,lost,omitted,2023-03-02,2023-04-18,2023-03-28,,,2023-03-29,Timing
+O000132,Rindvale,Bryn Zoufaend,Enterprise,renewal,183372.22,GBP,Closed Won,won,closed,2023-03-02,2023-04-28,2023-04-19,,,2023-04-20,
+O000133,Hozu,Fenn Beibri,Enterprise,renewal,151177.56,GBP,Closed Won,won,closed,2023-03-02,2023-03-30,2023-04-05,,,2023-03-06,
+O000134,Quulmere,Dorin Giskstourn,SMB,renewal,16491.72,GBP,Closed Won,won,closed,2023-03-02,2023-05-16,2023-05-13,,,2023-05-06,
+O000135,Trusvale,Bram Rethdria,SMB,new,27130.00,GBP,Closed Lost,lost,omitted,2023-03-03,2023-03-28,2023-03-25,,,2023-03-19,Champion left
+O000136,Trifield,Hale Zahilt,SMB,expansion,7100.00,GBP,Closed Won,won,closed,2023-03-11,2023-03-29,2023-04-06,,,2023-03-27,
+O000137,Zexhub,Kaia Zupys,Enterprise,new,113373.00,GBP,Closed Lost,lost,omitted,2023-03-12,2023-05-21,2023-05-19,,,2023-05-13,Timing
+O000138,Drousgrove BV,Kaia Zupys,Enterprise,new,141087.23,GBP,Closed Won,won,closed,2023-03-15,2023-06-04,2023-04-29,,,2023-04-26,
+O000139,Liaford,Hana Sindmyv,SMB,new,17240.72,GBP,Closed Lost,lost,omitted,2023-03-27,2023-04-29,2023-04-16,,,2023-03-29,Champion left
+O000140,Prussterk GmbH,Hana Sindmyv,SMB,new,16690.70,GBP,Closed Lost,lost,omitted,2023-03-28,2023-04-27,2023-04-21,,,2023-04-03,No budget
+O000141,Rouskworks,Fenn Beibri,SMB,expansion,5590.65,GBP,Closed Won,won,closed,2023-04-01,2023-04-13,2023-04-15,,,2023-04-03,
+O000142,Truford Ltd,Fenn Beibri,SMB,renewal,24713.82,GBP,Closed Lost,lost,omitted,2023-04-01,2023-05-30,2023-06-04,,,2023-04-08,Champion left
+O000143,Shathhub AG,Fenn Beibri,Mid-market,renewal,49172.95,GBP,Closed Won,won,closed,2023-04-01,2023-05-14,2023-05-01,,,2023-04-03,
+O000144,Duxquyl,Fenn Beibri,Mid-market,renewal,27971.28,GBP,Closed Won,won,closed,2023-04-01,2023-05-18,2023-05-17,,,2023-04-15,
+O000145,Sornux GmbH,Bram Rethdria,SMB,new,34059.63,GBP,Closed Lost,lost,omitted,2023-04-08,2023-04-17,2023-04-26,,,2023-04-11,No decision
+O000146,Doultworks BV,Bryn Zoufaend,Enterprise,new,122449.60,GBP,Closed Won,won,closed,2023-04-12,2023-05-19,2023-05-17,,,2023-05-15,
+O000147,Tratrylt,Tamsin Foudro,SMB,new,16621.30,GBP,Closed Won,won,closed,2023-04-12,2023-04-27,2023-04-24,,,2023-04-21,
+O000148,Stuthford SA,Fenn Beibri,Mid-market,expansion,14357.35,GBP,Closed Lost,lost,omitted,2023-04-16,2023-06-13,2023-06-13,,,2023-05-28,No budget
+O000149,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,expansion,27436.00,GBP,Closed Won,won,closed,2023-04-25,2023-05-26,2023-05-21,,,2023-05-18,
+O000150,Cornloft Ltd,Dorin Brasknaev,Mid-market,new,32984.37,GBP,Closed Lost,lost,omitted,2023-05-01,2023-06-15,2023-06-18,,,2023-05-25,Price
+O000151,Neiltcraft,Fenn Beibri,SMB,renewal,17094.00,GBP,Closed Lost,lost,omitted,2023-05-02,2023-06-07,2023-05-22,,,2023-05-14,Missing feature
+O000152,Breivale,Fenn Beibri,Enterprise,renewal,165360.00,GBP,Closed Won,won,closed,2023-05-02,2023-05-30,2023-05-19,,,2023-05-12,
+O000153,Pugate AG,Faro Nathvo,Mid-market,renewal,56888.61,GBP,Closed Won,won,closed,2023-05-02,2023-06-18,2023-06-06,,,2023-05-07,
+O000154,Dythpoint,Dorin Giskstourn,SMB,renewal,17350.00,GBP,Closed Lost,lost,omitted,2023-05-02,2023-07-07,2023-07-04,,,2023-05-05,Missing feature
+O000155,Wossford,Fenn Beibri,Enterprise,renewal,179654.50,GBP,Closed Won,won,closed,2023-05-02,2023-07-05,2023-06-13,,,2023-05-02,
+O000156,Giasscraft BV,Fenn Beibri,SMB,renewal,16309.00,GBP,Closed Won,won,closed,2023-05-02,2023-06-29,2023-07-08,,,2023-05-07,
+O000157,Brialcraft BV,Dorin Giskstourn,SMB,renewal,20969.75,GBP,Closed Won,won,closed,2023-05-02,2023-07-21,2023-07-30,,,2023-05-19,
+O000158,Zyloft,Bram Rethdria,SMB,renewal,28490.00,GBP,Closed Won,won,closed,2023-05-02,2023-07-18,2023-07-20,,,2023-07-14,
+O000159,Stuthford SA,Fenn Beibri,Mid-market,renewal,51510.00,GBP,Closed Won,won,closed,2023-05-02,2023-06-02,2023-06-07,,,2023-05-12,
+O000160,Triaskmark,Hana Sindmyv,SMB,renewal,31052.99,GBP,Closed Won,won,closed,2023-05-02,2023-07-14,2023-07-17,,,2023-05-29,
+O000161,Pinbrind LLC,Dorin Brasknaev,Mid-market,new,45116.95,GBP,Closed Won,won,closed,2023-05-21,2023-06-28,2023-06-29,,,2023-05-25,
+O000162,Moport,Dorin Giskstourn,SMB,new,18956.32,GBP,Closed Won,won,closed,2023-05-29,2023-06-21,2023-06-16,,,2023-06-01,
+O000163,Griaxfield,Fenn Beibri,SMB,renewal,14899.95,GBP,Closed Lost,lost,omitted,2023-06-02,2023-07-12,2023-06-30,,,2023-06-07,Champion left
+O000164,Joudult BV,Fenn Beibri,Mid-market,renewal,89142.50,GBP,Closed Won,won,closed,2023-06-02,2023-08-23,2023-08-27,,,2023-07-24,
+O000165,Faeskpoint,Fenn Beibri,SMB,renewal,16988.40,GBP,Closed Lost,lost,omitted,2023-06-02,2023-06-30,2023-06-18,,,2023-06-08,No budget
+O000166,Stethtror plc,Fenn Beibri,SMB,renewal,32674.88,GBP,Closed Won,won,closed,2023-06-02,2023-08-07,2023-07-11,,,2023-08-01,
+O000167,Braxhub,Tamsin Foudro,SMB,renewal,18250.05,GBP,Closed Won,won,closed,2023-06-02,2023-09-01,2023-09-01,,,2023-07-26,
+O000168,Trifield,Hale Zahilt,SMB,renewal,29221.92,GBP,Closed Won,won,closed,2023-06-02,2023-08-10,2023-08-13,,,2023-07-05,
+O000169,Myquei,Fenn Geirdre,Mid-market,new,58960.00,GBP,Closed Won,won,closed,2023-06-06,2023-07-05,2023-06-22,,,2023-06-11,
+O000170,Preifield,Kaia Zupys,Enterprise,new,118430.84,GBP,Closed Won,won,closed,2023-06-07,2023-09-13,2023-08-01,,,2023-07-05,
+O000171,Griaxfield,Fenn Beibri,SMB,expansion,7050.00,GBP,Closed Won,won,closed,2023-06-09,2023-06-19,2023-06-19,,,2023-06-10,
+O000172,Tawell,Hana Sindmyv,SMB,new,24868.50,GBP,Closed Lost,lost,omitted,2023-07-02,2023-07-28,2023-07-19,,,2023-07-12,No budget
+O000173,Brubase,Fenn Beibri,Mid-market,renewal,61568.00,GBP,Closed Lost,lost,omitted,2023-07-02,2023-08-04,2023-08-06,,,2023-07-16,Timing
+O000174,Zisgrove,Hana Sindmyv,SMB,renewal,16751.55,GBP,Closed Won,won,closed,2023-07-02,2023-09-26,2023-09-30,,,2023-07-09,
+O000175,Jyzous,Fenn Beibri,Mid-market,renewal,43000.00,GBP,Closed Won,won,closed,2023-07-02,2023-08-19,2023-08-28,,,2023-07-05,
+O000176,Ligroult,Fenn Beibri,SMB,renewal,18441.39,GBP,Closed Won,won,closed,2023-07-02,2023-08-05,2023-07-22,,,2023-07-15,
+O000177,Brergov BV,Tamsin Foudro,SMB,renewal,19108.62,GBP,Closed Won,won,closed,2023-07-02,2023-09-06,2023-09-03,,,2023-07-17,
+O000178,Reithvale LLC,Bram Rethdria,SMB,renewal,16382.89,GBP,Closed Won,won,closed,2023-07-02,2023-08-13,2023-08-14,,,2023-07-04,
+O000179,Jyzous,Fenn Beibri,Mid-market,expansion,15440.00,GBP,Closed Won,won,closed,2023-07-11,2023-08-29,2023-08-28,,,2023-08-13,
+O000180,Pouhub,Faro Nathvo,Mid-market,new,45781.82,GBP,Closed Won,won,closed,2023-07-14,2023-09-06,2023-09-05,,,2023-07-25,
+O000181,Thessline,Bram Rethdria,SMB,new,17731.60,GBP,Closed Won,won,closed,2023-07-16,2023-08-02,2023-08-10,,,2023-07-24,
+O000182,Jaskport Inc,Hana Sindmyv,SMB,new,20125.84,GBP,Closed Lost,lost,omitted,2023-07-21,2023-08-04,2023-07-30,,,2023-07-31,Timing
+O000183,Deridge GmbH,Tamsin Foudro,SMB,new,19000.00,GBP,Closed Lost,lost,omitted,2023-07-29,2023-09-16,2023-09-12,,,2023-08-20,No budget
+O000184,Zandgrove,Fenn Beibri,Enterprise,renewal,265509.52,GBP,Closed Won,won,closed,2023-08-02,2023-09-19,2023-08-26,,,2023-08-04,
+O000185,Ziasszask BV,Fenn Geirdre,Mid-market,new,45609.42,GBP,Closed Lost,lost,omitted,2023-08-05,2023-09-24,2023-09-13,,,2023-08-18,Competitor
+O000186,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,expansion,21369.30,GBP,Closed Won,won,closed,2023-08-09,2023-09-16,2023-09-19,,,2023-08-13,
+O000187,Riport SA,Bram Rethdria,SMB,new,16586.60,GBP,Closed Lost,lost,omitted,2023-08-18,2023-09-06,2023-08-28,,,2023-08-20,Competitor
+O000188,Stebase,Hale Zahilt,SMB,new,17350.00,GBP,Closed Lost,lost,omitted,2023-08-19,2023-09-16,2023-09-10,,,2023-08-29,
+O000189,Jorworks,Bram Rethdria,SMB,new,36007.96,GBP,Closed Lost,lost,omitted,2023-08-30,2023-11-04,2023-11-03,,,2023-09-02,Missing feature
+O000190,Suvhub,Keld Hoprei,Enterprise,renewal,126746.34,GBP,Closed Won,won,closed,2023-09-01,2023-10-07,2023-10-10,,,2023-09-06,
+O000191,Giasscraft BV,Fenn Beibri,SMB,renewal,24446.34,GBP,Closed Lost,lost,omitted,2023-09-01,2023-11-02,2023-11-08,,,2023-10-16,No decision
+O000192,Trounwian,Fenn Beibri,Enterprise,renewal,118897.79,GBP,Closed Won,won,closed,2023-09-01,2023-10-31,2023-10-16,,,2023-09-05,
+O000193,Quiamgrove,Dov Riaskprisk,Mid-market,renewal,58455.55,GBP,Closed Won,won,closed,2023-09-01,2023-11-02,2023-11-05,,,2023-10-01,
+O000194,Fougate GmbH,Vero Rurza,Mid-market,renewal,54325.44,GBP,Closed Won,won,closed,2023-09-01,2023-10-18,2023-10-25,,,2023-09-30,
+O000195,Trounwian,Fenn Beibri,Enterprise,expansion,67070.00,GBP,Closed Lost,lost,omitted,2023-09-02,2023-09-24,2023-09-22,,,2023-09-06,Missing feature
+O000196,Zaeltjous,Bram Rethdria,SMB,new,16413.10,GBP,Closed Lost,lost,omitted,2023-09-11,2023-10-03,2023-10-05,,,2023-09-16,No decision
+O000197,Premmark,Bryn Zoufaend,Enterprise,new,132784.00,GBP,Closed Lost,lost,omitted,2023-09-12,2024-01-11,2023-11-25,,,2024-01-06,No budget
+O000198,Surnfe,Bram Rethdria,SMB,new,21708.28,GBP,Closed Won,won,closed,2023-09-21,2024-01-07,2024-01-11,,,2023-10-07,
+O000199,Peiji BV,Vero Rurza,Mid-market,new,41116.60,GBP,Closed Won,won,closed,2023-09-28,2023-11-17,2023-11-23,,,2023-10-16,
+O000200,Beford,Ugo Disaem,Mid-market,new,31464.00,GBP,Closed Lost,lost,omitted,2023-10-05,2023-10-26,2023-10-22,,,2023-10-23,No budget
+O000201,Nounfield,Tamsin Foudro,SMB,new,15458.85,GBP,Closed Lost,lost,omitted,2023-10-10,2023-10-24,2023-11-01,,,2023-10-18,Missing feature
+O000202,Thaelline LLC,Bryn Zoufaend,Enterprise,new,99240.00,GBP,Closed Lost,lost,omitted,2023-10-24,2023-12-17,2023-12-17,,,2023-10-28,Missing feature
+O000203,Nyxlei,Dorin Giskstourn,SMB,renewal,32652.48,GBP,Closed Won,won,closed,2023-11-02,2024-01-15,2024-01-03,,,2024-01-03,
+O000204,Tialpoint,Bryn Zoufaend,Enterprise,renewal,99836.40,GBP,Closed Won,won,closed,2023-11-02,2024-01-09,2023-12-07,,,2023-11-06,
+O000205,Tronport,Fenn Geirdre,Mid-market,renewal,85705.12,GBP,Closed Won,won,closed,2023-11-02,2024-01-02,2023-12-22,,,2023-11-03,
+O000206,Sisspoint LLC,Faro Nathvo,Mid-market,new,34042.30,GBP,Closed Lost,lost,omitted,2023-11-15,2023-11-23,2023-11-24,,,2023-11-20,No decision
+O000207,Cihub,Tamsin Foudro,SMB,new,17603.50,GBP,Closed Lost,lost,omitted,2023-11-29,2023-12-13,2023-12-09,,,2023-12-09,No decision
+O000208,Thirnmere,Hale Zahilt,SMB,renewal,16395.75,GBP,Closed Won,won,closed,2023-12-01,2024-02-02,2024-02-12,,,2023-12-13,
+O000209,Daltstir,Dorin Brasknaev,Mid-market,renewal,44490.00,GBP,Closed Won,won,closed,2023-12-01,2024-01-21,2024-01-31,,,2023-12-31,
+O000210,Luvcu plc,Hale Zahilt,SMB,new,37480.32,GBP,Closed Won,won,closed,2023-12-05,2024-02-02,2024-02-12,,,2023-12-26,
+O000211,Stycraft,Ugo Disaem,Mid-market,new,73958.56,GBP,Closed Lost,lost,omitted,2023-12-14,2024-01-02,2024-01-04,,,2023-12-17,Champion left
+O000212,Duldrum,Dov Riaskprisk,Mid-market,new,81481.19,GBP,Closed Lost,lost,omitted,2023-12-16,2024-01-12,2024-01-06,,,2023-12-23,Price
+O000213,Geixpoint Inc,Fenn Beibri,Enterprise,renewal,140113.20,GBP,Closed Won,won,closed,2024-01-01,2024-02-28,2024-03-07,,,2024-01-18,
+O000214,Gaemark,Fenn Beibri,SMB,renewal,22890.00,GBP,Closed Won,won,closed,2024-01-01,2024-02-24,2024-03-01,,,2024-01-04,
+O000215,Feiskport,Hale Zahilt,SMB,renewal,21290.00,GBP,Closed Won,won,closed,2024-01-01,2024-02-04,2024-01-27,,,2024-01-28,
+O000216,Greispoint,Zev Quaegeim,SMB,new,17482.88,GBP,Closed Lost,lost,omitted,2024-01-05,2024-01-28,2024-01-22,,,2024-01-09,No budget
+O000217,Prurvale,Keld Hoprei,Enterprise,new,142921.24,GBP,Closed Lost,lost,omitted,2024-01-09,2024-05-18,2024-05-13,,,2024-02-06,No budget
+O000218,Drousgrove BV,Kaia Zupys,Enterprise,expansion,120080.00,GBP,Closed Lost,lost,omitted,2024-01-09,2024-03-04,2024-02-29,,,2024-02-04,
+O000219,Zuridge SA,Bram Rethdria,SMB,new,17983.68,GBP,Closed Won,won,closed,2024-01-12,2024-03-16,2024-02-15,,,2024-01-13,
+O000220,Thiandgate AG,Tamsin Foudro,SMB,new,25660.96,GBP,Closed Lost,lost,omitted,2024-01-13,2024-01-31,2024-02-02,,,2024-01-18,Champion left
+O000221,Carkford,Hale Zahilt,SMB,new,38624.30,GBP,Closed Lost,lost,omitted,2024-01-17,2024-02-16,2024-02-25,,,2024-02-12,
+O000222,Zandgrove,Fenn Beibri,Enterprise,expansion,41040.00,GBP,Closed Lost,lost,omitted,2024-01-20,2024-03-02,2024-02-16,,,2024-02-24,No budget
+O000223,Waline,Bryn Zoufaend,Enterprise,renewal,102607.82,GBP,Closed Won,won,closed,2024-01-31,2024-03-29,2024-03-31,,,2024-02-06,
+O000224,Moulond Ltd,Fenn Beibri,Enterprise,renewal,180750.00,GBP,Closed Won,won,closed,2024-01-31,2024-03-19,2024-02-25,,,2024-02-02,
+O000225,Thogate Oy,Hana Sindmyv,SMB,renewal,30214.08,GBP,Closed Won,won,closed,2024-01-31,2024-03-30,2024-03-30,,,2024-03-21,
+O000226,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,91996.06,GBP,Closed Won,won,closed,2024-01-31,2024-03-25,2024-03-28,,,2024-02-10,
+O000227,Cythline GmbH,Faro Nathvo,Mid-market,renewal,78291.55,GBP,Closed Won,won,closed,2024-01-31,2024-03-30,2024-03-09,,,2024-02-05,
+O000228,Querkcraft,Hale Zahilt,SMB,renewal,30022.58,GBP,Closed Won,won,closed,2024-01-31,2024-04-23,2024-04-22,,,2024-03-05,
+O000229,Tratrylt,Tamsin Foudro,SMB,renewal,17350.00,GBP,Closed Won,won,closed,2024-01-31,2024-04-03,2024-04-12,,,2024-02-29,
+O000230,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,25815.35,GBP,Closed Won,won,closed,2024-01-31,2024-04-11,2024-03-22,,,2024-02-03,
+O000231,Coumdia,Tamsin Foudro,SMB,new,23132.50,GBP,Closed Lost,lost,omitted,2024-02-08,2024-03-20,2024-03-17,,,2024-03-06,No budget
+O000232,Trivfia,Fenn Geirdre,Mid-market,new,36878.13,GBP,Closed Lost,lost,omitted,2024-02-16,2024-03-20,2024-03-07,,,2024-03-03,Price
+O000233,Shathhub AG,Fenn Beibri,Mid-market,expansion,20630.20,GBP,Closed Won,won,closed,2024-02-18,2024-04-05,2024-03-12,,,2024-02-22,
+O000234,Meimere,Zev Quaegeim,SMB,new,16864.20,GBP,Closed Lost,lost,omitted,2024-02-20,2024-03-15,2024-03-11,,,2024-02-22,Missing feature
+O000235,Pugrynd,Ugo Disaem,Mid-market,new,102580.00,GBP,Closed Lost,lost,omitted,2024-02-22,2024-03-28,2024-04-04,,,2024-02-25,No budget
+O000236,Shovgrove,Bram Rethdria,SMB,new,27550.00,GBP,Closed Won,won,closed,2024-02-22,2024-04-06,2024-03-25,,,2024-03-03,
+O000237,Filtridge,Ugo Disaem,Mid-market,new,44135.68,GBP,Closed Lost,lost,omitted,2024-02-22,2024-03-31,2024-03-19,,,2024-03-13,
+O000238,Quuhub plc,Hale Zahilt,SMB,new,20754.92,GBP,Closed Lost,lost,omitted,2024-02-27,2024-04-12,2024-04-12,,,2024-03-03,Competitor
+O000239,Hozu,Fenn Beibri,Enterprise,renewal,151228.91,GBP,Closed Won,won,closed,2024-03-02,2024-04-16,2024-04-17,,,2024-03-21,
+O000240,Rindvale,Bryn Zoufaend,Enterprise,renewal,188951.77,GBP,Closed Won,won,closed,2024-03-02,2024-04-27,2024-05-04,,,2024-03-27,
+O000241,Quulmere,Dorin Giskstourn,SMB,renewal,17350.00,GBP,Closed Won,won,closed,2024-03-02,2024-05-10,2024-05-20,,,2024-03-26,
+O000242,Doultworks BV,Bryn Zoufaend,Enterprise,renewal,126042.84,GBP,Closed Won,won,closed,2024-03-02,2024-04-26,2024-04-09,,,2024-03-08,
+O000243,Dabase SA,Faro Nathvo,Mid-market,renewal,71920.00,GBP,Closed Won,won,closed,2024-03-02,2024-05-04,2024-04-10,,,2024-03-21,
+O000244,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,renewal,50218.74,GBP,Closed Won,won,closed,2024-03-02,2024-04-16,2024-04-07,,,2024-04-10,
+O000245,Shuline LLC,Hana Sindmyv,SMB,new,19538.28,GBP,Closed Won,won,closed,2024-03-05,2024-04-18,2024-04-10,,,2024-03-21,
+O000246,Shathhub AG,Fenn Beibri,Mid-market,renewal,50700.80,GBP,Closed Won,won,closed,2024-04-01,2024-07-11,2024-06-06,,,2024-04-04,
+O000247,Duxquyl,Fenn Beibri,Mid-market,renewal,29389.62,GBP,Closed Won,won,closed,2024-04-01,2024-05-20,2024-05-21,,,2024-04-13,
+O000248,Drousgrove BV,Kaia Zupys,Enterprise,renewal,141040.00,GBP,Closed Won,won,closed,2024-04-01,2024-06-28,2024-05-31,,,2024-04-10,
+O000249,Griaxfield,Fenn Beibri,SMB,renewal,17350.00,GBP,Closed Won,won,closed,2024-04-01,2024-06-05,2024-06-04,,,2024-04-29,
+O000250,Moport,Dorin Giskstourn,SMB,renewal,19815.82,GBP,Closed Won,won,closed,2024-04-01,2024-05-25,2024-05-30,,,2024-04-12,
+O000251,Pinbrind LLC,Dorin Brasknaev,Mid-market,renewal,45160.00,GBP,Closed Won,won,closed,2024-04-01,2024-07-18,2024-07-13,,,2024-04-15,
+O000252,Proloft,Bryn Zoufaend,Enterprise,new,82520.00,GBP,Closed Won,won,closed,2024-04-05,2024-08-07,2024-08-16,,,2024-04-24,
+O000253,Gaemark,Fenn Beibri,SMB,expansion,7540.91,GBP,Closed Lost,lost,omitted,2024-04-06,2024-04-13,2024-04-13,,,2024-04-10,Price
+O000254,Bundford,Fenn Geirdre,Mid-market,new,27903.37,GBP,Closed Lost,lost,omitted,2024-04-20,2024-05-05,2024-05-03,,,2024-04-29,No decision
+O000255,Kyvale,Faro Nathvo,Mid-market,new,61401.70,GBP,Closed Lost,lost,omitted,2024-04-28,2024-06-22,2024-06-22,,,2024-05-12,Timing
+O000256,Rouskworks,Fenn Beibri,SMB,renewal,26835.48,GBP,Closed Won,won,closed,2024-05-02,2024-07-24,2024-07-09,,,2024-05-05,
+O000257,Breivale,Fenn Beibri,Enterprise,renewal,165354.00,GBP,Closed Won,won,closed,2024-05-02,2024-06-03,2024-05-22,,,2024-05-28,
+O000258,Stuthford SA,Fenn Beibri,Mid-market,renewal,53115.49,GBP,Closed Won,won,closed,2024-05-02,2024-06-10,2024-05-22,,,2024-05-12,
+O000259,Giasscraft BV,Fenn Beibri,SMB,renewal,16873.48,GBP,Closed Won,won,closed,2024-05-02,2024-07-18,2024-07-23,,,2024-06-06,
+O000260,Wossford,Fenn Beibri,Enterprise,renewal,184950.00,GBP,Closed Won,won,closed,2024-05-02,2024-07-15,2024-07-18,,,2024-07-06,
+O000261,Myquei,Fenn Geirdre,Mid-market,renewal,60670.00,GBP,Closed Won,won,closed,2024-05-02,2024-07-11,2024-07-14,,,2024-05-13,
+O000262,Triaskmark,Hana Sindmyv,SMB,renewal,31060.77,GBP,Closed Won,won,closed,2024-05-02,2024-06-03,2024-06-09,,,2024-05-05,
+O000263,Zyloft,Bram Rethdria,SMB,renewal,29984.85,GBP,Closed Won,won,closed,2024-05-02,2024-07-25,2024-07-31,,,2024-06-03,
+O000264,Brialcraft BV,Dorin Giskstourn,SMB,renewal,21950.00,GBP,Closed Won,won,closed,2024-05-02,2024-07-31,2024-08-10,,,2024-05-08,
+O000265,Griskkoth SA,Bram Rethdria,SMB,new,15354.75,GBP,Closed Won,won,closed,2024-05-06,2024-06-19,2024-06-25,,,2024-05-07,
+O000266,Nathgrove SA,Bryn Zoufaend,Enterprise,new,160857.78,GBP,Closed Lost,lost,omitted,2024-05-09,2024-10-02,2024-08-30,,,2024-06-06,Champion left
+O000267,Peilford LLC,Hana Sindmyv,SMB,renewal,16465.15,GBP,Closed Won,won,closed,2024-06-02,2024-07-13,2024-07-15,,,2024-07-01,
+O000268,Thessline,Bram Rethdria,SMB,renewal,17755.08,GBP,Closed Won,won,closed,2024-06-02,2024-07-24,2024-07-27,,,2024-06-24,
+O000269,Trifield,Hale Zahilt,SMB,renewal,30742.00,GBP,Closed Won,won,closed,2024-06-02,2024-08-08,2024-08-18,,,2024-07-11,
+O000270,Joudult BV,Fenn Beibri,Mid-market,renewal,91795.20,GBP,Closed Won,won,closed,2024-06-02,2024-07-19,2024-07-28,,,2024-06-23,
+O000271,Braxhub,Tamsin Foudro,SMB,renewal,18306.75,GBP,Closed Won,won,closed,2024-06-02,2024-07-19,2024-07-27,,,2024-06-05,
+O000272,Quufield,Keld Hoprei,Enterprise,new,121673.31,GBP,Closed Lost,lost,omitted,2024-06-07,2024-08-03,2024-07-16,,,2024-07-14,
+O000273,Daltstir,Dorin Brasknaev,Mid-market,expansion,53344.28,GBP,Closed Won,won,closed,2024-06-14,2024-07-04,2024-07-08,,,2024-06-20,
+O000274,Bovcraft BV,Zev Quaegeim,SMB,new,16586.60,GBP,Closed Lost,lost,omitted,2024-06-16,2024-07-04,2024-07-01,,,2024-06-23,No budget
+O000275,Londworks,Fenn Geirdre,Mid-market,new,119114.66,GBP,Closed Lost,lost,omitted,2024-06-28,2024-09-16,2024-09-25,,,2024-07-03,No decision
+O000276,Ligroult,Fenn Beibri,SMB,renewal,19064.65,GBP,Closed Won,won,closed,2024-07-02,2024-08-11,2024-07-23,,,2024-07-08,
+O000277,Reithvale LLC,Bram Rethdria,SMB,renewal,16621.30,GBP,Closed Won,won,closed,2024-07-02,2024-08-23,2024-09-01,,,2024-07-08,
+O000278,Jyzous,Fenn Beibri,Mid-market,renewal,45091.20,GBP,Closed Won,won,closed,2024-07-02,2024-09-23,2024-09-06,,,2024-07-13,
+O000279,Pouhub,Dorin Brasknaev,Mid-market,renewal,47197.50,GBP,Closed Won,won,closed,2024-07-02,2024-10-05,2024-10-14,,,2024-07-13,
+O000280,Preifield,Kaia Zupys,Enterprise,renewal,118391.96,GBP,Closed Won,won,closed,2024-07-02,2024-08-14,2024-08-13,,,2024-07-12,
+O000281,Zisgrove,Hana Sindmyv,SMB,renewal,17567.97,GBP,Closed Won,won,closed,2024-07-02,2024-09-09,2024-09-05,,,2024-07-02,
+O000282,Griaxfield,Fenn Beibri,SMB,expansion,6460.00,GBP,Closed Lost,lost,omitted,2024-07-17,2024-07-30,2024-08-09,,,2024-07-18,Timing
+O000283,Shialtyrk,Kaia Zupys,Enterprise,new,60709.04,GBP,Closed Won,won,closed,2024-07-19,2024-11-17,2024-09-21,,,2024-08-05,
+O000284,Jiloft,Vero Rurza,Mid-market,new,51215.56,GBP,Closed Lost,lost,omitted,2024-07-19,2024-08-27,2024-08-22,,,2024-07-20,Timing
+O000285,Trurkpoint,Fenn Geirdre,Mid-market,new,50355.20,GBP,Closed Lost,lost,omitted,2024-07-27,2024-09-15,2024-09-07,,,2024-08-04,Price
+O000286,Kiamere SA,Faro Nathvo,Mid-market,new,75602.06,GBP,Closed Lost,lost,omitted,2024-07-27,2024-08-17,2024-08-10,,,2024-07-30,No budget
+O000287,Briridge,Dov Riaskprisk,Mid-market,new,56801.04,GBP,Closed Lost,lost,omitted,2024-07-30,2024-08-21,2024-08-13,,,2024-08-04,Price
+O000288,Zandgrove,Fenn Beibri,Enterprise,renewal,278872.59,GBP,Closed Won,won,closed,2024-08-02,2024-09-29,2024-09-27,,,2024-08-21,
+O000289,Driavgate,Faro Nathvo,Mid-market,new,37287.60,GBP,Closed Lost,lost,omitted,2024-08-03,2024-08-16,2024-08-17,,,2024-08-09,Missing feature
+O000290,Cygate BV,Bram Rethdria,SMB,new,16361.05,GBP,Closed Won,won,closed,2024-08-05,2024-09-17,2024-09-22,,,2024-08-15,
+O000291,Quaexloft,Tamsin Foudro,SMB,new,16863.60,GBP,Closed Lost,lost,omitted,2024-08-21,2024-09-08,2024-09-15,,,2024-08-30,Timing
+O000292,Seisei,Bram Rethdria,SMB,new,15354.75,GBP,Closed Lost,lost,omitted,2024-08-28,2024-10-18,2024-10-18,,,2024-09-19,
+O000293,Moport,Dorin Giskstourn,SMB,expansion,4627.22,GBP,Closed Won,won,closed,2024-08-28,2024-09-12,2024-09-14,,,2024-09-03,
+O000294,Preifield,Kaia Zupys,Enterprise,expansion,33861.80,GBP,Closed Lost,lost,omitted,2024-08-28,2024-10-04,2024-10-05,,,2024-09-06,
+O000295,Suvhub,Keld Hoprei,Enterprise,renewal,133010.94,GBP,Closed Won,won,closed,2024-09-01,2024-11-04,2024-11-07,,,2024-09-24,
+O000296,Fougate GmbH,Dorin Brasknaev,Mid-market,renewal,55880.00,GBP,Closed Won,won,closed,2024-09-01,2024-11-03,2024-11-06,,,2024-09-29,
+O000297,Trounwian,Fenn Beibri,Enterprise,renewal,124864.32,GBP,Closed Won,won,closed,2024-09-01,2024-10-03,2024-10-09,,,2024-09-12,
+O000298,Quiamgrove,Dov Riaskprisk,Mid-market,renewal,60153.45,GBP,Closed Won,won,closed,2024-09-01,2024-11-15,2024-11-23,,,2024-10-17,
+O000299,Peiji BV,Vero Rurza,Mid-market,renewal,42291.92,GBP,Closed Won,won,closed,2024-09-01,2024-11-27,2024-11-25,,,2024-10-28,
+O000300,Greirntry,Fenn Geirdre,Mid-market,new,43485.66,GBP,Closed Won,won,closed,2024-09-02,2024-10-10,2024-09-29,,,2024-09-26,
+O000301,Cyline GmbH,Tamsin Foudro,SMB,new,19655.85,GBP,Closed Lost,lost,omitted,2024-09-03,2024-09-27,2024-10-06,,,2024-09-05,Price
+O000302,Suvhub,Keld Hoprei,Enterprise,expansion,41255.52,GBP,Closed Won,won,closed,2024-09-17,2025-01-02,2025-01-08,,,2024-09-18,
+O000303,Thylvale,Bram Rethdria,SMB,new,18110.00,GBP,Closed Lost,lost,omitted,2024-10-02,2024-10-21,2024-10-16,,,2024-10-11,
+O000304,Leiline Inc,Tamsin Foudro,SMB,new,21755.04,GBP,Closed Lost,lost,omitted,2024-10-06,2024-10-26,2024-10-22,,,2024-10-09,Champion left
+O000305,Ceindjo,Ugo Disaem,Mid-market,new,53940.16,GBP,Closed Won,won,closed,2024-10-06,2024-11-14,2024-11-23,,,2024-10-14,
+O000306,Shaeworks,Bram Rethdria,SMB,new,15974.73,GBP,Closed Won,won,closed,2024-10-11,2024-11-25,2024-11-21,,,2024-10-31,
+O000307,Niamjae Oy,Zev Quaegeim,SMB,new,35620.00,GBP,Closed Lost,lost,omitted,2024-10-13,2024-10-31,2024-10-23,,,2024-10-15,Price
+O000308,Daltstir,Dorin Brasknaev,Mid-market,expansion,18240.00,GBP,Closed Lost,lost,omitted,2024-10-13,2024-11-20,2024-11-01,,,2024-11-20,Missing feature
+O000309,Quiaskvale BV,Bram Rethdria,SMB,new,17966.86,GBP,Closed Lost,lost,omitted,2024-10-21,2024-10-30,2024-10-28,,,2024-10-25,
+O000310,Meihub BV,Bram Rethdria,SMB,new,15233.30,GBP,Closed Lost,lost,omitted,2024-10-24,2024-11-03,2024-10-31,,,2024-10-25,Timing
+O000311,Shovgrove,Bram Rethdria,SMB,expansion,8721.87,GBP,Closed Won,won,closed,2024-10-25,2024-11-10,2024-11-02,,,2024-10-28,
+O000312,Temark,Bram Rethdria,SMB,new,16569.25,GBP,Closed Lost,lost,omitted,2024-10-29,2024-11-17,2024-11-13,,,2024-11-09,Competitor
+O000313,Tronport,Fenn Geirdre,Mid-market,renewal,90021.82,GBP,Closed Lost,lost,omitted,2024-11-02,2024-12-30,2024-12-19,,,2024-11-14,Timing
+O000314,Surnfe,Bram Rethdria,SMB,renewal,22289.35,GBP,Closed Won,won,closed,2024-11-02,2025-01-15,2025-01-24,,,2024-11-17,
+O000315,Tialpoint,Bryn Zoufaend,Enterprise,renewal,104911.97,GBP,Closed Won,won,closed,2024-11-02,2025-01-16,2025-01-11,,,2024-12-02,
+O000316,Nyxlei,Dorin Giskstourn,SMB,renewal,32619.69,GBP,Closed Won,won,closed,2024-11-02,2025-01-09,2024-12-14,,,2024-11-13,
+O000317,Traernwell,Bram Rethdria,SMB,new,16950.95,GBP,Closed Lost,lost,omitted,2024-11-21,2024-12-21,2024-12-25,,,2024-11-26,Missing feature
+O000318,Briaridge Inc,Dov Riaskprisk,Mid-market,renewal,48040.00,GBP,Closed Lost,lost,omitted,2024-11-30,2025-01-06,2024-12-22,,,2024-12-05,Price
+O000319,Daltstir,Dorin Brasknaev,Mid-market,renewal,97804.08,GBP,Closed Won,won,closed,2024-11-30,2025-02-10,2025-02-08,,,2025-01-04,
+O000320,Thirnmere,Hale Zahilt,SMB,renewal,16946.28,GBP,Closed Won,won,closed,2024-11-30,2025-02-03,2025-01-30,,,2024-12-05,
+O000321,Luvcu plc,Hale Zahilt,SMB,renewal,37422.48,GBP,Closed Won,won,closed,2024-11-30,2025-01-23,2025-02-02,,,2024-12-13,
+O000322,Loucun,Kaia Zupys,Enterprise,new,120978.40,GBP,Closed Lost,lost,omitted,2024-12-04,2025-01-27,2025-01-23,,,2025-01-11,Timing
+O000323,Viltridge GmbH,Tamsin Foudro,SMB,new,21193.90,GBP,Closed Lost,lost,omitted,2024-12-05,2025-01-04,2024-12-27,,,2024-12-14,Competitor
+O000324,Doultworks BV,Bryn Zoufaend,Enterprise,expansion,53811.80,GBP,Closed Won,won,closed,2024-12-10,2025-01-21,2025-01-14,,,2025-01-14,
+O000325,Moridge Inc,Zev Quaegeim,SMB,new,17350.00,GBP,Closed Lost,lost,omitted,2024-12-12,2025-01-06,2025-01-15,,,2024-12-30,Price
+O000326,Ceiline,Faro Nathvo,Mid-market,new,58510.00,GBP,Closed Won,won,closed,2024-12-19,2025-01-28,2025-02-05,,,2025-01-05,
+O000327,Ciabrei AG,Hana Sindmyv,SMB,new,41515.11,GBP,Closed Lost,lost,omitted,2024-12-21,2024-12-28,2025-01-03,,,2024-12-23,Timing
+O000328,Tratrylt,Tamsin Foudro,SMB,expansion,4693.00,GBP,Closed Won,won,closed,2024-12-21,2025-01-06,2025-01-02,,,2024-12-24,
+O000329,Kournline,Hale Zahilt,SMB,new,20463.30,GBP,Closed Lost,lost,omitted,2024-12-25,2025-01-17,2025-01-24,,,2025-01-15,Competitor
+O000330,Meiloft,Zev Quaegeim,SMB,new,16864.20,GBP,Closed Lost,lost,omitted,2024-12-29,2025-01-30,2025-01-27,,,2025-01-04,Price
+O000331,Stouthtre Pty Ltd,Fenn Geirdre,Mid-market,new,50700.60,GBP,Closed Won,won,closed,2024-12-29,2025-01-26,2025-02-04,,,2025-01-06,
+O000332,Feiskport,Hale Zahilt,SMB,renewal,22330.00,GBP,Closed Lost,lost,omitted,2024-12-31,2025-04-12,2025-04-09,,,2025-02-21,
+O000333,Gaemark,Fenn Beibri,SMB,renewal,23526.36,GBP,Closed Won,won,closed,2024-12-31,2025-02-24,2025-02-03,,,2025-01-07,
+O000334,Geixpoint Inc,Fenn Beibri,Enterprise,renewal,144359.00,GBP,Closed Won,won,closed,2024-12-31,2025-03-27,2025-03-28,,,2025-01-03,
+O000335,Zuridge SA,Bram Rethdria,SMB,renewal,18500.88,GBP,Closed Won,won,closed,2024-12-31,2025-02-27,2025-02-26,,,2025-01-03,
+O000336,Tupa LLC,Vero Rurza,Mid-market,new,68974.80,GBP,Closed Won,won,closed,2025-01-05,2025-03-11,2025-03-08,,,2025-02-20,
+O000337,Jiavvund,Bryn Zoufaend,Enterprise,new,172270.74,GBP,Closed Won,won,closed,2025-01-07,2025-03-30,2025-03-16,,,2025-02-18,
+O000338,Shialtyrk,Kaia Zupys,Enterprise,expansion,28732.04,GBP,Closed Lost,lost,omitted,2025-01-09,2025-01-23,2025-01-18,,,2025-01-10,Champion left
+O000339,Nouthbase,Fenn Geirdre,Mid-market,new,34638.00,GBP,Closed Won,won,closed,2025-01-12,2025-02-21,2025-02-17,,,2025-01-17,
+O000340,Brusstack,Bryn Zoufaend,Enterprise,new,204968.68,GBP,Closed Lost,lost,omitted,2025-01-14,2025-02-19,2025-02-19,,,2025-01-23,Missing feature
+O000341,Griaxfield,Fenn Beibri,SMB,expansion,10230.00,GBP,Closed Won,won,closed,2025-01-15,2025-02-08,2025-02-16,,,2025-01-26,
+O000342,Kiarnford SA,Vero Rurza,Mid-market,new,48210.15,GBP,Closed Won,won,closed,2025-01-18,2025-03-15,2025-02-23,,,2025-03-06,
+O000343,Quuskmere AG,Tamsin Foudro,SMB,new,16656.00,GBP,Closed Lost,lost,omitted,2025-01-22,2025-03-02,2025-03-08,,,2025-01-23,Timing
+O000344,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,renewal,56460.00,GBP,Closed Lost,lost,omitted,2025-01-30,2025-03-17,2025-03-24,,,2025-02-03,Price
+O000345,Moulond Ltd,Fenn Beibri,Enterprise,renewal,189840.90,GBP,Closed Won,won,closed,2025-01-30,2025-03-06,2025-03-10,,,2025-02-02,
+O000346,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,94841.40,GBP,Closed Won,won,closed,2025-01-30,2025-04-09,2025-04-05,,,2025-02-12,
+O000347,Waline,Bryn Zoufaend,Enterprise,renewal,107654.40,GBP,Closed Won,won,closed,2025-01-30,2025-04-05,2025-03-07,,,2025-02-02,
+O000348,Thogate Oy,Hana Sindmyv,SMB,renewal,30266.81,GBP,Closed Won,won,closed,2025-01-30,2025-04-16,2025-04-17,,,2025-02-17,
+O000349,Cythline GmbH,Faro Nathvo,Mid-market,renewal,78262.25,GBP,Closed Won,won,closed,2025-01-30,2025-04-17,2025-04-26,,,2025-02-08,
+O000350,Tratrylt,Tamsin Foudro,SMB,renewal,22650.00,GBP,Closed Won,won,closed,2025-01-30,2025-04-14,2025-04-15,,,2025-03-04,
+O000351,Shovgrove,Bram Rethdria,SMB,renewal,38138.73,GBP,Closed Won,won,closed,2025-01-30,2025-04-07,2025-03-21,,,2025-03-11,
+O000352,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,26674.47,GBP,Closed Won,won,closed,2025-01-30,2025-04-21,2025-05-01,,,2025-02-28,
+O000353,Shuline LLC,Hana Sindmyv,SMB,renewal,20104.12,GBP,Closed Won,won,closed,2025-01-30,2025-04-02,2025-03-02,,,2025-02-03,
+O000354,Querkcraft,Hale Zahilt,SMB,renewal,31011.61,GBP,Closed Won,won,closed,2025-01-30,2025-04-03,2025-04-04,,,2025-02-06,
+O000355,Thuquae,Bryn Zoufaend,Enterprise,new,97024.44,GBP,Closed Won,won,closed,2025-02-07,2025-04-17,2025-04-15,,,2025-02-11,
+O000356,Zisgrove,Hana Sindmyv,SMB,expansion,6171.48,GBP,Closed Lost,lost,omitted,2025-02-14,2025-02-26,2025-03-03,,,2025-02-17,No decision
+O000357,Zuthvousk,Zev Quaegeim,SMB,new,24006.50,GBP,Closed Lost,lost,omitted,2025-02-16,2025-03-02,2025-03-09,,,2025-02-25,Price
+O000358,Giarkwell,Faro Nathvo,Mid-market,new,55567.19,GBP,Closed Lost,lost,omitted,2025-02-18,2025-04-16,2025-04-01,,,2025-03-23,Competitor
+O000359,Shialtyrk,Kaia Zupys,Enterprise,expansion,119995.44,GBP,Closed Won,won,closed,2025-02-25,2025-04-21,2025-04-17,,,2025-03-20,
+O000360,Thessline,Bram Rethdria,SMB,expansion,8069.76,GBP,Closed Won,won,closed,2025-03-02,2025-04-15,2025-03-27,,,2025-03-29,
+O000361,Hozu,Fenn Beibri,Enterprise,renewal,151185.46,GBP,Closed Won,won,closed,2025-03-02,2025-05-04,2025-05-07,,,2025-03-30,
+O000362,Thiasswell Pty Ltd,Fenn Geirdre,Mid-market,renewal,51658.83,GBP,Closed Lost,lost,omitted,2025-03-02,2025-04-16,2025-04-20,,,2025-03-24,Competitor
+O000363,Doultworks BV,Bryn Zoufaend,Enterprise,renewal,185212.00,GBP,Closed Won,won,closed,2025-03-02,2025-05-01,2025-05-05,,,2025-03-18,
+O000364,Rindvale,Bryn Zoufaend,Enterprise,renewal,198445.38,GBP,Closed Won,won,closed,2025-03-02,2025-05-14,2025-05-09,,,2025-04-28,
+O000365,Dabase SA,Faro Nathvo,Mid-market,renewal,73992.80,GBP,Closed Won,won,closed,2025-03-02,2025-05-01,2025-04-07,,,2025-03-05,
+O000366,Quulmere,Dorin Giskstourn,SMB,renewal,17813.04,GBP,Closed Won,won,closed,2025-03-02,2025-04-19,2025-03-27,,,2025-03-17,
+O000367,Veivgrove GmbH,Tamsin Foudro,SMB,new,30342.06,GBP,Closed Lost,lost,omitted,2025-03-15,2025-03-24,2025-04-03,,,2025-03-17,Competitor
+O000368,Nemloft SA,Tamsin Foudro,SMB,new,17350.00,GBP,Closed Lost,lost,omitted,2025-03-15,2025-04-17,2025-04-25,,,2025-03-30,
+O000369,Pirngrove plc,Kaia Zupys,Enterprise,new,132228.72,GBP,Closed Won,won,closed,2025-03-18,2025-07-01,2025-07-08,,,2025-06-23,
+O000370,Dromsy,Vero Rurza,Mid-market,new,93375.50,GBP,Closed Lost,lost,omitted,2025-03-19,2025-05-07,2025-05-04,,,2025-04-19,Price
+O000371,Cythline GmbH,Faro Nathvo,Mid-market,expansion,34040.00,GBP,Closed Lost,lost,omitted,2025-03-20,2025-05-13,2025-05-13,,,2025-03-31,Competitor
+O000372,Taru GmbH,Tamsin Foudro,SMB,new,35044.80,GBP,Closed Lost,lost,omitted,2025-03-21,2025-05-07,2025-05-02,,,2025-03-22,Timing
+O000373,Joudult BV,Fenn Beibri,Mid-market,expansion,19858.80,GBP,Closed Won,won,closed,2025-03-27,2025-06-15,2025-06-14,,,2025-03-31,
+O000374,Louxstack plc,Kaia Zupys,Enterprise,new,110956.34,GBP,Closed Won,won,closed,2025-03-31,2025-06-28,2025-05-22,,,2025-04-30,
+O000375,Duxquyl,Fenn Beibri,Mid-market,renewal,30338.24,GBP,Closed Lost,lost,omitted,2025-04-01,2025-05-08,2025-05-09,,,2025-04-12,No budget
+O000376,Moport,Dorin Giskstourn,SMB,renewal,25700.24,GBP,Closed Won,won,closed,2025-04-01,2025-07-11,2025-07-14,,,2025-04-14,
+O000377,Griaxfield,Fenn Beibri,SMB,renewal,28458.10,GBP,Closed Won,won,closed,2025-04-01,2025-06-05,2025-06-03,,,2025-04-13,
+O000378,Griskkoth SA,Bram Rethdria,SMB,renewal,15701.75,GBP,Closed Lost,lost,omitted,2025-04-01,2025-05-30,2025-05-30,,,2025-04-05,Price
+O000379,Drousgrove BV,Kaia Zupys,Enterprise,renewal,145220.00,GBP,Closed Won,won,closed,2025-04-01,2025-05-26,2025-06-05,,,2025-05-08,
+O000380,Shathhub AG,Fenn Beibri,Mid-market,renewal,50790.00,GBP,Closed Won,won,closed,2025-04-01,2025-06-27,2025-06-26,,,2025-04-04,
+O000381,Pinbrind LLC,Dorin Brasknaev,Mid-market,renewal,46559.31,GBP,Closed Won,won,closed,2025-04-01,2025-06-05,2025-05-11,,,2025-05-07,
+O000382,Kerdra,Bram Rethdria,SMB,new,19080.00,GBP,Closed Won,won,closed,2025-04-28,2025-05-18,2025-05-15,,,2025-05-16,
+O000383,Cythline GmbH,Faro Nathvo,Mid-market,expansion,14779.15,GBP,Closed Lost,lost,omitted,2025-04-28,2025-05-16,2025-05-07,,,2025-04-30,No decision
+O000384,Jernford,Tamsin Foudro,SMB,new,24240.36,GBP,Closed Won,won,closed,2025-05-01,2025-06-15,2025-05-23,,,2025-05-04,
+O000385,Pugate AG,Faro Nathvo,Mid-market,renewal,58629.60,GBP,Closed Lost,lost,omitted,2025-05-02,2025-06-29,2025-07-05,,,2025-05-04,Champion left
+O000386,Breivale,Fenn Beibri,Enterprise,renewal,165360.00,GBP,Closed Won,won,closed,2025-05-02,2025-07-02,2025-06-12,,,2025-05-21,
+O000387,Triaskmark,Hana Sindmyv,SMB,renewal,31032.30,GBP,Closed Won,won,closed,2025-05-02,2025-07-01,2025-07-07,,,2025-05-26,
+O000388,Stuthford SA,Fenn Beibri,Mid-market,renewal,53139.96,GBP,Closed Won,won,closed,2025-05-02,2025-06-29,2025-07-07,,,2025-05-11,
+O000389,Rouskworks,Fenn Beibri,SMB,renewal,28260.00,GBP,Closed Won,won,closed,2025-05-02,2025-06-17,2025-06-15,,,2025-06-14,
+O000390,Zyloft,Bram Rethdria,SMB,renewal,29949.00,GBP,Closed Won,won,closed,2025-05-02,2025-07-03,2025-07-03,,,2025-05-07,
+O000391,Brialcraft BV,Dorin Giskstourn,SMB,renewal,22984.68,GBP,Closed Won,won,closed,2025-05-02,2025-06-14,2025-05-28,,,2025-05-02,
+O000392,Suvhub,Keld Hoprei,Enterprise,expansion,45300.40,GBP,Closed Lost,lost,omitted,2025-05-09,2025-06-21,2025-06-19,,,2025-05-21,No decision
+O000393,Laeltworks,Vero Rurza,Mid-market,new,41480.00,GBP,Closed Lost,lost,omitted,2025-05-29,2025-07-04,2025-07-01,,,2025-06-11,No budget
+O000394,Stethtror plc,Fenn Beibri,SMB,renewal,34237.00,GBP,Closed Lost,lost,omitted,2025-06-02,2025-07-12,2025-07-19,,,2025-06-21,
+O000395,Peilford LLC,Hana Sindmyv,SMB,renewal,16960.40,GBP,Closed Won,won,closed,2025-06-02,2025-08-03,2025-08-08,,,2025-07-17,
+O000396,Joudult BV,Fenn Beibri,Mid-market,renewal,91830.00,GBP,Closed Won,won,closed,2025-06-02,2025-08-11,2025-08-19,,,2025-06-04,
+O000397,Thessline,Bram Rethdria,SMB,renewal,26554.43,GBP,Closed Won,won,closed,2025-06-02,2025-07-30,2025-08-05,,,2025-07-14,
+O000398,Proloft,Bryn Zoufaend,Enterprise,renewal,84960.00,GBP,Closed Won,won,closed,2025-06-02,2025-07-31,2025-08-04,,,2025-06-12,
+O000399,Trifield,Hale Zahilt,SMB,renewal,30709.80,GBP,Closed Won,won,closed,2025-06-02,2025-09-28,2025-08-31,,,2025-09-21,
+O000400,Bialtloft LLC,Tamsin Foudro,SMB,new,16343.70,GBP,Closed Lost,lost,omitted,2025-06-04,2025-06-18,2025-06-16,,,2025-06-09,Champion left
+O000401,Daltstir,Dorin Brasknaev,Mid-market,expansion,22764.02,GBP,Closed Won,won,closed,2025-06-06,2025-07-03,2025-07-07,,,2025-06-27,
+O000402,Stogate Pty Ltd,Bram Rethdria,SMB,new,20094.27,GBP,Closed Lost,lost,omitted,2025-06-07,2025-07-01,2025-06-20,,,2025-06-13,No decision
+O000403,Wossford,Fenn Beibri,Enterprise,expansion,35047.02,GBP,Closed Won,won,closed,2025-06-20,2025-07-15,2025-07-20,,,2025-06-30,
+O000404,Nultworks SA,Faro Nathvo,Mid-market,new,68238.34,GBP,Closed Lost,lost,omitted,2025-06-21,2025-07-17,2025-07-17,,,2025-06-23,Timing
+O000405,Couthheil BV,Vero Rurza,Mid-market,new,50760.27,GBP,Closed Won,won,closed,2025-06-23,2025-07-26,2025-07-23,,,2025-07-16,
+O000406,Traeport LLC,Zev Quaegeim,SMB,new,16100.80,GBP,Closed Lost,lost,omitted,2025-06-30,2025-07-10,2025-07-18,,,2025-07-04,Champion left
+O000407,Quomere,Hale Zahilt,SMB,new,45850.00,GBP,Closed Won,won,closed,2025-07-02,2025-07-30,2025-08-08,,,2025-07-19,
+O000408,Brergov BV,Tamsin Foudro,SMB,renewal,19036.50,GBP,Closed Lost,lost,omitted,2025-07-02,2025-08-03,2025-08-07,,,2025-07-04,Champion left
+O000409,Ligroult,Fenn Beibri,SMB,renewal,20085.87,GBP,Closed Lost,lost,omitted,2025-07-02,2025-07-26,2025-07-23,,,2025-07-05,Price
+O000410,Preifield,Kaia Zupys,Enterprise,renewal,121920.00,GBP,Closed Won,won,closed,2025-07-02,2025-08-18,2025-08-26,,,2025-08-12,
+O000411,Reithvale LLC,Bram Rethdria,SMB,renewal,17540.00,GBP,Closed Lost,lost,omitted,2025-07-02,2025-08-27,2025-08-30,,,2025-07-23,
+O000412,Zisgrove,Hana Sindmyv,SMB,renewal,18535.85,GBP,Closed Won,won,closed,2025-07-02,2025-10-04,2025-09-09,,,2025-09-23,
+O000413,Cygate BV,Bram Rethdria,SMB,renewal,16389.45,GBP,Closed Won,won,closed,2025-07-02,2025-09-26,2025-09-23,,,2025-09-10,
+O000414,Jyzous,Fenn Beibri,Mid-market,renewal,47375.09,GBP,Closed Won,won,closed,2025-07-02,2025-09-08,2025-09-04,,,2025-08-16,
+O000415,Pouhub,Dorin Brasknaev,Mid-market,renewal,48607.20,GBP,Closed Won,won,closed,2025-07-02,2025-09-01,2025-08-27,,,2025-09-01,
+O000416,Stesmark,Tamsin Brouvha,Enterprise,new,89693.60,GBP,Closed Won,won,closed,2025-07-11,2025-10-10,2025-09-18,,,2025-09-30,
+O000417,Tustack,Vero Rurza,Mid-market,new,23186.59,GBP,Closed Won,won,closed,2025-07-17,2025-09-05,2025-08-23,,,2025-08-30,
+O000418,Fiamford,Fenn Geirdre,Mid-market,new,26030.00,GBP,Closed Won,won,closed,2025-08-01,2025-10-20,2025-10-20,,,2025-09-28,
+O000419,Zandgrove,Fenn Beibri,Enterprise,renewal,287296.44,GBP,Closed Won,won,closed,2025-08-02,2025-09-21,2025-09-17,,,2025-09-20,
+O000420,Greirntry,Fenn Geirdre,Mid-market,renewal,45578.68,GBP,Closed Lost,lost,omitted,2025-08-02,2025-09-03,2025-08-31,,,2025-08-30,Price
+O000421,Cemmark Ltd,Zev Quaegeim,SMB,new,24475.50,GBP,Closed Won,won,closed,2025-08-05,2025-08-24,2025-08-28,,,2025-08-09,
+O000422,Veindpoint,Ugo Disaem,Mid-market,new,45992.65,GBP,Closed Lost,lost,omitted,2025-08-09,2025-09-16,2025-09-26,,,2025-09-16,Price
+O000423,Shuridge,Tamsin Brouvha,Enterprise,new,116929.68,GBP,Closed Won,won,closed,2025-08-12,2025-11-24,2025-11-26,,,2025-11-21,
+O000424,Cencarn,Hale Zahilt,SMB,new,24013.14,GBP,Closed Lost,lost,omitted,2025-08-18,2025-09-21,2025-09-06,,,2025-09-16,No decision
+O000425,Vekou,Hana Sindmyv,SMB,new,17350.00,GBP,Closed Lost,lost,omitted,2025-08-22,2025-09-14,2025-09-19,,,2025-09-14,Price
+O000426,Loskfield plc,Ugo Disaem,Mid-market,new,53341.75,GBP,Closed Won,won,closed,2025-08-27,2025-09-15,2025-09-15,,,2025-09-06,
+O000427,Trounwian,Fenn Beibri,Enterprise,renewal,128690.00,GBP,Closed Won,won,closed,2025-09-01,2025-11-13,2025-11-08,,,2025-10-04,
+O000428,Fougate GmbH,Dorin Brasknaev,Mid-market,renewal,57572.04,GBP,Closed Lost,lost,omitted,2025-09-01,2025-09-27,2025-09-26,,,2025-09-20,Champion left
+O000429,Suvhub,Keld Hoprei,Enterprise,renewal,182932.75,GBP,Closed Won,won,closed,2025-09-01,2025-11-27,2025-10-31,,,2025-10-29,
+O000430,Quiamgrove,Dov Riaskprisk,Mid-market,renewal,61965.92,GBP,Closed Won,won,closed,2025-09-01,2025-10-14,2025-10-12,,,2025-10-02,
+O000431,Shialtyrk,Kaia Zupys,Enterprise,renewal,180750.00,GBP,Closed Won,won,closed,2025-09-01,2025-10-19,2025-10-11,,,2025-10-12,
+O000432,Peiji BV,Vero Rurza,Mid-market,renewal,44323.50,GBP,Closed Won,won,closed,2025-09-01,2025-10-19,2025-10-22,,,2025-10-13,
+O000433,Kypoint LLC,Hana Sindmyv,SMB,new,16312.25,GBP,Closed Won,won,closed,2025-09-25,2025-11-28,2025-12-04,,,2025-11-14,
+O000434,Peilford LLC,Hana Sindmyv,SMB,expansion,11784.70,GBP,Closed Won,won,closed,2025-10-05,2025-10-19,2025-10-28,,,2025-10-15,
+O000435,Tyltbase Inc,Fenn Geirdre,Mid-market,new,60600.66,GBP,Closed Lost,lost,omitted,2025-10-09,2025-12-04,2025-12-12,,,2025-12-04,No decision
+O000436,Brymshux,Zev Quaegeim,SMB,new,30106.32,GBP,Closed Won,won,closed,2025-10-09,2025-11-03,2025-10-29,,,2025-10-30,
+O000437,Braendpoint GmbH,Zev Quaegeim,SMB,new,27948.05,GBP,Closed Won,won,closed,2025-10-14,2025-11-26,2025-11-18,,,2025-11-21,
+O000438,Diafeir LLC,Ugo Disaem,Mid-market,new,36690.00,GBP,Closed Lost,lost,omitted,2025-10-23,2026-01-31,2025-12-17,,,2025-12-15,Missing feature
+O000439,Granpoint SA,Faro Nathvo,Mid-market,new,51957.95,GBP,Closed Lost,lost,omitted,2025-10-25,2025-12-10,2025-11-25,,,2025-12-03,No budget
+O000440,Nyxlei,Dorin Giskstourn,SMB,renewal,32670.00,GBP,Closed Lost,lost,omitted,2025-11-02,2025-12-19,2025-12-03,,,2025-12-14,Competitor
+O000441,Surnfe,Bram Rethdria,SMB,renewal,23450.00,GBP,Closed Lost,lost,omitted,2025-11-02,2025-12-08,2025-12-04,,,2025-12-08,Competitor
+O000442,Tialpoint,Bryn Zoufaend,Enterprise,renewal,108135.65,GBP,Closed Won,won,closed,2025-11-02,2026-01-02,2025-12-18,,,2025-12-30,
+O000443,Stouthtre Pty Ltd,Fenn Geirdre,Mid-market,renewal,50610.00,GBP,Closed Won,won,closed,2025-11-02,2026-01-04,2025-12-30,,,2026-01-03,
+O000444,Ceiline,Faro Nathvo,Mid-market,renewal,51375.60,GBP,Closed Won,won,closed,2025-11-02,2026-02-20,2026-02-23,,,2026-01-28,
+O000445,Peilford LLC,Hana Sindmyv,SMB,expansion,9814.25,GBP,Closed Won,won,closed,2025-11-11,2026-01-16,2026-01-22,,,2026-01-11,
+O000446,Raemark Oy,Zev Quaegeim,SMB,new,26147.68,GBP,Closed Won,won,closed,2025-11-16,2026-01-07,2025-12-23,,,2025-12-18,
+O000447,Peivford Inc,Vero Rurza,Mid-market,new,62766.45,GBP,Closed Lost,lost,omitted,2025-11-17,2025-12-18,2025-12-26,,,2025-12-12,Timing
+O000448,Shuport,Tamsin Foudro,SMB,new,17350.00,GBP,Closed Won,won,closed,2025-11-22,2026-01-19,2025-12-28,,,2026-01-13,
+O000449,Trifield,Hale Zahilt,SMB,expansion,5306.13,GBP,Closed Won,won,closed,2025-11-26,2026-01-09,2025-12-26,,,2026-01-07,
+O000450,Luvcu plc,Hale Zahilt,SMB,renewal,39200.00,GBP,Closed Lost,lost,omitted,2025-11-30,2026-01-13,2025-12-29,,,2026-01-13,Competitor
+O000451,Thirnmere,Hale Zahilt,SMB,renewal,17760.00,GBP,Closed Lost,lost,omitted,2025-11-30,2026-01-28,2026-01-23,,,2026-01-14,Champion left
+O000452,Daltstir,Dorin Brasknaev,Mid-market,renewal,120647.80,GBP,Closed Won,won,closed,2025-11-30,2026-02-08,2026-02-05,,,2025-12-19,
+O000453,Jalvale GmbH,Tamsin Brouvha,Enterprise,new,204056.82,GBP,Closed Won,won,closed,2025-12-28,2026-02-16,2026-02-15,,,2026-01-26,
+O000454,Gaemark,Fenn Beibri,SMB,renewal,23460.00,GBP,Closed Lost,lost,omitted,2025-12-31,2026-01-28,2026-01-22,,,2026-01-27,Timing
+O000455,Zuridge SA,Bram Rethdria,SMB,renewal,19440.00,GBP,Closed Lost,lost,omitted,2025-12-31,2026-01-28,2026-02-06,,,2026-01-24,Timing
+O000456,Tupa LLC,Vero Rurza,Mid-market,renewal,71069.04,GBP,Closed Lost,lost,omitted,2025-12-31,2026-01-15,2026-01-09,,,2026-01-15,
+O000457,Kiarnford SA,Vero Rurza,Mid-market,renewal,48170.70,GBP,Closed Won,won,closed,2025-12-31,2026-03-24,2026-03-23,,,2026-03-10,
+O000458,Geixpoint Inc,Fenn Beibri,Enterprise,renewal,148710.00,GBP,Closed Won,won,closed,2025-12-31,2026-02-13,2026-02-15,,,2026-02-05,
+O000459,Jarngia plc,Fenn Geirdre,Mid-market,new,52145.50,GBP,Closed Won,won,closed,2026-01-02,2026-02-11,2026-02-14,,,2026-02-06,
+O000460,Brelline,Vero Rurza,Mid-market,new,30451.77,GBP,Closed Won,won,closed,2026-01-06,2026-03-18,2026-03-19,,,2026-03-09,
+O000461,Gyhub BV,Bram Rethdria,SMB,new,16769.86,GBP,Closed Won,won,closed,2026-01-12,2026-01-27,2026-01-24,,,2026-01-25,
+O000462,Junport GmbH,Tamsin Foudro,SMB,new,21817.51,GBP,Closed Won,won,closed,2026-01-19,2026-03-23,2026-03-07,,,2026-01-19,
+O000463,Trouvridge BV,Hana Sindmyv,SMB,new,30750.00,GBP,Closed Lost,lost,omitted,2026-01-23,2026-02-20,2026-02-26,,,2026-01-26,Missing feature
+O000464,Moulond Ltd,Fenn Beibri,Enterprise,renewal,189870.00,GBP,Closed Won,won,closed,2026-01-30,2026-05-06,2026-05-13,,,2026-03-09,
+O000465,Shuline LLC,Hana Sindmyv,SMB,renewal,21160.00,GBP,Closed Lost,lost,omitted,2026-01-30,2026-04-07,2026-04-13,,,2026-04-02,Timing
+O000466,Querkcraft,Hale Zahilt,SMB,renewal,30920.00,GBP,Closed Won,won,closed,2026-01-30,2026-05-01,2026-05-06,,,2026-04-17,
+O000467,Waline,Bryn Zoufaend,Enterprise,renewal,112988.31,GBP,Closed Won,won,closed,2026-01-30,2026-04-30,2026-05-05,,,2026-04-12,
+O000468,Shovgrove,Bram Rethdria,SMB,renewal,40083.18,GBP,Closed Won,won,closed,2026-01-30,2026-04-16,2026-03-19,,,2026-04-10,
+O000469,Thogate Oy,Hana Sindmyv,SMB,renewal,30349.02,GBP,Closed Won,won,closed,2026-01-30,2026-05-09,2026-05-07,,,2026-03-26,
+O000470,Cythline GmbH,Faro Nathvo,Mid-market,renewal,68147.30,GBP,Closed Won,won,closed,2026-01-30,2026-03-27,2026-02-28,,,2026-03-23,
+O000471,Thuquae,Bryn Zoufaend,Enterprise,renewal,97008.14,GBP,Closed Won,won,closed,2026-01-30,2026-03-31,2026-03-31,,,2026-03-06,
+O000472,Shoskfield LLC,Fenn Beibri,Mid-market,renewal,28034.16,GBP,Closed Won,won,closed,2026-01-30,2026-03-24,2026-03-28,,,2026-03-02,
+O000473,Pessline Pty Ltd,Tamsin Brouvha,Enterprise,new,89936.76,GBP,Closed Lost,lost,omitted,2026-01-31,2026-05-02,2026-04-29,,,2026-04-28,Missing feature
+O000474,Dalline SA,Vero Rurza,Mid-market,new,28104.84,GBP,Closed Lost,lost,omitted,2026-02-07,2026-05-05,2026-04-06,,,2026-04-07,No budget
+O000475,Hythmere Ltd,Ugo Disaem,Mid-market,new,44998.80,GBP,Closed Lost,lost,omitted,2026-02-20,2026-03-06,2026-03-04,,,2026-02-26,Competitor
+O000476,Stiagate Oy,Bryn Zoufaend,Enterprise,new,109060.00,GBP,Closed Lost,lost,omitted,2026-02-21,2026-04-12,2026-04-12,,,2026-04-05,Timing
+O000477,Traehub,Hale Zahilt,SMB,new,19975.17,GBP,Closed Lost,lost,omitted,2026-03-01,2026-04-28,2026-05-06,,,2026-04-14,Timing
+O000478,Stesmark,Tamsin Brouvha,Enterprise,expansion,29602.00,GBP,Closed Lost,lost,omitted,2026-03-01,2026-03-27,2026-03-28,,,2026-03-11,Champion left
+O000479,Quulmere,Dorin Giskstourn,SMB,renewal,18740.00,GBP,Closed Lost,lost,omitted,2026-03-02,2026-04-03,2026-03-21,,,2026-04-03,Missing feature
+O000480,Doultworks BV,Bryn Zoufaend,Enterprise,renewal,194435.00,GBP,Closed Won,won,closed,2026-03-02,2026-03-29,2026-03-16,,,2026-03-26,
+O000481,Dabase SA,Faro Nathvo,Mid-market,renewal,74034.80,GBP,Closed Lost,lost,omitted,2026-03-02,2026-04-03,2026-04-08,,,2026-03-31,Timing
+O000482,Hozu,Fenn Beibri,Enterprise,renewal,158731.59,GBP,Closed Won,won,closed,2026-03-02,2026-03-27,2026-04-06,,,2026-03-24,
+O000483,Kerdra,Bram Rethdria,SMB,renewal,19166.60,GBP,Closed Won,won,closed,2026-03-02,2026-04-25,2026-04-28,,,2026-03-15,
+O000484,Moulond Ltd,Fenn Beibri,Enterprise,expansion,61180.00,GBP,Closed Won,won,closed,2026-03-04,2026-04-18,2026-04-27,,,2026-04-09,
+O000485,Brimworks Oy,Fenn Geirdre,Mid-market,new,39679.69,GBP,Closed Lost,lost,omitted,2026-03-05,2026-04-05,2026-03-24,,,2026-03-21,No decision
+O000486,Quothgate,Ugo Disaem,Mid-market,new,87867.53,GBP,Closed Won,won,closed,2026-03-11,2026-05-08,2026-05-06,,,2026-04-29,
+O000487,Cythline GmbH,Faro Nathvo,Mid-market,expansion,30480.00,GBP,Closed Lost,lost,omitted,2026-03-13,2026-04-20,2026-04-15,,,2026-04-18,Price
+O000488,Proxmere BV,Kaia Zupys,Enterprise,new,111249.17,GBP,Closed Lost,lost,omitted,2026-03-17,2026-04-15,2026-04-06,,,2026-04-14,Missing feature
+O000489,Huskdrend,Tamsin Brouvha,Enterprise,new,172524.10,GBP,Closed Won,won,closed,2026-03-21,2026-06-29,2026-07-01,,,2026-05-20,
+O000490,Homark,Bram Rethdria,SMB,new,17280.48,GBP,Closed Lost,lost,omitted,2026-03-27,2026-04-25,2026-04-29,,,2026-04-19,No budget
+O000491,Prathnourk,Hale Zahilt,SMB,new,19250.00,GBP,Closed Lost,lost,omitted,2026-03-30,2026-04-12,2026-04-11,,,2026-04-10,Timing
+O000492,Drousgrove BV,Kaia Zupys,Enterprise,renewal,149537.44,GBP,Closed Won,won,closed,2026-04-01,2026-05-13,2026-05-20,,,2026-05-13,
+O000493,Griaxfield,Fenn Beibri,SMB,renewal,28444.44,GBP,Closed Lost,lost,omitted,2026-04-01,2026-05-02,2026-04-18,,,2026-05-02,Timing
+O000494,Jernford,Tamsin Foudro,SMB,renewal,24190.00,GBP,Closed Won,won,closed,2026-04-01,2026-05-17,2026-05-12,,,2026-04-24,
+O000495,Shathhub AG,Fenn Beibri,Mid-market,renewal,52358.13,GBP,Closed Won,won,closed,2026-04-01,2026-06-30,2026-05-19,,,2026-06-02,
+O000496,Louxstack plc,Kaia Zupys,Enterprise,renewal,114250.00,GBP,Closed Won,won,closed,2026-04-01,2026-05-26,2026-05-12,,,2026-05-24,
+O000497,Druworks AG,Zev Quaegeim,SMB,new,32847.75,GBP,Closed Lost,lost,omitted,2026-04-03,2026-04-16,2026-04-11,,,2026-04-13,Champion left
+O000498,Kiabrei AG,Zev Quaegeim,SMB,new,33770.00,GBP,Closed Won,won,closed,2026-04-05,2026-05-17,2026-04-27,,,2026-05-17,
+O000499,Trifield,Hale Zahilt,SMB,expansion,9657.70,GBP,Closed Lost,lost,omitted,2026-04-09,2026-04-24,2026-04-19,,,2026-04-24,No budget
+O000500,Koxbase LLC,Tamsin Brouvha,Enterprise,new,100644.72,GBP,Closed Won,won,closed,2026-04-14,2026-06-16,2026-06-21,,,2026-06-14,
+O000501,Baegeith BV,Bram Rethdria,SMB,new,13932.05,GBP,Closed Won,won,closed,2026-04-14,2026-05-14,2026-05-02,,,2026-05-08,
+O000502,Hiagrove,Vero Rurza,Mid-market,new,65835.35,GBP,Closed Won,won,closed,2026-04-18,2026-05-26,2026-06-01,,,2026-05-26,
+O000503,Stawell,Hana Sindmyv,SMB,new,18874.57,GBP,Closed Lost,lost,omitted,2026-04-22,2026-05-11,2026-05-20,,,2026-05-04,No budget
+O000504,Lolev,Zev Quaegeim,SMB,new,20290.00,GBP,Closed Lost,lost,omitted,2026-04-22,2026-05-16,2026-05-26,,,2026-05-16,Competitor
+O000505,Courntru,Ugo Disaem,Mid-market,new,72951.76,GBP,Closed Won,won,closed,2026-04-25,2026-05-26,2026-05-19,,,2026-05-24,
+O000506,Trougrove,Zev Quaegeim,SMB,new,28660.50,GBP,Closed Lost,lost,omitted,2026-04-28,2026-05-09,2026-05-05,,,2026-05-09,
+O000507,Myquei,Fenn Geirdre,Mid-market,renewal,60635.92,GBP,Closed Lost,lost,omitted,2026-05-02,2026-06-11,2026-06-09,,,2026-05-25,Timing
+O000508,Wossford,Fenn Beibri,Enterprise,renewal,190090.08,GBP,Closed Won,won,closed,2026-05-02,2026-08-01,2026-06-17,,,2026-07-28,
+O000509,Giasscraft BV,Fenn Beibri,SMB,renewal,16809.92,GBP,Closed Won,won,closed,2026-05-02,2026-06-07,2026-05-22,,,2026-05-29,
+O000510,Brialcraft BV,Dorin Giskstourn,SMB,renewal,22973.86,GBP,Closed Won,won,closed,2026-05-02,2026-06-28,2026-06-29,,,2026-06-26,
+O000511,Rouskworks,Fenn Beibri,SMB,renewal,29670.00,GBP,Closed Won,won,closed,2026-05-02,2026-06-25,2026-07-05,,,2026-06-20,
+O000512,Pirngrove plc,Kaia Zupys,Enterprise,renewal,136142.24,GBP,Closed Won,won,closed,2026-05-02,2026-06-05,2026-05-30,,,2026-06-02,
+O000513,Triaskmark,Hana Sindmyv,SMB,renewal,32554.62,GBP,Closed Won,won,closed,2026-05-02,2026-07-10,2026-07-08,,,2026-07-05,
+O000514,Breivale,Fenn Beibri,Enterprise,renewal,165379.20,GBP,Closed Won,won,closed,2026-05-02,2026-06-16,2026-06-19,,,2026-06-01,
+O000515,Zyloft,Bram Rethdria,SMB,renewal,31389.76,GBP,Closed Won,won,closed,2026-05-02,2026-06-09,2026-05-24,,,2026-05-30,
+O000516,Couthheil BV,Vero Rurza,Mid-market,renewal,53218.32,GBP,Closed Won,won,closed,2026-05-02,2026-06-29,2026-07-03,,,2026-06-24,
+O000517,Heworks BV,Dov Riaskprisk,Mid-market,new,27806.70,GBP,Closed Lost,lost,omitted,2026-05-11,2026-07-01,2026-06-26,,,2026-06-28,Price
+O000518,Hozu,Fenn Beibri,Enterprise,expansion,32491.90,GBP,Closed Lost,lost,omitted,2026-05-13,2026-06-12,2026-06-17,,,2026-06-12,No decision
+O000519,Stesmark,Tamsin Brouvha,Enterprise,expansion,68908.32,GBP,Closed Won,won,closed,2026-06-01,2026-08-15,2026-08-16,,,2026-08-07,
+O000520,Braxhub,Tamsin Foudro,SMB,renewal,18806.82,GBP,Closed Lost,lost,omitted,2026-06-02,2026-07-18,2026-07-19,,,2026-07-17,Champion left
+O000521,Thessline,Bram Rethdria,SMB,renewal,26590.50,GBP,Closed Lost,lost,omitted,2026-06-02,2026-07-25,2026-07-25,,,2026-07-16,Competitor
+O000522,Proloft,Bryn Zoufaend,Enterprise,renewal,87556.80,GBP,Closed Won,won,closed,2026-06-02,2026-07-17,2026-07-16,,,2026-07-16,
+O000523,Peilford LLC,Hana Sindmyv,SMB,renewal,26331.50,GBP,Closed Won,won,closed,2026-06-02,2026-07-26,2026-07-06,,,2026-07-18,
+O000524,Joudult BV,Fenn Beibri,Mid-market,renewal,83686.98,GBP,Closed Won,won,closed,2026-06-02,2026-07-19,2026-06-30,,,2026-07-03,
+O000525,Cemmark Ltd,Zev Quaegeim,SMB,renewal,24501.40,GBP,Closed Lost,lost,omitted,2026-06-02,2026-07-21,2026-07-29,,,2026-07-17,No decision
+O000526,Trifield,Hale Zahilt,SMB,renewal,37870.00,GBP,Closed Won,won,closed,2026-06-02,2026-08-16,2026-08-21,,,2026-08-08,
+O000527,Waerkgrove Oy,Zev Quaegeim,SMB,new,16606.87,GBP,Closed Lost,lost,omitted,2026-06-24,2026-07-04,2026-07-09,,,2026-07-02,Price
+O000528,Preifield,Kaia Zupys,Enterprise,renewal,127940.00,GBP,Closed Won,won,closed,2026-07-02,2026-08-14,2026-08-15,,,2026-08-02,
+O000529,Pouhub,Dorin Brasknaev,Mid-market,renewal,49997.55,GBP,Closed Lost,lost,omitted,2026-07-02,2026-08-09,2026-07-28,,,2026-08-08,No budget
+O000530,Tustack,Vero Rurza,Mid-market,renewal,23214.75,GBP,Closed Won,won,closed,2026-07-02,2026-09-29,2026-09-15,,,2026-09-28,
+O000531,Jyzous,Fenn Beibri,Mid-market,renewal,47374.41,GBP,Closed Won,won,closed,2026-07-02,2026-08-15,2026-08-05,,,2026-07-13,
+O000532,Loskfield plc,Ugo Disaem,Mid-market,renewal,55005.84,GBP,Closed Won,won,closed,2026-07-02,2026-09-05,2026-09-05,,,2026-09-04,
+O000533,Cygate BV,Bram Rethdria,SMB,renewal,13297.50,GBP,Closed Won,won,closed,2026-07-02,2026-09-05,2026-09-04,,,2026-08-27,
+O000534,Zisgrove,Hana Sindmyv,SMB,renewal,15583.17,GBP,Closed Won,won,closed,2026-07-02,2026-09-06,2026-09-06,,,2026-09-05,
+O000535,Quunloft Ltd,Bram Rethdria,SMB,new,25216.80,GBP,Closed Won,won,closed,2026-07-07,2026-08-26,2026-08-16,,,2026-08-24,
+O000536,Thessline,Bram Rethdria,SMB,expansion,8253.60,GBP,Closed Lost,lost,omitted,2026-07-10,2026-07-23,2026-07-26,,,2026-07-23,Price
+O000537,Dreirngath,Hana Sindmyv,SMB,new,33189.66,GBP,Closed Won,won,closed,2026-07-15,2026-08-08,2026-07-29,,,2026-08-03,
+O000538,Bovpoint,Faro Nathvo,Mid-market,new,38120.00,GBP,Closed Lost,lost,omitted,2026-07-16,2026-08-04,2026-08-13,,,2026-08-04,No decision
+O000539,Handford,Zev Quaegeim,SMB,new,22604.07,GBP,Closed Won,won,closed,2026-07-16,2026-08-05,2026-08-13,,,2026-07-29,
+O000540,Vaeline,Dov Riaskprisk,Mid-market,new,50984.32,GBP,Closed Won,won,closed,2026-07-17,2026-10-03,2026-09-09,,,2026-09-25,
+O000541,Viport,Faro Nathvo,Mid-market,new,52038.72,GBP,Closed Won,won,closed,2026-07-24,2026-10-28,2026-11-06,,,2026-09-24,
+O000542,Gesskou AG,Bram Rethdria,SMB,new,27750.00,GBP,Closed Lost,lost,omitted,2026-07-29,2026-08-17,2026-08-12,,,2026-08-03,Timing
+O000543,Zandgrove,Fenn Beibri,Enterprise,renewal,301570.00,GBP,Closed Won,won,closed,2026-08-02,2026-11-07,2026-11-06,,,2026-11-01,
+O000544,Stesmark,Tamsin Brouvha,Enterprise,renewal,92349.74,GBP,Closed Lost,lost,omitted,2026-08-02,2026-08-31,2026-08-31,,,2026-08-27,Competitor
+O000545,Fiamford,Fenn Geirdre,Mid-market,renewal,27385.92,GBP,Closed Won,won,closed,2026-08-02,2026-09-29,2026-09-14,,,2026-09-29,
+O000546,Querkcraft,Hale Zahilt,SMB,expansion,8950.96,GBP,Closed Lost,lost,omitted,2026-08-04,2026-08-15,2026-08-21,,,2026-08-09,
+O000547,Zeirngate,Tamsin Foudro,SMB,new,17020.35,GBP,Closed Lost,lost,omitted,2026-08-18,2026-09-02,2026-08-30,,,2026-08-29,Champion left
+O000548,Shahub,Tamsin Brouvha,Enterprise,new,113650.36,GBP,Proposal,open,best_case,2026-08-26,2026-11-13,2026-11-13,Pricing review,2026-12-14,2026-11-20,
+O000549,Shaeworks,Bram Rethdria,SMB,renewal,17350.00,GBP,Closed Lost,lost,omitted,2026-09-01,2026-11-01,2026-10-04,,,2026-10-14,No budget
+O000550,Quiamgrove,Dov Riaskprisk,Mid-market,renewal,61949.18,GBP,Closed Won,won,closed,2026-09-01,2026-11-01,2026-10-31,,,2026-10-12,
+O000551,Shialtyrk,Kaia Zupys,Enterprise,renewal,180686.58,GBP,Closed Won,won,closed,2026-09-01,2026-11-26,2026-11-23,,,2026-11-17,
+O000552,Peiji BV,Vero Rurza,Mid-market,renewal,44234.37,GBP,Closed Won,won,closed,2026-09-01,2026-11-30,2026-10-23,,,2026-11-22,
+O000553,Trounwian,Fenn Beibri,Enterprise,renewal,132630.00,GBP,Closed Won,won,closed,2026-09-01,2026-11-23,2026-10-31,,,2026-11-01,
+O000554,Braendpoint GmbH,Tamsin Foudro,SMB,renewal,29339.33,GBP,Closed Won,won,closed,2026-09-01,2026-10-18,2026-09-28,,,2026-10-16,
+O000555,Suvhub,Keld Hoprei,Enterprise,renewal,188482.02,GBP,Closed Won,won,closed,2026-09-01,2026-11-11,2026-10-18,,,2026-10-20,
+O000556,Jyngate Pty Ltd,Hale Zahilt,SMB,new,21190.00,GBP,Closed Lost,lost,omitted,2026-09-07,2026-11-15,2026-10-17,,,2026-11-02,No budget
+O000557,Fousport,Bryn Zoufaend,Enterprise,new,153979.32,GBP,Closed Lost,lost,omitted,2026-09-17,2026-10-25,2026-10-20,,,2026-10-23,No budget
+O000558,Maemaeth,Hana Sindmyv,SMB,new,39128.34,GBP,Closed Won,won,closed,2026-09-23,2026-10-09,2026-10-04,,,2026-10-09,
+O000559,Shovgrove,Bram Rethdria,SMB,expansion,6304.20,GBP,Closed Lost,lost,omitted,2026-09-25,2026-10-05,2026-10-11,,,2026-09-28,No decision
+O000560,Seithbase GmbH,Tamsin Foudro,SMB,new,30982.64,GBP,Closed Lost,lost,omitted,2026-10-03,2026-10-21,2026-10-30,,,2026-10-17,Champion left
+O000561,Quiarnford,Dov Riaskprisk,Mid-market,new,48998.52,GBP,Closed Lost,lost,omitted,2026-10-12,2026-11-27,2026-11-05,,,2026-11-24,Timing
+O000562,Gergate,Bram Rethdria,SMB,new,29028.93,GBP,Qualified,open,pipeline,2026-09-28,2027-01-09,2027-01-09,Send proposal,2026-12-20,2026-11-20,
+O000563,Trifield,Hale Zahilt,SMB,expansion,12540.00,GBP,Closed Won,won,closed,2026-10-25,2026-11-07,2026-11-03,,,2026-11-07,
+O000564,Shypoint Inc,Vero Rurza,Mid-market,new,34335.59,GBP,Proposal,open,best_case,2026-09-07,2027-01-18,2027-01-18,Send order form,2026-12-05,2026-11-10,
+O000565,Tialpoint,Bryn Zoufaend,Enterprise,renewal,113487.12,GBP,Discovery,open,pipeline,2026-10-13,2026-12-23,2026-12-23,Send order form,2026-12-03,2026-11-18,
+O000566,Raemark Oy,Zev Quaegeim,SMB,renewal,27505.38,GBP,Proposal,open,best_case,2026-10-10,2027-02-15,2026-12-21,Send order form,2026-12-06,2026-11-29,
+O000567,Shuport,Tamsin Foudro,SMB,renewal,18132.60,GBP,Qualified,open,pipeline,2026-11-02,2027-02-08,2027-01-02,Exec sponsor meeting,2026-12-13,2026-11-30,
+O000568,Gyhub BV,Bram Rethdria,SMB,renewal,16752.24,GBP,Proposal,open,best_case,2026-11-02,2027-01-23,2026-12-15,Exec sponsor meeting,2026-12-19,2026-11-28,
+O000569,Ceiline,Faro Nathvo,Mid-market,renewal,63419.10,GBP,Qualified,open,pipeline,2026-11-02,2027-01-21,2026-12-15,Pricing review,2026-12-09,2026-11-29,
+O000570,Tyzax GmbH,Tamsin Foudro,SMB,new,17350.00,GBP,Closed Lost,lost,omitted,2026-11-04,2026-11-16,2026-11-17,,,2026-11-11,No budget
+O000571,Dreivale Inc,Dov Riaskprisk,Mid-market,new,62436.44,GBP,Discovery,open,pipeline,2026-10-13,2027-01-26,2027-01-26,,,2026-11-15,
+O000572,Courntru,Ugo Disaem,Mid-market,expansion,11184.07,GBP,Qualified,open,pipeline,2026-10-21,2027-02-12,2026-12-04,Send order form,2026-12-17,2026-11-30,
+O000573,Bouvark,Bram Rethdria,SMB,new,17350.00,GBP,Discovery,open,pipeline,2026-08-29,2027-01-23,2026-12-12,Send proposal,2026-12-16,2026-10-06,
+O000574,Preifield,Kaia Zupys,Enterprise,expansion,47349.81,GBP,Discovery,open,pipeline,2026-11-25,2027-02-18,2027-02-18,,,2026-11-30,
+O000575,Rafield,Bryn Zoufaend,Enterprise,new,150382.80,GBP,Discovery,open,pipeline,2026-06-30,2027-01-21,2027-01-21,Exec sponsor meeting,2026-12-05,2026-11-28,
+O000576,Nouthbase,Fenn Geirdre,Mid-market,renewal,36354.92,GBP,Discovery,open,pipeline,2026-05-11,2027-01-17,2026-07-03,Security review call,2026-12-14,2026-11-30,
+O000577,Daltstir,Dorin Brasknaev,Mid-market,renewal,120567.06,GBP,Discovery,open,pipeline,2026-11-30,2027-02-06,2027-02-06,Exec sponsor meeting,2026-12-14,,
+O000578,Jarngia plc,Fenn Geirdre,Mid-market,renewal,54668.58,GBP,Discovery,open,pipeline,2026-11-30,2027-02-11,2027-02-11,Send proposal,2026-12-09,2026-11-30,
+O000579,Jalvale GmbH,Tamsin Brouvha,Enterprise,renewal,204131.20,GBP,Discovery,open,pipeline,2026-07-30,2026-12-27,2026-10-16,,,,
+O000580,Rafield,Bryn Zoufaend,Enterprise,expansion,45100.00,GBP,Discovery,open,pipeline,2026-11-17,2027-01-29,2027-01-29,Scope the add-on,2026-12-07,,

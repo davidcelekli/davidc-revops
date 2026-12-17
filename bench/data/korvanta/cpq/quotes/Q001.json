@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "11 Example Road",
+    "billing_contact": "Ilse Gourkthaelt",
+    "billing_email": "ap@ryrnmurk.example",
+    "company_number": "CN-97392",
+    "name": "Ryrnmurk",
+    "phone": "555-0104",
+    "po_number": "PO-6106",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-162041"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "41",
+      "sku": "KRV-SEED-BAG"
+    }
+  ],
+  "name": "Order form: Ryrnmurk",
+  "signatories": [
+    {
+      "email": "ilse.gourkthaelt@ryrnmurk.example",
+      "name": "Ilse Gourkthaelt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.prisyx@korvanta.example",
+      "name": "Fia Prisyx",
+      "role": "provider",
+      "title": "Field Agronomist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Ryrnmurk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Operations for Ryrnmurk"
+  }
+}

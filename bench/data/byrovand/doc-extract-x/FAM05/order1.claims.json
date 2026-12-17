@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: 26/01/2025",
+      "value": "2025-01-26"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Start Date: 01/02/2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Because capacity is reserved well ahead, 3 months is the shortest warning either party may give that it will not go into the next term.",
+      "value": "3 months"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End Date: 31/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: 26/01/2025",
+      "value": "2025-02-26"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Start Date: 01/02/2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Annual Fee: SEK 4,032,000.00",
+      "value": "4032000.00"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: 33/01/2025",
+      "value": "2025-01-26"
+    }
+  ]
+}

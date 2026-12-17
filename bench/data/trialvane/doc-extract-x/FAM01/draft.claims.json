@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: July 1, 2027",
+      "value": "2027-07-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 10%.",
+      "value": 10
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Troxdan SA",
+      "value": "Troxdan SA"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: July 1, 2027",
+      "value": "2027-08-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 10%.",
+      "value": 11
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Customer: Troxdan SA",
+      "value": "Troxdan SA"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: July 8, 2027",
+      "value": "2027-07-01"
+    }
+  ]
+}

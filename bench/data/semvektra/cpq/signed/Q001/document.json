@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Husworks BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Shydorn",
+      "email": "dace.shydorn@husworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wren Triapem",
+      "email": "wren.triapem@semvektra.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4b65f6273c84749a51f21fb1cf5964ee4bfb38b53d7806fd2c2a573d95594942",
+    "document.html": "c72d715f50ee8115c8cb1c41e300f988b61f3a74996ffeaf5dd6d39625aad7cb",
+    "document.pdf": "f1bf73769bc70a8098269c23a6f44252ca8013d860493b6c4856553b04e21142"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f0ef23458ebc24ff72f03c3ec95c37558fbc4293af07c06d3b976fb66219bd2b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

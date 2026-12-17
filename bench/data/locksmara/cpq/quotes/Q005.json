@@ -1,0 +1,57 @@
+{
+  "currency": "SEK",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Soren Fyvtrei",
+    "billing_email": "ap@susmark.example",
+    "company_number": "CN-13523",
+    "name": "Susmark Pty Ltd",
+    "phone": "555-0150",
+    "po_number": "PO-5282",
+    "registered_address": "37 Example Road",
+    "tax_id": "EX-TAX-747793"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+      "quantity": "36",
+      "sku": "LCK-CONNE-DOOR"
+    }
+  ],
+  "name": "Order form: Susmark Pty Ltd",
+  "signatories": [
+    {
+      "email": "soren.fyvtrei@susmark.example",
+      "name": "Soren Fyvtrei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "edda.kumseix@locksmara.example",
+      "name": "Edda Kumseix",
+      "role": "provider",
+      "title": "Property Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Susmark Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LOCK-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SE",
+    "seller_legal_name": "Locksmara Inc.",
+    "seller_name": "Locksmara",
+    "use_case": "Automation for Susmark Pty Ltd"
+  }
+}

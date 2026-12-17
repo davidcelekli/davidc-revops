@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Tryport",
+      "value": "Tryport"
+    },
+    {
+      "field": "discount",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Discount: 30%",
+      "value": 30
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "It is £6,480.00: every fee for every year of the term is contained in that sum.",
+      "value": "6480.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: 26 October 2025",
+      "value": "2025-10-26"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Initial Term: 12 months",
+      "value": 12
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Tryport",
+      "value": "Tryport Holdings"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Discount: 30%",
+      "value": 31
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Discount: 37%",
+      "value": 30
+    }
+  ]
+}

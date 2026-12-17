@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOLT-Q009",
+      "quote_sha256": "a69caaec7015765224d03478de899684f6532a85722b1ac8fb76f02b0e2cc514",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Dreskwae",
+          "email": "cass.dreskwae@quaeridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nell Grouzy",
+          "email": "nell.grouzy@voltumi.example"
+        }
+      ],
+      "document_sha256": "f6fad4108c1d6563b571e13bad76d79dd31340f6bc6f80f69310745b4eb28304",
+      "manifest_sha256": "db3b239df21069c8d6aeef090651141ce2326b5b773b6596fe1951838442dcb8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2d1a33fcd2b5902af465f9f979a8f95ae454167632658129cf730c87818997e7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Dreskwae",
+      "email": "cass.dreskwae@quaeridge.example",
+      "signature_text": "Cass Dreskwae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f6fad4108c1d6563b571e13bad76d79dd31340f6bc6f80f69310745b4eb28304",
+      "manifest_sha256": "db3b239df21069c8d6aeef090651141ce2326b5b773b6596fe1951838442dcb8",
+      "prev_hash": "2d1a33fcd2b5902af465f9f979a8f95ae454167632658129cf730c87818997e7",
+      "hash": "2e77356903daa5223950d2d9c9461b373b1efa8815e9c4a824bea4b1546efea4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nell Grouzy",
+      "email": "nell.grouzy@voltumi.example",
+      "signature_text": "Nell Grouzy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f6fad4108c1d6563b571e13bad76d79dd31340f6bc6f80f69310745b4eb28304",
+      "manifest_sha256": "db3b239df21069c8d6aeef090651141ce2326b5b773b6596fe1951838442dcb8",
+      "prev_hash": "2e77356903daa5223950d2d9c9461b373b1efa8815e9c4a824bea4b1546efea4",
+      "hash": "a4dc8a866f902254d0ccd8e7cbaccaede8a453f5ebebab580900a4cfbce59891"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f6fad4108c1d6563b571e13bad76d79dd31340f6bc6f80f69310745b4eb28304",
+      "manifest_sha256": "db3b239df21069c8d6aeef090651141ce2326b5b773b6596fe1951838442dcb8",
+      "prev_hash": "a4dc8a866f902254d0ccd8e7cbaccaede8a453f5ebebab580900a4cfbce59891",
+      "hash": "a1a816c2222fa79445bb9693f8e00bac9330d80692bbf8fb6a62a46f3cefac7e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6c4a0d490892ae76498b3bfb7e8ad6d44a72e052862fb138932fb4196170f420",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f6fad4108c1d6563b571e13bad76d79dd31340f6bc6f80f69310745b4eb28304",
+      "manifest_sha256": "db3b239df21069c8d6aeef090651141ce2326b5b773b6596fe1951838442dcb8",
+      "prev_hash": "a1a816c2222fa79445bb9693f8e00bac9330d80692bbf8fb6a62a46f3cefac7e",
+      "hash": "783c22095de78d0788cdab165af52d0f970c78415d19470671c594f584844856"
+    }
+  ]
+}

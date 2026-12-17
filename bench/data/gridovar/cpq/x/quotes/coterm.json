@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Triarktreith SA",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 30,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Triarktreith SA",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40247",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Zara Bratheiss",
+  "billing_email": "ap@triarktreith.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Gridovar",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-GRID-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Triarktreith SA only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Gridovar",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zara Bratheiss",
+   "email": "zara.bratheiss@triarktreith.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ugo Gathdresk",
+   "email": "ugo.gathdresk@gridovar.example",
+   "title": "Project Sales Director"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+     "quantity": "39",
+     "sku": "GRD-BATTE-CONTA-SERVI"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2028-03-01",
+     "sku": "GRD-BATTE-CONTA-SERVI"
+    },
+    {
+     "quantity": "2",
+     "sku": "GRD-OPERA-CERTI"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+     "quantity": "64",
+     "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+     "quantity": "64",
+     "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+   ]
+  }
+ ]
+}

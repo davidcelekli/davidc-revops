@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+TLQ-ACTIV-DEVIC,Active device,seats,"Active device (seats, per device)",1100,device,recurring,true,EUR
+TLQ-DATA-TRAFF-MEGAB,Data traffic (megabyte),usage,"Data traffic (megabyte) (usage, per megabyte)",1.9,megabyte,usage,true,EUR
+TLQ-DEVIC-CERTI,Device certification,services,"Device certification (services, per project)",23000,project,one_time,true,EUR
+TLQ-NETWO-ACCES-PLAN,Network access plan,platform,"Network access plan (platform, per year)",96900,year,recurring,true,EUR
+TLQ-NETWO-OPERA-LINE,Network operations line,support,"Network operations line (support, per year)",33900,year,recurring,true,EUR
+TLQ-PLATF-TRAIN,Platform training,services,"Platform training (services, per day)",9100,day,one_time,true,EUR
+TLQ-PRIVA-NETWO-SLICE,Private network slice,network,"Private network slice (network, per year)",48800,year,recurring,true,EUR
+TLQ-RETIR-SECON-GENER,Retired second-generation plan,addons,"Retired second-generation plan (addons, per year)",11000,year,recurring,false,EUR
+TLQ-ROAMI-MEGAB,Roaming megabyte,usage,"Roaming megabyte (usage, per megabyte)",4.6,megabyte,usage,true,EUR
+TLQ-TEXT-MESSA,Text message,usage,"Text message (usage, per message)",0.5,message,usage,true,EUR

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shouthridge GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Hisgro",
+      "email": "ulla.hisgro@shouthridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Liv Priasstiv",
+      "email": "liv.priasstiv@vialtrop.example",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "4f1e37ef32e4b29cf0c9f6ceb0df85a660ffe46a5338137e2f2ee5486746d3c8",
+    "document.html": "8552964949688d443eff753511ca0660f4fbc66168acaf73a68e19db88b06d4a",
+    "document.pdf": "233150d275a208f1417ea4c83d08d91a8b8e92e0b76033cf302db4746ded0063"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f9c620b989fb09c12c29dfdf0a00d62b4d91c1da432d1e428d4e3690f348d2cd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

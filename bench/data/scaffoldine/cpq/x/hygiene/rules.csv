@@ -1,0 +1,13 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Seat volume,volume_tier,SCF-SITE-USER,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""345""}, {""from"": ""100"", ""unit_price"": ""241.5""}]}"
+Launch offer,term_discount,PLAT-PLUS,,0,true,2027-03-01,2027-01-31,"{""discount_percent"": ""5"", ""min_months"": 12}"
+Platform sites,volume_tier,SCF-PROJE-PLAN,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""27360""}, {""from"": ""5"", ""unit_price"": ""30400""}]}"
+Long-term deal,term_discount,SCF-PROJE-PLAN,,0,true,,,"{""discount_pct"": ""5"", ""min_months"": 36}"
+Meter bands,volume_tier,API-CALLS,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""from"": ""500"", ""unit_price"": ""2.4""}]}"
+Add-on base,requires,SSO-AUDIT,,0,true,,,"{""all_of"": [""PLAT-PLUS""]}"
+Add-on bar,excludes,SSO-AUDIT,,0,true,,,"{""skus"": [""PLAT-PLUS""]}"
+Training limit,discount_limit,,trainings,0,true,,,"{""max_percent"": ""10""}"
+Reporting pack,package,,,0,true,,,"{""discount_percent"": ""5"", ""items"": [{""quantity"": ""1"", ""sku"": ""SCF-PROJE-PLAN""}, {""quantity"": ""1"", ""sku"": ""OLD-REPORTS""}]}"
+Partner bundle,bundle,,,0,true,,,"{""discount_percent"": ""5"", ""skus"": [""SCF-PROJE-PLAN"", ""PARTNER-X""]}"
+Summer promotion,term_discount,SCF-PROJE-PLAN,,0,true,2026-06-01,2026-11-29,"{""discount_percent"": ""8"", ""min_months"": 12}"

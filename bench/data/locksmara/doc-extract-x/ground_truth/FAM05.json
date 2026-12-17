@@ -1,0 +1,583 @@
+{
+  "account": "Drego",
+  "account_id": "A00191",
+  "arr": [
+    {
+      "arr": 216240,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 432360,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "FI",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        216240,
+        324360
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-20",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2025-0514",
+      "one_time": 21600,
+      "one_time_name": "Implementation Fee",
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 216240,
+          "end": "2026-02-28",
+          "fee": 216240,
+          "label": "Year 1",
+          "months": 12,
+          "price": 408,
+          "qty": 530,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 324360,
+          "end": "2027-02-28",
+          "fee": 324360,
+          "label": "Year 2",
+          "months": 12,
+          "price": 408,
+          "qty": 795,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Building access plan",
+      "quote_total": 562200,
+      "recurring": 540600,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Edda Kumseix",
+        "Quin Theissmaesk"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1150
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 562200,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 216240,
+        "kind": "drawdown",
+        "overage": 2.6,
+        "rollover": null
+      }
+    },
+    {
+      "annuals": [
+        108000
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-02-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2026-0524",
+      "one_time": 10800,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 108000,
+          "end": "2027-02-28",
+          "fee": 108000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 225,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Retired key fob",
+      "quote_total": 122364,
+      "recurring": 108000,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "co12",
+      "signers": [
+        "Odo Vonshael",
+        "Kaia Daesstryrn"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.95"
+          }
+        }
+      ],
+      "start": "2026-03-01",
+      "start_event": null,
+      "tcv": 118800,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": {
+        "commitment": 108000,
+        "kind": "commitment",
+        "overage": 2.1,
+        "rollover": null
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 3,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-03-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 18020,
+        "date": "2025-04-01",
+        "due": "2025-05-16",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-07-01",
+        "due": "2025-08-15",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-10-01",
+        "due": "2025-11-15",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 18020,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 27030,
+        "date": "2027-03-01",
+        "due": "2027-04-15",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 9000,
+        "date": "2026-04-01",
+        "due": "2026-05-16",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-07-01",
+        "due": "2026-08-15",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-10-01",
+        "due": "2026-11-15",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2027-01-01",
+        "due": "2027-02-15",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 9000,
+        "date": "2027-03-01",
+        "due": "2027-04-15",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Voungate GmbH",
+  "plain": [],
+  "public": true,
+  "section_names": {
+    "After-Effects of the Contract": "Section 21",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 11",
+    "Claims by Third Parties": "Section 13",
+    "Earlier Agreements": "Section 6",
+    "Fault Clearance on Equipment": "Section 20",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 14",
+    "Form of Conclusion": "Section 9",
+    "Getting in touch": "Section 17",
+    "House rules": "Section 8",
+    "If part of this does not hold up": "Section 19",
+    "If something goes wrong": "Section 16",
+    "Keeping things private": "Section 12",
+    "Nature of Generated Output": "Section 22",
+    "No favours": "Section 9",
+    "People who help us": "Section 20",
+    "Ranking of the Tender Documents": "Section 18",
+    "Special Terms": "Section 7",
+    "Talking about each other in public": "Section 18",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 12",
+    "Training Data and Privacy": "Section 13",
+    "Transferability": "Section 10",
+    "Transport and Liability Cover": "Section 15",
+    "Usage": "Section 5",
+    "Who owns what": "Section 16",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 216240,
+      "doc": "order1",
+      "end": "2026-02-28",
+      "line": "Building access plan",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 324360,
+      "doc": "order1",
+      "end": "2027-02-28",
+      "line": "Building access plan",
+      "start": "2026-03-01"
+    },
+    {
+      "annual": 108000,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Retired key fob",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "concurrent"
+}

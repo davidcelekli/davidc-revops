@@ -1,0 +1,57 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Bea Quesry",
+    "billing_email": "ap@graehy.example",
+    "company_number": "CN-24389",
+    "name": "Graehy",
+    "phone": "555-0190",
+    "po_number": "PO-6107",
+    "registered_address": "89 Example Road",
+    "tax_id": "EX-TAX-740494"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "10",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Graehy",
+  "signatories": [
+    {
+      "email": "bea.quesry@graehy.example",
+      "name": "Bea Quesry",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "alder.thalbu@fraxolog.example",
+      "name": "Alder Thalbu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CZ",
+    "entities_covered": "Graehy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Operations for Graehy"
+  }
+}

@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Hianmark Pvt Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 27,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Hianmark Pvt Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40247",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Vale Pundvus",
+  "billing_email": "ap@hianmark.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Lexumbra",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-LEXU-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hianmark Pvt Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Lexumbra",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vale Pundvus",
+   "email": "vale.pundvus@hianmark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ines Jybreil",
+   "email": "ines.jybreil@lexumbra.example",
+   "title": "Client Partner"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "LXM-REVIE-RETAI"
+    },
+    {
+     "quantity": "95",
+     "sku": "LXM-REVIE-DAY"
+    },
+    {
+     "quantity": "26",
+     "starts_on": "2027-08-01",
+     "sku": "LXM-REVIE-DAY"
+    },
+    {
+     "quantity": "2",
+     "sku": "LXM-PROTO-WORKS"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "LXM-REVIE-RETAI"
+    },
+    {
+     "quantity": "121",
+     "sku": "LXM-REVIE-DAY"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "LXM-REVIE-RETAI"
+    },
+    {
+     "quantity": "121",
+     "sku": "LXM-REVIE-DAY"
+    }
+   ]
+  }
+ ]
+}

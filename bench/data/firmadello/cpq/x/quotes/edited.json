@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Dustack SA",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Dustack SA",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40728",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Fenn Stipul",
+  "billing_email": "ap@dustack.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Firmadello",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-FIRM-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Dustack SA only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Firmadello",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Fenn Stipul",
+   "email": "fenn.stipul@dustack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Deivsto",
+   "email": "cass.deivsto@firmadello.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "FRM-NAMED-USER"
+  },
+  {
+   "quantity": "1",
+   "sku": "FRM-START-RECOR-LICEN"
+  }
+ ]
+}

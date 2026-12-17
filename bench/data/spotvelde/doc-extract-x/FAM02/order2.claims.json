@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Kuline Ltd",
+      "value": "Kuline Ltd"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Service End Date: December 31, 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 90 days or more before the period we are in runs out.",
+      "value": "90 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Kuline Ltd",
+      "value": "Kuline Ltd Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": false
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Annual fee escalator: 6%, applied on each anniversary of the Start Date.",
+      "value": 6
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 19 months, and the same thing happens again when those months are over.",
+      "value": true
+    }
+  ]
+}

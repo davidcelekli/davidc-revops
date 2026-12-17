@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUIL-Q003",
+      "quote_sha256": "84faddd68926c398ce4cb5eb50a8745041435136825649292cc5833e0576f2aa",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bram Ziakund",
+          "email": "bram.ziakund@briajael.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Diaxpria",
+          "email": "dov.diaxpria@quillfen.example"
+        }
+      ],
+      "document_sha256": "23f24ec6ddc21c95b70fc8d995fb0bb4bc72f7881a25fd7f9612721811a981b9",
+      "manifest_sha256": "b88794127b9c93a615571759e7e4e95e189d823346ee16a35614a34622e88f3a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "16dd19050ea2075a37816ea1d6865c1f01f8e4bcd1bf2e475c8051a09f7fa536"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bram Ziakund",
+      "email": "bram.ziakund@briajael.example",
+      "signature_text": "Bram Ziakund",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "23f24ec6ddc21c95b70fc8d995fb0bb4bc72f7881a25fd7f9612721811a981b9",
+      "manifest_sha256": "b88794127b9c93a615571759e7e4e95e189d823346ee16a35614a34622e88f3a",
+      "prev_hash": "16dd19050ea2075a37816ea1d6865c1f01f8e4bcd1bf2e475c8051a09f7fa536",
+      "hash": "94e6ad5f6305c88967e1e93849adce894b9d41f7888648d8344c7970d1774cab"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Diaxpria",
+      "email": "dov.diaxpria@quillfen.example",
+      "signature_text": "Dov Diaxpria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "23f24ec6ddc21c95b70fc8d995fb0bb4bc72f7881a25fd7f9612721811a981b9",
+      "manifest_sha256": "b88794127b9c93a615571759e7e4e95e189d823346ee16a35614a34622e88f3a",
+      "prev_hash": "94e6ad5f6305c88967e1e93849adce894b9d41f7888648d8344c7970d1774cab",
+      "hash": "f3e5ddeb2985a30cc5497b8b310da7b0123566cbc81d094a322ad25a2ad072df"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "23f24ec6ddc21c95b70fc8d995fb0bb4bc72f7881a25fd7f9612721811a981b9",
+      "manifest_sha256": "b88794127b9c93a615571759e7e4e95e189d823346ee16a35614a34622e88f3a",
+      "prev_hash": "f3e5ddeb2985a30cc5497b8b310da7b0123566cbc81d094a322ad25a2ad072df",
+      "hash": "877e95eeebed8ca765fa43dc21bbad6dda5db4619cfbad233e36c49d9c30476c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6a9919003e087a49a7404686c551c6395ce19485b583fa84c8312f0739bc8104",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "23f24ec6ddc21c95b70fc8d995fb0bb4bc72f7881a25fd7f9612721811a981b9",
+      "manifest_sha256": "b88794127b9c93a615571759e7e4e95e189d823346ee16a35614a34622e88f3a",
+      "prev_hash": "877e95eeebed8ca765fa43dc21bbad6dda5db4619cfbad233e36c49d9c30476c",
+      "hash": "f23ff9a18b353ec884279fe3da6a6833c049e38f1c130e5b345aa04e236bfa2f"
+    }
+  ]
+}

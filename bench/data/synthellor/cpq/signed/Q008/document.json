@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Driarnhub Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Una Ryni",
+      "email": "una.ryni@driarnhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Preijou",
+      "email": "juno.preijou@synthellor.example",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "files": {
+    "document.md": "c576453a74872398359c10caad3daffbd469da3387dbce3744d8071285357d99",
+    "document.html": "98e6d8f581eebf0df6e21af9b4a8e05a8288f74bf929ce46220f00fbbc6cf3bd",
+    "document.pdf": "5d8adca883c96b832bd7790e6c1c36de82234b4f03853cd7e37ad1e31f203f02"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6585a4e03f4c0d70f8324d473c8bbc3291fc090d3e43ba61768b92b8bbec2379",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

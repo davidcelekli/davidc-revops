@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "contract_archive",
+  "word_plugin"
+ ],
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "segment": "mid-market",
+ "signals": {
+  "playbook_coverage": {
+   "direction": "higher",
+   "scale": "score",
+   "weight": 10
+  },
+  "reviews_accepted": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SEMV-Q007",
+      "quote_sha256": "9f744e62ee511586dd3dd1f48b8af2f51837c8e330c562e442fd4fce7974927d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Jory Preigraem",
+          "email": "jory.preigraem@briarkdral.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Niarnleiss",
+          "email": "faro.niarnleiss@semvektra.example"
+        }
+      ],
+      "document_sha256": "a5131ae6f53cce4c568624a47271c1e1759379d2ed75e02f8f50bf7c510d8b16",
+      "manifest_sha256": "b234d7996b0aa2d3d6b65a6cd43fb5b657f7581560b1c5c6800cee290a255e1d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "edba59cb11030a272dc62769cf38e546e73f0d86ca6d64e1caf717455427e1fd"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Jory Preigraem",
+      "email": "jory.preigraem@briarkdral.example",
+      "signature_text": "Jory Preigraem",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a5131ae6f53cce4c568624a47271c1e1759379d2ed75e02f8f50bf7c510d8b16",
+      "manifest_sha256": "b234d7996b0aa2d3d6b65a6cd43fb5b657f7581560b1c5c6800cee290a255e1d",
+      "prev_hash": "edba59cb11030a272dc62769cf38e546e73f0d86ca6d64e1caf717455427e1fd",
+      "hash": "c60981e5b0c263e0995a236ddc8de897c963f3d7f1d7e06f497a20373845d4a6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Niarnleiss",
+      "email": "faro.niarnleiss@semvektra.example",
+      "signature_text": "Faro Niarnleiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5131ae6f53cce4c568624a47271c1e1759379d2ed75e02f8f50bf7c510d8b16",
+      "manifest_sha256": "b234d7996b0aa2d3d6b65a6cd43fb5b657f7581560b1c5c6800cee290a255e1d",
+      "prev_hash": "c60981e5b0c263e0995a236ddc8de897c963f3d7f1d7e06f497a20373845d4a6",
+      "hash": "0ea6fec7941f315f77e5d6f7b76b4cab7c3c6496809aff19750a5a64da6a12c3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5131ae6f53cce4c568624a47271c1e1759379d2ed75e02f8f50bf7c510d8b16",
+      "manifest_sha256": "b234d7996b0aa2d3d6b65a6cd43fb5b657f7581560b1c5c6800cee290a255e1d",
+      "prev_hash": "0ea6fec7941f315f77e5d6f7b76b4cab7c3c6496809aff19750a5a64da6a12c3",
+      "hash": "36c387f678a147288d5fe2322b1e2711ff039221859615d16a01161d94fe304c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "979ddd6c728ea7a86cf85123655e3833775d0d487f04bd735bbca888ee6dbf42",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5131ae6f53cce4c568624a47271c1e1759379d2ed75e02f8f50bf7c510d8b16",
+      "manifest_sha256": "b234d7996b0aa2d3d6b65a6cd43fb5b657f7581560b1c5c6800cee290a255e1d",
+      "prev_hash": "36c387f678a147288d5fe2322b1e2711ff039221859615d16a01161d94fe304c",
+      "hash": "7c061342b05c6a9253f6b3336615a8bf59f1447d18a75c9927cb726b9c68b058"
+    }
+  ]
+}

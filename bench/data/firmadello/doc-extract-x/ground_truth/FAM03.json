@@ -1,0 +1,273 @@
+{
+  "account": "Grumford",
+  "account_id": "A00012",
+  "arr": [
+    {
+      "arr": 22800,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        22800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-15",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1200,
+      "net_days": 120,
+      "number": "OF-2025-0312",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 22800,
+          "end": "2027-03-31",
+          "fee": 45600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1140,
+          "qty": 20,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Company records licence",
+      "quote_total": 45600,
+      "recurring": 45600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Zev Queiqua",
+        "Hana Faltgev"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 950
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 45600,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          1367,
+          515,
+          1160,
+          680,
+          1017,
+          548,
+          469,
+          607,
+          837,
+          1195,
+          777,
+          875,
+          594,
+          1313,
+          1215,
+          676,
+          1164,
+          906,
+          944,
+          831,
+          865,
+          778,
+          1107,
+          933
+        ],
+        "rates": [
+          0.24,
+          0.19,
+          0.13
+        ],
+        "tops": [
+          50000,
+          200000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2027-01-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 5700,
+        "date": "2025-04-01",
+        "due": "2025-07-30",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2025-07-01",
+        "due": "2025-10-29",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2025-10-01",
+        "due": "2026-01-29",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2026-01-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2026-04-01",
+        "due": "2026-07-30",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2026-07-01",
+        "due": "2026-10-29",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2026-10-01",
+        "due": "2027-01-29",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 5700,
+        "date": "2027-01-01",
+        "due": "2027-05-01",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Paeworks",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 5",
+    "Audit Rights": "Section 7",
+    "Billing and Payment": "Section 3",
+    "Confidentiality": "Section 9",
+    "Disaster Recovery": "Section 8",
+    "Execution in Counterparts": "Section 10",
+    "Fees": "Section 1",
+    "Intellectual Property": "Section 13",
+    "Law and Jurisdiction": "Section 11",
+    "Limitation of Liability": "Section 14",
+    "Limited Warranty": "Section 20",
+    "Maintenance and Support Services": "Section 18",
+    "Notices": "Section 15",
+    "Publicity": "Section 16",
+    "Severability": "Section 17",
+    "Special Terms": "Section 4",
+    "Surviving Provisions": "Section 19",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 12",
+    "Transfer of Rights": "Section 6"
+  },
+  "segments": [
+    {
+      "annual": 22800,
+      "doc": "order1",
+      "end": "2027-03-31",
+      "line": "Company records licence",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "commission"
+}

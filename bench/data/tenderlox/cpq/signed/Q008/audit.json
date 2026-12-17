@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TEND-Q008",
+      "quote_sha256": "b1b37fce85297ed1d8865133d4ad8319fe4fc3a689e4bb7a833c563d46f9501e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Hovhiax",
+          "email": "tamsin.hovhiax@graelthub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dace Grunshi",
+          "email": "dace.grunshi@tenderlox.example"
+        }
+      ],
+      "document_sha256": "b4f612f565029afa9a846609e1bbd484eeb7e7775c733a68a0bbb0bdf53c15c5",
+      "manifest_sha256": "f4d6af38a50fc6ec5e116f276ddec95222fe57ec02c4857ff86123a4849ee687",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "13ae39e88ef412a78ba66f304eb2f0eaff434c780f9969ab84b6c2a2b42b5221"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Hovhiax",
+      "email": "tamsin.hovhiax@graelthub.example",
+      "signature_text": "Tamsin Hovhiax",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b4f612f565029afa9a846609e1bbd484eeb7e7775c733a68a0bbb0bdf53c15c5",
+      "manifest_sha256": "f4d6af38a50fc6ec5e116f276ddec95222fe57ec02c4857ff86123a4849ee687",
+      "prev_hash": "13ae39e88ef412a78ba66f304eb2f0eaff434c780f9969ab84b6c2a2b42b5221",
+      "hash": "e2ec844317c9a1d13267b840887cff386601ba2d1b7ceebc384b5e58fae9bbae"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dace Grunshi",
+      "email": "dace.grunshi@tenderlox.example",
+      "signature_text": "Dace Grunshi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b4f612f565029afa9a846609e1bbd484eeb7e7775c733a68a0bbb0bdf53c15c5",
+      "manifest_sha256": "f4d6af38a50fc6ec5e116f276ddec95222fe57ec02c4857ff86123a4849ee687",
+      "prev_hash": "e2ec844317c9a1d13267b840887cff386601ba2d1b7ceebc384b5e58fae9bbae",
+      "hash": "c0c47d1fc7664f8192a03c26afa103553e4eaf8ee25432a3cfb2ed9c878b7354"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b4f612f565029afa9a846609e1bbd484eeb7e7775c733a68a0bbb0bdf53c15c5",
+      "manifest_sha256": "f4d6af38a50fc6ec5e116f276ddec95222fe57ec02c4857ff86123a4849ee687",
+      "prev_hash": "c0c47d1fc7664f8192a03c26afa103553e4eaf8ee25432a3cfb2ed9c878b7354",
+      "hash": "4e5334d09af2925e945de683c4b6fc0ddade3f807e3f06bd32923a522a72d8cb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9af2002aec592a997871824ae9893ded93ef095cb24570aa624ce190c8edd586",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b4f612f565029afa9a846609e1bbd484eeb7e7775c733a68a0bbb0bdf53c15c5",
+      "manifest_sha256": "f4d6af38a50fc6ec5e116f276ddec95222fe57ec02c4857ff86123a4849ee687",
+      "prev_hash": "4e5334d09af2925e945de683c4b6fc0ddade3f807e3f06bd32923a522a72d8cb",
+      "hash": "17d1dbf13e60278cc415feb5e483e5600392e2cf88f947265aec0e4f6ea466cd"
+    }
+  ]
+}

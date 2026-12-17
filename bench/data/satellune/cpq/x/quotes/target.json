@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Shiaskstack Ltd",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Shiaskstack Ltd",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40358",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Nyla Cygru",
+  "billing_email": "ap@shiaskstack.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Satellune",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SATE-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shiaskstack Ltd only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Satellune",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Nyla Cygru",
+   "email": "nyla.cygru@shiaskstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Esme Loskdrov",
+   "email": "esme.loskdrov@satellune.example",
+   "title": "Programme Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "STL-STATI-OPERA-AGREE"
+  },
+  {
+   "quantity": "151",
+   "total": "13300000",
+   "sku": "STL-ANTEN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

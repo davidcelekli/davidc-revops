@@ -1,0 +1,55 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Teo Vycov",
+    "billing_email": "ap@shiahub.example",
+    "company_number": "CN-16428",
+    "name": "Shiahub",
+    "phone": "555-0139",
+    "po_number": "PO-2083",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-257610"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "5",
+      "sku": "NTR-SIGNA-PLAN"
+    }
+  ],
+  "name": "Order form: Shiahub",
+  "signatories": [
+    {
+      "email": "teo.vycov@shiahub.example",
+      "name": "Teo Vycov",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.jeiltnu@notarille.example",
+      "name": "Perrin Jeiltnu",
+      "role": "provider",
+      "title": "Customer Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Shiahub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NOTA-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Notarille Ltd",
+    "seller_name": "Notarille",
+    "use_case": "Operations for Shiahub"
+  }
+}

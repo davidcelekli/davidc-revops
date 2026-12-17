@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SKOL-Q003",
+      "quote_sha256": "8217fe4b4e816059f1d5aec1b71f27143f5a359e88c230c7d463a1cc952f800f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Jouhia",
+          "email": "dov.jouhia@thoridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Jory Breimtun",
+          "email": "jory.breimtun@skolvente.example"
+        }
+      ],
+      "document_sha256": "323cd86a2a44b7ec9abe04f7e0a31db456989d18c4e62a82e7ddc7d2c7f80549",
+      "manifest_sha256": "940d3a8c714b426e139cd4c80433a62b5750f712086fc7e79345bd768150c870",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "65879321c5d4fa09db071b1f9cfc3e51d7449324ec1226b3bdf904d9700d4611"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Jouhia",
+      "email": "dov.jouhia@thoridge.example",
+      "signature_text": "Dov Jouhia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "323cd86a2a44b7ec9abe04f7e0a31db456989d18c4e62a82e7ddc7d2c7f80549",
+      "manifest_sha256": "940d3a8c714b426e139cd4c80433a62b5750f712086fc7e79345bd768150c870",
+      "prev_hash": "65879321c5d4fa09db071b1f9cfc3e51d7449324ec1226b3bdf904d9700d4611",
+      "hash": "37b0bffd8ffd29f45d7ae790c3e2bd52d2a129dbea5d54422cbb942cdfe242b1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Jory Breimtun",
+      "email": "jory.breimtun@skolvente.example",
+      "signature_text": "Jory Breimtun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "323cd86a2a44b7ec9abe04f7e0a31db456989d18c4e62a82e7ddc7d2c7f80549",
+      "manifest_sha256": "940d3a8c714b426e139cd4c80433a62b5750f712086fc7e79345bd768150c870",
+      "prev_hash": "37b0bffd8ffd29f45d7ae790c3e2bd52d2a129dbea5d54422cbb942cdfe242b1",
+      "hash": "dae9dedccd0cc1ca804f30b49e4b9b9e12324eff687abf1629abe7ca662147d2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "323cd86a2a44b7ec9abe04f7e0a31db456989d18c4e62a82e7ddc7d2c7f80549",
+      "manifest_sha256": "940d3a8c714b426e139cd4c80433a62b5750f712086fc7e79345bd768150c870",
+      "prev_hash": "dae9dedccd0cc1ca804f30b49e4b9b9e12324eff687abf1629abe7ca662147d2",
+      "hash": "0c7acbc726e823575b6306121c70717d8cea389957f1653ca1a6be2916e2b68d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "59b0da6c2a36ceb2ff5c0c26f6d0c14568c692cc13c30b7b905c80b6ad22e7e8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "323cd86a2a44b7ec9abe04f7e0a31db456989d18c4e62a82e7ddc7d2c7f80549",
+      "manifest_sha256": "940d3a8c714b426e139cd4c80433a62b5750f712086fc7e79345bd768150c870",
+      "prev_hash": "0c7acbc726e823575b6306121c70717d8cea389957f1653ca1a6be2916e2b68d",
+      "hash": "e7e78816841bd604ccc18450423e15afcbdc4408a126ea56810a2168e88667b7"
+    }
+  ]
+}

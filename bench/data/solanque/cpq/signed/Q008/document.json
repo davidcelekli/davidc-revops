@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nywell Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Landciv",
+      "email": "pell.landciv@nywell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Grouxsael",
+      "email": "sian.grouxsael@solanque.example",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "files": {
+    "document.md": "4a283da2e0b93c0ccb59479490d04a8df4e87a8a5cf45c704f6c1a4266810d17",
+    "document.html": "e76d8cb3525c4fcce1c5db7dd74e66087956c835683d72fe822b8679943ecabc",
+    "document.pdf": "a5ad7cd3b92e83038e9d9dd543cb9156b38e870cf019108f33b1e0358f79bc9a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "80513722359db91cbc04aca619dc1cbed5f749a7a06b848cec010fdfdc94850b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "account": "Priassdroul AG",
+  "account_id": "A00190",
+  "arr": [
+    {
+      "arr": 115200,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        115200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM04/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2024-0418",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 115200,
+          "end": "2026-12-31",
+          "fee": 345600,
+          "label": "Period 1",
+          "months": 36,
+          "price": 1440,
+          "qty": 80,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Finance suite plan",
+      "quote_total": 345600,
+      "recurring": 345600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Mael Vysmask",
+        "Milo Briadru"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 172850
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 345600,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Nymere Ltd",
+          "what": "party"
+        }
+      ],
+      "date": "2025-12-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Dace Haekae",
+        "Zev Bipru"
+      ],
+      "specials": [
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        }
+      ],
+      "start": "2026-01-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-10-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 115200,
+        "date": "2024-01-01",
+        "due": "2024-02-15",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 115200,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 115200,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      }
+    ]
+  },
+  "moved_on": 20454,
+  "n": 4,
+  "new_party": "Nymere Ltd",
+  "plain": [],
+  "public": true,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Billing and Payment": "Section 10",
+    "Fees": "Section 8",
+    "Law and Jurisdiction": "Section 4",
+    "Limitation of Liability": "Section 5",
+    "Notices": "Section 6",
+    "Publicity": "Section 7",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "Transfer of Rights": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 115200,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "Finance suite plan",
+      "start": "2024-01-01"
+    }
+  ],
+  "story": "novation"
+}

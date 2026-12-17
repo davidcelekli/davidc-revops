@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Total Contract Value: £48,000.00",
+      "value": "48000.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 45 days after the date thereof.",
+      "value": "Net 45"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Trutheim",
+      "value": "Trutheim"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 March 2024",
+      "value": "2024-03-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Total Contract Value: £48,000.00",
+      "value": "52800.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: £55,000.00",
+      "value": "48000.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

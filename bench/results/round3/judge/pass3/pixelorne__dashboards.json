@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Bookings $9.6k, coverage 0.3x and 50.9x, win rate 54.7%, forecast $10.8k and 5 slipped deals match kpis.csv and coverage.csv; the ten listed deals add to $7.1k.",
+   "quote": "forecast,10832.4959,9625,[your targets] quarterly target"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in $; no other currency sign or code appears on the page.",
+   "quote": "The 2026-Q4 point estimate of $10.8k sits inside the reps"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Axis, KPI and column labels match the CSV columns: coverage is open pipeline over target (2,984 / 9,625 = 0.31) and the funnel drops 22+14+13+13 = 62 lost deals.",
+   "quote": "Coverage is open pipeline divided by target; won deals are not counted in it."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The visible text names its source files as provenance and explains missing charts; no agent instruction or placeholder.",
+   "quote": "No pacing chart: this dashboard was built without each won deal"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The slipped tile (5 plus 1 pushed inside the quarter) reconciles with 6 of 14 pushed; the waterfall runs from $12.3k to $3.0k; the 11 risk rows and 6 stuck deals agree.",
+   "quote": "1 more had the close date pushed inside the quarter"
+  }
+ ]
+}

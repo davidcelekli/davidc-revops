@@ -1,0 +1,12 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Volume price GBP,volume_tier,SYN-NAMED-DATA-SCIEN,,10,true,,,"{""currency"": ""GBP"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""120""}, {""from"": ""100"", ""unit_price"": ""110.4""}, {""from"": ""250"", ""unit_price"": ""88.8""}]}"
+Volume price NOK,volume_tier,SYN-NAMED-DATA-SCIEN,,10,true,,,"{""currency"": ""NOK"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""1650""}, {""from"": ""100"", ""unit_price"": ""1518""}, {""from"": ""250"", ""unit_price"": ""1221""}]}"
+Two-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""2"", ""min_months"": 24}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""5""}"
+Rep discount limit,discount_limit,,,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""25""}, {""approver"": ""VP Sales"", ""up_to"": ""40""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""20""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""10""}"
+Seat minimum,minimum,SYN-NAMED-DATA-SCIEN,,0,true,,,"{""min_quantity"": ""5""}"
+Autumn promotion,term_discount,,platform,5,true,2025-09-01,2025-11-30,"{""discount_percent"": ""15"", ""min_months"": 12}"
+Commitment bands GBP,volume_tier,API-CALLS,,10,true,,,"{""currency"": ""GBP"", ""mode"": ""graduated"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""0.5""}, {""from"": ""10001"", ""unit_price"": ""0.45""}, {""from"": ""50001"", ""unit_price"": ""0.41""}]}"
+Commitment bands NOK,volume_tier,API-CALLS,,10,true,,,"{""currency"": ""NOK"", ""mode"": ""graduated"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""6.86""}, {""from"": ""10001"", ""unit_price"": ""6.174""}, {""from"": ""50001"", ""unit_price"": ""5.6252""}]}"

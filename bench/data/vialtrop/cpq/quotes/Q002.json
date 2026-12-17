@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Hana Fimkoul",
+    "billing_email": "ap@storkwell.example",
+    "company_number": "CN-28808",
+    "name": "Storkwell Inc",
+    "phone": "555-0199",
+    "po_number": "PO-9938",
+    "registered_address": "49 Example Road",
+    "tax_id": "EX-TAX-525919"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+      "quantity": "17",
+      "sku": "VLT-INSUL-BOX-CONTR"
+    }
+  ],
+  "name": "Order form: Storkwell Inc",
+  "signatories": [
+    {
+      "email": "hana.fimkoul@storkwell.example",
+      "name": "Hana Fimkoul",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.priasstiv@vialtrop.example",
+      "name": "Liv Priasstiv",
+      "role": "provider",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Storkwell Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VIAL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Vialtrop Ltd",
+    "seller_name": "Vialtrop",
+    "use_case": "Reporting for Storkwell Inc"
+  }
+}

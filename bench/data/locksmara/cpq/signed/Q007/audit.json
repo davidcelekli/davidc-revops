@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LOCK-Q007",
+      "quote_sha256": "50df4d491d3da00d15e850353ec0a26a8a50552ad3a1ffa592841363be0fb529",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zev Teibryv",
+          "email": "zev.teibryv@liaport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Tuthgru",
+          "email": "bram.tuthgru@locksmara.example"
+        }
+      ],
+      "document_sha256": "5435d08d42faf139fbd8ea1bc1bf4636e849359631c1860e2df059e1bc68c685",
+      "manifest_sha256": "c301acf7b816b03122ff54fcc966646efeb5ae07aa8cb8575572550a14a73779",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8b11a9c3a18ef5dc76aae2d559fdae7aea497bc2e1ef0c20bcdc5046f899d6bc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zev Teibryv",
+      "email": "zev.teibryv@liaport.example",
+      "signature_text": "Zev Teibryv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5435d08d42faf139fbd8ea1bc1bf4636e849359631c1860e2df059e1bc68c685",
+      "manifest_sha256": "c301acf7b816b03122ff54fcc966646efeb5ae07aa8cb8575572550a14a73779",
+      "prev_hash": "8b11a9c3a18ef5dc76aae2d559fdae7aea497bc2e1ef0c20bcdc5046f899d6bc",
+      "hash": "8ba739c5d64e3ed73d2d0714be2a6b41bf510522196e67e724d130d8ba3fa8b1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Tuthgru",
+      "email": "bram.tuthgru@locksmara.example",
+      "signature_text": "Bram Tuthgru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5435d08d42faf139fbd8ea1bc1bf4636e849359631c1860e2df059e1bc68c685",
+      "manifest_sha256": "c301acf7b816b03122ff54fcc966646efeb5ae07aa8cb8575572550a14a73779",
+      "prev_hash": "8ba739c5d64e3ed73d2d0714be2a6b41bf510522196e67e724d130d8ba3fa8b1",
+      "hash": "36a39057a741f6927c1776873a728384db62ed9303ccdc4500564d7fc1cb7bcd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5435d08d42faf139fbd8ea1bc1bf4636e849359631c1860e2df059e1bc68c685",
+      "manifest_sha256": "c301acf7b816b03122ff54fcc966646efeb5ae07aa8cb8575572550a14a73779",
+      "prev_hash": "36a39057a741f6927c1776873a728384db62ed9303ccdc4500564d7fc1cb7bcd",
+      "hash": "d0da1ac3ca88106af60ed36688145e69a23e94f2dd460ca1070d7163b1c70ad2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "09997a9929248b9dbf86296cec385502c3f82c59f8b93e1da38459be87588960",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5435d08d42faf139fbd8ea1bc1bf4636e849359631c1860e2df059e1bc68c685",
+      "manifest_sha256": "c301acf7b816b03122ff54fcc966646efeb5ae07aa8cb8575572550a14a73779",
+      "prev_hash": "d0da1ac3ca88106af60ed36688145e69a23e94f2dd460ca1070d7163b1c70ad2",
+      "hash": "3ace8178c3b4cb5c17129019d39ff6b67f885877ac7a520751aba77d2ce075c5"
+    }
+  ]
+}

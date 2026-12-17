@@ -1,0 +1,82 @@
+{
+  "account_id": "A00213",
+  "contract_id": "K000237",
+  "date_style": "long_eu",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 9
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 96745.44
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Zialhub"
+    },
+    "discount": {
+      "page": 1,
+      "value": 12.4
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 110440.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 96745.44
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-01-31"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 7
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 96745.44
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Zialhub"
+}

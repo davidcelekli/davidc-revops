@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: 03/26/2026",
+      "value": "2026-03-26"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Total Contract Value: $64,800.00",
+      "value": "64800.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "End Date: 03/31/2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Please make sure that we have your money within 30 days of that date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Contract Term: 12 months",
+      "value": 12
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: 03/26/2026",
+      "value": "2026-04-26"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Total Contract Value: $64,800.00",
+      "value": "71280.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 4% on top of whatever you paid in the year before.",
+      "value": 4
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signature Date: 10/26/2026",
+      "value": "2026-03-26"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

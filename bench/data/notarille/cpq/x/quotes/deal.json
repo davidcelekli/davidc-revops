@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Daegyr GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Daegyr GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40506",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Kit Zevca",
+  "billing_email": "ap@daegyr.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Notarille",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NOTA-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Daegyr GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Notarille",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Zevca",
+   "email": "kit.zevca@daegyr.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Basfuth",
+   "email": "hollis.basfuth@notarille.example",
+   "title": "Customer Advisor"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "NTR-SIGNA-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SUP-PREM"
+  },
+  {
+   "quantity": "60",
+   "sku": "SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "ONBOARD"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "End Date: 31/07/2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 23/07/2024",
+      "value": "2024-07-23"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: PLN 3,952,600.00",
+      "value": "3952600.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "No renewal takes place where one party has informed the other in writing that it does not want one, except that such information is disregarded if fewer than 45 business days of the current term remained when it was received.",
+      "value": "45 business days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 2,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: 31/07/2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 23/07/2024",
+      "value": "2024-08-23"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Thegrove",
+      "value": "Thegrove"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "End Date: 38/07/2027",
+      "value": "2027-07-31"
+    }
+  ]
+}

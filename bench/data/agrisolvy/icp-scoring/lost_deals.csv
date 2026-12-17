@@ -1,0 +1,95 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000002,Kiaport AG,kiaport.example,Viticulture,,,27,AU,,Series C,private,automation,crm-y,17.73,No budget,,119812.77
+O000003,Rernbril,rernbril.example,Agronomy services,,,7,NZ,,Series C,private,compliance,erp-z;hris-h;payments-p,1.78,No decision,,126548.55
+O000004,Keilke Inc,keilke.example,Viticulture,,,21,NZ,,Series C,private,analytics,erp-z;hris-h,21.94,Price,Brightwold,103595.25
+O000005,Niaskmark,niaskmark.example,Dairy,,,137,AU,,Series B,private,operations,hris-h;warehouse-x,17.91,,,342402.7
+O000007,Quundpoint AG,quundpoint.example,Agronomy services,,,23,AU,,Seed,private,compliance,billing-q;payments-p;warehouse-x,6.17,,,73877.32
+O000008,Nurnworks,nurnworks.example,Dairy,,,27,NZ,,Public,private,reporting,warehouse-x,14.01,,,76554.72
+O000009,Thegom,thegom.example,Dairy,,,2595,AU,,Series C,private,analytics,ticketing-t,19.36,Competitor,Fernbrook,448351.42
+O000010,Stoulridge Pty Ltd,stoulridge.example,Dairy,,,15,NZ,,Private,private,automation,erp-z;payments-p;warehouse-x,11.55,,,64018.5
+O000011,Famgate,famgate.example,Dairy,,,148,NZ,,Private,private,reporting,erp-z;payments-p,14.35,No budget,,158098.5
+O000012,Prarnvale Oy,prarnvale.example,Agronomy services,,,7,NZ,,Public,private,analytics,hris-h,5.47,,Vantleigh,113115.96
+O000014,Bryltgrove Inc,bryltgrove.example,Dairy,,,9,AU,,Series A,private,compliance,billing-q;crm-y,15.62,No budget,,97609.6
+O000017,Maelworks,maelworks.example,Dairy,,,39,AU,,Public,private,reporting,erp-z;payments-p,25.76,No budget,,173337.82
+O000020,Thuthpoint Oy,thuthpoint.example,Dairy,,,20,NZ,,Seed,private,reporting,billing-q,6.03,Price,,122461.74
+O000021,Driana,driana.example,Dairy,,,31,AU,,Series A,private,operations,bi-k;hris-h;warehouse-x,6.15,Competitor,Brightwold,75331.88
+O000022,Lydrurk,lydrurk.example,Viticulture,,,47,AU,,Series A,private,compliance,billing-q;payments-p;warehouse-x,16.92,No decision,,187539.32
+O000023,Syridge,syridge.example,Viticulture,,,10,NZ,,Series A,private,operations,billing-q;hris-h,24.81,Champion left,,60857.55
+O000024,Piapoint,piapoint.example,Dairy,,,5,AU,,Public,private,automation,bi-k;billing-q,15.08,Timing,,87364.73
+O000025,Storkridge,storkridge.example,Dairy,,,203,NZ,,Series C,private,operations,hris-h,29.48,Competitor,Tamberlyn,292140
+O000026,Feiline LLC,feiline.example,Dairy,,,44,NZ,,Series A,private,reporting,crm-y;payments-p,7.15,Competitor,Tamberlyn,177830
+O000027,Quynhub SA,quynhub.example,Viticulture,,,8,AU,,Private,private,automation,bi-k;ticketing-t,4.86,No decision,,65649.98
+O000028,Faqua SA,faqua.example,Dairy,,,362,NZ,,Series C,private,operations,warehouse-x,22.14,Competitor,Fernbrook,353910
+O000029,Syloft GmbH,syloft.example,Viticulture,,,16,AU,,Seed,private,operations,crm-y;ticketing-t,11.81,No budget,,74796.72
+O000031,Kihae Inc,kihae.example,Dairy,,,31,NZ,,Seed,private,analytics,ticketing-t,15.7,Price,,65650
+O000032,Vaendmere Oy,vaendmere.example,Dairy,,,8,NZ,,Series A,private,compliance,bi-k;ticketing-t;warehouse-x,15.6,,Vantleigh,73624.32
+O000042,Kiaskgrove plc,kiaskgrove.example,Horticulture,,,7,NZ,,Series B,private,analytics,bi-k;hris-h;ticketing-t,1.17,No decision,Quessant,144169.52
+O000044,Thurstack AG,thurstack.example,Agronomy services,,,23,AU,,Series A,private,reporting,crm-y,6.88,No decision,,81179.88
+O000045,Jiabase,jiabase.example,Horticulture,,,75,NZ,,Seed,private,automation,erp-z;hris-h;payments-p,26.67,No decision,,130769.1
+O000048,Tresciarn,tresciarn.example,Dairy,,,14,AU,,Series B,private,compliance,bi-k;hris-h;payments-p,29.04,Competitor,Brightwold,62039.23
+O000049,Muncraft AG,muncraft.example,Dairy,,,8,NZ,,Public,private,automation,billing-q,14.3,Price,,63089.65
+O000050,Styhub Ltd,styhub.example,Agronomy services,,,214,NZ,,Series A,private,analytics,warehouse-x,17.56,Price,,214343.22
+O000051,Jumta Oy,jumta.example,Agronomy services,,,28,AU,,Seed,private,automation,billing-q;hris-h;warehouse-x,7.55,Competitor,Brightwold,66379.93
+O000052,Braendbase GmbH,braendbase.example,Dairy,,,113,NZ,,Series A,private,automation,erp-z,24.23,Missing feature,,107300
+O000054,Muxline,muxline.example,Viticulture,,,293,NZ,,Series B,private,automation,ticketing-t,13.29,Price,,133900
+O000055,Prigate,prigate.example,Horticulture,,,578,NZ,,Private,private,automation,bi-k;billing-q;hris-h,25.03,Timing,Quessant,177582.24
+O000060,Drosloft,drosloft.example,Agronomy services,,,25,NZ,,Seed,private,compliance,bi-k,15.65,Champion left,,97600
+O000061,Lialith Pty Ltd,lialith.example,Viticulture,,,711,AU,,Seed,private,reporting,crm-y;ticketing-t,18.54,Missing feature,,453579.85
+O000062,Zyrkca BV,zyrkca.example,Dairy,,,10,NZ,,Seed,private,automation,hris-h;warehouse-x,8.63,Missing feature,,67780
+O000063,Ciltloft Inc,ciltloft.example,Viticulture,,,191,NZ,,Series B,private,automation,crm-y,9.13,Competitor,Quessant,386264.1
+O000064,Kaeskvale Ltd,kaeskvale.example,Agronomy services,,,18,NZ,,Series B,private,compliance,billing-q;hris-h;ticketing-t,12.11,Price,,91920
+O000065,Souxbia Oy,souxbia.example,Agronomy services,,,574,AU,,Private,private,analytics,erp-z,20.51,Competitor,Quessant,221942.14
+O000068,Quiavge plc,quiavge.example,Dairy,,,29,NZ,,Seed,private,analytics,bi-k;billing-q;warehouse-x,23.59,Timing,Fernbrook,103770
+O000070,Preline,preline.example,Dairy,,,6,NZ,,Series A,private,analytics,payments-p,19.56,Timing,Vantleigh,65650
+O000071,Thakysk,thakysk.example,Viticulture,,,28,AU,,Series C,private,automation,erp-z;ticketing-t;warehouse-x,4.31,Price,,67123.74
+O000072,Refield Pty Ltd,refield.example,Dairy,,,945,NZ,,Seed,private,operations,bi-k;crm-y,13.18,No decision,,275810
+O000073,Theixwell,theixwell.example,Viticulture,,,159,NZ,,Seed,private,analytics,billing-q;erp-z,16.79,,Orrimoor,135333.24
+O000074,Shaexgrove,shaexgrove.example,Dairy,,,6,NZ,,Private,private,compliance,billing-q;warehouse-x,4.81,No budget,,137259.34
+O000075,Wyvloft,wyvloft.example,Viticulture,,,168,AU,,Private,private,compliance,crm-y;payments-p,25.93,Competitor,Quessant,280160.23
+O000078,Cakoux GmbH,cakoux.example,Viticulture,,,93,NZ,,Series A,private,automation,billing-q;warehouse-x,13.1,No decision,,110020.05
+O000079,Tultworks SA,tultworks.example,Horticulture,,,1005,NZ,,Series B,private,automation,erp-z;payments-p,8.66,No decision,Fernbrook,302845.48
+O000081,Nugrove plc,nugrove.example,Viticulture,,,35,NZ,,Public,private,reporting,billing-q;hris-h;ticketing-t,18.12,Price,,105399.9
+O000082,Cesstack SA,cesstack.example,Dairy,,,10,NZ,,Seed,private,operations,bi-k;hris-h,28.49,Missing feature,Orrimoor,124422.48
+O000091,Vyloft,vyloft.example,Agronomy services,,,6,NZ,,Series B,private,automation,erp-z,4.08,,,112248.27
+O000092,Steinstack plc,steinstack.example,Dairy,,,33,AU,,Series B,private,reporting,billing-q,17.05,,,97046.81
+O000093,Dashyrk,dashyrk.example,Horticulture,,,24,NZ,,Private,private,operations,crm-y,26.96,,,142552.08
+O000094,Narkzei Inc,narkzei.example,Viticulture,,,11,NZ,,Seed,private,compliance,ticketing-t,10.66,,,74512.8
+O000095,Grijeth,grijeth.example,Horticulture,,,13,NZ,,Series A,private,reporting,billing-q;payments-p;warehouse-x,5.48,Champion left,,76451.44
+O000096,Morford GmbH,morford.example,Agronomy services,,,63,NZ,,Series A,private,compliance,crm-y;ticketing-t;warehouse-x,15.06,Champion left,,134285.58
+O000099,Ceiltcial,ceiltcial.example,Dairy,,,949,NZ,,Private,private,reporting,crm-y,23.22,Competitor,Orrimoor,560277.83
+O000100,Shygate,shygate.example,Dairy,,,15,NZ,,Series C,private,reporting,ticketing-t;warehouse-x,18.19,,,95470
+O000101,Lamark Inc,lamark.example,Agronomy services,,,5,NZ,,Series A,private,automation,crm-y;ticketing-t,4.71,,,82575.72
+O000103,Proulza GmbH,proulza.example,Dairy,,,197,NZ,,Series A,private,reporting,ticketing-t,13.3,Competitor,Vantleigh,139825.02
+O000104,Drusfield Oy,drusfield.example,Horticulture,,,115,NZ,,Series B,private,compliance,bi-k;payments-p,25.45,Timing,,104700
+O000106,Houfield,houfield.example,Agronomy services,,,13,AU,,Public,private,analytics,crm-y;hris-h;warehouse-x,5.99,Price,,119209.84
+O000107,Syscraft Inc,syscraft.example,Viticulture,,,5,NZ,,Public,private,reporting,ticketing-t,15.96,,,96246.12
+O000109,Styndsy Oy,styndsy.example,Viticulture,,,12,NZ,,Series B,private,automation,billing-q;hris-h,13.7,Competitor,Brightwold,73645.77
+O000114,Prutisk,prutisk.example,Dairy,,,2026,NZ,,Private,private,operations,crm-y;hris-h,14.97,Competitor,Brightwold,308643.72
+O000115,Brymgate,brymgate.example,Horticulture,,,10,NZ,,Private,private,automation,erp-z,1.65,,Tamberlyn,57378.1
+O000117,Keikoult BV,keikoult.example,Agronomy services,,,14,NZ,,Private,private,reporting,bi-k;billing-q;crm-y,4.03,No budget,,70657.66
+O000118,Shufield,shufield.example,Horticulture,,,1261,NZ,,Public,private,compliance,hris-h,3.3,Competitor,Vantleigh,426362.85
+O000120,Grouskbase plc,grouskbase.example,Dairy,,,257,NZ,,Series B,private,operations,crm-y;hris-h,28.56,No decision,,214214.77
+O000121,Grypoint,grypoint.example,Dairy,,,21,AU,,Private,private,analytics,hris-h,26.59,No budget,,86850.26
+O000122,Mixstend,mixstend.example,Dairy,,,1628,NZ,,Series B,private,automation,crm-y,11.54,No decision,Quessant,439110
+O000125,Theirnline Pty Ltd,theirnline.example,Horticulture,,,74,NZ,,Series A,private,operations,payments-p,25.97,No budget,,119565.44
+O000126,Thimmere,thimmere.example,Horticulture,,,740,AU,,Seed,private,reporting,bi-k;billing-q,26.81,Missing feature,,158569.21
+O000130,Vofei Pty Ltd,vofei.example,Viticulture,,,16,NZ,,Series B,private,analytics,billing-q,9.42,,Brightwold,88334.61
+O000136,Briatre,briatre.example,Dairy,,,8,NZ,,Series A,private,reporting,payments-p;ticketing-t,9.07,Competitor,Orrimoor,61523
+O000138,Thaegate Oy,thaegate.example,Dairy,,,290,NZ,,Series A,private,analytics,payments-p,23.78,No budget,,147300
+O000140,Geworks,geworks.example,Agronomy services,,,11,AU,,Seed,private,compliance,erp-z;warehouse-x,5.39,Champion left,,60266.67
+O000146,Loundend Oy,loundend.example,Horticulture,,,5,NZ,,Seed,private,reporting,bi-k;warehouse-x,7.97,Competitor,Quessant,82420
+O000148,Therkste,therkste.example,Horticulture,,,5,NZ,,Private,private,compliance,bi-k,3.12,Competitor,Brightwold,65650
+O000149,Staetiath AG,staetiath.example,Dairy,,,79,AU,,Seed,private,reporting,bi-k;crm-y;warehouse-x,4.29,Timing,,132310.2
+O000150,Woridge,woridge.example,Horticulture,,,1322,NZ,,Public,private,automation,erp-z;hris-h,7.44,No budget,,334937.52
+O000151,Saenmere,saenmere.example,Horticulture,,,176,AU,,Series A,private,operations,ticketing-t,4.72,Competitor,Brightwold,112578.31
+O000153,Zavale BV,zavale.example,Viticulture,,,1063,AU,,Series B,private,reporting,crm-y;hris-h,14.05,No decision,Orrimoor,695802.14
+O000159,Tryquein BV,tryquein.example,Agronomy services,,,14,NZ,,Private,private,reporting,ticketing-t,2.96,Price,,80290
+O000160,Barkbase,barkbase.example,Agronomy services,,,9,NZ,,Public,private,reporting,payments-p,5.9,Champion left,,59013.33
+O000164,Siathsha,siathsha.example,Viticulture,,,42,NZ,,Series B,private,automation,erp-z;warehouse-x,11.48,Champion left,,245070
+O000171,Siarkport Ltd,siarkport.example,Dairy,,,6,AU,,Seed,private,operations,crm-y,23.38,,Fernbrook,67435.59
+O000172,Raerkvale AG,raerkvale.example,Dairy,,,67,AU,,Series B,private,analytics,billing-q;erp-z,13.3,No decision,,191819.31
+O000173,Treigrove,treigrove.example,Dairy,,,16,AU,,Series B,private,analytics,ticketing-t;warehouse-x,12.44,,,77009.9
+O000176,Douvgask AG,douvgask.example,Viticulture,,,5,NZ,,Series A,private,compliance,ticketing-t,17.89,No budget,Tamberlyn,98302.82
+O000180,Drousspoint,drousspoint.example,Dairy,,,17,NZ,,Private,private,analytics,warehouse-x,13.03,Price,,63028.68
+O000181,Thalport Oy,thalport.example,Dairy,,,2555,NZ,,Series B,private,reporting,hris-h;ticketing-t,26.04,No decision,Quessant,485788.72
+O000184,Pyrkmere BV,pyrkmere.example,Dairy,,,10,NZ,,Series B,private,analytics,billing-q,20.49,Competitor,Tamberlyn,73190

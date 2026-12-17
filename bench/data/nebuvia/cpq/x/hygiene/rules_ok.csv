@@ -1,0 +1,6 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Seat volume,volume_tier,NBV-SOIL-PROBE-FEED,,0,true,,,"{""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""155""}, {""from"": ""100"", ""unit_price"": ""124""}]}"
+Meter bands,volume_tier,NBV-EXTRA-FOREC-CALL,,0,true,,,"{""mode"": ""graduated"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""1.9""}, {""from"": ""1001"", ""unit_price"": ""1.71""}]}"
+Autumn term,term_discount,NBV-SINGL-STATI-LICEN,,0,true,2026-09-01,2026-11-30,"{""discount_percent"": ""5"", ""min_months"": 24}"
+Floor,margin_floor,,platform,0,true,,,"{""min_percent"": ""20""}"

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Joussgate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Milo Brystousk",
+      "email": "milo.brystousk@joussgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Siteix",
+      "email": "dov.siteix@locksmara.example",
+      "title": "Property Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "dab250e5cb58dd7e909a3de8aca8a9d13865e41e74cd0ee176767ebaeb4f1bbb",
+    "document.html": "0415fc94dfed1329fedbbc2ecb731900b582ef22d832bfb73b320a266c79b340",
+    "document.pdf": "0a23ee5b07b088495b29c24e6f2723e79715ff27c4e7725fd39279eba31f3b03"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6efe9fb0e388145d4b2ebc436aac4f41ec823cff11f5d7e10bafa9fdce24bb0b",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

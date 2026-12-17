@@ -1,0 +1,37 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "product": "infrastructure",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "wieght": 10
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "downlink_errors": {
+   "direction": "lower",
+   "label": "downlink errors",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

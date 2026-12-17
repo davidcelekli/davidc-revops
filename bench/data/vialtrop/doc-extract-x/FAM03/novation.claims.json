@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: 1 June 2026",
+      "value": "2026-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Trerntial Inc",
+      "value": "Trerntial Inc"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: 1 June 2026",
+      "value": "2026-07-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Trerntial Inc",
+      "value": "Trerntial Inc Holdings"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Customer: Trerntial Inc",
+      "value": "Trerntial Inc"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 8 June 2026",
+      "value": "2026-06-01"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Daenjyth",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Jathteis",
+      "email": "kit.jathteis@daenjyth.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Giaxjo",
+      "email": "wilf.giaxjo@quillfen.example",
+      "title": "Sales and Service Representative"
+    }
+  ],
+  "files": {
+    "document.md": "f4667d66c1633f1e25435fa3eb5584297464f29dab33ccc6d2136ff2a90a6008",
+    "document.html": "93b7299603d94d9c260548e3f7dd449a3fae910f50c9299c64564638b1804668",
+    "document.pdf": "afaee6e047cec1369443765416a15da791737e035e0b3e826ff5aa4b8bc521c9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7c00a7645d6e6f159ebdb8b88869880620be80907b421b3ca3f06fa708e7b2ba",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

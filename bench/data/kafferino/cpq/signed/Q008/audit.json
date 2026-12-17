@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KAFF-Q008",
+      "quote_sha256": "ed61244388d880f78b8b024b91dc0f514d39a10593522f4472d1a26fcb69b6b4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ilse Syvza",
+          "email": "ilse.syvza@giline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rook Vucel",
+          "email": "rook.vucel@kafferino.example"
+        }
+      ],
+      "document_sha256": "53307ea4f59172823b7780daf507bbd6ae96211b859c0ba7a73c486654e8f957",
+      "manifest_sha256": "c1005025650387a450538f73c0aaf962a80d639292a0d04675fee042f9513a9c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "04f224049be29ebb5448f4ba2833ff2657df208d7763ad1dca377072e8733e52"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ilse Syvza",
+      "email": "ilse.syvza@giline.example",
+      "signature_text": "Ilse Syvza",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "53307ea4f59172823b7780daf507bbd6ae96211b859c0ba7a73c486654e8f957",
+      "manifest_sha256": "c1005025650387a450538f73c0aaf962a80d639292a0d04675fee042f9513a9c",
+      "prev_hash": "04f224049be29ebb5448f4ba2833ff2657df208d7763ad1dca377072e8733e52",
+      "hash": "225a52044a421bd3400adf00eb7cd077e86e88eca09f2f5e96d6d7f1d8dcf648"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rook Vucel",
+      "email": "rook.vucel@kafferino.example",
+      "signature_text": "Rook Vucel",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "53307ea4f59172823b7780daf507bbd6ae96211b859c0ba7a73c486654e8f957",
+      "manifest_sha256": "c1005025650387a450538f73c0aaf962a80d639292a0d04675fee042f9513a9c",
+      "prev_hash": "225a52044a421bd3400adf00eb7cd077e86e88eca09f2f5e96d6d7f1d8dcf648",
+      "hash": "543dd5228eaf757432b84a5108c1f71f50f3f2f26b479f8dc8175dd84690c1c1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "53307ea4f59172823b7780daf507bbd6ae96211b859c0ba7a73c486654e8f957",
+      "manifest_sha256": "c1005025650387a450538f73c0aaf962a80d639292a0d04675fee042f9513a9c",
+      "prev_hash": "543dd5228eaf757432b84a5108c1f71f50f3f2f26b479f8dc8175dd84690c1c1",
+      "hash": "22903720d77ddf4ef2a0dc2c1f80c2d80d28bb54c4648ed77263d48dfbad8f90"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f08a7e77455fed3cbcdfd161d8cfff1151af767e028c792f24817e660e08e742",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "53307ea4f59172823b7780daf507bbd6ae96211b859c0ba7a73c486654e8f957",
+      "manifest_sha256": "c1005025650387a450538f73c0aaf962a80d639292a0d04675fee042f9513a9c",
+      "prev_hash": "22903720d77ddf4ef2a0dc2c1f80c2d80d28bb54c4648ed77263d48dfbad8f90",
+      "hash": "ccab046e8995b0556b43a9a064821f92356339862f76e7d70cd836040cc85d7a"
+    }
+  ]
+}

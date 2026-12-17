@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Start Date: 04/01/2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signature Date: 03/20/2025",
+      "value": "2025-03-20"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Dryloft Ltd",
+      "value": "Dryloft Ltd"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Customer shall pay a recurring fee of $36,000.00 per month for the Services throughout the Term.",
+      "value": "36000.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-6",
+      "page": 4,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Start Date: 04/01/2025",
+      "value": "2025-05-01"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongpage-8",
+      "page": 4,
+      "quote": "Customer shall pay a recurring fee of $36,000.00 per month for the Services throughout the Term.",
+      "value": "36000.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 4,
+      "quote": "Payment Terms: Net 52",
+      "value": "Net 45"
+    }
+  ]
+}

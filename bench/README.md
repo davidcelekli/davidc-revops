@@ -1,9 +1,8 @@
-# bench: a synthetic GTM benchmark for twelve of the revops skills
+# bench: a synthetic GTM benchmark for all 19 revops skills
 
-`bench/` tests the first twelve skills in this pack against 100 simulated companies (the five added in
-December 2026, lead lifecycle, quota and capacity, billing and collections, onboarding and support and marketing
-performance, are not in it yet). Each company is simulated from `max(founding, 2022-01-01)` to the fixed as-of
-date 2026-11-30: org chart, reps who are hired, ramp and leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
+`bench/` tests every skill in this pack against simulated companies: 100 in all, 50 in the first two rounds and 50
+more in cohort 3. The original 50 test the first twelve skills; cohort 3 tests all 19. Each company is simulated
+from `max(founding, 2022-01-01)` to the fixed as-of date 2026-11-30: org chart, reps who are hired, ramp and leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
 contracts, invoices, an ARR bridge, health signals, contract documents, call notes, email threads and a
 QBR draft. Known findings ("plants"), look-alikes that must stay quiet ("decoys"), hard cases and messy
 data are written into each world on purpose. Each plant goes into an answer key when it is planted, so
@@ -86,6 +85,10 @@ python3 bench/gen/world.py $(for s in $(echo $slugs); do echo --only $s; done)
 python3 bench/gen/export_all.py $(for s in $(echo $slugs); do echo --world bench/worlds/$s/world.json; done)
 ```
 
+Cohort 3 rebuilds byte for byte. The original 50 do too, with two exceptions, both left as they were so that old and
+new runs stay comparable: their world files name six skills by their old names, and their signed sample quotes were made
+by the CPQ version of the day.
+
 ## How to run
 
 Everything is Python 3.10 standard library (Node 22 built-ins render PDF and DOCX documents). Run from the
@@ -110,6 +113,10 @@ python3 bench/coverage.py                        # exit 1 naming each short cell
 bench/gate.sh <run_id>                           # run_skills.py -> make_cases.py -> report.py -> gate.py
 BENCH_FREEZE=1 bench/gate.sh <run_id>            # freeze this run as the baseline instead
 ```
+
+The full run of 100 companies takes about three hours on an 8-core laptop, most of it grading. To freeze a run that
+has already been graded, pass its report: `python3 bench/report.py --cases <cases> --slot baseline --from-report
+bench/reports/<id>`.
 
 Steps 5 to 7 one at a time: `python3 bench/run_skills.py --run-id <id>` writes
 `bench/out/<id>/<slug>/<skill>/<run>/`; `python3 bench/make_cases.py --run-dir bench/out/<id>` shards the
@@ -247,6 +254,18 @@ Changes to what a key expects, with the reason. Each is made in `bench/gen`, nev
   deal; pellmora keeps its deal, no longer backdated. Later plants then took different deals for deal-journeys
   `long_silence` (and wrenhalt `stage_stall-01`) in seven of them. No planter skipped, audit has no hard
   failure, and coverage has no short cell. The `world_fingerprint` changed in each of the 9 keys.
+
+- **2026-12-16, cohort 3 (round 3).** Corrections made to the new companies' keys while the round ran. Each was an error
+  in the key, found by checking a miss against the wiki, the document or the arithmetic:
+  - *CPQ legal approval.* Quotes whose use case promises something ("guaranteed", "risk-free") and quotes with customer
+    wording need a Legal approval. 264 CPQ misses in the blind run came from keys without that step. 33 checks on it were added.
+  - *CPQ rounding.* A discount is measured before the price is rounded to the cent: 23.88% became 23.89% and 22.35%
+    became 22.36%.
+  - *CPQ zero price.* A metered price of 0.00 in yen and won companies is now a real price in the home currency.
+  - *CPQ wording checks* read the warnings list instead of the whole file, which also repeats the original text.
+  - *Missing analyses.* The complete audit may call a skill by its plain name ("stage conversion", "deal journeys").
+  - *Contacts touched.* A contact who only received email is "touched", not "engaged" (wiki: engaged contacts per
+    opportunity). Five checks at each of the original 50 read the new column; their expected values are unchanged.
 
 ## What is Gradia and what is ours
 

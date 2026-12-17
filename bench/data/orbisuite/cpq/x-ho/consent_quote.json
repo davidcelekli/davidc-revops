@@ -1,0 +1,58 @@
+{
+ "currency": "USD",
+ "customer": {
+  "billing_address": "1 Example Road",
+  "billing_contact": "Ro Vantel",
+  "billing_email": "ap@buyer.example",
+  "company_number": "REG-1",
+  "name": "Thygrove",
+  "phone": "555-0100",
+  "po_number": "PO-1",
+  "registered_address": "1 Example Road",
+  "tax_id": "EX-1"
+ },
+ "lines": [
+  {
+   "quantity": "3",
+   "sku": "HO-CORE"
+  },
+  {
+   "quantity": "1",
+   "sku": "HO-HELP"
+  }
+ ],
+ "name": "Order form: Thygrove",
+ "signatories": [
+  {
+   "email": "ro@buyer.example",
+   "name": "Ro Vantel",
+   "role": "client",
+   "title": "CFO"
+  },
+  {
+   "email": "rep@seller.example",
+   "name": "Dov Lawei",
+   "role": "provider",
+   "title": "Sales"
+  }
+ ],
+ "start_on": "2027-02-01",
+ "template": "order_form",
+ "term_months": 12,
+ "values": {
+  "agreement_date": "2026-11-16",
+  "billing_frequency": "Annually in advance",
+  "data_region": "EU",
+  "entities_covered": "Thygrove",
+  "offer_expires": "2027-11-30",
+  "order_number": "HO-7",
+  "payment_method": "Bank transfer",
+  "payment_terms": "Net 30",
+  "permitted_users": "Named users",
+  "remittance_details": "On each invoice",
+  "seller_address": "2 Example Road",
+  "seller_legal_name": "Orbisuite",
+  "seller_name": "Orbisuite",
+  "use_case": "Daily work"
+ }
+}

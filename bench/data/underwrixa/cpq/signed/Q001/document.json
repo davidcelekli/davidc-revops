@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grohy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Therksta",
+      "email": "bram.therksta@grohy.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Teo Trixstath",
+      "email": "teo.trixstath@underwrixa.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3c5e117d93937290e4d1196e01a1b89d1cfd31275acba4535ef596e9b833c7ae",
+    "document.html": "6629740caa297f5b37b1e90a3c9cc188c9a3e84c8d405ee4e679b37e4cc92b59",
+    "document.pdf": "70a6bcef5acf0e0aaa5a4d75b3a4676c4c13f8a26fc8e1d95db9568fade9c17a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0df7ca26941f75f240a90a03fee057aec580ad2a1f58a5bc945c856e4cffd173",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

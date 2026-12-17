@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lerkgousk",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Zameir",
+      "email": "edda.zameir@lerkgousk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Nandhae",
+      "email": "lene.nandhae@mainfrost.example",
+      "title": "Strategic Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bbf00bf17e0b4e6d6dac0547be3442c88e9401c410ab5246a82798f74beaec4b",
+    "document.html": "51c308cf6d1965ba5f7c4e337d46628ba4eebcbef8daa285d5641a5c94adb351",
+    "document.pdf": "df32326e19e9f6132453304f7256302cfe82b8661442f1eb1353da503f3cf2b1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e3dd319fd24c6b08fa0718f0d586093211a81458ed0ab5d0de905447b0da2d35",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOLT-Q004",
+      "quote_sha256": "72abf190b39a9a14bfd805d45fe8401e3f97a2eb9a024f4e40618641869a5073",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Thethna",
+          "email": "tamsin.thethna@quiavsheis.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Dony",
+          "email": "wyn.dony@voltumi.example"
+        }
+      ],
+      "document_sha256": "9bab48b27e07385a44592931aa6814bd895c857b61b958a1db51a9b38ece1cc7",
+      "manifest_sha256": "2db5cc72ac9ae57fd2b9e8e3446bfacc40a76b39142332324edc9b09721a4df4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b2f122353c122fa47a56c2515208a2d046f24f09dde468936236c4535647102e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Thethna",
+      "email": "tamsin.thethna@quiavsheis.example",
+      "signature_text": "Tamsin Thethna",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9bab48b27e07385a44592931aa6814bd895c857b61b958a1db51a9b38ece1cc7",
+      "manifest_sha256": "2db5cc72ac9ae57fd2b9e8e3446bfacc40a76b39142332324edc9b09721a4df4",
+      "prev_hash": "b2f122353c122fa47a56c2515208a2d046f24f09dde468936236c4535647102e",
+      "hash": "793fdfc4e6b5ad003420bb72f02c24c16a04645e58bf2db6876c5f93bfe1606a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Dony",
+      "email": "wyn.dony@voltumi.example",
+      "signature_text": "Wyn Dony",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9bab48b27e07385a44592931aa6814bd895c857b61b958a1db51a9b38ece1cc7",
+      "manifest_sha256": "2db5cc72ac9ae57fd2b9e8e3446bfacc40a76b39142332324edc9b09721a4df4",
+      "prev_hash": "793fdfc4e6b5ad003420bb72f02c24c16a04645e58bf2db6876c5f93bfe1606a",
+      "hash": "33ee9308705875204dfa84fbfb16816f666765822a73b7faf529618adf53d9b2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9bab48b27e07385a44592931aa6814bd895c857b61b958a1db51a9b38ece1cc7",
+      "manifest_sha256": "2db5cc72ac9ae57fd2b9e8e3446bfacc40a76b39142332324edc9b09721a4df4",
+      "prev_hash": "33ee9308705875204dfa84fbfb16816f666765822a73b7faf529618adf53d9b2",
+      "hash": "7f84669db6c234d3819957a144f356a7e88948a40f343773ff51728099414663"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ecd1c35402035f2b4bc063d476faea344cb085b129f112bb76dd52c0f8ee6fd6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9bab48b27e07385a44592931aa6814bd895c857b61b958a1db51a9b38ece1cc7",
+      "manifest_sha256": "2db5cc72ac9ae57fd2b9e8e3446bfacc40a76b39142332324edc9b09721a4df4",
+      "prev_hash": "7f84669db6c234d3819957a144f356a7e88948a40f343773ff51728099414663",
+      "hash": "f0c386df8cd62cafd52e8a6ac8026e2b2b985869fb90fc0a6d6f25b44c58608e"
+    }
+  ]
+}

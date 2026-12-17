@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Order Date: 12/20/2024",
+      "value": "2024-12-20"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual Fee: $528,000.00",
+      "value": "528000.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Add up everything in this order, from the first day of the term to the last, and you arrive at $1,108,800.00.",
+      "value": "1108800.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-5",
+      "page": 2,
+      "quote": "At the beginning of every new contract year it is raised by 7 per cent, measured against the remuneration of the year just ended, without the need for a declaration by the Provider or the consent of the Customer.",
+      "value": 7
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Order Date: 12/20/2024",
+      "value": "2025-01-20"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Subscription End Date: 12/31/2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Payment Terms: Net 37",
+      "value": "Net 30"
+    }
+  ]
+}

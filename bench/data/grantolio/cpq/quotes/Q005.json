@@ -1,0 +1,53 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Teo Jaebraesk",
+    "billing_email": "ap@vaethford.example",
+    "company_number": "CN-82773",
+    "name": "Vaethford",
+    "phone": "555-0132",
+    "po_number": "PO-7827",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-597552"
+  },
+  "lines": [
+    {
+      "quantity": "10",
+      "sku": "GRN-GRANT-WRITE-SEAT"
+    }
+  ],
+  "name": "Order form: Vaethford",
+  "signatories": [
+    {
+      "email": "teo.jaebraesk@vaethford.example",
+      "name": "Teo Jaebraesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.tytyx@grantolio.example",
+      "name": "Soren Tytyx",
+      "role": "provider",
+      "title": "Founder and CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Vaethford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRAN-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grantolio Inc.",
+    "seller_name": "Grantolio",
+    "use_case": "Compliance for Vaethford"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Wouwell",
+      "value": "Wouwell"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on August 1, 2025 and are used up on July 31, 2027.",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on August 1, 2025 and are used up on July 31, 2027.",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The total fees payable under this Order Form for the entire Term are $9,600.00, exclusive of taxes.",
+      "value": "9600.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Invoicing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Wouwell",
+      "value": "Wouwell Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on August 1, 2025 and are used up on July 31, 2027.",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Payment Terms: Net 127",
+      "value": "Net 120"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

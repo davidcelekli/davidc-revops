@@ -1,0 +1,278 @@
+{
+  "account": "Bryskwell",
+  "account_id": "A00098",
+  "arr": [
+    {
+      "arr": 95760,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "BRL",
+  "docs": [
+    {
+      "annuals": [
+        95760
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2025-10-09",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 30,
+      "number": "OF-2025-0310",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 95760,
+          "end": "2027-10-31",
+          "fee": 191520,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1368,
+          "qty": 70,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "Season supply agreement",
+      "quote_total": 170452,
+      "recurring": 191520,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Orin Kusvoss",
+        "Sian Diarom"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 143650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 191520,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "share",
+        "monthly": [
+          4533,
+          2872,
+          4115,
+          3423,
+          4738,
+          5357,
+          3055,
+          4817,
+          2441,
+          5704,
+          3850,
+          3316,
+          4519,
+          4485,
+          2038,
+          4638,
+          4634,
+          3343,
+          2433,
+          5505,
+          2903,
+          2736,
+          3195,
+          3224
+        ],
+        "rates": [
+          8.5,
+          6,
+          4
+        ],
+        "tops": [
+          50000,
+          200000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-08-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 23940,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 23940,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Brocraft BV",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 5",
+    "Billing and Payment": "Section 3",
+    "Execution in Counterparts": "Section 6",
+    "Fees": "Section 1",
+    "Force Majeure": "Section 8",
+    "Law and Jurisdiction": "Section 9",
+    "Limitation of Liability": "Section 10",
+    "Limited Warranty": "Section 13",
+    "Processing of Personal Data": "Section 7",
+    "Special Terms": "Section 4",
+    "Subcontractors": "Section 11",
+    "Surviving Provisions": "Section 12",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 95760,
+      "doc": "order1",
+      "end": "2027-10-31",
+      "line": "Season supply agreement",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "commission"
+}

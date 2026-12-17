@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Meirngrae",
+      "value": "Meirngrae"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 30 days or more before the period we are in runs out.",
+      "value": "30 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "If neither of us says anything, you stay a customer for another 12 months, and the same thing happens again when those months are over.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Amendment Effective Date: March 1, 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Customer Name: Meirngrae",
+      "value": "Meirngrae Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 75"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Payment Terms: Net 67",
+      "value": "Net 60"
+    }
+  ]
+}

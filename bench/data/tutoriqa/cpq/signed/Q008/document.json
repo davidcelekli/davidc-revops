@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quishou",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Drornvurk",
+      "email": "yara.drornvurk@quishou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Veirnky",
+      "email": "sable.veirnky@tutoriqa.example",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a31b1547adf9c48ad1414a9fe7d708ad74151957b633a235e109bdcfb962d37a",
+    "document.html": "18d69d8494148ac7f2b1addb59feb97f0ef6bc2fe21a4c7dd0840bb66939405b",
+    "document.pdf": "dda20920bf40094070f2c7a7577e78d098d047f83ea20276a5fa46acd079f1fd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f274bcfe280410be2d92ecfa04304590908a32974a0af77e7a7cefefbbe6b432",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

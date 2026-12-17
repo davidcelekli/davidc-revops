@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Piasnyss Inc",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Piasnyss Inc",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40617",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Hale Siapruth",
+  "billing_email": "ap@piasnyss.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Piasnyss Inc only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Siapruth",
+   "email": "hale.siapruth@piasnyss.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "15",
+   "sku": "VLT-COLD-CHAIN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "VLT-ROUTE-EMERG-LINE"
+  },
+  {
+   "quantity": "30",
+   "sku": "VLT-INSUL-BOX-CONTR"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

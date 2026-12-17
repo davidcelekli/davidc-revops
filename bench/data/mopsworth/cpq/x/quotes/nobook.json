@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Quarkpoint Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Quarkpoint Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40432",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Vida Gyxnouv",
+  "billing_email": "ap@quarkpoint.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Mopsworth",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MOPS-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Quarkpoint Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mopsworth",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vida Gyxnouv",
+   "email": "vida.gyxnouv@quarkpoint.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Lushe",
+   "email": "noor.lushe@mopsworth.example",
+   "title": "Franchise Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "MPS-TERRI-LICEN"
+  },
+  {
+   "quantity": "25",
+   "sku": "MPS-VAN-BRAND"
+  }
+ ]
+}

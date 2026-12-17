@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "83 Example Road",
+    "billing_contact": "Ugo Thoultgral",
+    "billing_email": "ap@mumhub.example",
+    "company_number": "CN-80064",
+    "name": "Mumhub GmbH",
+    "phone": "555-0178",
+    "po_number": "PO-8812",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-270215"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "5",
+      "sku": "TLQ-ACTIV-DEVIC"
+    }
+  ],
+  "name": "Order form: Mumhub GmbH",
+  "signatories": [
+    {
+      "email": "ugo.thoultgral@mumhub.example",
+      "name": "Ugo Thoultgral",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.mandbrae@telquora.example",
+      "name": "Tove Mandbrae",
+      "role": "provider",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Mumhub GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Automation for Mumhub GmbH"
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Braerther Pvt Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Braerther Pvt Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40395",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Ines Peshous",
+  "billing_email": "ap@braerther.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Braerther Pvt Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ines Peshous",
+   "email": "ines.peshous@braerther.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "98",
+     "discount_percent": "3.35",
+     "sku": "NDR-UNDER-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "NDR-MODEL-ASSUR-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

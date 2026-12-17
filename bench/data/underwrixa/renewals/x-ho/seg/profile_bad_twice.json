@@ -1,0 +1,48 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "application",
+ "segments": {
+  "Enterprise": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "referral_overrides": {
+     "weight": 30
+    }
+   }
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts",
+    "municipal"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "referral_overrides": {
+   "direction": "lower",
+   "label": "referral overrides",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

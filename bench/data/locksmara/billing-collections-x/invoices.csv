@@ -1,0 +1,72 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Zuxford Ltd,FAM01-order-P1,2024-02-01,2024-04-01,2024-02-01,2025-01-31,369600,DKK,invoice,recurring,paid,2024-04-01,Gale Wopria
+B-FAM01-order-P2-001,Zuxford Ltd,FAM01-order-P2,2025-02-01,2025-04-02,2025-02-01,2026-01-31,590400,DKK,invoice,recurring,paid,2025-04-02,Gale Wopria
+B-FAM01-order-P3-001,Zuxford Ltd,FAM01-order-P3,2026-02-01,2026-04-02,2026-02-01,2028-01-31,1180800,DKK,invoice,recurring,paid,2026-04-02,Gale Wopria
+B-FAM02-order1-P1-001,Tirpron,FAM02-order1-P1,2024-05-01,2024-08-29,2024-04-01,2024-04-30,7140,EUR,invoice,recurring,paid,2024-08-29,Gale Wopria
+B-FAM02-order1-P1-002,Tirpron,FAM02-order1-P1,2024-06-01,2024-09-29,2024-05-01,2024-05-31,7140,EUR,invoice,recurring,paid,2024-09-29,Gale Wopria
+B-FAM02-order1-P1-003,Tirpron,FAM02-order1-P1,2024-07-01,2024-10-29,2024-06-01,2024-06-30,7140,EUR,invoice,recurring,paid,2024-10-29,Gale Wopria
+B-FAM02-order1-P1-004,Tirpron,FAM02-order1-P1,2024-08-01,2024-11-29,2024-07-01,2024-07-31,7140,EUR,invoice,recurring,paid,2024-11-29,Gale Wopria
+B-FAM02-order1-P1-005,Tirpron,FAM02-order1-P1,2024-09-01,2024-12-30,2024-08-01,2024-08-31,7140,EUR,invoice,recurring,paid,2024-12-30,Gale Wopria
+B-FAM02-order1-P1-006,Tirpron,FAM02-order1-P1,2024-10-01,2025-01-29,2024-09-01,2024-09-30,7140,EUR,invoice,recurring,paid,2025-01-29,Gale Wopria
+B-FAM02-order1-P1-007,Tirpron,FAM02-order1-P1,2024-11-01,2025-03-01,2024-10-01,2024-10-31,7140,EUR,invoice,recurring,paid,2025-03-01,Gale Wopria
+B-FAM02-order1-P1-008,Tirpron,FAM02-order1-P1,2024-12-01,2025-03-31,2024-11-01,2024-11-30,7140,EUR,invoice,recurring,paid,2025-03-31,Gale Wopria
+B-FAM02-order1-P1-009,Tirpron,FAM02-order1-P1,2025-01-01,2025-05-01,2024-12-01,2024-12-31,7140,EUR,invoice,recurring,paid,2025-05-01,Gale Wopria
+B-FAM02-order1-P1-010,Tirpron,FAM02-order1-P1,2025-02-01,2025-06-01,2025-01-01,2025-01-31,7140,EUR,invoice,recurring,paid,2025-06-01,Gale Wopria
+B-FAM02-order1-P1-011,Tirpron,FAM02-order1-P1,2025-03-01,2025-06-29,2025-02-01,2025-02-28,7140,EUR,invoice,recurring,paid,2025-06-29,Gale Wopria
+B-FAM02-order1-P1-012,Tirpron,FAM02-order1-P1,2025-04-01,2025-07-30,2025-03-01,2025-03-31,7140,EUR,invoice,recurring,paid,2025-07-30,Gale Wopria
+B-FAM02-order1-P1-013,Tirpron,FAM02-order1-P1,2025-05-01,2025-08-29,2025-04-01,2025-04-30,7140,EUR,invoice,recurring,paid,2025-08-29,Gale Wopria
+B-FAM02-order1-P1-014,Tirpron,FAM02-order1-P1,2025-06-01,2025-09-29,2025-05-01,2025-05-31,7140,EUR,invoice,recurring,paid,2025-09-29,Gale Wopria
+B-FAM02-order2-P1-001,Tirpron,FAM02-order2-P1,2025-04-01,2025-05-16,2025-04-01,2026-03-31,248640,EUR,invoice,recurring,paid,2025-05-16,Gale Wopria
+B-FAM02-order2-P1-002,Tirpron,FAM02-order2-P1,2026-04-01,2026-05-16,2026-04-01,2027-03-31,248640,EUR,invoice,recurring,paid,2026-05-16,Gale Wopria
+B-FAM03-order1-P1-001,Leido AG,FAM03-order1-P1,2025-08-01,2025-08-31,2025-08-01,2025-10-31,345600,SEK,invoice,recurring,paid,2025-08-31,Gale Wopria
+B-FAM03-order1-P1-002,Leido AG,FAM03-order1-P1,2025-11-01,2025-12-01,2025-11-01,2026-01-31,345600,SEK,invoice,recurring,paid,2025-12-01,Gale Wopria
+B-FAM03-order1-P1-003,Leido AG,FAM03-order1-P1,2026-02-01,2026-03-03,2026-02-01,2026-04-30,345600,SEK,invoice,recurring,paid,2026-03-03,Gale Wopria
+B-FAM03-order1-P1-004,Leido AG,FAM03-order1-P1,2026-05-01,2026-05-31,2026-05-01,2026-07-31,345600,SEK,invoice,recurring,paid,2026-05-31,Gale Wopria
+B-FAM03-order1-P1-005,Leido AG,FAM03-order1-P1,2026-08-01,2026-08-31,2026-08-01,2026-10-31,345600,SEK,invoice,recurring,paid,2026-08-31,Gale Wopria
+B-FAM03-order1-P1-006,Leido AG,FAM03-order1-P1,2026-11-01,2026-12-01,2026-11-01,2027-01-31,345600,SEK,invoice,recurring,open,,Gale Wopria
+BV-FAM03-order1-P1-001,Leido AG,FAM03-order1-P1,2025-09-01,2025-10-01,2025-08-01,2025-08-31,69628,SEK,invoice,usage,paid,2025-10-01,Gale Wopria
+BV-FAM03-order1-P1-002,Leido AG,FAM03-order1-P1,2025-10-01,2025-10-31,2025-09-01,2025-09-30,67288,SEK,invoice,usage,paid,2025-10-31,Gale Wopria
+BV-FAM03-order1-P1-003,Leido AG,FAM03-order1-P1,2025-11-01,2025-12-01,2025-10-01,2025-10-31,63598,SEK,invoice,usage,paid,2025-12-01,Gale Wopria
+BV-FAM03-order1-P1-004,Leido AG,FAM03-order1-P1,2025-12-01,2025-12-31,2025-11-01,2025-11-30,57916,SEK,invoice,usage,paid,2025-12-31,Gale Wopria
+BV-FAM03-order1-P1-005,Leido AG,FAM03-order1-P1,2026-01-01,2026-01-31,2025-12-01,2025-12-31,61478,SEK,invoice,usage,paid,2026-01-31,Gale Wopria
+BV-FAM03-order1-P1-006,Leido AG,FAM03-order1-P1,2026-02-01,2026-03-03,2026-01-01,2026-01-31,60651,SEK,invoice,usage,paid,2026-03-03,Gale Wopria
+BV-FAM03-order1-P1-007,Leido AG,FAM03-order1-P1,2026-03-01,2026-03-31,2026-02-01,2026-02-28,74596,SEK,invoice,usage,paid,2026-03-31,Gale Wopria
+BV-FAM03-order1-P1-008,Leido AG,FAM03-order1-P1,2026-04-01,2026-05-01,2026-03-01,2026-03-31,47213,SEK,invoice,usage,paid,2026-05-01,Gale Wopria
+BV-FAM03-order1-P1-009,Leido AG,FAM03-order1-P1,2026-05-01,2026-05-31,2026-04-01,2026-04-30,67157,SEK,invoice,usage,paid,2026-05-31,Gale Wopria
+BV-FAM03-order1-P1-010,Leido AG,FAM03-order1-P1,2026-06-01,2026-07-01,2026-05-01,2026-05-31,67732,SEK,invoice,usage,paid,2026-07-01,Gale Wopria
+BV-FAM03-order1-P1-011,Leido AG,FAM03-order1-P1,2026-07-01,2026-07-31,2026-06-01,2026-06-30,65991,SEK,invoice,usage,paid,2026-07-31,Gale Wopria
+BV-FAM03-order1-P1-012,Leido AG,FAM03-order1-P1,2026-08-01,2026-08-31,2026-07-01,2026-07-31,80840,SEK,invoice,usage,paid,2026-08-31,Gale Wopria
+BV-FAM03-order1-P1-013,Leido AG,FAM03-order1-P1,2026-09-01,2026-10-01,2026-08-01,2026-08-31,32084,SEK,invoice,usage,paid,2026-10-01,Gale Wopria
+BV-FAM03-order1-P1-014,Leido AG,FAM03-order1-P1,2026-10-01,2026-10-31,2026-09-01,2026-09-30,49915,SEK,invoice,usage,paid,2026-10-31,Gale Wopria
+BV-FAM03-order1-P1-015,Leido AG,FAM03-order1-P1,2026-11-01,2026-12-01,2026-10-01,2026-10-31,36364,SEK,invoice,usage,open,,Gale Wopria
+B-FAM04-order-P1-001,Jossfield,FAM04-order-P1,2024-01-01,2024-01-31,2024-01-01,2024-12-31,1260000,SEK,invoice,recurring,paid,2024-01-31,Gale Wopria
+B-FAM04-order-P2-001,Jossfield,FAM04-order-P2,2025-01-01,2025-01-31,2025-01-01,2025-12-31,1260000,SEK,invoice,recurring,paid,2025-01-31,Gale Wopria
+B-FAM04-order-P2-002,Jossfield,FAM04-order-P2,2026-01-01,2026-01-31,2026-01-01,2026-12-31,1260000,SEK,invoice,recurring,paid,2026-01-31,Gale Wopria
+B-FAM05-order1-P1-001,Drego,FAM05-order1-P1,2025-04-01,2025-05-16,2025-03-01,2025-03-31,18020,EUR,invoice,recurring,paid,2025-05-16,Gale Wopria
+B-FAM05-order1-P1-002,Drego,FAM05-order1-P1,2025-05-01,2025-06-15,2025-04-01,2025-04-30,18020,EUR,invoice,recurring,paid,2025-06-15,Gale Wopria
+B-FAM05-order1-P1-003,Drego,FAM05-order1-P1,2025-06-01,2025-07-16,2025-05-01,2025-05-31,18020,EUR,invoice,recurring,paid,2025-07-16,Gale Wopria
+B-FAM05-order1-P1-004,Drego,FAM05-order1-P1,2025-07-01,2025-08-15,2025-06-01,2025-06-30,18020,EUR,invoice,recurring,paid,2025-08-15,Gale Wopria
+B-FAM05-order1-P1-005,Drego,FAM05-order1-P1,2025-08-01,2025-09-15,2025-07-01,2025-07-31,18020,EUR,invoice,recurring,paid,2025-09-15,Gale Wopria
+B-FAM05-order1-P1-006,Drego,FAM05-order1-P1,2025-09-01,2025-10-16,2025-08-01,2025-08-31,18020,EUR,invoice,recurring,paid,2025-10-16,Gale Wopria
+B-FAM05-order1-P1-007,Drego,FAM05-order1-P1,2025-10-01,2025-11-15,2025-09-01,2025-09-30,18020,EUR,invoice,recurring,paid,2025-11-15,Gale Wopria
+B-FAM05-order1-P1-008,Drego,FAM05-order1-P1,2025-11-01,2025-12-16,2025-10-01,2025-10-31,18020,EUR,invoice,recurring,paid,2025-12-16,Gale Wopria
+B-FAM05-order1-P1-009,Drego,FAM05-order1-P1,2025-12-01,2026-01-15,2025-11-01,2025-11-30,18020,EUR,invoice,recurring,paid,2026-01-15,Gale Wopria
+B-FAM05-order1-P1-010,Drego,FAM05-order1-P1,2026-01-01,2026-02-15,2025-12-01,2025-12-31,18020,EUR,invoice,recurring,paid,2026-02-15,Gale Wopria
+B-FAM05-order1-P1-011,Drego,FAM05-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,18020,EUR,invoice,recurring,paid,2026-03-18,Gale Wopria
+B-FAM05-order1-P1-012,Drego,FAM05-order1-P1,2026-03-01,2026-04-15,2026-02-01,2026-02-28,18020,EUR,invoice,recurring,paid,2026-04-15,Gale Wopria
+B-FAM05-order1-P2-001,Drego,FAM05-order1-P2,2026-04-01,2026-05-16,2026-03-01,2026-03-31,18020,EUR,invoice,recurring,paid,2026-05-16,Gale Wopria
+B-FAM05-order1-P2-002,Drego,FAM05-order1-P2,2026-05-01,2026-06-15,2026-04-01,2026-04-30,18020,EUR,invoice,recurring,paid,2026-06-15,Gale Wopria
+B-FAM05-order1-P2-003,Drego,FAM05-order1-P2,2026-06-01,2026-07-16,2026-05-01,2026-05-31,18020,EUR,invoice,recurring,paid,2026-07-16,Gale Wopria
+B-FAM05-order1-P2-004,Drego,FAM05-order1-P2,2026-07-01,2026-08-15,2026-06-01,2026-06-30,18020,EUR,invoice,recurring,paid,2026-08-15,Gale Wopria
+B-FAM05-order1-P2-005,Drego,FAM05-order1-P2,2026-08-01,2026-09-15,2026-07-01,2026-07-31,18020,EUR,invoice,recurring,paid,2026-09-15,Gale Wopria
+B-FAM05-order1-P2-006,Drego,FAM05-order1-P2,2026-09-01,2026-10-16,2026-08-01,2026-08-31,18020,EUR,invoice,recurring,paid,2026-10-16,Gale Wopria
+B-FAM05-order1-P2-007,Drego,FAM05-order1-P2,2026-10-01,2026-11-15,2026-09-01,2026-09-30,18020,EUR,invoice,recurring,paid,2026-11-15,Gale Wopria
+B-FAM05-order1-P2-008,Drego,FAM05-order1-P2,2026-11-01,2026-12-16,2026-10-01,2026-10-31,18020,EUR,invoice,recurring,open,,Gale Wopria
+B-FAM05-order2-P1-001,Drego,FAM05-order2-P1,2026-04-01,2026-05-16,2026-03-01,2026-03-31,9000,EUR,invoice,recurring,paid,2026-05-16,Gale Wopria
+B-FAM05-order2-P1-002,Drego,FAM05-order2-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,9000,EUR,invoice,recurring,paid,2026-06-15,Gale Wopria
+B-FAM05-order2-P1-003,Drego,FAM05-order2-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,9000,EUR,invoice,recurring,paid,2026-07-16,Gale Wopria
+B-FAM05-order2-P1-004,Drego,FAM05-order2-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,9000,EUR,invoice,recurring,paid,2026-08-15,Gale Wopria
+B-FAM05-order2-P1-005,Drego,FAM05-order2-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,9000,EUR,invoice,recurring,paid,2026-09-15,Gale Wopria
+B-FAM05-order2-P1-006,Drego,FAM05-order2-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,9000,EUR,invoice,recurring,paid,2026-10-16,Gale Wopria
+B-FAM05-order2-P1-007,Drego,FAM05-order2-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,9000,EUR,invoice,recurring,paid,2026-11-15,Gale Wopria
+B-FAM05-order2-P1-008,Drego,FAM05-order2-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,9000,EUR,invoice,recurring,open,,Gale Wopria

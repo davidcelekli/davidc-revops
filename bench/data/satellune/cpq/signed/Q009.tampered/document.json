@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bouloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Souquian",
+      "email": "juno.souquian@bouloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Losslork",
+      "email": "vero.losslork@satellune.example",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "379ee76574eb789e4b666e25e0e496aab5a63779c7ee35c3cd87cb199b74a01c",
+    "document.html": "5602c1e441b224fb4cbf152c04b37a5a5f7a6628eff84282c4b194317de20dc2",
+    "document.pdf": "2405d06a5606503bde6c4ad9797dd99aa18e472b02ae2a126900cf477f70c28c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3808112c5b66b1a719e7933f33f876b6e6bee70a213e525813f8eb55e8fce645",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

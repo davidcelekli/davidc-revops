@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "price_escalator",
+      "id": "true-1",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 7% of it.",
+      "value": 7
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Service End Date: 31/12/2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: S$1,310,400.00",
+      "value": "1310400.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": "30 days"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Consumption in excess of the contracted allowance shall be charged, in addition to the subscription fee, at the rate of S$1.75 per seat so consumed.",
+      "value": "1.75"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 7% of it.",
+      "value": 8
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Service End Date: 31/12/2026",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 14% of it.",
+      "value": 7
+    }
+  ]
+}

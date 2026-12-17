@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PAWM-Q004",
+      "quote_sha256": "5f393594c3b8ab50e657c63c229938bdadb4b1154de2756fd48d0c698e55fbcd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nell Nussnouss",
+          "email": "nell.nussnouss@stounstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Wagei",
+          "email": "zev.wagei@pawmetrik.example"
+        }
+      ],
+      "document_sha256": "921d1c174c272653437e55700a4db84a36c2d5fd421c3c6553ac72ba20cb46de",
+      "manifest_sha256": "e644c9b8be27d1be6107f8ca52836d42e3f8b4e9339aeb56b9de80b3bcc6e60e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c86137f545cf5ce4410853ce3e0279cf0d4da34d06f409810b353d9a99976628"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nell Nussnouss",
+      "email": "nell.nussnouss@stounstack.example",
+      "signature_text": "Nell Nussnouss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "921d1c174c272653437e55700a4db84a36c2d5fd421c3c6553ac72ba20cb46de",
+      "manifest_sha256": "e644c9b8be27d1be6107f8ca52836d42e3f8b4e9339aeb56b9de80b3bcc6e60e",
+      "prev_hash": "c86137f545cf5ce4410853ce3e0279cf0d4da34d06f409810b353d9a99976628",
+      "hash": "9a9b2c02f46a4c60a03d3b635c2d98775a51e9db83a3673a2117ebc46ad5cc15"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Wagei",
+      "email": "zev.wagei@pawmetrik.example",
+      "signature_text": "Zev Wagei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "921d1c174c272653437e55700a4db84a36c2d5fd421c3c6553ac72ba20cb46de",
+      "manifest_sha256": "e644c9b8be27d1be6107f8ca52836d42e3f8b4e9339aeb56b9de80b3bcc6e60e",
+      "prev_hash": "9a9b2c02f46a4c60a03d3b635c2d98775a51e9db83a3673a2117ebc46ad5cc15",
+      "hash": "9a4157b7ff053368d1a16ec1113b4e414f391a8e6b84093180c1b7ce12bf20ce"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "921d1c174c272653437e55700a4db84a36c2d5fd421c3c6553ac72ba20cb46de",
+      "manifest_sha256": "e644c9b8be27d1be6107f8ca52836d42e3f8b4e9339aeb56b9de80b3bcc6e60e",
+      "prev_hash": "9a4157b7ff053368d1a16ec1113b4e414f391a8e6b84093180c1b7ce12bf20ce",
+      "hash": "208fc57856b6e9f8131de212f4cb0df1fbffc090adebe11430446409408a9211"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ee2cc224bef8fc48e8f8a563f5402f053e76ac880eca679f2a194d522a10e39a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "921d1c174c272653437e55700a4db84a36c2d5fd421c3c6553ac72ba20cb46de",
+      "manifest_sha256": "e644c9b8be27d1be6107f8ca52836d42e3f8b4e9339aeb56b9de80b3bcc6e60e",
+      "prev_hash": "208fc57856b6e9f8131de212f4cb0df1fbffc090adebe11430446409408a9211",
+      "hash": "0429fb0eb5f9a6c45543428f8c0957fd4914bd367724362061e928ee04dbad00"
+    }
+  ]
+}

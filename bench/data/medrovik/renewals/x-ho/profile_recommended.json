@@ -1,0 +1,16 @@
+{
+ "motion": "sales-led",
+ "signals": {
+  "pumps_certified_in_date": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  },
+  "repair_days_open": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  }
+ },
+ "weights": "recommended"
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Amos Piaciath",
+    "billing_email": "ap@vaeskbourn.example",
+    "company_number": "CN-33644",
+    "name": "Vaeskbourn",
+    "phone": "555-0153",
+    "po_number": "PO-3721",
+    "registered_address": "8 Example Road",
+    "tax_id": "EX-TAX-813645"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "55",
+      "sku": "MLG-OFFIC-USER"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Vaeskbourn",
+  "signatories": [
+    {
+      "email": "amos.piaciath@vaeskbourn.example",
+      "name": "Amos Piaciath",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.nouquia@amalgora.example",
+      "name": "Hollis Nouquia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IE",
+    "entities_covered": "Vaeskbourn only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Automation for Vaeskbourn"
+  }
+}

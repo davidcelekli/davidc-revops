@@ -1,0 +1,62 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Rafe Stissgy",
+    "billing_email": "ap@mounbris.example",
+    "company_number": "CN-77922",
+    "name": "Mounbris",
+    "phone": "555-0126",
+    "po_number": "PO-2089",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-969995"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "42",
+      "sku": "KRV-SEED-BAG"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Mounbris",
+  "signatories": [
+    {
+      "email": "rafe.stissgy@mounbris.example",
+      "name": "Rafe Stissgy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.bryquyn@korvanta.example",
+      "name": "Zuri Bryquyn",
+      "role": "provider",
+      "title": "Field Agronomist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Mounbris only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Automation for Mounbris"
+  }
+}

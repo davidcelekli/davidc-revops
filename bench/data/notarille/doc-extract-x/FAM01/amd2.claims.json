@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 July 2028, which makes 48 months in all.",
+      "value": "2028-07-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Waendlis Pty Ltd",
+      "value": "Waendlis Pty Ltd"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 July 2028, which makes 48 months in all.",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 July 2028, which makes 48 months in all.",
+      "value": "2028-08-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Waendlis Pty Ltd",
+      "value": "Waendlis Pty Ltd Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 38 July 2028, which makes 48 months in all.",
+      "value": "2028-07-31"
+    }
+  ]
+}

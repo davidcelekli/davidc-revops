@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Ilse Fumia",
+    "billing_email": "ap@myltworks.example",
+    "company_number": "CN-85573",
+    "name": "Myltworks",
+    "phone": "555-0114",
+    "po_number": "PO-8611",
+    "registered_address": "30 Example Road",
+    "tax_id": "EX-TAX-790117"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PDR-PLANN-SUBSC"
+    },
+    {
+      "quantity": "50",
+      "sku": "PDR-MANAG-SHOW"
+    }
+  ],
+  "name": "Order form: Myltworks",
+  "signatories": [
+    {
+      "email": "ilse.fumia@myltworks.example",
+      "name": "Ilse Fumia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sable.niavjuss@podrelle.example",
+      "name": "Sable Niavjuss",
+      "role": "provider",
+      "title": "Studio Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Myltworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PODR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Podrelle Inc.",
+    "seller_name": "Podrelle",
+    "use_case": "Analytics for Myltworks"
+  }
+}

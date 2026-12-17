@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Mywell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Desgreirn",
+      "email": "teo.desgreirn@mywell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Dysspei",
+      "email": "dorin.dysspei@tenderlox.example",
+      "title": "Founder and CEO"
+    }
+  ],
+  "files": {
+    "document.md": "eba35857571b7ee5c46ef2d29c1e1239a5d254919edcf574147197c50fcf416e",
+    "document.html": "927f004fa7343e6748a85b0ac5b1b3ad70b5830859580a217fd08e34f9babaa7",
+    "document.pdf": "5a232aa76ad15cd8af70b3a4ef03b05a5b13ad7d45d3e46e35b9f5a542ae33bc"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0e69958a4e9da7399f933f31636216cd06bd4db49ed445dbb246da1e4ab6a97f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

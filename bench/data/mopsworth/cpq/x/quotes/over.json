@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Temere Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Temere Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40321",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Alder Lefia",
+  "billing_email": "ap@temere.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Mopsworth",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MOPS-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Temere Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mopsworth",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Lefia",
+   "email": "alder.lefia@temere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Lushe",
+   "email": "noor.lushe@mopsworth.example",
+   "title": "Franchise Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "MPS-TERRI-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "MPS-BOOKI-CENTR-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "96.76",
+   "sku": "MPS-VAN-BRAND"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MPS-FRANC-ENTRY-FEE"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "MPS-OWNER-SCHOO"
+  }
+ ]
+}

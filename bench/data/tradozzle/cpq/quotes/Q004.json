@@ -1,0 +1,59 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Keld Greigrir",
+    "billing_email": "ap@stougate.example",
+    "company_number": "CN-12232",
+    "name": "Stougate",
+    "phone": "555-0105",
+    "po_number": "PO-7272",
+    "registered_address": "57 Example Road",
+    "tax_id": "EX-TAX-392695"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "59",
+      "sku": "TRD-LISTE-MACHI"
+    }
+  ],
+  "name": "Order form: Stougate",
+  "signatories": [
+    {
+      "email": "keld.greigrir@stougate.example",
+      "name": "Keld Greigrir",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.theithquos@tradozzle.example",
+      "name": "Ivo Theithquos",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Stougate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Automation for Stougate"
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Draemere plc",
+ "template": "amendment",
+ "currency": "GBP",
+ "term_months": 9,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Draemere plc",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40580",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Alder Vyskta",
+  "billing_email": "ap@draemere.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Quillfen",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-QUIL-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Draemere plc only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Quillfen",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Vyskta",
+   "email": "alder.vyskta@draemere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wilf Giaxjo",
+   "email": "wilf.giaxjo@quillfen.example",
+   "title": "Sales and Service Representative"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Rest of term",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "1950",
+     "description": "Upgrade, rest of term",
+     "upgrade_from": {
+      "sku": "QLL-CALIB-INSTR-YEAR",
+      "quantity": "1",
+      "remaining_months": 9
+     },
+     "sku": "PLAT-PLUS"
+    }
+   ]
+  }
+ ]
+}

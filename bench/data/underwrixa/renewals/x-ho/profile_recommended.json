@@ -1,0 +1,28 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "policy_system",
+  "broker_inbox"
+ ],
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "application",
+ "segment": "enterprise",
+ "signals": {
+  "cases_straight_through": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 15
+  },
+  "referral_overrides": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "backtest_passed",
+  "first_line_live"
+ ],
+ "weights": "recommended"
+}

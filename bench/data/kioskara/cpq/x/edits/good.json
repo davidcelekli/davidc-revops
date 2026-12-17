@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "467000",
+    "billing": "recurring",
+    "currency": "JPY"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "KSK-LEASE-FREEZ",
+   "currency": "JPY",
+   "set": {
+    "list_price": "133480"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price JPY",
+   "set": {
+    "config": {
+     "currency": "JPY",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "133480"
+      },
+      {
+       "from": "20",
+       "unit_price": "120132"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

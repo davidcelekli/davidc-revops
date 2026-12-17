@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 3,
+      "quote": "This Order Form takes effect on 1 November 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 October 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 3,
+      "quote": "This Order Form takes effect on 1 November 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 October 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Billing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 3,
+      "quote": "All invoices are due and payable within 45 days of the invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 3,
+      "quote": "A party that does not wish the Agreement to renew shall give the other party written notice not less than 3 months prior to the expiration of the then-current term.",
+      "value": "3 months"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "This Order Form takes effect on 1 November 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 October 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 48
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signed On: 23 October 2024",
+      "value": "2024-10-23"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "This Order Form takes effect on 8 November 2024 and remains in force for a period of 36 months, expiring at the end of the day on 31 October 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": 36
+    }
+  ]
+}

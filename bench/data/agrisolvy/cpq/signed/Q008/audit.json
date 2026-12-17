@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AGRI-Q008",
+      "quote_sha256": "49fa8cfa239bff30f5bb0d7746a05eb75a5aa369ba8a52831f1fd1f4818c4e74",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Stythlo",
+          "email": "alder.stythlo@teipoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Jofei",
+          "email": "wilf.jofei@agrisolvy.example"
+        }
+      ],
+      "document_sha256": "2cc29bcbaa32c7e291e479126266d78e6405a62091b683d9295f671c0069b803",
+      "manifest_sha256": "d42a6e70f231527094bd063a45488f2616d978de4364d2e0b8b5a2b3265dd36c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "554737dfb895a0da3efcc24f1e783ded476cf12dbc85eba92271573d52bcd9ed"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Stythlo",
+      "email": "alder.stythlo@teipoint.example",
+      "signature_text": "Alder Stythlo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2cc29bcbaa32c7e291e479126266d78e6405a62091b683d9295f671c0069b803",
+      "manifest_sha256": "d42a6e70f231527094bd063a45488f2616d978de4364d2e0b8b5a2b3265dd36c",
+      "prev_hash": "554737dfb895a0da3efcc24f1e783ded476cf12dbc85eba92271573d52bcd9ed",
+      "hash": "b8ef72c75333d9d1cf79a9ede242b147ecdf6ccc6aef9e005a7ae8a6b6eb7ac9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Jofei",
+      "email": "wilf.jofei@agrisolvy.example",
+      "signature_text": "Wilf Jofei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2cc29bcbaa32c7e291e479126266d78e6405a62091b683d9295f671c0069b803",
+      "manifest_sha256": "d42a6e70f231527094bd063a45488f2616d978de4364d2e0b8b5a2b3265dd36c",
+      "prev_hash": "b8ef72c75333d9d1cf79a9ede242b147ecdf6ccc6aef9e005a7ae8a6b6eb7ac9",
+      "hash": "44ee858594d0579e817175ed349cefefa6db83c3e9d0da3c6bb48215cfc654b3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2cc29bcbaa32c7e291e479126266d78e6405a62091b683d9295f671c0069b803",
+      "manifest_sha256": "d42a6e70f231527094bd063a45488f2616d978de4364d2e0b8b5a2b3265dd36c",
+      "prev_hash": "44ee858594d0579e817175ed349cefefa6db83c3e9d0da3c6bb48215cfc654b3",
+      "hash": "cecaa91f05a7aa8d0bc32543d56631548efc5dbc2d7c2afe4cef0fbdffb57b15"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7e516862e81958796ee69a52c995b1b0802b8b75b9fc8eeecd30c376e5c66327",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2cc29bcbaa32c7e291e479126266d78e6405a62091b683d9295f671c0069b803",
+      "manifest_sha256": "d42a6e70f231527094bd063a45488f2616d978de4364d2e0b8b5a2b3265dd36c",
+      "prev_hash": "cecaa91f05a7aa8d0bc32543d56631548efc5dbc2d7c2afe4cef0fbdffb57b15",
+      "hash": "b9716d96fdf6505fc74645b13cdd57610a687989f752c705746d807ee054fa8c"
+    }
+  ]
+}

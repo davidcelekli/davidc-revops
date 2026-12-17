@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "11 Example Road",
+    "billing_contact": "Wilf Beltthysk",
+    "billing_email": "ap@ruxtouv.example",
+    "company_number": "CN-26925",
+    "name": "Ruxtouv SA",
+    "phone": "555-0145",
+    "po_number": "PO-3719",
+    "registered_address": "19 Example Road",
+    "tax_id": "EX-TAX-614863"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "58",
+      "sku": "BTN-STAND-SLAB"
+    }
+  ],
+  "name": "Order form: Ruxtouv SA",
+  "signatories": [
+    {
+      "email": "wilf.beltthysk@ruxtouv.example",
+      "name": "Wilf Beltthysk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.meishaev@betonrix.example",
+      "name": "Liv Meishaev",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Ruxtouv SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Operations for Ruxtouv SA"
+  }
+}

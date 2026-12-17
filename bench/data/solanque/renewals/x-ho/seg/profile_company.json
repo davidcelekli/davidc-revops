@@ -1,0 +1,12 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "signals": {
+  "cleaning_overdue_share": {
+   "direction": "lower",
+   "label": "cleaning overdue share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

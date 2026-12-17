@@ -1,0 +1,379 @@
+{
+  "account": "Laexworks",
+  "account_id": "A00012",
+  "arr": [
+    {
+      "arr": 136080,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 216720,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 342720,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-04-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-019",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Bryn Tithpath",
+        "Edda Largriath"
+      ],
+      "specials": [
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-04-29"
+    },
+    {
+      "annuals": [
+        136080,
+        216720,
+        342720
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-20",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2024-0129",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 136080,
+          "end": "2025-05-31",
+          "fee": 136080,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1008,
+          "qty": 135,
+          "start": "2024-06-01"
+        },
+        {
+          "annual": 216720,
+          "end": "2026-05-31",
+          "fee": 216720,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1008,
+          "qty": 215,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 342720,
+          "end": "2027-05-31",
+          "fee": 342720,
+          "label": "Year 3",
+          "months": 12,
+          "price": 1008,
+          "qty": 340,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Growth edition",
+      "quote_total": 695520,
+      "recurring": 695520,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Cass Moskshaess",
+        "Dace Sygrian"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 10950,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 695520,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2024-12-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Wyn Bravel",
+        "Gale Kalqualt"
+      ],
+      "specials": [],
+      "start": "2025-01-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "customer": "Dyford",
+      "date": "2026-01-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.html",
+      "format": "html",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "prev_number": "OF-2024-9019",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Yara Trurntylt",
+        "Ivo Priaka"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        }
+      ],
+      "start": "2026-02-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 136080,
+        "date": "2024-06-01",
+        "due": "2024-09-29",
+        "end": "2025-05-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 216720,
+        "date": "2025-06-01",
+        "due": "2025-09-29",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 342720,
+        "date": "2026-06-01",
+        "due": "2026-09-29",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Dyford",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Counterparts": "Section 6",
+    "Export Control": "Section 7",
+    "Fees": "Section 1",
+    "Liability": "Section 9",
+    "Prevention of Bribery": "Section 5",
+    "Proprietary Rights": "Section 8",
+    "Special Terms": "Section 4",
+    "Support": "Section 10",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 136080,
+      "doc": "order",
+      "end": "2025-05-31",
+      "line": "Growth edition",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 216720,
+      "doc": "order",
+      "end": "2026-05-31",
+      "line": "Growth edition",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 342720,
+      "doc": "order",
+      "end": "2027-05-31",
+      "line": "Growth edition",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "amend"
+}

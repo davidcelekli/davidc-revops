@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NOTA-Q004",
+      "quote_sha256": "62d33cf57b83320dc539487d4fee2fa88667f352551c234b330b5d6aff443a62",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wyn Preisdi",
+          "email": "wyn.preisdi@wocraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Perrin Jeiltnu",
+          "email": "perrin.jeiltnu@notarille.example"
+        }
+      ],
+      "document_sha256": "bbfdb24f9d60603c606090dcb7553dde64dc21a20b8c1cf1a908cd5409862cb5",
+      "manifest_sha256": "39fe9984c5b0e2a40fd1d86425d76778fd3d05acf41aa21890bc89a330124f1f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c5268e8da8364a01984d81ec1529a034823015ec24917b069916955d6e59cd46"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wyn Preisdi",
+      "email": "wyn.preisdi@wocraft.example",
+      "signature_text": "Wyn Preisdi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bbfdb24f9d60603c606090dcb7553dde64dc21a20b8c1cf1a908cd5409862cb5",
+      "manifest_sha256": "39fe9984c5b0e2a40fd1d86425d76778fd3d05acf41aa21890bc89a330124f1f",
+      "prev_hash": "c5268e8da8364a01984d81ec1529a034823015ec24917b069916955d6e59cd46",
+      "hash": "8be985cf33372019c23d309ddda7f7dab2cacfd95ae83ce02c30575381220956"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Perrin Jeiltnu",
+      "email": "perrin.jeiltnu@notarille.example",
+      "signature_text": "Perrin Jeiltnu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bbfdb24f9d60603c606090dcb7553dde64dc21a20b8c1cf1a908cd5409862cb5",
+      "manifest_sha256": "39fe9984c5b0e2a40fd1d86425d76778fd3d05acf41aa21890bc89a330124f1f",
+      "prev_hash": "8be985cf33372019c23d309ddda7f7dab2cacfd95ae83ce02c30575381220956",
+      "hash": "0446a032f6a399a91afc995914cdbb64517a37261f76f58ec9f2a3e271d35c02"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bbfdb24f9d60603c606090dcb7553dde64dc21a20b8c1cf1a908cd5409862cb5",
+      "manifest_sha256": "39fe9984c5b0e2a40fd1d86425d76778fd3d05acf41aa21890bc89a330124f1f",
+      "prev_hash": "0446a032f6a399a91afc995914cdbb64517a37261f76f58ec9f2a3e271d35c02",
+      "hash": "325c09f2d81a3f514c47aaa2ab451139350a56ad7bcb4fdc79ca370ca4c3c334"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d72c03b64490e2be3b774564b4651721bd05157201081fdde72a8846f78b3ddb",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bbfdb24f9d60603c606090dcb7553dde64dc21a20b8c1cf1a908cd5409862cb5",
+      "manifest_sha256": "39fe9984c5b0e2a40fd1d86425d76778fd3d05acf41aa21890bc89a330124f1f",
+      "prev_hash": "325c09f2d81a3f514c47aaa2ab451139350a56ad7bcb4fdc79ca370ca4c3c334",
+      "hash": "c7c346dc37785dcaace8fd37e38c9bb134b015b54a6effbcb8a5c38a08c976b9"
+    }
+  ]
+}

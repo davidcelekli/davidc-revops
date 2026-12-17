@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hirnwell LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Pushias",
+      "email": "odo.pushias@hirnwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Pöuquyrk",
+      "email": "zev.pouquyrk@gridovar.example",
+      "title": "Project Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "27427ee0627ce242d141c6ac1f17ad93a2110ba9c36d2d9f22afc4210c3cb171",
+    "document.html": "c350ebdfb19dc3e49f47a04b7bb6165acc6deb66c9206d0032c967304dae3c38",
+    "document.pdf": "d2c6b094480552aea551e888499a6663c6bc07ede7d92cd28c9b43c0ece6457d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4d0f0625bfa20857978371441a56cc6449f3658850e3341c2c0abf47ba39fa93",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

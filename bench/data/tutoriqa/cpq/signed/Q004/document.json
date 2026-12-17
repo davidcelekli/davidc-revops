@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bouport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bea Mouwo",
+      "email": "bea.mouwo@bouport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Jelly",
+      "email": "wilf.jelly@tutoriqa.example",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "29b22c05128a1be5931a1e4ab5cf5f80d6ba98fc3aac9f846dc3ddac2b970ebd",
+    "document.html": "69c8faf9a24b1131d04cedf0ee9b11e11d533b13f1702ff161b0255bf74e3cd8",
+    "document.pdf": "2752f3057d4ecf453783cb2d824507d7104ff75a7cb99bd08d7d91805594ff64"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "32b391292b2f215d44957d72f7abb0fe540162c4ea39471307b48555a77bb3e1",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "account": "Kaegrove",
+  "account_id": "A00241",
+  "arr": [
+    {
+      "arr": 441600,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "annuals": [
+        441600
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-20",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 120,
+      "number": "OF-2024-0419",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 441600,
+          "end": "2027-01-31",
+          "fee": 1324800,
+          "label": "Period 1",
+          "months": 36,
+          "price": 3840,
+          "qty": 115,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Network access plan",
+      "quote_total": 1364544,
+      "recurring": 1324800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Sable Shyvuv",
+        "Odo Lyrend"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 8850
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 180
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 1324800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Quiarkline BV",
+          "what": "party"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.html",
+      "format": "html",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Tove Neiqueir",
+        "Xan Thitras"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2026-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 441600,
+        "date": "2024-02-01",
+        "due": "2024-05-31",
+        "end": "2025-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 441600,
+        "date": "2025-02-01",
+        "due": "2025-06-01",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 441600,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "moved_on": 20120,
+  "n": 4,
+  "new_party": "Quiarkline BV",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 12",
+    "Billing and Payment": "Section 3",
+    "Counterparts": "Section 6",
+    "Data Protection": "Section 7",
+    "Events Beyond Control": "Section 8",
+    "Fees": "Section 1",
+    "Liability": "Section 10",
+    "Order of Precedence": "Section 11",
+    "Proprietary Rights": "Section 9",
+    "Restrictions on Use": "Section 5",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 441600,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Network access plan",
+      "start": "2024-02-01"
+    }
+  ],
+  "story": "novation"
+}

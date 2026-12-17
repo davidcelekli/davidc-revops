@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,NZD
+PWM-HOSPI-EDITI,Hospital edition,platform,"Hospital edition (platform, per year)",10000,year,recurring,true,NZD
+PWM-INSUR-CLAIM-MODUL,Insurance claims module,modules,"Insurance claims module (modules, per year)",1100,year,recurring,true,NZD
+PWM-PET-OWNER-APP,Pet owner app,modules,"Pet owner app (modules, per year)",660,year,recurring,true,NZD
+PWM-PRACT-EDITI,Practice edition,platform,"Practice edition (platform, per year)",4400,year,recurring,true,NZD
+PWM-RECEP-TRAIN,Reception training,services,"Reception training (services, per day)",440,day,one_time,true,NZD
+PWM-RECOR-TRANS,Record transfer,services,"Record transfer (services, per project)",1100,project,one_time,true,NZD
+PWM-RETIR-LAB-LINK,Retired lab link,addons,"Retired lab link (addons, per year)",530,year,recurring,false,NZD
+PWM-SOLO-EDITI,Solo edition,platform,"Solo edition (platform, per year)",1800,year,recurring,true,NZD
+PWM-VET-LICEN,Vet licence,seats,"Vet licence (seats, per user)",50,user,recurring,true,NZD
+PWM-WEEKE-SUPPO,Weekend support,support,"Weekend support (support, per year)",1500,year,recurring,true,NZD

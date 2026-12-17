@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Giahub Ltd",
+      "value": "Giahub Ltd"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Expiry Date: March 31, 2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "When the term is over, it is over.",
+      "value": false
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-4",
+      "page": 2,
+      "quote": "For each thousand events consumed beyond the quota the Provider charges $3.20, without any prior order by the Customer being needed.",
+      "value": "3.20"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 2,
+      "quote": "All invoices are due and payable within 30 days of the invoice date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: March 26, 2025",
+      "value": "2025-03-26"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Giahub Ltd",
+      "value": "Giahub Ltd Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Expiry Date: March 31, 2027",
+      "value": "2027-04-30"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Commencement Date: April 1, 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Expiry Date: March 38, 2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

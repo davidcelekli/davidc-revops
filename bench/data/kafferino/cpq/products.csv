@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,BRL
+KFF-AREA-COACH-VISIT,Area coach visits,support,"Area coach visits (support, per year)",33000,year,recurring,true,BRL
+KFF-BARIS-SCHOO,Barista school,services,"Barista school (services, per day)",9500,day,one_time,true,BRL
+KFF-BEAN-SUPPL-AGREE,Bean supply agreement,supply,"Bean supply agreement (supply, per year)",48000,year,recurring,true,BRL
+KFF-FRANC-ENTRY-FEE,Franchise entry fee,services,"Franchise entry fee (services, per project)",24000,project,one_time,true,BRL
+KFF-MARKE-FUND-100,Marketing fund (per 100 of outlet sales),royalty,"Marketing fund (per 100 of outlet sales) (royalty, per sale)",2.8,sale,usage,true,BRL
+KFF-OUTLE-EQUIP-LEASE,Outlet equipment lease,seats,"Outlet equipment lease (seats, per outlet)",1085,outlet,recurring,true,BRL
+KFF-RETIR-CART-FORMA,Retired cart format,addons,"Retired cart format (addons, per year)",11000,year,recurring,false,BRL
+KFF-ROYAL-100-OUTLE,Royalty (per 100 of outlet sales),royalty,"Royalty (per 100 of outlet sales) (royalty, per sale)",11,sale,usage,true,BRL
+KFF-YEARL-BRAND-LICEN,Yearly brand licence,platform,"Yearly brand licence (platform, per year)",95100,year,recurring,true,BRL

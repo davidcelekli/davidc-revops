@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MOPS-Q001",
+      "quote_sha256": "fcd825e6cc099bcc9fe87de053f13ae64c750486484bbb5905d87775aa7d7337",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lene Bese",
+          "email": "lene.bese@boumfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Alder Kisbisk",
+          "email": "alder.kisbisk@mopsworth.example"
+        }
+      ],
+      "document_sha256": "378cb12cd3869a5740bb219969a9293c43a8cd05ea65fee1be9ed60d5e8167b3",
+      "manifest_sha256": "3d34ceea30ee7de18607aaae88f7275391bd2eccac468eaf6749300afa0a10ca",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "cd09692b375f65e3606d08e6a67a6f4aa2b86b006a812da0c854b3e0532553c9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lene Bese",
+      "email": "lene.bese@boumfield.example",
+      "signature_text": "Lene Bese",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "378cb12cd3869a5740bb219969a9293c43a8cd05ea65fee1be9ed60d5e8167b3",
+      "manifest_sha256": "3d34ceea30ee7de18607aaae88f7275391bd2eccac468eaf6749300afa0a10ca",
+      "prev_hash": "cd09692b375f65e3606d08e6a67a6f4aa2b86b006a812da0c854b3e0532553c9",
+      "hash": "2fd07b8b68e5352d82d24e56d8668a2bdd1b8f0118c7b40676d00b01ff42eb24"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Alder Kisbisk",
+      "email": "alder.kisbisk@mopsworth.example",
+      "signature_text": "Alder Kisbisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "378cb12cd3869a5740bb219969a9293c43a8cd05ea65fee1be9ed60d5e8167b3",
+      "manifest_sha256": "3d34ceea30ee7de18607aaae88f7275391bd2eccac468eaf6749300afa0a10ca",
+      "prev_hash": "2fd07b8b68e5352d82d24e56d8668a2bdd1b8f0118c7b40676d00b01ff42eb24",
+      "hash": "62676b4fda366130de461a875aa1b845d64213a58c81aeee1015fc3ae3631a1f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "378cb12cd3869a5740bb219969a9293c43a8cd05ea65fee1be9ed60d5e8167b3",
+      "manifest_sha256": "3d34ceea30ee7de18607aaae88f7275391bd2eccac468eaf6749300afa0a10ca",
+      "prev_hash": "62676b4fda366130de461a875aa1b845d64213a58c81aeee1015fc3ae3631a1f",
+      "hash": "f6d5c8a16b39b33c54a39c025863d8968d2bb714fdfa2b90b189170206932a09"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "06d68e894c4790d304c8580995fcc7a7394fe36fd663b7aea31b2a06aef08d17",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "378cb12cd3869a5740bb219969a9293c43a8cd05ea65fee1be9ed60d5e8167b3",
+      "manifest_sha256": "3d34ceea30ee7de18607aaae88f7275391bd2eccac468eaf6749300afa0a10ca",
+      "prev_hash": "f6d5c8a16b39b33c54a39c025863d8968d2bb714fdfa2b90b189170206932a09",
+      "hash": "aef31849d53e5ee20597c5cdcfe82f9839b9cecce49ac201b5f959e328b1c804"
+    }
+  ]
+}

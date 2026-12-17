@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Brinford GmbH",
+      "value": "Brinford GmbH"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: 23 December 2023",
+      "value": "2023-12-23"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 5,
+      "quote": "Total Contract Value: $73,800.00",
+      "value": "73800.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 5,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 30 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Client: Brinford GmbH",
+      "value": "Brinford GmbH Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongpage-9",
+      "page": 6,
+      "quote": "For each thousand events consumed beyond the quota the Provider charges $3.20, without any prior order by the Customer being needed.",
+      "value": "3.20"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription End Date: 38 December 2026",
+      "value": "2026-12-31"
+    }
+  ]
+}

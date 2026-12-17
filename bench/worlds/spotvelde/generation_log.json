@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "accounts": 406,
+  "activities": 1535,
+  "amendments": 55,
+  "approvals": 112,
+  "arr_movements": 1032,
+  "calls": 4,
+  "close_date_changes": 420,
+  "contact_roles": 882,
+  "contacts": 1244,
+  "contracts": 163,
+  "crm_fields": 12,
+  "departments": 10,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 27,
+  "events": 2,
+  "forecast_calls": 206,
+  "health_signals": 584,
+  "invoices": 361,
+  "opportunities": 442,
+  "opportunity_changes": 1085,
+  "plants": 140,
+  "price_changes": 43,
+  "price_rules": 7,
+  "products": 46,
+  "prospects": 92,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 989,
+  "stage_events": 1772,
+  "stages": 6,
+  "targets": 111,
+  "territories": 18,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 48,
+   "finding_type": "long_silence",
+   "n": 0,
+   "reason": "no open deal old enough",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 49,
+   "finding_type": "quiet_decoy",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 49,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "spotvelde"
+}

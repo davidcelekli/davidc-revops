@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 10%.",
+      "value": 10
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Thiarkford Oy",
+      "value": "Thiarkford Oy"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 April 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 10%.",
+      "value": 11
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Thiarkford Oy",
+      "value": "Thiarkford Oy Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: 1 April 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 17%.",
+      "value": 10
+    }
+  ]
+}

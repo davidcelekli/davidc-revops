@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q06": {
+   "answer": "They found out from the invoice. We refunded about forty and stopped counting.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "pricing-change-surprises-customers"
+   ]
+  },
+  "CAD-Q01": {
+   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CPQ-Q07": {
+   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "product-launched-before-quoting-ready"
+   ]
+  },
+  "CSM-Q09": {
+   "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "owned-account-leads-misrouted"
+   ]
+  },
+  "DDK-Q01": {
+   "answer": "It depends who you ask. Approvals are in chat.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-discount-authority"
+   ]
+  },
+  "FCS-Q01": {
+   "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q11": {
+   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q13": {
+   "answer": "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q14": {
+   "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
+  },
+  "PIP-Q06": {
+   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "redlines-on-every-deal"
+   ]
+  },
+  "REN-Q02": {
+   "answer": "Nobody calls between onboarding and the renewal notice.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "contact-only-at-renewal"
+   ]
+  },
+  "REN-Q05": {
+   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RPT-Q03": {
+   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q07": {
+   "answer": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unplanned-ramp-and-attrition"
+   ]
+  },
+  "SUP-Q02": {
+   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SYS-Q02": {
+   "answer": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "manual-provisioning-after-close"
+   ]
+  },
+  "SYS-Q03": {
+   "answer": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "booked-deal-differs-from-contract"
+   ]
+  }
+ },
+ "maturity": {
+  "cpq-quoting": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  }
+ }
+}

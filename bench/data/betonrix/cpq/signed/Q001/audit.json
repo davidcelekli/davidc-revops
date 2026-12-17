@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BETO-Q001",
+      "quote_sha256": "6f73281d832110c416a73bce33858f072e0bfbe48c3e27ef5b9b6a6fd289b991",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wilf Beltthysk",
+          "email": "wilf.beltthysk@ruxtouv.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Liv Meishaev",
+          "email": "liv.meishaev@betonrix.example"
+        }
+      ],
+      "document_sha256": "062f3d068d7fda2961071d4b3b5cf8f56e0222eba61be65201ae76528f3e710c",
+      "manifest_sha256": "2743ebd57d99da883072483b4e398e689bebd8a2dc38cde44f0f9c0d89af07d7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "152880e784f0c83c0eaa8529432d5553d588e30cba9d9ca0bb7d94131299a786"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wilf Beltthysk",
+      "email": "wilf.beltthysk@ruxtouv.example",
+      "signature_text": "Wilf Beltthysk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "062f3d068d7fda2961071d4b3b5cf8f56e0222eba61be65201ae76528f3e710c",
+      "manifest_sha256": "2743ebd57d99da883072483b4e398e689bebd8a2dc38cde44f0f9c0d89af07d7",
+      "prev_hash": "152880e784f0c83c0eaa8529432d5553d588e30cba9d9ca0bb7d94131299a786",
+      "hash": "05484240ac7c14c201aeae8fedd7128cecc8017b7b187bb0cfa76905dfa2793d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Liv Meishaev",
+      "email": "liv.meishaev@betonrix.example",
+      "signature_text": "Liv Meishaev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "062f3d068d7fda2961071d4b3b5cf8f56e0222eba61be65201ae76528f3e710c",
+      "manifest_sha256": "2743ebd57d99da883072483b4e398e689bebd8a2dc38cde44f0f9c0d89af07d7",
+      "prev_hash": "05484240ac7c14c201aeae8fedd7128cecc8017b7b187bb0cfa76905dfa2793d",
+      "hash": "4ee590180b338d72dfa289ae822328d6c43f4b211e2f4fce6081c322ecc59e8c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "062f3d068d7fda2961071d4b3b5cf8f56e0222eba61be65201ae76528f3e710c",
+      "manifest_sha256": "2743ebd57d99da883072483b4e398e689bebd8a2dc38cde44f0f9c0d89af07d7",
+      "prev_hash": "4ee590180b338d72dfa289ae822328d6c43f4b211e2f4fce6081c322ecc59e8c",
+      "hash": "2d09422f5663b018c78c3c5ce2aaf193d8b1c08e27b8444677a76af775f73f75"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cfad75513f2678cb6e0e61889b9018a4bb722cfbd58b55e2f535590523d62add",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "062f3d068d7fda2961071d4b3b5cf8f56e0222eba61be65201ae76528f3e710c",
+      "manifest_sha256": "2743ebd57d99da883072483b4e398e689bebd8a2dc38cde44f0f9c0d89af07d7",
+      "prev_hash": "2d09422f5663b018c78c3c5ce2aaf193d8b1c08e27b8444677a76af775f73f75",
+      "hash": "9a453fcaabb6f0719bafb6a4f0ddf5cf57e217de10aab7801623f96d4bd20dbd"
+    }
+  ]
+}

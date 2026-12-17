@@ -5,6 +5,7 @@ Credit: Gradia (https://www.gradiahq.com), an independent AI research lab; its e
     python3 bench/report.py --cases bench/out/<run_id>/cases --slot candidate [--baseline <sha>]
                             [--out bench/reports/<run_id>] [--workers 16]
     python3 bench/report.py --cases bench/out/<run_id>/cases --slot baseline     # freeze
+                            [--from-report bench/reports/<run_id>]               # reuse that report's attempts
 
 Candidate: each shard goes through `python3 <gradia>/gradia/agent_eval.py --cases <shard> --agent
 bench/adapter.py:grade --slot candidate --output <fresh>` (shards run concurrently). The frozen baseline
@@ -14,7 +15,8 @@ gradia.evaluation_checks.evaluate, imported by file path, scores baseline vs can
 
 Baseline: same runner with --slot baseline into bench/baselines/<pack_sha>/shards/, plus manifest.json
 (fingerprints) and bench/baselines/current (the sha the gate compares against by default). Write-once:
-an existing baseline folder or output file is never replaced.
+an existing baseline folder or output file is never replaced. With --from-report the attempts are taken from a
+finished candidate report of the same run (same pack, data, keys and cases) instead of grading every case again.
 
 Nothing is written inside gradia-main (bytecode writing is off for the import and the runner).
 Stdlib only, Python 3.10+.
@@ -114,6 +116,39 @@ def resolve_baseline(baselines, sha):
     return sha, d
 
 
+def write_lines(path, ds):
+    """One case per line: a baseline of 200,000 cases stays small and its diffs stay readable."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    head = {k: v for k, v in ds.items() if k != "cases"}
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(head, sort_keys=True, ensure_ascii=False)[:-1] + ', "cases": [\n')
+        fh.write(",\n".join(json.dumps(c, sort_keys=True, ensure_ascii=False) for c in ds["cases"]) + "\n]}\n")
+
+
+def attempts_from_report(report_dir, index):
+    """shard -> dataset whose baseline attempts are a finished report's candidate attempts, after checking that
+    the report graded exactly this run: same pack, data, keys, shards, cases and expected values."""
+    sc = adapter.load_json(os.path.join(report_dir, "scorecard.json"))
+    for k in ("pack_sha", "data_fingerprint", "keys_fingerprint", "run_dir"):
+        if sc.get(k) != index[k]:
+            raise Refused(f"{rel(report_dir)} graded another run: {k} differs")
+    if sorted(sc["shards"]) != sorted(index["shards"]):
+        raise Refused(f"{rel(report_dir)} graded other shards")
+    out, seen = {}, set()
+    for name in sorted(index["shards"]):
+        ds = adapter.load_json(os.path.join(report_dir, "results", f"{name}.candidate.json"))
+        cases = []
+        for c in ds["cases"]:
+            if "candidate" not in c or c["id"] not in index["cases"]:
+                raise Refused(f"{name}: case {c['id']} has no attempt or is not in this run")
+            seen.add(c["id"])
+            cases.append({"id": c["id"], "expected": c["expected"], "baseline": c["candidate"]})
+        out[name] = dict({k: v for k, v in ds.items() if k != "cases"}, cases=cases)
+    if len(seen) != len(index["cases"]):
+        raise Refused(f"{rel(report_dir)} has {len(seen)} of {len(index['cases'])} cases")
+    return out
+
+
 def freeze_baseline(a, index, gradia_home):
     sha = index["pack_sha"]
     root = baseline_root(a.baselines)
@@ -121,7 +156,13 @@ def freeze_baseline(a, index, gradia_home):
     if os.path.exists(d):
         raise Refused(f"baseline {rel(d)} exists; baselines are write-once")
     names = sorted(index["shards"])
-    results, _ = run_shards(gradia_home, a.cases, names, "baseline", os.path.join(d, "shards"), a.workers, a.timeout)
+    if a.from_report:
+        results = attempts_from_report(a.from_report, index)
+        for name in names:
+            write_lines(os.path.join(d, "shards", f"{name}.baseline.json"), results[name])
+    else:
+        results, _ = run_shards(gradia_home, a.cases, names, "baseline", os.path.join(d, "shards"), a.workers,
+                                a.timeout)
     counts = {s: 0 for s in ("completed", "error")}
     for ds in results.values():
         for c in ds["cases"]:
@@ -129,6 +170,9 @@ def freeze_baseline(a, index, gradia_home):
     manifest = {"schema": "revops-bench.baseline.v1", "pack_sha": sha, "run_dir": index["run_dir"],
                 "data_fingerprint": index["data_fingerprint"], "keys_fingerprint": index["keys_fingerprint"],
                 "shards": names, "cases": len(index["cases"]), "attempts": counts}
+    if a.from_report:
+        manifest["run_dir"] = "bench/out/" + os.path.basename(adapter.resolve(index["run_dir"]).rstrip("/"))
+        manifest["frozen_from"] = "the candidate attempts of this run's report"
     write_json(os.path.join(d, "manifest.json"), manifest)
     with open(os.path.join(root, "current"), "w", encoding="utf-8") as fh:
         fh.write(sha + "\n")
@@ -366,6 +410,7 @@ def main(argv=None):
     ap.add_argument("--out", help="fresh report folder (candidate; default bench/reports/<run_id>)")
     ap.add_argument("--baseline", help="baseline pack sha (default: bench/baselines/current)")
     ap.add_argument("--baselines", help="baselines root (default bench/baselines)")
+    ap.add_argument("--from-report", help="with --slot baseline: freeze this finished candidate report's attempts")
     ap.add_argument("--gradia", default=DEFAULT_GRADIA)
     ap.add_argument("--workers", type=int, default=min(16, 2 * (os.cpu_count() or 2)),
                     help="concurrent shards (agent_eval is latency-bound: ~1 s per case on one worker)")
@@ -375,6 +420,8 @@ def main(argv=None):
     try:
         index = adapter.load_json(os.path.join(a.cases, "index.json"))
         evaluate = load_evaluate(a.gradia)
+        if a.from_report and a.slot != "baseline":
+            raise Refused("--from-report goes with --slot baseline")
         if a.slot == "baseline":
             m = freeze_baseline(a, index, a.gradia)
             print(json.dumps({"baseline": m["pack_sha"], "shards": len(m["shards"]), "cases": m["cases"],

@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Triavfield AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Triavfield AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40321",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Cass Nugreirk",
+  "billing_email": "ap@triavfield.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Triavfield AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cass Nugreirk",
+   "email": "cass.nugreirk@triavfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "HLP-AGENT-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "HLP-ESCAL-DESK"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "227.15",
+   "sku": "HLP-CONNE-INBOX"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "HLP-KNOWL-IMPOR"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "HLP-TONE-WORKS"
+  }
+ ]
+}

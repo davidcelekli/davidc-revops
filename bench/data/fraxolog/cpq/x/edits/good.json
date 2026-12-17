@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "2080",
+    "billing": "recurring",
+    "currency": "PLN"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "FRX-DISPA-SEAT",
+   "currency": "PLN",
+   "set": {
+    "list_price": "1460"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price PLN",
+   "set": {
+    "config": {
+     "currency": "PLN",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "1460"
+      },
+      {
+       "from": "20",
+       "unit_price": "1314"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wuspoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Storncou",
+      "email": "xan.storncou@wuspoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Kaskhy",
+      "email": "fia.kaskhy@tavolzi.example",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "files": {
+    "document.md": "91331b2bc84335ba3fd64f61463ee1aae5032b2a8bcab26f18b0ba37f154cc1d",
+    "document.html": "5fc9ff49546e52e33ce8868802b246eeb77b6add0de9cbcce8858c4e8604cf2b",
+    "document.pdf": "525a70c6dc50b87136efcae7bd91955d3288a5d9575b661649e8b924c61b479b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c2ce4e6353c06f54ad317f38332d7b70afe904e8c0395dd82be80ee6110fa144",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "account": "Shugate",
+  "account_id": "A00054",
+  "arr": [
+    {
+      "arr": 10080,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 15120,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 25200,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "ES",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        10080,
+        15120,
+        25200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2024-0314",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 10080,
+          "end": "2025-10-31",
+          "fee": 10080,
+          "label": "Year 1",
+          "months": 12,
+          "price": 504,
+          "qty": 20,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 15120,
+          "end": "2026-10-31",
+          "fee": 15120,
+          "label": "Year 2",
+          "months": 12,
+          "price": 504,
+          "qty": 30,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 25200,
+          "end": "2027-10-31",
+          "fee": 25200,
+          "label": "Year 3",
+          "months": 12,
+          "price": 504,
+          "qty": 50,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Rooftop lease",
+      "quote_total": 54432,
+      "recurring": 50400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Yves Quaetev",
+        "Sable Siteir"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 50400,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Grynmark",
+          "what": "party"
+        }
+      ],
+      "date": "2025-10-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.html",
+      "format": "html",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Yves Quaetev",
+        "Yara Diasdry"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        }
+      ],
+      "start": "2025-11-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-08-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 2520,
+        "date": "2024-11-01",
+        "due": "2024-12-16",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2025-02-01",
+        "due": "2025-03-18",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2025-05-01",
+        "due": "2025-06-15",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3780,
+        "date": "2025-11-01",
+        "due": "2025-12-16",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3780,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 3780,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 3780,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 6300,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 6300,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 6300,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 6300,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "moved_on": 20393,
+  "n": 3,
+  "new_party": "Grynmark",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 19",
+    "Applicable Law and Place of Jurisdiction": "Section 12",
+    "Billing and Payment": "Section 4",
+    "Claims by Third Parties": "Section 13",
+    "Fees": "Section 2",
+    "Form of Conclusion": "Section 9",
+    "House rules": "Section 6",
+    "If part of this does not hold up": "Section 18",
+    "Keeping things private": "Section 8",
+    "Nature of Generated Output": "Section 20",
+    "No favours": "Section 7",
+    "Ranking of the Tender Documents": "Section 16",
+    "Special Terms": "Section 5",
+    "Talking about each other in public": "Section 17",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 11",
+    "Training Data and Privacy": "Section 10",
+    "Transport and Liability Cover": "Section 14",
+    "Who owns what": "Section 15",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 10080,
+      "doc": "order",
+      "end": "2025-10-31",
+      "line": "Rooftop lease",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 15120,
+      "doc": "order",
+      "end": "2026-10-31",
+      "line": "Rooftop lease",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 25200,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Rooftop lease",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "novation"
+}

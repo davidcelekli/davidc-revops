@@ -1,0 +1,181 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000012,Drivport AG,drivport.example,Hotels,,,52,ES,,Public,private,operations,crm-y;warehouse-x,12.86,No budget,,18837.6
+O000024,Zoumark,zoumark.example,Warehousing,,,53,ES,,Public,private,automation,crm-y;warehouse-x,3.04,,,18297.9
+O000030,Quaemark plc,quaemark.example,Sports clubs,,,40,PT,,Private,private,reporting,crm-y,24.36,Timing,,19698.44
+O000031,Shaford LLC,shaford.example,Sports clubs,,,24,PT,,Series A,private,operations,bi-k;crm-y;erp-z,6.21,Competitor,Tamberlyn,21521.38
+O000032,Lyskpoint Inc,lyskpoint.example,Warehousing,,,35,ES,,Seed,private,analytics,crm-y,17.37,Timing,,19476.45
+O000038,Quyport plc,quyport.example,Warehousing,,,7900,PT,,Series B,public,automation,hris-h,4.45,Champion left,,97750
+O000042,Grynmark,grynmark.example,Food processing,,,350,ES,,Seed,private,analytics,billing-q;ticketing-t;warehouse-x,3.91,Champion left,,71955
+O000046,Wouwell Pty Ltd,wouwell.example,Hotels,,,6077,PT,,Series C,public,operations,bi-k;billing-q,1.38,Price,Vantleigh,412345.28
+O000047,Greirridge,greirridge.example,Hotels,,,65,ES,,Public,private,automation,bi-k;payments-p,28.91,Competitor,Fernbrook,18825
+O000048,Zyhub,zyhub.example,Hotels,,,38,ES,,Private,private,operations,bi-k;hris-h,7.5,,,18825
+O000049,Fivbres Ltd,fivbres.example,Hotels,,,3301,ES,,Private,private,compliance,crm-y;erp-z;hris-h,12.13,No budget,,81460
+O000050,Zyrby,zyrby.example,Sports clubs,,,5145,PT,,Private,private,operations,ticketing-t,1.55,,,107590
+O000051,Shouthloft,shouthloft.example,Food processing,,,401,ES,,Public,private,analytics,erp-z,29.29,Timing,Fernbrook,51592.17
+O000052,Drythbrei,drythbrei.example,Hotels,,,150,ES,,Private,private,reporting,crm-y,14.79,Timing,,62030.59
+O000058,Quiaford,quiaford.example,Food processing,,,465,ES,,Seed,private,automation,payments-p;warehouse-x,14.95,Timing,,70260.42
+O000059,Prirnwell,prirnwell.example,Food processing,,,156,ES,,Private,private,compliance,bi-k;hris-h;ticketing-t,7.45,No decision,,61647.16
+O000060,Reitys SA,reitys.example,Warehousing,,,20,ES,,Public,private,compliance,crm-y,8.42,,,22560.9
+O000062,Steissmere plc,steissmere.example,Hotels,,,785,ES,,Private,private,reporting,crm-y;hris-h;payments-p,24.65,Champion left,Tamberlyn,50900
+O000068,Prarnjys,prarnjys.example,Food processing,,,20,ES,,Seed,private,automation,bi-k;billing-q,21.11,No budget,,28280.67
+O000070,Siarnworks Inc,siarnworks.example,Food processing,,,269,ES,,Series A,private,automation,ticketing-t,22.86,No decision,Orrimoor,62702.64
+O000071,Stiandpoint Oy,stiandpoint.example,Warehousing,,,15,ES,,Series B,private,automation,erp-z,25.21,Champion left,,17319
+O000072,Mobase GmbH,mobase.example,Hotels,,,274,ES,,Series C,private,analytics,payments-p,6.78,Champion left,,52961.46
+O000080,Fyprol BV,fyprol.example,Hotels,,,925,ES,,Public,private,operations,crm-y;ticketing-t,9.94,Price,,90088.7
+O000081,Wulmere GmbH,wulmere.example,Food processing,,,8,PT,,Seed,private,analytics,payments-p,17.63,No decision,,17563.75
+O000091,Turgrove,turgrove.example,Food processing,,,21,ES,,Series C,private,automation,billing-q;hris-h;payments-p,24.76,Champion left,,17469.6
+O000092,Kyfield,kyfield.example,Sports clubs,,,2370,ES,,Public,private,automation,billing-q;erp-z,24.96,,,191435
+O000093,Jouskporn GmbH,jouskporn.example,Warehousing,,,304,ES,,Public,private,reporting,bi-k,29.84,Price,,69924.94
+O000094,Thabase GmbH,thabase.example,Warehousing,,,462,ES,,Series A,private,compliance,billing-q;erp-z,24.47,Missing feature,,71121.92
+O000099,Vuport GmbH,vuport.example,Hotels,,,33,PT,,Seed,private,automation,ticketing-t,3.15,Timing,,22344.19
+O000100,Mouthouth,mouthouth.example,Hotels,,,201,ES,,Series B,private,compliance,hris-h,21.17,Missing feature,,51545.3
+O000101,Grynzorn LLC,grynzorn.example,Hotels,,,112,ES,,Series A,private,automation,erp-z;ticketing-t,27.57,,,68029.4
+O000103,Hasshub,hasshub.example,Warehousing,,,313,ES,,Series B,private,compliance,billing-q;payments-p,26.1,No budget,,44745.03
+O000104,Nugrove,nugrove.example,Warehousing,,,230,PT,,Seed,private,reporting,crm-y;ticketing-t,26.03,Timing,Quessant,33035.58
+O000105,Zussfield,zussfield.example,Food processing,,,216,ES,,Private,private,reporting,erp-z,9.61,Champion left,,65853.44
+O000106,Shergo Inc,shergo.example,Food processing,,,173,ES,,Private,private,operations,billing-q;crm-y;ticketing-t,25.91,No decision,,57021.12
+O000110,Stilu,stilu.example,Food processing,,,3745,ES,,Series A,private,compliance,billing-q;payments-p;warehouse-x,24.27,Missing feature,,107453.51
+O000111,Gaegrass,gaegrass.example,Warehousing,,,4201,ES,,Series A,private,analytics,bi-k,15.61,Price,,124475
+O000112,Jelwell,jelwell.example,Food processing,,,89,PT,,Series B,private,automation,hris-h;warehouse-x,24.94,Missing feature,,53309.88
+O000116,Thyport GmbH,thyport.example,Hotels,,,9,ES,,Series B,private,operations,billing-q;payments-p,4.48,,Fernbrook,20195.46
+O000117,Grirnloft,grirnloft.example,Warehousing,,,811,ES,,Series C,private,operations,ticketing-t,8.07,No decision,,46784.32
+O000121,Homere,homere.example,Food processing,,,2781,ES,,Series A,private,reporting,crm-y;payments-p,25.15,,,92025.66
+O000122,Dreltstack,dreltstack.example,Sports clubs,,,41,ES,,Seed,private,automation,bi-k;hris-h,3.74,No budget,,18015.55
+O000123,Praemark,praemark.example,Warehousing,,,2791,PT,,Seed,private,analytics,erp-z;hris-h,18.81,Champion left,Tamberlyn,175113.6
+O000124,Prouxridge,prouxridge.example,Warehousing,,,34,ES,,Series B,private,automation,crm-y;ticketing-t,13.24,Champion left,,17450.75
+O000129,Toussgrove Inc,toussgrove.example,Sports clubs,,,77,ES,,Series C,private,compliance,bi-k;hris-h,23.36,Competitor,Vantleigh,18210.87
+O000136,Zoworks,zoworks.example,Hotels,,,136,ES,,Series B,private,compliance,billing-q;hris-h,7.78,Missing feature,,97536.18
+O000137,Haebase plc,haebase.example,Hotels,,,337,ES,,Series C,private,automation,warehouse-x,16.86,Timing,,35616.36
+O000143,Stoucraft Pty Ltd,stoucraft.example,Warehousing,,,864,ES,,Series A,private,analytics,billing-q,24.35,Price,,57730.32
+O000144,Quaport,quaport.example,Food processing,,,5911,PT,,Seed,private,operations,hris-h,21.78,Champion left,,80371.2
+O000146,Theline SA,theline.example,Warehousing,,,18,PT,,Private,private,reporting,billing-q;ticketing-t,4.75,,Quessant,17224.9
+O000147,Prexwiarn LLC,prexwiarn.example,Warehousing,,,191,ES,,Private,private,analytics,billing-q;crm-y;ticketing-t,7.69,No budget,,48442.68
+O000148,Taltstack Inc,taltstack.example,Food processing,,,55,ES,,Private,private,analytics,bi-k;hris-h;warehouse-x,12.96,,,17243.7
+O000153,Houpoint,houpoint.example,Food processing,,,1762,ES,,Public,private,compliance,bi-k;hris-h;warehouse-x,14.55,Timing,,91140
+O000154,Mosszes BV,mosszes.example,Food processing,,,875,ES,,Private,private,reporting,hris-h,20.09,Champion left,,306910
+O000156,Serkbase SA,serkbase.example,Warehousing,,,9,ES,,Series C,private,analytics,hris-h,17.71,Champion left,,18825
+O000164,Hivmark plc,hivmark.example,Sports clubs,,,57,PT,,Public,private,reporting,bi-k;payments-p;ticketing-t,27.76,Timing,Brightwold,17695.5
+O000165,Thouboss Inc,thouboss.example,Warehousing,,,9,ES,,Private,private,compliance,crm-y;warehouse-x,22.41,No decision,,18825
+O000166,Nivport Oy,nivport.example,Warehousing,,,32,ES,,Series A,private,operations,crm-y;hris-h;ticketing-t,11.92,Competitor,Quessant,20875
+O000168,Thaebrix BV,thaebrix.example,Hotels,,,29,ES,,Seed,private,compliance,bi-k;billing-q,2.51,Missing feature,Fernbrook,16080.46
+O000172,Triaworks,triaworks.example,Hotels,,,20,PT,,Public,private,analytics,hris-h,2.68,,,20292.39
+O000174,Viawu LLC,viawu.example,Food processing,,,74,PT,,Seed,private,analytics,payments-p;ticketing-t,20.2,No decision,Tamberlyn,16208.3
+O000175,Quultdral,quultdral.example,Warehousing,,,24,ES,,Seed,private,operations,crm-y;erp-z;hris-h,14.32,Champion left,,17300.2
+O000176,Troloft,troloft.example,Hotels,,,922,PT,,Series C,private,reporting,billing-q;crm-y;ticketing-t,19.49,Champion left,,168111.84
+O000181,Griskta,griskta.example,Warehousing,,,189,ES,,Series A,private,reporting,bi-k;billing-q,12.52,,,56100
+O000183,Fyjam AG,fyjam.example,Hotels,,,233,ES,,Series B,private,compliance,hris-h;ticketing-t,16.14,Price,,68460
+O000196,Shavale,shavale.example,Sports clubs,,,38,PT,,Series C,private,reporting,billing-q,3.13,,Vantleigh,27667.52
+O000204,Canline plc,canline.example,Food processing,,,65,ES,,Series B,private,analytics,payments-p,4.52,Competitor,Tamberlyn,25582.4
+O000205,Tystack Ltd,tystack.example,Warehousing,,,17,PT,,Series A,private,reporting,erp-z;ticketing-t,17.78,Missing feature,,17292.3
+O000209,Mernwell GmbH,mernwell.example,Warehousing,,,11,ES,,Series C,private,automation,crm-y;payments-p;ticketing-t,29.76,No decision,,20605.2
+O000217,Jindgrei BV,jindgrei.example,Hotels,,,67,ES,,Public,private,compliance,crm-y;payments-p,12.62,,,18825
+O000221,Sastack Oy,sastack.example,Warehousing,,,2021,ES,,Series A,private,compliance,ticketing-t,17.94,Missing feature,,119773.45
+O000222,Thuwell plc,thuwell.example,Hotels,,,10,PT,,Series C,private,operations,erp-z,4.14,,,17450.75
+O000223,Hilmere,hilmere.example,Sports clubs,,,545,ES,,Public,private,automation,bi-k;billing-q;warehouse-x,11.67,Missing feature,,39992.12
+O000224,Drystack GmbH,drystack.example,Food processing,,,13,ES,,Series A,private,reporting,crm-y;hris-h;payments-p,24.94,No decision,,17168.4
+O000229,Tathstelt LLC,tathstelt.example,Warehousing,,,1646,ES,,Seed,private,automation,bi-k;warehouse-x,29.96,,,213693.49
+O000230,Braeve Oy,braeve.example,Warehousing,,,29,ES,,Private,private,reporting,billing-q,21.4,No decision,,18825
+O000233,Rouford Inc,rouford.example,Warehousing,,,80,ES,,Private,private,compliance,erp-z,22.11,,Orrimoor,18034.35
+O000234,Thubase BV,thubase.example,Food processing,,,6194,ES,,Private,public,automation,bi-k;warehouse-x,10.11,No decision,,163474.36
+O000238,Tathworks,tathworks.example,Hotels,,,2078,PT,,Series C,private,reporting,billing-q,21.24,No decision,,158710.34
+O000239,Vouline plc,vouline.example,Food processing,,,55,ES,,Series A,private,compliance,warehouse-x,25.94,Competitor,Vantleigh,17695.5
+O000241,Duskvale,duskvale.example,Hotels,,,34,ES,,Series A,private,operations,bi-k;erp-z,6.36,Timing,,17337.85
+O000251,Weithloft,weithloft.example,Warehousing,,,220,ES,,Series A,private,automation,erp-z;hris-h,27.45,Champion left,Quessant,35679.9
+O000258,Vemvale,vemvale.example,Sports clubs,,,16,ES,,Series C,private,automation,billing-q,5.73,Price,,18825
+O000259,Bragus plc,bragus.example,Food processing,,,48,ES,,Seed,private,compliance,hris-h;payments-p,13.18,Champion left,,16415.4
+O000266,Peworks Ltd,peworks.example,Food processing,,,32,ES,,Public,private,reporting,erp-z;hris-h,21.4,No budget,,20908.5
+O000268,Liaskhub Oy,liaskhub.example,Sports clubs,,,9,ES,,Series B,private,analytics,bi-k;warehouse-x,2.5,No decision,,17959.05
+O000269,Bumcraft,bumcraft.example,Sports clubs,,,5189,ES,,Public,private,operations,billing-q;erp-z,1.97,,Brightwold,97562.5
+O000270,Daejun AG,daejun.example,Sports clubs,,,96,ES,,Series B,private,reporting,bi-k;billing-q,4.9,Competitor,Tamberlyn,38359.77
+O000271,Cuport Oy,cuport.example,Hotels,,,1437,ES,,Series B,private,automation,billing-q;crm-y;warehouse-x,4.37,Missing feature,,111622.26
+O000274,Maekith plc,maekith.example,Hotels,,,23,ES,,Series C,private,analytics,ticketing-t;warehouse-x,6.16,Missing feature,,16133.05
+O000275,Vouvloft plc,vouvloft.example,Food processing,,,263,PT,,Series B,private,analytics,hris-h;payments-p,18.54,Price,,84850.26
+O000276,Goridge,goridge.example,Food processing,,,12,ES,,Seed,private,automation,crm-y;ticketing-t,14.41,Timing,,17657.85
+O000277,Preibase Oy,preibase.example,Sports clubs,,,48,PT,,Series A,private,reporting,hris-h;payments-p,20.16,No budget,Orrimoor,16399.04
+O000278,Taxqueith SA,taxqueith.example,Warehousing,,,10,PT,,Series B,private,analytics,hris-h;payments-p,7.44,Timing,,17507.25
+O000279,Feltgrove,feltgrove.example,Warehousing,,,78,ES,,Series B,private,compliance,payments-p,26.2,,,16733.5
+O000280,Biarnhun SA,biarnhun.example,Warehousing,,,39,ES,,Seed,private,reporting,bi-k;hris-h,18.66,Timing,,24376.55
+O000286,Bivale,bivale.example,Food processing,,,10,PT,,Series B,private,reporting,hris-h;payments-p;ticketing-t,22.26,Champion left,Brightwold,16509.5
+O000287,Storkbase BV,storkbase.example,Sports clubs,,,876,PT,,Public,private,automation,bi-k;billing-q;payments-p,19.65,Champion left,,182642.25
+O000288,Noujo,noujo.example,Warehousing,,,15,ES,,Seed,private,operations,payments-p;warehouse-x,13.06,,Brightwold,17187.25
+O000289,Houssstack AG,houssstack.example,Food processing,,,5907,ES,,Series B,private,reporting,billing-q;erp-z;hris-h,6.74,Competitor,Orrimoor,147146.59
+O000291,Houxno,houxno.example,Warehousing,,,508,ES,,Series C,private,compliance,crm-y;ticketing-t,7.47,Missing feature,,45750
+O000292,Brourfield,brourfield.example,Sports clubs,,,14,ES,,Private,private,compliance,payments-p,5.48,No budget,,20966.54
+O000297,Tomi,tomi.example,Food processing,,,494,ES,,Public,private,reporting,payments-p,16.86,No budget,,83319.2
+O000298,Greina,greina.example,Sports clubs,,,22,PT,,Series C,private,compliance,erp-z;ticketing-t,2.3,Timing,,18203.75
+O000299,Stoulridge,stoulridge.example,Warehousing,,,9,ES,,Series B,private,analytics,billing-q;crm-y,17.59,Competitor,Tamberlyn,18825
+O000317,Girnridge plc,girnridge.example,Warehousing,,,461,ES,,Seed,private,compliance,crm-y;payments-p,16.53,No decision,Tamberlyn,86069.9
+O000318,Brelstack,brelstack.example,Food processing,,,96,ES,,Series C,private,operations,erp-z,17.28,Missing feature,,35889.28
+O000319,Poulworks,poulworks.example,Warehousing,,,24,ES,,Public,private,compliance,hris-h,19.93,,,17469.6
+O000320,Lahub GmbH,lahub.example,Warehousing,,,18,PT,,Series C,private,compliance,billing-q,10.16,No budget,,17262.55
+O000321,Tebaer SA,tebaer.example,Food processing,,,1080,ES,,Series B,private,compliance,billing-q,24.45,Timing,,247810.55
+O000322,Tiavloft,tiavloft.example,Food processing,,,12,ES,,Series B,private,analytics,bi-k;ticketing-t;warehouse-x,9.25,,,17582.55
+O000323,Kounworks plc,kounworks.example,Warehousing,,,492,PT,,Series A,private,operations,payments-p,13.28,Timing,,66350
+O000329,Grucraft,grucraft.example,Food processing,,,10,ES,,Seed,private,reporting,warehouse-x,21.95,Champion left,Tamberlyn,29355
+O000330,Daernnom,daernnom.example,Food processing,,,664,ES,,Series A,private,analytics,billing-q;crm-y,17.4,No budget,,68916.8
+O000331,Jougrove GmbH,jougrove.example,Hotels,,,514,ES,,Private,private,compliance,erp-z;hris-h,4.07,Competitor,Orrimoor,69555
+O000335,Jeltpoint,jeltpoint.example,Food processing,,,717,PT,,Public,private,reporting,payments-p,3.14,,Tamberlyn,58410.22
+O000336,Vopoint,vopoint.example,Warehousing,,,11,ES,,Public,private,reporting,bi-k,25.08,,,18825
+O000338,Popoint,popoint.example,Warehousing,,,23,ES,,Series B,private,automation,crm-y;erp-z;hris-h,24.22,Missing feature,,17959.05
+O000339,Dramgrove,dramgrove.example,Sports clubs,,,9,ES,,Public,private,reporting,crm-y,5.18,,,17996.7
+O000343,Syridge,syridge.example,Warehousing,,,42,ES,,Seed,private,compliance,billing-q;ticketing-t,7.85,Champion left,,18825
+O000346,Kirwell LLC,kirwell.example,Sports clubs,,,49,ES,,Public,private,analytics,bi-k;warehouse-x,15.91,No decision,Brightwold,17639.05
+O000351,Prikas,prikas.example,Warehousing,,,9,PT,,Series A,private,operations,ticketing-t,6.75,Missing feature,,28602.58
+O000352,Thixloft,thixloft.example,Hotels,,,48,ES,,Series A,private,operations,erp-z;hris-h,6.06,Missing feature,,18825
+O000353,Gouxcraft BV,gouxcraft.example,Hotels,,,12,ES,,Series C,private,automation,ticketing-t,2.69,Timing,Fernbrook,16434.25
+O000357,Brithzix Oy,brithzix.example,Sports clubs,,,31,ES,,Series B,private,analytics,warehouse-x,6.81,No decision,,18316.11
+O000358,Nespoint Pty Ltd,nespoint.example,Food processing,,,20,ES,,Series C,private,analytics,ticketing-t,5.02,No budget,Orrimoor,19401.21
+O000359,Nysfield Ltd,nysfield.example,Food processing,,,36,ES,,Series C,private,compliance,payments-p,22.95,Missing feature,,19319.6
+O000360,Neibase Inc,neibase.example,Hotels,,,5402,ES,,Seed,public,reporting,billing-q;payments-p;warehouse-x,5.65,Champion left,,125373.9
+O000369,Tokei,tokei.example,Sports clubs,,,55,PT,,Private,private,reporting,erp-z;hris-h,11.21,Timing,,19064.72
+O000370,Condstack,condstack.example,Hotels,,,669,ES,,Series B,private,compliance,erp-z;ticketing-t,27.95,Champion left,Fernbrook,59243.46
+O000371,Siaskquia Pty Ltd,siaskquia.example,Food processing,,,29,ES,,Series B,private,automation,warehouse-x,6.15,No decision,,17544.9
+O000372,Groundfu,groundfu.example,Warehousing,,,67,ES,,Series B,private,reporting,crm-y;warehouse-x,9.38,No budget,,17833.68
+O000377,Neixline,neixline.example,Sports clubs,,,80,ES,,Series C,private,reporting,ticketing-t;warehouse-x,22.82,,,15605.9
+O000380,Treilport SA,treilport.example,Sports clubs,,,29,ES,,Seed,private,operations,billing-q,3.69,Competitor,Brightwold,19747.75
+O000381,Woskgrove,woskgrove.example,Warehousing,,,1098,PT,,Series C,private,automation,payments-p,4.69,Competitor,Quessant,90100
+O000382,Braeline AG,braeline.example,Food processing,,,98,ES,,Series B,private,automation,erp-z;hris-h,10.87,Champion left,,28548.78
+O000392,Wisford,wisford.example,Hotels,,,477,ES,,Seed,private,reporting,payments-p;ticketing-t,10.83,,,37219.44
+O000393,Diarnfask,diarnfask.example,Sports clubs,,,299,PT,,Series B,private,analytics,crm-y;payments-p,23.63,,,64140
+O000396,Tarbase plc,tarbase.example,Warehousing,,,1482,PT,,Private,private,reporting,ticketing-t;warehouse-x,17.88,Timing,Tamberlyn,92850.45
+O000399,Dalbase,dalbase.example,Sports clubs,,,178,ES,,Private,private,reporting,crm-y;ticketing-t;warehouse-x,6.9,Price,Brightwold,39241.32
+O000400,Meiport,meiport.example,Sports clubs,,,153,PT,,Series C,private,analytics,crm-y;hris-h,26.73,Champion left,,58329.22
+O000404,Queindline,queindline.example,Warehousing,,,37,ES,,Private,private,compliance,bi-k;billing-q;warehouse-x,18.65,No budget,,16904.85
+O000419,Bymmere SA,bymmere.example,Warehousing,,,11,ES,,Public,private,compliance,payments-p,5,No decision,,18825
+O000421,Groral Pty Ltd,groral.example,Food processing,,,22,ES,,Series A,private,operations,bi-k;hris-h,6.96,Price,,17568.18
+O000424,Quialstack,quialstack.example,Hotels,,,2112,PT,,Seed,private,operations,bi-k,3.76,Missing feature,,151945.5
+O000427,Lundline,lundline.example,Food processing,,,13,ES,,Public,private,operations,erp-z;hris-h,27.04,Price,,20534.8
+O000435,Buford,buford.example,Hotels,,,123,ES,,Public,private,automation,ticketing-t;warehouse-x,19.77,Champion left,Vantleigh,45155.1
+O000436,Joxgrove GmbH,joxgrove.example,Warehousing,,,736,ES,,Series C,private,compliance,billing-q;payments-p;ticketing-t,11.23,No decision,,42511.76
+O000441,Jiapoint GmbH,jiapoint.example,Sports clubs,,,6110,ES,,Series C,private,automation,ticketing-t,4.59,Timing,,98903.16
+O000442,Myquia BV,myquia.example,Sports clubs,,,6931,ES,,Series B,public,operations,crm-y;ticketing-t,14.56,Missing feature,,160749.3
+O000444,Trylline,trylline.example,Sports clubs,,,820,PT,,Private,private,operations,bi-k;erp-z,11.32,No decision,,58246.39
+O000445,Grixloft Ltd,grixloft.example,Hotels,,,10,ES,,Public,private,operations,ticketing-t;warehouse-x,7.89,,,17431.95
+O000447,Quaernloul Ltd,quaernloul.example,Food processing,,,3968,ES,,Series A,private,reporting,payments-p,15.25,Competitor,Vantleigh,133648.67
+O000448,Preinddrurk plc,preinddrurk.example,Food processing,,,19,ES,,Private,private,automation,erp-z,11.16,,,24338.6
+O000449,Grybaex,grybaex.example,Food processing,,,3910,PT,,Series C,private,reporting,bi-k,26.37,Competitor,Brightwold,110040
+O000451,Steilthub Ltd,steilthub.example,Hotels,,,149,ES,,Seed,private,automation,billing-q,28.34,Timing,,97246
+O000453,Qualo AG,qualo.example,Sports clubs,,,1307,PT,,Private,private,automation,bi-k;erp-z,14.75,,Quessant,263162
+O000454,Husbase,husbase.example,Warehousing,,,51,ES,,Public,private,reporting,bi-k;payments-p,7.03,No decision,,16603.65
+O000455,Briavprys BV,briavprys.example,Sports clubs,,,719,ES,,Series B,private,operations,crm-y;hris-h;payments-p,20.5,Competitor,Tamberlyn,39985
+O000457,Gaegate,gaegate.example,Food processing,,,198,PT,,Series B,private,reporting,crm-y;payments-p;ticketing-t,4.13,No budget,Vantleigh,62616
+O000458,Progate Inc,progate.example,Warehousing,,,30,PT,,Public,private,compliance,crm-y;erp-z;ticketing-t,6.61,No decision,,18662.25
+O000463,Page,page.example,Hotels,,,25,ES,,Seed,private,automation,erp-z,6.9,,Brightwold,20577.9
+O000464,Sirkgrove LLC,sirkgrove.example,Warehousing,,,451,ES,,Series B,private,automation,bi-k;erp-z,18.79,No budget,,41794.2
+O000475,Proussport,proussport.example,Hotels,,,20,ES,,Public,private,compliance,crm-y;ticketing-t;warehouse-x,24.35,,,26493
+O000478,Douridge,douridge.example,Hotels,,,232,PT,,Series A,private,reporting,billing-q,6.96,Champion left,,69450.17
+O000484,Thaequum Inc,thaequum.example,Sports clubs,,,78,ES,,Series C,private,automation,bi-k;erp-z,29.41,,,18006.5
+O000488,Pianyx,pianyx.example,Warehousing,,,19,ES,,Series C,private,automation,bi-k;ticketing-t;warehouse-x,27.25,Champion left,,17127.15
+O000489,Fourpoint LLC,fourpoint.example,Warehousing,,,73,ES,,Series A,private,operations,bi-k,15.19,Price,,18885.8
+O000496,Noxvult,noxvult.example,Sports clubs,,,19,ES,,Series A,private,operations,bi-k,5.77,,,19030.6
+O000497,Southport plc,southport.example,Sports clubs,,,18,ES,,Series C,private,analytics,bi-k,2.42,,,24653.64
+O000505,Prialoft AG,prialoft.example,Food processing,,,972,ES,,Series C,private,automation,warehouse-x,19.23,Price,,140661.19
+O000508,Brofield,brofield.example,Sports clubs,,,21,ES,,Series B,private,analytics,billing-q;crm-y;ticketing-t,26.04,,,27419.1
+O000515,Praskhub,praskhub.example,Warehousing,,,19,ES,,Public,private,operations,billing-q,15.06,Champion left,Fernbrook,16647.5
+O000516,Pirport Inc,pirport.example,Warehousing,,,120,PT,,Private,private,reporting,bi-k;billing-q,28.37,No decision,Tamberlyn,61215
+O000519,Neinport,neinport.example,Food processing,,,7915,ES,,Series C,private,compliance,billing-q;hris-h;ticketing-t,5.67,Missing feature,Vantleigh,100824
+O000534,Jaegrisk BV,jaegrisk.example,Food processing,,,56,ES,,Seed,private,automation,warehouse-x,3.15,Price,,19624.86
+O000535,Jaextre,jaextre.example,Hotels,,,135,ES,,Series A,private,reporting,hris-h;warehouse-x,15.69,Missing feature,,26495
+O000545,Traestack AG,traestack.example,Warehousing,,,55,ES,,Seed,private,operations,billing-q;hris-h,6.94,,,18805.9
+O000554,Veixcraft,veixcraft.example,Food processing,,,73,PT,,Private,private,automation,crm-y,12.79,Champion left,Quessant,19565.3
+O000555,Jibase Oy,jibase.example,Sports clubs,,,47,ES,,Public,private,analytics,bi-k,22.12,,Fernbrook,23807.24

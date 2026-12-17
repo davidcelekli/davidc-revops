@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "87 Example Road",
+    "billing_contact": "Greer Thastiax",
+    "billing_email": "ap@ramou.example",
+    "company_number": "CN-57408",
+    "name": "Ramou GmbH",
+    "phone": "555-0124",
+    "po_number": "PO-4387",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-487310"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+      "quantity": "13",
+      "sku": "SHF-POSTE-BED-UNIT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Ramou GmbH",
+  "signatories": [
+    {
+      "email": "greer.thastiax@ramou.example",
+      "name": "Greer Thastiax",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.triavcaem@shiftaloe.example",
+      "name": "Xan Triavcaem",
+      "role": "provider",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Ramou GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SHIF-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Shiftaloe Inc.",
+    "seller_name": "Shiftaloe",
+    "use_case": "Reporting for Ramou GmbH"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Vaethford",
+      "value": "Vaethford"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Total Contract Value: $22,680.00",
+      "value": "22680.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signed On: June 14, 2024",
+      "value": "2024-06-14"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The annual remuneration is divided by quarters.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Vaethford",
+      "value": "Vaethford Holdings"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Total Contract Value: $22,680.00",
+      "value": "24948.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Subscription End Date: June 30, 2027",
+      "value": "2027-06-30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Total Contract Value: $29,680.00",
+      "value": "22680.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

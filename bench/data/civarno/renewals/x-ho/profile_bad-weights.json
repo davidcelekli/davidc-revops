@@ -1,0 +1,28 @@
+{
+ "key_integrations": [
+  "gis_layer",
+  "finance_ledger",
+  "payment_portal"
+ ],
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "council_review_score": {
+   "direction": "higher",
+   "scale": "score",
+   "weight": 25
+  },
+  "permits_issued_online": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "permit_types_loaded",
+  "inspectors_trained",
+  "portal_open"
+ ],
+ "weights": "best"
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hebou",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Moss Kaernquath",
+      "email": "moss.kaernquath@hebou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pell Vundshaex",
+      "email": "pell.vundshaex@fraxolog.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "10eb4eca122eda8b079ca8a26bca9b7a65216c6f0f21cb63dc36af8366b88169",
+    "document.html": "abe277bde22983dd5e4380d807ff166b4dfe2772686356b0fdef6d7786665964",
+    "document.pdf": "72be634230fdb6f2b16366655c59dfd45fab5ed9c8323290664370f0631c721f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ccd372f4c2283ee81e5adb9868c76b83976cc5e3703c3b807782793fa07fa8de",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

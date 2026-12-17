@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Mouxthas Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Mouxthas Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40580",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Dov Firklae",
+  "billing_email": "ap@mouxthas.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Mouxthas Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dov Firklae",
+   "email": "dov.firklae@mouxthas.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "105",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  }
+ ],
+ "opportunity_id": "OPP-69259",
+ "opportunity_stage": "Negotiation"
+}

@@ -1,0 +1,525 @@
+{
+  "account": "Maworks",
+  "account_id": "A00130",
+  "arr": [
+    {
+      "arr": 252000,
+      "date": "2024-12-01"
+    },
+    {
+      "arr": 279900,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 329400,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 180000,
+      "date": "2027-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-12-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "CAD",
+  "docs": [
+    {
+      "annuals": [
+        252000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2024-11-19",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-11-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 180000,
+          "name": "Yearly airtime agreement",
+          "price": 1200,
+          "qty": 150
+        },
+        {
+          "annual": 72000,
+          "name": "Campaign reporting",
+          "price": 1200,
+          "qty": 60
+        }
+      ],
+      "list_price": 1200,
+      "net_days": 90,
+      "number": "OF-2024-0417",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 252000,
+          "end": "2027-11-30",
+          "fee": 756000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 1200,
+          "qty": 210,
+          "start": "2024-12-01"
+        }
+      ],
+      "product": "Yearly airtime agreement",
+      "quote_total": 756000,
+      "recurring": 756000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Nell Mishound",
+        "Zara Diashei"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 504050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 10150
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 12650,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2024-12-01",
+      "start_event": null,
+      "tcv": 756000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        99900,
+        149400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM04/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0427",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 99900,
+          "end": "2026-05-31",
+          "fee": 99900,
+          "label": "Year 1",
+          "months": 12,
+          "price": 180,
+          "qty": 555,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 149400,
+          "end": "2027-05-31",
+          "fee": 149400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 180,
+          "qty": 830,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Campaign reporting",
+      "quote_total": 256779,
+      "recurring": 249300,
+      "relation": {
+        "items": "Campaign reporting",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Keld Wolwilt",
+        "Kit Troupi"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 199850
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 249300,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-11-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-12-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-03-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 63000,
+        "date": "2024-12-01",
+        "due": "2025-03-01",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 63000,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2027-06-01",
+        "due": "2027-08-30",
+        "end": "2027-08-31",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 45000,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2027-11-30",
+        "start": "2027-09-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 24975,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 24975,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 24975,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 24975,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 37350,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 37350,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 37350,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 37350,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Grulgate Pty Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 11",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 8",
+    "Data Protection": "Section 5",
+    "Earlier Agreements": "Section 4",
+    "Events Beyond Control": "Section 7",
+    "Export Control": "Section 6",
+    "Fees": "Section 1",
+    "Indemnification": "Section 10",
+    "Insurance": "Section 8",
+    "Invalidity of Provisions": "Section 12",
+    "Non-Disclosure": "Section 9",
+    "Proprietary Rights": "Section 11",
+    "Records and Inspection": "Section 7",
+    "Restrictions on Use": "Section 6",
+    "Service of Notices": "Section 10",
+    "Special Terms": "Section 5",
+    "Support": "Section 13",
+    "Survival": "Section 14",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 180000,
+      "doc": "order1",
+      "end": "2027-11-30",
+      "line": "Yearly airtime agreement",
+      "start": "2024-12-01"
+    },
+    {
+      "annual": 72000,
+      "doc": "order1",
+      "end": "2025-05-31",
+      "line": "Campaign reporting",
+      "start": "2024-12-01"
+    },
+    {
+      "annual": 99900,
+      "doc": "order2",
+      "end": "2026-05-31",
+      "line": "Campaign reporting",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 149400,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Campaign reporting",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "partial"
+}

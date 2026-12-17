@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KORV-Q008",
+      "quote_sha256": "ed95f215ecbc86a5aae2a1fe93a6f087815d8014e3bbc917b74792c152eee7a6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ilse Gourkthaelt",
+          "email": "ilse.gourkthaelt@ryrnmurk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Prisyx",
+          "email": "fia.prisyx@korvanta.example"
+        }
+      ],
+      "document_sha256": "478f638f844571ff7724b35aff27ee2695a60fb633e032699c7be2a257285d6f",
+      "manifest_sha256": "8914ce9bad4a4f5fd488119746c8e2cc6d3e417bc68c6b096dbc23d19c7d4291",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6f4aae3760221c87e4bcdbbfe5da193c0f1defb762c1fabf8501951ea0d2d499"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ilse Gourkthaelt",
+      "email": "ilse.gourkthaelt@ryrnmurk.example",
+      "signature_text": "Ilse Gourkthaelt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "478f638f844571ff7724b35aff27ee2695a60fb633e032699c7be2a257285d6f",
+      "manifest_sha256": "8914ce9bad4a4f5fd488119746c8e2cc6d3e417bc68c6b096dbc23d19c7d4291",
+      "prev_hash": "6f4aae3760221c87e4bcdbbfe5da193c0f1defb762c1fabf8501951ea0d2d499",
+      "hash": "17e8be1b3e57489ec26095568700e9c240174a34a111e6982069732a10bfe27d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Prisyx",
+      "email": "fia.prisyx@korvanta.example",
+      "signature_text": "Fia Prisyx",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "478f638f844571ff7724b35aff27ee2695a60fb633e032699c7be2a257285d6f",
+      "manifest_sha256": "8914ce9bad4a4f5fd488119746c8e2cc6d3e417bc68c6b096dbc23d19c7d4291",
+      "prev_hash": "17e8be1b3e57489ec26095568700e9c240174a34a111e6982069732a10bfe27d",
+      "hash": "f8e475559145593f856cac586dcc549f1e37cd7cf6201d7e46744de339bf1821"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "478f638f844571ff7724b35aff27ee2695a60fb633e032699c7be2a257285d6f",
+      "manifest_sha256": "8914ce9bad4a4f5fd488119746c8e2cc6d3e417bc68c6b096dbc23d19c7d4291",
+      "prev_hash": "f8e475559145593f856cac586dcc549f1e37cd7cf6201d7e46744de339bf1821",
+      "hash": "8cd98644b8759f54f7c9a65439d20aa9391f085beb969cd62a215fc8cbffaafa"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "03feb14e35212cfe803515dfed76e7b75d9e1376b5eda332d9bc61b0284bdcf1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "478f638f844571ff7724b35aff27ee2695a60fb633e032699c7be2a257285d6f",
+      "manifest_sha256": "8914ce9bad4a4f5fd488119746c8e2cc6d3e417bc68c6b096dbc23d19c7d4291",
+      "prev_hash": "8cd98644b8759f54f7c9a65439d20aa9391f085beb969cd62a215fc8cbffaafa",
+      "hash": "285d6eadaf0be8545d1bc62367899bd71b68b6ea76fb148869bcb080683878ff"
+    }
+  ]
+}

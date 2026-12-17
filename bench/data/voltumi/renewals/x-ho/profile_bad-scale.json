@@ -1,0 +1,17 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "chiller_controller",
+  "meter_feed"
+ ],
+ "motion": "hybrid",
+ "pricing": "usage",
+ "product": "api",
+ "segment": "mid-market",
+ "signals": {
+  "site_visits": {
+   "scale": "stars"
+  }
+ },
+ "weights": "start"
+}

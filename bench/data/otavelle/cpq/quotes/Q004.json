@@ -1,0 +1,59 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "6 Example Road",
+    "billing_contact": "Xan Trensto",
+    "billing_email": "ap@kiltpoint.example",
+    "company_number": "CN-45330",
+    "name": "Kiltpoint",
+    "phone": "555-0137",
+    "po_number": "PO-6521",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-380226"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "27",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Kiltpoint",
+  "signatories": [
+    {
+      "email": "xan.trensto@kiltpoint.example",
+      "name": "Xan Trensto",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.thaedem@otavelle.example",
+      "name": "Cass Thaedem",
+      "role": "provider",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DK",
+    "entities_covered": "Kiltpoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Compliance for Kiltpoint"
+  }
+}

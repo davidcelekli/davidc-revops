@@ -1,0 +1,483 @@
+{
+  "account": "Voutrae",
+  "account_id": "A00111",
+  "arr": [
+    {
+      "arr": 18360,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 30600,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 43200,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 64800,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "AU",
+  "currency": "AUD",
+  "docs": [
+    {
+      "annuals": [
+        18360,
+        30600,
+        48960
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2023-12-20",
+      "discount": 15,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2024-0213",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 18360,
+          "end": "2024-12-31",
+          "fee": 18360,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1224,
+          "qty": 15,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 30600,
+          "end": "2025-12-31",
+          "fee": 30600,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1224,
+          "qty": 25,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 48960,
+          "end": "2026-12-31",
+          "fee": 48960,
+          "label": "Year 3",
+          "months": 12,
+          "price": 1224,
+          "qty": 40,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Site platform fee",
+      "quote_total": 97920,
+      "recurring": 97920,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Elin Tyquo",
+        "Rafe Quoundzusk"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 11050
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 97920,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": {
+        "commitment": 18360,
+        "kind": "commitment",
+        "overage": 1.75,
+        "rollover": 10
+      }
+    },
+    {
+      "annuals": [
+        43200,
+        64800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 30,
+      "number": "OF-2025-0223",
+      "one_time": 4300,
+      "one_time_name": "Onboarding Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 43200,
+          "end": "2026-03-31",
+          "fee": 43200,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1440,
+          "qty": 30,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 64800,
+          "end": "2027-03-31",
+          "fee": 64800,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1440,
+          "qty": 45,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Site platform fee",
+      "quote_total": 112300,
+      "recurring": 108000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Nyla Zozialt",
+        "Zev Rysktrum"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 21650
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-11-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 112300,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 43200,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": null
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": "2025-04-01",
+      "start": "2024-01-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-03-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 4590,
+        "date": "2024-01-01",
+        "due": "2024-02-15",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 4590,
+        "date": "2024-04-01",
+        "due": "2024-05-16",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 4590,
+        "date": "2024-07-01",
+        "due": "2024-08-15",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 4590,
+        "date": "2024-10-01",
+        "due": "2024-11-15",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 7650,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 10800,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 10800,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 16200,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 16200,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 16200,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 16200,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Korngrove LLC",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 11",
+    "Billing and Payment": "Section 4",
+    "Business Continuity": "Section 8",
+    "Counterparts": "Section 9",
+    "Data Protection": "Section 10",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 6",
+    "Events Beyond Control": "Section 8",
+    "Fees": "Section 2",
+    "Governing Law": "Section 9",
+    "Order of Precedence": "Section 10",
+    "Records and Inspection": "Section 7",
+    "Special Terms": "Section 7",
+    "Sub-Contracting": "Section 11",
+    "Survival": "Section 12",
+    "Term and Renewal": "Section 3",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 18360,
+      "doc": "order1",
+      "end": "2024-12-31",
+      "line": "Site platform fee",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 30600,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Site platform fee",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 43200,
+      "doc": "order2",
+      "end": "2026-03-31",
+      "line": "Site platform fee",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 64800,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Site platform fee",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "replace"
+}

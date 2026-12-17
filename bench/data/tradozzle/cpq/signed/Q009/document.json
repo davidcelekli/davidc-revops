@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Brirvale plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Brinyrn",
+      "email": "alder.brinyrn@brirvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Prirquae",
+      "email": "hale.prirquae@tradozzle.example",
+      "title": "Machine Broker"
+    }
+  ],
+  "files": {
+    "document.md": "13f3c167f1bb056a5d179b373e58fb0dbb70cb4ec649ac2ec4d23e946157ca1f",
+    "document.html": "ada4d5338a5e681f69683576cc7f8f445796fd21392a4dc8217e8cca87fbe495",
+    "document.pdf": "d5c7eb9f60c6e24ffd9ffb3f564860cb11b4469edfaac65f3e5f1ca5275231b0"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "173b8cf7f1eb4752d3f8d5af248041bdc8000aebb78e2f0d57f901bac4325e0e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "key_integrations": [
+  "booking_engine",
+  "door_locks",
+  "accounting_export"
+ ],
+ "motion": "hybrid",
+ "pricing": "seat",
+ "pricng": "seat",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "double_bookings": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  },
+  "rooms_cleaned_in_app": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  }
+ },
+ "weights": "start"
+}

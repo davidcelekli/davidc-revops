@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signed On: 20/01/2026",
+      "value": "2026-01-20"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 January 2027, which makes 12 months in all.",
+      "value": 12
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Vithloft",
+      "value": "Vithloft"
+    },
+    {
+      "field": "arr",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer shall pay Vendor a subscription fee of KRW 427,392,000 for each Contract Year of the Term.",
+      "value": "427392000"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signed On: 20/01/2026",
+      "value": "2026-02-20"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "75 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signed On: 27/01/2026",
+      "value": "2026-01-20"
+    }
+  ]
+}

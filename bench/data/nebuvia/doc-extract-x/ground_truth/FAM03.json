@@ -1,0 +1,270 @@
+{
+  "account": "Gaeltworks BV",
+  "account_id": "A00011",
+  "arr": [
+    {
+      "arr": 16800,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        16800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 90,
+      "number": "OF-2025-0313",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 16800,
+          "end": "2027-05-31",
+          "fee": 33600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 480,
+          "qty": 35,
+          "start": "2025-06-01"
+        }
+      ],
+      "product": "Regional forecast licence",
+      "quote_total": 29904,
+      "recurring": 33600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Hale Pulquei",
+        "Wren Baetirk"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 33600,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          444,
+          756,
+          890,
+          742,
+          875,
+          381,
+          892,
+          820,
+          753,
+          763,
+          680,
+          920,
+          590,
+          634,
+          478,
+          844,
+          890,
+          448,
+          907,
+          390,
+          1000,
+          598,
+          996,
+          796
+        ],
+        "rates": [
+          0.36,
+          0.28,
+          0.21
+        ],
+        "tops": [
+          100000,
+          400000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-03-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 4200,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Shyxport Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Data Protection": "Section 4",
+    "Fees": "Section 8",
+    "Insurance": "Section 5",
+    "Order of Precedence": "Section 7",
+    "Records and Inspection": "Section 3",
+    "Restrictions on Use": "Section 2",
+    "Service of Notices": "Section 6",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 16800,
+      "doc": "order1",
+      "end": "2027-05-31",
+      "line": "Regional forecast licence",
+      "start": "2025-06-01"
+    }
+  ],
+  "story": "commission"
+}

@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Niscraft plc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Niscraft plc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40728",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Hana Wirthylt",
+  "billing_email": "ap@niscraft.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Pixelorne",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PIXE-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Niscraft plc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pixelorne",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Wirthylt",
+   "email": "hana.wirthylt@niscraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Nehex",
+   "email": "amos.nehex@pixelorne.example",
+   "title": "Studio Sales Lead"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "PXL-EDITO-SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "PXL-STUDI-PLAN"
+  }
+ ]
+}

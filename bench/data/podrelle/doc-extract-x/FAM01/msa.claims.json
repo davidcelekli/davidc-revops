@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Rasbraesk SA",
+      "value": "Rasbraesk SA"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: 09/29/2024",
+      "value": "2024-09-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Customer: Rasbraesk SA",
+      "value": "Rasbraesk SA Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Effective Date: 09/29/2024",
+      "value": "2024-10-29"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Effective Date: 09/29/2024",
+      "value": "2024-09-29"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Effective Date: 16/29/2024",
+      "value": "2024-09-29"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Maevale AG",
+      "value": "Maevale AG"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Vendor shall invoice Customer annually in advance, with the first invoice issued on the Start Date and each subsequent invoice issued on the anniversary of that date.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "INR 912,000.00 is the charge.",
+      "value": "912000.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signed On: 23/12/2023",
+      "value": "2023-12-23"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 60 days before the current term ends.",
+      "value": "60 days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Subscription End Date: 31/12/2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Client: Maevale AG",
+      "value": "Maevale AG Holdings"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Vendor shall invoice Customer annually in advance, with the first invoice issued on the Start Date and each subsequent invoice issued on the anniversary of that date.",
+      "value": "m in o"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "INR 919,000.00 is the charge.",
+      "value": "912000.00"
+    }
+  ]
+}

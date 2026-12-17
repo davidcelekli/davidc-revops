@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Hassvale Pvt Ltd",
+ "template": "order_form",
+ "currency": "INR",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Hassvale Pvt Ltd",
+  "billing_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "company_number": "REG-40543",
+  "registered_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Lark Mybror",
+  "billing_email": "ap@hassvale.example",
+  "po_number": "PO-7309",
+  "segment": "SMB"
+ },
+ "values": {
+  "seller_name": "Lexumbra",
+  "seller_address": "4th Floor, 12 Example Road, Bengaluru 560001",
+  "order_number": "X-LEXU-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hassvale Pvt Ltd only",
+  "data_region": "IN",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Lexumbra",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Lark Mybror",
+   "email": "lark.mybror@hassvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ines Jybreil",
+   "email": "ines.jybreil@lexumbra.example",
+   "title": "Client Partner"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "12",
+   "sku": "LXM-REVIE-RETAI"
+  },
+  {
+   "quantity": "25",
+   "sku": "LXM-REVIE-DAY"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

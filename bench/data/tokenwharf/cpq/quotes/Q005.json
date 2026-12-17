@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Zev Siaxthyrn",
+    "billing_email": "ap@jotom.example",
+    "company_number": "CN-88187",
+    "name": "Jotom Ltd",
+    "phone": "555-0103",
+    "po_number": "PO-1077",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-528840"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "11",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Jotom Ltd",
+  "signatories": [
+    {
+      "email": "zev.siaxthyrn@jotom.example",
+      "name": "Zev Siaxthyrn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.rynpu@tokenwharf.example",
+      "name": "Zev Rynpu",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jotom Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Analytics for Jotom Ltd"
+  }
+}

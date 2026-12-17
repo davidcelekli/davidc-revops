@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Trijoum Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 30,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Trijoum Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40247",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Rhea Zounluth",
+  "billing_email": "ap@trijoum.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Trijoum Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rhea Zounluth",
+   "email": "rhea.zounluth@trijoum.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+     "quantity": "86",
+     "sku": "KFF-OUTLE-EQUIP-LEASE"
+    },
+    {
+     "quantity": "20",
+     "starts_on": "2028-02-29",
+     "sku": "KFF-OUTLE-EQUIP-LEASE"
+    },
+    {
+     "quantity": "2",
+     "sku": "KFF-BARIS-SCHOO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+     "quantity": "106",
+     "sku": "KFF-OUTLE-EQUIP-LEASE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+     "quantity": "106",
+     "sku": "KFF-OUTLE-EQUIP-LEASE"
+    }
+   ]
+  }
+ ]
+}

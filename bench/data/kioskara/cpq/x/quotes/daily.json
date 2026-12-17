@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Prothport K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 18,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Prothport K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40691",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Tove Quulsox",
+  "billing_email": "ap@prothport.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Kioskara",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-KIOS-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Prothport K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kioskara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tove Quulsox",
+   "email": "tove.quulsox@prothport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ivo Shendtriand",
+   "email": "ivo.shendtriand@kioskara.example",
+   "title": "Site Sales Manager"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+     "quantity": "20",
+     "sku": "KSK-LEASE-FREEZ"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-08-29",
+     "sku": "KSK-LEASE-FREEZ"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+     "quantity": "45",
+     "sku": "KSK-LEASE-FREEZ"
+    }
+   ]
+  }
+ ]
+}

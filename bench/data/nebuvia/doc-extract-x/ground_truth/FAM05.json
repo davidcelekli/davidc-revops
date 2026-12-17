@@ -1,0 +1,389 @@
+{
+  "account": "Brissmere GmbH",
+  "account_id": "A00155",
+  "arr": [
+    {
+      "arr": 8640,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 14520,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 17400,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 5880,
+      "date": "2027-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        8640,
+        11520
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2025-01-09",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2025-0513",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 8640,
+          "end": "2026-01-31",
+          "fee": 8640,
+          "label": "Year 1",
+          "months": 12,
+          "price": 576,
+          "qty": 15,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 11520,
+          "end": "2027-01-31",
+          "fee": 11520,
+          "label": "Year 2",
+          "months": 12,
+          "price": 576,
+          "qty": 20,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Regional forecast licence",
+      "quote_total": 20764,
+      "recurring": 20160,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Hale Coufou",
+        "Faro Nilpaev"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 4350
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 20160,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 8640,
+        "kind": "drawdown",
+        "overage": 1.75,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        5880
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-26",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.txt",
+      "format": "txt",
+      "free_months": 3,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0523",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 5880,
+          "end": "2027-10-31",
+          "fee": 11760,
+          "label": "Period 1",
+          "months": 24,
+          "price": 168,
+          "qty": 35,
+          "start": "2025-11-01"
+        }
+      ],
+      "product": "National forecast licence",
+      "quote_total": 10598,
+      "recurring": 10290,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Vero Mouxthu",
+        "Sable Graecaen"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 350,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 10290,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 5880,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 8640,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 11520,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 4410,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-10-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 5880,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-10-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Staexport",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 15",
+    "Billing and Payment": "Section 4",
+    "Business Continuity": "Section 7",
+    "Counterparts": "Section 9",
+    "Data Protection": "Section 10",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 6",
+    "Events Beyond Control": "Section 11",
+    "Export Control": "Section 10",
+    "Fees": "Section 2",
+    "Indemnification": "Section 12",
+    "Invalidity of Provisions": "Section 16",
+    "Liability": "Section 14",
+    "Non-Disclosure": "Section 8",
+    "Order of Precedence": "Section 13",
+    "Proprietary Rights": "Section 13",
+    "Records and Inspection": "Section 9",
+    "Restrictions on Use": "Section 8",
+    "Special Terms": "Section 7",
+    "Sub-Contracting": "Section 17",
+    "Support": "Section 18",
+    "Term and Renewal": "Section 3",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 8640,
+      "doc": "order1",
+      "end": "2026-01-31",
+      "line": "Regional forecast licence",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 11520,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Regional forecast licence",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 5880,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "National forecast licence",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "concurrent"
+}

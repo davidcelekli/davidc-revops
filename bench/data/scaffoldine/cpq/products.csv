@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,AUD
+SCF-ACCOU-LINK-SET,Accounting link set-up,services,"Accounting link set-up (services, per project)",7600,project,one_time,true,AUD
+SCF-DRAWI-MODUL,Drawings module,modules,"Drawings module (modules, per year)",9100,year,recurring,true,AUD
+SCF-FOREM-TRAIN,Foreman training,services,"Foreman training (services, per day)",3000,day,one_time,true,AUD
+SCF-LABOU-PLANN,Labour planner,modules,"Labour planner (modules, per year)",7600,year,recurring,true,AUD
+SCF-PROJE-PLAN,Project plan,platform,"Project plan (platform, per year)",30400,year,recurring,true,AUD
+SCF-RESEL-SUPPO-LINE,Reseller support line,support,"Reseller support line (support, per year)",11000,year,recurring,true,AUD
+SCF-RETIR-PLAN-VIEWE,Retired plan viewer,addons,"Retired plan viewer (addons, per year)",3600,year,recurring,false,AUD
+SCF-SAFET-FORMS,Safety forms,modules,"Safety forms (modules, per year)",5500,year,recurring,true,AUD
+SCF-SITE-USER,Site user,seats,"Site user (seats, per user)",345,user,recurring,true,AUD
+SUB-PORTAL,Sub Portal,platform,"Sub Portal (platform, per year)",30400,year,recurring,true,AUD

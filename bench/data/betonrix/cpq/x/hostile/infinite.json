@@ -1,0 +1,54 @@
+{
+ "name": "Order form: Droulra Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Droulra Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40802",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Vida Liskque",
+  "billing_email": "ap@droulra.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Droulra Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vida Liskque",
+   "email": "vida.liskque@droulra.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "BTN-STAND-SLAB",
+   "quantity": "Infinity"
+  }
+ ]
+}

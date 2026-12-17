@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Subscription End Date: 31 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Reiloft",
+      "value": "Reiloft"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: $45,600.00",
+      "value": "45600.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 August 2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Date Signed: 9 July 2025",
+      "value": "2025-07-09"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Subscription End Date: 31 July 2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Reiloft",
+      "value": "Reiloft Holdings"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "You simply pay for the extra, and the extra costs $3.20 for every thousand events.",
+      "value": "3.20"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription End Date: 38 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 2,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

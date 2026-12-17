@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "5740",
+    "billing": "recurring",
+    "currency": "CHF"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "MDR-INFUS-PUMP-CONTR",
+   "currency": "CHF",
+   "set": {
+    "list_price": "8200"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price CHF",
+   "set": {
+    "config": {
+     "currency": "CHF",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "8200"
+      },
+      {
+       "from": "20",
+       "unit_price": "7380"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

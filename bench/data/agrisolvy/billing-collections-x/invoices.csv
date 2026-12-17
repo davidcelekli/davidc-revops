@@ -1,0 +1,65 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Baeltport Pty Ltd,FAM01-order-P1,2024-04-01,2024-06-30,2024-04-01,2024-09-30,29700,NZD,invoice,recurring,paid,2024-06-30,Pia Cisktho
+B-FAM01-order-P2-001,Baeltport Pty Ltd,FAM01-order-P2,2024-10-01,2024-12-30,2024-10-01,2025-09-30,89100,NZD,invoice,recurring,paid,2024-12-30,Pia Cisktho
+B-FAM01-order-P3-001,Baeltport Pty Ltd,FAM01-order-P3,2025-10-01,2025-12-30,2025-10-01,2026-09-30,89100,NZD,invoice,recurring,paid,2025-12-30,Pia Cisktho
+B-FAM01-order-P4-001,Baeltport Pty Ltd,FAM01-order-P4,2026-10-01,2026-12-30,2026-10-01,2027-03-31,59400,NZD,invoice,recurring,open,,Pia Cisktho
+B-FAM02-order1-P1-001,Kythport LLC,FAM02-order1-P1,2024-02-01,2024-03-17,2024-02-01,2024-04-30,86400,NZD,invoice,recurring,paid,2024-03-17,Pia Cisktho
+B-FAM02-order1-P1-002,Kythport LLC,FAM02-order1-P1,2024-05-01,2024-06-15,2024-05-01,2024-07-31,86400,NZD,invoice,recurring,paid,2024-06-15,Pia Cisktho
+B-FAM02-order1-P1-003,Kythport LLC,FAM02-order1-P1,2024-08-01,2024-09-15,2024-08-01,2024-10-31,86400,NZD,invoice,recurring,paid,2024-09-15,Pia Cisktho
+B-FAM02-order1-P1-004,Kythport LLC,FAM02-order1-P1,2024-11-01,2024-12-16,2024-11-01,2025-01-31,86400,NZD,invoice,recurring,paid,2024-12-16,Pia Cisktho
+B-FAM02-order1-P1-005,Kythport LLC,FAM02-order1-P1,2025-02-01,2025-03-18,2025-02-01,2025-04-30,86400,NZD,invoice,recurring,paid,2025-03-18,Pia Cisktho
+B-FAM02-order1-P1-006,Kythport LLC,FAM02-order1-P1,2025-05-01,2025-06-15,2025-05-01,2025-07-31,86400,NZD,invoice,recurring,paid,2025-06-15,Pia Cisktho
+B-FAM02-order2-P1-001,Kythport LLC,FAM02-order2-P1,2025-08-01,2025-11-29,2025-08-01,2025-10-31,153000,NZD,invoice,recurring,paid,2025-11-29,Pia Cisktho
+B-FAM02-order2-P1-002,Kythport LLC,FAM02-order2-P1,2025-11-01,2026-03-01,2025-11-01,2026-01-31,153000,NZD,invoice,recurring,paid,2026-03-01,Pia Cisktho
+B-FAM02-order2-P1-003,Kythport LLC,FAM02-order2-P1,2026-02-01,2026-06-01,2026-02-01,2026-04-30,153000,NZD,invoice,recurring,paid,2026-06-01,Pia Cisktho
+B-FAM02-order2-P1-004,Kythport LLC,FAM02-order2-P1,2026-05-01,2026-08-29,2026-05-01,2026-07-31,153000,NZD,invoice,recurring,paid,2026-08-29,Pia Cisktho
+B-FAM02-order2-P2-001,Kythport LLC,FAM02-order2-P2,2026-08-01,2026-11-29,2026-08-01,2026-10-31,153000,NZD,invoice,recurring,paid,2026-11-29,Pia Cisktho
+B-FAM02-order2-P2-002,Kythport LLC,FAM02-order2-P2,2026-11-01,2027-03-01,2026-11-01,2027-01-31,153000,NZD,invoice,recurring,open,,Pia Cisktho
+B-FAM03-order1-P1-001,Jaerfield,FAM03-order1-P1,2025-01-01,2025-02-15,2025-01-01,2025-03-31,22800,NZD,invoice,recurring,paid,2025-02-15,Pia Cisktho
+B-FAM03-order1-P1-002,Jaerfield,FAM03-order1-P1,2025-04-01,2025-05-16,2025-04-01,2025-06-30,22800,NZD,invoice,recurring,paid,2025-05-16,Pia Cisktho
+B-FAM03-order1-P1-003,Jaerfield,FAM03-order1-P1,2025-07-01,2025-08-15,2025-07-01,2025-09-30,22800,NZD,invoice,recurring,paid,2025-08-15,Pia Cisktho
+B-FAM03-order1-P1-004,Jaerfield,FAM03-order1-P1,2025-10-01,2025-11-15,2025-10-01,2025-12-31,22800,NZD,invoice,recurring,paid,2025-11-15,Pia Cisktho
+B-FAM03-order1-P1-005,Jaerfield,FAM03-order1-P1,2026-01-01,2026-02-15,2026-01-01,2026-03-31,22800,NZD,invoice,recurring,paid,2026-02-15,Pia Cisktho
+B-FAM03-order1-P1-006,Jaerfield,FAM03-order1-P1,2026-04-01,2026-05-16,2026-04-01,2026-06-30,22800,NZD,invoice,recurring,paid,2026-05-16,Pia Cisktho
+B-FAM03-order1-P1-007,Jaerfield,FAM03-order1-P1,2026-07-01,2026-08-15,2026-07-01,2026-09-30,22800,NZD,invoice,recurring,paid,2026-08-15,Pia Cisktho
+B-FAM03-order1-P1-008,Jaerfield,FAM03-order1-P1,2026-10-01,2026-11-15,2026-10-01,2026-12-31,22800,NZD,invoice,recurring,paid,2026-11-15,Pia Cisktho
+BV-FAM03-order1-P1-001,Jaerfield,FAM03-order1-P1,2025-02-01,2025-03-18,2025-01-01,2025-01-31,3522,NZD,invoice,usage,paid,2025-03-18,Pia Cisktho
+BV-FAM03-order1-P1-002,Jaerfield,FAM03-order1-P1,2025-03-01,2025-04-15,2025-02-01,2025-02-28,4822,NZD,invoice,usage,paid,2025-04-15,Pia Cisktho
+BV-FAM03-order1-P1-003,Jaerfield,FAM03-order1-P1,2025-04-01,2025-05-16,2025-03-01,2025-03-31,3870,NZD,invoice,usage,paid,2025-05-16,Pia Cisktho
+BV-FAM03-order1-P1-004,Jaerfield,FAM03-order1-P1,2025-05-01,2025-06-15,2025-04-01,2025-04-30,3691,NZD,invoice,usage,paid,2025-06-15,Pia Cisktho
+BV-FAM03-order1-P1-005,Jaerfield,FAM03-order1-P1,2025-06-01,2025-07-16,2025-05-01,2025-05-31,2069,NZD,invoice,usage,paid,2025-07-16,Pia Cisktho
+BV-FAM03-order1-P1-006,Jaerfield,FAM03-order1-P1,2025-07-01,2025-08-15,2025-06-01,2025-06-30,4770,NZD,invoice,usage,paid,2025-08-15,Pia Cisktho
+BV-FAM03-order1-P1-007,Jaerfield,FAM03-order1-P1,2025-08-01,2025-09-15,2025-07-01,2025-07-31,5390,NZD,invoice,usage,paid,2025-09-15,Pia Cisktho
+BV-FAM03-order1-P1-008,Jaerfield,FAM03-order1-P1,2025-09-01,2025-10-16,2025-08-01,2025-08-31,2892,NZD,invoice,usage,paid,2025-10-16,Pia Cisktho
+BV-FAM03-order1-P1-009,Jaerfield,FAM03-order1-P1,2025-10-01,2025-11-15,2025-09-01,2025-09-30,3298,NZD,invoice,usage,paid,2025-11-15,Pia Cisktho
+BV-FAM03-order1-P1-010,Jaerfield,FAM03-order1-P1,2025-11-01,2025-12-16,2025-10-01,2025-10-31,3508,NZD,invoice,usage,paid,2025-12-16,Pia Cisktho
+BV-FAM03-order1-P1-011,Jaerfield,FAM03-order1-P1,2025-12-01,2026-01-15,2025-11-01,2025-11-30,2093,NZD,invoice,usage,paid,2026-01-15,Pia Cisktho
+BV-FAM03-order1-P1-012,Jaerfield,FAM03-order1-P1,2026-01-01,2026-02-15,2025-12-01,2025-12-31,4380,NZD,invoice,usage,paid,2026-02-15,Pia Cisktho
+BV-FAM03-order1-P1-013,Jaerfield,FAM03-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,2470,NZD,invoice,usage,paid,2026-03-18,Pia Cisktho
+BV-FAM03-order1-P1-014,Jaerfield,FAM03-order1-P1,2026-03-01,2026-04-15,2026-02-01,2026-02-28,4916,NZD,invoice,usage,paid,2026-04-15,Pia Cisktho
+BV-FAM03-order1-P1-015,Jaerfield,FAM03-order1-P1,2026-04-01,2026-05-16,2026-03-01,2026-03-31,4543,NZD,invoice,usage,paid,2026-05-16,Pia Cisktho
+BV-FAM03-order1-P1-016,Jaerfield,FAM03-order1-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,1914,NZD,invoice,usage,paid,2026-06-15,Pia Cisktho
+BV-FAM03-order1-P1-017,Jaerfield,FAM03-order1-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,3333,NZD,invoice,usage,paid,2026-07-16,Pia Cisktho
+BV-FAM03-order1-P1-018,Jaerfield,FAM03-order1-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,2358,NZD,invoice,usage,paid,2026-08-15,Pia Cisktho
+BV-FAM03-order1-P1-019,Jaerfield,FAM03-order1-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,4025,NZD,invoice,usage,paid,2026-09-15,Pia Cisktho
+BV-FAM03-order1-P1-020,Jaerfield,FAM03-order1-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,4876,NZD,invoice,usage,paid,2026-10-16,Pia Cisktho
+BV-FAM03-order1-P1-021,Jaerfield,FAM03-order1-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,2775,NZD,invoice,usage,paid,2026-11-15,Pia Cisktho
+BV-FAM03-order1-P1-022,Jaerfield,FAM03-order1-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,3468,NZD,invoice,usage,open,,Pia Cisktho
+B-FAM04-order1-P1-001,Noford,FAM04-order1-P1,2024-09-01,2024-11-30,2024-09-01,2024-11-30,42840,AUD,invoice,recurring,paid,2024-11-30,Pia Cisktho
+B-FAM04-order1-P1-002,Noford,FAM04-order1-P1,2024-12-01,2025-03-01,2024-12-01,2025-02-28,42840,AUD,invoice,recurring,paid,2025-03-01,Pia Cisktho
+B-FAM04-order1-P2-001,Noford,FAM04-order1-P2,2024-09-01,2024-11-30,2024-09-01,2024-11-30,42840,AUD,invoice,recurring,paid,2024-11-30,Pia Cisktho
+B-FAM04-order1-P2-002,Noford,FAM04-order1-P2,2024-12-01,2025-03-01,2024-12-01,2025-02-28,42840,AUD,invoice,recurring,paid,2025-03-01,Pia Cisktho
+B-FAM04-order1-P2-003,Noford,FAM04-order1-P2,2025-03-01,2025-05-30,2025-03-01,2025-05-31,42840,AUD,invoice,recurring,paid,2025-05-30,Pia Cisktho
+B-FAM04-order1-P2-004,Noford,FAM04-order1-P2,2025-06-01,2025-08-30,2025-06-01,2025-08-31,42840,AUD,invoice,recurring,paid,2025-08-30,Pia Cisktho
+B-FAM04-order1-P2-005,Noford,FAM04-order1-P2,2025-09-01,2025-11-30,2025-09-01,2025-11-30,42840,AUD,invoice,recurring,paid,2025-11-30,Pia Cisktho
+B-FAM04-order1-P2-006,Noford,FAM04-order1-P2,2025-12-01,2026-03-01,2025-12-01,2026-02-28,42840,AUD,invoice,recurring,paid,2026-03-01,Pia Cisktho
+B-FAM04-order1-P2-007,Noford,FAM04-order1-P2,2026-03-01,2026-05-30,2026-03-01,2026-05-31,42840,AUD,invoice,recurring,paid,2026-05-30,Pia Cisktho
+B-FAM04-order1-P2-008,Noford,FAM04-order1-P2,2026-06-01,2026-08-30,2026-06-01,2026-08-31,42840,AUD,invoice,recurring,paid,2026-08-30,Pia Cisktho
+B-FAM04-order1-P2-009,Noford,FAM04-order1-P2,2026-09-01,2026-11-30,2026-09-01,2026-11-30,42840,AUD,invoice,recurring,open,,Pia Cisktho
+B-FAM04-order2-P1-001,Noford,FAM04-order2-P1,2025-03-01,2025-04-15,2025-03-01,2025-05-31,72000,AUD,invoice,recurring,paid,2025-04-15,Pia Cisktho
+B-FAM04-order2-P1-002,Noford,FAM04-order2-P1,2025-06-01,2025-07-16,2025-06-01,2025-08-31,72000,AUD,invoice,recurring,paid,2025-07-16,Pia Cisktho
+B-FAM04-order2-P1-003,Noford,FAM04-order2-P1,2025-09-01,2025-10-16,2025-09-01,2025-11-30,72000,AUD,invoice,recurring,paid,2025-10-16,Pia Cisktho
+B-FAM04-order2-P1-004,Noford,FAM04-order2-P1,2025-12-01,2026-01-15,2025-12-01,2026-02-28,72000,AUD,invoice,recurring,paid,2026-01-15,Pia Cisktho
+B-FAM04-order2-P1-005,Noford,FAM04-order2-P1,2026-03-01,2026-04-15,2026-03-01,2026-05-31,72000,AUD,invoice,recurring,paid,2026-04-15,Pia Cisktho
+B-FAM04-order2-P1-006,Noford,FAM04-order2-P1,2026-06-01,2026-07-16,2026-06-01,2026-08-31,72000,AUD,invoice,recurring,paid,2026-07-16,Pia Cisktho
+B-FAM04-order2-P1-007,Noford,FAM04-order2-P1,2026-09-01,2026-10-16,2026-09-01,2026-11-30,72000,AUD,invoice,recurring,paid,2026-10-16,Pia Cisktho

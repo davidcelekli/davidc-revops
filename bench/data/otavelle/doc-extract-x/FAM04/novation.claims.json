@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Effective Date: 01/06/2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Groustael",
+      "value": "Groustael"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Effective Date: 01/06/2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer: Groustael",
+      "value": "Groustael Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-5",
+      "page": 1,
+      "quote": "Effective Date: 08/06/2025",
+      "value": "2025-06-01"
+    }
+  ]
+}

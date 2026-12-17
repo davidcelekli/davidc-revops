@@ -1,0 +1,396 @@
+{
+  "account": "Heiscraft",
+  "account_id": "A00055",
+  "arr": [
+    {
+      "arr": 6120,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-03-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-019",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Quin Treixbriand",
+        "Cass Breillouv"
+      ],
+      "specials": [
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2025-03-12"
+    },
+    {
+      "annuals": [
+        6120
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-03-20",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2025-0129",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 6120,
+          "end": "2027-03-31",
+          "fee": 12240,
+          "label": "Period 1",
+          "months": 24,
+          "price": 408,
+          "qty": 15,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Speech platform fee",
+      "quote_total": 12240,
+      "recurring": 12240,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Pell Quaemshael",
+        "Ines Quejam"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 3750
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 12240,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 6120,
+        "kind": "drawdown",
+        "overage": 2.1,
+        "rollover": 25
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": {
+            "end": "2028-03-31",
+            "months": 36
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2025-10-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Quin Treixbriand",
+        "Hana Balou"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2450
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2025-11-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 60,
+          "what": "net_days"
+        }
+      ],
+      "date": "2026-04-26",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.md",
+      "format": "md",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Pell Quaemshael",
+        "Rook Quessi"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        }
+      ],
+      "start": "2026-05-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2028-02-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1530,
+        "date": "2025-04-01",
+        "due": "2025-05-31",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2025-07-01",
+        "due": "2025-08-30",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2025-10-01",
+        "due": "2025-11-30",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2026-01-01",
+        "due": "2026-03-02",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2026-04-01",
+        "due": "2026-05-31",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2026-07-01",
+        "due": "2026-08-30",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2026-10-01",
+        "due": "2026-11-30",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2027-01-01",
+        "due": "2027-03-02",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2027-04-01",
+        "due": "2027-05-31",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2027-07-01",
+        "due": "2027-08-30",
+        "end": "2027-09-30",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2027-10-01",
+        "due": "2027-11-30",
+        "end": "2027-12-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 1530,
+        "date": "2028-01-01",
+        "due": "2028-03-01",
+        "end": "2028-03-31",
+        "start": "2028-01-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Biarnbria Oy",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Assignment": "Section 7",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 9",
+    "Counterparts": "Section 10",
+    "Data Protection": "Section 11",
+    "Export Control": "Section 12",
+    "Fees": "Section 1",
+    "Governing Law": "Section 13",
+    "Indemnification": "Section 14",
+    "Insurance": "Section 15",
+    "Invalidity of Provisions": "Section 19",
+    "Liability": "Section 17",
+    "Order of Precedence": "Section 18",
+    "Prevention of Bribery": "Section 6",
+    "Proprietary Rights": "Section 16",
+    "Records and Inspection": "Section 8",
+    "Special Terms": "Section 5",
+    "Support": "Section 20",
+    "Survival": "Section 21",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 6120,
+      "doc": "order",
+      "end": "2028-03-31",
+      "line": "Speech platform fee",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "amend"
+}

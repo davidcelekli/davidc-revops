@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on 1 March 2025 and are used up on 28 February 2027.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Jyrkloft plc",
+      "value": "Jyrkloft plc"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: 6 February 2025",
+      "value": "2025-02-06"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Renewal uplift not to exceed 7%.",
+      "value": 7
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Either of us can prevent that with a written message, provided it arrives 60 days or more before the period we are in runs out.",
+      "value": "60 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on 1 March 2025 and are used up on 28 February 2027.",
+      "value": "2027-03-28"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Client: Jyrkloft plc",
+      "value": "Jyrkloft plc Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 24 months begin on 1 March 2025 and are used up on 28 February 2027.",
+      "value": 24
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 31 months begin on 1 March 2025 and are used up on 28 February 2027.",
+      "value": "2027-02-28"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "32 Example Road",
+    "billing_contact": "Alder Zungouth",
+    "billing_email": "ap@tohub.example",
+    "company_number": "CN-41799",
+    "name": "Tohub SA",
+    "phone": "555-0160",
+    "po_number": "PO-4444",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-298336"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+      "quantity": "40",
+      "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Tohub SA",
+  "signatories": [
+    {
+      "email": "alder.zungouth@tohub.example",
+      "name": "Alder Zungouth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.dorgrae@tenderlox.example",
+      "name": "Bram Dorgrae",
+      "role": "provider",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Tohub SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TEND-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tenderlox Inc.",
+    "seller_name": "Tenderlox",
+    "use_case": "Automation for Tohub SA"
+  }
+}

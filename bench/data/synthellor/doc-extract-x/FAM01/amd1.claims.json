@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": "30 days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 August 2025, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 July 2028.",
+      "value": "2028-07-31"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 9%.",
+      "value": 9
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The Authority requires the Services for 36 months.",
+      "value": 36
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Miwell Pty Ltd",
+      "value": "Miwell Pty Ltd"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": "45 days"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 August 2025, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 July 2028.",
+      "value": "2028-08-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 19 months each, unless either party gives written notice of non-renewal at least 30 days before the end of the then-current term.",
+      "value": "30 days"
+    }
+  ]
+}

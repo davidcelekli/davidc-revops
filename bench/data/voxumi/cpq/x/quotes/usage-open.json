@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Theiloft Co., Ltd.",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Theiloft Co., Ltd.",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40580",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Alder Brathgaend",
+  "billing_email": "ap@theiloft.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Voxumi",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-VOXU-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Theiloft Co., Ltd. only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voxumi",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Alder Brathgaend",
+   "email": "alder.brathgaend@theiloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ada Stuvfia",
+   "email": "ada.stuvfia@voxumi.example",
+   "title": "Founding Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "VXM-SPEEC-PLATF-FEE"
+  },
+  {
+   "quantity": "85000",
+   "sku": "VXM-STREA-AUDIO-MINUT"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

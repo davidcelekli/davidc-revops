@@ -1,0 +1,419 @@
+{
+  "account": "Quywell LLC",
+  "account_id": "A00463",
+  "arr": [
+    {
+      "arr": 816000,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 1147200,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 1555200,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 1723200,
+      "date": "2027-03-01"
+    },
+    {
+      "arr": 499200,
+      "date": "2027-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-03-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        816000,
+        1224000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM06/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 90,
+      "number": "OF-2025-0618",
+      "one_time": 122400,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 816000,
+          "end": "2026-05-31",
+          "fee": 816000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 4800,
+          "qty": 170,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 1224000,
+          "end": "2027-05-31",
+          "fee": 1224000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 4800,
+          "qty": 255,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Finance suite plan",
+      "quote_total": 1924536,
+      "recurring": 2040000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Hana Weiwae",
+        "Joss Stasbrou"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 65350,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 1632050
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 2162400,
+      "tcv_stated": "unusual",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        331200,
+        499200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-02-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2028-02-29",
+      "escalator": null,
+      "file": "doc-extract-x/FAM06/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 90,
+      "number": "OF-2026-0628",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 331200,
+          "end": "2027-02-28",
+          "fee": 331200,
+          "label": "Year 1",
+          "months": 12,
+          "price": 960,
+          "qty": 345,
+          "start": "2026-03-01"
+        },
+        {
+          "annual": 499200,
+          "end": "2028-02-29",
+          "fee": 499200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 960,
+          "qty": 520,
+          "start": "2027-03-01"
+        }
+      ],
+      "product": "Mission-critical support",
+      "quote_total": 855312,
+      "recurring": 830400,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Pia Shoufy",
+        "Amos Famwyl"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        }
+      ],
+      "start": "2026-03-01",
+      "start_event": null,
+      "tcv": 830400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2028-02-29",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-12-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-03-01",
+      "term": 24
+    }
+  },
+  "id": "FAM06",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2040000,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2027-05-31",
+        "start": "2025-06-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 331200,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2027-02-28",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 499200,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2028-02-29",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 6,
+  "other": "Peircraft",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Audit Rights": "Section 3",
+    "Billing and Payment": "Section 3",
+    "Compliance with Export Laws": "Section 7",
+    "Disaster Recovery": "Section 6",
+    "Earlier Agreements": "Section 4",
+    "Execution in Counterparts": "Section 4",
+    "Fees": "Section 1",
+    "Force Majeure": "Section 8",
+    "Intellectual Property": "Section 7",
+    "Law and Jurisdiction": "Section 5",
+    "Limitation of Liability": "Section 8",
+    "Maintenance of Insurance": "Section 6",
+    "Notices": "Section 9",
+    "Publicity": "Section 10",
+    "Severability": "Section 11",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 10",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 816000,
+      "doc": "order1",
+      "end": "2026-05-31",
+      "line": "Finance suite plan",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 1224000,
+      "doc": "order1",
+      "end": "2027-05-31",
+      "line": "Finance suite plan",
+      "start": "2026-06-01"
+    },
+    {
+      "annual": 331200,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Mission-critical support",
+      "start": "2026-03-01"
+    },
+    {
+      "annual": 499200,
+      "doc": "order2",
+      "end": "2028-02-29",
+      "line": "Mission-critical support",
+      "start": "2027-03-01"
+    }
+  ],
+  "story": "concurrent"
+}

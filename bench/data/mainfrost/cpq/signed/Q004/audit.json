@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MAIN-Q004",
+      "quote_sha256": "232c91a2b9a11dff630fa568a25004adb026426ec3bbe3d61ba473789bde7c85",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Edda Zameir",
+          "email": "edda.zameir@lerkgousk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Nandhae",
+          "email": "lene.nandhae@mainfrost.example"
+        }
+      ],
+      "document_sha256": "df32326e19e9f6132453304f7256302cfe82b8661442f1eb1353da503f3cf2b1",
+      "manifest_sha256": "dfbd8b02c661223ba4293563adcd2c28e2ca7b0f27bfd81f1235b5875636750e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bad40abe36f5661e6187f35cee57a5edd8c88b0f8a231fde49b0d70f66eb9eb3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Edda Zameir",
+      "email": "edda.zameir@lerkgousk.example",
+      "signature_text": "Edda Zameir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "df32326e19e9f6132453304f7256302cfe82b8661442f1eb1353da503f3cf2b1",
+      "manifest_sha256": "dfbd8b02c661223ba4293563adcd2c28e2ca7b0f27bfd81f1235b5875636750e",
+      "prev_hash": "bad40abe36f5661e6187f35cee57a5edd8c88b0f8a231fde49b0d70f66eb9eb3",
+      "hash": "f705af3a9c28982e9fff8c90e123690cf19cbcaea2da69d80ded469c48cd0a1b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Nandhae",
+      "email": "lene.nandhae@mainfrost.example",
+      "signature_text": "Lene Nandhae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "df32326e19e9f6132453304f7256302cfe82b8661442f1eb1353da503f3cf2b1",
+      "manifest_sha256": "dfbd8b02c661223ba4293563adcd2c28e2ca7b0f27bfd81f1235b5875636750e",
+      "prev_hash": "f705af3a9c28982e9fff8c90e123690cf19cbcaea2da69d80ded469c48cd0a1b",
+      "hash": "92dbb10110f3b662aa9f15b359348bac52831b9f75adb99d8a57a3c2748c997b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "df32326e19e9f6132453304f7256302cfe82b8661442f1eb1353da503f3cf2b1",
+      "manifest_sha256": "dfbd8b02c661223ba4293563adcd2c28e2ca7b0f27bfd81f1235b5875636750e",
+      "prev_hash": "92dbb10110f3b662aa9f15b359348bac52831b9f75adb99d8a57a3c2748c997b",
+      "hash": "81fcdccb5f0d4536abcfcf49808136c8c7cd1deeaaca82875a806d4ba1795531"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bd68498e9e729abc2e6f3811308733f9d88f9561aee93af37ea8806c65ac5858",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "df32326e19e9f6132453304f7256302cfe82b8661442f1eb1353da503f3cf2b1",
+      "manifest_sha256": "dfbd8b02c661223ba4293563adcd2c28e2ca7b0f27bfd81f1235b5875636750e",
+      "prev_hash": "81fcdccb5f0d4536abcfcf49808136c8c7cd1deeaaca82875a806d4ba1795531",
+      "hash": "e8c9b4ad3066338f2f8b96deb6916121d56765948a816f5fbe9cf62009b34473"
+    }
+  ]
+}

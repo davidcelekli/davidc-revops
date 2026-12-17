@@ -1,0 +1,401 @@
+{
+  "account": "Faemridge",
+  "account_id": "A00059",
+  "arr": [
+    {
+      "arr": 3998400,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 4080000,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 6240000,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        3998400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-15",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2024-0212",
+      "one_time": 599800,
+      "one_time_name": "Implementation Fee",
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 3998400,
+          "end": "2027-05-31",
+          "fee": 11995200,
+          "label": "Period 1",
+          "months": 36,
+          "price": 3360,
+          "qty": 1190,
+          "start": "2024-06-01"
+        }
+      ],
+      "product": "Station operations agreement",
+      "quote_total": 12595000,
+      "recurring": 11995200,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Fia Huthan",
+        "Zara Hawaen"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 20050
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 120
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 199950,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 12595000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        4080000,
+        6240000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 30,
+      "number": "OF-2025-0222",
+      "one_time": 1020000,
+      "one_time_name": "Installation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 4080000,
+          "end": "2026-05-31",
+          "fee": 4080000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 48000,
+          "qty": 85,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 6240000,
+          "end": "2027-05-31",
+          "fee": 6240000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 48000,
+          "qty": 130,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Station operations agreement",
+      "quote_total": 10092600,
+      "recurring": 10320000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Ugo Kiasfuss",
+        "Kit Paeraen"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 20450
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-01-15"
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 11340000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": "2025-06-01",
+      "start": "2024-06-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 999600,
+        "date": "2024-06-01",
+        "due": "2024-07-01",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 999600,
+        "date": "2024-09-01",
+        "due": "2024-10-01",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 999600,
+        "date": "2024-12-01",
+        "due": "2024-12-31",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 999600,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 2040000,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-11-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 2040000,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2026-05-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 3120000,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 3120000,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-05-31",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Maecraft",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 16",
+    "Earlier Agreements": "Section 17",
+    "Fault Clearance on Equipment": "Section 12",
+    "Fees": "Section 14",
+    "Foreign Trade Reservation": "Section 6",
+    "Getting in touch": "Section 10",
+    "If part of this does not hold up": "Section 9",
+    "Keeping things private": "Section 6",
+    "Nature of Generated Output": "Section 13",
+    "No favours": "Section 3",
+    "People who help us": "Section 11",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 15",
+    "Things nobody can control": "Section 7",
+    "Training Data and Privacy": "Section 5",
+    "Transferability": "Section 4",
+    "Transport and Liability Cover": "Section 8",
+    "Who owns what": "Section 9",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 3998400,
+      "doc": "order1",
+      "end": "2025-05-31",
+      "line": "Station operations agreement",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 4080000,
+      "doc": "order2",
+      "end": "2026-05-31",
+      "line": "Station operations agreement",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 6240000,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Station operations agreement",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "replace"
+}

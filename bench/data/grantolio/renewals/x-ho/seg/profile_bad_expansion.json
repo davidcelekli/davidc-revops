@@ -1,0 +1,50 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "seat",
+ "product": "application",
+ "segments": {
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "pricing": "usage",
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "expansion_owner": "CSM",
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "signals": {
+    "drafts_abandoned": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  }
+ },
+ "signals": {
+  "drafts_abandoned": {
+   "direction": "lower",
+   "label": "drafts abandoned",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

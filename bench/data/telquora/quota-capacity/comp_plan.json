@@ -1,0 +1,49 @@
+{
+ "commission_budget": 633000.0,
+ "currency": "EUR",
+ "double_credit_pct": 18,
+ "effective_date": "2026-12-01",
+ "plan_name": "2026 sales plan",
+ "roles": {
+  "AE": {
+   "accelerators": [
+    {
+     "above_pct": 100,
+     "multiplier": 1.5
+    },
+    {
+     "above_pct": 140,
+     "multiplier": 3
+    }
+   ],
+   "base_rate_pct": 10,
+   "clawback_days": 90,
+   "credit": {
+    "auto_renewal": 0,
+    "expansion": 1,
+    "new": 1,
+    "renewal": 1,
+    "self_serve": 0.5,
+    "step_up": 1
+   },
+   "pay_mix": [
+    50,
+    50
+   ],
+   "quota_measure": "committed annual value",
+   "ramp_relief": "",
+   "renewal_basis": "increase",
+   "self_serve_rule": "",
+   "single_deal_cap": 316000.0,
+   "when_earned": "at signature"
+  }
+ },
+ "spiffs": [
+  {
+   "cost": 19000.0,
+   "end": "2026-12-31",
+   "name": "Launch sprint",
+   "start": "2026-12-11"
+  }
+ ]
+}

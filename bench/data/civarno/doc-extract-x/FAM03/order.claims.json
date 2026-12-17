@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Billing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: March 23, 2024",
+      "value": "2024-03-23"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 4,
+      "quote": "It ends on March 31, 2027 without any declaration being necessary, the 36-month period having been calculated from April 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2024-04-01"
+    },
+    {
+      "field": "discount",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Discount: 20% off list price.",
+      "value": 20
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 4,
+      "quote": "It ends on March 31, 2027 without any declaration being necessary, the 36-month period having been calculated from April 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 36
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Total Contract Value: $1,270,080.00",
+      "value": "1270080.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Billing: Quarterly in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: March 23, 2024",
+      "value": "2024-04-23"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": false
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: March 30, 2024",
+      "value": "2024-03-23"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

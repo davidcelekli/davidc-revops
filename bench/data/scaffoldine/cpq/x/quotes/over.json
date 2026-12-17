@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Faerstack SA",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Faerstack SA",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40321",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Odo Driarstaerk",
+  "billing_email": "ap@faerstack.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Faerstack SA only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Odo Driarstaerk",
+   "email": "odo.driarstaerk@faerstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "SCF-PROJE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "SCF-RESEL-SUPPO-LINE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "203.55",
+   "sku": "SCF-SITE-USER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SCF-ACCOU-LINK-SET"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "SCF-FOREM-TRAIN"
+  }
+ ]
+}

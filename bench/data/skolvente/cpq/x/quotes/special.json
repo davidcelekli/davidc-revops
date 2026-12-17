@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Vunhub Ltd",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Vunhub Ltd",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40469",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Bryn Faedraesk",
+  "billing_email": "ap@vunhub.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Skolvente",
+  "seller_address": "Eksempelveien 8, 7011 Trondheim",
+  "order_number": "X-SKOL-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vunhub Ltd only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Skolvente",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bryn Faedraesk",
+   "email": "bryn.faedraesk@vunhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Quin Bessgae",
+   "email": "quin.bessgae@skolvente.example",
+   "title": "Municipal Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SKL-CLASS-EDITI"
+  },
+  {
+   "quantity": "35",
+   "sku": "SKL-PUPIL-LICEN"
+  },
+  {
+   "sku": "CUSTOM-FEED",
+   "quantity": "1",
+   "description": "Custom data feed, nightly, agreed schema",
+   "unit_price": "10500"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Exit after the first year",
+   "text": "The customer may end this order at the end of year 1 with 60 days of written notice."
+  }
+ ]
+}

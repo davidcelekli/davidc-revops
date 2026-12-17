@@ -1,0 +1,130 @@
+{
+ "name": "Order form: Beskstack K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 48,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Beskstack K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40210",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Edda Wissvir",
+  "billing_email": "ap@beskstack.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Tradozzle",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-TRAD-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Beskstack K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tradozzle",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Edda Wissvir",
+   "email": "edda.wissvir@beskstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Moss Zovshae",
+   "email": "moss.zovshae@tradozzle.example",
+   "title": "Machine Broker"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "95",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRD-INSPE-LINE"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRD-LISTI-PHOTO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "95",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRD-INSPE-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "95",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRD-INSPE-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "95",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRD-INSPE-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

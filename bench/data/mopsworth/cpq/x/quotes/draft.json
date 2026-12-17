@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Broufield AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Broufield AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40543",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Hana Thaethvian",
+  "billing_email": "ap@broufield.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Mopsworth",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-MOPS-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "TODO ask Ana",
+  "entities_covered": "Broufield AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Mopsworth",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Thaethvian",
+   "email": "hana.thaethvian@broufield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Lushe",
+   "email": "noor.lushe@mopsworth.example",
+   "title": "Franchise Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "MPS-TERRI-LICEN"
+  },
+  {
+   "quantity": "20",
+   "sku": "MPS-VAN-BRAND"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Ilse Seintrae",
+    "billing_email": "ap@koultfield.example",
+    "company_number": "CN-43155",
+    "name": "Koultfield",
+    "phone": "555-0167",
+    "po_number": "PO-8714",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-507517"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "33",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Koultfield",
+  "signatories": [
+    {
+      "email": "ilse.seintrae@koultfield.example",
+      "name": "Ilse Seintrae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.preifox@clausarium.example",
+      "name": "Cora Preifox",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Koultfield only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Analytics for Koultfield"
+  }
+}

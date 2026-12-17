@@ -1,0 +1,489 @@
+{
+  "account": "Fournmere Ltd",
+  "account_id": "A00008",
+  "arr": [
+    {
+      "arr": 336000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 390600,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 546840,
+      "date": "2025-10-01"
+    },
+    {
+      "arr": 781200,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        336000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM02/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 30,
+      "number": "OF-2024-0216",
+      "one_time": 33600,
+      "one_time_name": "Implementation Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 336000,
+          "end": "2026-12-31",
+          "fee": 1008000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 2400,
+          "qty": 140,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Network licence and spares cover",
+      "quote_total": 1041600,
+      "recurring": 1008000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dace Grunshi",
+        "Milo Sheismel"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1750
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 120
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 672050
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 1041600,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        390600,
+        546840,
+        781200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-26",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 90,
+      "number": "OF-2025-0226",
+      "one_time": 97600,
+      "one_time_name": "Installation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 390600,
+          "end": "2025-09-30",
+          "fee": 195300,
+          "label": "Period 1",
+          "months": 6,
+          "price": 504,
+          "qty": 775,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 546840,
+          "end": "2026-03-31",
+          "fee": 273420,
+          "label": "Period 2",
+          "months": 6,
+          "price": 504,
+          "qty": 1085,
+          "start": "2025-10-01"
+        },
+        {
+          "annual": 781200,
+          "end": "2027-03-31",
+          "fee": 781200,
+          "label": "Period 3",
+          "months": 12,
+          "price": 504,
+          "qty": 1550,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Network licence and spares cover",
+      "quote_total": 1347520,
+      "recurring": 1249920,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Bram Dorgrae",
+        "Orin Tonpryl"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 3950
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 1347520,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": "2025-04-01",
+      "start": "2024-01-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 84000,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 84000,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 84000,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 84000,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 84000,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 97650,
+        "date": "2025-04-01",
+        "due": "2025-06-30",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 97650,
+        "date": "2025-07-01",
+        "due": "2025-09-29",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 136710,
+        "date": "2025-10-01",
+        "due": "2025-12-30",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 136710,
+        "date": "2026-01-01",
+        "due": "2026-04-01",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 195300,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 195300,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 195300,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 195300,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Hulbria",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 12",
+    "Applicable Law and Place of Jurisdiction": "Section 10",
+    "Billing and Payment": "Section 20",
+    "Checking up on us": "Section 4",
+    "Claims by Third Parties": "Section 11",
+    "Earlier Agreements": "Section 21",
+    "Fault Clearance on Equipment": "Section 17",
+    "Fees": "Section 18",
+    "Foreign Trade Reservation": "Section 9",
+    "Form of Conclusion": "Section 7",
+    "Getting in touch": "Section 13",
+    "House rules": "Section 2",
+    "If part of this does not hold up": "Section 15",
+    "If something goes wrong": "Section 12",
+    "Keeping things private": "Section 6",
+    "Nature of Generated Output": "Section 13",
+    "People who help us": "Section 16",
+    "Ranking of the Tender Documents": "Section 10",
+    "Security of Supply": "Section 5",
+    "Special Terms": "Section 1",
+    "Talking about each other in public": "Section 14",
+    "Term and Renewal": "Section 19",
+    "Training Data and Privacy": "Section 8",
+    "Transferability": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 336000,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Network licence and spares cover",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 390600,
+      "doc": "order2",
+      "end": "2025-09-30",
+      "line": "Network licence and spares cover",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 546840,
+      "doc": "order2",
+      "end": "2026-03-31",
+      "line": "Network licence and spares cover",
+      "start": "2025-10-01"
+    },
+    {
+      "annual": 781200,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Network licence and spares cover",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "replace"
+}

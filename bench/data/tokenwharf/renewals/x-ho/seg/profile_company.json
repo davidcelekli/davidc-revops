@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "failed_request_share": {
+   "direction": "lower",
+   "label": "failed request share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

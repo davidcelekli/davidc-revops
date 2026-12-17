@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Amos Wanste",
+    "billing_email": "ap@miltpruss.example",
+    "company_number": "CN-72192",
+    "name": "Miltpruss",
+    "phone": "555-0168",
+    "po_number": "PO-3591",
+    "registered_address": "19 Example Road",
+    "tax_id": "EX-TAX-404039"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "LXM-REVIE-RETAI"
+    },
+    {
+      "quantity": "5",
+      "sku": "LXM-REVIE-DAY"
+    }
+  ],
+  "name": "Order form: Miltpruss",
+  "signatories": [
+    {
+      "email": "amos.wanste@miltpruss.example",
+      "name": "Amos Wanste",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.tipiss@lexumbra.example",
+      "name": "Fia Tipiss",
+      "role": "provider",
+      "title": "Client Partner"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Miltpruss only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LEXU-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Lexumbra Inc.",
+    "seller_name": "Lexumbra",
+    "use_case": "Analytics for Miltpruss"
+  }
+}

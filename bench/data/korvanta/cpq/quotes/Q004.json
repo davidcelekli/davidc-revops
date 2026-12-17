@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Soren Noceiss",
+    "billing_email": "ap@naecyr.example",
+    "company_number": "CN-91443",
+    "name": "Naecyr",
+    "phone": "555-0101",
+    "po_number": "PO-2013",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-921650"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "19",
+      "sku": "KRV-SEED-BAG"
+    }
+  ],
+  "name": "Order form: Naecyr",
+  "signatories": [
+    {
+      "email": "soren.noceiss@naecyr.example",
+      "name": "Soren Noceiss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.befu@korvanta.example",
+      "name": "Ulla Befu",
+      "role": "provider",
+      "title": "Field Agronomist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Naecyr only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Compliance for Naecyr"
+  }
+}

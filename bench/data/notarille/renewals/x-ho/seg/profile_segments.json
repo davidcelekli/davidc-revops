@@ -1,0 +1,47 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "product": "application",
+ "segments": {
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "signals": {
+    "failed_card_share": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  }
+ },
+ "signals": {
+  "failed_card_share": {
+   "direction": "lower",
+   "label": "failed card share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "79 Example Road",
+    "billing_contact": "Jory Preigraem",
+    "billing_email": "ap@briarkdral.example",
+    "company_number": "CN-14673",
+    "name": "Briarkdral",
+    "phone": "555-0104",
+    "po_number": "PO-2898",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-348380"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+      "quantity": "33",
+      "sku": "SMV-DEDIC-ENDPO"
+    }
+  ],
+  "name": "Order form: Briarkdral",
+  "signatories": [
+    {
+      "email": "jory.preigraem@briarkdral.example",
+      "name": "Jory Preigraem",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.niarnleiss@semvektra.example",
+      "name": "Faro Niarnleiss",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Briarkdral only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SEMV-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Semvektra Inc.",
+    "seller_name": "Semvektra",
+    "use_case": "Analytics for Briarkdral"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "discount",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Discount: 15%",
+      "value": 15
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-2",
+      "page": 1,
+      "quote": "If Customer does not use its full annual commitment, Customer may carry forward the unused portion, up to 10% of the annual commitment, for use in the following Contract Year.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Annual fee escalator: 5%, applied on each anniversary of the Start Date.",
+      "value": 5
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 8,160,000",
+      "value": "8160000"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Discount: 15%",
+      "value": 16
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "If Customer does not use its full annual commitment, Customer may carry forward the unused portion, up to 10% of the annual commitment, for use in the following Contract Year.",
+      "value": false
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Discount: 22%",
+      "value": 15
+    }
+  ]
+}

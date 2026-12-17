@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MEDR-Q003",
+      "quote_sha256": "93ffb33168941ece2d88ccf587384f6d05313bf30ec835428cd6f99cbb975ff3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Zowe",
+          "email": "fia.zowe@riasspou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Milo Shicae",
+          "email": "milo.shicae@medrovik.example"
+        }
+      ],
+      "document_sha256": "fd24e958a39a191a3b05042e4153fb52257c7783cb3a78f380747522f17464ab",
+      "manifest_sha256": "22f62abd6dc946c2684a081d44e4eed9fed76d53e1a7bb3992f8bcb84091ccdb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8a62961d7c480f65cde43e2d53d40df7531471942b32ccc99e601f9ef2fe74be"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Zowe",
+      "email": "fia.zowe@riasspou.example",
+      "signature_text": "Fia Zowe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fd24e958a39a191a3b05042e4153fb52257c7783cb3a78f380747522f17464ab",
+      "manifest_sha256": "22f62abd6dc946c2684a081d44e4eed9fed76d53e1a7bb3992f8bcb84091ccdb",
+      "prev_hash": "8a62961d7c480f65cde43e2d53d40df7531471942b32ccc99e601f9ef2fe74be",
+      "hash": "3b24efce57d917947ad96df1eb065ece1a4bb4f948bdb1617d49001ae132dab5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Milo Shicae",
+      "email": "milo.shicae@medrovik.example",
+      "signature_text": "Milo Shicae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd24e958a39a191a3b05042e4153fb52257c7783cb3a78f380747522f17464ab",
+      "manifest_sha256": "22f62abd6dc946c2684a081d44e4eed9fed76d53e1a7bb3992f8bcb84091ccdb",
+      "prev_hash": "3b24efce57d917947ad96df1eb065ece1a4bb4f948bdb1617d49001ae132dab5",
+      "hash": "7647712b2eb378d2a2479b85ee1535750afb33a08589fc651911179937cc570b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd24e958a39a191a3b05042e4153fb52257c7783cb3a78f380747522f17464ab",
+      "manifest_sha256": "22f62abd6dc946c2684a081d44e4eed9fed76d53e1a7bb3992f8bcb84091ccdb",
+      "prev_hash": "7647712b2eb378d2a2479b85ee1535750afb33a08589fc651911179937cc570b",
+      "hash": "938ce1cec7414b7e47f008009b85bc27bed3d64baade02edeee25eaeda55860d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6124368727ea05e2ca8a8c5747fde235ab7b7e0b6d29ea9bc1f2d2def3daff91",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fd24e958a39a191a3b05042e4153fb52257c7783cb3a78f380747522f17464ab",
+      "manifest_sha256": "22f62abd6dc946c2684a081d44e4eed9fed76d53e1a7bb3992f8bcb84091ccdb",
+      "prev_hash": "938ce1cec7414b7e47f008009b85bc27bed3d64baade02edeee25eaeda55860d",
+      "hash": "2c7c3c1471a208856eb897291877220aeb168ed282cf4582c32034399e846b7c"
+    }
+  ]
+}

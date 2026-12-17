@@ -1,0 +1,514 @@
+{
+  "account": "Brivfield",
+  "account_id": "A00155",
+  "arr": [
+    {
+      "arr": 8100,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 10800,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 16200,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 24300,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "NL",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-02-28",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-012",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Ulla Treirae",
+        "Lark Veltcei"
+      ],
+      "specials": [
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2024-02-28"
+    },
+    {
+      "annuals": [
+        8100,
+        13500,
+        21600
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-20",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2024-0122",
+      "one_time": 800,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 8100,
+          "end": "2025-03-31",
+          "fee": 8100,
+          "label": "Year 1",
+          "months": 12,
+          "price": 540,
+          "qty": 15,
+          "start": "2024-04-01"
+        },
+        {
+          "annual": 13500,
+          "end": "2026-03-31",
+          "fee": 13500,
+          "label": "Year 2",
+          "months": 12,
+          "price": 540,
+          "qty": 25,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 21600,
+          "end": "2027-03-31",
+          "fee": 21600,
+          "label": "Year 3",
+          "months": 12,
+          "price": 540,
+          "qty": 40,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Legal team plan",
+      "quote_total": 44000,
+      "recurring": 43200,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Vale Riajo",
+        "Bea Gruskcun"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 44000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 8100,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": 0
+      }
+    },
+    {
+      "add": {
+        "annual": 2700,
+        "end": "2027-03-31",
+        "fee": 6525,
+        "months": 29,
+        "price": 540,
+        "qty": 5,
+        "start": "2024-11-01"
+      },
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": 2700,
+          "what": "add"
+        }
+      ],
+      "date": "2024-10-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Soren Pumdrou",
+        "Odo Kentum"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 120050
+          }
+        }
+      ],
+      "start": "2024-11-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 60,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-04-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Soren Pumdrou",
+        "Kaia Bikor"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2025-05-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-01-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 2025,
+        "date": "2024-04-01",
+        "due": "2024-05-31",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 2025,
+        "date": "2024-07-01",
+        "due": "2024-08-30",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 2025,
+        "date": "2024-10-01",
+        "due": "2024-11-30",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 675,
+        "date": "2024-11-01",
+        "due": "2024-12-31",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 2025,
+        "date": "2025-01-01",
+        "due": "2025-03-02",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 675,
+        "date": "2025-02-01",
+        "due": "2025-04-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 3375,
+        "date": "2025-04-01",
+        "due": "2025-05-31",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 675,
+        "date": "2025-05-01",
+        "due": "2025-06-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 3375,
+        "date": "2025-07-01",
+        "due": "2025-08-30",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 675,
+        "date": "2025-08-01",
+        "due": "2025-09-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3375,
+        "date": "2025-10-01",
+        "due": "2025-11-30",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 675,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3375,
+        "date": "2026-01-01",
+        "due": "2026-03-02",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 675,
+        "date": "2026-02-01",
+        "due": "2026-04-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2026-04-01",
+        "due": "2026-05-31",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 675,
+        "date": "2026-05-01",
+        "due": "2026-06-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2026-07-01",
+        "due": "2026-08-30",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 675,
+        "date": "2026-08-01",
+        "due": "2026-09-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2026-10-01",
+        "due": "2026-11-30",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 675,
+        "date": "2026-11-01",
+        "due": "2026-12-31",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 5400,
+        "date": "2027-01-01",
+        "due": "2027-03-02",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 450,
+        "date": "2027-02-01",
+        "due": "2027-04-02",
+        "end": "2027-03-31",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Saenviand",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Checking up on us": "Section 7",
+    "Fees": "Section 1",
+    "Getting in touch": "Section 10",
+    "No favours": "Section 6",
+    "Special Terms": "Section 5",
+    "Talking about each other in public": "Section 11",
+    "Term and Renewal": "Section 2",
+    "Transport and Liability Cover": "Section 8",
+    "Usage": "Section 4",
+    "Who owns what": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 8100,
+      "doc": "order",
+      "end": "2025-03-31",
+      "line": "Legal team plan",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 13500,
+      "doc": "order",
+      "end": "2026-03-31",
+      "line": "Legal team plan",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 21600,
+      "doc": "order",
+      "end": "2027-03-31",
+      "line": "Legal team plan",
+      "start": "2026-04-01"
+    },
+    {
+      "annual": 2700,
+      "doc": "amd1",
+      "end": "2027-03-31",
+      "line": "added",
+      "start": "2024-11-01"
+    }
+  ],
+  "story": "amend"
+}

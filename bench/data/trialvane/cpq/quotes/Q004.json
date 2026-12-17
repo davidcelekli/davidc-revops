@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Otto Soupae",
+    "billing_email": "ap@triassby.example",
+    "company_number": "CN-49421",
+    "name": "Triassby plc",
+    "phone": "555-0125",
+    "po_number": "PO-6406",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-544818"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+      "quantity": "10",
+      "sku": "TRL-NURSE-VISIT"
+    }
+  ],
+  "name": "Order form: Triassby plc",
+  "signatories": [
+    {
+      "email": "otto.soupae@triassby.example",
+      "name": "Otto Soupae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.paefeith@trialvane.example",
+      "name": "Lene Paefeith",
+      "role": "provider",
+      "title": "Account Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Triassby plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRIA-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Trialvane Inc.",
+    "seller_name": "Trialvane",
+    "use_case": "Reporting for Triassby plc"
+  }
+}

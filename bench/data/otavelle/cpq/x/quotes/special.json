@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Murnridge BV",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Murnridge BV",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40469",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Kit Shaeskgiask",
+  "billing_email": "ap@murnridge.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Murnridge BV only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Shaeskgiask",
+   "email": "kit.shaeskgiask@murnridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TVL-CLINI-CARE-PLAN"
+  },
+  {
+   "quantity": "35",
+   "sku": "TVL-FITTE-HEARI-DEVIC"
+  },
+  {
+   "sku": "CUSTOM-FEED",
+   "quantity": "1",
+   "description": "Custom data feed, nightly, agreed schema",
+   "unit_price": "75900"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Exit after the first year",
+   "text": "The customer may end this order at the end of year 1 with 60 days of written notice."
+  }
+ ]
+}

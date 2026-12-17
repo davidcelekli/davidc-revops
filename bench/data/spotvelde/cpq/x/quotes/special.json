@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Breixbase BV",
+ "template": "order_form",
+ "currency": "CAD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Breixbase BV",
+  "billing_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "company_number": "REG-40469",
+  "registered_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Teo Kerhi",
+  "billing_email": "ap@breixbase.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Spotvelde Media",
+  "seller_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "order_number": "X-SPOT-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Breixbase BV only",
+  "data_region": "CA",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Spotvelde Media",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Teo Kerhi",
+   "email": "teo.kerhi@breixbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Pruvur",
+   "email": "wren.pruvur@spotvelde.example",
+   "title": "Media Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SPT-YEARL-AIRTI-AGREE"
+  },
+  {
+   "quantity": "35",
+   "sku": "SPT-STAND-SPOT"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "6660"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Service credit",
+   "text": "Each month under the agreed service level gives a credit of 5 percent of that month's fees."
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The Provider performs first and invoices afterwards.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription Term: 12 months",
+      "value": 12
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Bryridge",
+      "value": "Bryridge"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "End Date: February 28, 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Annual Recurring Fee: MX$4,108,800.00",
+      "value": "4108800.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The Provider performs first and invoices afterwards.",
+      "value": "m in o"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Order Date: February 6, 2026",
+      "value": "2026-02-06"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription Term: 19 months",
+      "value": 12
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

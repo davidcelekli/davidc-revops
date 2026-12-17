@@ -1,0 +1,16 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "X-1",
+    "name": "=HYPERLINK(\"http://x.example\",\"Open\")",
+    "family": "addons",
+    "list_price": "10",
+    "unit": "year",
+    "billing": "recurring",
+    "currency": "GBP"
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Kaeford A/S",
+ "template": "order_form",
+ "currency": "DKK",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Kaeford A/S",
+  "billing_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "company_number": "REG-40395",
+  "registered_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Perrin Ciskbo",
+  "billing_email": "ap@kaeford.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Tradozzle",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-TRAD-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kaeford A/S only",
+  "data_region": "DK",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tradozzle",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Perrin Ciskbo",
+   "email": "perrin.ciskbo@kaeford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Moss Zovshae",
+   "email": "moss.zovshae@tradozzle.example",
+   "title": "Machine Broker"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "144",
+     "discount_percent": "3.35",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRD-INSPE-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

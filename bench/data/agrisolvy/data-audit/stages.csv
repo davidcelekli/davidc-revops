@@ -1,0 +1,8 @@
+﻿DEAL STAGE, Order ,Probability,Is closed:,IS WON, Required fields 
+Appointment Scheduled,1,10,false,false,
+Qualified To Buy,2,28,false,false,
+Presentation Scheduled,3,45,false,false,
+Decision Maker Bought-In,4,62,false,false,amount;close_date
+Contract Sent,5,80,false,false,amount;close_date
+Closed Won,6,100,true,true,amount;close_date
+Closed Lost,7,0,true,false,loss_reason

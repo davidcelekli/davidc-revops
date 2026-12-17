@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Paessline AB",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 36,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Paessline AB",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40691",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Kaia Kounstesk",
+  "billing_email": "ap@paessline.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Paessline AB only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kaia Kounstesk",
+   "email": "kaia.kounstesk@paessline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "package": "Starter pack",
+   "sku": "BYR-FRAME-RETAI"
+  },
+  {
+   "quantity": "1",
+   "sku": "BYR-COURI-SECUR-STORA"
+  },
+  {
+   "quantity": "190",
+   "sku": "BYR-ARCHI-DAY"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

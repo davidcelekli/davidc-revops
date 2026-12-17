@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SCAF-Q001",
+      "quote_sha256": "bb1a0f86ac7ec747a57288045c50330a760386af010ec5b5bd33d43998afcea5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Sialwu",
+          "email": "tamsin.sialwu@coxgei.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pell Quiraem",
+          "email": "pell.quiraem@scaffoldine.example"
+        }
+      ],
+      "document_sha256": "ecade7d100fccd16730a51a1bc92b1f33d59139128812a85cc7a1d18e4d5ff8c",
+      "manifest_sha256": "a429e5ff0e29914252437abd5030cd9b7f78ebef41b3bc6ed87b1a0da83cc3da",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5ac795ccb483bdba5871031f62f6e8366be13647b3f74002b2d8b0795ef5ff84"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Sialwu",
+      "email": "tamsin.sialwu@coxgei.example",
+      "signature_text": "Tamsin Sialwu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ecade7d100fccd16730a51a1bc92b1f33d59139128812a85cc7a1d18e4d5ff8c",
+      "manifest_sha256": "a429e5ff0e29914252437abd5030cd9b7f78ebef41b3bc6ed87b1a0da83cc3da",
+      "prev_hash": "5ac795ccb483bdba5871031f62f6e8366be13647b3f74002b2d8b0795ef5ff84",
+      "hash": "e94021304fffa8dc0246759476e1bbda9794655bd54b3d8ad3b461340d79f035"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pell Quiraem",
+      "email": "pell.quiraem@scaffoldine.example",
+      "signature_text": "Pell Quiraem",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ecade7d100fccd16730a51a1bc92b1f33d59139128812a85cc7a1d18e4d5ff8c",
+      "manifest_sha256": "a429e5ff0e29914252437abd5030cd9b7f78ebef41b3bc6ed87b1a0da83cc3da",
+      "prev_hash": "e94021304fffa8dc0246759476e1bbda9794655bd54b3d8ad3b461340d79f035",
+      "hash": "ef9427d2d617e560142a5ab00ace377febbc41fdd1fc2fe1bcc2b6716404c3b5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ecade7d100fccd16730a51a1bc92b1f33d59139128812a85cc7a1d18e4d5ff8c",
+      "manifest_sha256": "a429e5ff0e29914252437abd5030cd9b7f78ebef41b3bc6ed87b1a0da83cc3da",
+      "prev_hash": "ef9427d2d617e560142a5ab00ace377febbc41fdd1fc2fe1bcc2b6716404c3b5",
+      "hash": "606cc62d7fbc0bc160718bcddfbc94132f7bec984695e1e9420ac8b147741cf6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9fbc21abe82a99ddb67db6b1df8d2944813de49f04ecd66dfe2c82d0da07be3f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ecade7d100fccd16730a51a1bc92b1f33d59139128812a85cc7a1d18e4d5ff8c",
+      "manifest_sha256": "a429e5ff0e29914252437abd5030cd9b7f78ebef41b3bc6ed87b1a0da83cc3da",
+      "prev_hash": "606cc62d7fbc0bc160718bcddfbc94132f7bec984695e1e9420ac8b147741cf6",
+      "hash": "7a3604c2eddec1f020bc7bfa7b9c2bfc5d61b1e0bdb7422d05b442dcb41fda13"
+    }
+  ]
+}

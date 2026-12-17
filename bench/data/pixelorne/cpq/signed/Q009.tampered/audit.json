@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PIXE-Q009",
+      "quote_sha256": "68a406c72ac19cb8099b403e3d5d077a1606bc9d28c9e55663fa44d33cdce57e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Joss Vialtleith",
+          "email": "joss.vialtleith@grafield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Perrin Bondbiax",
+          "email": "perrin.bondbiax@pixelorne.example"
+        }
+      ],
+      "document_sha256": "dd7dbc8107e95b7cbfccc3a7b45b2902f34d1a42963c633acd28bd85e4d3e4f2",
+      "manifest_sha256": "96e15b744c56e754c86f425dbcdd09d854e3743c1c93a15ae63180f28f6efd96",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "897acff8d68053773dcd2c07f3229eb744e8c3c38a80ba69391c61fe32137648"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Joss Vialtleith",
+      "email": "joss.vialtleith@grafield.example",
+      "signature_text": "Joss Vialtleith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "dd7dbc8107e95b7cbfccc3a7b45b2902f34d1a42963c633acd28bd85e4d3e4f2",
+      "manifest_sha256": "96e15b744c56e754c86f425dbcdd09d854e3743c1c93a15ae63180f28f6efd96",
+      "prev_hash": "897acff8d68053773dcd2c07f3229eb744e8c3c38a80ba69391c61fe32137648",
+      "hash": "7654bf8d6774be7856d99201f6a0f5ab81def008f323ca5e10e512463961f323"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Perrin Bondbiax",
+      "email": "perrin.bondbiax@pixelorne.example",
+      "signature_text": "Perrin Bondbiax",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dd7dbc8107e95b7cbfccc3a7b45b2902f34d1a42963c633acd28bd85e4d3e4f2",
+      "manifest_sha256": "96e15b744c56e754c86f425dbcdd09d854e3743c1c93a15ae63180f28f6efd96",
+      "prev_hash": "7654bf8d6774be7856d99201f6a0f5ab81def008f323ca5e10e512463961f323",
+      "hash": "a843d06476e07fb9e6d2544ff3aa039ef9f48de19898639164084c79a20fc392"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dd7dbc8107e95b7cbfccc3a7b45b2902f34d1a42963c633acd28bd85e4d3e4f2",
+      "manifest_sha256": "96e15b744c56e754c86f425dbcdd09d854e3743c1c93a15ae63180f28f6efd96",
+      "prev_hash": "a843d06476e07fb9e6d2544ff3aa039ef9f48de19898639164084c79a20fc392",
+      "hash": "f77c11a5b644f3543ff226447941d04aea1e90fa1a900efd87544949b119c17c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "84274c3b6837d3307fa30c2f2faa2233af272395bf702364e93e981d9d0675de",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dd7dbc8107e95b7cbfccc3a7b45b2902f34d1a42963c633acd28bd85e4d3e4f2",
+      "manifest_sha256": "96e15b744c56e754c86f425dbcdd09d854e3743c1c93a15ae63180f28f6efd96",
+      "prev_hash": "f77c11a5b644f3543ff226447941d04aea1e90fa1a900efd87544949b119c17c",
+      "hash": "78ae7adef136ba41e934d43e2f3d097b53a12b60489f4f584d12a5c8b208fad1"
+    }
+  ]
+}

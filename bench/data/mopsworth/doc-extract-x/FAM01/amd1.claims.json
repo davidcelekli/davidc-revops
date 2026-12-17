@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Ceisvaev BV",
+      "value": "Ceisvaev BV"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: January 1, 2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 2 percent for the same scope of Services.",
+      "value": 2
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Client: Ceisvaev BV",
+      "value": "Ceisvaev BV Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: January 1, 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: January 8, 2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-8",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

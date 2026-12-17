@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "16 Example Road",
+    "billing_contact": "Gil Korov",
+    "billing_email": "ap@fuskhub.example",
+    "company_number": "CN-77319",
+    "name": "Fuskhub",
+    "phone": "555-0171",
+    "po_number": "PO-7509",
+    "registered_address": "2 Example Road",
+    "tax_id": "EX-TAX-314498"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+      "quantity": "5",
+      "sku": "VLT-INSUL-BOX-CONTR"
+    }
+  ],
+  "name": "Order form: Fuskhub",
+  "signatories": [
+    {
+      "email": "gil.korov@fuskhub.example",
+      "name": "Gil Korov",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pell.roskei@vialtrop.example",
+      "name": "Pell Roskei",
+      "role": "provider",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Fuskhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VIAL-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Vialtrop Ltd",
+    "seller_name": "Vialtrop",
+    "use_case": "Analytics for Fuskhub"
+  }
+}

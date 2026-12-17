@@ -1,0 +1,20 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": "billing",
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "embedding_calls": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 8
+  },
+  "reindex_lag": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 15
+  }
+ },
+ "weights": "start"
+}

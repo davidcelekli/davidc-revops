@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Souxmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cass Preimbriam",
+      "email": "cass.preimbriam@souxmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yara Saexgou",
+      "email": "yara.saexgou@skolvente.example",
+      "title": "Municipal Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "5f55e13fec651469200be6ab8acdc2698e6cdfeff4c5b6c384829d94c7ed730f",
+    "document.html": "7fe2fcb6051c1abe6c7145a78dd4a92d1a79c6ec7bd9ae2d830d6cf546c57b8c",
+    "document.pdf": "158cadca143917effbe8ea3980eb65949e697f31c51e19b1f65a1c64403c71bf"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c82730711640b74afffcd91029f941cf8e35624feab43abd95959c723e3177cd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

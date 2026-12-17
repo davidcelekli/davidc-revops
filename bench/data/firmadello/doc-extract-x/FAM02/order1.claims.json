@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 2,
+      "quote": "Entitlements unconsumed at the close of a Contract Year shall lapse, and Customer shall have no right to apply them in any later period or to claim any repayment in respect thereof.",
+      "value": false
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "90 days"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further thousand events costing $3.20.",
+      "value": "3.20"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "free_months",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Free months: 2, applied at the start of the Initial Term.",
+      "value": 2
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "Entitlements unconsumed at the close of a Contract Year shall lapse, and Customer shall have no right to apply them in any later period or to claim any repayment in respect thereof.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "105 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Brornja Oy",
+      "value": "Brornja Oy"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 97 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "90 days"
+    }
+  ]
+}

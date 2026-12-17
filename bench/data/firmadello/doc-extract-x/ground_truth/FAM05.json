@@ -1,0 +1,400 @@
+{
+  "account": "Quyskmere GmbH",
+  "account_id": "A00041",
+  "arr": [
+    {
+      "arr": 72000,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 104760,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-11-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM05/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-052",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Zev Cymia",
+        "Yves Grylia"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-29"
+    },
+    {
+      "annuals": [
+        72000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 45,
+      "number": "OF-2025-0522",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 72000,
+          "end": "2026-12-31",
+          "fee": 144000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 4800,
+          "qty": 15,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Company records licence",
+      "quote_total": 128160,
+      "recurring": 144000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Rafe Tirsei",
+        "Cass Raelgaes"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 36050
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": "the go-live of the first site",
+      "tcv": 144000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 72000,
+        "kind": "drawdown",
+        "overage": 2.6,
+        "rollover": null
+      }
+    },
+    {
+      "annuals": [
+        32760
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-12-23",
+      "discount": 30,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.pdf",
+      "format": "pdf",
+      "free_months": 2,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2026-0532",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 32760,
+          "end": "2026-12-31",
+          "fee": 32760,
+          "label": "Year 1",
+          "months": 12,
+          "price": 504,
+          "qty": 65,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Global records licence",
+      "quote_total": 26208,
+      "recurring": 27300,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Vale Fiaspa",
+        "Pell Seivwein"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 16450
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-08-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 350
+          }
+        }
+      ],
+      "start": "2026-01-01",
+      "start_event": null,
+      "tcv": 27300,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": {
+        "commitment": 32760,
+        "kind": "commitment",
+        "overage": 2.1,
+        "rollover": 0
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-10-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-10-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-01-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 72000,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 72000,
+        "date": "2026-01-01",
+        "due": "2026-02-15",
+        "end": "2026-12-31",
+        "start": "2026-01-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 2730,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 8190,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 8190,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 8190,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Permo Pty Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 8",
+    "Anti-Corruption": "Section 6",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 10",
+    "Confidentiality": "Section 8",
+    "Construction of Contract Documents": "Section 11",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 9",
+    "Earlier Agreements": "Section 6",
+    "Execution in Counterparts": "Section 9",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 11",
+    "Intellectual Property": "Section 10",
+    "Maintenance and Support Services": "Section 14",
+    "Other Provisions": "Section 13",
+    "Severability": "Section 12",
+    "Special Terms": "Section 7",
+    "Subcontractors": "Section 12",
+    "Term and Renewal": "Section 3",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 72000,
+      "doc": "order1",
+      "end": "2026-12-31",
+      "line": "Company records licence",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 32760,
+      "doc": "order2",
+      "end": "2026-12-31",
+      "line": "Global records licence",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "concurrent"
+}

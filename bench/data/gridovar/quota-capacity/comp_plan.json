@@ -1,0 +1,45 @@
+{
+ "commission_budget": 48800000000.0,
+ "currency": "KRW",
+ "double_credit_pct": 18,
+ "effective_date": "2027-01-01",
+ "plan_name": "2027 sales plan",
+ "roles": {
+  "AE": {
+   "accelerators": [
+    {
+     "above_pct": 100,
+     "multiplier": 1.5
+    }
+   ],
+   "base_rate_pct": 10,
+   "clawback_days": null,
+   "credit": {
+    "auto_renewal": 0,
+    "expansion": 0,
+    "new": 1,
+    "renewal": 0,
+    "self_serve": 0,
+    "step_up": 1
+   },
+   "pay_mix": [
+    50,
+    50
+   ],
+   "quota_measure": "committed annual value",
+   "ramp_relief": "",
+   "renewal_basis": "increase",
+   "self_serve_rule": "",
+   "single_deal_cap": 24400000000.0,
+   "when_earned": "at signature"
+  }
+ },
+ "spiffs": [
+  {
+   "cost": 1460000000.0,
+   "end": "2027-01-31",
+   "name": "Launch sprint",
+   "start": "2027-01-11"
+  }
+ ]
+}

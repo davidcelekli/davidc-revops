@@ -1,0 +1,448 @@
+{
+  "account": "Miawell Ltd",
+  "account_id": "A00005",
+  "arr": [
+    {
+      "arr": 57000,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 89400,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 123600,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 91200,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        57000,
+        91200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-12",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 30,
+      "number": "OF-2025-0510",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 57000,
+          "end": "2026-02-28",
+          "fee": 57000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 2280,
+          "qty": 25,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 91200,
+          "end": "2027-02-28",
+          "fee": 91200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 2280,
+          "qty": 40,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Facility membership",
+      "quote_total": 148200,
+      "recurring": 148200,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Hollis Griako",
+        "Hollis Ziathorn"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 114050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4650,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 148200,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        32400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2025-0520",
+      "one_time": 3200,
+      "one_time_name": "Implementation Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 32400,
+          "end": "2026-07-31",
+          "fee": 32400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 240,
+          "qty": 135,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Same-day cover line",
+      "quote_total": 34176,
+      "recurring": 32400,
+      "relation": {
+        "prev": "order1",
+        "slot": "entire_agreement"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Tamsin Wurkcelt",
+        "Lark Baeskty"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 10,
+            "threshold": 64850
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-04-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 35600,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-12-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-05-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 14250,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 14250,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 14250,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 14250,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 22800,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 8100,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 8100,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Gryskgate",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 3",
+    "Anti-Corruption": "Section 4",
+    "Audit Rights": "Section 5",
+    "Billing and Payment": "Section 16",
+    "Compliance with Export Laws": "Section 7",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 17",
+    "Execution in Counterparts": "Section 6",
+    "Fees": "Section 14",
+    "Force Majeure": "Section 8",
+    "Intellectual Property": "Section 10",
+    "Maintenance and Support Services": "Section 13",
+    "Publicity": "Section 11",
+    "Severability": "Section 12",
+    "Special Terms": "Section 2",
+    "Subcontractors": "Section 12",
+    "Surviving Provisions": "Section 13",
+    "Term and Renewal": "Section 15",
+    "Third-Party Claims": "Section 9",
+    "Transfer of Rights": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 57000,
+      "doc": "order1",
+      "end": "2026-02-28",
+      "line": "Facility membership",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 91200,
+      "doc": "order1",
+      "end": "2027-02-28",
+      "line": "Facility membership",
+      "start": "2026-03-01"
+    },
+    {
+      "annual": 32400,
+      "doc": "order2",
+      "end": "2026-07-31",
+      "line": "Same-day cover line",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "lookalike"
+}

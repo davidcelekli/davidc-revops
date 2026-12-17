@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thixline plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zara Praehound",
+      "email": "zara.praehound@thixline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Nehex",
+      "email": "amos.nehex@pixelorne.example",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "files": {
+    "document.md": "bd0ffafb394586ed16b1dd46975ca5d8697b0dcbfcf4709cd6b6853e3ec37dcd",
+    "document.html": "c6b1d2fb6cad0459b0e9737e2cbfed4e688691134a4ddc5b17ad18c456ff0a19",
+    "document.pdf": "45e3b86fbfacdc27dfe6ee531c5ff0af345d23cf257451f58dfe6d996bc9005e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "a681cadd9967982b0a6134d2763852baf9956a8e617d26dcbc50f5be1e2ccfc7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

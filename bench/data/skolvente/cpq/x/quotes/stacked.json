@@ -1,0 +1,65 @@
+{
+ "name": "Order form: Mirnrae BV",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 36,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Mirnrae BV",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40691",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Teo Nyndste",
+  "billing_email": "ap@mirnrae.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Skolvente",
+  "seller_address": "Eksempelveien 8, 7011 Trondheim",
+  "order_number": "X-SKOL-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Mirnrae BV only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Skolvente",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Teo Nyndste",
+   "email": "teo.nyndste@mirnrae.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Quin Bessgae",
+   "email": "quin.bessgae@skolvente.example",
+   "title": "Municipal Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SKL-CLASS-EDITI"
+  },
+  {
+   "quantity": "1",
+   "sku": "SKL-TERM-START-SUPPO"
+  },
+  {
+   "quantity": "240",
+   "sku": "SKL-PUPIL-LICEN"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

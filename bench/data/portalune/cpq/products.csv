@@ -1,0 +1,14 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,SGD
+PRT-BERTH-DATAS,Berth dataset,datasets,"Berth dataset (datasets, per year)",5400,year,recurring,true,SGD
+PRT-DATA-DESK-LINE,Data desk line,support,"Data desk line (support, per year)",6300,year,recurring,true,SGD
+PRT-FEED-QUERY-THOUS,Feed query (thousand),usage,"Feed query (thousand) (usage, per query)",2.7,query,usage,true,SGD
+PRT-GLOBA-MOVEM-LICEN,Global movements licence,platform,"Global movements licence (platform, per year)",17900,year,recurring,true,SGD
+PRT-HISTO-BACKF,Historical backfill,services,"Historical backfill (services, per project)",4200,project,one_time,true,SGD
+PRT-METHO-SESSI,Methodology session,services,"Methodology session (services, per day)",1700,day,one_time,true,SGD
+PRT-NAMED-ANALY,Named analyst,seats,"Named analyst (seats, per user)",207,user,recurring,true,SGD
+PRT-REDIS-RIGHT,Redistribution right,rights,"Redistribution right (rights, per year)",10600,year,recurring,true,SGD
+PRT-RETIR-WEEKL-BULLE,Retired weekly bulletin,addons,"Retired weekly bulletin (addons, per year)",2000,year,recurring,false,SGD
+PRT-SINGL-PORT-LICEN,Single-port licence,platform,"Single-port licence (platform, per year)",6300,year,recurring,true,SGD
+PRT-TANKE-DATAS,Tanker dataset,datasets,"Tanker dataset (datasets, per year)",7200,year,recurring,true,SGD
+PRT-TRADI-DESK-LICEN,Trading desk licence,platform,"Trading desk licence (platform, per year)",39200,year,recurring,true,SGD

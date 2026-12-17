@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MAIN-Q009",
+      "quote_sha256": "a7adf8ef1df183db471a201c229d188ab0b7c3953dfa4d3e60452dc54b35d782",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pia Kiamfo",
+          "email": "pia.kiamfo@gysscraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Zousri",
+          "email": "ulla.zousri@mainfrost.example"
+        }
+      ],
+      "document_sha256": "3e0578e68bb7feb7da5a2299dfc10e0e44921cb6a0622c1b9d3dcec8dabf297c",
+      "manifest_sha256": "99ddfc043f6a13651725228514c004da6925d0d4d9b94d1ebaa759096627d0ae",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "acd78edab674023d495ac3ecc088aa6d5a2865c16fe3806652535ffe94c782fa"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pia Kiamfo",
+      "email": "pia.kiamfo@gysscraft.example",
+      "signature_text": "Pia Kiamfo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3e0578e68bb7feb7da5a2299dfc10e0e44921cb6a0622c1b9d3dcec8dabf297c",
+      "manifest_sha256": "99ddfc043f6a13651725228514c004da6925d0d4d9b94d1ebaa759096627d0ae",
+      "prev_hash": "acd78edab674023d495ac3ecc088aa6d5a2865c16fe3806652535ffe94c782fa",
+      "hash": "1383b232d3b3f4d3e04ece964bb72f83359532cb255eaaed074a0d4ebc11eb20"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Zousri",
+      "email": "ulla.zousri@mainfrost.example",
+      "signature_text": "Ulla Zousri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3e0578e68bb7feb7da5a2299dfc10e0e44921cb6a0622c1b9d3dcec8dabf297c",
+      "manifest_sha256": "99ddfc043f6a13651725228514c004da6925d0d4d9b94d1ebaa759096627d0ae",
+      "prev_hash": "1383b232d3b3f4d3e04ece964bb72f83359532cb255eaaed074a0d4ebc11eb20",
+      "hash": "962da6b29bda1eda7d51156f33da55454c07ad79d623994dde0811fc3433fdb1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3e0578e68bb7feb7da5a2299dfc10e0e44921cb6a0622c1b9d3dcec8dabf297c",
+      "manifest_sha256": "99ddfc043f6a13651725228514c004da6925d0d4d9b94d1ebaa759096627d0ae",
+      "prev_hash": "962da6b29bda1eda7d51156f33da55454c07ad79d623994dde0811fc3433fdb1",
+      "hash": "8534860e29c2f61dab7e91e6eb74570caade301803bde8ceadbe943bc1a92a07"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8ee19e3f9bf3c105c151799339f81ee0d9eb85d5a2ec9070d60267a05676019e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3e0578e68bb7feb7da5a2299dfc10e0e44921cb6a0622c1b9d3dcec8dabf297c",
+      "manifest_sha256": "99ddfc043f6a13651725228514c004da6925d0d4d9b94d1ebaa759096627d0ae",
+      "prev_hash": "8534860e29c2f61dab7e91e6eb74570caade301803bde8ceadbe943bc1a92a07",
+      "hash": "fa02c077ac0d99ac5fedf53662121327a5e0a4ff9b8b1868494f48172674754e"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+NBV-AGRON-BRIEF,Agronomist briefing,services,"Agronomist briefing (services, per day)",1400,day,one_time,true,EUR
+NBV-EXTRA-FOREC-CALL,Extra forecast call (thousand),usage,"Extra forecast call (thousand) (usage, per call)",1.9,call,usage,true,EUR
+NBV-FROST-ALERT,Frost alerts,datasets,"Frost alerts (datasets, per year)",2700,year,recurring,true,EUR
+NBV-HAIL-HISTO-DATAS,Hail history dataset,datasets,"Hail history dataset (datasets, per year)",5400,year,recurring,true,EUR
+NBV-NATIO-FOREC-LICEN,National forecast licence,platform,"National forecast licence (platform, per year)",35000,year,recurring,true,EUR
+NBV-REGIO-FOREC-LICEN,Regional forecast licence,platform,"Regional forecast licence (platform, per year)",13500,year,recurring,true,EUR
+NBV-RETIR-FAX-FOREC,Retired fax forecast,addons,"Retired fax forecast (addons, per year)",1600,year,recurring,false,EUR
+NBV-SINGL-STATI-LICEN,Single-station licence,platform,"Single-station licence (platform, per year)",4000,year,recurring,true,EUR
+NBV-SOIL-PROBE-FEED,Soil probe feed,seats,"Soil probe feed (seats, per probe)",155,probe,recurring,true,EUR
+NBV-STATI-PLACE,Station placement,services,"Station placement (services, per project)",3400,project,one_time,true,EUR
+NBV-STORM-DESK,Storm desk,support,"Storm desk (support, per year)",4700,year,recurring,true,EUR

@@ -1,0 +1,18 @@
+{
+ "fields": [
+  {
+   "labels": [
+    "depot crates"
+   ],
+   "name": "depot_crates",
+   "type": "count"
+  },
+  {
+   "labels": [
+    "service credit"
+   ],
+   "name": "service_credit",
+   "type": "percent"
+  }
+ ]
+}

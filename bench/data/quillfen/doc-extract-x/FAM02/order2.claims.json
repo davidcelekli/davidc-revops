@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Juline",
+      "value": "Juline"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Subscription End Date: 28 February 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 4,
+      "quote": "The remuneration is calculated for whole contract years and is charged beforehand, that is to say, the Provider issues its invoice for a contract year when that year begins.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Total Contract Value: GBP 36,700.00",
+      "value": "36700.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Subscription Start Date: 1 March 2024",
+      "value": "2024-03-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Juline",
+      "value": "Juline Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Subscription End Date: 28 February 2027",
+      "value": "2027-03-28"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Order Date: 21 February 2024",
+      "value": "2024-02-21"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription End Date: 35 February 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

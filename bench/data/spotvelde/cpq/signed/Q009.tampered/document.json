@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fiabase Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Diaskgu",
+      "email": "xan.diaskgu@fiabase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Haexweix",
+      "email": "ulla.haexweix@spotvelde.example",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "2e013f81864600159b977aa8aa21dc3a3ecb8360b436b8beff07cbfc80a13a40",
+    "document.html": "6d04a6569790e4559eb5b05d7578dcb119e67c64f173067022f5531690a6e30f",
+    "document.pdf": "c9ca6a9f4f11b7b33a170aaa10674acb44eb0b564e9bff85a9ac55660323002e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "491fb7175f2417c6be3d3577a6ef8e7c898887b0d3a7f082ec7c508412227b41",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

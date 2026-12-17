@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "signals": {
+  "plant_visits": {
+   "direction": "higher",
+   "label": "plant visits",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Priloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yuki Prirkwou",
+      "email": "yuki.prirkwou@priloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Stesskiar",
+      "email": "ivo.stesskiar@haulbrix.example",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d6987df3f658a291d294b92f35f5b09a78d271814297e4f989ba020b45300446",
+    "document.html": "4a633244c7ebe42ded6b793b5b5101e0b9ae877e07bf53e353b86b6134a55006",
+    "document.pdf": "9ca8951420e3aeeb2b98296aad9034fc948270a48382b7066f3c607ada71dc61"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0e454c4b04a658ac0383e6ce5ca97130d3685d50036650437ec2fc35d33bd9b6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

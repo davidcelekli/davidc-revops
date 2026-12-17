@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q01": {
+   "answer": "Typed from the order form. One in ten has a different quantity from the quote.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quote-order-mismatch"
+   ]
+  },
+  "BIL-Q03": {
+   "answer": "The meter writes the line at the contract rate, and finance samples ten a month.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q01": {
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
+  },
+  "CAD-Q05": {
+   "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "CSM-Q03": {
+   "answer": "When the renewal comes up. There is no date of last contact anywhere.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "contact-only-at-renewal"
+   ]
+  },
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q01": {
+   "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q11": {
+   "answer": "From the target. We divided it by the open seats and hired against that.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quota-without-capacity"
+   ]
+  },
+  "LLC-Q11": {
+   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q14": {
+   "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ONB-Q01": {
+   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
+  },
+  "PIP-Q06": {
+   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q03": {
+   "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q03": {
+   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q10": {
+   "answer": "We know the total. The reason is blank on most of them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "churn-not-classified"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "An analyst, from eight exports, for four days. The two decks had different churn last time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "decks-built-by-hand"
+   ]
+  },
+  "RTD-Q07": {
+   "answer": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
+  }
+ },
+ "maturity": {
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 2
+  }
+ }
+}

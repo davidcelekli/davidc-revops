@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELQ-Q007",
+      "quote_sha256": "7492eab4809f39fbc7fa94da07adbbc369a3d666bb72bf56048b6903e7c18483",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nell Dintha",
+          "email": "nell.dintha@propoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Soren Myproth",
+          "email": "soren.myproth@telquora.example"
+        }
+      ],
+      "document_sha256": "24fc4557fac04a6a146048dc7418e6867062b11b1fbc2da066274daa8944cafd",
+      "manifest_sha256": "e90971175713e27d84dfd960cef222a041e8d6c013fb4d381d25e286f1bb0b3a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "14557c17659b87e5afab056dc1f302202d291e6ec482c6d27ee51f9fe809b2e8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nell Dintha",
+      "email": "nell.dintha@propoint.example",
+      "signature_text": "Nell Dintha",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "24fc4557fac04a6a146048dc7418e6867062b11b1fbc2da066274daa8944cafd",
+      "manifest_sha256": "e90971175713e27d84dfd960cef222a041e8d6c013fb4d381d25e286f1bb0b3a",
+      "prev_hash": "14557c17659b87e5afab056dc1f302202d291e6ec482c6d27ee51f9fe809b2e8",
+      "hash": "f9da336498944038a01788acf728d024f202736ae62830f8024426315ba042f4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Soren Myproth",
+      "email": "soren.myproth@telquora.example",
+      "signature_text": "Soren Myproth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "24fc4557fac04a6a146048dc7418e6867062b11b1fbc2da066274daa8944cafd",
+      "manifest_sha256": "e90971175713e27d84dfd960cef222a041e8d6c013fb4d381d25e286f1bb0b3a",
+      "prev_hash": "f9da336498944038a01788acf728d024f202736ae62830f8024426315ba042f4",
+      "hash": "50442dbf2b178f28ad48168e957c5e79131aa77d00123417da7977f36876bec4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "24fc4557fac04a6a146048dc7418e6867062b11b1fbc2da066274daa8944cafd",
+      "manifest_sha256": "e90971175713e27d84dfd960cef222a041e8d6c013fb4d381d25e286f1bb0b3a",
+      "prev_hash": "50442dbf2b178f28ad48168e957c5e79131aa77d00123417da7977f36876bec4",
+      "hash": "170965198a21d3990ad5e0076943a9c243ae292c15c479365ac86da067062cd0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1e9be0703f0357b125bdda0bb861aec089e155195e73fa252c7ddcb3bfc0118c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "24fc4557fac04a6a146048dc7418e6867062b11b1fbc2da066274daa8944cafd",
+      "manifest_sha256": "e90971175713e27d84dfd960cef222a041e8d6c013fb4d381d25e286f1bb0b3a",
+      "prev_hash": "170965198a21d3990ad5e0076943a9c243ae292c15c479365ac86da067062cd0",
+      "hash": "e45ec10e372e032cf33b6aedcd6e3606c67b5ebd54a5ba6dd8a2940dcee066a0"
+    }
+  ]
+}

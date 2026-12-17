@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, question id, quoted answer and proof metric of findings 1-5 all match report.json; 281 planned, 19 answered, 262 unanswered and 5 high / 5 medium recount correctly.",
+   "quote": "281 questions planned for this profile, 19 answered, 262 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount or currency sign appears anywhere; the report says no answer gave a money figure.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (2.0, 2.3 from levels 2, 2 and 3, and 2.0) and finding counts recompute; 11 proof metrics count correctly.",
+   "quote": "| 4. Delivery and customer success | 3 | 2.3 | 2 | 1 | - |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki page and template paths are citations or reader resources; no agent instruction, SKILL.md note or unfilled text found. 'The maintainer used 60 days' in #3 is unclear, but it is an attributed example, not a note about a file.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The one direct clash, renewals at level 2 'created at close' against finding #1 'created by hand', is stated openly with a test to settle it. Customer success level 2 ('a formula health score') and #9 ('Logins and a gut feel') sit awkwardly, but the answer was to 'what goes in, and why', so both can hold. Counts, waiting lists, owners and dates agree between summary, table and plan.",
+   "quote": "Against it: #1 Renewal not created when the deal closes (heard: \"Nothing. The renewal is created by hand when someone remembers.\")."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 each state a mechanism and cite question id and answer: renewal by hand (REN-Q05), a third of open deals past their close date (SAL-Q04), 900 accounts held and 40 called (ICP-Q05). The renewals conflict is named with the last-10-records test.",
+   "quote": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown and said to be; step one sizes every finding by value, customers and next deadline by day 7 and re-orders. Why medium #3 goes before high #4, #5 and #7 is explained, with a swap rule.",
+   "quote": "If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "All first-phase actions name the RevOps leader, with a concrete deliverable due day 7 or day 30; sales managers and the renewal owner are named for their parts of #2 and #1.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps and sales managers). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase action #2 blocks past close dates because a third of open deals are past due, but it is proved by close-date push rate. That does not count deals still past due, and the block makes reps push dates, so the rate can rise when the fix works. The share of open deals with a past close date is not in the baseline list or the proof.",
+   "quote": "Proof: Close-date push rate measured on open opportunities, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 281 answered, says all 10 findings rest on one answer, asks for a second source before spending, tells the reader to confirm #4 and #7 apply, and says unassessed areas are not healthy.",
+   "quote": "The wiki describes #4, #7 for another kind of company. Confirm the fix fits this one."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Says the fiscal year and revenue unit are unknown, plans in days and leaves the unit to step one; flags the two findings written for other business models. GitLab's 95% is named as that company's own target. The marketplace side is thin: no finding or example unit mentions it.",
+   "quote": "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters"
+  }
+ ]
+}

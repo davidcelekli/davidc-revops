@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Orin Tiaskbryr",
+    "billing_email": "ap@zouloft.example",
+    "company_number": "CN-24950",
+    "name": "Zouloft Ltd",
+    "phone": "555-0130",
+    "po_number": "PO-5484",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-596807"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+      "quantity": "38",
+      "sku": "SHF-POSTE-BED-UNIT"
+    }
+  ],
+  "name": "Order form: Zouloft Ltd",
+  "signatories": [
+    {
+      "email": "orin.tiaskbryr@zouloft.example",
+      "name": "Orin Tiaskbryr",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.trothiarn@shiftaloe.example",
+      "name": "Odo Trothiarn",
+      "role": "provider",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zouloft Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SHIF-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Shiftaloe Inc.",
+    "seller_name": "Shiftaloe",
+    "use_case": "Automation for Zouloft Ltd"
+  }
+}

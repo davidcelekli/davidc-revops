@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Ada Kethdrusk",
+    "billing_email": "ap@grathweim.example",
+    "company_number": "CN-22128",
+    "name": "Grathweim GmbH",
+    "phone": "555-0138",
+    "po_number": "PO-5030",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-971721"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+      "quantity": "60",
+      "sku": "TTR-STUDE-SEAT"
+    }
+  ],
+  "name": "Order form: Grathweim GmbH",
+  "signatories": [
+    {
+      "email": "ada.kethdrusk@grathweim.example",
+      "name": "Ada Kethdrusk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rook.theiskju@tutoriqa.example",
+      "name": "Rook Theiskju",
+      "role": "provider",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Grathweim GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TUTO-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Tutoriqa Inc.",
+    "seller_name": "Tutoriqa",
+    "use_case": "Reporting for Grathweim GmbH"
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "357 companies, 4 reps, 479 closed deals, the size_band result and the top-18 share match territories_summary.json and segment_options.csv.",
+   "quote": "357 companies (358 accounts) across 4 active reps."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "USD is declared and no other sign appears.",
+   "quote": "- Amounts are in USD (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "\"Separates\", \"Staffable\" and the coverage columns are defined above the table and used that way.",
+   "quote": "*Staffable* means at least two groups each carry a full book and together hold 70%+ of the potential"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Limits and checks are written for the reader; no agent text or placeholder.",
+   "quote": "*Limit:* Without activity or call-time data this can't measure workload the way Zoltners and Lorimer do."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Before and after balances and the five moves agree between the report and before_after.csv and moves.csv, and the quota shortfall and hiring advice agree.",
+   "quote": "- **Recommended primary dimension: size_band** (1 outcome measure separate)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section puts the quota shortfall (38,500 of 79,800) first and says to fix quotas before hiring.",
+   "quote": "- **Quota check: quotas cover only 0.48x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

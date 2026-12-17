@@ -1,0 +1,14 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Tiafield BV,FAM01-order,2024-04-01,2025-03-31,12,57600,semiannual,advance,net 120,GBP,no,subscription
+FAM01-order-P2,Tiafield BV,FAM01-order,2025-04-01,2026-03-31,12,65280,semiannual,advance,net 120,GBP,no,subscription
+FAM01-order-P3,Tiafield BV,FAM01-order,2026-04-01,2027-03-31,12,72960,semiannual,advance,net 120,GBP,no,subscription
+FAM02-order1-P1,Foxworks,FAM02-order1,2024-11-01,2025-07-31,9,6840,monthly,arrears,net 30,GBP,no,subscription
+FAM02-order2-P1,Foxworks,FAM02-order2,2025-08-01,2027-07-31,24,20700,quarterly,advance,net 60,GBP,no,subscription
+FAM03-order1-P1,Farridge Pty Ltd,FAM03-order1,2025-04-01,,,12960,monthly,arrears,net 30,USD,yes,subscription
+FAM04-order-P1,Praessveix SA,FAM04-order,2024-03-01,2025-02-28,12,9600,quarterly,advance,net 45,GBP,no,subscription
+FAM04-order-P2,Praessveix SA,FAM04-order,2025-03-01,2026-02-28,12,14400,quarterly,advance,net 45,GBP,no,subscription
+FAM04-order-P3,Praessveix SA,FAM04-order,2026-03-01,2027-02-28,12,24000,quarterly,advance,net 45,GBP,no,subscription
+FAM05-order1-P1,Pamark BV,FAM05-order1,2025-06-01,2025-11-30,6,9600,quarterly,advance,net 30,GBP,no,subscription
+FAM05-order1-P2,Pamark BV,FAM05-order1,2025-12-01,2026-05-31,6,13440,quarterly,advance,net 30,GBP,no,subscription
+FAM05-order1-P3,Pamark BV,FAM05-order1,2026-06-01,2027-05-31,12,19200,quarterly,advance,net 30,GBP,no,subscription
+FAM05-order2-P1,Pamark BV,FAM05-order2,2026-06-01,2027-05-31,12,5400,annual,advance,net 90,GBP,no,subscription

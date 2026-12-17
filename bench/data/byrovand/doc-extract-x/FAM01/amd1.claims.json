@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service period 1 January 2024 through 31 December 2027 (48 months).",
+      "value": 48
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 6%.",
+      "value": 6
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service period 1 January 2024 through 31 December 2027 (48 months).",
+      "value": "2027-12-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Vianerk",
+      "value": "Vianerk"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Service period 1 January 2024 through 31 December 2027 (48 months).",
+      "value": 60
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 6%.",
+      "value": 7
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Customer Name: Vianerk",
+      "value": "Vianerk"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Service period 8 January 2024 through 31 December 2027 (48 months).",
+      "value": 48
+    }
+  ]
+}

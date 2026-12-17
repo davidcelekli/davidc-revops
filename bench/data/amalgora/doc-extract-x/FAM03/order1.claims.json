@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: 20 March 2025",
+      "value": "2025-03-20"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Each month that the service is on costs you $1,080.00, before tax.",
+      "value": "1080.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Billing Frequency: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Farridge Pty Ltd",
+      "value": "Farridge Pty Ltd"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Payment terms: net 30 days from invoice date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: 1 April 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: 20 March 2025",
+      "value": "2025-04-20"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Each month that the service is on costs you $1,080.00, before tax.",
+      "value": "1188.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Start Date: 1 April 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signature Date: 27 March 2025",
+      "value": "2025-03-20"
+    }
+  ]
+}

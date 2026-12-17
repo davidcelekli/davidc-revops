@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Téo Desgreirn",
+    "billing_email": "ap@mywell.example",
+    "company_number": "CN-39309",
+    "name": "Mywell",
+    "phone": "555-0124",
+    "po_number": "PO-4576",
+    "registered_address": "12 Example Road",
+    "tax_id": "EX-TAX-214352"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+      "quantity": "44",
+      "sku": "TND-ENCRY-FIELD-RADIO"
+    }
+  ],
+  "name": "Order form: Mywell",
+  "signatories": [
+    {
+      "email": "teo.desgreirn@mywell.example",
+      "name": "Téo Desgreirn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.dysspei@tenderlox.example",
+      "name": "Dorin Dysspei",
+      "role": "provider",
+      "title": "Founder and CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Mywell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TEND-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tenderlox Inc.",
+    "seller_name": "Tenderlox",
+    "use_case": "Automation for Mywell"
+  }
+}

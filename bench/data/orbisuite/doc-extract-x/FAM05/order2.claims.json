@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 6,
+      "quote": "Annual Recurring Fee: $54,000.00",
+      "value": "54000.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 6,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 6,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Date Signed: February 23, 2025",
+      "value": "2025-02-23"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 6,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 5% of the fees in effect during the immediately preceding term.",
+      "value": 5
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 6,
+      "quote": "Good time means 3 months before your current term finishes, in writing, and we have to give you the same amount of warning if it is we who do not want to renew.",
+      "value": "3 months"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "Annual Recurring Fee: $54,000.00",
+      "value": "59400.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 6,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Expiry Date: February 28, 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 6,
+      "quote": "Annual Recurring Fee: $61,000.00",
+      "value": "54000.00"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "45 Example Road",
+    "billing_contact": "Amos Drovdra",
+    "billing_email": "ap@quaeport.example",
+    "company_number": "CN-33323",
+    "name": "Quaeport",
+    "phone": "555-0110",
+    "po_number": "PO-4811",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-734488"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "MPS-TERRI-LICEN"
+    },
+    {
+      "quantity": "17",
+      "sku": "MPS-VAN-BRAND"
+    }
+  ],
+  "name": "Order form: Quaeport",
+  "signatories": [
+    {
+      "email": "amos.drovdra@quaeport.example",
+      "name": "Amos Drovdra",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.galshiark@mopsworth.example",
+      "name": "Perrin Galshiark",
+      "role": "provider",
+      "title": "President"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Quaeport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MOPS-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mopsworth Inc.",
+    "seller_name": "Mopsworth",
+    "use_case": "Analytics for Quaeport"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Mumhub GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ugo Thoultgral",
+      "email": "ugo.thoultgral@mumhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tove Mandbrae",
+      "email": "tove.mandbrae@telquora.example",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "87e860e24eab80c0feea7a6698f9a275489a78b046bf3f8d6f6cac76e4ed18db",
+    "document.html": "5ca21f1d0637b1c71f3715911d58e2359eac1a577758a8837a1f61e45fbcbdcf",
+    "document.pdf": "e73928111e7e941872a78a9128cafd0f9030c1443ac81ca9dcabae0cb3ce8815"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3436ba663a0de3804ad07dbcbd4c1d3b7184c3f948b0f782562f5d962cef633c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

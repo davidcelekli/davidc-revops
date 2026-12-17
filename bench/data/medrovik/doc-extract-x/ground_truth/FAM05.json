@@ -1,0 +1,293 @@
+{
+  "account": "Briasport",
+  "account_id": "A00116",
+  "arr": [
+    {
+      "arr": 149760,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "CH",
+  "currency": "CHF",
+  "docs": [
+    {
+      "annuals": [
+        149760
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2025-0512",
+      "one_time": 37400,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 149760,
+          "end": "2027-07-31",
+          "fee": 299520,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1152,
+          "qty": 130,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Pump fleet service contract",
+      "quote_total": 347027,
+      "recurring": 299520,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Juno Wumtrur",
+        "Jory Quotrae"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1550
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 299550
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-03-15",
+            "feature": "single sign-on for field teams"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 336920,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-09-21",
+      "distractors": [],
+      "end": "2026-06-30",
+      "fee": 305000,
+      "file": "doc-extract-x/FAM05/sow.pdf",
+      "format": "pdf",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 122000,
+          "due": "2025-10-31",
+          "name": "Signature of this order",
+          "pct": 40
+        },
+        {
+          "amount": 122000,
+          "due": "2026-03-31",
+          "name": "Delivery",
+          "pct": 40
+        },
+        {
+          "amount": 61000,
+          "due": "2026-06-30",
+          "name": "Final acceptance",
+          "pct": 20
+        }
+      ],
+      "net_days": 30,
+      "number": "SOW-2025-502",
+      "one_time": 305000,
+      "pages": 5,
+      "periods": [],
+      "product": "Pump fleet service contract",
+      "quote_total": 329400,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Bryn Torkshur",
+        "Zev Harend"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 3050
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "split": null,
+      "start": "2025-10-01",
+      "tcv": 305000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-05-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 149760,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 149760,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Cavale Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Applicable Law and Place of Jurisdiction": "Section 8",
+    "Billing and Payment": "Section 16",
+    "Claims by Third Parties": "Section 9",
+    "Fees": "Section 14",
+    "Form of Conclusion": "Section 6",
+    "Getting in touch": "Section 10",
+    "Keeping things private": "Section 5",
+    "No favours": "Section 3",
+    "People who help us": "Section 13",
+    "Ranking of the Tender Documents": "Section 11",
+    "Special Terms": "Section 2",
+    "Talking about each other in public": "Section 12",
+    "Term and Renewal": "Section 15",
+    "Training Data and Privacy": "Section 7",
+    "Transferability": "Section 4",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 149760,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Pump fleet service contract",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "sow"
+}

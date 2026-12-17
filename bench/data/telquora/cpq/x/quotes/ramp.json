@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Maendtrork GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 36,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Maendtrork GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40691",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Ivo Felttrork",
+  "billing_email": "ap@maendtrork.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Maendtrork GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ivo Felttrork",
+   "email": "ivo.felttrork@maendtrork.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "82365",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "96",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "82365",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "192",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "82365",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "288",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

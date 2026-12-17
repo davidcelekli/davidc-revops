@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "24 Example Road",
+    "billing_contact": "Perrin Cusshoss",
+    "billing_email": "ap@riaford.example",
+    "company_number": "CN-27488",
+    "name": "Riaford",
+    "phone": "555-0197",
+    "po_number": "PO-2862",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-971236"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+      "quantity": "26",
+      "sku": "MLG-OFFIC-USER"
+    }
+  ],
+  "name": "Order form: Riaford",
+  "signatories": [
+    {
+      "email": "perrin.cusshoss@riaford.example",
+      "name": "Perrin Cusshoss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.premsei@amalgora.example",
+      "name": "Ivo Premsei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IE",
+    "entities_covered": "Riaford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMAL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Amalgora Ltd",
+    "seller_name": "Amalgora",
+    "use_case": "Analytics for Riaford"
+  }
+}

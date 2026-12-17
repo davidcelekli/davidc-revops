@@ -1,0 +1,55 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "19 Example Road",
+    "billing_contact": "Bea Rouki",
+    "billing_email": "ap@tehub.example",
+    "company_number": "CN-10336",
+    "name": "Tehub Inc",
+    "phone": "555-0198",
+    "po_number": "PO-8620",
+    "registered_address": "23 Example Road",
+    "tax_id": "EX-TAX-646260"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "46",
+      "sku": "GRN-GRANT-WRITE-SEAT"
+    }
+  ],
+  "name": "Order form: Tehub Inc",
+  "signatories": [
+    {
+      "email": "bea.rouki@tehub.example",
+      "name": "Bea Rouki",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.tytyx@grantolio.example",
+      "name": "Soren Tytyx",
+      "role": "provider",
+      "title": "Founder and CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Tehub Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRAN-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grantolio Inc.",
+    "seller_name": "Grantolio",
+    "use_case": "Compliance for Tehub Inc"
+  }
+}

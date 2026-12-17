@@ -1,0 +1,409 @@
+{
+  "account": "Braemav",
+  "account_id": "A00182",
+  "arr": [
+    {
+      "arr": 177600,
+      "date": "2023-08-01"
+    },
+    {
+      "arr": 283200,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 504000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        177600,
+        283200,
+        444000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-07-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 90,
+      "number": "OF-2023-0216",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 177600,
+          "end": "2024-07-31",
+          "fee": 177600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 370,
+          "start": "2023-08-01"
+        },
+        {
+          "annual": 283200,
+          "end": "2025-07-31",
+          "fee": 283200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 480,
+          "qty": 590,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 444000,
+          "end": "2026-07-31",
+          "fee": 444000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 480,
+          "qty": 925,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Agent platform fee",
+      "quote_total": 904800,
+      "recurring": 904800,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Otto Cithsher",
+        "Tamsin Sirjurn"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 106650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2023-08-01",
+      "start_event": null,
+      "tcv": 904800,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 177600,
+        "kind": "drawdown",
+        "overage": 1.75,
+        "rollover": null
+      }
+    },
+    {
+      "annuals": [
+        504000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-15",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM02/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 60,
+      "number": "OF-2025-0226",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 504000,
+          "end": "2027-01-31",
+          "fee": 1008000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 16800,
+          "qty": 30,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Agent platform fee",
+      "quote_total": 1038240,
+      "recurring": 1008000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Hana Habreilt",
+        "Calla Hyssgrork"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 252050
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 25250,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 1008000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 504000,
+        "kind": "drawdown",
+        "overage": 1.4,
+        "rollover": 0
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2026-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": "2025-02-01",
+      "start": "2023-08-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 44400,
+        "date": "2023-08-01",
+        "due": "2023-10-30",
+        "end": "2023-10-31",
+        "start": "2023-08-01"
+      },
+      {
+        "amount": 44400,
+        "date": "2023-11-01",
+        "due": "2024-01-30",
+        "end": "2024-01-31",
+        "start": "2023-11-01"
+      },
+      {
+        "amount": 44400,
+        "date": "2024-02-01",
+        "due": "2024-05-01",
+        "end": "2024-04-30",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 44400,
+        "date": "2024-05-01",
+        "due": "2024-07-30",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 70800,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 70800,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 1008000,
+        "date": "2025-02-01",
+        "due": "2025-04-02",
+        "end": "2027-01-31",
+        "start": "2025-02-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Biasmark",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 10",
+    "Applicable Law and Place of Jurisdiction": "Section 8",
+    "Billing and Payment": "Section 4",
+    "Earlier Agreements": "Section 6",
+    "Fees": "Section 2",
+    "Getting in touch": "Section 9",
+    "House rules": "Section 8",
+    "Keeping things private": "Section 10",
+    "Nature of Generated Output": "Section 11",
+    "People who help us": "Section 15",
+    "Special Terms": "Section 7",
+    "Talking about each other in public": "Section 14",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 12",
+    "Training Data and Privacy": "Section 11",
+    "Transferability": "Section 9",
+    "Transport and Liability Cover": "Section 13",
+    "Usage": "Section 5",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 177600,
+      "doc": "order1",
+      "end": "2024-07-31",
+      "line": "Agent platform fee",
+      "start": "2023-08-01"
+    },
+    {
+      "annual": 283200,
+      "doc": "order1",
+      "end": "2025-01-31",
+      "line": "Agent platform fee",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 504000,
+      "doc": "order2",
+      "end": "2027-01-31",
+      "line": "Agent platform fee",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "replace"
+}

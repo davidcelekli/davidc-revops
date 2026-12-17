@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SHIF-Q009",
+      "quote_sha256": "58147a073bfa1003b09cb6b13901ee381301ea579311ec3f4875a4e2fbd8ccb7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Zandproun",
+          "email": "yara.zandproun@fandpi.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Myrnnaex",
+          "email": "keld.myrnnaex@shiftaloe.example"
+        }
+      ],
+      "document_sha256": "1d210d52cca55b401a365ba9ae47bae1fb6d41cdb276b1a6d7645a832c502988",
+      "manifest_sha256": "f3346213747bfed0a73fcbd62449bb0440b0b7913d283a9286ca25cd07935979",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ccdc6da4e1bfa76ad497fffc86fda6ad87c617db13de94ba1444a835c44006ae"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Zandproun",
+      "email": "yara.zandproun@fandpi.example",
+      "signature_text": "Yara Zandproun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1d210d52cca55b401a365ba9ae47bae1fb6d41cdb276b1a6d7645a832c502988",
+      "manifest_sha256": "f3346213747bfed0a73fcbd62449bb0440b0b7913d283a9286ca25cd07935979",
+      "prev_hash": "ccdc6da4e1bfa76ad497fffc86fda6ad87c617db13de94ba1444a835c44006ae",
+      "hash": "a04a438e0e56958177fe4f1f630fb45171f8fc99263d538514812daf4eb16ae8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Myrnnaex",
+      "email": "keld.myrnnaex@shiftaloe.example",
+      "signature_text": "Keld Myrnnaex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1d210d52cca55b401a365ba9ae47bae1fb6d41cdb276b1a6d7645a832c502988",
+      "manifest_sha256": "f3346213747bfed0a73fcbd62449bb0440b0b7913d283a9286ca25cd07935979",
+      "prev_hash": "a04a438e0e56958177fe4f1f630fb45171f8fc99263d538514812daf4eb16ae8",
+      "hash": "a6cd02835437c82532f15e0b80f255536807dd2236f5ee6755513e4aa5a6c305"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1d210d52cca55b401a365ba9ae47bae1fb6d41cdb276b1a6d7645a832c502988",
+      "manifest_sha256": "f3346213747bfed0a73fcbd62449bb0440b0b7913d283a9286ca25cd07935979",
+      "prev_hash": "a6cd02835437c82532f15e0b80f255536807dd2236f5ee6755513e4aa5a6c305",
+      "hash": "e7734dbe5cdf4f79df709023f7a8715b2d41bdd10599515a79c6dd7b2c84157c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4e7ffb01670d0f786b14ad89d982df89f023cb6a3fb669f9b15da58f575b4200",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1d210d52cca55b401a365ba9ae47bae1fb6d41cdb276b1a6d7645a832c502988",
+      "manifest_sha256": "f3346213747bfed0a73fcbd62449bb0440b0b7913d283a9286ca25cd07935979",
+      "prev_hash": "e7734dbe5cdf4f79df709023f7a8715b2d41bdd10599515a79c6dd7b2c84157c",
+      "hash": "fe430766608e7abeb3835ef4241a840bd792ca23fb4851cb7079fc7e59e592c3"
+    }
+  ]
+}

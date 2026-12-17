@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+SHF-CREDE-CHECK-SET,Credential check set-up,services,"Credential check set-up (services, per project)",1700,project,one_time,true,USD
+SHF-CREDE-VAULT,Credential vault,modules,"Credential vault (modules, per year)",1400,year,recurring,true,USD
+SHF-FACIL-MEMBE,Facility membership,platform,"Facility membership (platform, per year)",6800,year,recurring,true,USD
+SHF-POSTE-BED-UNIT,Posted bed unit,seats,"Posted bed unit (seats, per unit)",75,unit,recurring,true,USD
+SHF-RETIR-PAPER-TIMES,Retired paper timesheet,addons,"Retired paper timesheet (addons, per year)",820,year,recurring,false,USD
+SHF-SAME-DAY-COVER,Same-day cover line,support,"Same-day cover line (support, per year)",2400,year,recurring,true,USD
+SHF-SCHED-TRAIN,Scheduler training,services,"Scheduler training (services, per day)",680,day,one_time,true,USD
+SHF-SHIFT-COMMI-100,Shift commission (per 100 paid),commission,"Shift commission (per 100 paid) (commission, per shift)",2,shift,usage,true,USD
+SHF-URGEN-SHIFT-COMMI,Urgent shift commission (per 100 paid),commission,"Urgent shift commission (per 100 paid) (commission, per shift)",0.5,shift,usage,true,USD

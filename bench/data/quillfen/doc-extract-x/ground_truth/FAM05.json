@@ -1,0 +1,369 @@
+{
+  "account": "Trouxpoint",
+  "account_id": "A00005",
+  "arr": [
+    {
+      "arr": 21120,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        21120
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-26",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.md",
+      "format": "md",
+      "free_months": 2,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2025-0510",
+      "one_time": 2100,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 21120,
+          "end": "2027-01-31",
+          "fee": 42240,
+          "label": "Period 1",
+          "months": 24,
+          "price": 192,
+          "qty": 110,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Retired postal service",
+      "quote_total": 42044,
+      "recurring": 38720,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Wilf Giaxjo",
+        "Tove Gerkgir"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1150,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-09-15",
+            "feature": "the offline mode"
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 40820,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-03-22",
+      "distractors": [],
+      "end": "2025-12-31",
+      "fee": 43000,
+      "file": "doc-extract-x/FAM05/sow.docx",
+      "format": "docx",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 10750,
+          "due": "2025-04-30",
+          "name": "Signature of this order",
+          "pct": 25
+        },
+        {
+          "amount": 21500,
+          "due": "2025-09-30",
+          "name": "Delivery",
+          "pct": 50
+        },
+        {
+          "amount": 10750,
+          "due": "2025-12-31",
+          "name": "Final acceptance",
+          "pct": 25
+        }
+      ],
+      "net_days": 90,
+      "number": "SOW-2025-500",
+      "one_time": 43000,
+      "pages": 7,
+      "periods": [],
+      "product": "Retired postal service",
+      "quote_total": 43000,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Dov Diaxpria",
+        "Milo Raskzei"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 2250,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        }
+      ],
+      "split": [
+        50,
+        50
+      ],
+      "start": "2025-04-01",
+      "tcv": 43000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1760,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 5280,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Waempoint Oy",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 16",
+    "Compliance with Export Laws": "Section 7",
+    "Confidentiality": "Section 4",
+    "Construction of Contract Documents": "Section 10",
+    "Definitions": "Section 1",
+    "Execution in Counterparts": "Section 5",
+    "Fees": "Section 14",
+    "Limitation of Liability": "Section 9",
+    "Maintenance of Insurance": "Section 8",
+    "Processing of Personal Data": "Section 6",
+    "Severability": "Section 11",
+    "Special Terms": "Section 2",
+    "Subcontractors": "Section 12",
+    "Surviving Provisions": "Section 13",
+    "Term and Renewal": "Section 15",
+    "Transfer of Rights": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 21120,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Retired postal service",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "sow"
+}

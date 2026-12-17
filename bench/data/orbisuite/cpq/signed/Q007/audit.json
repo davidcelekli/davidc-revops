@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORBI-Q007",
+      "quote_sha256": "fcf81c4a2e41e31d544da3df5db2ac7b9123afef659d368b54d6761a0c7f4f21",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Inès Faeseith",
+          "email": "ines.faeseith@lassford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hana Weiwae",
+          "email": "hana.weiwae@orbisuite.example"
+        }
+      ],
+      "document_sha256": "c5252287c9831263b6644a702787b30ec9be82f81b610bfe48c536e342e0ad70",
+      "manifest_sha256": "a436adf81108052c4f2fcf62cfb1897dd0e8c6c9fd8f863520d7028999b255b0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bd8089f3d7f518c918b63a1ee6cf559723ecb2d7733986f5eee03bc268342145"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Inès Faeseith",
+      "email": "ines.faeseith@lassford.example",
+      "signature_text": "Inès Faeseith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c5252287c9831263b6644a702787b30ec9be82f81b610bfe48c536e342e0ad70",
+      "manifest_sha256": "a436adf81108052c4f2fcf62cfb1897dd0e8c6c9fd8f863520d7028999b255b0",
+      "prev_hash": "bd8089f3d7f518c918b63a1ee6cf559723ecb2d7733986f5eee03bc268342145",
+      "hash": "066318abf539631010a0ea818baed5383ffdd2e4289c22a62ae328d1ee8a7dbd"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hana Weiwae",
+      "email": "hana.weiwae@orbisuite.example",
+      "signature_text": "Hana Weiwae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c5252287c9831263b6644a702787b30ec9be82f81b610bfe48c536e342e0ad70",
+      "manifest_sha256": "a436adf81108052c4f2fcf62cfb1897dd0e8c6c9fd8f863520d7028999b255b0",
+      "prev_hash": "066318abf539631010a0ea818baed5383ffdd2e4289c22a62ae328d1ee8a7dbd",
+      "hash": "6516efae345ed264ebd7cc345bcef57827b4ef312fe3e7e416075ed9fc34049e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c5252287c9831263b6644a702787b30ec9be82f81b610bfe48c536e342e0ad70",
+      "manifest_sha256": "a436adf81108052c4f2fcf62cfb1897dd0e8c6c9fd8f863520d7028999b255b0",
+      "prev_hash": "6516efae345ed264ebd7cc345bcef57827b4ef312fe3e7e416075ed9fc34049e",
+      "hash": "be2222d0ba16142d3bdb10c7a1132538198e1fc810c7f148e0377a4d8b0e6c66"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "eedddded624ec6729d13f26bc7471ace1a48fc9b506d972a9fe5afb305818e77",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c5252287c9831263b6644a702787b30ec9be82f81b610bfe48c536e342e0ad70",
+      "manifest_sha256": "a436adf81108052c4f2fcf62cfb1897dd0e8c6c9fd8f863520d7028999b255b0",
+      "prev_hash": "be2222d0ba16142d3bdb10c7a1132538198e1fc810c7f148e0377a4d8b0e6c66",
+      "hash": "1907d1536bc8e7818489cffb030273c2ba58487ac1199a575f6dac4fe2e23baa"
+    }
+  ]
+}

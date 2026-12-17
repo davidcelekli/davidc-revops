@@ -1,0 +1,435 @@
+{
+  "account": "Pamark BV",
+  "account_id": "A00083",
+  "arr": [
+    {
+      "arr": 9600,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 13440,
+      "date": "2025-12-01"
+    },
+    {
+      "arr": 24600,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        9600,
+        13440,
+        19200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-20",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0513",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 9600,
+          "end": "2025-11-30",
+          "fee": 4800,
+          "label": "Period 1",
+          "months": 6,
+          "price": 192,
+          "qty": 50,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 13440,
+          "end": "2026-05-31",
+          "fee": 6720,
+          "label": "Period 2",
+          "months": 6,
+          "price": 192,
+          "qty": 70,
+          "start": "2025-12-01"
+        },
+        {
+          "annual": 19200,
+          "end": "2027-05-31",
+          "fee": 19200,
+          "label": "Period 3",
+          "months": 12,
+          "price": 192,
+          "qty": 100,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Ledger suite plan",
+      "quote_total": 33177,
+      "recurring": 30720,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Ivo Premsei",
+        "Joss Daexlu"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 30720,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        5400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-05-23",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 90,
+      "number": "OF-2026-0523",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 5400,
+          "end": "2027-05-31",
+          "fee": 5400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 360,
+          "qty": 15,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Extended-hours support",
+      "quote_total": 5400,
+      "recurring": 5400,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Gale Trornfyth",
+        "Bryn Maeskgor"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 250
+          }
+        }
+      ],
+      "start": "2026-06-01",
+      "start_event": "the go-live of the first site",
+      "tcv": 5400,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-05-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-04-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-06-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2400,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 4800,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 4800,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 4800,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 4800,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 5400,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Prana AG",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 11",
+    "Billing and Payment": "Section 4",
+    "Declarations and Contact Persons": "Section 13",
+    "Disruption of Deliveries": "Section 8",
+    "Earlier Agreements": "Section 5",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 14",
+    "If someone sues you because of us": "Section 10",
+    "If we cannot agree": "Section 9",
+    "Personal data": "Section 7",
+    "Rights in Work Results": "Section 12",
+    "Rights of the Court of Auditors": "Section 2",
+    "Safeguarding Clause": "Section 15",
+    "Signing": "Section 4",
+    "Special Terms": "Section 6",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 7",
+    "What carries on afterwards": "Section 17",
+    "When the worst happens": "Section 3",
+    "When you need help": "Section 16"
+  },
+  "segments": [
+    {
+      "annual": 9600,
+      "doc": "order1",
+      "end": "2025-11-30",
+      "line": "Ledger suite plan",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 13440,
+      "doc": "order1",
+      "end": "2026-05-31",
+      "line": "Ledger suite plan",
+      "start": "2025-12-01"
+    },
+    {
+      "annual": 19200,
+      "doc": "order1",
+      "end": "2027-05-31",
+      "line": "Ledger suite plan",
+      "start": "2026-06-01"
+    },
+    {
+      "annual": 5400,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Extended-hours support",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "concurrent"
+}

@@ -1,0 +1,43 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Troufield,FAM01-order-P1,2024-01-01,2024-01-31,2024-01-01,2024-03-31,1008000,USD,invoice,recurring,paid,2024-01-31,Juno Rivou
+B-FAM01-order-P1-002,Troufield,FAM01-order-P1,2024-04-01,2024-05-01,2024-04-01,2024-06-30,1008000,USD,invoice,recurring,paid,2024-05-01,Juno Rivou
+B-FAM01-order-P1-003,Troufield,FAM01-order-P1,2024-07-01,2024-07-31,2024-07-01,2024-09-30,1008000,USD,invoice,recurring,paid,2024-07-31,Juno Rivou
+B-FAM01-order-P1-004,Troufield,FAM01-order-P1,2024-10-01,2024-10-31,2024-10-01,2024-12-31,1008000,USD,invoice,recurring,paid,2024-10-31,Juno Rivou
+B-FAM01-order-P1-005,Troufield,FAM01-order-P1,2025-01-01,2025-01-31,2025-01-01,2025-03-31,1008000,USD,invoice,recurring,paid,2025-01-31,Juno Rivou
+B-FAM01-order-P1-006,Troufield,FAM01-order-P1,2025-04-01,2025-05-01,2025-04-01,2025-06-30,1008000,USD,invoice,recurring,paid,2025-05-01,Juno Rivou
+B-FAM01-order-P1-007,Troufield,FAM01-order-P1,2025-07-01,2025-07-31,2025-07-01,2025-09-30,1008000,USD,invoice,recurring,paid,2025-07-31,Juno Rivou
+B-FAM01-order-P1-008,Troufield,FAM01-order-P1,2025-10-01,2025-10-31,2025-10-01,2025-12-31,1008000,USD,invoice,recurring,paid,2025-10-31,Juno Rivou
+B-FAM01-order-P1-009,Troufield,FAM01-order-P1,2026-01-01,2026-01-31,2026-01-01,2026-03-31,1008000,USD,invoice,recurring,paid,2026-01-31,Juno Rivou
+B-FAM01-order-P1-010,Troufield,FAM01-order-P1,2026-04-01,2026-05-01,2026-04-01,2026-06-30,1008000,USD,invoice,recurring,paid,2026-05-01,Juno Rivou
+B-FAM01-order-P1-011,Troufield,FAM01-order-P1,2026-07-01,2026-07-31,2026-07-01,2026-09-30,1008000,USD,invoice,recurring,paid,2026-07-31,Juno Rivou
+B-FAM01-order-P1-012,Troufield,FAM01-order-P1,2026-10-01,2026-10-31,2026-10-01,2026-12-31,1008000,USD,invoice,recurring,paid,2026-10-31,Juno Rivou
+B-FAM02-order2-P1-001,Biapev,FAM02-order2-P1,2024-03-01,2024-03-31,2024-03-01,2024-08-31,201600000,JPY,invoice,recurring,paid,2024-03-31,Juno Rivou
+B-FAM02-order2-P1-002,Biapev,FAM02-order2-P1,2024-09-01,2024-10-01,2024-09-01,2025-02-28,201600000,JPY,invoice,recurring,paid,2024-10-01,Juno Rivou
+B-FAM02-order2-P2-001,Biapev,FAM02-order2-P2,2025-03-01,2025-03-31,2025-03-01,2025-08-31,319200000,JPY,invoice,recurring,paid,2025-03-31,Juno Rivou
+B-FAM02-order2-P2-002,Biapev,FAM02-order2-P2,2025-09-01,2025-10-01,2025-09-01,2026-02-28,319200000,JPY,invoice,recurring,paid,2025-10-01,Juno Rivou
+B-FAM02-order2-P3-001,Biapev,FAM02-order2-P3,2026-03-01,2026-03-31,2026-03-01,2026-08-31,319200000,JPY,invoice,recurring,paid,2026-03-31,Juno Rivou
+B-FAM02-order2-P3-002,Biapev,FAM02-order2-P3,2026-09-01,2026-10-01,2026-09-01,2027-02-28,319200000,JPY,invoice,recurring,paid,2026-10-01,Juno Rivou
+B-FAM03-order1-P1-001,Gexmere,FAM03-order1-P1,2026-06-01,2026-09-29,2026-05-01,2026-05-31,33320000,KRW,invoice,recurring,paid,2026-09-29,Juno Rivou
+B-FAM03-order1-P1-002,Gexmere,FAM03-order1-P1,2026-07-01,2026-10-29,2026-06-01,2026-06-30,33320000,KRW,invoice,recurring,paid,2026-10-29,Juno Rivou
+B-FAM03-order1-P1-003,Gexmere,FAM03-order1-P1,2026-08-01,2026-11-29,2026-07-01,2026-07-31,33320000,KRW,invoice,recurring,paid,2026-11-29,Juno Rivou
+B-FAM03-order1-P1-004,Gexmere,FAM03-order1-P1,2026-09-01,2026-12-30,2026-08-01,2026-08-31,33320000,KRW,invoice,recurring,open,,Juno Rivou
+B-FAM03-order1-P1-005,Gexmere,FAM03-order1-P1,2026-10-01,2027-01-29,2026-09-01,2026-09-30,33320000,KRW,invoice,recurring,open,,Juno Rivou
+B-FAM03-order1-P1-006,Gexmere,FAM03-order1-P1,2026-11-01,2027-03-01,2026-10-01,2026-10-31,33320000,KRW,invoice,recurring,open,,Juno Rivou
+B-FAM04-order-P1-001,Nanmere SA,FAM04-order-P1,2024-11-01,2024-12-01,2024-11-01,2025-01-31,102600000,KRW,invoice,recurring,paid,2024-12-01,Juno Rivou
+B-FAM04-order-P1-002,Nanmere SA,FAM04-order-P1,2025-02-01,2025-03-03,2025-02-01,2025-04-30,102600000,KRW,invoice,recurring,paid,2025-03-03,Juno Rivou
+B-FAM04-order-P1-003,Nanmere SA,FAM04-order-P1,2025-05-01,2025-05-31,2025-05-01,2025-07-31,102600000,KRW,invoice,recurring,paid,2025-05-31,Juno Rivou
+B-FAM04-order-P1-004,Nanmere SA,FAM04-order-P1,2025-08-01,2025-08-31,2025-08-01,2025-10-31,102600000,KRW,invoice,recurring,paid,2025-08-31,Juno Rivou
+B-FAM04-order-P2-001,Kyxford Oy,FAM04-order-P2,2025-11-01,2025-12-01,2025-11-01,2026-01-31,102600000,KRW,invoice,recurring,paid,2025-12-01,Juno Rivou
+B-FAM04-order-P2-002,Kyxford Oy,FAM04-order-P2,2026-02-01,2026-03-03,2026-02-01,2026-04-30,102600000,KRW,invoice,recurring,paid,2026-03-03,Juno Rivou
+B-FAM04-order-P2-003,Kyxford Oy,FAM04-order-P2,2026-05-01,2026-05-31,2026-05-01,2026-07-31,102600000,KRW,invoice,recurring,paid,2026-05-31,Juno Rivou
+B-FAM04-order-P2-004,Kyxford Oy,FAM04-order-P2,2026-08-01,2026-08-31,2026-08-01,2026-10-31,102600000,KRW,invoice,recurring,paid,2026-08-31,Juno Rivou
+B-FAM04-order-P3-001,Kyxford Oy,FAM04-order-P3,2026-11-01,2026-12-01,2026-11-01,2027-01-31,162000000,KRW,invoice,recurring,open,,Juno Rivou
+B-FAM05-order1-P1-001,Vithloft,FAM05-order1-P1,2024-02-01,2024-05-01,2024-02-01,2024-07-31,201600000,KRW,invoice,recurring,paid,2024-05-01,Juno Rivou
+B-FAM05-order1-P1-002,Vithloft,FAM05-order1-P1,2024-08-01,2024-10-30,2024-08-01,2025-01-31,201600000,KRW,invoice,recurring,paid,2024-10-30,Juno Rivou
+B-FAM05-order1-P1-003,Vithloft,FAM05-order1-P1,2025-02-01,2025-05-02,2025-02-01,2025-07-31,201600000,KRW,invoice,recurring,paid,2025-05-02,Juno Rivou
+B-FAM05-order1-P1-004,Vithloft,FAM05-order1-P1,2025-08-01,2025-10-30,2025-08-01,2026-01-31,201600000,KRW,invoice,recurring,paid,2025-10-30,Juno Rivou
+B-FAM05-renewal-P1-001,Vithloft,FAM05-renewal-P1,2026-02-01,2026-03-18,2026-02-01,2027-01-31,427392000,KRW,invoice,recurring,paid,2026-03-18,Juno Rivou
+B-FAM06-order1-P1-001,Stawell LLC,FAM06-order1-P1,2025-04-01,2025-05-01,2025-04-01,2025-09-30,204000000,KRW,invoice,recurring,paid,2025-05-01,Juno Rivou
+B-FAM06-order1-P1-002,Stawell LLC,FAM06-order1-P1,2025-10-01,2025-10-31,2025-10-01,2026-03-31,204000000,KRW,invoice,recurring,paid,2025-10-31,Juno Rivou
+B-FAM06-order1-P1-003,Stawell LLC,FAM06-order1-P1,2026-04-01,2026-05-01,2026-04-01,2026-09-30,204000000,KRW,invoice,recurring,paid,2026-05-01,Juno Rivou
+B-FAM06-order1-P1-004,Stawell LLC,FAM06-order1-P1,2026-10-01,2026-10-31,2026-10-01,2027-03-31,204000000,KRW,invoice,recurring,paid,2026-10-31,Juno Rivou

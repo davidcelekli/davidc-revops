@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LOCK-Q001",
+      "quote_sha256": "7fa70a3df7eec0ba4d345458731a290a5d45517b194420e71202f5a08da3f367",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Quiarkaex",
+          "email": "fia.quiarkaex@thiaridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Kumseix",
+          "email": "edda.kumseix@locksmara.example"
+        }
+      ],
+      "document_sha256": "b6d873ae89ba032da616cc4ac01d181dd281b0bc3c01dd6595b4be637903bab1",
+      "manifest_sha256": "542fca632581a067ae6d11ea96fc84dd8a2a2726335f7a1eec4f954a40ddd926",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8a1991fe12aacd6cb41a5f105e61416a4b33e25ef09faeb32f2c73d2d4c09d34"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Quiarkaex",
+      "email": "fia.quiarkaex@thiaridge.example",
+      "signature_text": "Fia Quiarkaex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b6d873ae89ba032da616cc4ac01d181dd281b0bc3c01dd6595b4be637903bab1",
+      "manifest_sha256": "542fca632581a067ae6d11ea96fc84dd8a2a2726335f7a1eec4f954a40ddd926",
+      "prev_hash": "8a1991fe12aacd6cb41a5f105e61416a4b33e25ef09faeb32f2c73d2d4c09d34",
+      "hash": "a5608d947b755351a5ceb36db11196a9f2413c25387e70ae855185241fdf4fe0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Kumseix",
+      "email": "edda.kumseix@locksmara.example",
+      "signature_text": "Edda Kumseix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b6d873ae89ba032da616cc4ac01d181dd281b0bc3c01dd6595b4be637903bab1",
+      "manifest_sha256": "542fca632581a067ae6d11ea96fc84dd8a2a2726335f7a1eec4f954a40ddd926",
+      "prev_hash": "a5608d947b755351a5ceb36db11196a9f2413c25387e70ae855185241fdf4fe0",
+      "hash": "459cf5cee655eeccc54474daa0665edba223fe1482be776d503f1fb1887bf9e2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b6d873ae89ba032da616cc4ac01d181dd281b0bc3c01dd6595b4be637903bab1",
+      "manifest_sha256": "542fca632581a067ae6d11ea96fc84dd8a2a2726335f7a1eec4f954a40ddd926",
+      "prev_hash": "459cf5cee655eeccc54474daa0665edba223fe1482be776d503f1fb1887bf9e2",
+      "hash": "fc24ecfc10fe6f42199bba0b1440672fc9a3fd1d520a72fce9fe92cd2addfbbf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "53ee19585a99ff7c260e4eeab9883bf785fd4d1ab3478fcc3c78772e0a4f7240",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b6d873ae89ba032da616cc4ac01d181dd281b0bc3c01dd6595b4be637903bab1",
+      "manifest_sha256": "542fca632581a067ae6d11ea96fc84dd8a2a2726335f7a1eec4f954a40ddd926",
+      "prev_hash": "fc24ecfc10fe6f42199bba0b1440672fc9a3fd1d520a72fce9fe92cd2addfbbf",
+      "hash": "8e7719865c222a321bd107db56b857000fec94d39d5cd2efdff422e7839a9c00"
+    }
+  ]
+}

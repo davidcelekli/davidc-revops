@@ -1,0 +1,21 @@
+{
+ "key_integrations": [
+  "gis_layer",
+  "finance_ledger",
+  "payment_portal"
+ ],
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "site_visits": {
+   "weight": "heavy"
+  }
+ },
+ "success_milestones": [
+  "permit_types_loaded",
+  "inspectors_trained",
+  "portal_open"
+ ],
+ "weights": "start"
+}

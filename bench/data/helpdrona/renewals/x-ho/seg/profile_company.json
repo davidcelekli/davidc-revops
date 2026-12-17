@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "usage",
+ "product": "application",
+ "signals": {
+  "resolution_disputes": {
+   "direction": "lower",
+   "label": "resolution disputes",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

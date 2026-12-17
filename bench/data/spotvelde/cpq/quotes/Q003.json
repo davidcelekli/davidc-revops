@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "49 Example Road",
+    "billing_contact": "Quin Birwiax",
+    "billing_email": "ap@quuskridge.example",
+    "company_number": "CN-85497",
+    "name": "Quuskridge",
+    "phone": "555-0178",
+    "po_number": "PO-8833",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-806795"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Quuskridge",
+  "signatories": [
+    {
+      "email": "quin.birwiax@quuskridge.example",
+      "name": "Quin Birwiax",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.quaeskbround@spotvelde.example",
+      "name": "Pia Quaeskbround",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Quuskridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Analytics for Quuskridge"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KIOS-Q008",
+      "quote_sha256": "6c6ea307ec9e674af08e7603943bb981adfce6bd4d9edfb369963b80d3d4b4a7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Una Gralquiar",
+          "email": "una.gralquiar@jiltjourk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Trandja",
+          "email": "zev.trandja@kioskara.example"
+        }
+      ],
+      "document_sha256": "ca98c0de2763134e4e47e3c2ce84faa7b9255990b9b90cb62c1a1d282dacb2c9",
+      "manifest_sha256": "300d6173179c2a451aba2c608148d061c4b99b8ce639508defa77c47d996af8b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2cbbadd31f605e6e0a7cb962d4574373de7df718e5292f06b1f70e9ec7f30b82"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Una Gralquiar",
+      "email": "una.gralquiar@jiltjourk.example",
+      "signature_text": "Una Gralquiar",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ca98c0de2763134e4e47e3c2ce84faa7b9255990b9b90cb62c1a1d282dacb2c9",
+      "manifest_sha256": "300d6173179c2a451aba2c608148d061c4b99b8ce639508defa77c47d996af8b",
+      "prev_hash": "2cbbadd31f605e6e0a7cb962d4574373de7df718e5292f06b1f70e9ec7f30b82",
+      "hash": "2d048c0c29cf5b71790dc8c29a6d683f112ac33860049450171a0d7da7c7dc35"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Trandja",
+      "email": "zev.trandja@kioskara.example",
+      "signature_text": "Zev Trandja",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca98c0de2763134e4e47e3c2ce84faa7b9255990b9b90cb62c1a1d282dacb2c9",
+      "manifest_sha256": "300d6173179c2a451aba2c608148d061c4b99b8ce639508defa77c47d996af8b",
+      "prev_hash": "2d048c0c29cf5b71790dc8c29a6d683f112ac33860049450171a0d7da7c7dc35",
+      "hash": "2b8bcab544269bb46385b2d16fd3c073ebf8f66bbad276317861a5bedd68f59f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca98c0de2763134e4e47e3c2ce84faa7b9255990b9b90cb62c1a1d282dacb2c9",
+      "manifest_sha256": "300d6173179c2a451aba2c608148d061c4b99b8ce639508defa77c47d996af8b",
+      "prev_hash": "2b8bcab544269bb46385b2d16fd3c073ebf8f66bbad276317861a5bedd68f59f",
+      "hash": "b2e422562a343befb51c6c28c46a5ab5dd8fde4fa70cc49e87ffc447467c8cac"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e166701d16996be61f8a42093a20f8e9573a7fc929ed8d0e8218a1e918245f17",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca98c0de2763134e4e47e3c2ce84faa7b9255990b9b90cb62c1a1d282dacb2c9",
+      "manifest_sha256": "300d6173179c2a451aba2c608148d061c4b99b8ce639508defa77c47d996af8b",
+      "prev_hash": "b2e422562a343befb51c6c28c46a5ab5dd8fde4fa70cc49e87ffc447467c8cac",
+      "hash": "763b9355de5dc9ab3d93be7e522e303e5ec87ec9663db194c41cdf3efecb2832"
+    }
+  ]
+}

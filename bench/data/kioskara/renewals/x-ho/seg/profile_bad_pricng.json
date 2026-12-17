@@ -1,0 +1,61 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "infrastructure",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "support": {
+     "weight": 14
+    }
+   },
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "pricng": "seat",
+   "segment": "smb",
+   "signals": {
+    "nps": {
+     "weight": 5
+    },
+    "sensor_faults": {
+     "weight": 30
+    }
+   }
+  }
+ },
+ "signals": {
+  "sensor_faults": {
+   "direction": "lower",
+   "label": "sensor faults",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

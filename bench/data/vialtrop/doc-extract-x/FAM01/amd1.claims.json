@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End date: 31 December 2027",
+      "value": "2027-12-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Pruldrol Ltd",
+      "value": "Pruldrol Ltd"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Initial Term: 48 months",
+      "value": 48
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 30 days before the current term ends.",
+      "value": "30 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End date: 31 December 2027",
+      "value": "2028-01-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 30 days before the current term ends.",
+      "value": "30 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 19-month terms.",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Client: Kyxvale",
+      "value": "Kyxvale"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 March 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-3",
+      "page": 1,
+      "quote": "Client: Kyxvale",
+      "value": "Kyxvale Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 March 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-5",
+      "page": 2,
+      "quote": "Amendment Effective Date: 1 March 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: 8 March 2025",
+      "value": "2025-03-01"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Jaeport AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Jaeport AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40580",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Liv Stalreiss",
+  "billing_email": "ap@jaeport.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jaeport AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Liv Stalreiss",
+   "email": "liv.stalreiss@jaeport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MDR-PUMP-FLEET-SERVI"
+  },
+  {
+   "quantity": "45",
+   "sku": "MDR-INFUS-PUMP-CONTR"
+  }
+ ],
+ "opportunity_id": "OPP-97633",
+ "opportunity_stage": "Negotiation"
+}

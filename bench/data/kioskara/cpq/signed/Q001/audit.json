@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KIOS-Q001",
+      "quote_sha256": "b22571313c9180f7f3bdaf1f8dacbd2ab99533f871f8cb81ff8c42b2ef736487",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Kaevbru",
+          "email": "mael.kaevbru@soussworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Bindtyv",
+          "email": "edda.bindtyv@kioskara.example"
+        }
+      ],
+      "document_sha256": "9635035a2e4c7eecb05fd4b3b7e5b48c28a3505ba83625538ca7650862668334",
+      "manifest_sha256": "1c3b84cc6e0b1e529b764f5807122f83b71dd1ade6ac79972ef12ea3bd835805",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bd10a653099887ee17eebf6687da23374ecbd6eb4bc361c30932bec24d7bf546"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Kaevbru",
+      "email": "mael.kaevbru@soussworks.example",
+      "signature_text": "Mael Kaevbru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9635035a2e4c7eecb05fd4b3b7e5b48c28a3505ba83625538ca7650862668334",
+      "manifest_sha256": "1c3b84cc6e0b1e529b764f5807122f83b71dd1ade6ac79972ef12ea3bd835805",
+      "prev_hash": "bd10a653099887ee17eebf6687da23374ecbd6eb4bc361c30932bec24d7bf546",
+      "hash": "f6f19e10279ec84003cbc2412e46afba8bcb030683d39959049633637934ef97"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Bindtyv",
+      "email": "edda.bindtyv@kioskara.example",
+      "signature_text": "Edda Bindtyv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9635035a2e4c7eecb05fd4b3b7e5b48c28a3505ba83625538ca7650862668334",
+      "manifest_sha256": "1c3b84cc6e0b1e529b764f5807122f83b71dd1ade6ac79972ef12ea3bd835805",
+      "prev_hash": "f6f19e10279ec84003cbc2412e46afba8bcb030683d39959049633637934ef97",
+      "hash": "3230a85ea45174ac63dcd8b87854d9648d6f7ca9a3e72ecc18010fa487701c9b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9635035a2e4c7eecb05fd4b3b7e5b48c28a3505ba83625538ca7650862668334",
+      "manifest_sha256": "1c3b84cc6e0b1e529b764f5807122f83b71dd1ade6ac79972ef12ea3bd835805",
+      "prev_hash": "3230a85ea45174ac63dcd8b87854d9648d6f7ca9a3e72ecc18010fa487701c9b",
+      "hash": "7474e533349c70b42d210d15b726e4d22a6f6c36142c49b258747a73c44a3b50"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c28909f9e98d83d72d6b17d31289d80efddbc1f4d7f171797b6896491c1827a4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9635035a2e4c7eecb05fd4b3b7e5b48c28a3505ba83625538ca7650862668334",
+      "manifest_sha256": "1c3b84cc6e0b1e529b764f5807122f83b71dd1ade6ac79972ef12ea3bd835805",
+      "prev_hash": "7474e533349c70b42d210d15b726e4d22a6f6c36142c49b258747a73c44a3b50",
+      "hash": "b21ae828365338f55e6a18ee8890baa3682045d90109189290c119cc543f6ef1"
+    }
+  ]
+}

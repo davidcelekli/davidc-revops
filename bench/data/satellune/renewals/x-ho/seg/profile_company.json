@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "product": "infrastructure",
+ "signals": {
+  "downlink_errors": {
+   "direction": "lower",
+   "label": "downlink errors",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

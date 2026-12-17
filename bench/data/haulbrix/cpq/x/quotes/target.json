@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Brecraft S.A. de C.V.",
+ "template": "order_form",
+ "currency": "MXN",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Brecraft S.A. de C.V.",
+  "billing_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "company_number": "REG-40358",
+  "registered_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Pia Shaeprar",
+  "billing_email": "ap@brecraft.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Haulbrix",
+  "seller_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "order_number": "X-HAUL-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Brecraft S.A. de C.V. only",
+  "data_region": "MX",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Haulbrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Pia Shaeprar",
+   "email": "pia.shaeprar@brecraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Grenelt",
+   "email": "xan.grenelt@haulbrix.example",
+   "title": "Route Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "HLB-POOL-SUPPL-AGREE"
+  },
+  {
+   "quantity": "131",
+   "total": "549000",
+   "sku": "HLB-PALLE-SLOT"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

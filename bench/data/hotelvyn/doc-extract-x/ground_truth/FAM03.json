@@ -1,0 +1,341 @@
+{
+  "account": "Wuskmark plc",
+  "account_id": "A00266",
+  "arr": [
+    {
+      "arr": 28800,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        28800
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 60,
+      "number": "OF-2024-0315",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 28800,
+          "end": "2026-12-31",
+          "fee": 86400,
+          "label": "Period 1",
+          "months": 36,
+          "price": 720,
+          "qty": 40,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "House edition",
+      "quote_total": 86400,
+      "recurring": 86400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dorin Vuhult",
+        "Lark Prysspae"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 2350,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 115
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 43250
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 18
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 86400,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Haworks",
+          "what": "party"
+        }
+      ],
+      "date": "2025-12-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.md",
+      "format": "md",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Jory Wejeth",
+        "Gale Viswei"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2026-01-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 7200,
+        "date": "2024-01-01",
+        "due": "2024-03-01",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2024-04-01",
+        "due": "2024-05-31",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2024-07-01",
+        "due": "2024-08-30",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2024-10-01",
+        "due": "2024-11-30",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2025-01-01",
+        "due": "2025-03-02",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2025-04-01",
+        "due": "2025-05-31",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2025-07-01",
+        "due": "2025-08-30",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2025-10-01",
+        "due": "2025-11-30",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2026-01-01",
+        "due": "2026-03-02",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2026-04-01",
+        "due": "2026-05-31",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2026-07-01",
+        "due": "2026-08-30",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 7200,
+        "date": "2026-10-01",
+        "due": "2026-11-30",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "moved_on": 20454,
+  "n": 3,
+  "new_party": "Haworks",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 12",
+    "Declarations and Contact Persons": "Section 13",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 15",
+    "Integrity Clause": "Section 7",
+    "Passing this on to somebody else": "Section 8",
+    "Responsible Use of Models": "Section 6",
+    "Rights of the Court of Auditors": "Section 9",
+    "Secrecy": "Section 11",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "When the worst happens": "Section 10",
+    "When you need help": "Section 16",
+    "Which page to follow": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 28800,
+      "doc": "order",
+      "end": "2026-12-31",
+      "line": "House edition",
+      "start": "2024-01-01"
+    }
+  ],
+  "story": "novation"
+}

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/10/2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 75",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Hourngrove",
+      "value": "Hourngrove"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/10/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Payment Terms: Net 75",
+      "value": "Net 90"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: 08/10/2025",
+      "value": "2025-10-01"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "It is $3,434,400.00: every fee for every year of the term is contained in that sum.",
+      "value": "3434400.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "discount",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Discount: 10%",
+      "value": 10
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer: Zivwell",
+      "value": "Zivwell"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "It is $3,434,400.00: every fee for every year of the term is contained in that sum.",
+      "value": "3777840.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "It is $10,434,400.00: every fee for every year of the term is contained in that sum.",
+      "value": "3434400.00"
+    }
+  ]
+}

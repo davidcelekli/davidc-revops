@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Larkloft LLC",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Larkloft LLC",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40580",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Orin Jevmiass",
+  "billing_email": "ap@larkloft.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Crewmundo",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-CREW-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Larkloft LLC only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Crewmundo",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Orin Jevmiass",
+   "email": "orin.jevmiass@larkloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Faro Nathvo",
+   "email": "faro.nathvo@crewmundo.example",
+   "title": "Staffing Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "CRW-MANAG-CREW-AGREE"
+  },
+  {
+   "quantity": "45",
+   "sku": "CRW-PICKE-SHIFT"
+  }
+ ],
+ "opportunity_id": "OPP-71200",
+ "opportunity_stage": "discovery"
+}

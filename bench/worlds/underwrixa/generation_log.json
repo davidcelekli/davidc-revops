@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "accounts": 207,
+  "activities": 830,
+  "amendments": 10,
+  "approvals": 156,
+  "arr_movements": 577,
+  "calls": 4,
+  "close_date_changes": 236,
+  "contact_roles": 436,
+  "contacts": 703,
+  "contracts": 59,
+  "crm_fields": 12,
+  "departments": 11,
+  "documents": 6,
+  "email_threads": 3,
+  "employees": 25,
+  "events": 2,
+  "forecast_calls": 161,
+  "health_signals": 306,
+  "invoices": 137,
+  "opportunities": 219,
+  "opportunity_changes": 429,
+  "plants": 120,
+  "price_changes": 3,
+  "price_rules": 8,
+  "products": 9,
+  "prospects": 56,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 1413,
+  "stage_events": 989,
+  "stages": 7,
+  "targets": 67,
+  "territories": 10,
+  "usage": 318
+ },
+ "skipped_plants": [
+  {
+   "entry": 43,
+   "finding_type": "at_risk",
+   "n": 0,
+   "reason": "no renewing account with health signals",
+   "skill": "renewals"
+  },
+  {
+   "entry": 44,
+   "finding_type": "healthy_dip_decoy",
+   "n": 0,
+   "reason": "no renewing account with 6 months of signals",
+   "skill": "renewals"
+  },
+  {
+   "entry": 45,
+   "finding_type": "contract_conflict",
+   "n": 0,
+   "reason": "no contract ending in 20-200 days",
+   "skill": "renewals"
+  }
+ ],
+ "slug": "underwrixa"
+}

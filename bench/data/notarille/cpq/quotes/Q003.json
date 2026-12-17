@@ -1,0 +1,55 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "53 Example Road",
+    "billing_contact": "Bram Wythzei",
+    "billing_email": "ap@woultford.example",
+    "company_number": "CN-14373",
+    "name": "Woultford SA",
+    "phone": "555-0106",
+    "po_number": "PO-8330",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-606322"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "33",
+      "sku": "NTR-SIGNA-PLAN"
+    }
+  ],
+  "name": "Order form: Woultford SA",
+  "signatories": [
+    {
+      "email": "bram.wythzei@woultford.example",
+      "name": "Bram Wythzei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.leingreim@notarille.example",
+      "name": "Esme Leingreim",
+      "role": "provider",
+      "title": "Customer Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Woultford SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NOTA-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Notarille Ltd",
+    "seller_name": "Notarille",
+    "use_case": "Analytics for Woultford SA"
+  }
+}

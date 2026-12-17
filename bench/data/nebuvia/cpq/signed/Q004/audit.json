@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NEBU-Q004",
+      "quote_sha256": "fdef1454ebe663e343cb97db621732c1b115ceda3c39934f7bdbe9ac933163e1",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Kouthma",
+          "email": "noor.kouthma@vucraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Juno Peiheirk",
+          "email": "juno.peiheirk@nebuvia.example"
+        }
+      ],
+      "document_sha256": "97b5b951c743197eb8fd6d515d25f58f6fb0e50eca852c287deca1d5346404e9",
+      "manifest_sha256": "69a6b858217800617a598c78a5d453956d6c6dea87c242b1d8bd1f28105184df",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8b481355b70179ebd44b914fb42f5e318334c1ee08e6e609404e5b860bb65e26"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Kouthma",
+      "email": "noor.kouthma@vucraft.example",
+      "signature_text": "Noor Kouthma",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "97b5b951c743197eb8fd6d515d25f58f6fb0e50eca852c287deca1d5346404e9",
+      "manifest_sha256": "69a6b858217800617a598c78a5d453956d6c6dea87c242b1d8bd1f28105184df",
+      "prev_hash": "8b481355b70179ebd44b914fb42f5e318334c1ee08e6e609404e5b860bb65e26",
+      "hash": "6a07e3f7193fe548b0841a4441cd7a9d4b1bca32008f4d7b5eb227555447c0bd"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Juno Peiheirk",
+      "email": "juno.peiheirk@nebuvia.example",
+      "signature_text": "Juno Peiheirk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "97b5b951c743197eb8fd6d515d25f58f6fb0e50eca852c287deca1d5346404e9",
+      "manifest_sha256": "69a6b858217800617a598c78a5d453956d6c6dea87c242b1d8bd1f28105184df",
+      "prev_hash": "6a07e3f7193fe548b0841a4441cd7a9d4b1bca32008f4d7b5eb227555447c0bd",
+      "hash": "403394ee8a24bc480f5f578abfb2fb21052263f5852ab40a772a066f1146ce7f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "97b5b951c743197eb8fd6d515d25f58f6fb0e50eca852c287deca1d5346404e9",
+      "manifest_sha256": "69a6b858217800617a598c78a5d453956d6c6dea87c242b1d8bd1f28105184df",
+      "prev_hash": "403394ee8a24bc480f5f578abfb2fb21052263f5852ab40a772a066f1146ce7f",
+      "hash": "0a37f63d03c081469b496be8b6218e2990b2f6db0a2cb4035e81d1a520302100"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3ede040e99a2538fae3925a45ef31dbb4164786c2aef005d081aa7b728ef0f22",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "97b5b951c743197eb8fd6d515d25f58f6fb0e50eca852c287deca1d5346404e9",
+      "manifest_sha256": "69a6b858217800617a598c78a5d453956d6c6dea87c242b1d8bd1f28105184df",
+      "prev_hash": "0a37f63d03c081469b496be8b6218e2990b2f6db0a2cb4035e81d1a520302100",
+      "hash": "93aa51fd8c521677fd49e10c94282d42e65f8ed6c0bf0d50ea807945f2cdfc89"
+    }
+  ]
+}

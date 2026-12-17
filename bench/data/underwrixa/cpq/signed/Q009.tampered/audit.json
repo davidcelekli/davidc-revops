@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-UNDE-Q009",
+      "quote_sha256": "c85fe2e8d02bda67debc41793fcc69eba69bdd0b53bee2d8eedb1b83ec2f1972",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Surei",
+          "email": "faro.surei@cianline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Breinriss",
+          "email": "nyla.breinriss@underwrixa.example"
+        }
+      ],
+      "document_sha256": "2c73fd653841dcbe674c8ad578848d73ad83774360f6fc353689149053de9d9c",
+      "manifest_sha256": "12add37b75d403305f3d2d9ebd4bfd30a4bea380d2ed0a4d23b43966b6cc8c40",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d656aedc7b11c64b801e35aa30144fba55defd2a81022b4c56953d2b5fd3a814"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Surei",
+      "email": "faro.surei@cianline.example",
+      "signature_text": "Faro Surei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2c73fd653841dcbe674c8ad578848d73ad83774360f6fc353689149053de9d9c",
+      "manifest_sha256": "12add37b75d403305f3d2d9ebd4bfd30a4bea380d2ed0a4d23b43966b6cc8c40",
+      "prev_hash": "d656aedc7b11c64b801e35aa30144fba55defd2a81022b4c56953d2b5fd3a814",
+      "hash": "8af1babf0d2fafb4c47a4879468a3debbcffc9eff7ebc4c53ac8504bcfbad6bc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Breinriss",
+      "email": "nyla.breinriss@underwrixa.example",
+      "signature_text": "Nyla Breinriss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2c73fd653841dcbe674c8ad578848d73ad83774360f6fc353689149053de9d9c",
+      "manifest_sha256": "12add37b75d403305f3d2d9ebd4bfd30a4bea380d2ed0a4d23b43966b6cc8c40",
+      "prev_hash": "8af1babf0d2fafb4c47a4879468a3debbcffc9eff7ebc4c53ac8504bcfbad6bc",
+      "hash": "4e05fae031111792c6e5e1f2c09e0baeaf182ba7a331918966000422c9d0f5fd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2c73fd653841dcbe674c8ad578848d73ad83774360f6fc353689149053de9d9c",
+      "manifest_sha256": "12add37b75d403305f3d2d9ebd4bfd30a4bea380d2ed0a4d23b43966b6cc8c40",
+      "prev_hash": "4e05fae031111792c6e5e1f2c09e0baeaf182ba7a331918966000422c9d0f5fd",
+      "hash": "1e9dc8b929ca041b9fc448be8146d778e286a0f427e5380bb88ad01033e63766"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8d1b3e7a3fade631b31bbec286537ff3b59a551e3ae6ed658d3690aa1897ea3b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2c73fd653841dcbe674c8ad578848d73ad83774360f6fc353689149053de9d9c",
+      "manifest_sha256": "12add37b75d403305f3d2d9ebd4bfd30a4bea380d2ed0a4d23b43966b6cc8c40",
+      "prev_hash": "1e9dc8b929ca041b9fc448be8146d778e286a0f427e5380bb88ad01033e63766",
+      "hash": "b3d1c269ab5d3dde8f75323f1f354e17d78a11af4de95d61fb5020a1fc1fa53c"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "columns": {
+    "Account Name": "account",
+    "Discount %": "discount_pct",
+    "Sales Rep": "rep",
+    "Uplift %": "uplift_pct"
+  },
+  "date_order": "dmy",
+  "fiscal_year_start_month": 1,
+  "fx_rates": {
+    "DKK": 1.52632,
+    "EUR": 11.3684,
+    "NOK": 0.978947,
+    "SEK": 1
+  },
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Discovery": "open",
+    "Negotiation": "open",
+    "Proposal": "open",
+    "Qualified": "open",
+    "Solution": "open"
+  },
+  "tiers": [
+    {
+      "approver": "none",
+      "max_discount": 10
+    },
+    {
+      "approver": "Manager",
+      "max_discount": 20
+    },
+    {
+      "approver": "VP Sales",
+      "max_discount": 30
+    },
+    {
+      "approver": "CFO",
+      "max_discount": 100
+    }
+  ]
+}

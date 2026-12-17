@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Soumark Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 30,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Soumark Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40247",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Kaia Kaelbriass",
+  "billing_email": "ap@soumark.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Pixelorne",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PIXE-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Soumark Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pixelorne",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kaia Kaelbriass",
+   "email": "kaia.kaelbriass@soumark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Nehex",
+   "email": "amos.nehex@pixelorne.example",
+   "title": "Studio Sales Lead"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "PXL-STUDI-PLAN"
+    },
+    {
+     "quantity": "41",
+     "sku": "PXL-EDITO-SEAT"
+    },
+    {
+     "quantity": "23",
+     "starts_on": "2027-09-01",
+     "sku": "PXL-EDITO-SEAT"
+    },
+    {
+     "quantity": "2",
+     "sku": "PXL-RETOU-LESSO"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "PXL-STUDI-PLAN"
+    },
+    {
+     "quantity": "64",
+     "sku": "PXL-EDITO-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "PXL-STUDI-PLAN"
+    },
+    {
+     "quantity": "64",
+     "sku": "PXL-EDITO-SEAT"
+    }
+   ]
+  }
+ ]
+}

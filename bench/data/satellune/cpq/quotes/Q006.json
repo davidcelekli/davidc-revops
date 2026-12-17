@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Hale Hilve",
+    "billing_email": "ap@welridge.example",
+    "company_number": "CN-35347",
+    "name": "Welridge",
+    "phone": "555-0195",
+    "po_number": "PO-3057",
+    "registered_address": "54 Example Road",
+    "tax_id": "EX-TAX-775056"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+      "quantity": "27",
+      "sku": "STL-ANTEN-SERVI"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Welridge",
+  "signatories": [
+    {
+      "email": "hale.hilve@welridge.example",
+      "name": "Hale Hilve",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vero.losslork@satellune.example",
+      "name": "Vero Losslork",
+      "role": "provider",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Welridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SATE-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Satellune Ltd",
+    "seller_name": "Satellune",
+    "use_case": "Operations for Welridge"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "19 Example Road",
+    "billing_contact": "Bryn Bilvork",
+    "billing_email": "ap@hiaworks.example",
+    "company_number": "CN-78359",
+    "name": "Hiaworks Ltd",
+    "phone": "555-0180",
+    "po_number": "PO-9624",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-850524"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+      "quantity": "45",
+      "sku": "TRL-NURSE-VISIT"
+    }
+  ],
+  "name": "Order form: Hiaworks Ltd",
+  "signatories": [
+    {
+      "email": "bryn.bilvork@hiaworks.example",
+      "name": "Bryn Bilvork",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "noor.liarbriath@trialvane.example",
+      "name": "Noor Liarbriath",
+      "role": "provider",
+      "title": "Account Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Hiaworks Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRIA-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Trialvane Inc.",
+    "seller_name": "Trialvane",
+    "use_case": "Analytics for Hiaworks Ltd"
+  }
+}

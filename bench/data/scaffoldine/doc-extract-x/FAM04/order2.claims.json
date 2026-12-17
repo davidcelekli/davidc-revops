@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "discount",
+      "id": "true-1",
+      "page": 5,
+      "quote": "We have taken 30% off our normal prices for you.",
+      "value": 30
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Order Date: 23/05/2025",
+      "value": "2025-05-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 6,
+      "quote": "Billing Frequency: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Theivale",
+      "value": "Theivale"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 6,
+      "quote": "This Order Form takes effect on 1 June 2025 and remains in force for a period of 24 months, expiring at the end of the day on 31 May 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 6,
+      "quote": "This Order Form takes effect on 1 June 2025 and remains in force for a period of 24 months, expiring at the end of the day on 31 May 2027 unless terminated earlier in accordance with the Agreement.",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-7",
+      "page": 5,
+      "quote": "We have taken 30% off our normal prices for you.",
+      "value": 31
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Order Date: 23/05/2025",
+      "value": "2025-06-23"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 7,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-10",
+      "page": 5,
+      "quote": "We have taken 37% off our normal prices for you.",
+      "value": 30
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 6,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

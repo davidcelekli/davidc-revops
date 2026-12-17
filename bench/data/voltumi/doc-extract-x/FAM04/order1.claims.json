@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Quiavsheis LLC",
+      "value": "Quiavsheis LLC"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Nothing is payable per thousand events as long as consumption stays within the bundle.",
+      "value": "3.20"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 January 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 December 2025.",
+      "value": "2025-12-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The Authority requires the Services for 24 months.",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Quiavsheis LLC",
+      "value": "Quiavsheis LLC Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 8 January 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 December 2025.",
+      "value": "2025-12-31"
+    }
+  ]
+}

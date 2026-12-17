@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: 9 July 2025",
+      "value": "2025-07-09"
+    },
+    {
+      "field": "discount",
+      "id": "true-2",
+      "page": 4,
+      "quote": "We have taken 10% off our normal prices for you.",
+      "value": 10
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Expiry Date: 31 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Annual Recurring Fee: A$71,280.00",
+      "value": "71280.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Date Signed: 9 July 2025",
+      "value": "2025-08-09"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "We have taken 10% off our normal prices for you.",
+      "value": 11
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Date Signed: 16 July 2025",
+      "value": "2025-07-09"
+    }
+  ]
+}

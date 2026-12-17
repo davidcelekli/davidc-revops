@@ -1,0 +1,12 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Volume price KRW,volume_tier,GRD-BATTE-CONTA-SERVI,,10,true,,,"{""currency"": ""KRW"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""196774000""}, {""from"": ""50"", ""unit_price"": ""181032080""}, {""from"": ""200"", ""unit_price"": ""145612760""}]}"
+Volume price JPY,volume_tier,GRD-BATTE-CONTA-SERVI,,10,true,,,"{""currency"": ""JPY"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""21900000""}, {""from"": ""50"", ""unit_price"": ""20148000""}, {""from"": ""200"", ""unit_price"": ""16206000""}]}"
+Volume price USD,volume_tier,GRD-BATTE-CONTA-SERVI,,10,true,,,"{""currency"": ""USD"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""146000""}, {""from"": ""50"", ""unit_price"": ""134320""}, {""from"": ""200"", ""unit_price"": ""108040""}]}"
+Volume price CHF,volume_tier,GRD-BATTE-CONTA-SERVI,,10,true,,,"{""currency"": ""CHF"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""128000""}, {""from"": ""50"", ""unit_price"": ""117760""}, {""from"": ""200"", ""unit_price"": ""94720""}]}"
+Two-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""2"", ""min_months"": 24}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""7""}"
+Rep discount limit,discount_limit,,,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""25""}, {""approver"": ""VP Sales"", ""up_to"": ""40""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""20""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""10""}"
+Seat minimum,minimum,GRD-BATTE-CONTA-SERVI,,0,true,,,"{""min_quantity"": ""5""}"
+Autumn promotion,term_discount,,platform,5,true,2025-09-01,2025-11-30,"{""discount_percent"": ""15"", ""min_months"": 12}"

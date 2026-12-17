@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "BIL-Q08": {
+   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q05": {
+   "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-without-category-rules"
+   ]
+  },
+  "CPQ-Q09": {
+   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q08": {
+   "answer": "It isn't written. Whoever hears about it first works it, and twice both did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-expansion-ownership"
+   ]
+  },
+  "FCS-Q04": {
+   "answer": "Two managers are always 30% high. We take it off in our heads.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-bias"
+   ]
+  },
+  "FIN-Q01": {
+   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "conflicting-metric-definitions"
+   ]
+  },
+  "HND-Q09": {
+   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q01": {
+   "answer": "We know them when we see them; none of it is a field.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "icp-not-in-data"
+   ]
+  },
+  "LLC-Q14": {
+   "answer": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "uneven-lead-distribution"
+   ]
+  },
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
+  },
+  "PIP-Q03": {
+   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q07": {
+   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q01": {
+   "answer": "About two weeks before, when the invoice is due. The same for every account.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewals-worked-late"
+   ]
+  },
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "RTD-Q07": {
+   "answer": "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SAL-Q13": {
+   "answer": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unplanned-ramp-and-attrition"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SYS-Q06": {
+   "answer": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "opaque-routing-rules"
+   ]
+  }
+ },
+ "maturity": {
+  "billing-collections": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "closed-won-handoff": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "cpq-quoting": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "finance-revenue-recognition": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "procurement-security-review": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  }
+ }
+}

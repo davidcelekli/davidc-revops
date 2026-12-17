@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Jeivfield Pty Ltd",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Jeivfield Pty Ltd",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40284",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Greer Roumtrax",
+  "billing_email": "ap@jeivfield.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Agrisolvy",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-AGRI-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jeivfield Pty Ltd only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Agrisolvy",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Greer Roumtrax",
+   "email": "greer.roumtrax@jeivfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Gil Courpuv",
+   "email": "gil.courpuv@agrisolvy.example",
+   "title": "Grower Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "GRS-SCOUT-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "GRS-FLIGH-COVER"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "568",
+   "sku": "GRS-DRONE-LEASE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "GRS-FIELD-COMMI"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "GRS-PILOT-TRAIN"
+  }
+ ]
+}

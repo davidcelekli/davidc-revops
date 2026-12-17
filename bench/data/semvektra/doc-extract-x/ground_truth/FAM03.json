@@ -1,0 +1,265 @@
+{
+  "account": "Koungate",
+  "account_id": "A00064",
+  "arr": [
+    {
+      "arr": 20400,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        20400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0310",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 20400,
+          "end": "2027-01-31",
+          "fee": 40800,
+          "label": "Period 1",
+          "months": 24,
+          "price": 240,
+          "qty": 85,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Committed platform plan",
+      "quote_total": 39168,
+      "recurring": 40800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Yves Quocesk",
+        "Ivo Gryze"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 40800,
+      "tcv_stated": "label",
+      "term": 24,
+      "tiers": {
+        "kind": "unit",
+        "monthly": [
+          1187,
+          488,
+          691,
+          673,
+          966,
+          1097,
+          660,
+          726,
+          821,
+          614,
+          976,
+          1147,
+          1169,
+          680,
+          627,
+          461,
+          1025,
+          518,
+          484,
+          725,
+          672,
+          493,
+          686,
+          704
+        ],
+        "rates": [
+          0.36,
+          0.28,
+          0.21
+        ],
+        "tops": [
+          50000,
+          200000
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-11-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 5100,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 5100,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Lygate",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 10",
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "House rules": "Section 5",
+    "If something goes wrong": "Section 8",
+    "No favours": "Section 6",
+    "People who help us": "Section 9",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "Transferability": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 20400,
+      "doc": "order1",
+      "end": "2027-01-31",
+      "line": "Committed platform plan",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "commission"
+}

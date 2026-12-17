@@ -1,0 +1,64 @@
+{
+ "balance_skip_teams": [
+  "Field sales",
+  "Customer success"
+ ],
+ "business_hours": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "end": "17:30",
+  "start": "08:30"
+ },
+ "columns": {
+  "Accepted Date": "accepted_at",
+  "Assigned Date": "assigned_at",
+  "Company": "company",
+  "Created Date": "created_at",
+  "Disposition": "disposition",
+  "Disposition Date": "disposition_at",
+  "Disposition Reason": "disposition_reason",
+  "Email": "email",
+  "First Response Date": "first_touch_at",
+  "First Response Type": "first_touch_type",
+  "Hand Raise": "hand_raise",
+  "Intent": "intent",
+  "Lead ID": "lead_id",
+  "Lead Owner": "owner",
+  "Lead Source": "source",
+  "Lead Status": "status",
+  "Lifecycle Stage": "stage",
+  "MQL Date": "routable_at",
+  "Rejected Date": "rejected_at",
+  "Rejection Reason": "reject_reason",
+  "Requalified Date": "requalified_at",
+  "Return Date": "return_date",
+  "Routing Rule": "routing_rule",
+  "SQL Date": "sql_at",
+  "Website Domain": "domain"
+ },
+ "holidays": [
+  "2025-12-25",
+  "2026-01-01",
+  "2026-04-06",
+  "2026-05-01",
+  "2026-05-08",
+  "2026-07-14",
+  "2026-11-11"
+ ],
+ "sla": {
+  "hand_raiser": {
+   "assign_minutes": 5,
+   "touch_business_minutes": 60
+  },
+  "mql": {
+   "assign_minutes": null,
+   "touch_business_minutes": 120
+  }
+ },
+ "timezone": "Europe/Paris"
+}

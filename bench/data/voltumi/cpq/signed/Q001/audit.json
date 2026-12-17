@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOLT-Q001",
+      "quote_sha256": "762cea8fb719079b339e4f078e848a6309e1ab0477255a586bfda53cdc3a9d9e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Liv Golpraess",
+          "email": "liv.golpraess@zonmorn.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Druquiass",
+          "email": "lene.druquiass@voltumi.example"
+        }
+      ],
+      "document_sha256": "d15b136a54fae338b5e6983d9e0a14f9c787d0b8a2cabc6e861b576f3150ea15",
+      "manifest_sha256": "44a0b6ad9e13cd666b6d8fa192a83d0d44e47af49835ec51e92f080f07450fa8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e1f06c425c2aaf459a1d5ab0d884287cad72c5b6d3d384857427a9f51c5b9522"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Liv Golpraess",
+      "email": "liv.golpraess@zonmorn.example",
+      "signature_text": "Liv Golpraess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d15b136a54fae338b5e6983d9e0a14f9c787d0b8a2cabc6e861b576f3150ea15",
+      "manifest_sha256": "44a0b6ad9e13cd666b6d8fa192a83d0d44e47af49835ec51e92f080f07450fa8",
+      "prev_hash": "e1f06c425c2aaf459a1d5ab0d884287cad72c5b6d3d384857427a9f51c5b9522",
+      "hash": "6d71c07f17696e841969680a563c9f1599fd154e059fd66873bdea072c482c30"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Druquiass",
+      "email": "lene.druquiass@voltumi.example",
+      "signature_text": "Lene Druquiass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d15b136a54fae338b5e6983d9e0a14f9c787d0b8a2cabc6e861b576f3150ea15",
+      "manifest_sha256": "44a0b6ad9e13cd666b6d8fa192a83d0d44e47af49835ec51e92f080f07450fa8",
+      "prev_hash": "6d71c07f17696e841969680a563c9f1599fd154e059fd66873bdea072c482c30",
+      "hash": "91ff30a089b7fcdc56bb20fecb8050ef65f7778508e635f3e4cd8e4f6f908e89"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d15b136a54fae338b5e6983d9e0a14f9c787d0b8a2cabc6e861b576f3150ea15",
+      "manifest_sha256": "44a0b6ad9e13cd666b6d8fa192a83d0d44e47af49835ec51e92f080f07450fa8",
+      "prev_hash": "91ff30a089b7fcdc56bb20fecb8050ef65f7778508e635f3e4cd8e4f6f908e89",
+      "hash": "739533f7c0b8d30fc59f63e008c0cd0ee54f957a6bda9b8a81c134408f0135ef"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cd3e2b6fa0454722fab525061c9a5128b50abb03417c444a8c8e0c70e4e6d2ae",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d15b136a54fae338b5e6983d9e0a14f9c787d0b8a2cabc6e861b576f3150ea15",
+      "manifest_sha256": "44a0b6ad9e13cd666b6d8fa192a83d0d44e47af49835ec51e92f080f07450fa8",
+      "prev_hash": "739533f7c0b8d30fc59f63e008c0cd0ee54f957a6bda9b8a81c134408f0135ef",
+      "hash": "42549b535e269ebb7cf6c71fec89a86b25a3a1322bf7f5664c90be2d08fade42"
+    }
+  ]
+}

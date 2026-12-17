@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "free_months",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Hirer has use of the equipment throughout the hire period but is not asked to pay for all of it: at the start of the Initial Term, hire is waived for 2 months.",
+      "value": 2
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 May 2027, which makes 24 months in all.",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 386.480,00",
+      "value": "386480.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Billing frequency: semi-annual, in advance.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "free_months",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Hirer has use of the equipment throughout the hire period but is not asked to pay for all of it: at the start of the Initial Term, hire is waived for 2 months.",
+      "value": 3
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "The last day covered by what you are paying for is 31 May 2027, which makes 24 months in all.",
+      "value": "2027-06-30"
+    },
+    {
+      "field": "free_months",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The Hirer has use of the equipment throughout the hire period but is not asked to pay for all of it: at the start of the Initial Term, hire is waived for 9 months.",
+      "value": 2
+    }
+  ]
+}

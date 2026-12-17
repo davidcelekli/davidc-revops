@@ -1,0 +1,21 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": "billing",
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "mid-market",
+ "signals": {
+  "duplicate_logins": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 15
+  },
+  "month_end_closed_on_time": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

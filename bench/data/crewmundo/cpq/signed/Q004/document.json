@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Raemark Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Stousprousk",
+      "email": "sian.stousprousk@raemark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Quaegeim",
+      "email": "zev.quaegeim@crewmundo.example",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "187d7a391bb3b9f00bbe03b25000e6ba3f25883f1c20537e87370f8f3e2b8a07",
+    "document.html": "d04b470ad4c62564b53b8fc6de851861bd82b0195a86b1836a77ffa23d9b2ccc",
+    "document.pdf": "d0a54020fdc525c8d98c2989068158a70898f0e0449f941b8a65b643085c1a12"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "b22f9caa4dc84b9d076a50317f2f5d9a7ff84ee718948759526b58ada7f374cf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Doltgate BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Perrin Bresfiss",
+      "email": "perrin.bresfiss@doltgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Nehex",
+      "email": "amos.nehex@pixelorne.example",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "files": {
+    "document.md": "e7e3ced914abca6593b500bf2de2386413bb588106802d13c81b437f9f077577",
+    "document.html": "d1dae8e3a2412574a6b1951a9b0a5f7b58c4c0156259fafaa5df37a02569f8a1",
+    "document.pdf": "a4247b177eaa05aae9d7a995073dacb1fdcfdd741113ac797b75a358112030f9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "05d1d08a8c64bd27f2edb8648a787484be8152e9fa8b5642e63920e3538b9fc1",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

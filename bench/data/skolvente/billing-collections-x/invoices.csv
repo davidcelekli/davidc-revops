@@ -1,0 +1,44 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM02-order1-P1-001,Reiford Pty Ltd,FAM02-order1-P1,2023-12-01,2024-03-30,2023-12-01,2024-05-31,29580,NOK,invoice,recurring,paid,2024-03-30,Bram Drymstir
+B-FAM02-order1-P1-002,Reiford Pty Ltd,FAM02-order1-P1,2024-06-01,2024-09-29,2024-06-01,2024-11-30,29580,NOK,invoice,recurring,paid,2024-09-29,Bram Drymstir
+B-FAM02-order1-P2-001,Reiford Pty Ltd,FAM02-order1-P2,2024-12-01,2025-03-31,2024-12-01,2025-05-31,46920,NOK,invoice,recurring,paid,2025-03-31,Bram Drymstir
+B-FAM02-order2-P1-001,Reiford Pty Ltd,FAM02-order2-P1,2025-06-01,2025-08-30,2025-06-01,2026-05-31,136800,NOK,invoice,recurring,paid,2025-08-30,Bram Drymstir
+B-FAM02-order2-P2-001,Reiford Pty Ltd,FAM02-order2-P2,2026-06-01,2026-08-30,2026-06-01,2027-05-31,136800,NOK,invoice,recurring,paid,2026-08-30,Bram Drymstir
+B-FAM03-order1-P1-001,Shaerhelt,FAM03-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,8100,NOK,invoice,recurring,paid,2026-03-18,Bram Drymstir
+B-FAM03-order1-P1-002,Shaerhelt,FAM03-order1-P1,2026-03-01,2026-04-15,2026-02-01,2026-02-28,8100,NOK,invoice,recurring,paid,2026-04-15,Bram Drymstir
+B-FAM03-order1-P1-003,Shaerhelt,FAM03-order1-P1,2026-04-01,2026-05-16,2026-03-01,2026-03-31,8100,NOK,invoice,recurring,paid,2026-05-16,Bram Drymstir
+B-FAM03-order1-P1-004,Shaerhelt,FAM03-order1-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,8100,NOK,invoice,recurring,paid,2026-06-15,Bram Drymstir
+B-FAM03-order1-P1-005,Shaerhelt,FAM03-order1-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,8100,NOK,invoice,recurring,paid,2026-07-16,Bram Drymstir
+B-FAM03-order1-P1-006,Shaerhelt,FAM03-order1-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,8100,NOK,invoice,recurring,paid,2026-08-15,Bram Drymstir
+B-FAM03-order1-P1-007,Shaerhelt,FAM03-order1-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,8100,NOK,invoice,recurring,paid,2026-09-15,Bram Drymstir
+B-FAM03-order1-P1-008,Shaerhelt,FAM03-order1-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,8100,NOK,invoice,recurring,paid,2026-10-16,Bram Drymstir
+B-FAM03-order1-P1-009,Shaerhelt,FAM03-order1-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,8100,NOK,invoice,recurring,paid,2026-11-15,Bram Drymstir
+B-FAM03-order1-P1-010,Shaerhelt,FAM03-order1-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,8100,NOK,invoice,recurring,open,,Bram Drymstir
+B-FAM04-order1-P1-001,Staendgrove,FAM04-order1-P1,2025-03-01,2025-04-15,2025-02-01,2025-02-28,11700,NOK,invoice,recurring,paid,2025-04-15,Bram Drymstir
+B-FAM04-order1-P1-002,Staendgrove,FAM04-order1-P1,2025-04-01,2025-05-16,2025-03-01,2025-03-31,11700,NOK,invoice,recurring,paid,2025-05-16,Bram Drymstir
+B-FAM04-order1-P1-003,Staendgrove,FAM04-order1-P1,2025-05-01,2025-06-15,2025-04-01,2025-04-30,11700,NOK,invoice,recurring,paid,2025-06-15,Bram Drymstir
+B-FAM04-order1-P1-004,Staendgrove,FAM04-order1-P1,2025-06-01,2025-07-16,2025-05-01,2025-05-31,11700,NOK,invoice,recurring,paid,2025-07-16,Bram Drymstir
+B-FAM04-order1-P1-005,Staendgrove,FAM04-order1-P1,2025-07-01,2025-08-15,2025-06-01,2025-06-30,11700,NOK,invoice,recurring,paid,2025-08-15,Bram Drymstir
+B-FAM04-order1-P1-006,Staendgrove,FAM04-order1-P1,2025-08-01,2025-09-15,2025-07-01,2025-07-31,11700,NOK,invoice,recurring,paid,2025-09-15,Bram Drymstir
+B-FAM04-order1-P1-007,Staendgrove,FAM04-order1-P1,2025-09-01,2025-10-16,2025-08-01,2025-08-31,11700,NOK,invoice,recurring,paid,2025-10-16,Bram Drymstir
+B-FAM04-order1-P1-008,Staendgrove,FAM04-order1-P1,2025-10-01,2025-11-15,2025-09-01,2025-09-30,11700,NOK,invoice,recurring,paid,2025-11-15,Bram Drymstir
+B-FAM04-order1-P1-009,Staendgrove,FAM04-order1-P1,2025-11-01,2025-12-16,2025-10-01,2025-10-31,11700,NOK,invoice,recurring,paid,2025-12-16,Bram Drymstir
+B-FAM04-order1-P1-010,Staendgrove,FAM04-order1-P1,2025-12-01,2026-01-15,2025-11-01,2025-11-30,11700,NOK,invoice,recurring,paid,2026-01-15,Bram Drymstir
+B-FAM04-order1-P1-011,Staendgrove,FAM04-order1-P1,2026-01-01,2026-02-15,2025-12-01,2025-12-31,11700,NOK,invoice,recurring,paid,2026-02-15,Bram Drymstir
+B-FAM04-order1-P1-012,Staendgrove,FAM04-order1-P1,2026-02-01,2026-03-18,2026-01-01,2026-01-31,11700,NOK,invoice,recurring,paid,2026-03-18,Bram Drymstir
+B-FAM04-order1-P2-001,Staendgrove,FAM04-order1-P2,2026-03-01,2026-04-15,2026-02-01,2026-02-28,11700,NOK,invoice,recurring,paid,2026-04-15,Bram Drymstir
+B-FAM04-order1-P2-002,Staendgrove,FAM04-order1-P2,2026-04-01,2026-05-16,2026-03-01,2026-03-31,11700,NOK,invoice,recurring,paid,2026-05-16,Bram Drymstir
+B-FAM04-order1-P2-003,Staendgrove,FAM04-order1-P2,2026-05-01,2026-06-15,2026-04-01,2026-04-30,11700,NOK,invoice,recurring,paid,2026-06-15,Bram Drymstir
+B-FAM04-order1-P2-004,Staendgrove,FAM04-order1-P2,2026-06-01,2026-07-16,2026-05-01,2026-05-31,11700,NOK,invoice,recurring,paid,2026-07-16,Bram Drymstir
+B-FAM04-order1-P2-005,Staendgrove,FAM04-order1-P2,2026-07-01,2026-08-15,2026-06-01,2026-06-30,11700,NOK,invoice,recurring,paid,2026-08-15,Bram Drymstir
+B-FAM04-order1-P2-006,Staendgrove,FAM04-order1-P2,2026-08-01,2026-09-15,2026-07-01,2026-07-31,11700,NOK,invoice,recurring,paid,2026-09-15,Bram Drymstir
+B-FAM04-order1-P2-007,Staendgrove,FAM04-order1-P2,2026-09-01,2026-10-16,2026-08-01,2026-08-31,11700,NOK,invoice,recurring,paid,2026-10-16,Bram Drymstir
+B-FAM04-order1-P2-008,Staendgrove,FAM04-order1-P2,2026-10-01,2026-11-15,2026-09-01,2026-09-30,11700,NOK,invoice,recurring,paid,2026-11-15,Bram Drymstir
+B-FAM04-order1-P2-009,Staendgrove,FAM04-order1-P2,2026-11-01,2026-12-16,2026-10-01,2026-10-31,11700,NOK,invoice,recurring,open,,Bram Drymstir
+B-FAM04-order2-P1-001,Staendgrove,FAM04-order2-P1,2026-05-01,2026-06-15,2026-04-01,2026-04-30,7650,NOK,invoice,recurring,paid,2026-06-15,Bram Drymstir
+B-FAM04-order2-P1-002,Staendgrove,FAM04-order2-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,7650,NOK,invoice,recurring,paid,2026-07-16,Bram Drymstir
+B-FAM04-order2-P1-003,Staendgrove,FAM04-order2-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,7650,NOK,invoice,recurring,paid,2026-08-15,Bram Drymstir
+B-FAM04-order2-P1-004,Staendgrove,FAM04-order2-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,7650,NOK,invoice,recurring,paid,2026-09-15,Bram Drymstir
+B-FAM04-order2-P1-005,Staendgrove,FAM04-order2-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,7650,NOK,invoice,recurring,paid,2026-10-16,Bram Drymstir
+B-FAM04-order2-P1-006,Staendgrove,FAM04-order2-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,7650,NOK,invoice,recurring,paid,2026-11-15,Bram Drymstir
+B-FAM04-order2-P1-007,Staendgrove,FAM04-order2-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,7650,NOK,invoice,recurring,open,,Bram Drymstir

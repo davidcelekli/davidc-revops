@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 January 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 December 2027.",
+      "value": "2027-12-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Tythwom Inc",
+      "value": "Tythwom Inc"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The Authority requires the Services for 48 months.",
+      "value": 48
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 1,
+      "quote": "In no event shall the fees applicable to a Renewal Term exceed the fees applicable to the prior term by more than 9 percent for the same scope of Services.",
+      "value": 9
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 1 January 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 December 2027.",
+      "value": "2028-01-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Customer Name: Tythwom Inc",
+      "value": "Tythwom Inc Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "The Supplier shall therefore stand ready to perform from 8 January 2024, whether or not the Authority has by then issued its first request, and shall not be required to perform after 31 December 2027.",
+      "value": "2027-12-31"
+    }
+  ]
+}

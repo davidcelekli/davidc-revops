@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRAD-Q001",
+      "quote_sha256": "067817ac76677406a3a1d801c54a1b0d696205a28e99626822a02df993de354f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Brinyrn",
+          "email": "alder.brinyrn@brirvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hale Prirquae",
+          "email": "hale.prirquae@tradozzle.example"
+        }
+      ],
+      "document_sha256": "b56803bec8ff7e994ea9d4c45dc34a411521e4a708a550326abb36405d650d03",
+      "manifest_sha256": "4838d490f3e35cedf9d508b79b6ed0af844e3e610d0bb02780afd4b154384e71",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b85b6b6f8db173d772c1c968ee5819d6876b1a325c7d8fe8563af97a56cef5bf"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Brinyrn",
+      "email": "alder.brinyrn@brirvale.example",
+      "signature_text": "Alder Brinyrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b56803bec8ff7e994ea9d4c45dc34a411521e4a708a550326abb36405d650d03",
+      "manifest_sha256": "4838d490f3e35cedf9d508b79b6ed0af844e3e610d0bb02780afd4b154384e71",
+      "prev_hash": "b85b6b6f8db173d772c1c968ee5819d6876b1a325c7d8fe8563af97a56cef5bf",
+      "hash": "2f48bb9b34833f4e3082763ac0930a98d41efc36761fbc2378746fc00acad738"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hale Prirquae",
+      "email": "hale.prirquae@tradozzle.example",
+      "signature_text": "Hale Prirquae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b56803bec8ff7e994ea9d4c45dc34a411521e4a708a550326abb36405d650d03",
+      "manifest_sha256": "4838d490f3e35cedf9d508b79b6ed0af844e3e610d0bb02780afd4b154384e71",
+      "prev_hash": "2f48bb9b34833f4e3082763ac0930a98d41efc36761fbc2378746fc00acad738",
+      "hash": "34455ce9f015c47d3fb9763b91f9bd9f191c15a8ad363690a8df5680a78c123b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b56803bec8ff7e994ea9d4c45dc34a411521e4a708a550326abb36405d650d03",
+      "manifest_sha256": "4838d490f3e35cedf9d508b79b6ed0af844e3e610d0bb02780afd4b154384e71",
+      "prev_hash": "34455ce9f015c47d3fb9763b91f9bd9f191c15a8ad363690a8df5680a78c123b",
+      "hash": "5130d0a34d269e74239089f729cf100158e464eb3913d7c282c9eb5200c2f934"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0828b2f00fd4f03d373f87308d885b5a5d681aff0426e8b99bcedf21da256e87",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b56803bec8ff7e994ea9d4c45dc34a411521e4a708a550326abb36405d650d03",
+      "manifest_sha256": "4838d490f3e35cedf9d508b79b6ed0af844e3e610d0bb02780afd4b154384e71",
+      "prev_hash": "5130d0a34d269e74239089f729cf100158e464eb3913d7c282c9eb5200c2f934",
+      "hash": "c86e6ad4010c731a7ffe7189148e4dcef7beb271dc33884390868c5106237085"
+    }
+  ]
+}

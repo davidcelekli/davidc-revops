@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fonford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ines Dagrov",
+      "email": "ines.dagrov@fonford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Bofouss",
+      "email": "cora.bofouss@vialtrop.example",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "03abb872ed4576465917d765a9a58be7d66ed3f289323c2cdec1e66ca52228d8",
+    "document.html": "8a447c827dfad49378a8ac49713fde474adb38f3bdf51414dee47d0e0e77c614",
+    "document.pdf": "fab919d44d678cc9bc9ab3a56fe3315dd8c1884e65a29c858bd1d109d8ebdc1d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "300d66fc26ae791431a0700e931bc8ffe34bcc64a68d6b6a029e0955e8f96207",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

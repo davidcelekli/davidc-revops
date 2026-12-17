@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2023",
+      "value": "2023-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Miaport Pty Ltd",
+      "value": "Miaport Pty Ltd"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Service End Date: 31 May 2026",
+      "value": "2026-05-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-6",
+      "page": 1,
+      "quote": "You simply pay for the extra, and the extra costs EUR 2.60 for every thousand events.",
+      "value": "2.60"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Any portion of the annual commitment not used by the end of the Contract Year shall expire and shall not be carried forward, credited or refunded.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2023",
+      "value": "2023-07-01"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Service Start Date: 8 June 2023",
+      "value": "2023-06-01"
+    }
+  ]
+}

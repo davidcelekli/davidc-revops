@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+HLP-AGENT-PLATF-FEE,Agent platform fee,platform,"Agent platform fee (platform, per year)",33600,year,recurring,true,USD
+HLP-CONNE-INBOX,Connected inbox,seats,"Connected inbox (seats, per inbox)",385,inbox,recurring,true,USD
+HLP-ESCAL-DESK,Escalation desk,support,"Escalation desk (support, per year)",12000,year,recurring,true,USD
+HLP-KNOWL-IMPOR,Knowledge import,services,"Knowledge import (services, per project)",8400,project,one_time,true,USD
+HLP-RESOL-TICKE,Resolved ticket,usage,"Resolved ticket (usage, per ticket)",2,ticket,usage,true,USD
+HLP-RETIR-MACRO-PACK,Retired macro pack,addons,"Retired macro pack (addons, per year)",4000,year,recurring,false,USD
+HLP-TONE-WORKS,Tone workshop,services,"Tone workshop (services, per day)",3400,day,one_time,true,USD
+HLP-TRANS-TICKE,Translated ticket,usage,"Translated ticket (usage, per ticket)",5,ticket,usage,true,USD
+HLP-VOICE-MINUT,Voice minute,usage,"Voice minute (usage, per minute)",0.5,minute,usage,true,USD

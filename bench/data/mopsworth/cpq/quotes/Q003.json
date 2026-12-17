@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "35 Example Road",
+    "billing_contact": "Hale Praesvou",
+    "billing_email": "ap@gavmere.example",
+    "company_number": "CN-67547",
+    "name": "Gavmere",
+    "phone": "555-0146",
+    "po_number": "PO-9370",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-788241"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "MPS-TERRI-LICEN"
+    },
+    {
+      "quantity": "20",
+      "sku": "MPS-VAN-BRAND"
+    }
+  ],
+  "name": "Order form: Gavmere",
+  "signatories": [
+    {
+      "email": "hale.praesvou@gavmere.example",
+      "name": "Hale Praesvou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.merkgourk@mopsworth.example",
+      "name": "Zuri Merkgourk",
+      "role": "provider",
+      "title": "Franchise Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Gavmere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MOPS-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Mopsworth Inc.",
+    "seller_name": "Mopsworth",
+    "use_case": "Operations for Gavmere"
+  }
+}

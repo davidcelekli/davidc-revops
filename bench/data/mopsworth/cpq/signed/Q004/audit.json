@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MOPS-Q004",
+      "quote_sha256": "e8aa39089099096f09d51da9d82464ec89cda69c9d0ccaa967f43dca438dfc6b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ada Brydrix",
+          "email": "ada.brydrix@terridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Kuthwev",
+          "email": "faro.kuthwev@mopsworth.example"
+        }
+      ],
+      "document_sha256": "33a46e4d2ca9cf3870ab7204a113c49b871c84437cce5a99e704db17059900c8",
+      "manifest_sha256": "0c92e1228268aa8d298c68a360cbdf48cc982c315178c137cc3d6ccf15c0774f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "efca57bfd7ebce4fde23224849bba81dadcabd148951636fb2a3d9b4792830c6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ada Brydrix",
+      "email": "ada.brydrix@terridge.example",
+      "signature_text": "Ada Brydrix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "33a46e4d2ca9cf3870ab7204a113c49b871c84437cce5a99e704db17059900c8",
+      "manifest_sha256": "0c92e1228268aa8d298c68a360cbdf48cc982c315178c137cc3d6ccf15c0774f",
+      "prev_hash": "efca57bfd7ebce4fde23224849bba81dadcabd148951636fb2a3d9b4792830c6",
+      "hash": "d87cbcdd77b40c06a1a26a3fb69de3e2eae52acfd0c975e81c4c06a4be030a35"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Kuthwev",
+      "email": "faro.kuthwev@mopsworth.example",
+      "signature_text": "Faro Kuthwev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "33a46e4d2ca9cf3870ab7204a113c49b871c84437cce5a99e704db17059900c8",
+      "manifest_sha256": "0c92e1228268aa8d298c68a360cbdf48cc982c315178c137cc3d6ccf15c0774f",
+      "prev_hash": "d87cbcdd77b40c06a1a26a3fb69de3e2eae52acfd0c975e81c4c06a4be030a35",
+      "hash": "cd8b40c66fe1e331fef8bbcce1ead81bba1dc298deafb2a3a9a3cc2c757e6bb6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "33a46e4d2ca9cf3870ab7204a113c49b871c84437cce5a99e704db17059900c8",
+      "manifest_sha256": "0c92e1228268aa8d298c68a360cbdf48cc982c315178c137cc3d6ccf15c0774f",
+      "prev_hash": "cd8b40c66fe1e331fef8bbcce1ead81bba1dc298deafb2a3a9a3cc2c757e6bb6",
+      "hash": "0b4db511aef76d4957bc8cc0e67588380ea6f9f0035ec9a55cd5200835a5ec0b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1a602447ba528346fc62a8ba9feb0063b8575f1f716c5894d35bc693893f9065",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "33a46e4d2ca9cf3870ab7204a113c49b871c84437cce5a99e704db17059900c8",
+      "manifest_sha256": "0c92e1228268aa8d298c68a360cbdf48cc982c315178c137cc3d6ccf15c0774f",
+      "prev_hash": "0b4db511aef76d4957bc8cc0e67588380ea6f9f0035ec9a55cd5200835a5ec0b",
+      "hash": "b59b1e653e1d4d2d5129f5ae0a0cf5599c0c341edd307a0a22b1d40c098a5dcf"
+    }
+  ]
+}

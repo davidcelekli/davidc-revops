@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fysksteir Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Bethkou",
+      "email": "dov.bethkou@fysksteir.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Druvnesk",
+      "email": "nyla.druvnesk@korvanta.example",
+      "title": "Field Agronomist"
+    }
+  ],
+  "files": {
+    "document.md": "88bdd89aab56e30e75bf8cf76a5e949df55d9f10ad023cd5ed984a3c4f3e95be",
+    "document.html": "3c0e345e5fedc179bb6b6386321740d3850e75d037bbcfbc612f0adb57c32442",
+    "document.pdf": "8cb17adacae36499650d7e15ec754cb52bef963cf8e5a2df61718b6e283fa836"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "84df0614364a3d415b78b93d9b8104959d19ce88305aae53f616570185b700cc",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

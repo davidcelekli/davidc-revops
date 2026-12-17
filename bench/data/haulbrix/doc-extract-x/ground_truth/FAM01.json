@@ -1,0 +1,443 @@
+{
+  "account": "Cithbase",
+  "account_id": "A00148",
+  "arr": [
+    {
+      "arr": 2808000,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 3510000,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 4212000,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "MX",
+  "currency": "MXN",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-10-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-011",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Rafe Fiathvem",
+        "Yara Quondsty"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2024-10-12"
+    },
+    {
+      "annuals": [
+        2808000,
+        3510000,
+        4212000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 30,
+      "number": "OF-2024-0121",
+      "one_time": 702000,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 2808000,
+          "end": "2025-10-31",
+          "fee": 2808000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 14400,
+          "qty": 195,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 3510000,
+          "end": "2026-10-31",
+          "fee": 3510000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 18000,
+          "qty": 195,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 4212000,
+          "end": "2027-10-31",
+          "fee": 4212000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 21600,
+          "qty": 195,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Pool supply agreement",
+      "quote_total": 11232000,
+      "recurring": 10530000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Edda Hejouv",
+        "Bram Soju"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 5616050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 11232000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": 6,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-05-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Zev Wuvra",
+        "Keld Teisssis"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 90050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        }
+      ],
+      "start": "2025-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 60,
+          "what": "net_days"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2025-11-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.md",
+      "format": "md",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Jory Draxvax",
+        "Zev Rulouv"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 120050
+          }
+        }
+      ],
+      "start": "2025-12-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 6,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 702000,
+        "date": "2024-11-01",
+        "due": "2024-12-31",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 702000,
+        "date": "2025-02-01",
+        "due": "2025-04-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 702000,
+        "date": "2025-05-01",
+        "due": "2025-06-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 702000,
+        "date": "2025-08-01",
+        "due": "2025-09-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 877500,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 877500,
+        "date": "2026-02-01",
+        "due": "2026-04-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 877500,
+        "date": "2026-05-01",
+        "due": "2026-06-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 877500,
+        "date": "2026-08-01",
+        "due": "2026-09-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1053000,
+        "date": "2026-11-01",
+        "due": "2026-12-31",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1053000,
+        "date": "2027-02-01",
+        "due": "2027-04-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1053000,
+        "date": "2027-05-01",
+        "due": "2027-06-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 1053000,
+        "date": "2027-08-01",
+        "due": "2027-09-30",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Druworks",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Declarations and Contact Persons": "Section 14",
+    "Disruption of Deliveries": "Section 11",
+    "Fees": "Section 1",
+    "If someone sues you because of us": "Section 12",
+    "Passing this on to somebody else": "Section 6",
+    "Personal data": "Section 10",
+    "Responsible Use of Models": "Section 5",
+    "Rights in Work Results": "Section 13",
+    "Secrecy": "Section 8",
+    "Signing": "Section 9",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "What carries on afterwards": "Section 16",
+    "When the worst happens": "Section 7",
+    "When you need help": "Section 15"
+  },
+  "segments": [
+    {
+      "annual": 2808000,
+      "doc": "order",
+      "end": "2025-10-31",
+      "line": "Pool supply agreement",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 3510000,
+      "doc": "order",
+      "end": "2026-10-31",
+      "line": "Pool supply agreement",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 4212000,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Pool supply agreement",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "amend"
+}

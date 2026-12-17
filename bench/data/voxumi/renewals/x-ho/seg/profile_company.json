@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "word_error_share": {
+   "direction": "lower",
+   "label": "word error share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

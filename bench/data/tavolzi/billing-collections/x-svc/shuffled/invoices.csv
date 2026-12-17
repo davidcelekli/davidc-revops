@@ -1,0 +1,415 @@
+type,amount,dispute,period_start,payment_method,credits_invoice_id,invoice_id,due_date,owner,period_end,invoice_date,charge_type,account,currency,status,notes,contract_id
+invoice,6963.78,,06/01/2025,bank transfer,,INV0001280,07/01/2025,Dace Taeltdolt,05/31/2026,06/01/2025,Subscription,Riampoint,USD,Paid,,K000334
+invoice,7176.07,,06/01/2026,bank transfer,,INV0001438,07/16/2026,Quin Nidria,05/31/2027,06/01/2026,Subscription,Riampoint,USD,Paid,,K000405
+invoice,2861.10,,11/01/2026,bank transfer,,INV0001477,12/01/2026,Rook Gyrae,10/31/2027,11/01/2026,Subscription,Meford,USD,Open,,K000434
+invoice,737.50,,01/01/2026,bank transfer,,INV0001186,01/31/2026,Hale Wouce,01/31/2026,01/01/2026,Subscription,Jiquu,USD,Paid,,K000303
+invoice,4031.19,,06/01/2026,bank transfer,,INV0001455,07/01/2026,Hale Wouce,05/31/2027,06/01/2026,Subscription,Dreskford,USD,Paid,,K000413
+invoice,175.54,,10/01/2026,bank transfer,,BI00410,12/05/2026,Rook Gyrae,10/31/2026,11/05/2026,Usage,Terkridge,USD,Open,,UO014
+invoice,737.50,,12/01/2025,bank transfer,,INV0001185,12/31/2025,Edda Zuce,12/31/2025,12/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,502.70,,11/01/2026,bank transfer,,INV0001355,12/16/2026,Edda Zuce,11/30/2026,11/01/2026,Subscription,Byrnworks Oy,USD,Open,,K000367
+invoice,3440.88,,07/01/2025,bank transfer,,INV0001289,08/15/2025,Dace Taeltdolt,06/30/2026,07/01/2025,Subscription,Drouline plc,USD,Paid,,K000342
+invoice,674.81,,04/01/2026,bank transfer,,INV0001246,05/01/2026,Edda Zuce,04/30/2026,04/01/2026,Subscription,Paerkcraft,USD,Paid,,K000315
+credit note,-15172.80,,,,INV0001468,BI00329,11/06/2026,,,10/07/2026,Subscription,Caederk,USD,Applied,,K000425
+invoice,9462.88,,11/01/2026,bank transfer,,INV0001479,12/16/2026,Yuki Praebon,10/31/2027,11/01/2026,Subscription,Lasslaex GmbH,USD,Open,,K000436
+invoice,4863.60,,02/01/2025,bank transfer,,INV0001172,03/03/2025,Yves Kiageiss,01/31/2026,02/01/2025,Subscription,Teithridge,USD,Paid,,K000299
+invoice,19823.48,,05/01/2026,bank transfer,,INV0001434,05/31/2026,Hale Wouce,04/30/2027,05/01/2026,Subscription,Naerbase,CAD,Written off,,K000402
+invoice,534.27,,09/01/2026,bank transfer,,INV0001397,10/16/2026,Yuki Praebon,09/30/2026,09/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,10637.50,,11/01/2025,bank transfer,,INV0001340,12/16/2025,Rook Gyrae,10/31/2026,11/01/2025,Subscription,Zevgrove SA,USD,Paid,,K000363
+invoice,151.26,,07/01/2026,bank transfer,,BI00398,09/04/2026,Hale Wouce,07/31/2026,08/05/2026,Usage,Jithvale AG,USD,Paid,,UO008
+invoice,270.00,,06/01/2026,bank transfer,,BI00392,07/01/2026,Rook Gyrae,06/30/2026,06/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,220.64,,08/01/2025,bank transfer,,INV0001131,08/31/2025,Yuki Praebon,08/31/2025,08/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,3504.24,,04/01/2025,bank transfer,,INV0001230,05/01/2025,Hollis Steisdiam,03/31/2026,04/01/2025,Subscription,Muhub,USD,Paid,,K000310
+invoice,266.38,,04/01/2026,bank transfer,,BI00360,06/04/2026,Dace Taeltdolt,04/30/2026,05/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,569.13,,03/01/2025,bank transfer,,INV0001140,03/31/2025,Rook Gyrae,03/31/2025,03/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,105.01,,01/01/2026,bank transfer,,BI00367,03/07/2026,Yuki Praebon,01/31/2026,02/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,14538.84,,06/01/2025,bank transfer,,INV0001275,07/01/2025,Vale Vexprund,05/31/2026,06/01/2025,Subscription,Bavale,CAD,Paid,,K000330
+invoice,502.70,,07/01/2026,bank transfer,,INV0001351,08/15/2026,Vale Vexprund,07/31/2026,07/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,220.64,,11/01/2025,bank transfer,,INV0001134,12/01/2025,Edda Zuce,11/30/2025,11/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,146.67,,04/01/2026,card,,BI00347,04/02/2026,Rook Gyrae,04/30/2026,04/02/2026,Subscription,Govhub,USD,Paid,,
+invoice,558.22,,09/01/2025,bank transfer,,INV0001119,10/01/2025,Rook Gyrae,09/30/2025,09/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,330.00,,08/01/2026,bank transfer,,BI00383,08/31/2026,Rook Gyrae,08/31/2026,08/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,105.09,,07/01/2026,bank transfer,,BI00373,09/04/2026,Quin Nidria,07/31/2026,08/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,558.22,,07/01/2025,bank transfer,,INV0001117,07/31/2025,Hollis Steisdiam,07/31/2025,07/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,330.00,,09/01/2026,bank transfer,,BI00384,10/01/2026,Vale Vexprund,09/30/2026,09/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,9388.80,,05/01/2026,bank transfer,,INV0001456,05/31/2026,Hollis Steisdiam,04/30/2027,05/01/2026,Subscription,Steimark AG,USD,Paid,,K000414
+invoice,3465.00,,07/01/2025,bank transfer,,INV0001282,07/31/2025,Hale Wouce,06/30/2026,07/01/2025,Subscription,Vorngrove plc,USD,Paid,,K000336
+invoice,14292.72,,06/01/2025,bank transfer,,INV0001268,07/16/2025,Edda Zuce,05/31/2026,06/01/2025,Subscription,Wythhub,USD,Paid,,K000324
+invoice,315.00,,11/01/2026,bank transfer,,INV0001432,12/01/2026,Dace Taeltdolt,11/30/2026,11/01/2026,Subscription,Biardri LLC,USD,Open,,K000400
+invoice,424.80,,04/01/2025,bank transfer,,INV0001076,05/16/2025,Quin Nidria,04/30/2025,04/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,105.04,,09/01/2026,bank transfer,,BI00374,11/04/2026,Rook Gyrae,09/30/2026,10/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,1513.68,,11/01/2026,bank transfer,,INV0001475,12/01/2026,Hollis Steisdiam,10/31/2027,11/01/2026,Subscription,Briasgrove plc,USD,Open,,K000432
+invoice,5008.92,,01/01/2026,bank transfer,,INV0001356,01/31/2026,Hale Wouce,12/31/2026,01/01/2026,Subscription,Dernbase,USD,Paid,,K000368
+invoice,703.79,,08/01/2025,bank transfer,,INV0001165,08/31/2025,Edda Zuce,08/31/2025,08/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,502.70,,10/01/2026,bank transfer,,INV0001354,11/15/2026,Dace Taeltdolt,10/31/2026,10/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,270.00,,01/01/2026,bank transfer,,BI00387,01/31/2026,Dace Taeltdolt,01/31/2026,01/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,617.52,,10/01/2025,bank transfer,,INV0001221,10/31/2025,Rook Gyrae,10/31/2025,10/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,220.64,,02/01/2025,bank transfer,,INV0001125,03/03/2025,Edda Zuce,02/28/2025,02/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,2700.00,,01/01/2026,bank transfer,,BI00353,01/31/2026,Hale Wouce,12/31/2026,01/01/2026,Commitment,Lerfield Inc,CAD,Paid,,UO003
+invoice,517.83,,12/01/2025,bank transfer,,INV0001210,01/15/2026,Rook Gyrae,12/31/2025,12/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,307.50,,09/01/2026,bank transfer,,INV0001384,10/01/2026,Hollis Steisdiam,09/30/2026,09/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,15172.80,,10/01/2026,bank transfer,,INV0001468,10/31/2026,Quin Nidria,09/30/2027,10/01/2026,Subscription,Caederk,USD,Open,,K000425
+invoice,5018.07,,05/01/2025,bank transfer,,INV0001269,05/31/2025,Hale Wouce,04/30/2026,05/01/2025,Subscription,Rira,CAD,Paid,,K000325
+invoice,569.13,,02/01/2025,bank transfer,,INV0001139,03/03/2025,Quin Nidria,02/28/2025,02/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,9597.50,,04/01/2026,bank transfer,,INV0001420,05/01/2026,Yves Kiageiss,03/31/2027,04/01/2026,Subscription,Zyndridge,CAD,Paid,,K000396
+invoice,4749.18,,06/01/2025,bank transfer,,INV0001277,07/01/2025,Yves Kiageiss,05/31/2026,06/01/2025,Subscription,Raevale,CAD,Paid,,K000332
+invoice,105.06,,04/01/2026,bank transfer,,BI00370,06/04/2026,Edda Zuce,04/30/2026,05/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,424.80,,09/01/2025,bank transfer,,INV0001081,10/16/2025,Dace Taeltdolt,09/30/2025,09/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,931.89,,01/01/2026,bank transfer,,INV0001259,01/31/2026,Rook Gyrae,01/31/2026,01/01/2026,Subscription,Thurline,CAD,Paid,,K000321
+invoice,241.23,,11/01/2026,bank transfer,,INV0001487,12/16/2026,Vale Vexprund,11/30/2026,11/01/2026,Subscription,Houxfield plc,USD,Open,,K000444
+invoice,517.83,,04/01/2025,bank transfer,,INV0001202,05/16/2025,Vale Vexprund,04/30/2025,04/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,448.64,,10/01/2026,bank transfer,,INV0001453,10/31/2026,Dace Taeltdolt,10/31/2026,10/01/2026,Subscription,Stufir,CAD,Paid,,K000412
+invoice,569.13,,06/01/2025,bank transfer,,INV0001143,07/01/2025,Yves Kiageiss,06/30/2025,06/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,8880.00,,03/01/2026,bank transfer,,INV0001414,04/15/2026,Hale Wouce,02/28/2027,03/01/2026,Subscription,Caemzass Inc,USD,Paid,,K000390
+invoice,642.63,,10/01/2026,bank transfer,,BI00355,12/05/2026,Quin Nidria,10/31/2026,11/05/2026,Usage,Lerfield Inc,CAD,Open,,UO003
+invoice,11260.00,,06/01/2026,bank transfer,,INV0001274,07/01/2026,,05/31/2027,06/01/2026,Subscription,Heithstack,USD,Open,,K000329
+invoice,12722.15,,06/01/2026,bank transfer,,INV0001457,07/01/2026,,05/31/2027,06/01/2026,Subscription,Wythhub,USD,Open,,K000415
+invoice,307.50,,10/01/2026,bank transfer,,INV0001385,10/31/2026,Quin Nidria,10/31/2026,10/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,675.00,,09/01/2026,bank transfer,,BI00333,10/31/2026,Dace Taeltdolt,09/30/2026,10/01/2026,Subscription,Kaevport,USD,Paid,,KX9104
+invoice,3000.00,,08/25/2026,bank transfer,,BI00323,09/24/2026,Yves Kiageiss,08/24/2027,08/25/2026,Subscription,Vaeltthar plc,USD,Partially paid,,KX0002
+invoice,2100.00,,01/01/2026,bank transfer,,BI00399,01/31/2026,Hollis Steisdiam,12/31/2026,01/01/2026,Commitment,Garwell LLC,CAD,Paid,,UO009
+invoice,4483.80,,05/01/2025,bank transfer,,INV0001233,05/31/2025,Vale Vexprund,04/30/2026,05/01/2025,Subscription,Shorkkork Oy,USD,Paid,,K000313
+invoice,1900.00,,01/01/2026,bank transfer,,BI00411,01/31/2026,Vale Vexprund,12/31/2026,01/01/2026,Commitment,Numcraft Inc,CAD,Paid,,UO015
+invoice,11760.00,,03/01/2026,bank transfer,,INV0001415,03/31/2026,Hollis Steisdiam,02/28/2027,03/01/2026,Subscription,Trendshou GmbH,USD,Paid,,K000391
+invoice,307.50,,08/01/2026,bank transfer,,INV0001383,08/31/2026,Hale Wouce,08/31/2026,08/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,569.13,,09/01/2025,bank transfer,,INV0001146,10/01/2025,Hale Wouce,09/30/2025,09/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,146.67,,03/01/2026,card,,BI00346,03/02/2026,Quin Nidria,03/31/2026,03/02/2026,Subscription,Govhub,USD,Paid,,
+invoice,3507.21,,02/01/2026,bank transfer,,INV0001072,03/03/2026,Hale Wouce,01/31/2027,02/01/2026,Subscription,Mussgia Inc,USD,Paid,,K000278
+invoice,315.00,,05/01/2026,bank transfer,,INV0001426,05/31/2026,Hollis Steisdiam,05/31/2026,05/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,424.80,,08/01/2025,bank transfer,,INV0001080,09/15/2025,Yves Kiageiss,08/31/2025,08/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,569.13,,04/01/2025,bank transfer,,INV0001141,05/01/2025,Vale Vexprund,04/30/2025,04/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,220.64,,07/01/2025,bank transfer,,INV0001130,07/31/2025,Vale Vexprund,07/31/2025,07/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,6344.90,,11/01/2026,bank transfer,,INV0001471,12/16/2026,Yuki Praebon,10/31/2027,11/01/2026,Subscription,Dirfield,USD,Open,,K000428
+invoice,151.67,,09/01/2026,card,,BI00342,09/02/2026,Dace Taeltdolt,09/30/2026,09/02/2026,Subscription,Drumline,CAD,Paid,,
+invoice,931.89,,04/01/2026,bank transfer,,INV0001262,05/01/2026,Yves Kiageiss,04/30/2026,04/01/2026,Subscription,Thurline,CAD,Paid,,K000321
+invoice,617.52,,08/01/2025,bank transfer,,INV0001219,08/31/2025,Hollis Steisdiam,08/31/2025,08/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,3095.40,,02/01/2026,bank transfer,,INV0001373,03/03/2026,Edda Zuce,01/31/2027,02/01/2026,Subscription,Breimfield,USD,Paid,,K000376
+invoice,931.89,,02/01/2026,bank transfer,,INV0001260,03/03/2026,Vale Vexprund,02/28/2026,02/01/2026,Subscription,Thurline,CAD,Paid,,K000321
+invoice,424.80,,07/01/2025,bank transfer,,INV0001079,08/15/2025,Yuki Praebon,07/31/2025,07/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,737.50,,11/01/2025,bank transfer,,INV0001184,12/01/2025,Dace Taeltdolt,11/30/2025,11/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,220.64,,12/01/2025,bank transfer,,INV0001135,12/31/2025,Hale Wouce,12/31/2025,12/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,569.13,,11/01/2025,bank transfer,,INV0001148,12/01/2025,Quin Nidria,11/30/2025,11/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,558.22,,12/01/2025,bank transfer,,INV0001122,12/31/2025,Yves Kiageiss,12/31/2025,12/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,18878.86,,05/01/2025,bank transfer,,INV0001249,05/31/2025,Quin Nidria,04/30/2026,05/01/2025,Subscription,Naerbase,CAD,Paid,,K000318
+invoice,12334.28,,06/01/2025,bank transfer,,INV0001272,07/16/2025,Rook Gyrae,05/31/2026,06/01/2025,Subscription,Bendo AG,USD,Paid,,K000328
+invoice,534.27,,11/01/2026,bank transfer,,INV0001399,12/16/2026,Dace Taeltdolt,11/30/2026,11/01/2026,Subscription,Brirline SA,CAD,Open,,K000385
+invoice,933.93,,07/01/2026,bank transfer,,INV0001333,07/31/2026,Dace Taeltdolt,07/31/2026,07/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,424.80,,01/01/2026,bank transfer,,INV0001085,02/15/2026,Quin Nidria,01/31/2026,01/01/2026,Subscription,Syngrove,USD,Paid,,K000280
+invoice,674.81,,11/01/2025,bank transfer,,INV0001241,12/01/2025,Rook Gyrae,11/30/2025,11/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,3912.72,,03/01/2025,bank transfer,,INV0001153,03/31/2025,Dace Taeltdolt,02/28/2026,03/01/2025,Subscription,Dourkteiv,USD,Paid,,K000292
+invoice,2704.65,,02/01/2026,bank transfer,,INV0001357,03/03/2026,Hollis Steisdiam,01/31/2027,02/01/2026,Subscription,Sturidge,USD,Paid,,K000369
+invoice,8700.00,,04/01/2026,bank transfer,,BI00339,05/01/2026,Vale Vexprund,03/31/2027,04/01/2026,Subscription,Tugath,CAD,Paid,,KX9109
+invoice,933.93,,04/01/2026,bank transfer,,INV0001330,05/01/2026,Vale Vexprund,04/30/2026,04/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,931.89,,05/01/2026,bank transfer,,INV0001263,05/31/2026,Dace Taeltdolt,05/31/2026,05/01/2026,Subscription,Thurline,CAD,Paid,,K000321
+invoice,2829.00,,04/01/2026,bank transfer,,INV0001421,05/16/2026,Dace Taeltdolt,03/31/2027,04/01/2026,Subscription,Koultstack,USD,Paid,,K000397
+invoice,266.57,,02/01/2026,bank transfer,,BI00358,04/04/2026,Yuki Praebon,02/28/2026,03/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,330.00,,11/01/2026,bank transfer,,BI00386,12/01/2026,Yves Kiageiss,11/30/2026,11/01/2026,Commitment,Tryrkgrove,CAD,Open,,UO007
+invoice,307.50,,11/01/2026,bank transfer,,INV0001386,12/01/2026,Rook Gyrae,11/30/2026,11/01/2026,Subscription,Fiawy GmbH,USD,Open,,K000380
+invoice,703.79,,01/01/2026,bank transfer,,INV0001170,01/31/2026,Vale Vexprund,01/31/2026,01/01/2026,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,5340.00,,07/01/2026,bank transfer,,INV0001459,07/31/2026,Vale Vexprund,06/30/2027,07/01/2026,Subscription,Helmere,USD,Paid,,K000417
+invoice,7136.89,,04/01/2024,bank transfer,,INV0000866,05/16/2024,Yuki Praebon,03/31/2025,04/01/2024,Subscription,Feirkgate Oy,CAD,Paid,,K000225
+invoice,420.00,,04/01/2026,bank transfer,,INV0001360,05/16/2026,Vale Vexprund,04/30/2026,04/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,266.47,,07/01/2026,bank transfer,,BI00363,09/04/2026,Hollis Steisdiam,07/31/2026,08/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,534.27,,07/01/2026,bank transfer,,INV0001395,08/15/2026,Rook Gyrae,07/31/2026,07/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,10965.16,,11/01/2026,bank transfer,,INV0001470,12/01/2026,Vale Vexprund,10/31/2027,11/01/2026,Subscription,Zevgrove SA,USD,Open,,K000427
+invoice,266.47,,05/01/2026,bank transfer,,BI00361,07/05/2026,Edda Zuce,05/31/2026,06/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,146.67,,02/01/2026,card,,BI00345,02/02/2026,Hollis Steisdiam,02/28/2026,02/02/2026,Subscription,Govhub,USD,Paid,,
+invoice,703.79,,03/01/2025,bank transfer,,INV0001160,03/31/2025,Rook Gyrae,03/31/2025,03/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,4497.09,,07/01/2025,bank transfer,,INV0001492,08/11/2025,Yves Kiageiss,06/30/2026,07/12/2025,Subscription,Housgro GmbH,USD,Paid,,K000341
+invoice,420.00,,05/01/2026,bank transfer,,INV0001361,06/15/2026,Yuki Praebon,05/31/2026,05/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,502.70,,03/01/2026,bank transfer,,INV0001347,04/15/2026,Hale Wouce,03/31/2026,03/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,674.81,,08/01/2025,bank transfer,,INV0001238,08/31/2025,Hale Wouce,08/31/2025,08/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,307.50,,02/01/2026,bank transfer,,INV0001377,03/03/2026,Rook Gyrae,02/28/2026,02/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,931.89,,03/01/2026,bank transfer,,INV0001261,03/31/2026,Yuki Praebon,03/31/2026,03/01/2026,Subscription,Thurline,CAD,Paid,,K000321
+invoice,11740.00,,10/01/2026,card,,INV0001476,11/15/2026,Quin Nidria,09/30/2027,10/01/2026,Subscription,Starmark BV,USD,Failed,,K000433
+invoice,420.00,,06/01/2026,bank transfer,,INV0001362,07/16/2026,Yves Kiageiss,06/30/2026,06/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,558.22,,10/01/2025,bank transfer,,INV0001120,10/31/2025,Vale Vexprund,10/31/2025,10/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,933.93,,05/01/2026,bank transfer,,INV0001331,05/31/2026,Yuki Praebon,05/31/2026,05/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,517.83,,09/01/2025,bank transfer,,INV0001207,10/16/2025,Hale Wouce,09/30/2025,09/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,1400.00,,09/03/2026,bank transfer,,BI00322,10/03/2026,Yuki Praebon,09/02/2027,09/03/2026,Subscription,Lapoint Pty Ltd,USD,Open,,KX0001
+invoice,5910.00,,02/01/2025,bank transfer,,INV0001088,03/18/2025,Hollis Steisdiam,01/31/2026,02/01/2025,Subscription,Camere BV,USD,Paid,,K000283
+invoice,4671.79,,02/01/2026,bank transfer,,INV0001389,03/03/2026,Yves Kiageiss,01/31/2027,02/01/2026,Subscription,Treixworks,CAD,Paid,,K000383
+invoice,448.64,,06/01/2026,bank transfer,,INV0001449,07/01/2026,Rook Gyrae,06/30/2026,06/01/2026,Subscription,Stufir,CAD,Paid,,K000412
+invoice,5064.77,,11/01/2025,bank transfer,,INV0001320,12/01/2025,Vale Vexprund,10/31/2026,11/01/2025,Subscription,Shaendgrusk Oy,USD,Paid,,K000355
+invoice,5370.00,,03/01/2025,bank transfer,,INV0001154,03/31/2025,Edda Zuce,02/28/2026,03/01/2025,Subscription,Ryloft plc,USD,Paid,,K000293
+invoice,5226.73,,02/01/2026,bank transfer,,INV0001368,03/18/2026,Rook Gyrae,01/31/2027,02/01/2026,Subscription,Wuspoint,CAD,Paid,,K000371
+invoice,6003.20,,11/01/2026,bank transfer,,INV0001486,12/01/2026,Rook Gyrae,10/31/2027,11/01/2026,Subscription,Trialoft Pty Ltd,USD,Open,,K000443
+invoice,13100.56,,04/01/2026,bank transfer,,INV0001424,05/16/2026,Edda Zuce,03/31/2027,04/01/2026,Subscription,Thustack BV,CAD,Paid,,K000399
+invoice,558.22,,11/01/2025,bank transfer,,INV0001121,12/01/2025,Yuki Praebon,11/30/2025,11/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,569.13,,12/01/2025,bank transfer,,INV0001149,12/31/2025,Rook Gyrae,12/31/2025,12/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,617.52,,09/01/2025,bank transfer,,INV0001220,10/01/2025,Quin Nidria,09/30/2025,09/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,13777.50,,04/01/2026,bank transfer,,INV0001417,05/01/2026,Rook Gyrae,03/31/2027,04/01/2026,Subscription,Drarkpoint,USD,Paid,,K000393
+invoice,4516.86,,02/01/2025,bank transfer,,INV0001159,03/03/2025,Quin Nidria,01/31/2026,02/01/2025,Subscription,Ciavale plc,USD,Paid,,K000297
+invoice,220.64,,09/01/2025,bank transfer,,INV0001132,10/01/2025,Yves Kiageiss,09/30/2025,09/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,266.34,,03/01/2026,bank transfer,,BI00359,05/05/2026,Yves Kiageiss,03/31/2026,04/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,4497.09,,07/01/2025,bank transfer,,INV0001288,07/31/2025,Vale Vexprund,06/30/2026,07/01/2025,Subscription,Housgro GmbH,USD,Open,,K000341
+invoice,558.22,,08/01/2025,bank transfer,,INV0001118,08/31/2025,Quin Nidria,08/31/2025,08/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,1200.00,,01/01/2026,bank transfer,,BI00409,01/31/2026,Quin Nidria,12/31/2026,01/01/2026,Commitment,Terkridge,USD,Paid,,UO014
+invoice,674.81,,06/01/2025,bank transfer,,INV0001236,07/01/2025,Dace Taeltdolt,06/30/2025,06/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,5700.00,,07/05/2026,bank transfer,,BI00337,08/31/2026,Quin Nidria,07/04/2027,08/01/2026,Subscription,Paendpoint plc,USD,Paid,,KX9106
+invoice,1953.00,,07/01/2026,bank transfer,,INV0001458,08/15/2026,Rook Gyrae,06/30/2027,07/01/2026,Subscription,Stoubase SA,USD,Open,,K000416
+credit note,-299.98,,10/01/2026,,BI00407,BI00408,12/17/2026,,10/31/2026,11/17/2026,Usage,Thinfield,CAD,Applied,,UO013
+invoice,933.93,,02/01/2026,bank transfer,,INV0001328,03/03/2026,Quin Nidria,02/28/2026,02/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,2727.45,,03/01/2025,bank transfer,,INV0001073,03/31/2025,Edda Zuce,02/28/2026,03/01/2025,Subscription,Beinstack plc,USD,Paid,,K000279
+invoice,703.79,,12/01/2025,bank transfer,,INV0001169,12/31/2025,Rook Gyrae,12/31/2025,12/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,617.52,,04/01/2025,bank transfer,,INV0001215,05/01/2025,Yves Kiageiss,04/30/2025,04/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,931.89,,11/01/2025,bank transfer,,INV0001257,12/01/2025,Hollis Steisdiam,11/30/2025,11/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,420.00,,09/01/2026,bank transfer,,INV0001365,10/16/2026,Hale Wouce,09/30/2026,09/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,7151.03,,04/01/2025,bank transfer,,INV0001247,05/01/2025,Hale Wouce,03/31/2026,04/01/2025,Subscription,Joulworks,CAD,Paid,,K000316
+invoice,315.00,,07/01/2026,bank transfer,,INV0001428,07/31/2026,Rook Gyrae,07/31/2026,07/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,502.70,,02/01/2026,bank transfer,,INV0001346,03/18/2026,Edda Zuce,02/28/2026,02/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,307.50,,06/01/2026,bank transfer,,INV0001381,07/01/2026,Dace Taeltdolt,06/30/2026,06/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,5310.00,,05/01/2026,bank transfer,,INV0001439,06/15/2026,Rook Gyrae,04/30/2027,05/01/2026,Subscription,Braendprou Pty Ltd,USD,Paid,,K000406
+invoice,737.50,,05/01/2025,bank transfer,,INV0001178,05/31/2025,Hollis Steisdiam,05/31/2025,05/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,15172.80,,10/01/2026,bank transfer,,BI00330,11/07/2026,Vale Vexprund,09/30/2027,10/08/2026,Subscription,Caederk,USD,Paid,,K000425
+invoice,2721.75,,11/01/2025,bank transfer,,INV0001341,12/01/2025,Vale Vexprund,10/31/2026,11/01/2025,Subscription,Meford,USD,Paid,,K000364
+invoice,569.13,,10/01/2025,bank transfer,,INV0001147,10/31/2025,Hollis Steisdiam,10/31/2025,10/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,105.01,,02/01/2026,bank transfer,,BI00368,04/04/2026,Yves Kiageiss,02/28/2026,03/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,7116.33,,09/01/2025,bank transfer,,INV0001303,10/16/2025,Hale Wouce,08/31/2026,09/01/2025,Subscription,Gerford,CAD,Paid,,K000345
+invoice,105.10,,10/01/2026,bank transfer,,BI00375,12/05/2026,Vale Vexprund,10/31/2026,11/05/2026,Usage,Queirquun Ltd,USD,Open,,UO006
+invoice,11260.00,,06/01/2025,bank transfer,,INV0001273,07/01/2025,Rook Gyrae,05/31/2026,06/01/2025,Subscription,Heithstack,USD,Paid,,K000329
+invoice,315.00,,09/01/2026,bank transfer,,INV0001430,10/01/2026,Yuki Praebon,09/30/2026,09/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,232.28,,11/01/2026,bank transfer,,INV0001448,12/01/2026,Quin Nidria,11/30/2026,11/01/2026,Subscription,Prirkcraft Oy,USD,Open,,K000411
+invoice,5545.40,,11/01/2026,bank transfer,,INV0001482,12/01/2026,Edda Zuce,10/31/2027,11/01/2026,Subscription,Druscraft,USD,Open,,K000439
+invoice,307.50,,07/01/2026,bank transfer,,INV0001382,07/31/2026,Edda Zuce,07/31/2026,07/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,517.83,,08/01/2025,bank transfer,,INV0001206,09/15/2025,Edda Zuce,08/31/2025,08/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,4507.74,,02/01/2026,bank transfer,,INV0001372,03/03/2026,Dace Taeltdolt,01/31/2027,02/01/2026,Subscription,Ciavale plc,USD,Paid,,K000375
+invoice,207.54,,,bank transfer,,BI00412,12/05/2026,Yuki Praebon,,11/05/2026,Usage,Numcraft Inc,CAD,Open,,UO015
+invoice,307.50,,04/01/2026,bank transfer,,INV0001379,05/01/2026,Yuki Praebon,04/30/2026,04/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,4745.00,,02/01/2026,bank transfer,,INV0001370,03/18/2026,Yuki Praebon,01/31/2027,02/01/2026,Subscription,Gynprei,USD,Paid,,K000373
+invoice,266.44,,09/01/2026,bank transfer,,BI00365,11/04/2026,Rook Gyrae,09/30/2026,10/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,6536.86,,06/01/2026,bank transfer,,INV0001464,07/01/2026,Dace Taeltdolt,05/31/2027,06/01/2026,Subscription,Niarkstern BV,USD,Paid,,K000421
+invoice,703.79,,07/01/2025,bank transfer,,INV0001164,07/31/2025,Dace Taeltdolt,07/31/2025,07/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,4978.02,,02/01/2025,bank transfer,,INV0001086,03/18/2025,Rook Gyrae,01/31/2026,02/01/2025,Subscription,Wuspoint,CAD,Paid,,K000281
+invoice,703.79,,04/01/2025,bank transfer,,INV0001161,05/01/2025,Vale Vexprund,04/30/2025,04/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,6670.00,,11/01/2025,bank transfer,,INV0001339,12/01/2025,Quin Nidria,10/31/2026,11/01/2025,Subscription,Kigrove plc,USD,Paid,,K000362
+invoice,534.27,,05/01/2026,bank transfer,,INV0001393,06/15/2026,Hollis Steisdiam,05/31/2026,05/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,5400.00,,09/13/2026,bank transfer,,BI00326,12/12/2026,Hale Wouce,09/12/2027,09/13/2026,Subscription,Ryssbiath,USD,Open,,KX9090
+invoice,737.50,,08/01/2025,bank transfer,,INV0001181,08/31/2025,Vale Vexprund,08/31/2025,08/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,933.93,,11/01/2025,bank transfer,,INV0001325,12/01/2025,Edda Zuce,11/30/2025,11/01/2025,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,5310.00,,11/01/2026,bank transfer,,INV0001485,12/16/2026,Quin Nidria,10/31/2027,11/01/2026,Subscription,Shaendgrusk Oy,USD,Open,,K000442
+invoice,569.13,,05/01/2025,bank transfer,,INV0001142,05/31/2025,Yuki Praebon,05/31/2025,05/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,2100.00,,01/01/2026,bank transfer,,BI00356,01/31/2026,Rook Gyrae,12/31/2026,01/01/2026,Commitment,Bivmark plc,USD,Paid,,UO004
+invoice,737.50,,04/01/2025,bank transfer,,INV0001177,05/01/2025,Hale Wouce,04/30/2025,04/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,6545.88,,06/01/2025,bank transfer,,INV0001271,07/01/2025,Quin Nidria,05/31/2026,06/01/2025,Subscription,Niarkstern BV,USD,Paid,,K000327
+invoice,315.00,,06/01/2026,bank transfer,,INV0001427,07/01/2026,Quin Nidria,06/30/2026,06/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,17962.50,,11/01/2026,bank transfer,,INV0001483,12/01/2026,Hale Wouce,10/31/2027,11/01/2026,Subscription,Weifou,USD,Open,,K000440
+invoice,266.34,,10/01/2026,bank transfer,,BI00366,12/05/2026,Vale Vexprund,10/31/2026,11/05/2026,Usage,Jouskstack LLC,CAD,Open,,UO005
+invoice,13390.00,,11/01/2025,bank transfer,,INV0001336,12/01/2025,Hollis Steisdiam,10/31/2026,11/01/2025,Subscription,Dumark Pty Ltd,USD,Paid,,K000360
+invoice,5550.58,,11/01/2025,bank transfer,,INV0001322,12/01/2025,Yves Kiageiss,10/31/2026,11/01/2025,Subscription,Druscraft,USD,Paid,,K000357
+invoice,11601.96,,02/01/2026,bank transfer,,INV0001345,03/18/2026,Dace Taeltdolt,01/31/2027,02/01/2026,Subscription,Prorkla LLC,USD,Paid,,K000366
+credit note,-4497.09,,,,INV0001288,INV0001491,08/10/2025,,,07/11/2025,Subscription,Housgro GmbH,USD,Applied,,K000341
+invoice,737.50,,10/01/2025,bank transfer,,INV0001183,10/31/2025,Yves Kiageiss,10/31/2025,10/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,3510.00,,10/01/2025,bank transfer,,INV0001304,10/31/2025,Hollis Steisdiam,09/30/2026,10/01/2025,Subscription,Trymere Inc,USD,Paid,,K000346
+invoice,558.22,,02/01/2025,bank transfer,,INV0001112,03/03/2025,Yuki Praebon,02/28/2025,02/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,232.28,,08/01/2026,bank transfer,,INV0001445,08/31/2026,Edda Zuce,08/31/2026,08/01/2026,Subscription,Prirkcraft Oy,USD,Paid,,K000411
+invoice,270.00,,10/01/2026,bank transfer,,BI00396,10/31/2026,Dace Taeltdolt,10/31/2026,10/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,424.80,,10/01/2025,bank transfer,,INV0001082,11/15/2025,Edda Zuce,10/31/2025,10/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,1500.00,,01/01/2026,bank transfer,,BI00350,01/31/2026,Yves Kiageiss,12/31/2026,01/01/2026,Commitment,Prabriath,USD,Paid,,UO002
+invoice,307.50,,03/01/2026,bank transfer,,INV0001378,03/31/2026,Vale Vexprund,03/31/2026,03/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,228.09,,09/01/2026,bank transfer,,BI00349,11/04/2026,Yuki Praebon,09/30/2026,10/05/2026,Usage,Seltwell,CAD,Paid,,UO001
+invoice,6610.00,,02/01/2026,bank transfer,,INV0001390,03/03/2026,Dace Taeltdolt,01/31/2027,02/01/2026,Subscription,Stoubase SA,USD,Paid,,K000384
+invoice,220.64,,10/01/2025,bank transfer,,INV0001133,10/31/2025,Dace Taeltdolt,10/31/2025,10/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,3810.00,,02/01/2026,bank transfer,,INV0001400,03/03/2026,Edda Zuce,01/31/2027,02/01/2026,Subscription,Siskpyn,USD,Paid,,K000386
+invoice,737.50,,07/01/2025,bank transfer,,INV0001180,07/31/2025,Rook Gyrae,07/31/2025,07/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,1400.00,,,,,BX70001,10/22/2026,Dace Taeltdolt,,09/30/2026,One-time,Traeltvale GmbH,USD,Open,,
+invoice,330.00,,02/01/2026,bank transfer,,BI00377,03/03/2026,Yves Kiageiss,02/28/2026,02/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,1149.39,,11/01/2026,bank transfer,,INV0001472,12/01/2026,Yves Kiageiss,11/30/2026,11/01/2026,Subscription,Dumark Pty Ltd,USD,Open,,K000429
+invoice,617.52,,11/01/2025,bank transfer,,INV0001222,12/01/2025,Vale Vexprund,11/30/2025,11/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,7491.34,,04/01/2026,bank transfer,,INV0001418,05/01/2026,Vale Vexprund,03/31/2027,04/01/2026,Subscription,Joulworks,CAD,Paid,,K000394
+invoice,517.83,,11/01/2025,bank transfer,,INV0001209,12/16/2025,Quin Nidria,11/30/2025,11/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,270.00,,05/01/2026,bank transfer,,BI00391,05/31/2026,Quin Nidria,05/31/2026,05/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,674.81,,01/01/2026,bank transfer,,INV0001243,01/31/2026,Yuki Praebon,01/31/2026,01/01/2026,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,11770.00,,10/01/2026,bank transfer,,INV0001466,10/31/2026,Hale Wouce,09/30/2027,10/01/2026,Subscription,Drehub BV,USD,Paid,,K000423
+invoice,569.13,,01/01/2026,bank transfer,,INV0001150,01/31/2026,Vale Vexprund,01/31/2026,01/01/2026,Subscription,Gynprei,USD,Paid,,K000289
+invoice,3666.76,,04/01/2025,bank transfer,,INV0001231,05/01/2025,Quin Nidria,03/31/2026,04/01/2025,Subscription,Biardri LLC,USD,Paid,,K000311
+invoice,232.28,,09/01/2026,bank transfer,,INV0001446,10/01/2026,Hale Wouce,09/30/2026,09/01/2026,Subscription,Prirkcraft Oy,USD,Paid,,K000411
+invoice,675.00,,10/01/2026,bank transfer,,BI00334,12/01/2026,Edda Zuce,10/31/2026,11/01/2026,Subscription,Kaevport,USD,Open,,KX9104
+invoice,20145.74,,05/01/2025,bank transfer,,INV0001251,05/31/2025,Vale Vexprund,04/30/2026,05/01/2025,Subscription,Heisline Pty Ltd,USD,Paid,,K000320
+invoice,266.31,,01/01/2026,bank transfer,,BI00357,03/07/2026,Vale Vexprund,01/31/2026,02/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,424.80,,03/01/2025,bank transfer,,INV0001075,04/15/2025,Hollis Steisdiam,03/31/2025,03/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,933.93,,08/01/2026,bank transfer,,INV0001334,08/31/2026,Edda Zuce,08/31/2026,08/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,703.79,,10/01/2025,bank transfer,,INV0001167,10/31/2025,Hollis Steisdiam,10/31/2025,10/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,502.70,,04/01/2026,bank transfer,,INV0001348,05/16/2026,Hollis Steisdiam,04/30/2026,04/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,307.50,,05/01/2026,bank transfer,,INV0001380,05/31/2026,Yves Kiageiss,05/31/2026,05/01/2026,Subscription,Fiawy GmbH,USD,Paid,,K000380
+invoice,534.27,,10/01/2026,bank transfer,,INV0001398,11/15/2026,Yves Kiageiss,10/31/2026,10/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,534.27,,04/01/2026,bank transfer,,INV0001392,05/16/2026,Hale Wouce,04/30/2026,04/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,558.22,,03/01/2025,bank transfer,,INV0001113,03/31/2025,Yves Kiageiss,03/31/2025,03/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,617.52,,06/01/2025,bank transfer,,INV0001217,07/01/2025,Edda Zuce,06/30/2025,06/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,933.93,,06/01/2026,bank transfer,,INV0001332,07/01/2026,Yves Kiageiss,06/30/2026,06/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,11115.84,,07/01/2025,bank transfer,,INV0001284,07/31/2025,Quin Nidria,06/30/2026,07/01/2025,Subscription,Waefan,CAD,Paid,,K000338
+invoice,11760.00,,03/01/2026,bank transfer,,BI00327,03/31/2026,Hollis Steisdiam,02/28/2027,03/01/2026,Subscription,Trendshou GmbH,USD,Void,,K000391
+invoice,703.79,,11/01/2025,bank transfer,,INV0001168,12/01/2025,Quin Nidria,11/30/2025,11/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,502.70,,08/01/2026,bank transfer,,INV0001352,09/15/2026,Yuki Praebon,08/31/2026,08/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,270.00,,02/01/2026,bank transfer,,BI00388,03/03/2026,Edda Zuce,02/28/2026,02/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,3600.00,,01/01/2026,bank transfer,,BI00405,01/31/2026,Dace Taeltdolt,12/31/2026,01/01/2026,Commitment,Thinfield,CAD,Paid,,UO013
+invoice,315.00,,04/01/2026,bank transfer,,INV0001425,05/01/2026,Hale Wouce,04/30/2026,04/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,617.52,,05/01/2025,bank transfer,,INV0001216,05/31/2025,Dace Taeltdolt,05/31/2025,05/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,105.01,,06/01/2026,bank transfer,,BI00372,08/04/2026,Hollis Steisdiam,06/30/2026,07/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,703.79,,06/01/2025,bank transfer,,INV0001163,07/01/2025,Yves Kiageiss,06/30/2025,06/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,330.00,,07/01/2026,bank transfer,,BI00382,07/31/2026,Quin Nidria,07/31/2026,07/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,420.00,,07/01/2026,bank transfer,,INV0001363,08/15/2026,Dace Taeltdolt,07/31/2026,07/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,933.93,,03/01/2026,bank transfer,,INV0001329,03/31/2026,Rook Gyrae,03/31/2026,03/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,6850.00,,09/01/2025,bank transfer,,INV0001314,10/01/2025,Quin Nidria,08/31/2026,09/01/2025,Subscription,Syrkcraft,USD,Paid,,K000351
+invoice,1800.00,,06/01/2026,bank transfer,,BI00401,07/01/2026,Rook Gyrae,05/31/2027,06/01/2026,Commitment,Faevnouth BV,USD,Paid,,UO010
+invoice,7645.99,,04/01/2026,bank transfer,,INV0001416,05/16/2026,Quin Nidria,03/31/2027,04/01/2026,Subscription,Wenla SA,USD,Paid,,K000392
+invoice,105.10,,03/01/2026,bank transfer,,BI00369,05/05/2026,Dace Taeltdolt,03/31/2026,04/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,151.67,,10/01/2026,card,,BI00343,10/02/2026,Edda Zuce,10/31/2026,10/02/2026,Subscription,Drumline,CAD,Paid,,
+invoice,266.28,,08/01/2026,bank transfer,,BI00364,10/05/2026,Quin Nidria,08/31/2026,09/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,617.52,,03/01/2026,bank transfer,,INV0001226,03/31/2026,Edda Zuce,03/31/2026,03/01/2026,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,126.77,,09/01/2026,bank transfer,,BI00351,11/04/2026,Dace Taeltdolt,09/30/2026,10/05/2026,Usage,Prabriath,USD,Paid,,UO002
+invoice,517.83,,05/01/2025,bank transfer,,INV0001203,06/15/2025,Yuki Praebon,05/31/2025,05/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,3700.00,,06/01/2026,bank transfer,,BI00403,07/01/2026,Yuki Praebon,05/31/2027,06/01/2026,Commitment,Keci,CAD,Paid,,UO011
+invoice,5104.20,,02/01/2026,bank transfer,,INV0001371,03/03/2026,Yves Kiageiss,01/31/2027,02/01/2026,Subscription,Teithridge,USD,Paid,,K000374
+invoice,737.50,,09/01/2025,bank transfer,,INV0001182,10/01/2025,Yuki Praebon,09/30/2025,09/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,517.83,,03/01/2025,bank transfer,,INV0001201,04/15/2025,Rook Gyrae,03/31/2025,03/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,3200.00,,04/01/2026,bank transfer,,BI00338,05/01/2026,Rook Gyrae,03/31/2027,04/01/2026,Subscription,Pulbase,USD,Paid,,KX9108
+invoice,14100.93,,11/01/2026,bank transfer,,INV0001484,12/01/2026,Hollis Steisdiam,10/31/2027,11/01/2026,Subscription,Brouvwol,CAD,Open,,K000441
+invoice,534.27,,08/01/2026,bank transfer,,INV0001396,09/15/2026,Vale Vexprund,08/31/2026,08/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,8635.12,,09/01/2026,bank transfer,,INV0001469,10/01/2026,Rook Gyrae,08/31/2027,09/01/2026,Subscription,Thyrqueiv,USD,Open,,K000426
+invoice,558.22,,04/01/2025,bank transfer,,INV0001114,05/01/2025,Dace Taeltdolt,04/30/2025,04/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,517.83,,01/01/2026,bank transfer,,INV0001211,02/15/2026,Vale Vexprund,01/31/2026,01/01/2026,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,255.03,,10/01/2026,bank transfer,,BI00352,12/05/2026,Edda Zuce,10/31/2026,11/05/2026,Usage,Prabriath,USD,Open,,UO002
+invoice,674.81,,05/01/2025,bank transfer,,INV0001235,05/31/2025,Yves Kiageiss,05/31/2025,05/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,330.00,,05/01/2026,bank transfer,,BI00380,05/31/2026,Hale Wouce,05/31/2026,05/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,420.00,,11/01/2026,bank transfer,,INV0001367,12/16/2026,Quin Nidria,11/30/2026,11/01/2026,Subscription,Dryrkfield Inc,USD,Open,,K000370
+invoice,2951.52,,04/01/2025,bank transfer,,INV0001176,05/01/2025,Edda Zuce,03/31/2026,04/01/2025,Subscription,Pequu Oy,USD,Paid,,K000302
+invoice,674.81,,12/01/2025,bank transfer,,INV0001242,12/31/2025,Vale Vexprund,12/31/2025,12/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,9758.72,,02/01/2025,bank transfer,,INV0001070,03/03/2025,Dace Taeltdolt,01/31/2026,02/01/2025,Subscription,Joworks,USD,Paid,,K000277
+invoice,17044.27,,10/01/2026,bank transfer,,INV0001481,11/15/2026,Dace Taeltdolt,09/30/2027,10/01/2026,Subscription,Hyndwell SA,CAD,Open,,K000438
+invoice,16480.46,,03/01/2025,bank transfer,,INV0001158,03/31/2025,Hollis Steisdiam,02/28/2026,03/01/2025,Subscription,Laesdoum,USD,Paid,,K000296
+invoice,9470.52,,10/01/2026,bank transfer,,INV0001313,10/31/2026,Yves Kiageiss,09/30/2027,10/01/2026,Subscription,Motryrk plc,USD,Paid,,K000350
+invoice,220.64,,03/01/2025,bank transfer,,INV0001126,03/31/2025,Hale Wouce,03/31/2025,03/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,6663.32,,11/01/2026,bank transfer,,INV0001480,12/01/2026,Yves Kiageiss,10/31/2027,11/01/2026,Subscription,Kigrove plc,USD,Open,,K000437
+invoice,270.00,,08/01/2026,bank transfer,,BI00394,08/31/2026,Yuki Praebon,08/31/2026,08/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,2545.05,,07/01/2025,bank transfer,,INV0001276,07/31/2025,Yuki Praebon,06/30/2026,07/01/2025,Subscription,Kiathi,USD,Paid,,K000331
+invoice,10470.00,,07/01/2025,bank transfer,,INV0001283,07/31/2025,Hollis Steisdiam,06/30/2026,07/01/2025,Subscription,Gosspoint GmbH,USD,Paid,,K000337
+invoice,3507.21,,02/01/2026,bank transfer,,INV0001072,03/03/2026,Hale Wouce,01/31/2027,02/01/2026,Subscription,Mussgia Inc,USD,Paid,,K000278
+invoice,1149.39,,11/01/2026,bank transfer,,INV0001489,12/04/2026,Dace Taeltdolt,11/30/2026,11/04/2026,Subscription,Dumark Pty Ltd,USD,Open,,K000429
+invoice,5435.82,,02/01/2026,bank transfer,,INV0001388,03/03/2026,Yuki Praebon,01/31/2027,02/01/2026,Subscription,Ryljy,USD,Paid,,K000382
+invoice,674.81,,07/01/2025,bank transfer,,INV0001237,07/31/2025,Edda Zuce,07/31/2025,07/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,13805.44,,03/01/2026,bank transfer,,INV0001387,03/31/2026,Vale Vexprund,02/28/2027,03/01/2026,Subscription,Laesdoum,USD,Paid,,K000381
+invoice,424.80,,12/01/2025,bank transfer,,INV0001084,01/15/2026,Hollis Steisdiam,12/31/2025,12/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,151.67,,08/01/2026,card,,BI00341,08/02/2026,Yves Kiageiss,08/31/2026,08/02/2026,Subscription,Drumline,CAD,Paid,,
+invoice,931.89,,06/01/2025,bank transfer,,INV0001252,07/01/2025,Yuki Praebon,06/30/2025,06/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,303.79,,05/01/2026,bank transfer,,BI00402,07/05/2026,Vale Vexprund,05/31/2026,06/05/2026,Usage,Faevnouth BV,USD,Paid,,UO010
+invoice,737.50,,03/01/2026,bank transfer,,INV0001188,03/31/2026,Quin Nidria,03/31/2026,03/01/2026,Subscription,Jiquu,USD,Paid,,K000303
+invoice,703.79,,02/01/2026,bank transfer,,INV0001171,03/03/2026,Yuki Praebon,02/28/2026,02/01/2026,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,2850.00,,11/01/2026,bank transfer,,INV0001478,12/16/2026,Vale Vexprund,10/31/2027,11/01/2026,Subscription,Shaworks Inc,USD,Open,,K000435
+invoice,674.81,,09/01/2025,bank transfer,,INV0001239,10/01/2025,Hollis Steisdiam,09/30/2025,09/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,4100.00,,,,,BX70001,10/22/2026,Dace Taeltdolt,,09/30/2026,One-time,Traeltvale GmbH,USD,Open,,
+invoice,270.00,,09/01/2026,bank transfer,,BI00395,10/01/2026,Yves Kiageiss,09/30/2026,09/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,617.52,,02/01/2026,bank transfer,,INV0001225,03/03/2026,Dace Taeltdolt,02/28/2026,02/01/2026,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,8800.00,,06/01/2026,bank transfer,,BI00344,07/01/2026,Hale Wouce,05/31/2027,06/01/2026,Subscription,Govhub,USD,Paid,,KX9111
+invoice,1350.00,,06/01/2026,bank transfer,,BI00331,10/01/2026,Yuki Praebon,08/31/2026,09/01/2026,Subscription,Staevloft,USD,Paid,,KX9102
+invoice,3591.00,,02/01/2025,bank transfer,,INV0001152,03/18/2025,Yves Kiageiss,01/31/2026,02/01/2025,Subscription,Fiawy GmbH,USD,Paid,,K000291
+invoice,2693.25,,04/01/2025,bank transfer,,INV0001234,05/01/2025,Yuki Praebon,03/31/2026,04/01/2025,Subscription,Koultstack,USD,Paid,,K000314
+invoice,3507.21,,02/01/2025,bank transfer,,INV0001071,03/03/2025,Edda Zuce,01/31/2026,02/01/2025,Subscription,Mussgia Inc,USD,Paid,,K000278
+invoice,270.00,,11/01/2026,bank transfer,,BI00397,12/01/2026,Edda Zuce,11/30/2026,11/01/2026,Commitment,Jithvale AG,USD,Open,,UO008
+invoice,448.64,,09/01/2026,bank transfer,,INV0001452,10/01/2026,Yves Kiageiss,09/30/2026,09/01/2026,Subscription,Stufir,CAD,Paid,,K000412
+invoice,330.00,,01/01/2026,bank transfer,,BI00376,01/31/2026,Yuki Praebon,01/31/2026,01/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,569.13,,07/01/2025,bank transfer,,INV0001144,07/31/2025,Dace Taeltdolt,07/31/2025,07/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,330.00,,03/01/2026,bank transfer,,BI00378,03/31/2026,Dace Taeltdolt,03/31/2026,03/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,569.13,,08/01/2025,bank transfer,,INV0001145,08/31/2025,Edda Zuce,08/31/2025,08/01/2025,Subscription,Gynprei,USD,Paid,,K000289
+invoice,232.28,,10/01/2026,bank transfer,,INV0001447,10/31/2026,Hollis Steisdiam,10/31/2026,10/01/2026,Subscription,Prirkcraft Oy,USD,Open,,K000411
+invoice,517.83,,07/01/2025,bank transfer,,INV0001205,08/15/2025,Dace Taeltdolt,07/31/2025,07/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,933.93,,12/01/2025,bank transfer,,INV0001326,12/31/2025,Hale Wouce,12/31/2025,12/01/2025,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,420.00,,08/01/2026,bank transfer,,INV0001364,09/15/2026,Edda Zuce,08/31/2026,08/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,931.89,,07/01/2025,bank transfer,,INV0001253,07/31/2025,Yves Kiageiss,07/31/2025,07/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,420.00,,02/01/2026,bank transfer,,INV0001358,03/18/2026,Quin Nidria,02/28/2026,02/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,4213.44,,06/01/2026,bank transfer,,BI00328,07/18/2026,Quin Nidria,05/31/2027,06/03/2026,Subscription,Pavloft AG,USD,Paid,,K000404
+invoice,517.83,,10/01/2025,bank transfer,,INV0001208,11/15/2025,Hollis Steisdiam,10/31/2025,10/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,857.09,,10/01/2026,bank transfer,,BI00407,12/05/2026,Hale Wouce,10/31/2026,11/05/2026,Usage,Thinfield,CAD,Open,,UO013
+invoice,931.89,,09/01/2025,bank transfer,,INV0001255,10/01/2025,Edda Zuce,09/30/2025,09/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,12968.70,,11/01/2026,bank transfer,,INV0001473,12/01/2026,Edda Zuce,10/31/2027,11/01/2026,Subscription,Viarnstack,USD,Open,,K000430
+invoice,330.00,,10/01/2026,bank transfer,,BI00385,10/31/2026,Yuki Praebon,10/31/2026,10/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,502.70,,09/01/2026,bank transfer,,INV0001353,10/16/2026,Yves Kiageiss,09/30/2026,09/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,424.80,,06/01/2025,bank transfer,,INV0001078,07/16/2025,Vale Vexprund,06/30/2025,06/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,534.27,,06/01/2026,bank transfer,,INV0001394,07/16/2026,Quin Nidria,06/30/2026,06/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,4213.44,,06/01/2026,bank transfer,,INV0001437,07/16/2026,Hollis Steisdiam,05/31/2027,06/01/2026,Subscription,Pavloft AG,USD,Paid,,K000404
+invoice,2093.79,,02/01/2026,bank transfer,,INV0001375,03/03/2026,Hollis Steisdiam,01/31/2027,02/01/2026,Subscription,Starmark BV,USD,Paid,,K000378
+invoice,9100.00,,06/01/2026,bank transfer,,BI00340,07/01/2026,Yuki Praebon,05/31/2027,06/01/2026,Subscription,Drumline,CAD,Paid,,KX9110
+invoice,220.64,,06/01/2025,bank transfer,,INV0001129,07/01/2025,Rook Gyrae,06/30/2025,06/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,617.52,,01/01/2026,bank transfer,,INV0001224,01/31/2026,Yves Kiageiss,01/31/2026,01/01/2026,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,674.81,,02/01/2026,bank transfer,,INV0001244,03/03/2026,Yves Kiageiss,02/28/2026,02/01/2026,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,448.64,,08/01/2026,bank transfer,,INV0001451,08/31/2026,Yuki Praebon,08/31/2026,08/01/2026,Subscription,Stufir,CAD,Paid,,K000412
+invoice,266.47,,06/01/2026,bank transfer,,BI00362,08/04/2026,Hale Wouce,06/30/2026,07/05/2026,Usage,Jouskstack LLC,CAD,Paid,,UO005
+invoice,20745.20,,05/01/2026,bank transfer,,INV0001433,05/31/2026,Edda Zuce,04/30/2027,05/01/2026,Subscription,Heisline Pty Ltd,USD,Paid,,K000401
+invoice,7136.89,,04/01/2025,bank transfer,,INV0000867,05/16/2025,Yves Kiageiss,03/31/2026,04/01/2025,Subscription,Feirkgate Oy,CAD,Paid,,K000225
+invoice,674.81,,10/01/2025,bank transfer,,INV0001240,10/31/2025,Quin Nidria,10/31/2025,10/01/2025,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,8949.07,,05/01/2025,bank transfer,,INV0001250,05/31/2025,Rook Gyrae,04/30/2026,05/01/2025,Subscription,Steimark AG,USD,Paid,,K000319
+invoice,4679.73,,06/01/2025,bank transfer,,INV0001281,07/01/2025,Edda Zuce,05/31/2026,06/01/2025,Subscription,Steltcraft BV,USD,Paid,,K000335
+invoice,15265.61,,06/01/2026,bank transfer,,INV0001440,07/16/2026,Vale Vexprund,05/31/2027,06/01/2026,Subscription,Bavale,CAD,Paid,,K000407
+invoice,931.89,,08/01/2025,bank transfer,,INV0001254,08/31/2025,Dace Taeltdolt,08/31/2025,08/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,2400.00,,01/01/2026,bank transfer,,BI00404,01/31/2026,Yves Kiageiss,12/31/2026,01/01/2026,Commitment,Giaridge,USD,Paid,,UO012
+invoice,534.27,,03/01/2026,bank transfer,,INV0001391,04/15/2026,Edda Zuce,03/31/2026,03/01/2026,Subscription,Brirline SA,CAD,Paid,,K000385
+invoice,448.64,,11/01/2026,bank transfer,,INV0001454,12/01/2026,Edda Zuce,11/30/2026,11/01/2026,Subscription,Stufir,CAD,Open,,K000412
+invoice,1800.00,,07/01/2026,bank transfer,,BI00336,09/16/2026,Hollis Steisdiam,06/30/2027,08/17/2026,Subscription,Redia,USD,Paid,,KX9105
+invoice,1800.00,,06/01/2025,bank transfer,,BI00400,07/01/2025,Quin Nidria,05/31/2026,06/01/2025,Commitment,Faevnouth BV,USD,Paid,,UO010
+invoice,737.50,,06/01/2025,bank transfer,,INV0001179,07/01/2025,Quin Nidria,06/30/2025,06/01/2025,Subscription,Jiquu,USD,Paid,,K000303
+invoice,5930.26,,02/01/2026,bank transfer,,INV0001369,03/18/2026,Vale Vexprund,01/31/2027,02/01/2026,Subscription,Thipoint,CAD,Paid,,K000372
+invoice,558.22,,01/01/2026,bank transfer,,INV0001123,01/31/2026,Dace Taeltdolt,01/31/2026,01/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,3754.93,,07/01/2026,bank transfer,,INV0001462,07/31/2026,Yuki Praebon,06/30/2027,07/01/2026,Subscription,Housgro GmbH,USD,Paid,,K000419
+invoice,270.00,,04/01/2026,bank transfer,,BI00390,05/01/2026,Hollis Steisdiam,04/30/2026,04/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,502.70,,06/01/2026,bank transfer,,INV0001350,07/16/2026,Rook Gyrae,06/30/2026,06/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,5910.00,,02/01/2026,bank transfer,,INV0001089,03/18/2026,Quin Nidria,01/31/2027,02/01/2026,Subscription,Camere BV,USD,Paid,,K000283
+invoice,424.80,,11/01/2025,bank transfer,,INV0001083,12/16/2025,Hale Wouce,11/30/2025,11/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,323.22,,11/01/2026,bank transfer,,INV0001474,12/01/2026,Hale Wouce,11/30/2026,11/01/2026,Subscription,Ziaridge,CAD,Open,,K000431
+invoice,6825.00,,03/01/2026,bank transfer,,INV0001374,03/31/2026,Hale Wouce,02/28/2027,03/01/2026,Subscription,Traridge AG,CAD,Paid,,K000377
+invoice,2530.80,,02/01/2025,bank transfer,,INV0001155,03/18/2025,Hale Wouce,01/31/2026,02/01/2025,Subscription,Treindford,USD,Paid,,K000294
+invoice,1037.50,,,bank transfer,,BI00335,12/02/2026,Hale Wouce,,11/02/2026,One-time,Viarnstack,USD,Paid,,K000430
+invoice,517.83,,06/01/2025,bank transfer,,INV0001204,07/16/2025,Yves Kiageiss,06/30/2025,06/01/2025,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,11265.10,,02/01/2025,bank transfer,,INV0001087,03/03/2025,Vale Vexprund,01/31/2026,02/01/2025,Subscription,Prorkla LLC,USD,Paid,,K000282
+invoice,270.00,,03/01/2026,bank transfer,,BI00389,03/31/2026,Hale Wouce,03/31/2026,03/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,2700.00,,01/01/2026,bank transfer,,BI00348,01/31/2026,Vale Vexprund,12/31/2026,01/01/2026,Commitment,Seltwell,CAD,Paid,,UO001
+invoice,4080.00,,06/01/2025,bank transfer,,INV0001287,07/01/2025,Rook Gyrae,05/31/2026,06/01/2025,Subscription,Pavloft AG,USD,Paid,,K000340
+invoice,424.80,,05/01/2025,bank transfer,,INV0001077,06/15/2025,Rook Gyrae,05/31/2025,05/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,4300.00,,08/15/2026,bank transfer,,BI00324,09/14/2026,Dace Taeltdolt,08/14/2027,08/15/2026,Subscription,Tryxwell Inc,USD,Open,,KX0003
+invoice,105.01,,05/01/2026,bank transfer,,BI00371,07/05/2026,Hale Wouce,05/31/2026,06/05/2026,Usage,Queirquun Ltd,USD,Paid,,UO006
+invoice,220.64,,04/01/2025,bank transfer,,INV0001127,05/01/2025,Hollis Steisdiam,04/30/2025,04/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,1900.00,quantity delivered is contested,08/20/2026,bank transfer,,BI00325,09/19/2026,Edda Zuce,08/19/2027,08/20/2026,Subscription,Nehub AG,USD,Disputed,,KX0004
+invoice,232.28,,07/01/2026,bank transfer,,INV0001444,07/31/2026,Dace Taeltdolt,07/31/2026,07/01/2026,Subscription,Prirkcraft Oy,USD,Paid,,K000411
+invoice,558.22,,05/01/2025,bank transfer,,INV0001115,05/31/2025,Edda Zuce,05/31/2025,05/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,12713.18,,04/01/2025,bank transfer,,INV0001229,05/16/2025,Hale Wouce,03/31/2026,04/01/2025,Subscription,Thustack BV,CAD,Paid,,K000309
+invoice,617.52,,07/01/2025,bank transfer,,INV0001218,07/31/2025,Hale Wouce,07/31/2025,07/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,14450.80,,10/01/2025,bank transfer,,INV0001319,10/31/2025,Rook Gyrae,09/30/2026,10/01/2025,Subscription,Caederk,USD,Paid,,K000354
+invoice,931.89,,12/01/2025,bank transfer,,INV0001258,12/31/2025,Quin Nidria,12/31/2025,12/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,558.22,,06/01/2025,bank transfer,,INV0001116,07/01/2025,Hale Wouce,06/30/2025,06/01/2025,Subscription,Byrnworks Oy,USD,Paid,,K000285
+invoice,2937.15,,02/01/2025,bank transfer,,INV0001151,03/03/2025,Yuki Praebon,01/31/2026,02/01/2025,Subscription,Breimfield,USD,Paid,,K000290
+invoice,7298.40,,10/01/2026,bank transfer,,INV0001467,10/31/2026,Hollis Steisdiam,09/30/2027,10/01/2026,Subscription,Truport Inc,CAD,Paid,,K000424
+invoice,448.64,,07/01/2026,bank transfer,,INV0001450,07/31/2026,Vale Vexprund,07/31/2026,07/01/2026,Subscription,Stufir,CAD,Paid,,K000412
+invoice,502.70,,05/01/2026,bank transfer,,INV0001349,06/15/2026,Quin Nidria,05/31/2026,05/01/2026,Subscription,Byrnworks Oy,USD,Paid,,K000367
+invoice,330.00,,06/01/2026,bank transfer,,BI00381,07/01/2026,Hollis Steisdiam,06/30/2026,06/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,270.00,,07/01/2026,bank transfer,,BI00393,07/31/2026,Vale Vexprund,07/31/2026,07/01/2026,Commitment,Jithvale AG,USD,Paid,,UO008
+invoice,933.93,,10/01/2025,bank transfer,,INV0001324,10/31/2025,Dace Taeltdolt,10/31/2025,10/01/2025,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,517.83,,02/01/2026,bank transfer,,INV0001212,03/18/2026,Yuki Praebon,02/28/2026,02/01/2026,Subscription,Brirline SA,CAD,Paid,,K000305
+invoice,11466.53,,07/01/2026,bank transfer,,INV0001463,07/31/2026,Yves Kiageiss,06/30/2027,07/01/2026,Subscription,Waefan,CAD,Paid,,K000420
+invoice,315.00,,10/01/2026,bank transfer,,INV0001431,10/31/2026,Yves Kiageiss,10/31/2026,10/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,6484.21,,03/01/2025,bank transfer,,INV0001173,03/31/2025,Dace Taeltdolt,02/28/2026,03/01/2025,Subscription,Traridge AG,CAD,Paid,,K000300
+invoice,933.93,,01/01/2026,bank transfer,,INV0001327,01/31/2026,Hollis Steisdiam,01/31/2026,01/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,737.50,,02/01/2026,bank transfer,,INV0001187,03/03/2026,Hollis Steisdiam,02/28/2026,02/01/2026,Subscription,Jiquu,USD,Paid,,K000303
+invoice,4675.78,,06/01/2026,bank transfer,,INV0001443,07/01/2026,Yves Kiageiss,05/31/2027,06/01/2026,Subscription,Steltcraft BV,USD,Paid,,K000410
+invoice,420.00,,03/01/2026,bank transfer,,INV0001359,04/15/2026,Rook Gyrae,03/31/2026,03/01/2026,Subscription,Dryrkfield Inc,USD,Paid,,K000370
+invoice,703.79,,09/01/2025,bank transfer,,INV0001166,10/01/2025,Hale Wouce,09/30/2025,09/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,8680.00,,06/01/2026,bank transfer,,INV0001441,07/16/2026,Yuki Praebon,05/31/2027,06/01/2026,Subscription,Thothgate Pty Ltd,USD,Paid,,K000408
+invoice,228.03,,09/01/2026,bank transfer,,BI00354,11/04/2026,Hollis Steisdiam,09/30/2026,10/05/2026,Usage,Lerfield Inc,CAD,Paid,,UO003
+invoice,931.89,,10/01/2025,bank transfer,,INV0001256,10/31/2025,Hale Wouce,10/31/2025,10/01/2025,Subscription,Thurline,CAD,Paid,,K000321
+invoice,674.81,,03/01/2026,bank transfer,,INV0001245,03/31/2026,Dace Taeltdolt,03/31/2026,03/01/2026,Subscription,Paerkcraft,USD,Paid,,K000315
+invoice,9124.38,,04/01/2025,bank transfer,,INV0001232,05/16/2025,Rook Gyrae,03/31/2026,04/01/2025,Subscription,Zyndridge,CAD,Paid,,K000312
+invoice,220.64,,01/01/2026,bank transfer,,INV0001136,01/31/2026,Hollis Steisdiam,01/31/2026,01/01/2026,Subscription,Sturidge,USD,Paid,,K000287
+invoice,703.79,,05/01/2025,bank transfer,,INV0001162,05/31/2025,Yuki Praebon,05/31/2025,05/01/2025,Subscription,Caemzass Inc,USD,Paid,,K000298
+invoice,330.00,,04/01/2026,bank transfer,,BI00379,05/01/2026,Edda Zuce,04/30/2026,04/01/2026,Commitment,Tryrkgrove,CAD,Paid,,UO007
+invoice,10604.00,,08/01/2026,bank transfer,,INV0001465,08/31/2026,Edda Zuce,07/31/2027,08/01/2026,Subscription,Geigrove,CAD,Open,,K000422
+invoice,617.52,,12/01/2025,bank transfer,,INV0001223,12/31/2025,Yuki Praebon,12/31/2025,12/01/2025,Subscription,Wenla SA,USD,Paid,,K000307
+invoice,315.00,,08/01/2026,bank transfer,,INV0001429,08/31/2026,Vale Vexprund,08/31/2026,08/01/2026,Subscription,Biardri LLC,USD,Paid,,K000400
+invoice,220.64,,05/01/2025,bank transfer,,INV0001128,05/31/2025,Quin Nidria,05/31/2025,05/01/2025,Subscription,Sturidge,USD,Paid,,K000287
+invoice,43200.00,,09/01/2025,bank transfer,,BI00332,10/01/2025,Yves Kiageiss,08/31/2028,09/01/2025,Subscription,Leiwell,USD,Paid,,KX9103
+invoice,3840.00,,04/01/2025,bank transfer,,INV0001248,05/01/2025,Hollis Steisdiam,03/31/2026,04/01/2025,Subscription,Thomere,USD,Paid,,K000317
+invoice,9470.52,,10/01/2025,bank transfer,,INV0001312,10/31/2025,Yuki Praebon,09/30/2026,10/01/2025,Subscription,Motryrk plc,USD,Paid,,K000350
+invoice,5162.56,,05/01/2025,bank transfer,,INV0001270,05/31/2025,Hollis Steisdiam,04/30/2026,05/01/2025,Subscription,Braendprou Pty Ltd,USD,Paid,,K000326
+invoice,424.80,,02/01/2025,bank transfer,,INV0001074,03/18/2025,Hale Wouce,02/28/2025,02/01/2025,Subscription,Syngrove,USD,Paid,,K000280
+invoice,9436.73,,08/01/2025,bank transfer,,INV0001302,08/31/2025,Edda Zuce,07/31/2026,08/01/2025,Subscription,Bideilt,CAD,Paid,,K000344
+invoice,304.16,,09/01/2026,bank transfer,,BI00406,11/04/2026,Edda Zuce,09/30/2026,10/05/2026,Usage,Thinfield,CAD,Paid,,UO013
+invoice,933.93,,09/01/2026,bank transfer,,INV0001335,10/01/2026,Hale Wouce,09/30/2026,09/01/2026,Subscription,Drehub BV,USD,Paid,,K000359
+invoice,20522.18,,10/01/2025,bank transfer,,INV0001321,10/31/2025,Yuki Praebon,09/30/2026,10/01/2025,Subscription,Hyndwell SA,CAD,Paid,,K000356
+invoice,8844.50,,04/01/2026,bank transfer,,INV0001419,05/01/2026,Yuki Praebon,03/31/2027,04/01/2026,Subscription,Jiquu,USD,Paid,,K000395
+invoice,6559.60,,02/01/2026,bank transfer,,INV0001376,03/03/2026,Quin Nidria,01/31/2027,02/01/2026,Subscription,Pyhub BV,CAD,Paid,,K000379

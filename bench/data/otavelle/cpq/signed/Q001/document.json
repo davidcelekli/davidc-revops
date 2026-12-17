@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Brourmark plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Shaerkcon",
+      "email": "fia.shaerkcon@brourmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Thaedem",
+      "email": "cass.thaedem@otavelle.example",
+      "title": "Clinic Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "f5be62924c63d5eeca3e8babb770fc3b806344e0adba367969a60b5c1c44ce8a",
+    "document.html": "803d262b3493af9881db1aba06db9aecb3483aa311da25c0f40c87f4727f64f9",
+    "document.pdf": "558a0623937585a6ba2080c702782971bff91687e3f538f85e57058f80d4b564"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "88ea247801ce77fee9141dcecc22b8bc1d8279fa846c2ca1cc05e317314cc331",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

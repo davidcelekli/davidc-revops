@@ -1,0 +1,455 @@
+{
+  "account": "Varidge",
+  "account_id": "A00019",
+  "arr": [
+    {
+      "arr": 294840,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "BRL",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-01-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-010",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Hollis Teivsherk",
+        "Orin Ceissdun"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2025-01-27"
+    },
+    {
+      "annuals": [
+        294840
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-20",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2025-0120",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 294840,
+          "end": "2027-02-28",
+          "fee": 589680,
+          "label": "Period 1",
+          "months": 24,
+          "price": 504,
+          "qty": 585,
+          "start": "2025-03-01"
+        }
+      ],
+      "product": "Season supply agreement",
+      "quote_total": 589680,
+      "recurring": 589680,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Liv Vagrae",
+        "Dace Dathquouth"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 442350
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 589680,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 90,
+          "what": "net_days"
+        },
+        {
+          "value": 6,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-09-26",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Bea Mouvtha",
+        "Wren Mydrylt"
+      ],
+      "specials": [],
+      "start": "2025-10-01"
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            120,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "date": "2026-10-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.html",
+      "format": "html",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Yara Viavfal",
+        "Yves Kelsei"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 90050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        }
+      ],
+      "start": "2026-11-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 6,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 24570,
+        "date": "2025-04-01",
+        "due": "2025-06-30",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-07-01",
+        "due": "2025-09-29",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-10-01",
+        "due": "2025-12-30",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2025-12-01",
+        "due": "2026-03-01",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-01-01",
+        "due": "2026-04-01",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-07-01",
+        "due": "2026-09-29",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-10-01",
+        "due": "2026-12-30",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2027-01-01",
+        "due": "2027-04-01",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 24570,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Beskhub",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 6",
+    "Anti-Corruption": "Section 7",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 12",
+    "Confidentiality": "Section 9",
+    "Definitions": "Section 1",
+    "Execution in Counterparts": "Section 10",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 13",
+    "Limitation of Liability": "Section 15",
+    "Limited Warranty": "Section 20",
+    "Maintenance and Support Services": "Section 18",
+    "Maintenance of Insurance": "Section 14",
+    "Notices": "Section 16",
+    "Processing of Personal Data": "Section 11",
+    "Publicity": "Section 17",
+    "Special Terms": "Section 5",
+    "Surviving Provisions": "Section 19",
+    "Term and Renewal": "Section 3",
+    "Transfer of Rights": "Section 8"
+  },
+  "segments": [
+    {
+      "annual": 294840,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "Season supply agreement",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "amend"
+}

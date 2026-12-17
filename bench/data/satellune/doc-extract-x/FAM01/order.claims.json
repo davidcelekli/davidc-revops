@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Signature Date: 24 February 2024",
+      "value": "2024-02-24"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 2,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "60 days"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Subscription End Date: 28 February 2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Renewal price increase cap: 3% over the fees for the preceding term.",
+      "value": 3
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Initial Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 2,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Signature Date: 24 February 2024",
+      "value": "2024-03-24"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 60 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "75 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Signature Date: 31 February 2024",
+      "value": "2024-02-24"
+    }
+  ]
+}

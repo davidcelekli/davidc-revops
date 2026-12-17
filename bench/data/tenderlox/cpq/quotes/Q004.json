@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "33 Example Road",
+    "billing_contact": "Zara Poulbraen",
+    "billing_email": "ap@repe.example",
+    "company_number": "CN-36461",
+    "name": "Repe plc",
+    "phone": "555-0188",
+    "po_number": "PO-3136",
+    "registered_address": "76 Example Road",
+    "tax_id": "EX-TAX-352482"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+      "quantity": "59",
+      "sku": "TND-ENCRY-FIELD-RADIO"
+    }
+  ],
+  "name": "Order form: Repe plc",
+  "signatories": [
+    {
+      "email": "zara.poulbraen@repe.example",
+      "name": "Zara Poulbraen",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.siaci@tenderlox.example",
+      "name": "Vale Siaci",
+      "role": "provider",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Repe plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TEND-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tenderlox Inc.",
+    "seller_name": "Tenderlox",
+    "use_case": "Operations for Repe plc"
+  }
+}

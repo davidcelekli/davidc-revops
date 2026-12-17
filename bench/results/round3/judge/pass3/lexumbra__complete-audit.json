@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, question id, quoted answer and proof metric of findings 1-5 all match report.json; 282 planned, 19 answered, 263 unanswered and 8 high / 2 medium recount correctly.",
+   "quote": "282 questions planned for this profile, 19 answered, 263 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount or currency sign appears anywhere; the report says no answer gave a money figure.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (2.0 and 1.0) and finding counts recompute from the area levels and findings; score formula gives the scores shown; 10 proof metrics count correctly.",
+   "quote": "10 metrics prove the fixes."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki page paths are citations announced in the opening paragraph; no agent instruction, SKILL.md note or unfilled text found.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "SDR/BDR is scored level 2 with 'tiered response targets', but high finding #6 quotes 'Same queue as everything else, about a day and a half. We never chose a target.' The section meant to catch such clashes misses it and instead lists #2 (ramp and attrition), which level 2 does not mention and which the report itself places at the next level.",
+   "quote": "Same queue as everything else, about a day and a half. We never chose a target."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "fail",
+   "reason": "Findings 1-3 cite question ids and answers, but the report names the wrong conflict. It tests #2 (ramp and attrition) against SDR level 2, whose text says nothing on ramp. The real conflict, 'tiered response targets' at that level against 'We never chose a target' in #6, is not named and no fact is given to settle it.",
+   "quote": "written qualification criteria, tiered response targets, AE acceptance with a deadline, and territory alignment."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown and said to be; step one sizes every finding by value, customers and next deadline by day 7 and re-orders. Why medium #7 goes before six high ones is explained, and #4 and #5 wait for #2 and #1.",
+   "quote": "Why #7 starts before #3, #4, #5, #6, #9, #10 (high): #3, #4, #5, #6, #9, #10 take longer (effort M or L)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing and baseline: RevOps leader, day 7. #1 head of customer success, #2 and #7 RevOps leader, each with a concrete deliverable due day 30; finance and recruiting are named as the contributors to #2.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps with finance and recruiting). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase action #7 writes the first win-rate definition by day 30, yet its proof is the win rate itself against a day-7 baseline taken before that definition exists. The two figures would not be comparable, and a higher or lower win rate does not show that one definition is in use. Action #1 has a similar gap: time to value is baselined on day 7 although #5 says no first-value milestone exists.",
+   "quote": "Proof: Opportunity win rate measured on opportunities closed in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 282 answered, says all 10 findings rest on one answer, tells the reader to ask a second person or check records before spending, and says unassessed areas are not healthy.",
+   "quote": "19 of 282 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Says the fiscal year and revenue unit are not in the profile, plans in days and makes settling the unit part of step one. Outside examples name the company or source type; findings follow the sales-led, handoff and onboarding motion described in the interviews. The response-time examples are single companies' own rules, not survey results, though undated.",
+   "quote": "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters"
+  }
+ ]
+}

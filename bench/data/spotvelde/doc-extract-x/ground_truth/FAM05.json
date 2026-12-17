@@ -1,0 +1,626 @@
+{
+  "account": "Thiastack Oy",
+  "account_id": "A00134",
+  "arr": [
+    {
+      "arr": 36960,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 66600,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 90120,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 99840,
+      "date": "2027-05-01"
+    },
+    {
+      "arr": 25920,
+      "date": "2027-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-05-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "CAD",
+  "docs": [
+    {
+      "annuals": [
+        36960,
+        50400,
+        73920
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-20",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2025-0517",
+      "one_time": 3700,
+      "one_time_name": "Implementation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 36960,
+          "end": "2026-04-30",
+          "fee": 18480,
+          "label": "Period 1",
+          "months": 6,
+          "price": 672,
+          "qty": 55,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 50400,
+          "end": "2026-10-31",
+          "fee": 25200,
+          "label": "Period 2",
+          "months": 6,
+          "price": 672,
+          "qty": 75,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 73920,
+          "end": "2027-10-31",
+          "fee": 73920,
+          "label": "Period 3",
+          "months": 12,
+          "price": 672,
+          "qty": 110,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Yearly airtime agreement",
+      "quote_total": 121300,
+      "recurring": 117600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Edda Dixhyrk",
+        "Pell Ciancil"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 55450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-04-15"
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 121300,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        16200,
+        25920
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-04-14",
+      "discount": 10,
+      "distractors": [],
+      "end": "2028-04-30",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM05/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2026-0527",
+      "one_time": 4000,
+      "one_time_name": "Onboarding Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 16200,
+          "end": "2027-04-30",
+          "fee": 16200,
+          "label": "Year 1",
+          "months": 12,
+          "price": 648,
+          "qty": 25,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 25920,
+          "end": "2028-04-30",
+          "fee": 25920,
+          "label": "Year 2",
+          "months": 12,
+          "price": 648,
+          "qty": 40,
+          "start": "2027-05-01"
+        }
+      ],
+      "product": "Retired teletext page",
+      "quote_total": 46120,
+      "recurring": 42120,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Xan Towiask",
+        "Xan Haexcark"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 24350
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2026-05-01",
+      "start_event": null,
+      "tcv": 46120,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-09-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-04-30",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2028-03-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-05-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 3080,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3080,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 3080,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 3080,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 3080,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 3080,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 4200,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-09-01",
+        "due": "2027-10-01",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 6160,
+        "date": "2027-11-01",
+        "due": "2027-12-01",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 4050,
+        "date": "2026-05-01",
+        "due": "2026-06-15",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 4050,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 4050,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 4050,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 6480,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 6480,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 6480,
+        "date": "2027-11-01",
+        "due": "2027-12-16",
+        "end": "2028-01-31",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 6480,
+        "date": "2028-02-01",
+        "due": "2028-03-17",
+        "end": "2028-04-30",
+        "start": "2028-02-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Gyrnworks Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 19",
+    "Assignment": "Section 8",
+    "Billing and Payment": "Section 10",
+    "Business Continuity": "Section 3",
+    "Counterparts": "Section 4",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 11",
+    "Events Beyond Control": "Section 5",
+    "Export Control": "Section 12",
+    "Fees": "Section 8",
+    "Governing Law": "Section 6",
+    "Indemnification": "Section 15",
+    "Insurance": "Section 16",
+    "Liability": "Section 18",
+    "Non-Disclosure": "Section 10",
+    "Prevention of Bribery": "Section 7",
+    "Proprietary Rights": "Section 17",
+    "Records and Inspection": "Section 2",
+    "Restrictions on Use": "Section 6",
+    "Service of Notices": "Section 7",
+    "Special Terms": "Section 1",
+    "Sub-Contracting": "Section 20",
+    "Term and Renewal": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 36960,
+      "doc": "order1",
+      "end": "2026-04-30",
+      "line": "Yearly airtime agreement",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 50400,
+      "doc": "order1",
+      "end": "2026-10-31",
+      "line": "Yearly airtime agreement",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 73920,
+      "doc": "order1",
+      "end": "2027-10-31",
+      "line": "Yearly airtime agreement",
+      "start": "2026-11-01"
+    },
+    {
+      "annual": 16200,
+      "doc": "order2",
+      "end": "2027-04-30",
+      "line": "Retired teletext page",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 25920,
+      "doc": "order2",
+      "end": "2028-04-30",
+      "line": "Retired teletext page",
+      "start": "2027-05-01"
+    }
+  ],
+  "story": "concurrent"
+}

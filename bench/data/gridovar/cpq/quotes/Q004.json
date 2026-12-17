@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "27 Example Road",
+    "billing_contact": "Orin Maeprem",
+    "billing_email": "ap@kingate.example",
+    "company_number": "CN-10640",
+    "name": "Kingate",
+    "phone": "555-0198",
+    "po_number": "PO-7511",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-310870"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "41",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+  ],
+  "name": "Order form: Kingate",
+  "signatories": [
+    {
+      "email": "orin.maeprem@kingate.example",
+      "name": "Orin Maeprem",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "greer.diasslour@gridovar.example",
+      "name": "Greer Diasslour",
+      "role": "provider",
+      "title": "Project Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Kingate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Operations for Kingate"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "19 Example Road",
+    "billing_contact": "Odo Pushias",
+    "billing_email": "ap@hirnwell.example",
+    "company_number": "CN-66372",
+    "name": "Hirnwell LLC",
+    "phone": "555-0145",
+    "po_number": "PO-5090",
+    "registered_address": "7 Example Road",
+    "tax_id": "EX-TAX-609155"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "13",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+  ],
+  "name": "Order form: Hirnwell LLC",
+  "signatories": [
+    {
+      "email": "odo.pushias@hirnwell.example",
+      "name": "Odo Pushias",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.pouquyrk@gridovar.example",
+      "name": "Zev Pöuquyrk",
+      "role": "provider",
+      "title": "Project Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Hirnwell LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Analytics for Hirnwell LLC"
+  }
+}

@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+SYN-CUSTO-SCHEM-BUILD,Custom schema build,services,"Custom schema build (services, per project)",2600,project,one_time,true,GBP
+SYN-EDGE-CASE-SET,Edge-case set,datasets,"Edge-case set (datasets, per year)",2600,year,recurring,true,GBP
+SYN-EXCLU-DATAS-LICEN,Exclusive dataset licence,platform,"Exclusive dataset licence (platform, per year)",30000,year,recurring,true,GBP
+SYN-MODEL-TRAIN-RIGHT,Model training right,rights,"Model training right (rights, per year)",7400,year,recurring,true,GBP
+SYN-NAMED-DATA-SCIEN,Named data scientist,seats,"Named data scientist (seats, per user)",120,user,recurring,true,GBP
+SYN-PRIVA-BRIEF,Privacy briefing,services,"Privacy briefing (services, per day)",1100,day,one_time,true,GBP
+SYN-REFRE-RIGHT,Refresh right,rights,"Refresh right (rights, per year)",3700,year,recurring,true,GBP
+SYN-RETIR-TABUL-SET,Retired tabular set,addons,"Retired tabular set (addons, per year)",1300,year,recurring,false,GBP
+SYN-SAMPL-DATAS-LICEN,Sample dataset licence,platform,"Sample dataset licence (platform, per year)",3200,year,recurring,true,GBP
+SYN-SCHEM-SUPPO,Schema support,support,"Schema support (support, per year)",3700,year,recurring,true,GBP
+SYN-STAND-DATAS-LICEN,Standard dataset licence,platform,"Standard dataset licence (platform, per year)",10600,year,recurring,true,GBP

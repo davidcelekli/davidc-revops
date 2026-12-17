@@ -1,0 +1,326 @@
+{
+  "account": "Messridge",
+  "account_id": "A00175",
+  "arr": [
+    {
+      "arr": 111600,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 119040,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        111600
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2024-01-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.html",
+      "format": "html",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 60,
+      "number": "OF-2024-0411",
+      "one_time": 16700,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 111600,
+          "end": "2026-01-31",
+          "fee": 223200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 720,
+          "qty": 155,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 212000,
+      "recurring": 195300,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Dace Biabreim",
+        "Esme Stondbrarn"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 8950,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 223250
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 212000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        119040
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-01-09",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/renewal.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 120,
+      "number": "OF-2026-0421",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 119040,
+          "end": "2027-01-31",
+          "fee": 119040,
+          "label": "Year 1",
+          "months": 12,
+          "price": 768,
+          "qty": 155,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 119040,
+      "recurring": 119040,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Orin Coulwe",
+        "Wilf Fossgi"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 9550,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        }
+      ],
+      "start": "2026-02-01",
+      "start_event": null,
+      "tcv": 119040,
+      "tcv_stated": "no",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2025-11-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2026-02-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 195300,
+        "date": "2024-02-01",
+        "due": "2024-04-01",
+        "end": "2026-01-31",
+        "start": "2024-02-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 119040,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Miathtreirk Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 17",
+    "Assignment": "Section 7",
+    "Billing and Payment": "Section 10",
+    "Business Continuity": "Section 9",
+    "Counterparts": "Section 11",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 11",
+    "Events Beyond Control": "Section 4",
+    "Fees": "Section 8",
+    "Governing Law": "Section 12",
+    "Indemnification": "Section 5",
+    "Insurance": "Section 6",
+    "Invalidity of Provisions": "Section 18",
+    "Liability": "Section 7",
+    "Non-Disclosure": "Section 10",
+    "Prevention of Bribery": "Section 3",
+    "Records and Inspection": "Section 8",
+    "Restrictions on Use": "Section 2",
+    "Service of Notices": "Section 16",
+    "Special Terms": "Section 1",
+    "Sub-Contracting": "Section 19",
+    "Survival": "Section 20",
+    "Term and Renewal": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 111600,
+      "doc": "order1",
+      "end": "2026-01-31",
+      "line": "Review retainer",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 119040,
+      "doc": "renewal",
+      "end": "2027-01-31",
+      "line": "Review retainer",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "renew"
+}

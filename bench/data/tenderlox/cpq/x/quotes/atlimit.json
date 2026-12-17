@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Kuridge Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Kuridge Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40284",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Kit Loulys",
+  "billing_email": "ap@kuridge.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Tenderlox",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TEND-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kuridge Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tenderlox",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Loulys",
+   "email": "kit.loulys@kuridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zuri Triavcém",
+   "email": "zuri.triavcem@tenderlox.example",
+   "title": "Defence Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "TND-NETWO-LICEN-SPARE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "TND-FIELD-SUPPO-CELL"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "9600",
+   "sku": "TND-ENCRY-FIELD-RADIO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "TND-RANGE-ACCEP-TEST"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "TND-OPERA-COURS"
+  }
+ ]
+}

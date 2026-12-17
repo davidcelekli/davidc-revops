@@ -1,0 +1,59 @@
+{
+  "currency": "NOK",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Tove Pegry",
+    "billing_email": "ap@saline.example",
+    "company_number": "CN-82959",
+    "name": "Saline",
+    "phone": "555-0126",
+    "po_number": "PO-2928",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-592752"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SKL-SCHOO-EDITI"
+    },
+    {
+      "quantity": "38",
+      "sku": "SKL-PUPIL-LICEN"
+    }
+  ],
+  "name": "Order form: Saline",
+  "signatories": [
+    {
+      "email": "tove.pegry@saline.example",
+      "name": "Tove Pegry",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.drymstir@skolvente.example",
+      "name": "Bram Drymstir",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NO",
+    "entities_covered": "Saline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SKOL-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NO",
+    "seller_legal_name": "Skolvente Inc.",
+    "seller_name": "Skolvente",
+    "use_case": "Analytics for Saline"
+  }
+}

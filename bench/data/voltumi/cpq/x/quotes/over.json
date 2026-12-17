@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Trouxgrove Oy",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Trouxgrove Oy",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40321",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Bram Cabial",
+  "billing_email": "ap@trouxgrove.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Voltumi",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-VOLT-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Trouxgrove Oy only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voltumi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Bram Cabial",
+   "email": "bram.cabial@trouxgrove.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Damjoum",
+   "email": "amos.damjoum@voltumi.example",
+   "title": "Energy Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "VLT-SITE-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "VLT-ENGIN-ON-CALL"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "312.7",
+   "sku": "VLT-CONNE-CONTR"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "VLT-SITE-CONNE"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "VLT-ENERG-MANAG-TRAIN"
+  }
+ ]
+}

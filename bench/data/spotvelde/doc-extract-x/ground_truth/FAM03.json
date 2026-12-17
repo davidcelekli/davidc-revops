@@ -1,0 +1,233 @@
+{
+  "account": "Bruvess AG",
+  "account_id": "A00079",
+  "arr": [
+    {
+      "arr": 168000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 198240,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "CAD",
+  "docs": [
+    {
+      "annuals": [
+        168000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-18",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2024-0317",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 168000,
+          "end": "2027-02-28",
+          "fee": 504000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 4800,
+          "qty": 35,
+          "start": "2024-03-01"
+        }
+      ],
+      "product": "Yearly airtime agreement",
+      "quote_total": 544320,
+      "recurring": 504000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Amos Custund",
+        "Wilf Pruko"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 252050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-07-15",
+            "feature": "single sign-on for field teams"
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 504000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 198240,
+            "price": 5664,
+            "qty": 35
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-02-15",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.docx",
+      "format": "docx",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0317-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Xan Towiask",
+        "Una Sheifei"
+      ],
+      "specials": [],
+      "start": "2025-03-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-01-30",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 168000,
+        "date": "2024-03-01",
+        "due": "2024-03-31",
+        "end": "2025-02-28",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 198240,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2026-02-28",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 198240,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2027-02-28",
+        "start": "2026-03-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Grencraft",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 7",
+    "Data Protection": "Section 9",
+    "Events Beyond Control": "Section 10",
+    "Fees": "Section 1",
+    "Non-Disclosure": "Section 8",
+    "Prevention of Bribery": "Section 6",
+    "Proprietary Rights": "Section 11",
+    "Restrictions on Use": "Section 5",
+    "Special Terms": "Section 4",
+    "Support": "Section 12",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 168000,
+      "doc": "order",
+      "end": "2025-02-28",
+      "line": "Yearly airtime agreement",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 198240,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "Yearly airtime agreement",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "reprice"
+}

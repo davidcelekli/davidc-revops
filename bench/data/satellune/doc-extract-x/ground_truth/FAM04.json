@@ -1,0 +1,274 @@
+{
+  "account": "Queidi",
+  "account_id": "A00034",
+  "arr": [
+    {
+      "arr": 3960000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 6360000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 9840000,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        3960000,
+        6360000,
+        9840000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM04/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 30,
+      "number": "OF-2024-0412",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 3960000,
+          "end": "2025-01-31",
+          "fee": 3960000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 24000,
+          "qty": 165,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 6360000,
+          "end": "2026-01-31",
+          "fee": 6360000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 24000,
+          "qty": 265,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 9840000,
+          "end": "2027-01-31",
+          "fee": 9840000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 24000,
+          "qty": 410,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Station operations agreement",
+      "quote_total": 20160000,
+      "recurring": 20160000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Ada Jaltje",
+        "Mael Shurkbaen"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 19850
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 20160000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Neimbaev",
+          "what": "party"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.md",
+      "format": "md",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Ada Jaltje",
+        "Cass Kaembroun"
+      ],
+      "specials": [],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 3960000,
+        "date": "2024-02-01",
+        "due": "2024-03-02",
+        "end": "2025-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 6360000,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 9840000,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "moved_on": 20120,
+  "n": 4,
+  "new_party": "Neimbaev",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 19",
+    "Billing and Payment": "Section 3",
+    "Checking up on us": "Section 7",
+    "Fault Clearance on Equipment": "Section 18",
+    "Fees": "Section 1",
+    "Foreign Trade Reservation": "Section 10",
+    "Form of Conclusion": "Section 9",
+    "Getting in touch": "Section 14",
+    "House rules": "Section 5",
+    "If part of this does not hold up": "Section 17",
+    "If something goes wrong": "Section 13",
+    "Keeping things private": "Section 8",
+    "Nature of Generated Output": "Section 20",
+    "No favours": "Section 6",
+    "Ranking of the Tender Documents": "Section 15",
+    "Special Terms": "Section 4",
+    "Talking about each other in public": "Section 16",
+    "Term and Renewal": "Section 2",
+    "Transport and Liability Cover": "Section 11",
+    "Who owns what": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 3960000,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Station operations agreement",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 6360000,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Station operations agreement",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 9840000,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Station operations agreement",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "novation"
+}

@@ -1,0 +1,12 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Baeltport Pty Ltd,FAM01-order,2024-04-01,2024-09-30,6,59400,upfront,advance,net 90,NZD,no,subscription
+FAM01-order-P2,Baeltport Pty Ltd,FAM01-order,2024-10-01,2025-09-30,12,89100,upfront,advance,net 90,NZD,no,subscription
+FAM01-order-P3,Baeltport Pty Ltd,FAM01-order,2025-10-01,2026-09-30,12,118800,upfront,advance,net 90,NZD,no,subscription
+FAM01-order-P4,Baeltport Pty Ltd,FAM01-order,2026-10-01,2027-03-31,6,142200,upfront,advance,net 90,NZD,no,subscription
+FAM02-order1-P1,Kythport LLC,FAM02-order1,2024-02-01,2025-07-31,18,345600,quarterly,advance,net 45,NZD,no,subscription
+FAM02-order2-P1,Kythport LLC,FAM02-order2,2025-08-01,2026-07-31,12,612000,quarterly,advance,net 120,NZD,no,subscription
+FAM02-order2-P2,Kythport LLC,FAM02-order2,2026-08-01,2027-07-31,12,720000,quarterly,advance,net 120,NZD,no,subscription
+FAM03-order1-P1,Jaerfield,FAM03-order1,2025-01-01,2026-12-31,24,91200,quarterly,advance,net 45,NZD,no,subscription
+FAM04-order1-P1,Noford,FAM04-order1,2024-09-01,2025-02-28,6,171360,quarterly,advance,net 90,AUD,no,subscription
+FAM04-order1-P2,Noford,FAM04-order1,2024-09-01,2027-08-31,36,403920,quarterly,advance,net 90,AUD,no,subscription
+FAM04-order2-P1,Noford,FAM04-order2,2025-03-01,2027-02-28,24,288000,quarterly,advance,net 45,AUD,no,subscription

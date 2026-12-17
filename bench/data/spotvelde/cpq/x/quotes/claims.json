@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Beithridge Ltée",
+ "template": "order_form",
+ "currency": "CAD",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Beithridge Ltée",
+  "billing_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "company_number": "REG-40580",
+  "registered_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Rook Vipryv",
+  "billing_email": "ap@beithridge.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Spotvelde Media",
+  "seller_address": "1200, rue de l'Exemple Ouest, bureau 410, Montréal (Québec) H3B 4W8",
+  "order_number": "X-SPOT-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Rollout with guaranteed savings for the field teams",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Beithridge Ltée only",
+  "data_region": "CA",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Spotvelde Media",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rook Vipryv",
+   "email": "rook.vipryv@beithridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Pruvur",
+   "email": "wren.pruvur@spotvelde.example",
+   "title": "Media Sales Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SPT-YEARL-AIRTI-AGREE"
+  },
+  {
+   "quantity": "20",
+   "sku": "SPT-STAND-SPOT"
+  }
+ ]
+}

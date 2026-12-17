@@ -1,0 +1,108 @@
+{
+ "name": "Order form: Dritheis K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 27,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Dritheis K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40247",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Odo Dreisbra",
+  "billing_email": "ap@dritheis.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Kioskara",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-KIOS-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Dritheis K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kioskara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Odo Dreisbra",
+   "email": "odo.dreisbra@dritheis.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ivo Shendtriand",
+   "email": "ivo.shendtriand@kioskara.example",
+   "title": "Site Sales Manager"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+     "quantity": "38",
+     "sku": "KSK-LEASE-FREEZ"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-04-01",
+     "sku": "KSK-LEASE-FREEZ"
+    },
+    {
+     "quantity": "2",
+     "sku": "KSK-RESTO-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+     "quantity": "63",
+     "sku": "KSK-LEASE-FREEZ"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+     "quantity": "63",
+     "sku": "KSK-LEASE-FREEZ"
+    }
+   ]
+  }
+ ]
+}

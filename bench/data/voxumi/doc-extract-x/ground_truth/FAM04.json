@@ -1,0 +1,378 @@
+{
+  "account": "Nistyl",
+  "account_id": "A00096",
+  "arr": [
+    {
+      "arr": 7080000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 7434000,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "KR",
+  "currency": "KRW",
+  "docs": [
+    {
+      "annuals": [
+        7080000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-18",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 30,
+      "number": "OF-2024-0419",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 7080000,
+          "end": "2026-02-28",
+          "fee": 14160000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 24000,
+          "qty": 295,
+          "start": "2024-03-01"
+        }
+      ],
+      "product": "Speech platform fee",
+      "quote_total": 14584800,
+      "recurring": 14160000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Moss Grourho",
+        "Kaia Bypryv"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 3545000
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 14160000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 7080000,
+        "kind": "drawdown",
+        "overage": 210,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        7434000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-02-17",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM04/renewal.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 24000,
+      "net_days": 90,
+      "number": "OF-2026-0429",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 7434000,
+          "end": "2027-02-28",
+          "fee": 7434000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 25200,
+          "qty": 295,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Speech platform fee",
+      "quote_total": 7434000,
+      "recurring": 7434000,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Quin Treixbriand",
+        "Vida Veigre"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 4465000
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2026-03-01",
+      "start_event": null,
+      "tcv": 7434000,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": {
+        "commitment": 7434000,
+        "kind": "drawdown",
+        "overage": 175,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2026-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-01-30",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2026-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-03-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 7080000,
+        "date": "2024-03-01",
+        "due": "2024-03-31",
+        "end": "2025-02-28",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 7080000,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2026-02-28",
+        "start": "2025-03-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 1858500,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 1858500,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 1858500,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 1858500,
+        "date": "2026-12-01",
+        "due": "2027-03-01",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Brohub Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 11",
+    "Billing and Payment": "Section 16",
+    "Business Continuity": "Section 6",
+    "Counterparts": "Section 6",
+    "Data Protection": "Section 7",
+    "Earlier Agreements": "Section 18",
+    "Fees": "Section 14",
+    "Governing Law": "Section 7",
+    "Indemnification": "Section 8",
+    "Insurance": "Section 8",
+    "Invalidity of Provisions": "Section 11",
+    "Liability": "Section 9",
+    "Non-Disclosure": "Section 5",
+    "Order of Precedence": "Section 10",
+    "Prevention of Bribery": "Section 3",
+    "Records and Inspection": "Section 4",
+    "Restrictions on Use": "Section 2",
+    "Service of Notices": "Section 10",
+    "Special Terms": "Section 1",
+    "Support": "Section 12",
+    "Term and Renewal": "Section 15",
+    "Usage": "Section 17",
+    "Warranties": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 7080000,
+      "doc": "order1",
+      "end": "2026-02-28",
+      "line": "Speech platform fee",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 7434000,
+      "doc": "renewal",
+      "end": "2027-02-28",
+      "line": "Speech platform fee",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "renew"
+}

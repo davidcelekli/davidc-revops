@@ -1,0 +1,368 @@
+{
+  "account": "Tiafield BV",
+  "account_id": "A00030",
+  "arr": [
+    {
+      "arr": 57600,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 65280,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 72960,
+      "date": "2026-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-02-28",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-013",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Esme Wirntoux",
+        "Zev Dysour"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        }
+      ],
+      "start": "2024-02-28"
+    },
+    {
+      "annuals": [
+        57600,
+        65280,
+        72960
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2024-0123",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 57600,
+          "end": "2025-03-31",
+          "fee": 57600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 180,
+          "qty": 320,
+          "start": "2024-04-01"
+        },
+        {
+          "annual": 65280,
+          "end": "2026-03-31",
+          "fee": 65280,
+          "label": "Year 2",
+          "months": 12,
+          "price": 204,
+          "qty": 320,
+          "start": "2025-04-01"
+        },
+        {
+          "annual": 72960,
+          "end": "2027-03-31",
+          "fee": 72960,
+          "label": "Year 3",
+          "months": 12,
+          "price": 228,
+          "qty": 320,
+          "start": "2026-04-01"
+        }
+      ],
+      "product": "Ledger suite plan",
+      "quote_total": 174297,
+      "recurring": 195840,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Juno Drounstoss",
+        "Vale Biamjousk"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 195840,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        },
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2024-10-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Orin Rythpel",
+        "Moss Gerndri"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        }
+      ],
+      "start": "2024-11-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-11-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.docx",
+      "format": "docx",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Kit Sysia",
+        "Quin Grypres"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        }
+      ],
+      "start": "2025-12-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 28800,
+        "date": "2024-04-01",
+        "due": "2024-07-30",
+        "end": "2024-09-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 28800,
+        "date": "2024-10-01",
+        "due": "2025-01-29",
+        "end": "2025-03-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 32640,
+        "date": "2025-04-01",
+        "due": "2025-07-30",
+        "end": "2025-09-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 32640,
+        "date": "2025-10-01",
+        "due": "2026-01-29",
+        "end": "2026-03-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 36480,
+        "date": "2026-04-01",
+        "due": "2026-07-30",
+        "end": "2026-09-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 36480,
+        "date": "2026-10-01",
+        "due": "2027-01-29",
+        "end": "2027-03-31",
+        "start": "2026-10-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Pobriath Inc",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 11",
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 9",
+    "Declarations and Contact Persons": "Section 14",
+    "Disruption of Deliveries": "Section 10",
+    "Extent of Liability": "Section 13",
+    "Fees": "Section 1",
+    "Integrity Clause": "Section 6",
+    "Passing this on to somebody else": "Section 7",
+    "Responsible Use of Models": "Section 5",
+    "Rights in Work Results": "Section 12",
+    "Safeguarding Clause": "Section 15",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "When the worst happens": "Section 8",
+    "When you need help": "Section 16"
+  },
+  "segments": [
+    {
+      "annual": 57600,
+      "doc": "order",
+      "end": "2025-03-31",
+      "line": "Ledger suite plan",
+      "start": "2024-04-01"
+    },
+    {
+      "annual": 65280,
+      "doc": "order",
+      "end": "2026-03-31",
+      "line": "Ledger suite plan",
+      "start": "2025-04-01"
+    },
+    {
+      "annual": 72960,
+      "doc": "order",
+      "end": "2027-03-31",
+      "line": "Ledger suite plan",
+      "start": "2026-04-01"
+    }
+  ],
+  "story": "amend"
+}

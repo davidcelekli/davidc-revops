@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Group means, CV, max/min and the reps outside the band match the scorecard and summary (Bram Bendzouss 31,713,000, +68%).",
+   "quote": "Bram Bendzouss,Enterprise,30,17,30,17,31713000,21845000,-9868000"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "AUD throughout; the one USD figure is a Bridge Group benchmark labelled as US and not converted.",
+   "quote": "- Amounts are in AUD (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column names match their contents, with the balance metric and band stated.",
+   "quote": "Main metric: potential. Band: ±15% of the peer mean"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholders; file names cited are the report's own outputs.",
+   "quote": "Per rep before and after: `before_after.csv`."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "13 + 24 = 37 moves, 13 of 134 and 24 of 240 companies, and reps still outside the band after the moves all agree with before_after.csv.",
+   "quote": "- Balance moves: **37** companies (8.7% of companies, 6.0% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The section opens with quotas at 0.58x of target and says to fix quotas before hiring; the 19-hire figure for a team of 14 is called a gap size, not a plan.",
+   "quote": "- **Quota check: quotas cover only 0.58x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

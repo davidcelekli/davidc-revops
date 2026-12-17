@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HAUL-Q001",
+      "quote_sha256": "27a809fef295a44c7ebd4a9bc392eac34da67da09621fe2ce8bfa094a3a77247",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Teo Nothji",
+          "email": "teo.nothji@hurline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Breiwiass",
+          "email": "faro.breiwiass@haulbrix.example"
+        }
+      ],
+      "document_sha256": "9110af04708b8eff8fa017a14ece8db3a6728f37e6102c6656f6b6e7f4bde9fc",
+      "manifest_sha256": "fd7cff07cc4c8438b98845befb4a7ebcece2f4e8a0c5aed0ab1cd260aac684eb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0e06f4c32fe3675497cae5e0db3565ba05d3e80a3e1cc9f34947d7d93e46c6c9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Teo Nothji",
+      "email": "teo.nothji@hurline.example",
+      "signature_text": "Teo Nothji",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9110af04708b8eff8fa017a14ece8db3a6728f37e6102c6656f6b6e7f4bde9fc",
+      "manifest_sha256": "fd7cff07cc4c8438b98845befb4a7ebcece2f4e8a0c5aed0ab1cd260aac684eb",
+      "prev_hash": "0e06f4c32fe3675497cae5e0db3565ba05d3e80a3e1cc9f34947d7d93e46c6c9",
+      "hash": "d2ddfdc7429414d6872716b487becdd007c2b5c4281c4356b916951ac8834568"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Breiwiass",
+      "email": "faro.breiwiass@haulbrix.example",
+      "signature_text": "Faro Breiwiass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9110af04708b8eff8fa017a14ece8db3a6728f37e6102c6656f6b6e7f4bde9fc",
+      "manifest_sha256": "fd7cff07cc4c8438b98845befb4a7ebcece2f4e8a0c5aed0ab1cd260aac684eb",
+      "prev_hash": "d2ddfdc7429414d6872716b487becdd007c2b5c4281c4356b916951ac8834568",
+      "hash": "88fa1b93359950d8954ba2d5391cafce7091eaa547b517d6963894781441ad8f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9110af04708b8eff8fa017a14ece8db3a6728f37e6102c6656f6b6e7f4bde9fc",
+      "manifest_sha256": "fd7cff07cc4c8438b98845befb4a7ebcece2f4e8a0c5aed0ab1cd260aac684eb",
+      "prev_hash": "88fa1b93359950d8954ba2d5391cafce7091eaa547b517d6963894781441ad8f",
+      "hash": "cf243be85630a1d3b7b506470d42ddf61efc42a12c5636ef0133931a3f1ae2a7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7fbc0c5c77ae2c6462c7402550066d93f1bceca0a261ca27d92eeb0e30525864",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9110af04708b8eff8fa017a14ece8db3a6728f37e6102c6656f6b6e7f4bde9fc",
+      "manifest_sha256": "fd7cff07cc4c8438b98845befb4a7ebcece2f4e8a0c5aed0ab1cd260aac684eb",
+      "prev_hash": "cf243be85630a1d3b7b506470d42ddf61efc42a12c5636ef0133931a3f1ae2a7",
+      "hash": "4d41c97bec91618bb528dc88e0801e190021876d10070f3e4cf42e690b161d4c"
+    }
+  ]
+}

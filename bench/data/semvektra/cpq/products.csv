@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+SMV-COMMI-PLATF-PLAN,Committed platform plan,platform,"Committed platform plan (platform, per year)",28900,year,recurring,true,USD
+SMV-DEDIC-ENDPO,Dedicated endpoint,seats,"Dedicated endpoint (seats, per endpoint)",330,endpoint,recurring,true,USD
+SMV-EMBED-CREDI-PACK,Embedding credit pack,credits,"Embedding credit pack (credits, per pack)",2300,pack,recurring,true,USD
+SMV-EVALU-WORKS,Evaluation workshop,services,"Evaluation workshop (services, per day)",2900,day,one_time,true,USD
+SMV-EXTRA-MODEL-CALL,Extra model call (thousand),credits,"Extra model call (thousand) (credits, per call)",2,call,usage,true,USD
+SMV-INDEX-MIGRA,Index migration,services,"Index migration (services, per project)",7200,project,one_time,true,USD
+SMV-RELEV-SUPPO,Relevance support,support,"Relevance support (support, per year)",10000,year,recurring,true,USD
+SMV-RERAN-CREDI-PACK,Reranking credit pack,credits,"Reranking credit pack (credits, per pack)",3500,pack,recurring,true,USD
+SMV-RETIR-VECTO-STORE,Retired vector store,addons,"Retired vector store (addons, per year)",3500,year,recurring,false,USD

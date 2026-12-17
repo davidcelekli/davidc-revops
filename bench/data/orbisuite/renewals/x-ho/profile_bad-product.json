@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "hr_module",
+  "supply_module"
+ ],
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "gadget",
+ "segment": "enterprise",
+ "signals": {
+  "processes_automated": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  },
+  "support_cases_reopened": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

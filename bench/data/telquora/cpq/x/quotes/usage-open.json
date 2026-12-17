@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Cocraft GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Cocraft GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40580",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Hale Niaska",
+  "billing_email": "ap@cocraft.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Cocraft GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Niaska",
+   "email": "hale.niaska@cocraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TLQ-NETWO-ACCES-PLAN"
+  },
+  {
+   "quantity": "60000",
+   "sku": "TLQ-DATA-TRAFF-MEGAB"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

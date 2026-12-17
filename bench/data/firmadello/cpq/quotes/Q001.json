@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "29 Example Road",
+    "billing_contact": "Tove Trahousk",
+    "billing_email": "ap@vugou.example",
+    "company_number": "CN-31942",
+    "name": "Vugou Inc",
+    "phone": "555-0113",
+    "po_number": "PO-7548",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-221748"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "FRM-COMPA-RECOR-LICEN"
+    },
+    {
+      "quantity": "60",
+      "sku": "FRM-NAMED-USER"
+    }
+  ],
+  "name": "Order form: Vugou Inc",
+  "signatories": [
+    {
+      "email": "tove.trahousk@vugou.example",
+      "name": "Tove Trahousk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.deivsto@firmadello.example",
+      "name": "Cass Deivsto",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Vugou Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FIRM-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Firmadello Inc.",
+    "seller_name": "Firmadello",
+    "use_case": "Analytics for Vugou Inc"
+  }
+}

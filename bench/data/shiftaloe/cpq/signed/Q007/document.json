@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zouloft Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Tiaskbryr",
+      "email": "orin.tiaskbryr@zouloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Trothiarn",
+      "email": "odo.trothiarn@shiftaloe.example",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "9b7f49ebd6076cfebc6ac19a5133904a0565dfa538be7cc1f9f5967635fe4650",
+    "document.html": "2cd4b46c9f8031a00dc38ab99a5f4a9bcdbc3726d5f2a1a56c60eeec9a490a36",
+    "document.pdf": "59fde49c628a532080bc9d58f7f3c5724d7e3770914f536dffe4d7449b0381e6"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "562fe8ca4902f0dacc18dd4820ba9513bdbc479e6c36da8a212ca15a0afe9a90",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

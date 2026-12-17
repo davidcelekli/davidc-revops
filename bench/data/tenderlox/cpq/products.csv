@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+TND-ANTEN-KIT,Antenna kit,consumables,"Antenna kit (consumables, per kit)",6300,kit,recurring,true,USD
+TND-BATTE-CASE,Battery case,consumables,"Battery case (consumables, per case)",4200,case,recurring,true,USD
+TND-ENCRY-FIELD-RADIO,Encrypted field radio,seats,"Encrypted field radio (seats, per radio)",12000,radio,recurring,true,USD
+TND-FIELD-SUPPO-CELL,Field support cell,support,"Field support cell (support, per year)",74000,year,recurring,true,USD
+TND-KEY-LOADI-SERVI,Key-loading service,service,"Key-loading service (service, per year)",15000,year,recurring,true,USD
+TND-NETWO-LICEN-SPARE,Network licence and spares cover,platform,"Network licence and spares cover (platform, per year)",210000,year,recurring,true,USD
+TND-OPERA-COURS,Operator course,services,"Operator course (services, per day)",21000,day,one_time,true,USD
+TND-RANGE-ACCEP-TEST,Range acceptance test,services,"Range acceptance test (services, per project)",52000,project,one_time,true,USD
+TND-RETIR-VEHIC-MOUNT,Retired vehicle mount,addons,"Retired vehicle mount (addons, per year)",25000,year,recurring,false,USD

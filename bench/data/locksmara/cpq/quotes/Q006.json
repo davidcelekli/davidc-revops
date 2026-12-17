@@ -1,0 +1,62 @@
+{
+  "currency": "SEK",
+  "customer": {
+    "billing_address": "14 Example Road",
+    "billing_contact": "Sian Bressjoum",
+    "billing_email": "ap@nuskvale.example",
+    "company_number": "CN-96833",
+    "name": "Nuskvale",
+    "phone": "555-0188",
+    "po_number": "PO-7040",
+    "registered_address": "30 Example Road",
+    "tax_id": "EX-TAX-721992"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+      "quantity": "12",
+      "sku": "LCK-CONNE-DOOR"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Nuskvale",
+  "signatories": [
+    {
+      "email": "sian.bressjoum@nuskvale.example",
+      "name": "Sian Bressjoum",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nell.voutrerk@locksmara.example",
+      "name": "Nell Voutrerk",
+      "role": "provider",
+      "title": "Property Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FI",
+    "entities_covered": "Nuskvale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LOCK-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SE",
+    "seller_legal_name": "Locksmara Inc.",
+    "seller_name": "Locksmara",
+    "use_case": "Automation for Nuskvale"
+  }
+}

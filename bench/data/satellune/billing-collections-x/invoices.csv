@@ -1,0 +1,23 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Bistack BV,FAM01-order-P1,2024-03-01,2024-04-15,2024-03-01,2024-08-31,204000000,KRW,invoice,recurring,paid,2024-04-15,Ada Jaltje
+B-FAM01-order-P2-001,Bistack BV,FAM01-order-P2,2024-09-01,2024-10-16,2024-09-01,2025-08-31,408000000,KRW,invoice,recurring,paid,2024-10-16,Ada Jaltje
+B-FAM01-order-P3-001,Bistack BV,FAM01-order-P3,2025-09-01,2025-10-16,2025-09-01,2026-08-31,816000000,KRW,invoice,recurring,paid,2025-10-16,Ada Jaltje
+B-FAM01-order-P4-001,Bistack BV,FAM01-order-P4,2026-09-01,2026-10-16,2026-09-01,2027-02-28,408000000,KRW,invoice,recurring,paid,2026-10-16,Ada Jaltje
+B-FAM02-order1-P1-001,Faemridge,FAM02-order1-P1,2024-06-01,2024-07-01,2024-06-01,2024-08-31,999600,EUR,invoice,recurring,paid,2024-07-01,Ada Jaltje
+B-FAM02-order1-P1-002,Faemridge,FAM02-order1-P1,2024-09-01,2024-10-01,2024-09-01,2024-11-30,999600,EUR,invoice,recurring,paid,2024-10-01,Ada Jaltje
+B-FAM02-order1-P1-003,Faemridge,FAM02-order1-P1,2024-12-01,2024-12-31,2024-12-01,2025-02-28,999600,EUR,invoice,recurring,paid,2024-12-31,Ada Jaltje
+B-FAM02-order1-P1-004,Faemridge,FAM02-order1-P1,2025-03-01,2025-03-31,2025-03-01,2025-05-31,999600,EUR,invoice,recurring,paid,2025-03-31,Ada Jaltje
+B-FAM02-order1-P1-005,Faemridge,FAM02-order1-P1,2025-06-01,2025-07-01,2025-06-01,2025-08-31,999600,EUR,invoice,recurring,paid,2025-07-01,Ada Jaltje
+B-FAM02-order1-P1-006,Faemridge,FAM02-order1-P1,2025-09-01,2025-10-01,2025-09-01,2025-11-30,999600,EUR,invoice,recurring,paid,2025-10-01,Ada Jaltje
+B-FAM02-order2-P1-001,Faemridge,FAM02-order2-P1,2025-06-01,2025-07-01,2025-06-01,2025-11-30,2040000,EUR,invoice,recurring,paid,2025-07-01,Ada Jaltje
+B-FAM02-order2-P1-002,Faemridge,FAM02-order2-P1,2025-12-01,2025-12-31,2025-12-01,2026-05-31,2040000,EUR,invoice,recurring,paid,2025-12-31,Ada Jaltje
+B-FAM02-order2-P2-001,Faemridge,FAM02-order2-P2,2026-06-01,2026-07-01,2026-06-01,2026-11-30,2040000,EUR,invoice,recurring,paid,2026-07-01,Ada Jaltje
+B-FAM03-order1-P1-001,Jirline,FAM03-order1-P1,2026-06-01,2026-08-30,2026-05-01,2026-05-31,320000,USD,invoice,recurring,paid,2026-08-30,Ada Jaltje
+B-FAM03-order1-P1-002,Jirline,FAM03-order1-P1,2026-07-01,2026-09-29,2026-06-01,2026-06-30,320000,USD,invoice,recurring,paid,2026-09-29,Ada Jaltje
+B-FAM03-order1-P1-003,Jirline,FAM03-order1-P1,2026-08-01,2026-10-30,2026-07-01,2026-07-31,320000,USD,invoice,recurring,paid,2026-10-30,Ada Jaltje
+B-FAM03-order1-P1-004,Jirline,FAM03-order1-P1,2026-09-01,2026-11-30,2026-08-01,2026-08-31,320000,USD,invoice,recurring,open,,Ada Jaltje
+B-FAM03-order1-P1-005,Jirline,FAM03-order1-P1,2026-10-01,2026-12-30,2026-09-01,2026-09-30,320000,USD,invoice,recurring,open,,Ada Jaltje
+B-FAM03-order1-P1-006,Jirline,FAM03-order1-P1,2026-11-01,2027-01-30,2026-10-01,2026-10-31,320000,USD,invoice,recurring,open,,Ada Jaltje
+B-FAM04-order-P1-001,Queidi,FAM04-order-P1,2024-02-01,2024-03-02,2024-02-01,2025-01-31,3960000,EUR,invoice,recurring,paid,2024-03-02,Ada Jaltje
+B-FAM04-order-P2-001,Neimbaev,FAM04-order-P2,2025-02-01,2025-03-03,2025-02-01,2026-01-31,3960000,EUR,invoice,recurring,paid,2025-03-03,Ada Jaltje
+B-FAM04-order-P3-001,Neimbaev,FAM04-order-P3,2026-02-01,2026-03-03,2026-02-01,2027-01-31,6360000,EUR,invoice,recurring,paid,2026-03-03,Ada Jaltje

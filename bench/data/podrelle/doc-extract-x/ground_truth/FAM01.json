@@ -1,0 +1,360 @@
+{
+  "account": "Rasbraesk SA",
+  "account_id": "A00277",
+  "arr": [
+    {
+      "arr": 6000,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 9600,
+      "date": "2025-05-01"
+    },
+    {
+      "arr": 12000,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 14400,
+      "date": "2027-05-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-09-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-018",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Liv Praegyrk",
+        "Jory Driarkraeth"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        }
+      ],
+      "start": "2024-09-29"
+    },
+    {
+      "annuals": [
+        6000,
+        9600,
+        12000,
+        14400
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0128",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 6000,
+          "end": "2025-04-30",
+          "fee": 3000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 240,
+          "qty": 25,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 9600,
+          "end": "2026-04-30",
+          "fee": 9600,
+          "label": "Period 2",
+          "months": 12,
+          "price": 240,
+          "qty": 40,
+          "start": "2025-05-01"
+        },
+        {
+          "annual": 12000,
+          "end": "2027-04-30",
+          "fee": 12000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 240,
+          "qty": 50,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 14400,
+          "end": "2027-10-31",
+          "fee": 7200,
+          "label": "Period 4",
+          "months": 6,
+          "price": 240,
+          "qty": 60,
+          "start": "2027-05-01"
+        }
+      ],
+      "product": "Planner subscription",
+      "quote_total": 34344,
+      "recurring": 31800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Liv Praegyrk",
+        "Juno Faskmy"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 12050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 31800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 90,
+          "what": "net_days"
+        },
+        {
+          "value": [
+            30,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 6,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-05-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Amos Mudeix",
+        "Cora Quaelstyn"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 120050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        }
+      ],
+      "start": "2025-06-01"
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        }
+      ],
+      "date": "2026-06-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.html",
+      "format": "html",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Soren Piasthund",
+        "Dov Naenou"
+      ],
+      "specials": [],
+      "start": "2026-07-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 6,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-10-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 31800,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2027-10-31",
+        "start": "2024-11-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Haemark AG",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "Applicable Law and Place of Jurisdiction": "Section 9",
+    "Billing and Payment": "Section 20",
+    "Claims by Third Parties": "Section 10",
+    "Fault Clearance on Equipment": "Section 16",
+    "Fees": "Section 18",
+    "Form of Conclusion": "Section 7",
+    "Getting in touch": "Section 13",
+    "House rules": "Section 3",
+    "If something goes wrong": "Section 12",
+    "Keeping things private": "Section 6",
+    "Nature of Generated Output": "Section 17",
+    "No favours": "Section 4",
+    "Ranking of the Tender Documents": "Section 14",
+    "Special Terms": "Section 2",
+    "Talking about each other in public": "Section 15",
+    "Term and Renewal": "Section 19",
+    "Training Data and Privacy": "Section 8",
+    "Transferability": "Section 5",
+    "Who owns what": "Section 11",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 6000,
+      "doc": "order",
+      "end": "2025-04-30",
+      "line": "Planner subscription",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 9600,
+      "doc": "order",
+      "end": "2026-04-30",
+      "line": "Planner subscription",
+      "start": "2025-05-01"
+    },
+    {
+      "annual": 12000,
+      "doc": "order",
+      "end": "2027-04-30",
+      "line": "Planner subscription",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 14400,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Planner subscription",
+      "start": "2027-05-01"
+    }
+  ],
+  "story": "amend"
+}

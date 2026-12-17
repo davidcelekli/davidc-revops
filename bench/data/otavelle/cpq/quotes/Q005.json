@@ -1,0 +1,57 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Wren Pymou",
+    "billing_email": "ap@wianhub.example",
+    "company_number": "CN-59599",
+    "name": "Wianhub",
+    "phone": "555-0135",
+    "po_number": "PO-4130",
+    "registered_address": "33 Example Road",
+    "tax_id": "EX-TAX-889317"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "54",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Wianhub",
+  "signatories": [
+    {
+      "email": "wren.pymou@wianhub.example",
+      "name": "Wren Pymou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.fossta@otavelle.example",
+      "name": "Cass Fossta",
+      "role": "provider",
+      "title": "Clinic Acquisition Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Wianhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Analytics for Wianhub"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "account": "Breltmark",
+  "account_id": "A00181",
+  "arr": [
+    {
+      "arr": 3984000,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 3187200,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "MX",
+  "currency": "MXN",
+  "docs": [
+    {
+      "annuals": [
+        3984000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 90,
+      "number": "OF-2024-0411",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 3984000,
+          "end": "2027-07-31",
+          "fee": 11952000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 9600,
+          "qty": 415,
+          "start": "2024-08-01"
+        }
+      ],
+      "product": "Pool supply agreement",
+      "quote_total": 11952000,
+      "recurring": 11952000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Sian Drernfylt",
+        "Wren Fogrourk"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 7968050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-04-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 11952000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 3187200,
+            "price": 7680,
+            "qty": 415
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-07-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/reprice.docx",
+      "format": "docx",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0411-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Kaia Dronthal",
+        "Ines Troubry"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 120050
+          }
+        }
+      ],
+      "start": "2025-08-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-05-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 3984000,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2025-07-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 3187200,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3187200,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Faewell",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 8",
+    "Billing and Payment": "Section 16",
+    "Countries and people we cannot serve": "Section 6",
+    "Extent of Liability": "Section 9",
+    "Fees": "Section 14",
+    "If someone sues you because of us": "Section 7",
+    "Personal data": "Section 5",
+    "Secrecy": "Section 4",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 15",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 11",
+    "What you can expect from us": "Section 13",
+    "When the worst happens": "Section 3",
+    "When you need help": "Section 12",
+    "Which page to follow": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 3984000,
+      "doc": "order",
+      "end": "2025-07-31",
+      "line": "Pool supply agreement",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 3187200,
+      "doc": "order",
+      "end": "2027-07-31",
+      "line": "Pool supply agreement",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "reprice"
+}

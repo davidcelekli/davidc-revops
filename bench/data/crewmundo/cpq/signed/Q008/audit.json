@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CREW-Q008",
+      "quote_sha256": "cf96f73f9fa3cb235cd4a1f53d5fcd2adb881c716d1e71c1f0800674525597bf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Dreindzeis",
+          "email": "rhea.dreindzeis@tialpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bryn Zoufaend",
+          "email": "bryn.zoufaend@crewmundo.example"
+        }
+      ],
+      "document_sha256": "2978e98cfc47036a8fddc8c4c229ef0a8859d06abde2027bef47a19489787dca",
+      "manifest_sha256": "88f59df68691d93ef010ca3b78fb78ab49f183756efc27454cad8eec83326149",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5f407d9ed2fe8e5bff97ad8b22a2d49bf9adb31c25dc3e219e15cc1d842fc64c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Dreindzeis",
+      "email": "rhea.dreindzeis@tialpoint.example",
+      "signature_text": "Rhea Dreindzeis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2978e98cfc47036a8fddc8c4c229ef0a8859d06abde2027bef47a19489787dca",
+      "manifest_sha256": "88f59df68691d93ef010ca3b78fb78ab49f183756efc27454cad8eec83326149",
+      "prev_hash": "5f407d9ed2fe8e5bff97ad8b22a2d49bf9adb31c25dc3e219e15cc1d842fc64c",
+      "hash": "dc73b469fda2741abec31e1dab9bc73b0cf025fa75cb1daa882b5e918f54224e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bryn Zoufaend",
+      "email": "bryn.zoufaend@crewmundo.example",
+      "signature_text": "Bryn Zoufaend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2978e98cfc47036a8fddc8c4c229ef0a8859d06abde2027bef47a19489787dca",
+      "manifest_sha256": "88f59df68691d93ef010ca3b78fb78ab49f183756efc27454cad8eec83326149",
+      "prev_hash": "dc73b469fda2741abec31e1dab9bc73b0cf025fa75cb1daa882b5e918f54224e",
+      "hash": "9d85835986017e3de8ad6e561381cbbcff96690618a0df9fc5b5003e9040e64d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2978e98cfc47036a8fddc8c4c229ef0a8859d06abde2027bef47a19489787dca",
+      "manifest_sha256": "88f59df68691d93ef010ca3b78fb78ab49f183756efc27454cad8eec83326149",
+      "prev_hash": "9d85835986017e3de8ad6e561381cbbcff96690618a0df9fc5b5003e9040e64d",
+      "hash": "07a5289ebfdc8f28d09d8e875b74f1fdfa530fe5f576bff4a98d990fc2da20ab"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c8fa94cbd600bf7ee4fc36343c829bd04f21c1c3b53d79eacd33f35fae44ef34",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2978e98cfc47036a8fddc8c4c229ef0a8859d06abde2027bef47a19489787dca",
+      "manifest_sha256": "88f59df68691d93ef010ca3b78fb78ab49f183756efc27454cad8eec83326149",
+      "prev_hash": "07a5289ebfdc8f28d09d8e875b74f1fdfa530fe5f576bff4a98d990fc2da20ab",
+      "hash": "f19dd72c55f505fc058fd0984abcd8e07399d94bf70525665c61e33bab1e932e"
+    }
+  ]
+}

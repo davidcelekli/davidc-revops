@@ -1,0 +1,22 @@
+{
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "signals": {
+  "boxes_delivered_vs_plan": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  },
+  "reindexing_rate": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "success_milestones": [
+  "scanning_rules_agreed",
+  "pilot_boxes_indexed",
+  "first_registry_live"
+ ],
+ "weights": "recommended"
+}

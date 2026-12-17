@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gryford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ugo Larkleis",
+      "email": "ugo.larkleis@gryford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Dungroum",
+      "email": "juno.dungroum@orbisuite.example",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bacb67fd49f36aa913a74271d3e30c914c2ab386b9d9cdebc7c61752808e0b65",
+    "document.html": "3d2837a21b00b5a830c3d8227d8098cd5b1ea56a20b6837b409edd94618ec282",
+    "document.pdf": "fb328fc674d9424d64c0a268d6faa5258d30c80e4dac861d0793c4e5b97d0cf1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "969dfb0599f13b46c899dea465d65caab818b77da7747b30c9efc8900aa52fbf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

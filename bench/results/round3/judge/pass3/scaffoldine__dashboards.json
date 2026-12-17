@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Closed won 2.0m vs target 1.7m, model 2.3m, waterfall and 47 of 302 losses match the data files.",
+   "quote": "No budget,47.0,4673284.9,47 of 302"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is labelled AUD; no other currency sign.",
+   "quote": "Bookings (AUD), FY2027-Q2 so far"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Tile and chart titles say what their numbers measure, including quarter and currency.",
+   "quote": "No budget is the commonest loss reason: 47 of 302 lost deals"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Visible text has no skill instructions or placeholders.",
+   "quote": "What the data says"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The pipeline-movement note says what is left 'has to cover the quarter', but the same dashboard says FY2027-Q2's target is already met (AUD 2.0m against 1.7m, 115%) and that open pipeline 'comes on top'. Nothing is left to cover.",
+   "quote": "more than the AUD 1.0m added: what is left has to cover the quarter"
+  }
+ ]
+}

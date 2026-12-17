@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Graelthub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Hovhiax",
+      "email": "tamsin.hovhiax@graelthub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dace Grunshi",
+      "email": "dace.grunshi@tenderlox.example",
+      "title": "Defence Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "202a40823e19665466daf1ab52973658b785633120b9c7a470134022709ff97c",
+    "document.html": "bac3b2c8cb81a96fed1bd02eabc3211ce1b4f04b9c73bd8059c47ded54ecba7b",
+    "document.pdf": "b4f612f565029afa9a846609e1bbd484eeb7e7775c733a68a0bbb0bdf53c15c5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3836201f6faf81f403afdfb89d79bd30536fd83e0089e817def781841e886e30",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

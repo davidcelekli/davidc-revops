@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PODR-Q009",
+      "quote_sha256": "a0493f8044877effbb57639d2920e9125bf17d988869051a9fd1859383f9e07d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ivo Ceme",
+          "email": "ivo.ceme@fiastoul.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Niavjuss",
+          "email": "sable.niavjuss@podrelle.example"
+        }
+      ],
+      "document_sha256": "3799614d86ddfce6864032693d6b1e6f4b1b0c47734c47ba4396d742d36f0562",
+      "manifest_sha256": "3060572ec2d5de29308c90c1b226d661f33a1329505b1d65f5c05049dcb3d43f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ce7b3a2ecfbde04051de4c079c8888dbc0159ecd9bf625b8ca6a1e19c37c2f28"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ivo Ceme",
+      "email": "ivo.ceme@fiastoul.example",
+      "signature_text": "Ivo Ceme",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3799614d86ddfce6864032693d6b1e6f4b1b0c47734c47ba4396d742d36f0562",
+      "manifest_sha256": "3060572ec2d5de29308c90c1b226d661f33a1329505b1d65f5c05049dcb3d43f",
+      "prev_hash": "ce7b3a2ecfbde04051de4c079c8888dbc0159ecd9bf625b8ca6a1e19c37c2f28",
+      "hash": "18307d05ffe8c39bd5b0d5615924eedc623eb79aa82998e567240a7e22d9981d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Niavjuss",
+      "email": "sable.niavjuss@podrelle.example",
+      "signature_text": "Sable Niavjuss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3799614d86ddfce6864032693d6b1e6f4b1b0c47734c47ba4396d742d36f0562",
+      "manifest_sha256": "3060572ec2d5de29308c90c1b226d661f33a1329505b1d65f5c05049dcb3d43f",
+      "prev_hash": "18307d05ffe8c39bd5b0d5615924eedc623eb79aa82998e567240a7e22d9981d",
+      "hash": "7df35f910d4a393bba955fdb47b23b84ab6886b618f700b0befb3201564b5602"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3799614d86ddfce6864032693d6b1e6f4b1b0c47734c47ba4396d742d36f0562",
+      "manifest_sha256": "3060572ec2d5de29308c90c1b226d661f33a1329505b1d65f5c05049dcb3d43f",
+      "prev_hash": "7df35f910d4a393bba955fdb47b23b84ab6886b618f700b0befb3201564b5602",
+      "hash": "ace94580f57d04a43f5fb487f25fdb43b6643efbd235aa7217deb9372f708909"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "98372297fcd9d5b968b5fd813ef08cc40629a8408a77d0d583ec3d37300fbb2a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3799614d86ddfce6864032693d6b1e6f4b1b0c47734c47ba4396d742d36f0562",
+      "manifest_sha256": "3060572ec2d5de29308c90c1b226d661f33a1329505b1d65f5c05049dcb3d43f",
+      "prev_hash": "ace94580f57d04a43f5fb487f25fdb43b6643efbd235aa7217deb9372f708909",
+      "hash": "3c0dddb2cd06c49a6f01f3bee0072832e2e1d1537b0fa4a73cc32d3922bde09b"
+    }
+  ]
+}

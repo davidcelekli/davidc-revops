@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SHIF-Q004",
+      "quote_sha256": "b042bf89c02930e5a8a486dd3a4405d15e5f04f6b6da8e47b0ed5b0e4a319661",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ada Poussgeirk",
+          "email": "ada.poussgeirk@samark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rhea Pouxliass",
+          "email": "rhea.pouxliass@shiftaloe.example"
+        }
+      ],
+      "document_sha256": "eba088da94965d50f646eb0e0bbdcc178c7d1a5cdd84646d02150f8bbaa63246",
+      "manifest_sha256": "b7c243314752489ed84e70efca09ade0b4c3c227fc956ddf658045d66acd3436",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4f13cf1d2360aa89a1d50e634d498a53363d13c9b1573004d9ea08ee4b30c78c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ada Poussgeirk",
+      "email": "ada.poussgeirk@samark.example",
+      "signature_text": "Ada Poussgeirk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "eba088da94965d50f646eb0e0bbdcc178c7d1a5cdd84646d02150f8bbaa63246",
+      "manifest_sha256": "b7c243314752489ed84e70efca09ade0b4c3c227fc956ddf658045d66acd3436",
+      "prev_hash": "4f13cf1d2360aa89a1d50e634d498a53363d13c9b1573004d9ea08ee4b30c78c",
+      "hash": "007911e47200bb6accd2a67587a862f77a34706ddcc1bdc126483104ecbfd02b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rhea Pouxliass",
+      "email": "rhea.pouxliass@shiftaloe.example",
+      "signature_text": "Rhea Pouxliass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eba088da94965d50f646eb0e0bbdcc178c7d1a5cdd84646d02150f8bbaa63246",
+      "manifest_sha256": "b7c243314752489ed84e70efca09ade0b4c3c227fc956ddf658045d66acd3436",
+      "prev_hash": "007911e47200bb6accd2a67587a862f77a34706ddcc1bdc126483104ecbfd02b",
+      "hash": "b06ea174ed86ef95d9a1c87e7182a415b848a9a4f14951da3219cb7236c091c0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eba088da94965d50f646eb0e0bbdcc178c7d1a5cdd84646d02150f8bbaa63246",
+      "manifest_sha256": "b7c243314752489ed84e70efca09ade0b4c3c227fc956ddf658045d66acd3436",
+      "prev_hash": "b06ea174ed86ef95d9a1c87e7182a415b848a9a4f14951da3219cb7236c091c0",
+      "hash": "74e83d8259bc9a1987061fcc304c2220b681377910bcef41b38c5634d6824393"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "33df7ce5a63a0735bad3dcd14e8c372d60a7a24f08c26a1fd4d3a54dd86a8da4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eba088da94965d50f646eb0e0bbdcc178c7d1a5cdd84646d02150f8bbaa63246",
+      "manifest_sha256": "b7c243314752489ed84e70efca09ade0b4c3c227fc956ddf658045d66acd3436",
+      "prev_hash": "74e83d8259bc9a1987061fcc304c2220b681377910bcef41b38c5634d6824393",
+      "hash": "6778fc0ed850dafdb355601ff39633ac29e86acc0aabf121129328f886781b4b"
+    }
+  ]
+}

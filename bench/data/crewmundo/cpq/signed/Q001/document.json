@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gyhub BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ugo Briarzou",
+      "email": "ugo.briarzou@gyhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Rethdria",
+      "email": "bram.rethdria@crewmundo.example",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "438d26b0d22152cd435b3f85cca81a004c87688b3098142774359d36d32bd694",
+    "document.html": "e036f465aac1c734e705c8c3f998897977bfcd18e414a05b7b6399b0100f31f9",
+    "document.pdf": "393646d506d9aec08d80cbbae01b0169cba0db79a6112d0c12a9bca6fd39a59f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d7ab7a03f0c3bfee84996885ff4e5072d9e7674dab92769ff604166fae3e2603",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

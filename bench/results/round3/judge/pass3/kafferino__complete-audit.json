@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 all show score 6, equal to report.json and to severity x effort (high x M, medium x S); quoted answers match; 19 + 238 = 257 and 4 high / 6 medium recompute.",
+   "quote": "Severity high, effort M, score 6. Page: `references/wiki/failure-modes/contact-only-at-renewal.md`."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount or currency sign appears; the report says no answer gave money.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (1.0, 1.0, 0.0, 1.0), scores follow the printed rule and stage finding counts match the findings listed.",
+   "quote": "| 4. Delivery and customer success | 1 | 0.0 | 0 | 2 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Paths are citations or templates for the reader. Plan step 10 ends in a cut-off phrase ('The parts with evidence:'), which is a drafting flaw, not an agent instruction or placeholder.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Low levels (support 0; marketing, renewals, sales and business development 1) fit the findings, for example marketing 'Counting leads' beside #9; owner count (10 of 10), metric count (13) and windows agree throughout.",
+   "quote": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three quote a mechanism with ids: no calls between onboarding and renewal (REN-Q02), hand set-up from email (SYS-Q02), five weekly meetings with nothing written down (CAD-Q01).",
+   "quote": "Nobody calls between onboarding and the renewal notice."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Openly puts three medium fixes before four high ones, gives the reason, states that exposure is unknown and makes sizing and deadlines the first step, with an instruction to swap. No urgent dated risk is documented.",
+   "quote": "If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "First-phase action #3 (every meeting ends with written actions) is owned by 'the meeting's chair', but the answer behind it describes five meetings a week, so this is however many people chair them. Nobody is accountable for the change across meetings by 2026-12-29.",
+   "quote": "Answers for it: the meeting's chair"
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase action #3 is proved only by CRM update cutoff compliance on open opportunities before the forecast call. That measures reps updating deals on time, not whether meetings produce written, owned actions that get closed, so it can rise or fall without testing the fix.",
+   "quote": "Proof: CRM update cutoff compliance measured on open opportunities in scope of the forecast call, at each cutoff, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 257 answered, one answer per finding, advises a second source, labels the two-field source rule an unsourced hypothesis, and says unassessed is not healthy.",
+   "quote": "19 of 257 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "Kafferino sells a physical product transactionally through partners, yet fix #2 tells it to capture data slices, field bundles, API keys, rate limits and credit balances, and the revenue-unit examples are ARR, contract value or usage revenue, with no order or unit sales. #2 carries a 'confirm it applies here' note but gives no version for shipped goods, and the only mention of the partner channel in the plan is as a lead-source value in #8.",
+   "quote": "for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances."
+  }
+ ]
+}

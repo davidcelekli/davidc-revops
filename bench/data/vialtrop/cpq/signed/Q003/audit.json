@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VIAL-Q003",
+      "quote_sha256": "d95db78a8ac96f5b52d4c3e4395de78643b102e7443236b8448aed6c7b62556d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Vaelfourk",
+          "email": "cass.vaelfourk@queiltsuss.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Jory Ceisjel",
+          "email": "jory.ceisjel@vialtrop.example"
+        }
+      ],
+      "document_sha256": "343f23914967cea306f63d6b6d266b6ee59cd9516789729b744b7f2e41faae26",
+      "manifest_sha256": "ee2df6e00d021f429c5610e77710bbe3d63de9b18a2c2c55a793619e90be5cc0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a55eed3e9e3a4155b74406f19945ea204bf0036a42c3629ce024337f507556fe"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Vaelfourk",
+      "email": "cass.vaelfourk@queiltsuss.example",
+      "signature_text": "Cass Vaelfourk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "343f23914967cea306f63d6b6d266b6ee59cd9516789729b744b7f2e41faae26",
+      "manifest_sha256": "ee2df6e00d021f429c5610e77710bbe3d63de9b18a2c2c55a793619e90be5cc0",
+      "prev_hash": "a55eed3e9e3a4155b74406f19945ea204bf0036a42c3629ce024337f507556fe",
+      "hash": "a3cf84d63af774f851d8371d38d91716069cd10667dd283b6d04a479473fd2fd"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Jory Ceisjel",
+      "email": "jory.ceisjel@vialtrop.example",
+      "signature_text": "Jory Ceisjel",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "343f23914967cea306f63d6b6d266b6ee59cd9516789729b744b7f2e41faae26",
+      "manifest_sha256": "ee2df6e00d021f429c5610e77710bbe3d63de9b18a2c2c55a793619e90be5cc0",
+      "prev_hash": "a3cf84d63af774f851d8371d38d91716069cd10667dd283b6d04a479473fd2fd",
+      "hash": "f589e60b44693f72dad09d8ee5290b04bc9dc28923d551f492c8f00ffa1eaaf3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "343f23914967cea306f63d6b6d266b6ee59cd9516789729b744b7f2e41faae26",
+      "manifest_sha256": "ee2df6e00d021f429c5610e77710bbe3d63de9b18a2c2c55a793619e90be5cc0",
+      "prev_hash": "f589e60b44693f72dad09d8ee5290b04bc9dc28923d551f492c8f00ffa1eaaf3",
+      "hash": "34e8685c4be601fc06c7c9f5228cf0411ba75b1b101099cd06f58fb9ebf76229"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e9965383699bf1f2964e890b14422db286b032caade377941305fca06e361278",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "343f23914967cea306f63d6b6d266b6ee59cd9516789729b744b7f2e41faae26",
+      "manifest_sha256": "ee2df6e00d021f429c5610e77710bbe3d63de9b18a2c2c55a793619e90be5cc0",
+      "prev_hash": "34e8685c4be601fc06c7c9f5228cf0411ba75b1b101099cd06f58fb9ebf76229",
+      "hash": "a19f6dbe784ef801e005d80d464728cb8201299863a3107d0040a24e87c1ed90"
+    }
+  ]
+}

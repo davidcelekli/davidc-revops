@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Heiscraft",
+      "value": "Heiscraft"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 May 2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Heiscraft",
+      "value": "Heiscraft Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 67",
+      "value": "Net 60"
+    }
+  ]
+}

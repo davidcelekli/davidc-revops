@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Renewal price increase cap: 6% over the fees for the preceding term.",
+      "value": 6
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Fugaess",
+      "value": "Fugaess"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: October 1, 2024",
+      "value": "2024-10-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Renewal price increase cap: 6% over the fees for the preceding term.",
+      "value": 7
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Client: Fugaess",
+      "value": "Fugaess Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-6",
+      "page": 1,
+      "quote": "Renewal price increase cap: 13% over the fees for the preceding term.",
+      "value": 6
+    }
+  ]
+}

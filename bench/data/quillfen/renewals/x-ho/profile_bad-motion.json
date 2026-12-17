@@ -1,0 +1,17 @@
+{
+ "motion": "inbound",
+ "segment": "smb",
+ "signals": {
+  "instruments_in_date": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "repeat_failures": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 20
+  }
+ },
+ "weights": "start"
+}

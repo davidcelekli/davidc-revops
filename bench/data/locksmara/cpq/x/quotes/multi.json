@@ -1,0 +1,130 @@
+{
+ "name": "Order form: Zuxford Ltd",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 48,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Zuxford Ltd",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40210",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Greer Soundgry",
+  "billing_email": "ap@zuxford.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Locksmara",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-LOCK-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zuxford Ltd only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Locksmara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Greer Soundgry",
+   "email": "greer.soundgry@zuxford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Tamsin Drissym",
+   "email": "tamsin.drissym@locksmara.example",
+   "title": "Property Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "192",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "1",
+     "sku": "LCK-LOCK-OUT-LINE"
+    },
+    {
+     "quantity": "1",
+     "sku": "LCK-DOOR-SURVE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "192",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "1",
+     "sku": "LCK-LOCK-OUT-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "192",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "1",
+     "sku": "LCK-LOCK-OUT-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "LCK-BUILD-ACCES-PLAN"
+    },
+    {
+     "quantity": "192",
+     "sku": "LCK-CONNE-DOOR"
+    },
+    {
+     "quantity": "1",
+     "sku": "LCK-LOCK-OUT-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

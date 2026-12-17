@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briarkdral",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Preigraem",
+      "email": "jory.preigraem@briarkdral.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Niarnleiss",
+      "email": "faro.niarnleiss@semvektra.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3d3e51463a0fb0c5ce3cc75be6cd07e4553b6b81726b003ec3fb8e47ef0787bd",
+    "document.html": "19a9ad4a753dbb903e860fb3d2340c704c507e955820154d63e410b9e0671852",
+    "document.pdf": "a5131ae6f53cce4c568624a47271c1e1759379d2ed75e02f8f50bf7c510d8b16"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "a1194635b2d6307f1a2d1dcc67ace0567db8695d83939d02f289573781d95354",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

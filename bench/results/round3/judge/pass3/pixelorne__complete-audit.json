@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 show scores 9, 6, 6, 6, 4, equal to report.json and to severity x effort; quoted answers match; 19 + 228 = 247 and 4 high / 6 medium recompute.",
+   "quote": "Severity medium, effort S, score 6. Page: `references/wiki/failure-modes/undefined-win-rate.md`."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Dollar amounts ($20,000, $200,000, $25,000, $100,000, $30,000) appear in finding 9 and again in its plan step, though the company's own data carries no currency: the only money heard is 'two thousand a year'. They are attributed to other companies, but the report never says Pixelorne's currency is unknown or that the floors need converting.",
+   "quote": "one product-led company considers redlines only above $20,000 a year"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (marketing 1.5 from 2 and 1; sales 1.0 from 1, 1, 1), scores follow the printed rule, and the missing metric for #5 is labelled 'none named'.",
+   "quote": "| 1. Marketing and demand | 2 | 1.5 | 1 | 3 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Finding 10's owner line, repeated in the days 61-90 plan step, tells the reader to use 'the pack's territory skill': a pointer to the agent's own tool pack, which no sales or finance leader has or would understand.",
+   "quote": "RevOps with sales leadership, using the pack's territory skill."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The summary says no answer gives the customers behind a finding, but finding 8 quotes an answer that does: customers learned of the price change from the invoice and about forty were refunded.",
+   "quote": "They found out from the invoice. We refunded about forty and stopped counting."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three quote a mechanism and its source: CSM gets only a name and date (ONB-Q01), kickoff without a written plan (ONB-Q04), win rate computed differently by report (PIP-Q06).",
+   "quote": "It depends on the report. Some leave out the no-decisions, some divide by everything opened."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Starts with the high-severity root cause (#1 causes #2), explains why medium #3 precedes #2, #4 and #10, why #6 must precede #10, and sizes exposure and deadlines by day 7 first.",
+   "quote": "#6 is a cause of a high finding and has to be fixed before it; #10 takes longer (effort L)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Each first-phase step has one role and date: RevOps leader for sizing, baseline and the win-rate definition, head of customer success for the handoff template, with RevOps named to build it.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase fix #3 (write one win-rate definition) is proved by win rate itself against a baseline taken before the definition exists. With reports using different denominators, that baseline is not comparable, and a moved win rate would show the formula changed, not that the reports now agree. Nothing measures whether reports use the one definition.",
+   "quote": "Proof: Opportunity win rate measured on opportunities closed in the period, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 247 answered, single-answer support for all ten findings, the second-source check, and labels the hierarchy rule an unsourced hypothesis.",
+   "quote": "19 of 247 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Admits the fiscal calendar and revenue unit are unknown and counts days; leads with onboarding, win rate and signup-account fixes that fit a small-business SaaS. The usage forecast (#4) is flagged as out of scope for a seat-priced firm, though the answer heard does mention commitments. External floors are attributed to named kinds of company.",
+   "quote": "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters"
+  }
+ ]
+}

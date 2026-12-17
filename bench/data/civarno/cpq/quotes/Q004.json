@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "58 Example Road",
+    "billing_contact": "Ulla Grudreis",
+    "billing_email": "ap@quundmark.example",
+    "company_number": "CN-17384",
+    "name": "Quundmark",
+    "phone": "555-0181",
+    "po_number": "PO-3396",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-195171"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "CVR-COUNT-EDITI"
+    },
+    {
+      "quantity": "43",
+      "sku": "CVR-INSPE-LICEN"
+    }
+  ],
+  "name": "Order form: Quundmark",
+  "signatories": [
+    {
+      "email": "ulla.grudreis@quundmark.example",
+      "name": "Ulla Grudreis",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.culsern@civarno.example",
+      "name": "Dov Culsern",
+      "role": "provider",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Quundmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIVA-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Civarno Inc.",
+    "seller_name": "Civarno",
+    "use_case": "Compliance for Quundmark"
+  }
+}

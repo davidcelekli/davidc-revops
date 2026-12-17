@@ -1,0 +1,7 @@
+{"name": "revops-bench data-audit messy 03", "schema": "gradia.agent-eval.dataset.v1", "cases": [
+{"baseline": {"duration_ms": 1673.419, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "voxumi-DA-messy_trailing_whitespace-01"},
+{"baseline": {"duration_ms": 2031.591, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wistmoor-DA-messy_crm_headers-01"},
+{"baseline": {"duration_ms": 1857.516, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wistmoor-DA-messy_trailing_whitespace-01"},
+{"baseline": {"duration_ms": 1809.141, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wrenhalt-DA-messy_cp1252-01"},
+{"baseline": {"duration_ms": 1915.781, "output": {"hit": true, "ran": true, "value": 0.0}, "status": "completed"}, "expected": {"hit": true, "ran": true}, "id": "wrenhalt-DA-messy_crm_headers-01"}
+]}

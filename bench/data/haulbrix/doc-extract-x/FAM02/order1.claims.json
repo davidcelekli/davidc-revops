@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 2,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Zalvale Pty Ltd",
+      "value": "Zalvale Pty Ltd"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Expiry Date: October 31, 2026",
+      "value": "2026-10-31"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signature Date: October 9, 2023",
+      "value": "2023-10-09"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": false
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Billing Frequency: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Payment Terms: Net 37",
+      "value": "Net 30"
+    }
+  ]
+}

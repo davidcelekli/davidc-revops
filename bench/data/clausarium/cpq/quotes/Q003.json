@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Dace Wousu",
+    "billing_email": "ap@briagrove.example",
+    "company_number": "CN-57904",
+    "name": "Briagrove",
+    "phone": "555-0135",
+    "po_number": "PO-3258",
+    "registered_address": "78 Example Road",
+    "tax_id": "EX-TAX-591252"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "23",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Briagrove",
+  "signatories": [
+    {
+      "email": "dace.wousu@briagrove.example",
+      "name": "Dace Wousu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nell.zostass@clausarium.example",
+      "name": "Nell Zostass",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Briagrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Automation for Briagrove"
+  }
+}

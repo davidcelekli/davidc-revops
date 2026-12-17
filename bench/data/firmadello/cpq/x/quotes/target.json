@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Koridge Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Koridge Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40358",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Cora Berjurk",
+  "billing_email": "ap@koridge.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Firmadello",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-FIRM-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Koridge Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Firmadello",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Berjurk",
+   "email": "cora.berjurk@koridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Deivsto",
+   "email": "cass.deivsto@firmadello.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "FRM-START-RECOR-LICEN"
+  },
+  {
+   "quantity": "186",
+   "total": "18500",
+   "sku": "FRM-NAMED-USER"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,311 @@
+{
+  "account": "Tiasport",
+  "account_id": "A00013",
+  "arr": [
+    {
+      "arr": 151200000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-01-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-12-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-017",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Faro Tafuth",
+        "Noor Stawourn"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2023-12-12"
+    },
+    {
+      "annuals": [
+        151200000
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-20",
+      "discount": 10,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 30,
+      "number": "OF-2024-0127",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 151200000,
+          "end": "2026-12-31",
+          "fee": 453600000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 4320000,
+          "qty": 35,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Monitoring base licence",
+      "quote_total": 435456000,
+      "recurring": 453600000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Vale Valtru",
+        "Ada Tiandpu"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 90725000
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.5"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 453600000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 151200000,
+        "kind": "drawdown",
+        "overage": 260,
+        "rollover": 25
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": {
+            "end": "2027-12-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-07-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lene Nandhae",
+        "Ivo Niaxhuth"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 15000
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 15000
+          }
+        }
+      ],
+      "start": "2024-08-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 60,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.md",
+      "format": "md",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Vale Valtru",
+        "Moss Nyrkje"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 15000
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-12-15"
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 453600000,
+        "date": "2024-01-01",
+        "due": "2024-03-01",
+        "end": "2026-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 151200000,
+        "date": "2027-01-01",
+        "due": "2027-03-02",
+        "end": "2027-12-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Siapoint",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 7",
+    "Disruption of Deliveries": "Section 8",
+    "Fees": "Section 1",
+    "Freedom of Information and Announcements": "Section 12",
+    "If we cannot agree": "Section 9",
+    "Rights in Work Results": "Section 10",
+    "Rights of the Court of Auditors": "Section 6",
+    "Safeguarding Clause": "Section 13",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "Use of Third Parties in Performance": "Section 14",
+    "What carries on afterwards": "Section 16",
+    "What you can expect from us": "Section 17",
+    "When you need help": "Section 15",
+    "Which page to follow": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 151200000,
+      "doc": "order",
+      "end": "2027-12-31",
+      "line": "Monitoring base licence",
+      "start": "2024-01-01"
+    }
+  ],
+  "story": "amend"
+}

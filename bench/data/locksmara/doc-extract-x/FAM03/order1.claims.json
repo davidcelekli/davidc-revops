@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "arr",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Annual Fee: SEK 1.382.400,00",
+      "value": "1382400.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Leido AG",
+      "value": "Leido AG"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: SEK 2.764.800,00",
+      "value": "2764800.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Billing: Quarterly in advance",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Annual Fee: SEK 1.382.400,00",
+      "value": "1520640.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "75 days"
+    },
+    {
+      "field": "discount",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Discount: 20% off list price.",
+      "value": 20
+    },
+    {
+      "field": "arr",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Annual Fee: SEK 8.382.400,00",
+      "value": "1382400.00"
+    }
+  ]
+}

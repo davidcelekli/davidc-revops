@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tysdi",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Soren Wouny",
+      "email": "soren.wouny@tysdi.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Rynpu",
+      "email": "zev.rynpu@tokenwharf.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "730ca23afe902e7035f91afed1707c8f8010bbab23157da056c6a1ebd0e736fd",
+    "document.html": "faaf0d5715e3d6b98c913a6e790daa053c5d03858e85756ba4f1464fb0780787",
+    "document.pdf": "950c96187e40fef02a19e5267509e17d83384d49f46fb8cbb8a097393987c6bb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6e3774f8c10e60f5c05dcd90af2ede85dd796f0c81eeaf827472b04177dc22b2",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Vaelcraft SA",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Vaelcraft SA",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40543",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Quin Ceineirk",
+  "billing_email": "ap@vaelcraft.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vaelcraft SA only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Quin Ceineirk",
+   "email": "quin.ceineirk@vaelcraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "MLG-LEDGE-SUITE-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "MLG-EXTEN-HOURS-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "MLG-OFFIC-USER"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MLG-DATA-CONVE"
+  }
+ ]
+}

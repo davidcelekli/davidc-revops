@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CPQ-Q07": {
+   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q10": {
+   "answer": "An email with the customer's name. What was promised stays with the rep.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "DDK-Q09": {
+   "answer": "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "DMO-Q03": {
+   "answer": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "account-hierarchy-missing"
+   ]
+  },
+  "DMO-Q08": {
+   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undocumented-crm-fields"
+   ]
+  },
+  "FCS-Q01": {
+   "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q01": {
+   "answer": "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q03": {
+   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q13": {
+   "answer": "It sits with no owner. We found ninety of them last month.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unassigned-leads"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Sales and marketing each claim the same deals; the last campaign import overwrote the source.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "pipeline-credit-disputed"
+   ]
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
+  },
+  "PIP-Q05": {
+   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "fixed-coverage-rule"
+   ]
+  },
+  "REN-Q05": {
+   "answer": "Nothing. The renewal is created by hand when someone remembers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewal-not-created-at-close"
+   ]
+  },
+  "REN-Q10": {
+   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q11": {
+   "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q07": {
+   "answer": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unplanned-ramp-and-attrition"
+   ]
+  },
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+   "evidence": "interview",
+   "heard": []
+  }
+ },
+ "maturity": {
+  "customer-support": {
+   "evidence": "rubric line read out and agreed",
+   "level": 4
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 3
+  }
+ }
+}

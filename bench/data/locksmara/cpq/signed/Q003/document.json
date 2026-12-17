@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Leiridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wilf Thaltcei",
+      "email": "wilf.thaltcei@leiridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Tuthgru",
+      "email": "bram.tuthgru@locksmara.example",
+      "title": "Property Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "73b3f82159b1eff9d1c8104f319b78d5a750e1330830ff921017fe6bf3cb3e43",
+    "document.html": "a9b4b7864d2c9c483bc261fa0a2330595aabfbe965a7085da1ca94d4695be35b",
+    "document.pdf": "91c958b5afac588202490a5a67d4fe5999a738a3ad8f93b70967bce0fddffd12"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4ca19a01f3d9bf715a2461ddb597c9f59835ac24ec7b117452ad5de72fe9f66e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

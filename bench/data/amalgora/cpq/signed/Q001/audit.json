@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMAL-Q001",
+      "quote_sha256": "602b3989d907e0b79ee3806a6ba7aa722d1e00c32f1f58513a3dfe2cfb5240bf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Brirstia",
+          "email": "milo.brirstia@trombase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Cibre",
+          "email": "calla.cibre@amalgora.example"
+        }
+      ],
+      "document_sha256": "f26ecaaeacbaa98f6a27dbd398ea4430cd0c7589ea7407ef01754fcc6e735c8f",
+      "manifest_sha256": "49d83bf6b22e83c3df7b4f2f32cc5829e764ec4726d92d95bb4bb45bb974b943",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9eda71457862e0c89f16823fb4d9889155f84a514cf848ad58c242edb9de9abd"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Brirstia",
+      "email": "milo.brirstia@trombase.example",
+      "signature_text": "Milo Brirstia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f26ecaaeacbaa98f6a27dbd398ea4430cd0c7589ea7407ef01754fcc6e735c8f",
+      "manifest_sha256": "49d83bf6b22e83c3df7b4f2f32cc5829e764ec4726d92d95bb4bb45bb974b943",
+      "prev_hash": "9eda71457862e0c89f16823fb4d9889155f84a514cf848ad58c242edb9de9abd",
+      "hash": "e83882c9540286c769c5f5f54e0a0b9e17240c479dc52c1e8edb36e9ac2f1865"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Cibre",
+      "email": "calla.cibre@amalgora.example",
+      "signature_text": "Calla Cibre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f26ecaaeacbaa98f6a27dbd398ea4430cd0c7589ea7407ef01754fcc6e735c8f",
+      "manifest_sha256": "49d83bf6b22e83c3df7b4f2f32cc5829e764ec4726d92d95bb4bb45bb974b943",
+      "prev_hash": "e83882c9540286c769c5f5f54e0a0b9e17240c479dc52c1e8edb36e9ac2f1865",
+      "hash": "3c3866e0ae57c80e15ee9f58c84226b6bf36794bf2cde22ca207cfc487bd92ca"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f26ecaaeacbaa98f6a27dbd398ea4430cd0c7589ea7407ef01754fcc6e735c8f",
+      "manifest_sha256": "49d83bf6b22e83c3df7b4f2f32cc5829e764ec4726d92d95bb4bb45bb974b943",
+      "prev_hash": "3c3866e0ae57c80e15ee9f58c84226b6bf36794bf2cde22ca207cfc487bd92ca",
+      "hash": "755351a7b6e6d46c307b1e795d78655bf489867cdce520ab7ef89d922fdb46b5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "411c7c52b8389eff48665491779ec39df837a4c2ed2449a99d6bf3901d6d84ab",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f26ecaaeacbaa98f6a27dbd398ea4430cd0c7589ea7407ef01754fcc6e735c8f",
+      "manifest_sha256": "49d83bf6b22e83c3df7b4f2f32cc5829e764ec4726d92d95bb4bb45bb974b943",
+      "prev_hash": "755351a7b6e6d46c307b1e795d78655bf489867cdce520ab7ef89d922fdb46b5",
+      "hash": "a48aed59f774fb612a18989f8194344bbb14c28eb78fc275ddc1244ebfa3c1dd"
+    }
+  ]
+}

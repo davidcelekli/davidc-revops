@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PAWM-Q008",
+      "quote_sha256": "37b5dc5ea732bb2058fdcb74ab928aad1389cb7134ebdc7a1bcab64a01a0de8e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dorin Sussquo",
+          "email": "dorin.sussquo@dialoft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Caexmix",
+          "email": "fia.caexmix@pawmetrik.example"
+        }
+      ],
+      "document_sha256": "6ada02987fc6cbd566c4b41eaf0b7cd9a4995cac17ae8ec4b2fe5a59b1966a1f",
+      "manifest_sha256": "643c870f54e9b2992474a5a366852cc87b5cec10bce8cff0ffe7202b629d5fa6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "df81dbf79f0cb8454024898891871ea677142a600e493597ac6725572f95a0cf"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dorin Sussquo",
+      "email": "dorin.sussquo@dialoft.example",
+      "signature_text": "Dorin Sussquo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6ada02987fc6cbd566c4b41eaf0b7cd9a4995cac17ae8ec4b2fe5a59b1966a1f",
+      "manifest_sha256": "643c870f54e9b2992474a5a366852cc87b5cec10bce8cff0ffe7202b629d5fa6",
+      "prev_hash": "df81dbf79f0cb8454024898891871ea677142a600e493597ac6725572f95a0cf",
+      "hash": "190d6ff2eada7ddf151743c6f298a07e0dd7529a3ab63561ae5d4b3156cf9717"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Caexmix",
+      "email": "fia.caexmix@pawmetrik.example",
+      "signature_text": "Fia Caexmix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6ada02987fc6cbd566c4b41eaf0b7cd9a4995cac17ae8ec4b2fe5a59b1966a1f",
+      "manifest_sha256": "643c870f54e9b2992474a5a366852cc87b5cec10bce8cff0ffe7202b629d5fa6",
+      "prev_hash": "190d6ff2eada7ddf151743c6f298a07e0dd7529a3ab63561ae5d4b3156cf9717",
+      "hash": "3b21f9172d5e4a444e60855054e252da7e1d52510aa15af3a46f19bc2d61b8b9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6ada02987fc6cbd566c4b41eaf0b7cd9a4995cac17ae8ec4b2fe5a59b1966a1f",
+      "manifest_sha256": "643c870f54e9b2992474a5a366852cc87b5cec10bce8cff0ffe7202b629d5fa6",
+      "prev_hash": "3b21f9172d5e4a444e60855054e252da7e1d52510aa15af3a46f19bc2d61b8b9",
+      "hash": "d22b54da47e6e97cd7a3917356d6835072de02ad346027700c6e908be04fe326"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "15e316fee2146b8ffbb61d0a300200aa41077f3e3cc78ebb6ad6f202af93b4e8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6ada02987fc6cbd566c4b41eaf0b7cd9a4995cac17ae8ec4b2fe5a59b1966a1f",
+      "manifest_sha256": "643c870f54e9b2992474a5a366852cc87b5cec10bce8cff0ffe7202b629d5fa6",
+      "prev_hash": "d22b54da47e6e97cd7a3917356d6835072de02ad346027700c6e908be04fe326",
+      "hash": "4342881b4f9e1db4cce2a33b231ed0bb495914998409f917e54bfb9106ae0e01"
+    }
+  ]
+}

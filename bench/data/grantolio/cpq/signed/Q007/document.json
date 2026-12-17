@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Beimhub LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Quijae",
+      "email": "quin.quijae@beimhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Geizo",
+      "email": "dorin.geizo@grantolio.example",
+      "title": "First Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ea89c624f837752dfc187232b7380337d503c6f1cd8bb98b58f60fa703519bb1",
+    "document.html": "ac559289d53d34e47bce71e501ab350636d09b04939eb7b310b8566f0290625e",
+    "document.pdf": "cb2afe140ed2187b50a62cb618ab72d91804b5c239fbfb21969b3e610b4e96ed"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c0eb073efff4dbfa2e55b0b987e84fad6d7465ad8383bbfdecd610de8cf30d98",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

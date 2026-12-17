@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Faltnu GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Faltnu GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40395",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Hollis Ceiweim",
+  "billing_email": "ap@faltnu.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Faltnu GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hollis Ceiweim",
+   "email": "hollis.ceiweim@faltnu.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "MLG-LEDGE-SUITE-PLAN"
+    },
+    {
+     "quantity": "242",
+     "discount_percent": "3.35",
+     "sku": "MLG-OFFIC-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "MLG-EXTEN-HOURS-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

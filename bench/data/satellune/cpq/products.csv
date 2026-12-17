@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,EUR
+SHARED-DISH,Shared Dish,platform,"Shared Dish (platform, per year)",1798000,year,recurring,true,EUR
+STL-ANTEN-SERVI,Antenna under service,seats,"Antenna under service (seats, per antenna)",103000,antenna,recurring,true,EUR
+STL-CRYO-COOLE-EXCHA,Cryo-cooler exchange,consumables,"Cryo-cooler exchange (consumables, per unit)",36000,unit,recurring,true,EUR
+STL-OPERA-CERTI,Operator certification,services,"Operator certification (services, per day)",180000,day,one_time,true,EUR
+STL-PASS-CRITI-SUPPO,Pass-critical support,support,"Pass-critical support (support, per year)",630000,year,recurring,true,EUR
+STL-RADOM-PANEL,Radome panel,spares,"Radome panel (spares, per panel)",54000,panel,recurring,true,EUR
+STL-RETIR-ANALO-RECEI,Retired analogue receiver,addons,"Retired analogue receiver (addons, per year)",220000,year,recurring,false,EUR
+STL-SITE-LICEN-STUDY,Site and licence study,services,"Site and licence study (services, per project)",450000,project,one_time,true,EUR
+STL-STATI-OPERA-AGREE,Station operations agreement,platform,"Station operations agreement (platform, per year)",1798000,year,recurring,true,EUR
+STL-YEARL-ALIGN,Yearly alignment,service,"Yearly alignment (service, per antenna)",72000,antenna,recurring,true,EUR

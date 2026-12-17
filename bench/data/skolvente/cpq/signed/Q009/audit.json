@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SKOL-Q009",
+      "quote_sha256": "dd70568640a6cfe7987dc4ba8a70d8f312503c9e0e97bed16499fe59c0320560",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Keld Draeniv",
+          "email": "keld.draeniv@hossfa.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Quaevgrae",
+          "email": "pia.quaevgrae@skolvente.example"
+        }
+      ],
+      "document_sha256": "b02279845d06a98cb094e7de04aca94bbda018423ef0b03de1ef8aca0c46844f",
+      "manifest_sha256": "730350aff2c7fdaac10fe2f0c05525368aaf813d2cd09d6a2b7660f670a6d2c6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d968535046ae040e16564e9dfc3167791d14875b33c03e831820e8f4467d804f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Keld Draeniv",
+      "email": "keld.draeniv@hossfa.example",
+      "signature_text": "Keld Draeniv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b02279845d06a98cb094e7de04aca94bbda018423ef0b03de1ef8aca0c46844f",
+      "manifest_sha256": "730350aff2c7fdaac10fe2f0c05525368aaf813d2cd09d6a2b7660f670a6d2c6",
+      "prev_hash": "d968535046ae040e16564e9dfc3167791d14875b33c03e831820e8f4467d804f",
+      "hash": "31c98cabbda94c8750c85c2d599dba9e019643b937385cdc7af7fcbb0b5addd9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Quaevgrae",
+      "email": "pia.quaevgrae@skolvente.example",
+      "signature_text": "Pia Quaevgrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b02279845d06a98cb094e7de04aca94bbda018423ef0b03de1ef8aca0c46844f",
+      "manifest_sha256": "730350aff2c7fdaac10fe2f0c05525368aaf813d2cd09d6a2b7660f670a6d2c6",
+      "prev_hash": "31c98cabbda94c8750c85c2d599dba9e019643b937385cdc7af7fcbb0b5addd9",
+      "hash": "fa2c24303fb78c514703e02f77b23c4508d351d95a70365534fe5e1474bf9da3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b02279845d06a98cb094e7de04aca94bbda018423ef0b03de1ef8aca0c46844f",
+      "manifest_sha256": "730350aff2c7fdaac10fe2f0c05525368aaf813d2cd09d6a2b7660f670a6d2c6",
+      "prev_hash": "fa2c24303fb78c514703e02f77b23c4508d351d95a70365534fe5e1474bf9da3",
+      "hash": "5763018c45af0baaa56f183fd5f2b1b1f5a9c098c3b4f8946f5b2d5eb4ab6722"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6a23838d6af77c90b647e957d27d66144b47984d9a8e3a69820d20e34b177711",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b02279845d06a98cb094e7de04aca94bbda018423ef0b03de1ef8aca0c46844f",
+      "manifest_sha256": "730350aff2c7fdaac10fe2f0c05525368aaf813d2cd09d6a2b7660f670a6d2c6",
+      "prev_hash": "5763018c45af0baaa56f183fd5f2b1b1f5a9c098c3b4f8946f5b2d5eb4ab6722",
+      "hash": "0ee7c05c96c8fc0498c8adad2950a22d1cff158f42bedf760b71332882e3ddca"
+    }
+  ]
+}

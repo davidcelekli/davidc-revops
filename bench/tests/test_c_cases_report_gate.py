@@ -134,7 +134,7 @@ class GateRulesTest(unittest.TestCase):
         self.assertRed(scorecard(baseline={"found": False}), "no baseline")
         self.assertRed(scorecard(baseline={"fingerprints_match": False}), "refused: data or keys fingerprint")
         self.assertRed(scorecard(decoy_fp={"candidate": 0.25, "candidate_fp": 1}), "decoy false positives rose")
-        self.assertRed(scorecard(runtime={"total_s": 5401.0}), "runtime")
+        self.assertRed(scorecard(runtime={"total_s": 18001.0}), "runtime")
         self.assertEqual(gate.judge(scorecard(runtime={"total_s": 4500.0}))["verdict"], "pass")
         self.assertRed(scorecard(dropped_cases=["a"]), "missing from this run")
         self.assertRed(scorecard(baseline={"expected_mismatch": ["a"]}), "different result")
@@ -212,6 +212,24 @@ class EndToEndGateTest(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(report.main(["--cases", os.path.join(run_root, "cases"), "--slot", "baseline",
                                           "--baselines", self.base]), 2)
+
+    def test_freeze_from_a_finished_report(self):
+        good = "id,amount\nO1,100\n"
+        self.run_and_score("r1", good)
+        cases, rep = os.path.join(self.root, "r1", "cases"), os.path.join(self.root, "reports", "r1")
+        freeze = ["--cases", cases, "--slot", "baseline", "--baselines", self.base, "--from-report"]
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(report.main(freeze + [rep]), 0)
+        sc = self.run_and_score("r2", "id,amount\nO1,120\n")
+        self.assertEqual((sc["totals"]["paired"], sc["totals"]["regressed"]), (5, 1), "the frozen attempts are compared")
+        # r2's report graded another run folder, so it can't become r1's baseline
+        other = os.path.join(self.root, "b2")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(report.main(["--cases", cases, "--slot", "baseline", "--baselines", other, "--from-report",
+                                          os.path.join(self.root, "reports", "r2")]), 2)
+            self.assertFalse(os.path.exists(other))
+            self.assertEqual(report.main(["--cases", cases, "--slot", "candidate", "--baselines", self.base,
+                                          "--from-report", rep]), 2)
 
 
 if __name__ == "__main__":

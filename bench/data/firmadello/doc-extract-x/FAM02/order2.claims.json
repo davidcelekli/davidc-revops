@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 2,
+      "quote": "The notice by which a party declines to renew is measured in working days and not in calendar days: 45 of them must lie between receipt of the notice and the end of the running term, or the notice does not prevent the renewal.",
+      "value": "45 business days"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service Start Date: February 1, 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Service End Date: January 31, 2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 2,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further thousand events costing $2.10.",
+      "value": "2.10"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Date Signed: January 23, 2025",
+      "value": "2025-01-23"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "The notice by which a party declines to renew is measured in working days and not in calendar days: 45 of them must lie between receipt of the notice and the end of the running term, or the notice does not prevent the renewal.",
+      "value": "60 business days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 2,
+      "quote": "Payment Terms: Net 37",
+      "value": "Net 30"
+    }
+  ]
+}

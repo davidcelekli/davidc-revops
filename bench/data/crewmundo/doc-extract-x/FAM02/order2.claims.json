@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Total Contract Value: £55,600.00",
+      "value": "55600.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signed On: 18 February 2024",
+      "value": "2024-02-18"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 March 2024 and are used up on 28 February 2027.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Please make sure that we have your money within 30 days of that date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 March 2024 and are used up on 28 February 2027.",
+      "value": "2024-03-01"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Billing Frequency: Semi-annually in advance",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Total Contract Value: £55,600.00",
+      "value": "61160.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signed On: 18 February 2024",
+      "value": "2024-03-18"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Total Contract Value: £62,600.00",
+      "value": "55600.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

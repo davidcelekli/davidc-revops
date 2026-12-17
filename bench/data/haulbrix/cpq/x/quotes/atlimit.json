@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Bryridge S.A. de C.V.",
+ "template": "order_form",
+ "currency": "MXN",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Bryridge S.A. de C.V.",
+  "billing_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "company_number": "REG-40284",
+  "registered_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Odo Wubeith",
+  "billing_email": "ap@bryridge.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Haulbrix",
+  "seller_address": "Calle Ejemplo 120, Col. Centro, 06000 Ciudad de México",
+  "order_number": "X-HAUL-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Bryridge S.A. de C.V. only",
+  "data_region": "MX",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Haulbrix",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Odo Wubeith",
+   "email": "odo.wubeith@bryridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Grenelt",
+   "email": "xan.grenelt@haulbrix.example",
+   "title": "Route Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "HLB-POOL-SUPPL-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "HLB-LOST-CRATE-COVER"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "4048",
+   "sku": "HLB-PALLE-SLOT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "HLB-DEPOT-SET-UP"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "HLB-HANDL-COURS"
+  }
+ ]
+}

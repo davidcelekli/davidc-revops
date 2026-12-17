@@ -1,0 +1,10 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Brivfield,FAM01-order,2024-04-01,2025-03-31,12,8100,quarterly,advance,net 60,EUR,no,subscription
+FAM01-order-P3,Brivfield,FAM01-order,2025-04-01,2026-03-31,12,13500,quarterly,advance,net 60,EUR,no,subscription
+FAM01-order-P4,Brivfield,FAM01-order,2026-04-01,2027-03-31,12,21600,quarterly,advance,net 60,EUR,no,subscription
+FAM02-order1-P1,Myskrou,FAM02-order1,2024-08-01,2025-07-31,12,10800,quarterly,advance,net 90,EUR,no,subscription
+FAM02-order2-P1,Myskrou,FAM02-order2,2025-08-01,2027-07-31,24,26520,upfront,advance,net 90,EUR,no,subscription
+FAM03-order1-P1,Humere SA,FAM03-order1,2025-01-01,2026-12-31,24,10800,quarterly,advance,net 45,GBP,no,subscription
+FAM04-order1-P1,Stoskvult Pty Ltd,FAM04-order1,2025-03-01,2026-02-28,12,18000,upfront,advance,net 30,EUR,no,subscription
+FAM04-order1-P2,Stoskvult Pty Ltd,FAM04-order1,2026-03-01,2027-02-28,12,26400,upfront,advance,net 30,EUR,no,subscription
+FAM04-order2-P1,Stoskvult Pty Ltd,FAM04-order2,2025-08-01,2027-07-31,24,11520,semiannual,advance,net 30,EUR,no,subscription

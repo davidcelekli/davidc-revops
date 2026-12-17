@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SATE-Q004",
+      "quote_sha256": "f13a5f853e2b8ce83c6c87e06e721237457f11bf2c497a9b8b6394ad85585543",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Mivky",
+          "email": "otto.mivky@geivale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Hygraes",
+          "email": "ivo.hygraes@satellune.example"
+        }
+      ],
+      "document_sha256": "9d7cdb25ee17561c746463f76de6d687f13c8b5b6ee1ca2828039bd01dda44a1",
+      "manifest_sha256": "a74bc70ad726b26c83e0d55d948dba04a2a517ee2fa60d6993af60e086f12219",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8cccd339e3a69a4df8653ba2e81616f83fff5bdb7d3c249bb4e2506ab68cd11d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Mivky",
+      "email": "otto.mivky@geivale.example",
+      "signature_text": "Otto Mivky",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9d7cdb25ee17561c746463f76de6d687f13c8b5b6ee1ca2828039bd01dda44a1",
+      "manifest_sha256": "a74bc70ad726b26c83e0d55d948dba04a2a517ee2fa60d6993af60e086f12219",
+      "prev_hash": "8cccd339e3a69a4df8653ba2e81616f83fff5bdb7d3c249bb4e2506ab68cd11d",
+      "hash": "b73c57733190dc5f88add494d1b04e681a16ca09e95259099684ba4dbace3d0d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Hygraes",
+      "email": "ivo.hygraes@satellune.example",
+      "signature_text": "Ivo Hygraes",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9d7cdb25ee17561c746463f76de6d687f13c8b5b6ee1ca2828039bd01dda44a1",
+      "manifest_sha256": "a74bc70ad726b26c83e0d55d948dba04a2a517ee2fa60d6993af60e086f12219",
+      "prev_hash": "b73c57733190dc5f88add494d1b04e681a16ca09e95259099684ba4dbace3d0d",
+      "hash": "aadb8cae7037a97beb0a39b5ca04c1e9ea1ab310024621a35bde966ca48b95fa"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9d7cdb25ee17561c746463f76de6d687f13c8b5b6ee1ca2828039bd01dda44a1",
+      "manifest_sha256": "a74bc70ad726b26c83e0d55d948dba04a2a517ee2fa60d6993af60e086f12219",
+      "prev_hash": "aadb8cae7037a97beb0a39b5ca04c1e9ea1ab310024621a35bde966ca48b95fa",
+      "hash": "1c81651fcf6d7a3021b68a2f7f128b9081c7e971111a41ec1496f5dcad3ff994"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2a41ac1024ccfaacde55e91ffaea96bdc9e103aad9a2960a15741523c270dc2d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9d7cdb25ee17561c746463f76de6d687f13c8b5b6ee1ca2828039bd01dda44a1",
+      "manifest_sha256": "a74bc70ad726b26c83e0d55d948dba04a2a517ee2fa60d6993af60e086f12219",
+      "prev_hash": "1c81651fcf6d7a3021b68a2f7f128b9081c7e971111a41ec1496f5dcad3ff994",
+      "hash": "8465b13b738d44c5dd4e093c7ddf40f099398243c5cf035223f8550cc7885e53"
+    }
+  ]
+}

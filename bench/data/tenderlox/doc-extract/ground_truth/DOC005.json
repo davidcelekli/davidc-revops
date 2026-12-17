@@ -1,0 +1,82 @@
+{
+  "account_id": "A00001",
+  "contract_id": "K000033",
+  "date_style": "long_us",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 5
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 1563516.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Grernloft LLC"
+    },
+    "discount": {
+      "page": 1,
+      "value": 6.6
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 1674000.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 1563516.0
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-07-19"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 4690548.0
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Grernloft LLC"
+}

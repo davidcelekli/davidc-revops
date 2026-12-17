@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "double_bookings": {
+   "direction": "lower",
+   "label": "double bookings",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

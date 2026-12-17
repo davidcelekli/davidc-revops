@@ -1,0 +1,9 @@
+account,contract_id,start,end_date,renewal_date,term_months,auto_renew,notice_days,notice_basis,annual_value,uplift_cap_pct,escalator_pct,renewal_quote,currency,owner,status,documents,renews_contract,product
+Trousstiam BV,FAM01-order,2024-03-01,2027-02-28,2027-03-01,36,no,,,35280,8,,35280,EUR,Fenn Drymmyth,Signed,OF-2024-0124,,Rooftop lease
+Gargrove plc,FAM02-order1,2024-09-01,2027-08-31,2027-09-01,36,yes,30,calendar,96000,,,,EUR,Juno Stomshoun,Signed,OF-2024-0214,,Rooftop lease
+Gargrove plc,FAM02-order2,2025-06-01,2027-05-31,2027-06-01,24,no,,,345600,8,,380160,EUR,Odo Biaxstir,Signed,OF-2025-0224,FAM02-order1,Rooftop lease
+Shugate,FAM03-order-A,2024-11-01,2025-10-31,2025-11-01,12,no,,,10080,,,,EUR,Sian Grouxsael,Signed,OF-2024-0314,,Rooftop lease
+Grynmark,FAM03-order,2025-11-01,2027-10-31,2027-11-01,24,yes,3 months,calendar,25200,8,,27216,EUR,Sian Grouxsael,Signed,OF-2024-0314,FAM03-order-A,Rooftop lease
+Jeicraft Inc,FAM04-order,2024-02-01,2027-01-31,2027-02-01,36,yes,90,calendar,134400,,,,EUR,Hale Nohon,Signed,OF-2024-0414,,Rooftop lease
+Stiamere,FAM05-order1,2025-04-01,2027-03-31,2027-04-01,24,yes,60,calendar,201600,5,,209664,EUR,Vale Hyrstult,Signed,OF-2025-0514,,Rooftop lease
+Stiamere,FAM05-order2,2025-12-01,2027-11-30,2027-12-01,24,yes,45,business,85680,,3,85680,EUR,Dov Mythquess,Signed,OF-2025-0524,,Retired string monitor

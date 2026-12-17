@@ -1,0 +1,465 @@
+{
+  "account": "Thiasspeiss",
+  "account_id": "A00200",
+  "arr": [
+    {
+      "arr": 6000,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 9600,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 15900,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 6300,
+      "date": "2027-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-08-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        6000,
+        9600
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2025-0418",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 6000,
+          "end": "2026-05-31",
+          "fee": 6000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 240,
+          "qty": 25,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 9600,
+          "end": "2027-05-31",
+          "fee": 9600,
+          "label": "Year 2",
+          "months": 12,
+          "price": 240,
+          "qty": 40,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Signature plan",
+      "quote_total": 15600,
+      "recurring": 15600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Mael Byndzei",
+        "Noor Storcisk"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 250
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 15600,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        6300
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-07-09",
+      "discount": 25,
+      "distractors": [],
+      "end": "2028-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2026-0428",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 6300,
+          "end": "2028-07-31",
+          "fee": 12600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 180,
+          "qty": 35,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Analytics module",
+      "quote_total": 11214,
+      "recurring": 12600,
+      "relation": {
+        "prev": "order1",
+        "slot": "entire_agreement"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Orin Feima",
+        "Hale Dyvpry"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        }
+      ],
+      "start": "2026-08-01",
+      "start_event": null,
+      "tcv": 12600,
+      "tcv_stated": "plain",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-03-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2028-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2028-05-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 6000,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 9600,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 1575,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2026-11-01",
+        "due": "2026-12-16",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2027-05-01",
+        "due": "2027-06-15",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2027-11-01",
+        "due": "2027-12-16",
+        "end": "2028-01-31",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2028-02-01",
+        "due": "2028-03-17",
+        "end": "2028-04-30",
+        "start": "2028-02-01"
+      },
+      {
+        "amount": 1575,
+        "date": "2028-05-01",
+        "due": "2028-06-15",
+        "end": "2028-07-31",
+        "start": "2028-05-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Prerstack",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 10",
+    "Billing and Payment": "Section 3",
+    "Earlier Agreements": "Section 4",
+    "Fault Clearance on Equipment": "Section 11",
+    "Fees": "Section 1",
+    "Getting in touch": "Section 8",
+    "House rules": "Section 5",
+    "If part of this does not hold up": "Section 9",
+    "If something goes wrong": "Section 8",
+    "No favours": "Section 6",
+    "People who help us": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Things nobody can control": "Section 6",
+    "Transport and Liability Cover": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 6000,
+      "doc": "order1",
+      "end": "2026-05-31",
+      "line": "Signature plan",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 9600,
+      "doc": "order1",
+      "end": "2027-05-31",
+      "line": "Signature plan",
+      "start": "2026-06-01"
+    },
+    {
+      "annual": 6300,
+      "doc": "order2",
+      "end": "2028-07-31",
+      "line": "Analytics module",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "lookalike"
+}

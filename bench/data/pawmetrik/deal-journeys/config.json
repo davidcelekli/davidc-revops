@@ -1,0 +1,28 @@
+{
+  "columns": {
+    "OPPORTUNITY OWNER": "owner"
+  },
+  "fiscal_year_start_month": 4,
+  "stage_order": [
+    "Discovery",
+    "Qualified",
+    "Proposal",
+    "Negotiation",
+    "Explore",
+    "Validate",
+    "Propose",
+    "Commit"
+  ],
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Commit": "open",
+    "Discovery": "open",
+    "Explore": "open",
+    "Negotiation": "open",
+    "Proposal": "open",
+    "Propose": "open",
+    "Qualified": "open",
+    "Validate": "open"
+  }
+}

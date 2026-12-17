@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Queiltsuss",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cass Vaelfourk",
+      "email": "cass.vaelfourk@queiltsuss.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Ceisjel",
+      "email": "jory.ceisjel@vialtrop.example",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "0d17f91f7bbb8090634cc5a8a9088418105be90dca4a772d35b1eccbf95f8bff",
+    "document.html": "3065d57d4c27dfea107bbbb1ae9818fbabca9c387df4ea0e8fefd8d005fe005f",
+    "document.pdf": "343f23914967cea306f63d6b6d266b6ee59cd9516789729b744b7f2e41faae26"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "b1d39a72d5a3250be3d7c70c967c24d90c01aeae9c32d1684a6c70add8c08592",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

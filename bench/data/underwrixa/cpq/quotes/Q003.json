@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Yuki Praltniav",
+    "billing_email": "ap@stysfiam.example",
+    "company_number": "CN-22588",
+    "name": "Stysfiam GmbH",
+    "phone": "555-0125",
+    "po_number": "PO-6429",
+    "registered_address": "3 Example Road",
+    "tax_id": "EX-TAX-772093"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+      "quantity": "31",
+      "sku": "NDR-UNDER-SEAT"
+    }
+  ],
+  "name": "Order form: Stysfiam GmbH",
+  "signatories": [
+    {
+      "email": "yuki.praltniav@stysfiam.example",
+      "name": "Yuki Praltniav",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.rydi@underwrixa.example",
+      "name": "Una Rydi",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Stysfiam GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-UNDE-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Underwrixa Inc.",
+    "seller_name": "Underwrixa",
+    "use_case": "Automation for Stysfiam GmbH"
+  }
+}

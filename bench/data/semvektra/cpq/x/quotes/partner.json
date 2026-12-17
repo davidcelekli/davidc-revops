@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Lestack SA",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Lestack SA",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40765",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Inès Moungynd",
+  "billing_email": "ap@lestack.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Semvektra",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SEMV-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Lestack SA only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Semvektra",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Inès Moungynd",
+   "email": "ines.moungynd@lestack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Shovcia",
+   "email": "bram.shovcia@semvektra.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SMV-COMMI-PLATF-PLAN"
+  },
+  {
+   "quantity": "15",
+   "sku": "SMV-DEDIC-ENDPO"
+  }
+ ]
+}

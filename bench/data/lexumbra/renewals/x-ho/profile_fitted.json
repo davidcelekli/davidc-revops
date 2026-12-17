@@ -1,0 +1,25 @@
+{
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segment": "enterprise",
+ "signals": {
+  "review_accuracy": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  },
+  "rework_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "seat_utilisation": {
+   "weight": 12
+  }
+ },
+ "success_milestones": [
+  "coding_manual_signed",
+  "pilot_matter_reviewed"
+ ],
+ "weights": "start"
+}

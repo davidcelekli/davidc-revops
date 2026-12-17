@@ -1,0 +1,6 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status
+LI000,Zeihub,LC00,2026-03-01,2026-03-31,2026-03-01,2027-02-28,4713480.00,PLN,invoice,Annual subscription,paid
+LI010,Loushub Ltd,LC01,2026-04-01,2026-05-01,2026-04-01,2027-03-31,1731732.00,PLN,invoice,Platform fee,paid
+LI020,Pondbase,LC02,2026-06-01,2026-07-01,2026-06-01,2027-05-31,5356884.00,PLN,invoice,Seat licences,paid
+LI030,Mystack,LC03,2026-02-01,2026-03-03,2026-02-01,2027-01-31,2914116.00,PLN,invoice,recurring,paid
+LI031,Mystack,LC03,2026-02-21,2026-03-23,,,874234.80,PLN,invoice,Implementation fee,paid

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Roufield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Shornthouss",
+      "email": "fenn.shornthouss@roufield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Neltwo",
+      "email": "calla.neltwo@gridovar.example",
+      "title": "Project Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "195b3ecec03593c2d47fecb950b26860f6ddb9da4826e1e9be40c20661e93517",
+    "document.html": "5196c94529aa863f9463f9412bfd4db079dad14243076c45b195f599f24c30eb",
+    "document.pdf": "a5e167034056b221cd6030d35450931cbe5fb4fbd265f4491e989742df9e3bcc"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "90ce2327ce821f53db38f78fdf0809c14808b3cf3f7337a8e9838ac62e429999",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

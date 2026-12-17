@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cyxpry",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cora Seivaesk",
+      "email": "cora.seivaesk@cyxpry.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Shondheind",
+      "email": "lene.shondheind@helpdrona.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9aeae15152cf56797bf8aaf98411f44f5b887f7a2fd83960327523a151c371ce",
+    "document.html": "ca2fc8539a6be9bfc09961b5aec6a45ab66e84dec9456a040258a9c3c9c220ed",
+    "document.pdf": "7647f488c50b6331156dd786116bf1bf2069cade765a1a8603140a3b3aff9794"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e475afee7a767bd08086b310a22f57280db714d7b6b762ce115a93b1b757dabf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

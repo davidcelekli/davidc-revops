@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Feilridge K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 18,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Feilridge K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40247",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Rafe Feisshi",
+  "billing_email": "ap@feilridge.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Tradozzle",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-TRAD-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Onboarding of new branch staff",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Feilridge K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tradozzle",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Rafe Feisshi",
+   "email": "rafe.feisshi@feilridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Moss Zovshae",
+   "email": "moss.zovshae@tradozzle.example",
+   "title": "Machine Broker"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "37",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "21",
+     "starts_on": "2027-06-15",
+     "sku": "TRD-LISTE-MACHI"
+    },
+    {
+     "quantity": "2",
+     "sku": "TRD-EXPOR-PAPER-SESSI"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+     "quantity": "58",
+     "sku": "TRD-LISTE-MACHI"
+    }
+   ]
+  }
+ ]
+}

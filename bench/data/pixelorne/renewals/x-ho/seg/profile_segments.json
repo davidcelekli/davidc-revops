@@ -1,0 +1,48 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "hybrid",
+ "product": "application",
+ "segments": {
+  "Mid-market": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "edits_undone": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "weights": "recommended"
+  }
+ },
+ "signals": {
+  "edits_undone": {
+   "direction": "lower",
+   "label": "edits undone",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

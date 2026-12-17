@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Queisoth SA",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "=HYPERLINK Holdings {{seller_name}} <b>AB</b>",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40802",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Yuki Stourngim",
+  "billing_email": "ap@queisoth.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Satellune",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SATE-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Queisoth SA only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Satellune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Stourngim",
+   "email": "yuki.stourngim@queisoth.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Esme Loskdrov",
+   "email": "esme.loskdrov@satellune.example",
+   "title": "Programme Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "STL-STATI-OPERA-AGREE"
+  },
+  {
+   "quantity": "20",
+   "sku": "STL-ANTEN-SERVI"
+  }
+ ]
+}

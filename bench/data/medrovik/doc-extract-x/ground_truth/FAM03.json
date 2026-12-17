@@ -1,0 +1,295 @@
+{
+  "account": "Gigate",
+  "account_id": "A00128",
+  "arr": [
+    {
+      "arr": 127680,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 205200,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 319200,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        127680,
+        205200,
+        319200
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-23",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM03/order.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2024-0312",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 127680,
+          "end": "2025-01-31",
+          "fee": 127680,
+          "label": "Year 1",
+          "months": 12,
+          "price": 912,
+          "qty": 140,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 205200,
+          "end": "2026-01-31",
+          "fee": 205200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 912,
+          "qty": 225,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 319200,
+          "end": "2027-01-31",
+          "fee": 319200,
+          "label": "Year 3",
+          "months": 12,
+          "price": 912,
+          "qty": 350,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Pump fleet service contract",
+      "quote_total": 671642,
+      "recurring": 652080,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Odo Brianhialt",
+        "Una Muthtoux"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 650
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 5150
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-07-15"
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 652080,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Brunpoint",
+          "what": "party"
+        }
+      ],
+      "date": "2025-01-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.pdf",
+      "format": "pdf",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Keld Mimpaern",
+        "Kit Shaedreis"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 127680,
+        "date": "2024-02-01",
+        "due": "2024-03-02",
+        "end": "2025-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 205200,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 319200,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "moved_on": 20120,
+  "n": 3,
+  "new_party": "Brunpoint",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 20",
+    "Applicable Law and Place of Jurisdiction": "Section 13",
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "Form of Conclusion": "Section 10",
+    "House rules": "Section 5",
+    "If part of this does not hold up": "Section 18",
+    "If something goes wrong": "Section 15",
+    "Keeping things private": "Section 9",
+    "No favours": "Section 6",
+    "People who help us": "Section 19",
+    "Ranking of the Tender Documents": "Section 16",
+    "Security of Supply": "Section 8",
+    "Special Terms": "Section 4",
+    "Talking about each other in public": "Section 17",
+    "Term and Renewal": "Section 2",
+    "Things nobody can control": "Section 12",
+    "Training Data and Privacy": "Section 11",
+    "Transferability": "Section 7",
+    "Who owns what": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 127680,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Pump fleet service contract",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 205200,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Pump fleet service contract",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 319200,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Pump fleet service contract",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "novation"
+}

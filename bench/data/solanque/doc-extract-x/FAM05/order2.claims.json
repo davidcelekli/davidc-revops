@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 4,
+      "quote": "End date: 30 November 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Start date: 1 December 2025",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Initial Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 171.360,00",
+      "value": "171360.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Client: Stiamere",
+      "value": "Stiamere"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "End date: 30 November 2027",
+      "value": "2027-12-30"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Start date: 1 December 2025",
+      "value": "2026-01-01"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Order Date: 14 November 2025",
+      "value": "2025-11-14"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "End date: 37 November 2027",
+      "value": "2027-11-30"
+    }
+  ]
+}

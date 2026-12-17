@@ -1,0 +1,23 @@
+{
+ "motion": "plg",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "drafts_abandoned": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "drafts_submitted": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  }
+ },
+ "success_milestones": [
+  "first_draft_sent",
+  "first_grant_won"
+ ],
+ "weights": "start"
+}

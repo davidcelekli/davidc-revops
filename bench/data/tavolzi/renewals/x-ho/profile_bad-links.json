@@ -1,0 +1,21 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": "billing",
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "card_payments": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 15
+  },
+  "refund_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

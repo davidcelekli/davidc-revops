@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Maernford Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Maernford Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40506",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Téo Foubrys",
+  "billing_email": "ap@maernford.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Maernford Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Téo Foubrys",
+   "email": "teo.foubrys@maernford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KFF-YEARL-BRAND-LICEN"
+  },
+  {
+   "quantity": "35",
+   "sku": "KFF-OUTLE-EQUIP-LEASE"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "28500"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Price hold for added seats",
+   "text": "Seats added during the term are priced at the seat price on this order."
+  }
+ ]
+}

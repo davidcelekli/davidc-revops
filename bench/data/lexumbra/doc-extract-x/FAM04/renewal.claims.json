@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Messridge",
+      "value": "Messridge"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 3,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "End Date: 31 January 2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Renewal uplift not to exceed 5%.",
+      "value": 5
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: 9 January 2026",
+      "value": "2026-01-09"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Runs For: 12 months",
+      "value": 12
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Messridge",
+      "value": "Messridge Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Notwithstanding Vendor's standard payment terms, Customer shall pay each invoice under this Order Form within 120 days of the invoice date.",
+      "value": "Net 120"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "End Date: 38 January 2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

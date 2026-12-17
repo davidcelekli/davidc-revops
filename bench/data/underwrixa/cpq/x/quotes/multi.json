@@ -1,0 +1,112 @@
+{
+ "name": "Order form: Viaxquiask Pte. Ltd.",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 36,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Viaxquiask Pte. Ltd.",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40210",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Ada Rultstal",
+  "billing_email": "ap@viaxquiask.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Viaxquiask Pte. Ltd. only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ada Rultstal",
+   "email": "ada.rultstal@viaxquiask.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "94",
+     "sku": "NDR-UNDER-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "NDR-MODEL-ASSUR-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "NDR-BOOK-BACK-TEST"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "94",
+     "sku": "NDR-UNDER-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "NDR-MODEL-ASSUR-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "NDR-UNDER-PLATF-FEE"
+    },
+    {
+     "quantity": "94",
+     "sku": "NDR-UNDER-SEAT"
+    },
+    {
+     "quantity": "1",
+     "sku": "NDR-MODEL-ASSUR-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

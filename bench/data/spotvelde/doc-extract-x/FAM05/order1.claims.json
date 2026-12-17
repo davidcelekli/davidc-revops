@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Expiry Date: 10/31/2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Total Contract Value: CA$121,300.00",
+      "value": "121300.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Date Signed: 10/20/2025",
+      "value": "2025-10-20"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Thiastack Oy",
+      "value": "Thiastack Oy"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Expiry Date: 10/31/2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Total Contract Value: CA$121,300.00",
+      "value": "133430.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Expiry Date: 17/31/2027",
+      "value": "2027-10-31"
+    }
+  ]
+}

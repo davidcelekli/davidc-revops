@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUIL-Q009",
+      "quote_sha256": "14e87c4caa668030a070dca58b8aa9aa8a15823a0b87617a95b082013000c01e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Lojo",
+          "email": "noor.lojo@kevale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Joss Tandstaén",
+          "email": "joss.tandstaen@quillfen.example"
+        }
+      ],
+      "document_sha256": "6f640bc584182c1bbb7e00e0fa1a36b7ff315a200bf07213b4946ff36b582282",
+      "manifest_sha256": "60addcdf1a1e87b1523caca12295618e9e5f45b4ed44f72b52e86c9892de25f4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1de8765989ae2945298b4f27b90f160438c5e48f3be926fc78794177fe56dd3e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Lojo",
+      "email": "noor.lojo@kevale.example",
+      "signature_text": "Noor Lojo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6f640bc584182c1bbb7e00e0fa1a36b7ff315a200bf07213b4946ff36b582282",
+      "manifest_sha256": "60addcdf1a1e87b1523caca12295618e9e5f45b4ed44f72b52e86c9892de25f4",
+      "prev_hash": "1de8765989ae2945298b4f27b90f160438c5e48f3be926fc78794177fe56dd3e",
+      "hash": "04020f9a939db945fcd7b42fc1693abf2c45fa8295c1eeffa1f02a554ceb927b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Joss Tandstaén",
+      "email": "joss.tandstaen@quillfen.example",
+      "signature_text": "Joss Tandstaén",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f640bc584182c1bbb7e00e0fa1a36b7ff315a200bf07213b4946ff36b582282",
+      "manifest_sha256": "60addcdf1a1e87b1523caca12295618e9e5f45b4ed44f72b52e86c9892de25f4",
+      "prev_hash": "04020f9a939db945fcd7b42fc1693abf2c45fa8295c1eeffa1f02a554ceb927b",
+      "hash": "e35d8fc08795a46368b0f0f171bf9a2ec7f95f1a02af2becec1bfcf404c90160"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f640bc584182c1bbb7e00e0fa1a36b7ff315a200bf07213b4946ff36b582282",
+      "manifest_sha256": "60addcdf1a1e87b1523caca12295618e9e5f45b4ed44f72b52e86c9892de25f4",
+      "prev_hash": "e35d8fc08795a46368b0f0f171bf9a2ec7f95f1a02af2becec1bfcf404c90160",
+      "hash": "7fa4a97f0b3c67b5b64d5c4ad5bd6c4cf8a1a98be9aab6e36cccf7a4912aa99c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cdf77608a257202efb8c1ebb6b39e51d48ec2275cb58245e61813b9b82668dd3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f640bc584182c1bbb7e00e0fa1a36b7ff315a200bf07213b4946ff36b582282",
+      "manifest_sha256": "60addcdf1a1e87b1523caca12295618e9e5f45b4ed44f72b52e86c9892de25f4",
+      "prev_hash": "7fa4a97f0b3c67b5b64d5c4ad5bd6c4cf8a1a98be9aab6e36cccf7a4912aa99c",
+      "hash": "fcf7fb2caa390242bbf14b47555cebc4cffe2f2778d3b4cd42e5667f655970fa"
+    }
+  ]
+}

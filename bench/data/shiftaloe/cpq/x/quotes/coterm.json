@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Hyncraft GmbH",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 15,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Hyncraft GmbH",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40247",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Wren Cerkkaer",
+  "billing_email": "ap@hyncraft.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Hyncraft GmbH only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wren Cerkkaer",
+   "email": "wren.cerkkaer@hyncraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+     "quantity": "33",
+     "sku": "SHF-POSTE-BED-UNIT"
+    },
+    {
+     "quantity": "27",
+     "starts_on": "2028-02-29",
+     "sku": "SHF-POSTE-BED-UNIT"
+    },
+    {
+     "quantity": "2",
+     "sku": "SHF-SCHED-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+     "quantity": "60",
+     "sku": "SHF-POSTE-BED-UNIT"
+    }
+   ]
+  }
+ ]
+}

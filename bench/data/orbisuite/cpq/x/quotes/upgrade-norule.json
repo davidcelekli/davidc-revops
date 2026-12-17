@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Fuhub Pty Ltd",
+ "template": "amendment",
+ "currency": "USD",
+ "term_months": 6,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Fuhub Pty Ltd",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40617",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Nyla Syra",
+  "billing_email": "ap@fuhub.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Fuhub Pty Ltd only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Nyla Syra",
+   "email": "nyla.syra@fuhub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Rest of term",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "101000",
+     "description": "Upgrade, rest of term",
+     "upgrade_from": {
+      "sku": "RBS-FINAN-SUITE-PLAN",
+      "quantity": "1",
+      "remaining_months": 6
+     },
+     "sku": "PLAT-PLUS"
+    }
+   ]
+  }
+ ]
+}

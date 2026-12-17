@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "product": "application",
+ "signals": {
+  "failed_card_share": {
+   "direction": "lower",
+   "label": "failed card share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

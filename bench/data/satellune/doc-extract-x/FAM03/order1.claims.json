@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Jirline",
+      "value": "Jirline"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The Agency keeps a team available for the Client and is paid for doing so whether or not the Client calls on it: $320,000.00 for every month of the engagement.",
+      "value": "320000.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: 22/04/2026",
+      "value": "2026-04-22"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "m in o"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 75"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Payment Terms: Net 97",
+      "value": "Net 90"
+    }
+  ]
+}

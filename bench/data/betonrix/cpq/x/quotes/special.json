@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Kiamark LLC",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-03-15",
+ "customer": {
+  "name": "Kiamark LLC",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40469",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Hana Brisszourn",
+  "billing_email": "ap@kiamark.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shared reporting for the operations team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kiamark LLC only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Brisszourn",
+   "email": "hana.brisszourn@kiamark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "BTN-YEARL-CASTI-AGREE"
+  },
+  {
+   "quantity": "35",
+   "sku": "BTN-STAND-SLAB"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "89100"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Exit after the first year",
+   "text": "The customer may end this order at the end of year 1 with 60 days of written notice."
+  }
+ ]
+}

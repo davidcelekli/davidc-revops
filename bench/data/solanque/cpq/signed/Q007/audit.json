@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SOLA-Q007",
+      "quote_sha256": "cc5b09921396a4cc8f703cb6ac0d8b31708f84ebf07f29cea6ae8d515ae05617",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wyn Cilwan",
+          "email": "wyn.cilwan@cosswell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Mythquess",
+          "email": "dov.mythquess@solanque.example"
+        }
+      ],
+      "document_sha256": "413dba518bb3fd2567bf05fbd9ca2dca3139bbc0d77373240bb4eadef736e2d5",
+      "manifest_sha256": "540f3359241a7a271baace24cece1a43ada2a899ea9ee9d2809be985b7848ac7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "57149cdda27e24b0b28e37a82c52dff267b27e135d58faa6824cd9dbfcf338a3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wyn Cilwan",
+      "email": "wyn.cilwan@cosswell.example",
+      "signature_text": "Wyn Cilwan",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "413dba518bb3fd2567bf05fbd9ca2dca3139bbc0d77373240bb4eadef736e2d5",
+      "manifest_sha256": "540f3359241a7a271baace24cece1a43ada2a899ea9ee9d2809be985b7848ac7",
+      "prev_hash": "57149cdda27e24b0b28e37a82c52dff267b27e135d58faa6824cd9dbfcf338a3",
+      "hash": "88d68a213e2b321b3ceb6e75222543d74586791e82a509d996b7448112fcd112"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Mythquess",
+      "email": "dov.mythquess@solanque.example",
+      "signature_text": "Dov Mythquess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "413dba518bb3fd2567bf05fbd9ca2dca3139bbc0d77373240bb4eadef736e2d5",
+      "manifest_sha256": "540f3359241a7a271baace24cece1a43ada2a899ea9ee9d2809be985b7848ac7",
+      "prev_hash": "88d68a213e2b321b3ceb6e75222543d74586791e82a509d996b7448112fcd112",
+      "hash": "78902800a4b4fffefc8c93f83170bcb10e413e28da973bba6e0a557fbe8ce3a1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "413dba518bb3fd2567bf05fbd9ca2dca3139bbc0d77373240bb4eadef736e2d5",
+      "manifest_sha256": "540f3359241a7a271baace24cece1a43ada2a899ea9ee9d2809be985b7848ac7",
+      "prev_hash": "78902800a4b4fffefc8c93f83170bcb10e413e28da973bba6e0a557fbe8ce3a1",
+      "hash": "366b6a159b6109137653cd4e1ef3e5d9f832ace558d4f894b33147e8a35da7e9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1a18334fcd21483186a733a095f1e0b02f610e8338b0ee1c9f6ec71fe3a9a77e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "413dba518bb3fd2567bf05fbd9ca2dca3139bbc0d77373240bb4eadef736e2d5",
+      "manifest_sha256": "540f3359241a7a271baace24cece1a43ada2a899ea9ee9d2809be985b7848ac7",
+      "prev_hash": "366b6a159b6109137653cd4e1ef3e5d9f832ace558d4f894b33147e8a35da7e9",
+      "hash": "13d804cda035a5d222c62e6eb3367a646e71ab39ec02e29606bb065cbe3fe8b8"
+    }
+  ]
+}

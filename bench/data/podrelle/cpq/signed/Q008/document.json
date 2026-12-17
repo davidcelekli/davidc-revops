@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vathpoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Gernthil",
+      "email": "dace.gernthil@vathpoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Mudeix",
+      "email": "amos.mudeix@podrelle.example",
+      "title": "Brand Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "d666389c3b4dcda108f87624a45f3b1387ad7557d032bed812ec637a596c9071",
+    "document.html": "63e435bc25426d9d68fca4ba8eaf9b70c6b4ed28271428029659397044016f79",
+    "document.pdf": "c7d48e06ab1724789da18295c51b93f73e2c67fba70138ee4246db8af34c1957"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d7a21c6d18f81d94f3a4cc1d026183fa814b11a0b3f9d4f12cf9914cec01b173",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

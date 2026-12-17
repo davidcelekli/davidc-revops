@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Vimere Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 24,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Vimere Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40210",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Moss Kirkstaem",
+  "billing_email": "ap@vimere.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vimere Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Moss Kirkstaem",
+   "email": "moss.kirkstaem@vimere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "156",
+     "sku": "BTN-STAND-SLAB"
+    },
+    {
+     "quantity": "1",
+     "sku": "BTN-SITE-CRANE-COVER"
+    },
+    {
+     "quantity": "1",
+     "sku": "BTN-SHOP-DRAWI"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "156",
+     "sku": "BTN-STAND-SLAB"
+    },
+    {
+     "quantity": "1",
+     "sku": "BTN-SITE-CRANE-COVER"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

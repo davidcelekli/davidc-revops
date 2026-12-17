@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Lendfield Pty Ltd",
+ "template": "order_form",
+ "currency": "NOK",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Lendfield Pty Ltd",
+  "billing_address": "Eksempelveien 8, 7011 Trondheim",
+  "company_number": "REG-40395",
+  "registered_address": "Eksempelveien 8, 7011 Trondheim",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Noor Siasbri",
+  "billing_email": "ap@lendfield.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Lendfield Pty Ltd only",
+  "data_region": "NO",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Noor Siasbri",
+   "email": "noor.siasbri@lendfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "BYR-FRAME-RETAI"
+    },
+    {
+     "quantity": "177",
+     "discount_percent": "3.35",
+     "sku": "BYR-ARCHI-DAY"
+    },
+    {
+     "quantity": "1",
+     "sku": "BYR-COURI-SECUR-STORA"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

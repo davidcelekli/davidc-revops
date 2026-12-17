@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gruxlolt",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Thusssurn",
+      "email": "jory.thusssurn@gruxlolt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Otto Triaxhou",
+      "email": "otto.triaxhou@solanque.example",
+      "title": "Installer Channel Manager"
+    }
+  ],
+  "files": {
+    "document.md": "3f8e11bf4adc0fe306a138d8ea3b818f5a9f7625b02db68d7aea2c15215a5fb6",
+    "document.html": "309b94b18113b9f7aeedbd9de793665f60ae37da62459a7c41065c5d76b325c8",
+    "document.pdf": "15b024db141c7b477ba3774b05f6efbd5c7fb357a71416c6c34beede0f0f25fd"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "acd844268c40efeb8bd4e355ade5b8303acf7c5b1e9da8e93583a6d9f6e261be",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

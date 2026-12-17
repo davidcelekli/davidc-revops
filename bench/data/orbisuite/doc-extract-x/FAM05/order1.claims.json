@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Corncraft",
+      "value": "Corncraft"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Renewal price increase cap: 3% over the fees for the preceding term.",
+      "value": 3
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: $311,040.00",
+      "value": "311040.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Corncraft",
+      "value": "Corncraft Holdings"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Invoicing: Monthly in arrears",
+      "value": "m in o"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Payment Terms: Net 52",
+      "value": "Net 45"
+    }
+  ]
+}

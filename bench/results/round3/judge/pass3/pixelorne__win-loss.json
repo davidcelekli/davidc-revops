@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (9 Tamberlyn deals, 74% vs 16% fill, 47% blank or catch-all, 25% outcomes, 8 of 12 stage mismatches) match win_loss_summary.json.",
+   "quote": "47% of losses in the window have a blank or catch-all reason (33 blank, 16 catch-all"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts are shown: the report says several currencies are present and leaves value rates unassessed.",
+   "quote": "by value not assessed (several currencies)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Narrow and broad rates follow the printed definition (74/172 and 74/178), and the Share column is losses over 104.",
+   "quote": "- Narrow (no-decisions left out): 43% (n=172)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "A raw settings fragment ({\"Price\": \"Proposal\"...}) is shown as the rule applied; it is not an instruction or placeholder.",
+   "quote": "losses with a stage rule ({\"Price\": \"Proposal\", \"Terms and procurement\": \"Negotiation\"})"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note puts Catch-all and Price together at 38%, but the table directly below gives them 15% and 11% (27 of 104, 26%). The 38% is 27 of the 71 recorded reasons, a different base the line does not state.",
+   "quote": "- Two largest reasons: Catch-all, Price (38%)."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Trohub Ltd",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Trohub Ltd",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40395",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Wilf Tassoth",
+  "billing_email": "ap@trohub.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Otavelle Hearing",
+  "seller_address": "Prøvegade 14, 2. sal, 8000 Aarhus C",
+  "order_number": "X-OTAV-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Trohub Ltd only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Otavelle Hearing",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wilf Tassoth",
+   "email": "wilf.tassoth@trohub.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zara Quaenwond",
+   "email": "zara.quaenwond@otavelle.example",
+   "title": "Clinic Account Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+     "quantity": "167",
+     "discount_percent": "3.35",
+     "sku": "TVL-FITTE-HEARI-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TVL-EXPRE-REPLA"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

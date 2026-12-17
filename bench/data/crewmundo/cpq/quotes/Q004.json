@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "75 Example Road",
+    "billing_contact": "Sian Stousprousk",
+    "billing_email": "ap@raemark.example",
+    "company_number": "CN-14906",
+    "name": "Raemark Oy",
+    "phone": "555-0178",
+    "po_number": "PO-2131",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-834860"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "CRW-MANAG-CREW-AGREE"
+    },
+    {
+      "quantity": "60",
+      "sku": "CRW-PICKE-SHIFT"
+    }
+  ],
+  "name": "Order form: Raemark Oy",
+  "signatories": [
+    {
+      "email": "sian.stousprousk@raemark.example",
+      "name": "Sian Stousprousk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.quaegeim@crewmundo.example",
+      "name": "Zev Quaegeim",
+      "role": "provider",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Raemark Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CREW-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Crewmundo Ltd",
+    "seller_name": "Crewmundo",
+    "use_case": "Compliance for Raemark Oy"
+  }
+}

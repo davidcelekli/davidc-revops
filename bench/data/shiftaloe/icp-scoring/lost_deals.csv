@@ -1,0 +1,224 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000024,Jaelline,jaelline.example,Outpatient clinics,,,3663,US,,Series C,private,reporting,ticketing-t,7.49,Competitor,Orrimoor,74937.45
+O000025,Tuloft BV,tuloft.example,Hospitals,,,399,US,,Private,private,operations,billing-q,17.79,No decision,,18900.7
+O000026,Wouford,wouford.example,Home care,,,15,US,,Series C,private,operations,bi-k;billing-q;hris-h,4.75,No decision,,6737.35
+O000031,Kelttra plc,kelttra.example,Outpatient clinics,,,15679,US,,Series B,private,analytics,bi-k;billing-q;warehouse-x,2.44,Champion left,Orrimoor,43211.28
+O000040,Prirshi Inc,prirshi.example,Outpatient clinics,,,979,US,,Seed,private,reporting,crm-y;payments-p,3.08,Missing feature,,25450
+O000042,Gaernhub GmbH,gaernhub.example,Nursing homes,,,157,US,,Public,private,compliance,crm-y;erp-z,11.48,Competitor,Vantleigh,19000
+O000044,Cexford Oy,cexford.example,Nursing homes,,,17,US,,Seed,private,reporting,crm-y;erp-z,12.48,No budget,,14708.92
+O000045,Foukax BV,foukax.example,Outpatient clinics,,,22,US,,Public,private,reporting,crm-y;warehouse-x,6.67,Missing feature,,5955.25
+O000053,Gamport SA,gamport.example,Hospitals,,,1367,US,,Series C,private,compliance,erp-z;payments-p;ticketing-t,19.02,Price,,12764.1
+O000054,Waelo,waelo.example,Hospitals,,,102,US,,Series C,private,automation,ticketing-t,9.33,Price,,6888
+O000056,Doumce,doumce.example,Outpatient clinics,,,10850,US,,Private,private,compliance,warehouse-x,2.25,No budget,,97055.16
+O000060,Diskcraft GmbH,diskcraft.example,Hospitals,,,14,US,,Series B,private,compliance,billing-q;hris-h;warehouse-x,23.25,,Fernbrook,6636.9
+O000064,Myrnmark BV,myrnmark.example,Home care,,,1116,US,,Public,private,compliance,ticketing-t,12.74,Missing feature,Orrimoor,13230.7
+O000065,Shyrstack GmbH,shyrstack.example,Hospitals,,,99,US,,Series A,private,compliance,erp-z;hris-h;ticketing-t,28.52,Price,,13870.95
+O000067,Jyssstoss GmbH,jyssstoss.example,Hospitals,,,474,US,,Series B,private,automation,warehouse-x,10.61,No decision,,16157.05
+O000075,Dythpoint,dythpoint.example,Outpatient clinics,,,95,US,,Public,private,analytics,warehouse-x,25.49,Competitor,Vantleigh,7175
+O000079,Carnsur,carnsur.example,Nursing homes,,,9943,US,,Seed,private,operations,crm-y,14.57,Missing feature,Vantleigh,56650
+O000087,Bouxbase BV,bouxbase.example,Hospitals,,,3188,US,,Seed,private,compliance,billing-q;hris-h,5.27,Price,,74800
+O000093,Steswell Pty Ltd,steswell.example,Hospitals,,,41,US,,Series A,private,compliance,bi-k;hris-h;warehouse-x,10.84,Timing,Tamberlyn,6371.4
+O000100,Zygate,zygate.example,Nursing homes,,,21,US,,Series C,private,reporting,erp-z,20.12,Champion left,Vantleigh,8286.12
+O000101,Ryndpend plc,ryndpend.example,Nursing homes,,,1349,US,,Seed,private,operations,billing-q,25.41,Price,,20417.05
+O000104,Lialtbase,lialtbase.example,Outpatient clinics,,,19,US,,Series C,private,analytics,warehouse-x,6.96,Champion left,,8203.22
+O000109,Korkworks,korkworks.example,Nursing homes,,,27,US,,Seed,private,operations,bi-k;ticketing-t,27.33,Price,,6988.45
+O000110,Theixgrus plc,theixgrus.example,Home care,,,52,US,,Series B,private,operations,bi-k;billing-q,1.56,No budget,,7989.28
+O000111,Niasgrove,niasgrove.example,Nursing homes,,,21,US,,Series A,private,reporting,bi-k;warehouse-x,15.64,,,6952.55
+O000112,Trestack,trestack.example,Home care,,,60,US,,Private,private,analytics,erp-z;hris-h;warehouse-x,4.14,Timing,,8197.36
+O000122,Cybase,cybase.example,Nursing homes,,,23,US,,Series C,private,automation,crm-y,21.26,Competitor,Quessant,6757
+O000123,Piaswell LLC,piaswell.example,Home care,,,13,US,,Series C,private,operations,crm-y,4,Competitor,Fernbrook,6931.05
+O000125,Touscraft,touscraft.example,Outpatient clinics,,,88,US,,Series B,private,analytics,billing-q;crm-y,4.45,No budget,,6349.9
+O000130,Tryvale LLC,tryvale.example,Nursing homes,,,28,US,,Series C,private,analytics,hris-h;payments-p;ticketing-t,10.1,Price,,10400
+O000131,Neilthub plc,neilthub.example,Nursing homes,,,4524,US,,Seed,private,analytics,bi-k;warehouse-x,7.08,Timing,,75200
+O000143,Miaford AG,miaford.example,Nursing homes,,,482,US,,Series C,private,analytics,billing-q,9.24,Champion left,,16890.3
+O000147,Shylzouss AG,shylzouss.example,Hospitals,,,25,US,,Series A,private,compliance,bi-k,8.94,Price,,6859.3
+O000150,Handstack,handstack.example,Home care,,,562,US,,Public,private,operations,warehouse-x,18.06,Price,,17228.82
+O000156,Weltthyrk BV,weltthyrk.example,Hospitals,,,772,US,,Series B,private,operations,warehouse-x,26.71,Competitor,Orrimoor,14093.6
+O000163,Zethline,zethline.example,Home care,,,5048,US,,Series B,public,analytics,crm-y;hris-h;payments-p,14.64,Champion left,,53275
+O000165,Griworks Ltd,griworks.example,Hospitals,,,102,US,,Series C,private,analytics,billing-q;crm-y,14.15,Timing,,6873.65
+O000172,Paencraft,paencraft.example,Outpatient clinics,,,550,US,,Series C,private,automation,billing-q;payments-p;ticketing-t,19.21,,,17939.76
+O000173,Quusfield,quusfield.example,Nursing homes,,,770,US,,Private,private,analytics,bi-k;payments-p;warehouse-x,20.04,,,17684.3
+O000175,Gousklei,gousklei.example,Outpatient clinics,,,203,US,,Public,private,reporting,erp-z,22.49,No decision,Orrimoor,27325
+O000179,Rourstack,rourstack.example,Hospitals,,,55,US,,Private,private,operations,erp-z,5.03,Champion left,Vantleigh,6471.85
+O000182,Thessworks,thessworks.example,Hospitals,,,2543,US,,Series B,private,compliance,billing-q,9.94,No budget,,92225
+O000183,Sirkhub Pty Ltd,sirkhub.example,Hospitals,,,554,US,,Private,private,reporting,bi-k;hris-h;warehouse-x,22.05,Price,,16557.67
+O000185,Touvo,touvo.example,Hospitals,,,305,US,,Public,private,analytics,payments-p,12.19,No budget,,22116.45
+O000190,Zeindhub plc,zeindhub.example,Nursing homes,,,68,US,,Series C,private,automation,erp-z;warehouse-x,18.81,Missing feature,Orrimoor,6959.75
+O000191,Viworks Inc,viworks.example,Hospitals,,,17,US,,Public,private,analytics,bi-k;erp-z,12.78,Timing,,8090.11
+O000200,Neitrusk,neitrusk.example,Hospitals,,,12,US,,Public,private,operations,ticketing-t,28.56,Timing,,6895.2
+O000207,Niridge,niridge.example,Hospitals,,,21,US,,Public,private,analytics,warehouse-x,15.69,Missing feature,,10387
+O000210,Sheimar,sheimar.example,Nursing homes,,,11,US,,Seed,private,compliance,bi-k;hris-h,11.84,Timing,,7663.09
+O000216,Briaridge Oy,briaridge.example,Home care,,,55,US,,Public,private,analytics,warehouse-x,4.62,Timing,,6888
+O000219,Druthridge,druthridge.example,Hospitals,,,115,US,,Public,private,operations,hris-h,19.16,Timing,Orrimoor,9746.72
+O000220,Cuxbase GmbH,cuxbase.example,Outpatient clinics,,,2955,US,,Private,private,operations,erp-z;hris-h;payments-p,21,No budget,Brightwold,38099.03
+O000221,Praernstack LLC,praernstack.example,Hospitals,,,17,US,,Series C,private,compliance,bi-k;billing-q;ticketing-t,16.08,No decision,Fernbrook,6701.45
+O000223,Leiport,leiport.example,Home care,,,4006,US,,Series A,private,automation,billing-q;crm-y,10.28,Timing,,66081.3
+O000230,Shuko,shuko.example,Nursing homes,,,16774,US,,Series C,private,operations,erp-z;hris-h,23.25,,,27999.4
+O000231,Gugrove,gugrove.example,Nursing homes,,,10,US,,Series B,private,automation,hris-h;ticketing-t,10.3,Competitor,Brightwold,7495.26
+O000234,Waethloft Inc,waethloft.example,Hospitals,,,18,US,,Series B,private,compliance,billing-q;ticketing-t,19.56,No budget,Orrimoor,6357.05
+O000236,Praskpoint Ltd,praskpoint.example,Home care,,,20,US,,Private,private,automation,erp-z,2.43,Price,,6873.65
+O000249,Fiamark,fiamark.example,Outpatient clinics,,,33,US,,Seed,private,reporting,erp-z;ticketing-t,2.27,,,9650
+O000263,Keimreirk,keimreirk.example,Nursing homes,,,189,US,,Public,private,compliance,billing-q;crm-y;hris-h,13.89,Champion left,,26736
+O000267,Kemgrove Inc,kemgrove.example,Nursing homes,,,66,US,,Public,private,reporting,billing-q;crm-y;hris-h,27.13,Missing feature,,10657.52
+O000275,Haworks,haworks.example,Nursing homes,,,45,US,,Series A,private,compliance,warehouse-x,27.11,Champion left,,7550
+O000276,Bomere,bomere.example,Outpatient clinics,,,63,US,,Series C,private,operations,bi-k,1.3,,Vantleigh,6916.7
+O000284,Dournhub Ltd,dournhub.example,Nursing homes,,,32,US,,Private,private,reporting,bi-k,24.82,Competitor,Vantleigh,6809.05
+O000285,Lyskqueth,lyskqueth.example,Home care,,,9413,US,,Seed,private,automation,ticketing-t,4.28,No decision,,68525
+O000286,Dusgroum,dusgroum.example,Home care,,,434,US,,Series C,private,analytics,hris-h;payments-p;warehouse-x,25.03,Champion left,,10096.48
+O000289,Touxpoint,touxpoint.example,Hospitals,,,2612,US,,Series A,private,analytics,crm-y,25.8,No decision,,62892.7
+O000291,Wialtdael BV,wialtdael.example,Hospitals,,,10826,US,,Series C,public,compliance,bi-k;billing-q,25.51,Competitor,Vantleigh,48350
+O000294,Zeisktro,zeisktro.example,Hospitals,,,109,US,,Series B,private,analytics,bi-k;billing-q;warehouse-x,29.05,No decision,,7772.8
+O000301,Caexloft,caexloft.example,Nursing homes,,,11626,US,,Seed,public,operations,warehouse-x,29.98,Competitor,Brightwold,53568.6
+O000303,Saxmark,saxmark.example,Home care,,,29,US,,Series A,private,compliance,ticketing-t;warehouse-x,1.79,Competitor,Fernbrook,6952.55
+O000307,Hitir,hitir.example,Hospitals,,,150,US,,Series C,private,reporting,bi-k,13.24,Price,,16294.85
+O000308,Sorkbase Inc,sorkbase.example,Outpatient clinics,,,11621,US,,Seed,public,analytics,erp-z;warehouse-x,2.86,Competitor,Brightwold,56470.52
+O000310,Grethport,grethport.example,Nursing homes,,,374,US,,Private,private,operations,bi-k;crm-y;erp-z,26.22,No budget,Vantleigh,32456.2
+O000318,Quiastron,quiastron.example,Nursing homes,,,992,US,,Private,private,reporting,crm-y;erp-z,6.49,No budget,,14896
+O000323,Kuvteir Ltd,kuvteir.example,Hospitals,,,866,US,,Series B,private,analytics,ticketing-t,27.61,No decision,,26515.4
+O000331,Traline,traline.example,Nursing homes,,,10,US,,Private,private,compliance,hris-h;payments-p,21.43,,,8925.3
+O000332,Draerkridge GmbH,draerkridge.example,Outpatient clinics,,,19123,US,,Series B,private,compliance,ticketing-t,6.63,Competitor,Brightwold,47496
+O000334,Thaevpov LLC,thaevpov.example,Hospitals,,,12,US,,Seed,private,operations,billing-q;crm-y,27.43,Timing,,6385.75
+O000341,Grarnpian,grarnpian.example,Outpatient clinics,,,23,US,,Series B,private,compliance,bi-k,2.2,Price,,7630.96
+O000343,Priastack,priastack.example,Home care,,,94,US,,Seed,private,reporting,billing-q;erp-z,22.41,Competitor,Fernbrook,7175
+O000349,Hourvyv,hourvyv.example,Outpatient clinics,,,12,US,,Series C,private,operations,crm-y;warehouse-x,4.34,Competitor,Quessant,6852.1
+O000358,Trethji,trethji.example,Hospitals,,,522,US,,Series C,private,automation,bi-k;warehouse-x,17.97,No budget,Orrimoor,13384
+O000359,Quompoint,quompoint.example,Hospitals,,,33,US,,Series B,private,reporting,hris-h,15.69,Champion left,,7727.69
+O000361,Riastyn,riastyn.example,Outpatient clinics,,,2436,US,,Series B,private,analytics,bi-k;billing-q;payments-p,15.19,No budget,,65595.1
+O000362,Draeshub Inc,draeshub.example,Nursing homes,,,7350,US,,Series A,public,compliance,billing-q,9.83,Timing,,41485.4
+O000363,Lulridge Ltd,lulridge.example,Home care,,,531,US,,Series A,private,analytics,billing-q;payments-p,29.83,No budget,,10100
+O000365,Prassridge,prassridge.example,Nursing homes,,,17,US,,Public,private,analytics,bi-k;erp-z,27.4,Price,,7175
+O000372,Caecraft Ltd,caecraft.example,Nursing homes,,,112,US,,Public,private,compliance,billing-q,24.76,Price,Orrimoor,8750
+O000374,Dyndpoint plc,dyndpoint.example,Outpatient clinics,,,81,US,,Seed,private,reporting,crm-y,14.02,Timing,,6844.95
+O000376,Befield Pty Ltd,befield.example,Hospitals,,,10,US,,Public,private,automation,billing-q;hris-h,6.65,No budget,,6873.65
+O000386,Zamwell Ltd,zamwell.example,Nursing homes,,,11,US,,Seed,private,automation,bi-k,29,Price,Orrimoor,6773.2
+O000392,Driarnpoint,driarnpoint.example,Outpatient clinics,,,9480,US,,Series A,public,analytics,crm-y;hris-h,2.32,Price,,57061.7
+O000395,Quussline Inc,quussline.example,Home care,,,123,US,,Public,private,compliance,billing-q;erp-z;warehouse-x,17.23,Missing feature,,9491.16
+O000397,Paeskbryss,paeskbryss.example,Hospitals,,,5884,US,,Seed,private,automation,bi-k;ticketing-t,29.36,Competitor,Tamberlyn,42775
+O000404,Meiltou,meiltou.example,Hospitals,,,836,US,,Public,private,operations,payments-p,13.98,Champion left,,12207.64
+O000408,Jucoul AG,jucoul.example,Outpatient clinics,,,1085,US,,Private,private,automation,erp-z,7.47,Competitor,Brightwold,21700
+O000409,Busgrove Oy,busgrove.example,Nursing homes,,,48,US,,Seed,private,compliance,billing-q;hris-h;ticketing-t,27.62,Champion left,,7175
+O000421,Paeskbase AG,paeskbase.example,Nursing homes,,,2271,US,,Series C,private,operations,hris-h;payments-p,21.98,Timing,,46625
+O000424,Stuthgrove,stuthgrove.example,Hospitals,,,1610,US,,Series A,private,automation,payments-p,3.24,No decision,,70825
+O000429,Saerntri LLC,saerntri.example,Home care,,,70,US,,Series A,private,compliance,crm-y;payments-p,5.37,Timing,,6701.45
+O000431,Wiltpoint BV,wiltpoint.example,Hospitals,,,1483,US,,Series B,private,analytics,warehouse-x,11.97,Price,,17194.8
+O000435,Reirkstack,reirkstack.example,Nursing homes,,,180,US,,Public,private,analytics,crm-y;erp-z;warehouse-x,3.33,Competitor,Tamberlyn,11373.25
+O000436,Kaltcraft,kaltcraft.example,Nursing homes,,,42,US,,Public,private,analytics,crm-y,16.21,,Vantleigh,6629.7
+O000440,Drethdy Pty Ltd,drethdy.example,Hospitals,,,72,US,,Private,private,compliance,erp-z;hris-h,22.72,Price,,6500.55
+O000443,Siamark,siamark.example,Home care,,,17,US,,Private,private,analytics,bi-k;ticketing-t;warehouse-x,6.86,No decision,,10250
+O000445,Kimark Pty Ltd,kimark.example,Hospitals,,,25,US,,Series B,private,operations,bi-k;billing-q;crm-y,27.16,Champion left,,7180.24
+O000448,Zouline,zouline.example,Home care,,,28,US,,Public,private,reporting,bi-k;payments-p,29.48,No decision,,6715.8
+O000452,Shialtloft,shialtloft.example,Hospitals,,,52,US,,Seed,private,compliance,billing-q;crm-y,25.46,No budget,Orrimoor,7175
+O000453,Thifield LLC,thifield.example,Home care,,,3230,US,,Seed,private,analytics,payments-p,28.44,Timing,,55025
+O000454,Staeltpe,staeltpe.example,Hospitals,,,34,US,,Seed,private,automation,billing-q,19.36,No decision,Fernbrook,6270.95
+O000455,Mendgrove,mendgrove.example,Hospitals,,,19,US,,Private,private,automation,payments-p,26.83,Competitor,Vantleigh,6385.75
+O000457,Guwa,guwa.example,Hospitals,,,681,US,,Series C,private,operations,hris-h,25.24,Timing,,22704
+O000459,Fouloft,fouloft.example,Nursing homes,,,196,US,,Private,private,reporting,hris-h;ticketing-t,16.61,Competitor,Tamberlyn,10332.96
+O000460,Tyrkwell SA,tyrkwell.example,Outpatient clinics,,,23,US,,Series A,private,compliance,crm-y;ticketing-t,4.58,Competitor,Brightwold,9029.15
+O000462,Dreirnstack,dreirnstack.example,Nursing homes,,,48,US,,Seed,private,compliance,crm-y;ticketing-t;warehouse-x,8.44,Timing,,8281
+O000465,Kuni,kuni.example,Hospitals,,,60,US,,Series B,private,automation,hris-h;warehouse-x,16.14,No budget,,9403.32
+O000469,Saethfield,saethfield.example,Hospitals,,,636,US,,Private,private,automation,ticketing-t,9.59,Missing feature,,12445
+O000471,Quiandgate Pty Ltd,quiandgate.example,Hospitals,,,35,US,,Public,private,analytics,bi-k;erp-z;hris-h,29.64,Price,,7175
+O000480,Nuwell AG,nuwell.example,Nursing homes,,,103,US,,Public,private,reporting,hris-h,5.87,Competitor,Vantleigh,11461.16
+O000481,Dizon,dizon.example,Home care,,,3753,US,,Series C,private,automation,warehouse-x,5.06,No decision,,54298.4
+O000483,Grervale,grervale.example,Home care,,,8602,US,,Series B,public,reporting,erp-z;hris-h,2.81,No decision,,60700
+O000484,Fashae,fashae.example,Home care,,,101,US,,Series A,private,reporting,bi-k,6.62,Missing feature,,6916.7
+O000488,Zasport,zasport.example,Hospitals,,,53,US,,Private,private,compliance,bi-k;billing-q;payments-p,28.91,Missing feature,,7250
+O000489,Gystack,gystack.example,Home care,,,442,US,,Public,private,compliance,billing-q,24.35,No budget,,33995.97
+O000490,Graeloft,graeloft.example,Hospitals,,,8408,US,,Seed,public,reporting,crm-y,8.8,Missing feature,Orrimoor,39728.85
+O000491,Praford,praford.example,Hospitals,,,35,US,,Public,private,automation,crm-y;ticketing-t,25.45,Timing,Brightwold,12342.4
+O000492,Pangryss,pangryss.example,Hospitals,,,104,US,,Public,private,reporting,bi-k,26.9,Champion left,Fernbrook,7024.3
+O000493,Houloft,houloft.example,Nursing homes,,,180,US,,Series C,private,analytics,bi-k;crm-y;hris-h,8.75,No budget,,33733.24
+O000495,Zalthub,zalthub.example,Hospitals,,,811,US,,Series C,private,reporting,crm-y;hris-h;payments-p,27.51,,,31034
+O000503,Kialael GmbH,kialael.example,Home care,,,83,US,,Series A,private,operations,bi-k;billing-q;ticketing-t,14.72,Price,,9138.36
+O000510,Thiarnmark Inc,thiarnmark.example,Home care,,,545,US,,Series A,private,analytics,billing-q,7.41,Price,,26418.47
+O000515,Homridge,homridge.example,Nursing homes,,,59,US,,Series B,private,reporting,erp-z;payments-p,19.67,Timing,,5474.55
+O000516,Couhub plc,couhub.example,Hospitals,,,2312,US,,Public,private,automation,bi-k;hris-h,13.13,No decision,Vantleigh,62613.04
+O000519,Gaency Inc,gaency.example,Hospitals,,,1429,US,,Private,private,compliance,billing-q,20.14,Champion left,,19075
+O000522,Shaefield Inc,shaefield.example,Nursing homes,,,853,US,,Series B,private,compliance,billing-q;warehouse-x,6.95,No decision,Orrimoor,18402.32
+O000539,Tiahub Inc,tiahub.example,Outpatient clinics,,,739,US,,Private,private,reporting,hris-h,18.18,Price,Orrimoor,26988.5
+O000540,Lomgra,lomgra.example,Hospitals,,,298,US,,Series C,private,compliance,bi-k;hris-h,7.7,,,21678.44
+O000541,Maegrove,maegrove.example,Outpatient clinics,,,735,US,,Series C,private,reporting,bi-k;erp-z,21.54,,,18500
+O000542,Bystyn SA,bystyn.example,Nursing homes,,,139,US,,Public,private,operations,warehouse-x,12.54,Missing feature,,10475
+O000545,Kaebase AG,kaebase.example,Nursing homes,,,17,US,,Private,private,operations,hris-h;payments-p,28.87,Champion left,Tamberlyn,9110.32
+O000548,Roundwoult,roundwoult.example,Nursing homes,,,4965,US,,Series C,private,operations,ticketing-t,23.84,No budget,Vantleigh,89331.24
+O000550,Baenbrae,baenbrae.example,Hospitals,,,13,US,,Private,private,analytics,bi-k;hris-h;warehouse-x,22.46,Missing feature,,8199.3
+O000552,Laloft,laloft.example,Home care,,,373,US,,Private,private,analytics,payments-p,12.52,No decision,Orrimoor,20044.75
+O000558,Thyndport,thyndport.example,Hospitals,,,52,US,,Seed,private,automation,billing-q,27.22,Competitor,Orrimoor,7188.05
+O000559,Staemere SA,staemere.example,Hospitals,,,20,US,,Public,private,operations,erp-z;warehouse-x,23.09,Competitor,Vantleigh,6837.75
+O000560,Pogrove,pogrove.example,Home care,,,683,US,,Seed,private,analytics,billing-q;hris-h,9.92,No decision,,13525
+O000563,Jaelbult plc,jaelbult.example,Hospitals,,,48,US,,Series B,private,reporting,payments-p,13.24,Competitor,Vantleigh,6902.35
+O000564,Brarkrox,brarkrox.example,Outpatient clinics,,,67,US,,Public,private,analytics,warehouse-x,23.34,Price,,7175
+O000565,Steltworks Inc,steltworks.example,Nursing homes,,,757,US,,Private,private,automation,erp-z;warehouse-x,23.84,No decision,,19950.3
+O000571,Brialtmark,brialtmark.example,Outpatient clinics,,,13292,US,,Series C,public,operations,hris-h;payments-p,14.2,No decision,,65199.55
+O000579,Grondprurk LLC,grondprurk.example,Outpatient clinics,,,17,US,,Private,private,reporting,hris-h;ticketing-t,2.66,Missing feature,,7271.92
+O000580,Quessbase,quessbase.example,Nursing homes,,,105,US,,Series B,private,analytics,ticketing-t,12.71,No decision,,21984
+O000581,Semu,semu.example,Hospitals,,,20,US,,Seed,private,reporting,bi-k;erp-z,13.61,Price,,8583.76
+O000582,Caezor,caezor.example,Outpatient clinics,,,211,US,,Seed,private,analytics,billing-q;payments-p,5.17,Competitor,Quessant,22225
+O000583,Stoucraft,stoucraft.example,Home care,,,1081,US,,Private,private,analytics,hris-h,4.54,Timing,,28193
+O000584,Quucou,quucou.example,Hospitals,,,119,US,,Series A,private,analytics,bi-k,8.2,No budget,,6844.95
+O000585,Jousby,jousby.example,Hospitals,,,112,US,,Series B,private,operations,erp-z;ticketing-t,10.74,Competitor,Orrimoor,7175
+O000586,Zaport,zaport.example,Home care,,,151,US,,Series A,private,analytics,billing-q;erp-z,15.39,Timing,,34521.5
+O000587,Deidroum plc,deidroum.example,Hospitals,,,1068,US,,Public,private,reporting,crm-y;erp-z;hris-h,13.94,No budget,,31487.3
+O000598,Seilgate,seilgate.example,Nursing homes,,,477,US,,Series C,private,reporting,billing-q;hris-h,26.26,Missing feature,,32852.3
+O000599,Vissbase SA,vissbase.example,Outpatient clinics,,,885,US,,Seed,private,reporting,crm-y;payments-p;ticketing-t,11.93,Price,,18775
+O000606,Thamark,thamark.example,Nursing homes,,,5886,US,,Series B,public,reporting,billing-q,3.59,Competitor,Quessant,67150
+O000607,Jyly GmbH,jyly.example,Outpatient clinics,,,16,US,,Public,private,operations,payments-p;warehouse-x,10.08,Champion left,,8675
+O000610,Lirkbase Pty Ltd,lirkbase.example,Hospitals,,,15,US,,Series B,private,compliance,erp-z;hris-h,10.78,Timing,,6866.45
+O000612,Tiabase BV,tiabase.example,Nursing homes,,,471,US,,Seed,private,analytics,payments-p;ticketing-t,18.11,Timing,,18029.4
+O000615,Demri Ltd,demri.example,Nursing homes,,,10321,US,,Series B,public,compliance,hris-h;ticketing-t;warehouse-x,17.98,No decision,Brightwold,45443.52
+O000616,Leixbase Pty Ltd,leixbase.example,Hospitals,,,59,US,,Series C,private,operations,warehouse-x,17.55,No budget,,6959.75
+O000618,Fyndhub,fyndhub.example,Home care,,,104,US,,Series A,private,reporting,crm-y;erp-z,18.12,,Quessant,6694.3
+O000620,Jesspoint,jesspoint.example,Nursing homes,,,16,US,,Public,private,compliance,billing-q;erp-z;ticketing-t,24.67,,,6844.95
+O000621,Garktou Ltd,garktou.example,Home care,,,2407,US,,Seed,private,automation,crm-y;hris-h,6.49,Timing,,105266.15
+O000622,Ferkbase,ferkbase.example,Outpatient clinics,,,29,US,,Seed,private,automation,bi-k,4.37,,,11372.9
+O000624,Ceixline,ceixline.example,Nursing homes,,,22,US,,Private,private,operations,erp-z,28.16,No budget,,7135.58
+O000635,Sholloft Ltd,sholloft.example,Home care,,,35,US,,Series A,private,operations,billing-q;ticketing-t,7.95,Competitor,Orrimoor,6644.05
+O000640,Kiport Inc,kiport.example,Nursing homes,,,19,US,,Public,private,compliance,crm-y,8.26,Timing,,8304.46
+O000644,Feifaesk,feifaesk.example,Nursing homes,,,11,US,,Public,private,analytics,crm-y;ticketing-t;warehouse-x,19.46,Missing feature,,6500.55
+O000645,Veistack plc,veistack.example,Hospitals,,,2135,US,,Private,private,reporting,crm-y,25.36,No budget,,64761.01
+O000646,Pryskvale,pryskvale.example,Hospitals,,,4298,US,,Public,private,automation,erp-z,18.93,Price,Brightwold,63369.55
+O000647,Fouhub,fouhub.example,Nursing homes,,,82,US,,Series B,private,analytics,billing-q;hris-h,25.82,,,7002.8
+O000657,Grobase,grobase.example,Outpatient clinics,,,44,US,,Private,private,compliance,bi-k;erp-z,4.34,Price,,9026
+O000658,Travworks,travworks.example,Hospitals,,,30,US,,Series C,private,reporting,billing-q;warehouse-x,23.96,No budget,,6852.1
+O000659,Thuridge Inc,thuridge.example,Outpatient clinics,,,108,US,,Seed,private,automation,bi-k;payments-p,24.88,,,6665.55
+O000661,Destack,destack.example,Hospitals,,,97,US,,Series C,private,compliance,erp-z;payments-p,18.27,Timing,Tamberlyn,6467
+O000662,Trythgrith AG,trythgrith.example,Outpatient clinics,,,16,US,,Public,private,automation,erp-z;payments-p,20.49,Missing feature,,7074.55
+O000663,Thusti LLC,thusti.example,Nursing homes,,,216,US,,Public,private,analytics,hris-h,15.23,Competitor,Quessant,27843.2
+O000664,Jysloft,jysloft.example,Nursing homes,,,190,US,,Private,private,compliance,bi-k;payments-p,7.45,,Brightwold,14479.38
+O000668,Jougate,jougate.example,Outpatient clinics,,,427,US,,Public,private,analytics,erp-z,24.55,Price,,19602.92
+O000671,Myport,myport.example,Outpatient clinics,,,44,US,,Public,private,automation,erp-z,6.37,No decision,,6493.4
+O000674,Seixdreix,seixdreix.example,Nursing homes,,,16,US,,Seed,private,reporting,billing-q;warehouse-x,14.46,Timing,,8150
+O000675,Doupoint AG,doupoint.example,Nursing homes,,,34,US,,Series A,private,compliance,billing-q;warehouse-x,7.03,Timing,,7017.15
+O000677,Hultloft,hultloft.example,Home care,,,46,US,,Series A,private,analytics,crm-y;ticketing-t,1.65,No budget,Vantleigh,6163.3
+O000684,Bythhub LLC,bythhub.example,Nursing homes,,,69,US,,Public,private,operations,bi-k;hris-h;ticketing-t,4.52,Timing,,7325
+O000685,Keinzias Oy,keinzias.example,Nursing homes,,,25,US,,Series C,private,reporting,billing-q;crm-y;warehouse-x,10.39,Competitor,Vantleigh,7074.4
+O000687,Tounmeil Pty Ltd,tounmeil.example,Hospitals,,,127,US,,Private,private,compliance,erp-z,22.14,Competitor,Orrimoor,26096.04
+O000689,Trathstask,trathstask.example,Nursing homes,,,561,US,,Public,private,automation,billing-q;hris-h,11.2,No budget,,17525
+O000695,Jilford,jilford.example,Nursing homes,,,166,US,,Series A,private,reporting,ticketing-t;warehouse-x,4.77,Missing feature,,13174.55
+O000698,Quiro,quiro.example,Nursing homes,,,17,US,,Series A,private,reporting,billing-q;crm-y;warehouse-x,26.61,Champion left,Fernbrook,9548.92
+O000699,Daskzo,daskzo.example,Hospitals,,,11139,US,,Private,private,analytics,crm-y;payments-p;ticketing-t,5.85,Champion left,,48163.5
+O000719,Riastou LLC,riastou.example,Nursing homes,,,118,US,,Series B,private,analytics,hris-h;payments-p;warehouse-x,16.66,,,6658.4
+O000720,Begate plc,begate.example,Nursing homes,,,67,US,,Series B,private,analytics,warehouse-x,4.03,No decision,,7928.95
+O000722,Coumridge,coumridge.example,Home care,,,60,US,,Series C,private,automation,crm-y,2.72,No budget,,8072.44
+O000725,Preirnbase,preirnbase.example,Hospitals,,,28,US,,Private,private,compliance,billing-q,28.32,No budget,,6780.4
+O000735,Shiarknou Pty Ltd,shiarknou.example,Outpatient clinics,,,41,US,,Seed,private,analytics,bi-k;crm-y,7.67,Champion left,,6357.05
+O000736,Sheissford GmbH,sheissford.example,Home care,,,53,US,,Private,private,compliance,crm-y;erp-z;hris-h,7.06,Competitor,Vantleigh,7175
+O000737,Pygate AG,pygate.example,Outpatient clinics,,,256,US,,Series B,private,operations,ticketing-t;warehouse-x,21.71,Competitor,Brightwold,16207.44
+O000738,Livvale SA,livvale.example,Outpatient clinics,,,1229,US,,Seed,private,reporting,erp-z,27.46,Timing,Fernbrook,16123.8
+O000741,Prurkwell,prurkwell.example,Nursing homes,,,491,US,,Series B,private,compliance,ticketing-t,9.5,Missing feature,,19934.2
+O000743,Biskfield,biskfield.example,Hospitals,,,72,US,,Private,private,operations,bi-k;crm-y;ticketing-t,14.41,Price,,6694.3
+O000745,Lywell Ltd,lywell.example,Nursing homes,,,1536,US,,Seed,private,reporting,bi-k;crm-y;hris-h,22.21,Missing feature,,20372
+O000746,Cigrove,cigrove.example,Nursing homes,,,15,US,,Seed,private,reporting,bi-k;payments-p;ticketing-t,18.53,Competitor,Quessant,6737.35
+O000748,Thaeworks,thaeworks.example,Nursing homes,,,1475,US,,Private,private,operations,erp-z,11.46,Missing feature,,13775
+O000752,Solgate Pty Ltd,solgate.example,Home care,,,49,US,,Private,private,reporting,billing-q;erp-z;ticketing-t,1.24,No budget,,6873.65
+O000753,Peimfield Ltd,peimfield.example,Home care,,,15709,US,,Series A,private,reporting,billing-q,2.56,,,43284.9
+O000757,Veimeilt LLC,veimeilt.example,Home care,,,215,US,,Private,private,analytics,bi-k;ticketing-t,10.62,Price,,11327.3
+O000758,Nurkline plc,nurkline.example,Nursing homes,,,56,US,,Public,private,analytics,bi-k;crm-y,15.17,No budget,,9125
+O000763,Preihub,preihub.example,Nursing homes,,,29,US,,Series A,private,operations,payments-p,14.61,No budget,,14808.22
+O000764,Vuvworks,vuvworks.example,Nursing homes,,,373,US,,Series B,private,reporting,billing-q;hris-h;warehouse-x,16.06,No budget,,17863.65
+O000765,Koskvale Inc,koskvale.example,Hospitals,,,442,US,,Series C,private,compliance,crm-y;hris-h;warehouse-x,24.24,Champion left,,16100
+O000766,Juxdeiv plc,juxdeiv.example,Hospitals,,,143,US,,Series C,private,automation,payments-p;ticketing-t,19.12,Champion left,,31775
+O000772,Ceirnlou Oy,ceirnlou.example,Nursing homes,,,58,US,,Public,private,automation,crm-y,12.92,Missing feature,,7175
+O000793,Dousford Pty Ltd,dousford.example,Outpatient clinics,,,2118,US,,Series B,private,analytics,ticketing-t,8.73,No budget,,50710
+O000794,Loskto,loskto.example,Outpatient clinics,,,26,US,,Seed,private,operations,ticketing-t,4.4,Competitor,Quessant,7354.4
+O000798,Sogry Pty Ltd,sogry.example,Home care,,,17,US,,Seed,private,operations,ticketing-t,5.46,Missing feature,Vantleigh,7175

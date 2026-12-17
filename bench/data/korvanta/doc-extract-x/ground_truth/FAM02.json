@@ -1,0 +1,418 @@
+{
+  "account": "Wyrncraft LLC",
+  "account_id": "A00045",
+  "arr": [
+    {
+      "arr": 55080,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 134640,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 204000,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "BRL",
+  "docs": [
+    {
+      "annuals": [
+        55080,
+        85680,
+        134640
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-08-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-08-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 60,
+      "number": "OF-2024-0210",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 55080,
+          "end": "2025-08-31",
+          "fee": 55080,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1224,
+          "qty": 45,
+          "start": "2024-09-01"
+        },
+        {
+          "annual": 85680,
+          "end": "2026-08-31",
+          "fee": 85680,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1224,
+          "qty": 70,
+          "start": "2025-09-01"
+        },
+        {
+          "annual": 134640,
+          "end": "2027-08-31",
+          "fee": 134640,
+          "label": "Year 3",
+          "months": 12,
+          "price": 1224,
+          "qty": 110,
+          "start": "2026-09-01"
+        }
+      ],
+      "product": "Season supply agreement",
+      "quote_total": 264384,
+      "recurring": 275400,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Hale Fupraem",
+        "Vero Buna"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 82650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1150
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 4450,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        }
+      ],
+      "start": "2024-09-01",
+      "start_event": null,
+      "tcv": 275400,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        134640,
+        204000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-15",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 90,
+      "number": "OF-2025-0220",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 134640,
+          "end": "2026-05-31",
+          "fee": 134640,
+          "label": "Year 1",
+          "months": 12,
+          "price": 816,
+          "qty": 165,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 204000,
+          "end": "2027-05-31",
+          "fee": 204000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 816,
+          "qty": 250,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Season supply agreement",
+      "quote_total": 338640,
+      "recurring": 338640,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Bea Mouvtha",
+        "Edda Meiwias"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 269350
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 5450
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 338640,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-08-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2025-06-01",
+      "start": "2024-09-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 13770,
+        "date": "2024-09-01",
+        "due": "2024-10-31",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 13770,
+        "date": "2024-12-01",
+        "due": "2025-01-30",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 13770,
+        "date": "2025-03-01",
+        "due": "2025-04-30",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 134640,
+        "date": "2025-06-01",
+        "due": "2025-08-30",
+        "end": "2026-05-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 204000,
+        "date": "2026-06-01",
+        "due": "2026-08-30",
+        "end": "2027-05-31",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Bovko",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 7",
+    "Anti-Corruption": "Section 6",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 9",
+    "Confidentiality": "Section 9",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 8",
+    "Earlier Agreements": "Section 5",
+    "Fees": "Section 2",
+    "Intellectual Property": "Section 13",
+    "Law and Jurisdiction": "Section 10",
+    "Limited Warranty": "Section 17",
+    "Maintenance and Support Services": "Section 15",
+    "Maintenance of Insurance": "Section 12",
+    "Notices": "Section 14",
+    "Processing of Personal Data": "Section 8",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 15",
+    "Surviving Provisions": "Section 16",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 11",
+    "Transfer of Rights": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 55080,
+      "doc": "order1",
+      "end": "2025-05-31",
+      "line": "Season supply agreement",
+      "start": "2024-09-01"
+    },
+    {
+      "annual": 134640,
+      "doc": "order2",
+      "end": "2026-05-31",
+      "line": "Season supply agreement",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 204000,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Season supply agreement",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "replace"
+}

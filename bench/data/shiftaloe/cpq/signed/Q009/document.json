@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fandpi GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Zandproun",
+      "email": "yara.zandproun@fandpi.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Myrnnaex",
+      "email": "keld.myrnnaex@shiftaloe.example",
+      "title": "Health Group Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "2935cb33ad02297e41adbeed20cf6cd4ea0cbb6e018988f909850fbf1eceb7f5",
+    "document.html": "44774b66f7d5168132e35ad8bfcfff3b22f73d236a1e6d49dfe6f8d450871431",
+    "document.pdf": "1d210d52cca55b401a365ba9ae47bae1fb6d41cdb276b1a6d7645a832c502988"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7dd27104edf6e19072cea6690955b1c74a8a883d1a9a41b5875d129f3c8576f0",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

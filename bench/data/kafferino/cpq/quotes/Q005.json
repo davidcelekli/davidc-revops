@@ -1,0 +1,57 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "78 Example Road",
+    "billing_contact": "Zev Gaelu",
+    "billing_email": "ap@louford.example",
+    "company_number": "CN-46393",
+    "name": "Louford LLC",
+    "phone": "555-0102",
+    "po_number": "PO-4537",
+    "registered_address": "73 Example Road",
+    "tax_id": "EX-TAX-776065"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+      "quantity": "48",
+      "sku": "KFF-OUTLE-EQUIP-LEASE"
+    }
+  ],
+  "name": "Order form: Louford LLC",
+  "signatories": [
+    {
+      "email": "zev.gaelu@louford.example",
+      "name": "Zev Gaelu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dace.zeilmia@kafferino.example",
+      "name": "Dace Zéilmia",
+      "role": "provider",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Louford LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KAFF-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Kafferino Inc.",
+    "seller_name": "Kafferino",
+    "use_case": "Operations for Louford LLC"
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "account": "Nialford",
+  "account_id": "A00002",
+  "arr": [
+    {
+      "arr": 1296000,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 1728000,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 2052000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 2376000,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-016",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Dace Taxkys",
+        "Tove Kiabrix"
+      ],
+      "specials": [
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        }
+      ],
+      "start": "2024-01-12"
+    },
+    {
+      "annuals": [
+        1296000,
+        1620000,
+        1944000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 45,
+      "number": "OF-2024-0126",
+      "one_time": 194400,
+      "one_time_name": "Onboarding Fee",
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 1296000,
+          "end": "2025-01-31",
+          "fee": 1296000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 28800,
+          "qty": 45,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 1620000,
+          "end": "2026-01-31",
+          "fee": 1620000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 36000,
+          "qty": 45,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 1944000,
+          "end": "2027-01-31",
+          "fee": 1944000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 43200,
+          "qty": 45,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Network licence and spares cover",
+      "quote_total": 5054400,
+      "recurring": 4860000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Dorin Dysspei",
+        "Nell Tolgru"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 6550
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-06-15",
+            "feature": "single sign-on for field teams"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 2592050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 64850,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 5054400,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "add": {
+        "annual": 432000,
+        "end": "2027-01-31",
+        "fee": 1044000,
+        "months": 29,
+        "price": 28800,
+        "qty": 15,
+        "start": "2024-09-01"
+      },
+      "changes": [
+        {
+          "value": 90,
+          "what": "net_days"
+        },
+        {
+          "value": 432000,
+          "what": "add"
+        },
+        {
+          "value": {
+            "end": "2028-01-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-08-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.txt",
+      "format": "txt",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Zara Drorkny",
+        "Cora Quutialt"
+      ],
+      "specials": [],
+      "start": "2024-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 10,
+          "what": "cap"
+        }
+      ],
+      "date": "2025-09-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lene Foucia",
+        "Lark Vymbrial"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "start": "2025-10-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2028-01-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1296000,
+        "date": "2024-02-01",
+        "due": "2024-05-01",
+        "end": "2025-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 432000,
+        "date": "2024-09-01",
+        "due": "2024-11-30",
+        "end": "2025-08-31",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 1620000,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 432000,
+        "date": "2025-09-01",
+        "due": "2025-11-30",
+        "end": "2026-08-31",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 1944000,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 432000,
+        "date": "2026-09-01",
+        "due": "2026-11-30",
+        "end": "2027-08-31",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 1944000,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2028-01-31",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 180000,
+        "date": "2027-09-01",
+        "due": "2027-11-30",
+        "end": "2028-01-31",
+        "start": "2027-09-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Guskcraft Plc",
+  "plain": [
+    "payment_terms"
+  ],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 16",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 8",
+    "Fault Clearance on Equipment": "Section 15",
+    "Fees": "Section 2",
+    "Form of Conclusion": "Section 10",
+    "Getting in touch": "Section 11",
+    "House rules": "Section 6",
+    "If part of this does not hold up": "Section 14",
+    "Keeping things private": "Section 9",
+    "Ranking of the Tender Documents": "Section 12",
+    "Special Terms": "Section 5",
+    "Talking about each other in public": "Section 13",
+    "Term and Renewal": "Section 3",
+    "Transferability": "Section 7",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 1296000,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Network licence and spares cover",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 1620000,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Network licence and spares cover",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 1944000,
+      "doc": "order",
+      "end": "2028-01-31",
+      "line": "Network licence and spares cover",
+      "start": "2026-02-01"
+    },
+    {
+      "annual": 432000,
+      "doc": "amd1",
+      "end": "2028-01-31",
+      "line": "added",
+      "start": "2024-09-01"
+    }
+  ],
+  "story": "amend"
+}

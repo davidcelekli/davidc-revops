@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SATE-Q008",
+      "quote_sha256": "8688f170534ca5c5ad4d780f9e22bf60e939cbc5b1e5fd5d76898473fa339304",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Wiabri",
+          "email": "faro.wiabri@quamark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ines Baziath",
+          "email": "ines.baziath@satellune.example"
+        }
+      ],
+      "document_sha256": "126c9eb472b0cf9e95f5d1b52a1c81b9f6f1c63c40e9d2f0d4c1b898c9975c3a",
+      "manifest_sha256": "fffa1d97e8ccfe7ecf61e479531f7f62c1bde494cf5e38e8a51044f75e2c48fb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2f8a81dfff7141dec85f797841d48756cf563b998c5607dc063f3c85d1aa52b1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Wiabri",
+      "email": "faro.wiabri@quamark.example",
+      "signature_text": "Faro Wiabri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "126c9eb472b0cf9e95f5d1b52a1c81b9f6f1c63c40e9d2f0d4c1b898c9975c3a",
+      "manifest_sha256": "fffa1d97e8ccfe7ecf61e479531f7f62c1bde494cf5e38e8a51044f75e2c48fb",
+      "prev_hash": "2f8a81dfff7141dec85f797841d48756cf563b998c5607dc063f3c85d1aa52b1",
+      "hash": "3e562f30a329e7fe6c5ea020da72fc0b54e7c99584e0327e87f853c4ee5db737"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ines Baziath",
+      "email": "ines.baziath@satellune.example",
+      "signature_text": "Ines Baziath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "126c9eb472b0cf9e95f5d1b52a1c81b9f6f1c63c40e9d2f0d4c1b898c9975c3a",
+      "manifest_sha256": "fffa1d97e8ccfe7ecf61e479531f7f62c1bde494cf5e38e8a51044f75e2c48fb",
+      "prev_hash": "3e562f30a329e7fe6c5ea020da72fc0b54e7c99584e0327e87f853c4ee5db737",
+      "hash": "e670c406c087e4fc35981bd61feafe831e6afe566abf7ea9527940a8ba917147"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "126c9eb472b0cf9e95f5d1b52a1c81b9f6f1c63c40e9d2f0d4c1b898c9975c3a",
+      "manifest_sha256": "fffa1d97e8ccfe7ecf61e479531f7f62c1bde494cf5e38e8a51044f75e2c48fb",
+      "prev_hash": "e670c406c087e4fc35981bd61feafe831e6afe566abf7ea9527940a8ba917147",
+      "hash": "16fe6b50a274f946c58a52dd9e9119a6f702bad60d759d9216b9e63792342fdc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9163614671e6eafc30d865116efb87d96fea93e184551254859660ed64500f22",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "126c9eb472b0cf9e95f5d1b52a1c81b9f6f1c63c40e9d2f0d4c1b898c9975c3a",
+      "manifest_sha256": "fffa1d97e8ccfe7ecf61e479531f7f62c1bde494cf5e38e8a51044f75e2c48fb",
+      "prev_hash": "16fe6b50a274f946c58a52dd9e9119a6f702bad60d759d9216b9e63792342fdc",
+      "hash": "4156ecbd5822f94c76b84f9a4dd47ab8976d91bf5bee22bd73cc321dcb5ddbef"
+    }
+  ]
+}

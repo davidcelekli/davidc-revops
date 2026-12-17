@@ -1,0 +1,22 @@
+{
+ "key_integrations": [
+  "stock_system"
+ ],
+ "motion": "sales-led",
+ "pricing": "hybrid",
+ "product": "infrastructure",
+ "segment": "mid-market",
+ "signals": {
+  "freezers_restocked_on_time": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  },
+  "sensor_faults": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  }
+ },
+ "weights": "recommended"
+}

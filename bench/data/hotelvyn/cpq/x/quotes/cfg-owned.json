@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Nutria Ltd",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Nutria Ltd",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40617",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Perrin Vethirk",
+  "billing_email": "ap@nutria.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Hotelvyn",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-HOTE-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Nutria Ltd only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Hotelvyn",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Perrin Vethirk",
+   "email": "perrin.vethirk@nutria.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Soren Cymkys",
+   "email": "soren.cymkys@hotelvyn.example",
+   "title": "Hotel Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "30",
+   "sku": "HTL-ROOM-LICEN"
+  }
+ ],
+ "owned_skus": [
+  "HTL-INN-EDITI"
+ ]
+}

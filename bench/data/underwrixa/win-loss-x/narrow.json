@@ -1,0 +1,29 @@
+{
+ "columns": {
+  "Account Name": "account",
+  "Amount": "amount",
+  "Close Date": "close_date",
+  "Closed Lost Reason": "loss_reason",
+  "Competitor": "competitor",
+  "Created Date": "created",
+  "Currency": "currency",
+  "Loss Detail": "loss_detail",
+  "Opportunity ID": "id",
+  "Opportunity Owner": "owner",
+  "Segment": "segment",
+  "Stage": "stage",
+  "Type": "type",
+  "Win Reason": "win_reason"
+ },
+ "detail_required_above": 25000,
+ "fiscal_year_start_month": 1,
+ "history_quarters": 8,
+ "stage_order": [
+  "Discovery",
+  "Qualified",
+  "Solution",
+  "Proposal",
+  "Negotiation"
+ ],
+ "win_rate_basis": "narrow"
+}

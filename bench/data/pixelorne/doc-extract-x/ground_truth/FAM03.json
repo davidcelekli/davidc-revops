@@ -1,0 +1,222 @@
+{
+  "account": "Vounridge",
+  "account_id": "A00067",
+  "arr": [
+    {
+      "arr": 6480,
+      "date": "2024-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        6480
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-03-23",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2024-0319",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 6480,
+          "end": "2027-03-31",
+          "fee": 19440,
+          "label": "Period 1",
+          "months": 36,
+          "price": 216,
+          "qty": 30,
+          "start": "2024-04-01"
+        }
+      ],
+      "product": "Studio plan",
+      "quote_total": 19440,
+      "recurring": 19440,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Perrin Bondbiax",
+        "Soren Riamgroum"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        }
+      ],
+      "start": "2024-04-01",
+      "start_event": null,
+      "tcv": 19440,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Tencraft",
+          "what": "party"
+        }
+      ],
+      "date": "2026-03-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.docx",
+      "format": "docx",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Amos Nehex",
+        "Bryn Grussmei"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        }
+      ],
+      "start": "2026-04-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-01-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-04-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 6480,
+        "date": "2024-04-01",
+        "due": "2024-06-30",
+        "end": "2025-03-31",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 6480,
+        "date": "2025-04-01",
+        "due": "2025-06-30",
+        "end": "2026-03-31",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 6480,
+        "date": "2026-04-01",
+        "due": "2026-06-30",
+        "end": "2027-03-31",
+        "start": "2026-04-01"
+      }
+    ]
+  },
+  "moved_on": 20544,
+  "n": 3,
+  "new_party": "Tencraft",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 12",
+    "Billing and Payment": "Section 3",
+    "Declarations and Contact Persons": "Section 15",
+    "Extent of Liability": "Section 14",
+    "Fees": "Section 1",
+    "If we cannot agree": "Section 11",
+    "Integrity Clause": "Section 6",
+    "Passing this on to somebody else": "Section 7",
+    "Responsible Use of Models": "Section 5",
+    "Rights in Work Results": "Section 13",
+    "Rights of the Court of Auditors": "Section 8",
+    "Safeguarding Clause": "Section 16",
+    "Signing": "Section 10",
+    "Special Terms": "Section 4",
+    "Term and Renewal": "Section 2",
+    "When the worst happens": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 6480,
+      "doc": "order",
+      "end": "2027-03-31",
+      "line": "Studio plan",
+      "start": "2024-04-01"
+    }
+  ],
+  "story": "novation"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KIOS-Q004",
+      "quote_sha256": "133ea6431f5d030682ab681416760683b7fc663f04b629d4ebd660c8c2365ac0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Steiskthov",
+          "email": "pell.steiskthov@quofield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yves Nythshurn",
+          "email": "yves.nythshurn@kioskara.example"
+        }
+      ],
+      "document_sha256": "5e937204a2cde236c3ed980140f42b48c7c3b6282e862c0dc66b51c13e800088",
+      "manifest_sha256": "03794ae08f0fb14977afdc172fab7ef55d2a7cfc266ac754674d71ae50c310e8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "70c6de0ebd321cf6c34e77b68dc272e802911ce8b7dde5e126b0bfef90fbc128"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Steiskthov",
+      "email": "pell.steiskthov@quofield.example",
+      "signature_text": "Pell Steiskthov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5e937204a2cde236c3ed980140f42b48c7c3b6282e862c0dc66b51c13e800088",
+      "manifest_sha256": "03794ae08f0fb14977afdc172fab7ef55d2a7cfc266ac754674d71ae50c310e8",
+      "prev_hash": "70c6de0ebd321cf6c34e77b68dc272e802911ce8b7dde5e126b0bfef90fbc128",
+      "hash": "12b7ae6b1764882d0d854656cd6c266ba3a3b985f59ca85d8855db2e2213547d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yves Nythshurn",
+      "email": "yves.nythshurn@kioskara.example",
+      "signature_text": "Yves Nythshurn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5e937204a2cde236c3ed980140f42b48c7c3b6282e862c0dc66b51c13e800088",
+      "manifest_sha256": "03794ae08f0fb14977afdc172fab7ef55d2a7cfc266ac754674d71ae50c310e8",
+      "prev_hash": "12b7ae6b1764882d0d854656cd6c266ba3a3b985f59ca85d8855db2e2213547d",
+      "hash": "f14034bf0e892e579359ecef1e21dc61c674a56d38aaea2b63e2407f7fb4890f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5e937204a2cde236c3ed980140f42b48c7c3b6282e862c0dc66b51c13e800088",
+      "manifest_sha256": "03794ae08f0fb14977afdc172fab7ef55d2a7cfc266ac754674d71ae50c310e8",
+      "prev_hash": "f14034bf0e892e579359ecef1e21dc61c674a56d38aaea2b63e2407f7fb4890f",
+      "hash": "7c5f247167da5d2205683b5d922252365926d294e107e9696c3ad77e334bec5f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f3a48829e45ed4f514e6135b478f23564caae952907e3c5d1cb25d97902222d2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5e937204a2cde236c3ed980140f42b48c7c3b6282e862c0dc66b51c13e800088",
+      "manifest_sha256": "03794ae08f0fb14977afdc172fab7ef55d2a7cfc266ac754674d71ae50c310e8",
+      "prev_hash": "7c5f247167da5d2205683b5d922252365926d294e107e9696c3ad77e334bec5f",
+      "hash": "e2739f4dc503c571fbb7f9249dc04820ee4053b4dbe14af57502245ff01b911a"
+    }
+  ]
+}

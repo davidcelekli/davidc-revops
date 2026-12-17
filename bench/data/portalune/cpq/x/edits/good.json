@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "504",
+    "billing": "recurring",
+    "currency": "SGD"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "PRT-NAMED-ANALY",
+   "currency": "SGD",
+   "set": {
+    "list_price": "414"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price SGD",
+   "set": {
+    "config": {
+     "currency": "SGD",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "414"
+      },
+      {
+       "from": "20",
+       "unit_price": "372.6"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

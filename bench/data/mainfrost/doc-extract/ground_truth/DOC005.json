@@ -1,0 +1,82 @@
+{
+  "account_id": "A00124",
+  "contract_id": "K000170",
+  "date_style": "long_us",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 7
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 952899.2
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Cilvale"
+    },
+    "discount": {
+      "page": 1,
+      "value": 12.0
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 1082840.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 952899.2
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-04-23"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1905798.4
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Cilvale"
+}

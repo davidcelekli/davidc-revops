@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cexciask Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Gaesthol",
+      "email": "fenn.gaesthol@cexciask.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Paefeith",
+      "email": "lene.paefeith@trialvane.example",
+      "title": "Account Director"
+    }
+  ],
+  "files": {
+    "document.md": "ab6bb45df0e4f04b7e007b4fb590fb8cdcbdc705f1d061584388081e836576b8",
+    "document.html": "1eb047933bcdddd6b2b40fc3a9a43509f4646d1b8d0dea88b9aa686b053a84ff",
+    "document.pdf": "9240ac0621325d4667d028ef365d035e1559b8e1e101c41c15f64b22759bf78e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "846322783b087d90d855dd62f8850fd7cf46e2828cc3d78afcd33160cd0f18db",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 120 days.",
+      "value": "120 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Reinfia",
+      "value": "Reinfia"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 120 days.",
+      "value": "135 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": false
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Amendment Effective Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 127 days.",
+      "value": "120 days"
+    }
+  ]
+}

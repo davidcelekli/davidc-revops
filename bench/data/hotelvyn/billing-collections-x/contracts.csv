@@ -1,0 +1,10 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Theinwell,FAM01-order,2025-04-01,2028-03-31,36,6720,upfront,advance,net 45,EUR,no,subscription
+FAM02-order2-P1,Vuwell,FAM02-order2,2024-08-01,2025-07-31,12,11520,annual,advance,net 60,CHF,no,subscription
+FAM02-order2-P2,Vuwell,FAM02-order2,2025-08-01,2026-07-31,12,19200,annual,advance,net 60,CHF,no,subscription
+FAM02-order2-P3,Vuwell,FAM02-order2,2026-08-01,2027-07-31,12,28800,annual,advance,net 60,CHF,no,subscription
+FAM03-order-P1,Haworks,FAM03-order,2024-01-01,2026-12-31,36,28800,quarterly,advance,net 60,EUR,no,subscription
+FAM04-order-P1,Genkim,FAM04-order,2024-03-01,2025-02-28,12,68880,quarterly,advance,net 45,EUR,no,subscription
+FAM04-order-P2,Genkim,FAM04-order,2025-03-01,2027-02-28,24,54120,quarterly,advance,net 45,EUR,no,subscription
+FAM05-order1-P1,Ceworks,FAM05-order1,2025-06-01,2027-05-31,24,6480,monthly,arrears,net 60,EUR,no,subscription
+FAM05-order2-P1,Ceworks,FAM05-order2,2026-02-01,2027-01-31,12,5880,annual,advance,net 30,EUR,no,subscription

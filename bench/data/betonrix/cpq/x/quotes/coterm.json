@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Voford plc",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 18,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Voford plc",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40247",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Dorin Styrndi",
+  "billing_email": "ap@voford.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Voford plc only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dorin Styrndi",
+   "email": "dorin.styrndi@voford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "37",
+     "sku": "BTN-STAND-SLAB"
+    },
+    {
+     "quantity": "24",
+     "starts_on": "2028-03-01",
+     "sku": "BTN-STAND-SLAB"
+    },
+    {
+     "quantity": "2",
+     "sku": "BTN-LIFTI-SAFET-DAY"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+     "quantity": "61",
+     "sku": "BTN-STAND-SLAB"
+    }
+   ]
+  }
+ ]
+}

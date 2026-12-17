@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Ada Poussgeirk",
+    "billing_email": "ap@samark.example",
+    "company_number": "CN-33488",
+    "name": "Samark",
+    "phone": "555-0177",
+    "po_number": "PO-6589",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-200157"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SHF-FACIL-MEMBE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SHF-POSTE-BED-UNIT"
+    }
+  ],
+  "name": "Order form: Samark",
+  "signatories": [
+    {
+      "email": "ada.poussgeirk@samark.example",
+      "name": "Ada Poussgeirk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.pouxliass@shiftaloe.example",
+      "name": "Rhea Pouxliass",
+      "role": "provider",
+      "title": "Facility Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Samark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SHIF-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Shiftaloe Inc.",
+    "seller_name": "Shiftaloe",
+    "use_case": "Analytics for Samark"
+  }
+}

@@ -1,0 +1,141 @@
+{
+ "answers": {
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CSM-Q03": {
+   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CWH-Q10": {
+   "answer": "An email with the customer's name. What was promised stays with the rep.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "context-lost-at-cs-handoff"
+   ]
+  },
+  "DDK-Q04": {
+   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q01": {
+   "answer": "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q18": {
+   "answer": "It doesn't. Signups live in the product database, and sales finds out when the customer mentions it.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "self-serve-and-sales-split"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ONB-Q04": {
+   "answer": "We show the product and ask for questions. There is no written plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "onboarding-without-success-criteria"
+   ]
+  },
+  "PIP-Q03": {
+   "answer": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unenforced-stage-requirements"
+   ]
+  },
+  "PIP-Q06": {
+   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q01": {
+   "answer": "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q07": {
+   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q03": {
+   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q05": {
+   "answer": "Nothing. The renewal is created by hand when someone remembers.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "renewal-not-created-at-close"
+   ]
+  },
+  "RTD-Q07": {
+   "answer": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "agent-workflows-without-an-owner"
+   ]
+  },
+  "SDR-Q10": {
+   "answer": "An agent has written to every lead since May. Nobody noted what people converted before that.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
+  },
+  "SYS-Q01": {
+   "answer": "Accounts and deals are in the CRM. Quotes are in documents on people's drives.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quotes-outside-the-crm"
+   ]
+  },
+  "SYS-Q02": {
+   "answer": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "manual-provisioning-after-close"
+   ]
+  },
+  "SYS-Q06": {
+   "answer": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "opaque-routing-rules"
+   ]
+  }
+ },
+ "maturity": {
+  "deal-desk": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "marketing": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "renewals-expansion": {
+   "evidence": "rubric line read out and agreed",
+   "level": 0
+  },
+  "sales": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  },
+  "sdr-bdr": {
+   "evidence": "rubric line read out and agreed",
+   "level": 1
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FIRM-Q009",
+      "quote_sha256": "d118e652beb17bd40e838858c64856c747e6a2da607522f8439fe8e4dfc7e284",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Culu",
+          "email": "alder.culu@drixgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Furkthi",
+          "email": "wilf.furkthi@firmadello.example"
+        }
+      ],
+      "document_sha256": "9ed1ee3dee90d0d47bc437461e50124132d7c36e7f2f827c98ab966475b332d9",
+      "manifest_sha256": "a4159161d6b5fbd7f2695b66630da67d6d250059bced5f83e296ff82082675de",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c04c090d3cd3972628db6ba747dede3daa971b5cb68a698da78578919d091a67"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Culu",
+      "email": "alder.culu@drixgate.example",
+      "signature_text": "Alder Culu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9ed1ee3dee90d0d47bc437461e50124132d7c36e7f2f827c98ab966475b332d9",
+      "manifest_sha256": "a4159161d6b5fbd7f2695b66630da67d6d250059bced5f83e296ff82082675de",
+      "prev_hash": "c04c090d3cd3972628db6ba747dede3daa971b5cb68a698da78578919d091a67",
+      "hash": "1f8ad9acf70f5ae94aca011f7c10c5699bbad2813f853d77680466f6b585600f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Furkthi",
+      "email": "wilf.furkthi@firmadello.example",
+      "signature_text": "Wilf Furkthi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9ed1ee3dee90d0d47bc437461e50124132d7c36e7f2f827c98ab966475b332d9",
+      "manifest_sha256": "a4159161d6b5fbd7f2695b66630da67d6d250059bced5f83e296ff82082675de",
+      "prev_hash": "1f8ad9acf70f5ae94aca011f7c10c5699bbad2813f853d77680466f6b585600f",
+      "hash": "f217802de03dde41b472ed5ad9f80bbd8489a886b9258fef4f8a7ebbd72082a4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9ed1ee3dee90d0d47bc437461e50124132d7c36e7f2f827c98ab966475b332d9",
+      "manifest_sha256": "a4159161d6b5fbd7f2695b66630da67d6d250059bced5f83e296ff82082675de",
+      "prev_hash": "f217802de03dde41b472ed5ad9f80bbd8489a886b9258fef4f8a7ebbd72082a4",
+      "hash": "f598a282996cfbc556d0cde14d8a3af8aa4e5abd2409ac6cafe6c25e33804bad"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "21d7c5c22b9517edcc21ed22f020cb9a36be50eac04928c1b8952f68f720346b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9ed1ee3dee90d0d47bc437461e50124132d7c36e7f2f827c98ab966475b332d9",
+      "manifest_sha256": "a4159161d6b5fbd7f2695b66630da67d6d250059bced5f83e296ff82082675de",
+      "prev_hash": "f598a282996cfbc556d0cde14d8a3af8aa4e5abd2409ac6cafe6c25e33804bad",
+      "hash": "869c23207a19033656803cb4eb75741a251542763cd3b14a24110e5c90435acc"
+    }
+  ]
+}

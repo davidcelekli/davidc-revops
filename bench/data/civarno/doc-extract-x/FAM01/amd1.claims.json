@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Renewal price increase cap: 2% over the fees for the preceding term.",
+      "value": 2
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Drelthub plc",
+      "value": "Drelthub plc"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Exception to standard terms: invoices are due 120 days after invoice date.",
+      "value": "Net 120"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: June 1, 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Renewal price increase cap: 2% over the fees for the preceding term.",
+      "value": 3
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Drelthub plc",
+      "value": "Drelthub plc Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Amendment Effective Date: June 1, 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Renewal price increase cap: 9% over the fees for the preceding term.",
+      "value": 2
+    }
+  ]
+}

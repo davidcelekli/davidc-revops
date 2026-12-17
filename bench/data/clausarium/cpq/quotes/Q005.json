@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Greer Shythnend",
+    "billing_email": "ap@jernworks.example",
+    "company_number": "CN-19935",
+    "name": "Jernworks BV",
+    "phone": "555-0148",
+    "po_number": "PO-8703",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-946227"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "25",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Jernworks BV",
+  "signatories": [
+    {
+      "email": "greer.shythnend@jernworks.example",
+      "name": "Greer Shythnend",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.fibryrn@clausarium.example",
+      "name": "Calla Fibryrn",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BE",
+    "entities_covered": "Jernworks BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Reporting for Jernworks BV"
+  }
+}

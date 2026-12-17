@@ -1,0 +1,9 @@
+account,contract_id,start,end_date,renewal_date,term_months,auto_renew,notice_days,notice_basis,annual_value,uplift_cap_pct,escalator_pct,renewal_quote,currency,owner,status,documents,renews_contract,product
+Ramou GmbH,FAM01-order,2024-02-01,2028-01-31,2028-02-01,48,yes,60,calendar,97200,9,,107892,USD,Zuri Rouriark,Signed,OF-2024-0120,,Facility membership
+Meiskhub BV,FAM02-order1,2024-01-01,2026-12-31,2027-01-01,36,yes,90,calendar,10080,5,,,USD,Tamsin Wurkcelt,Signed,OF-2024-0210,,Facility membership
+Meiskhub BV,FAM02-order2,2025-04-01,2027-03-31,2027-04-01,24,yes,60,calendar,25920,8,,25920,USD,Dorin Sapar,Signed,OF-2025-0220,FAM02-order1,Facility membership
+Zomstack,FAM03-order1,2025-08-01,2027-07-31,2027-08-01,24,no,,,8640,,,,USD,Keld Myrnnaex,Signed,OF-2025-0310,,Facility membership
+Rormark,FAM04-order1,2024-01-01,2025-12-31,2026-01-01,24,yes,45,business,12960,7,,,USD,Rhea Gissprialt,Signed,OF-2024-0410,,Facility membership
+Rormark,FAM04-renewal,2026-01-01,2026-12-31,2027-01-01,12,yes,90,calendar,13320,,6,14119,USD,Odo Trothiarn,Signed,OF-2026-0420,FAM04-order1,Facility membership
+Miawell Ltd,FAM05-order1,2025-03-01,2027-02-28,2027-03-01,24,yes,90,calendar,91200,,,,USD,Ivo Nyrkpaer,Signed,OF-2025-0510,,Facility membership
+Miawell Ltd,FAM05-order2,2025-08-01,2026-07-31,2026-08-01,12,yes,90,calendar,32400,,,,USD,Dov Qualpound,Signed,OF-2025-0520,,Same-day cover line

@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 2%.",
+      "value": 2
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Reinfia",
+      "value": "Reinfia"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 October 2024",
+      "value": "2024-10-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 2%.",
+      "value": 3
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Reinfia",
+      "value": "Reinfia Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: 1 October 2024",
+      "value": "2024-10-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Renewal uplift not to exceed 9%.",
+      "value": 2
+    }
+  ]
+}

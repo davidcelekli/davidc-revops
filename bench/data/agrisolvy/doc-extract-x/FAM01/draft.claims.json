@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 10%.",
+      "value": 10
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Baeltport Pty Ltd",
+      "value": "Baeltport Pty Ltd"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 December 2025",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 10%.",
+      "value": 11
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Client: Baeltport Pty Ltd",
+      "value": "Baeltport Pty Ltd Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: 1 December 2025",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "The Supplier remains free to propose any figure it likes as long as, scope being equal, that figure is not higher than the expiring price plus 17%.",
+      "value": 10
+    }
+  ]
+}

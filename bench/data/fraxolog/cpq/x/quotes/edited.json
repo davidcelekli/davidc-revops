@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Priaport Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Priaport Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40728",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Lene Prosssa",
+  "billing_email": "ap@priaport.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Fraxolog",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-FRAX-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Priaport Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Fraxolog",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Lene Prosssa",
+   "email": "lene.prosssa@priaport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Jyndgaess",
+   "email": "noor.jyndgaess@fraxolog.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "FRX-DISPA-SEAT"
+  },
+  {
+   "quantity": "1",
+   "sku": "FRX-START-EDITI"
+  }
+ ]
+}

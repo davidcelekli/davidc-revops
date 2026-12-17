@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OTAV-Q007",
+      "quote_sha256": "53fc55229851bb64b43af24318b8dec9b2a53f7d825bc7efd03eddceb6359e75",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Breisbyrn",
+          "email": "faro.breisbyrn@shaelbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Fossta",
+          "email": "cass.fossta@otavelle.example"
+        }
+      ],
+      "document_sha256": "de9c9af1dac180630c901faeb559b1ddfaefe951aa52dd0e15003cb5ddde8cd1",
+      "manifest_sha256": "13303e7bdc8853567df40a52e84c72c2c1443c259fe6af4b805387f7f671eae4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "08b43a6c13c2871ca1897d35cb57f5cfb7d55a98e2f03c9e70d00672d0ea7f94"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Breisbyrn",
+      "email": "faro.breisbyrn@shaelbase.example",
+      "signature_text": "Faro Breisbyrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "de9c9af1dac180630c901faeb559b1ddfaefe951aa52dd0e15003cb5ddde8cd1",
+      "manifest_sha256": "13303e7bdc8853567df40a52e84c72c2c1443c259fe6af4b805387f7f671eae4",
+      "prev_hash": "08b43a6c13c2871ca1897d35cb57f5cfb7d55a98e2f03c9e70d00672d0ea7f94",
+      "hash": "cd900c81a13e06d89a853133671291df601a1b70395567c01e504128ce354070"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Fossta",
+      "email": "cass.fossta@otavelle.example",
+      "signature_text": "Cass Fossta",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de9c9af1dac180630c901faeb559b1ddfaefe951aa52dd0e15003cb5ddde8cd1",
+      "manifest_sha256": "13303e7bdc8853567df40a52e84c72c2c1443c259fe6af4b805387f7f671eae4",
+      "prev_hash": "cd900c81a13e06d89a853133671291df601a1b70395567c01e504128ce354070",
+      "hash": "74a7e114e558dc5bf4c9dc69169aecb689132a29aa59aae85d580167c39c7474"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de9c9af1dac180630c901faeb559b1ddfaefe951aa52dd0e15003cb5ddde8cd1",
+      "manifest_sha256": "13303e7bdc8853567df40a52e84c72c2c1443c259fe6af4b805387f7f671eae4",
+      "prev_hash": "74a7e114e558dc5bf4c9dc69169aecb689132a29aa59aae85d580167c39c7474",
+      "hash": "42ab67db0f3e5968bf2c20ebf6536e3ad2b10dce15da73624c88c8f070eae539"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cc24a711beb89bd49beceea364ee5aa34e94a06e531f3efb23bb997f9477b6ef",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de9c9af1dac180630c901faeb559b1ddfaefe951aa52dd0e15003cb5ddde8cd1",
+      "manifest_sha256": "13303e7bdc8853567df40a52e84c72c2c1443c259fe6af4b805387f7f671eae4",
+      "prev_hash": "42ab67db0f3e5968bf2c20ebf6536e3ad2b10dce15da73624c88c8f070eae539",
+      "hash": "8f64dcf3fc1f2762bc488305f9e84562338b82e9b300aca43962cb377be5d4ee"
+    }
+  ]
+}

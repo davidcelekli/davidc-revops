@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zirngate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Ponjeim",
+      "email": "amos.ponjeim@zirngate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Kournzo",
+      "email": "cora.kournzo@telquora.example",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "ebc0c07d08d76ae5f462a8f33e7576f977cc726c1c4c30ea838dbf3753117328",
+    "document.html": "dc9fb26fd098bf8b28cf7087fe4f16bb7a7913d7560ff924386f9cc50ec71e85",
+    "document.pdf": "3a0d21a35f564f0f6108dd49cdb0077c7ec267916db3b5f0b84eafe0186aa127"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "41094d306aaca03152e00fbc124d28c24aa50f55d38c0ac9f573119909bb7d94",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

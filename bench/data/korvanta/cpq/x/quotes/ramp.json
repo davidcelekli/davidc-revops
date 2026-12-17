@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Cyndworks Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 36,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Cyndworks Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40654",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Zev Senhe",
+  "billing_email": "ap@cyndworks.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Cyndworks Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zev Senhe",
+   "email": "zev.senhe@cyndworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "63920",
+     "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+     "quantity": "33",
+     "sku": "KRV-SEED-BAG"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "KRV-AGRON-ADVIC-PLAN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "63920",
+     "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+     "quantity": "66",
+     "sku": "KRV-SEED-BAG"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "KRV-AGRON-ADVIC-PLAN"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "63920",
+     "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+     "quantity": "99",
+     "sku": "KRV-SEED-BAG"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "KRV-AGRON-ADVIC-PLAN"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

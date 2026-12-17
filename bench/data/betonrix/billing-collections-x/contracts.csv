@@ -1,0 +1,11 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Trusia,FAM01-order,2024-06-01,2025-05-31,12,2880000,monthly,arrears,net 45,PLN,no,subscription
+FAM01-order-P2,Trusia,FAM01-order,2025-06-01,2026-05-31,12,4560000,monthly,arrears,net 45,PLN,no,subscription
+FAM01-order-P3,Trusia,FAM01-order,2025-07-01,2028-05-31,35,720000,monthly,arrears,net 45,PLN,no,subscription
+FAM01-order-P4,Trusia,FAM01-order,2026-06-01,2028-05-31,24,7200000,monthly,arrears,net 45,PLN,no,subscription
+FAM02-order1-P1,Thegrove,FAM02-order1,2024-08-01,2025-07-31,12,760200,monthly,arrears,net 90,PLN,no,subscription
+FAM02-order1-P2,Thegrove,FAM02-order1,2025-08-01,2025-10-31,3,1218000,monthly,arrears,net 90,PLN,no,subscription
+FAM02-order2-P1,Thegrove,FAM02-order2,2025-11-01,2027-10-31,24,2223600,monthly,arrears,net 45,PLN,no,subscription
+FAM03-order-P1,Grossbase,FAM03-order,2024-02-01,2025-01-31,12,3240000,semiannual,advance,net 30,PLN,no,subscription
+FAM03-order-P2,Grossbase,FAM03-order,2025-02-01,2027-01-31,24,2592000,semiannual,advance,net 30,PLN,no,subscription
+FAM04-order1-P1,Domere,FAM04-order1,2025-04-01,,,222360,monthly,arrears,net 30,PLN,yes,subscription

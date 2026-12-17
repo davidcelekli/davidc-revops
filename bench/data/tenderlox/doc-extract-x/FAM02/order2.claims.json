@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 8,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 90 days from the date thereof.",
+      "value": "Net 90"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 8,
+      "quote": "Hire is agreed as a yearly sum, but the Hirer is spared from paying it in one go.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 8,
+      "quote": "Total Contract Value: $1,347,520.00",
+      "value": "1347520.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Service End Date: March 31, 2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer: Fournmere Ltd",
+      "value": "Fournmere Ltd"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 8,
+      "quote": "Automatic renewal: none.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 8,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 90 days from the date thereof.",
+      "value": "Net 75"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 8,
+      "quote": "Hire is agreed as a yearly sum, but the Hirer is spared from paying it in one go.",
+      "value": "m in o"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Date Signed: March 26, 2025",
+      "value": "2025-03-26"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 8,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 97 days from the date thereof.",
+      "value": "Net 90"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 8,
+      "quote": "Automatic renewal: none.",
+      "value": true
+    }
+  ]
+}

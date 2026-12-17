@@ -1,0 +1,71 @@
+{
+  "account_id": "A00209",
+  "contract_id": "K000160",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 6980752.08
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Fouzand"
+    },
+    "discount": {
+      "page": 1,
+      "value": 22.2
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 8972689.05
+    },
+    "net_price": {
+      "page": 1,
+      "value": 6980752.08
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-07-16"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 13961504.16
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Fouzand"
+}

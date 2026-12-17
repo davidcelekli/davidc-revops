@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Stultmere K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Stultmere K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40543",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Ada Viaxtaern",
+  "billing_email": "ap@stultmere.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Tradozzle",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-TRAD-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Stultmere K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tradozzle",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ada Viaxtaern",
+   "email": "ada.viaxtaern@stultmere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Moss Zovshae",
+   "email": "moss.zovshae@tradozzle.example",
+   "title": "Machine Broker"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "TRD-DEALE-MEMBE"
+  },
+  {
+   "quantity": "30",
+   "sku": "TRD-LISTE-MACHI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "5",
+   "sku": "TRD-INSPE-LINE"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 60
+ }
+}

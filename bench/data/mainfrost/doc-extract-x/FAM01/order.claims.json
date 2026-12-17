@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "discount",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Discount: 10%",
+      "value": 10
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-2",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 25% of the credits that came with the year just finished.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Tiasport",
+      "value": "Tiasport"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signed On: December 20, 2023",
+      "value": "2023-12-20"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "The term of the licence granted hereunder shall commence on January 1, 2024 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 36 months so as to expire on December 31, 2026.",
+      "value": "2024-01-01"
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Discount: 10%",
+      "value": 11
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 25% of the credits that came with the year just finished.",
+      "value": false
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Discount: 17%",
+      "value": 10
+    }
+  ]
+}

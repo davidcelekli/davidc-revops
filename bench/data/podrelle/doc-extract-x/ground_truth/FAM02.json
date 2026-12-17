@@ -1,0 +1,416 @@
+{
+  "account": "Ciandline Oy",
+  "account_id": "A00193",
+  "arr": [
+    {
+      "arr": 6480,
+      "date": "2024-05-01"
+    },
+    {
+      "arr": 8640,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        6480,
+        10800,
+        16200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-04-08",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-04-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2024-0218",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 6480,
+          "end": "2025-04-30",
+          "fee": 6480,
+          "label": "Year 1",
+          "months": 12,
+          "price": 216,
+          "qty": 30,
+          "start": "2024-05-01"
+        },
+        {
+          "annual": 10800,
+          "end": "2026-04-30",
+          "fee": 10800,
+          "label": "Year 2",
+          "months": 12,
+          "price": 216,
+          "qty": 50,
+          "start": "2025-05-01"
+        },
+        {
+          "annual": 16200,
+          "end": "2027-04-30",
+          "fee": 16200,
+          "label": "Year 3",
+          "months": 12,
+          "price": 216,
+          "qty": 75,
+          "start": "2026-05-01"
+        }
+      ],
+      "product": "Planner subscription",
+      "quote_total": 36158,
+      "recurring": 33480,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Soren Piasthund",
+        "Cora Pogrei"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 13050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.9"
+          }
+        }
+      ],
+      "start": "2024-05-01",
+      "start_event": null,
+      "tcv": 33480,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        8640
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-26",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": 3,
+      "file": "doc-extract-x/FAM02/order2.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2025-0228",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 8640,
+          "end": "2027-01-31",
+          "fee": 17280,
+          "label": "Period 1",
+          "months": 24,
+          "price": 576,
+          "qty": 15,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Planner subscription",
+      "quote_total": 17280,
+      "recurring": 17280,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Sian Stitraern",
+        "Dorin Nirkqueiss"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 10,
+            "threshold": 13050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 17280,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-04-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": "2025-02-01",
+      "start": "2024-05-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-01-31",
+      "escalator": 3,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 1620,
+        "date": "2024-05-01",
+        "due": "2024-07-30",
+        "end": "2024-07-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 1620,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2024-10-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 1620,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 2160,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Hedreix Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Applicable Law and Place of Jurisdiction": "Section 14",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 10",
+    "Claims by Third Parties": "Section 15",
+    "Earlier Agreements": "Section 5",
+    "Fault Clearance on Equipment": "Section 20",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 13",
+    "Form of Conclusion": "Section 9",
+    "Getting in touch": "Section 17",
+    "House rules": "Section 7",
+    "If part of this does not hold up": "Section 18",
+    "If something goes wrong": "Section 14",
+    "Keeping things private": "Section 8",
+    "Nature of Generated Output": "Section 21",
+    "No favours": "Section 8",
+    "People who help us": "Section 19",
+    "Ranking of the Tender Documents": "Section 16",
+    "Security of Supply": "Section 11",
+    "Special Terms": "Section 6",
+    "Talking about each other in public": "Section 17",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 11",
+    "Training Data and Privacy": "Section 12",
+    "Transferability": "Section 9",
+    "Transport and Liability Cover": "Section 16",
+    "Who owns what": "Section 13",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 6480,
+      "doc": "order1",
+      "end": "2025-01-31",
+      "line": "Planner subscription",
+      "start": "2024-05-01"
+    },
+    {
+      "annual": 8640,
+      "doc": "order2",
+      "end": "2027-01-31",
+      "line": "Planner subscription",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "replace"
+}

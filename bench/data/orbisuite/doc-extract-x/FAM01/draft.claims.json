@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Invoices fall due for payment upon expiry of 75 days, the period beginning on the date of the invoice.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Veisshub LLC",
+      "value": "Veisshub LLC"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: October 1, 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Invoices fall due for payment upon expiry of 75 days, the period beginning on the date of the invoice.",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Veisshub LLC",
+      "value": "Veisshub LLC Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: October 1, 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Invoices fall due for payment upon expiry of 82 days, the period beginning on the date of the invoice.",
+      "value": "Net 75"
+    }
+  ]
+}

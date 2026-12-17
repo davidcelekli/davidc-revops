@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Gigate",
+      "value": "Gigate"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 31/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: EUR 652.080,00",
+      "value": "652080.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "When the term is over, it is over.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Invoices fall due for payment upon expiry of 30 days, the period beginning on the date of the invoice.",
+      "value": "Net 30"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Fees rise automatically by 6% per Contract Year, compounding.",
+      "value": 6
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Gigate",
+      "value": "Gigate Holdings"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: 31/01/2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "End Date: 38/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "When the term is over, it is over.",
+      "value": true
+    }
+  ]
+}

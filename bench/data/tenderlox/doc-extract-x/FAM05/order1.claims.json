@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 5,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 30 days before the current term ends.",
+      "value": "30 days"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 02/12/2025",
+      "value": "2025-02-12"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 4,
+      "quote": "The Provider receives $271,200.00 as remuneration for its services.",
+      "value": "271200.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Subscription End Date: 02/28/2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 5,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 5,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 30 days before the current term ends.",
+      "value": "45 days"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 02/12/2025",
+      "value": "2025-03-12"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Seloft",
+      "value": "Seloft"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-10",
+      "page": 5,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 37 days before the current term ends.",
+      "value": "30 days"
+    }
+  ]
+}

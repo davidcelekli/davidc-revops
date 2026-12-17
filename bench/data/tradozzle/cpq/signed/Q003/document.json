@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ziline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Muvgou",
+      "email": "sian.muvgou@ziline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Hogir",
+      "email": "ulla.hogir@tradozzle.example",
+      "title": "Machine Broker"
+    }
+  ],
+  "files": {
+    "document.md": "304cf0c4c3cd947a19b08a6139f3108c16f670efc9db40f0d8fb7cf69592f179",
+    "document.html": "f370c32b8319a9e202bb75b22a4ffefdbe6df31f2f97fd52eed131ac88d64e91",
+    "document.pdf": "6234ded668b4416e1a148bcf85884a0132448b07049f3aaefb5618ba8b3cd0ee"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "b79407861117d5540a08792dbedabc44d422b0cadc78a74ba3f9550c91f1643f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

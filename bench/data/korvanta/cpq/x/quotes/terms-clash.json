@@ -1,0 +1,62 @@
+{
+ "name": "Order form: Pouskbase Ltda.",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Pouskbase Ltda.",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40617",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Pell Peiwei",
+  "billing_email": "ap@pouskbase.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Korvanta Agro",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KORV-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pouskbase Ltda. only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Korvanta Agro",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 75"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Pell Peiwei",
+   "email": "pell.peiwei@pouskbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hale Fupraém",
+   "email": "hale.fupraem@korvanta.example",
+   "title": "Field Agronomist"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KRV-SEASO-SUPPL-AGREE"
+  },
+  {
+   "quantity": "30",
+   "sku": "KRV-SEED-BAG"
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

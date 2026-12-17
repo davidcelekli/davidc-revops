@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Annual Recurring Fee: PLN 168,480.00",
+      "value": "168480.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Order Date: 26 July 2025",
+      "value": "2025-07-26"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer: Steilstia",
+      "value": "Steilstia"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Service End Date: 31 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Annual Recurring Fee: PLN 168,480.00",
+      "value": "185328.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Service End Date: 31 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Payment terms: net 52 days from invoice date.",
+      "value": "Net 45"
+    }
+  ]
+}

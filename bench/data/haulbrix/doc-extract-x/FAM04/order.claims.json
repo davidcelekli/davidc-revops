@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "price_uplift_cap",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Renewal uplift not to exceed 7%.",
+      "value": 7
+    },
+    {
+      "field": "arr",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Annual Subscription Fee: MX$3,984,000.00",
+      "value": "3984000.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 5,
+      "quote": "The fact that the fee is quoted by the month in the price table does not mean it is invoiced by the month.",
+      "value": "annually in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: July 15, 2024",
+      "value": "2024-07-15"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Total Contract Value: MX$11,952,000.00",
+      "value": "11952000.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Renewal uplift not to exceed 7%.",
+      "value": 8
+    },
+    {
+      "field": "arr",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Annual Subscription Fee: MX$3,984,000.00",
+      "value": "4382400.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Expiry Date: July 31, 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Renewal uplift not to exceed 14%.",
+      "value": 7
+    }
+  ]
+}

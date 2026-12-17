@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PORT-Q007",
+      "quote_sha256": "6aefa1e379b05e759656544aa2e286bd08bc217bce0af353cf3baf2ea2d0498f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Joss Gystas",
+          "email": "joss.gystas@weloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Elin Peildren",
+          "email": "elin.peildren@portalune.example"
+        }
+      ],
+      "document_sha256": "79067a2e79e5920a7aa252ea683fe2663fa87c96646411cce8bcae9b660c03ef",
+      "manifest_sha256": "f2079ce356510e96e7bd84c56bb04b600c2194ab5d332fb8118c5c69d6f0db72",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d625baa1a065c4a95acbd167b4f7d547281b718ae76e070eeea66046308c8289"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Joss Gystas",
+      "email": "joss.gystas@weloft.example",
+      "signature_text": "Joss Gystas",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "79067a2e79e5920a7aa252ea683fe2663fa87c96646411cce8bcae9b660c03ef",
+      "manifest_sha256": "f2079ce356510e96e7bd84c56bb04b600c2194ab5d332fb8118c5c69d6f0db72",
+      "prev_hash": "d625baa1a065c4a95acbd167b4f7d547281b718ae76e070eeea66046308c8289",
+      "hash": "09d8a123f377b0d2c991bf86f0a6ee3b6b0ffe1cc4fea010a51318822fed5493"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Elin Peildren",
+      "email": "elin.peildren@portalune.example",
+      "signature_text": "Elin Peildren",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "79067a2e79e5920a7aa252ea683fe2663fa87c96646411cce8bcae9b660c03ef",
+      "manifest_sha256": "f2079ce356510e96e7bd84c56bb04b600c2194ab5d332fb8118c5c69d6f0db72",
+      "prev_hash": "09d8a123f377b0d2c991bf86f0a6ee3b6b0ffe1cc4fea010a51318822fed5493",
+      "hash": "3c3548454320317decf15a97bd781a0b09756ffb475425c6b5b8571dc38d9b8a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "79067a2e79e5920a7aa252ea683fe2663fa87c96646411cce8bcae9b660c03ef",
+      "manifest_sha256": "f2079ce356510e96e7bd84c56bb04b600c2194ab5d332fb8118c5c69d6f0db72",
+      "prev_hash": "3c3548454320317decf15a97bd781a0b09756ffb475425c6b5b8571dc38d9b8a",
+      "hash": "b1547af09203e38ad0e865926246d9d2e53a4943b8b070d46b3cd43de9fc3ef8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7924d779d6ef3fe18ffc5c1278557d9cd8fcaafb8f28819761b08da416551ebd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "79067a2e79e5920a7aa252ea683fe2663fa87c96646411cce8bcae9b660c03ef",
+      "manifest_sha256": "f2079ce356510e96e7bd84c56bb04b600c2194ab5d332fb8118c5c69d6f0db72",
+      "prev_hash": "b1547af09203e38ad0e865926246d9d2e53a4943b8b070d46b3cd43de9fc3ef8",
+      "hash": "703e1cc839799806a5fb05d390695f5978fba6c1d8bbe34b4816b3c54b6537ae"
+    }
+  ]
+}

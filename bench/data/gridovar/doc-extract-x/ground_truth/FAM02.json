@@ -1,0 +1,502 @@
+{
+  "account": "Biapev",
+  "account_id": "A00020",
+  "arr": [
+    {
+      "arr": 399600000,
+      "date": "2022-12-01"
+    },
+    {
+      "arr": 403200000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 638400000,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 1008000000,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "annuals": [
+        399600000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2022-11-19",
+      "discount": 10,
+      "distractors": [],
+      "end": "2025-11-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 2,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480000,
+      "net_days": 45,
+      "number": "OF-2022-0212",
+      "one_time": 99900000,
+      "one_time_name": "Implementation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 399600000,
+          "end": "2025-11-30",
+          "fee": 1198800000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 432000,
+          "qty": 925,
+          "start": "2022-12-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 1232100000,
+      "recurring": 1132200000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Zev Daecaess",
+        "Hollis Zefus"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2005000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 799205000
+          }
+        }
+      ],
+      "start": "2022-12-01",
+      "start_event": null,
+      "tcv": 1232100000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        403200000,
+        638400000,
+        1008000000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-24",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": 7,
+      "file": "doc-extract-x/FAM02/order2.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800000,
+      "net_days": 30,
+      "number": "OF-2024-0222",
+      "one_time": 60480000,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 403200000,
+          "end": "2025-02-28",
+          "fee": 403200000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 3360000,
+          "qty": 120,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 638400000,
+          "end": "2026-02-28",
+          "fee": 638400000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 3360000,
+          "qty": 190,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 1008000000,
+          "end": "2027-02-28",
+          "fee": 1008000000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 3360000,
+          "qty": 300,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Plant service agreement",
+      "quote_total": 2278886400,
+      "recurring": 2049600000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Hale Vaerkgilt",
+        "Teo Nalfae"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2025000
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 15
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-01-15"
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 2110080000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2025-11-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2024-03-01",
+      "start": "2022-12-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": 7,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2026-12-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 33300000,
+        "date": "2022-12-01",
+        "due": "2023-01-15",
+        "end": "2023-02-28",
+        "start": "2022-12-01"
+      },
+      {
+        "amount": 99900000,
+        "date": "2023-03-01",
+        "due": "2023-04-15",
+        "end": "2023-05-31",
+        "start": "2023-03-01"
+      },
+      {
+        "amount": 99900000,
+        "date": "2023-06-01",
+        "due": "2023-07-16",
+        "end": "2023-08-31",
+        "start": "2023-06-01"
+      },
+      {
+        "amount": 99900000,
+        "date": "2023-09-01",
+        "due": "2023-10-16",
+        "end": "2023-11-30",
+        "start": "2023-09-01"
+      },
+      {
+        "amount": 99900000,
+        "date": "2023-12-01",
+        "due": "2024-01-15",
+        "end": "2024-02-29",
+        "start": "2023-12-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 201600000,
+        "date": "2024-03-01",
+        "due": "2024-03-31",
+        "end": "2024-08-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 201600000,
+        "date": "2024-09-01",
+        "due": "2024-10-01",
+        "end": "2025-02-28",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 319200000,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-08-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 319200000,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2026-02-28",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 504000000,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-08-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 504000000,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2027-02-28",
+        "start": "2026-09-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Kamtriar",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 6",
+    "Audit Rights": "Section 7",
+    "Billing and Payment": "Section 3",
+    "Compliance with Export Laws": "Section 11",
+    "Confidentiality": "Section 9",
+    "Construction of Contract Documents": "Section 11",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 8",
+    "Earlier Agreements": "Section 4",
+    "Execution in Counterparts": "Section 10",
+    "Fees": "Section 1",
+    "Intellectual Property": "Section 10",
+    "Limitation of Liability": "Section 14",
+    "Limited Warranty": "Section 14",
+    "Maintenance and Support Services": "Section 13",
+    "Maintenance of Insurance": "Section 9",
+    "Notices": "Section 15",
+    "Publicity": "Section 12",
+    "Severability": "Section 17",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 18",
+    "Surviving Provisions": "Section 19",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 12",
+    "Transfer of Rights": "Section 6"
+  },
+  "segments": [
+    {
+      "annual": 399600000,
+      "doc": "order1",
+      "end": "2024-02-29",
+      "line": "Plant service agreement",
+      "start": "2022-12-01"
+    },
+    {
+      "annual": 403200000,
+      "doc": "order2",
+      "end": "2025-02-28",
+      "line": "Plant service agreement",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 638400000,
+      "doc": "order2",
+      "end": "2026-02-28",
+      "line": "Plant service agreement",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 1008000000,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Plant service agreement",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "replace"
+}

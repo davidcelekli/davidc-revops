@@ -1,0 +1,57 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Alder Gyskgrourk",
+    "billing_email": "ap@zungrove.example",
+    "company_number": "CN-54111",
+    "name": "Zungrove",
+    "phone": "555-0195",
+    "po_number": "PO-3607",
+    "registered_address": "24 Example Road",
+    "tax_id": "EX-TAX-938523"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "59",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+  ],
+  "name": "Order form: Zungrove",
+  "signatories": [
+    {
+      "email": "alder.gyskgrourk@zungrove.example",
+      "name": "Alder Gyskgrourk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bryn.tymsyrn@medrovik.example",
+      "name": "Bryn Tymsyrn",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Zungrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Reporting for Zungrove"
+  }
+}

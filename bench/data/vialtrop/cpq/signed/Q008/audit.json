@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VIAL-Q008",
+      "quote_sha256": "7801bdc4d58af9fe47046da423fa69392b19dc8c86220705448410939db41af7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gil Korov",
+          "email": "gil.korov@fuskhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pell Roskei",
+          "email": "pell.roskei@vialtrop.example"
+        }
+      ],
+      "document_sha256": "0c2d8d5d0685f1a9fcf698fff9c462b0a1beed98689453d14eaf18e351dae75b",
+      "manifest_sha256": "ddf3fe268094c23918f83024a0528f9cb63a70240318ddc5e94c6b9160e0ce82",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "31ff28f602caf56ebcb19528c484acf534ab20d45dfe1eb7b84f5eda94acccbb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gil Korov",
+      "email": "gil.korov@fuskhub.example",
+      "signature_text": "Gil Korov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0c2d8d5d0685f1a9fcf698fff9c462b0a1beed98689453d14eaf18e351dae75b",
+      "manifest_sha256": "ddf3fe268094c23918f83024a0528f9cb63a70240318ddc5e94c6b9160e0ce82",
+      "prev_hash": "31ff28f602caf56ebcb19528c484acf534ab20d45dfe1eb7b84f5eda94acccbb",
+      "hash": "c70cd29e6c630ac716492ab659f778da175b9451e28d64b95fdfd2b023d4c910"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pell Roskei",
+      "email": "pell.roskei@vialtrop.example",
+      "signature_text": "Pell Roskei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0c2d8d5d0685f1a9fcf698fff9c462b0a1beed98689453d14eaf18e351dae75b",
+      "manifest_sha256": "ddf3fe268094c23918f83024a0528f9cb63a70240318ddc5e94c6b9160e0ce82",
+      "prev_hash": "c70cd29e6c630ac716492ab659f778da175b9451e28d64b95fdfd2b023d4c910",
+      "hash": "a9b6269238d0ebd692ea316d1c27eeec640313cc72ddf87ad263d617240d18fb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0c2d8d5d0685f1a9fcf698fff9c462b0a1beed98689453d14eaf18e351dae75b",
+      "manifest_sha256": "ddf3fe268094c23918f83024a0528f9cb63a70240318ddc5e94c6b9160e0ce82",
+      "prev_hash": "a9b6269238d0ebd692ea316d1c27eeec640313cc72ddf87ad263d617240d18fb",
+      "hash": "e8d6eba76f5af05f6c1d65b09dd299c1b8a4280e44d1418d12f464d2be8527ee"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a5137c641138dd4670f247c553b4d442fa0e676b5e4699c880263bd96496bea1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0c2d8d5d0685f1a9fcf698fff9c462b0a1beed98689453d14eaf18e351dae75b",
+      "manifest_sha256": "ddf3fe268094c23918f83024a0528f9cb63a70240318ddc5e94c6b9160e0ce82",
+      "prev_hash": "e8d6eba76f5af05f6c1d65b09dd299c1b8a4280e44d1418d12f464d2be8527ee",
+      "hash": "2767fa8bd01815d40d861079acd60006711f9c2305e3fc62d2db8cd5d915c8e2"
+    }
+  ]
+}

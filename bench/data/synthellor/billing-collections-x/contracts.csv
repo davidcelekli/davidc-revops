@@ -1,0 +1,9 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Miwell Pty Ltd,FAM01-order,2025-08-01,2028-07-31,36,40800,annual,advance,net 45,GBP,no,subscription
+FAM02-order1-P1,Wiasscraft SA,FAM02-order1,2023-10-01,2024-09-30,12,6120,quarterly,advance,net 45,GBP,no,subscription
+FAM02-order1-P2,Wiasscraft SA,FAM02-order1,2024-10-01,2024-12-31,3,10200,quarterly,advance,net 45,GBP,no,subscription
+FAM02-order2-P1,Wiasscraft SA,FAM02-order2,2025-01-01,2025-12-31,12,12240,quarterly,advance,net 120,GBP,no,subscription
+FAM02-order2-P2,Wiasscraft SA,FAM02-order2,2026-01-01,2026-12-31,12,18360,quarterly,advance,net 120,GBP,no,subscription
+FAM03-order1-P1,Quyquerk,FAM03-order1,2026-01-01,,,6000,monthly,arrears,net 30,GBP,yes,subscription
+FAM04-order1-P1,Tryport,FAM04-order1,2025-06-01,2027-05-31,24,8640,upfront,advance,net 60,GBP,no,subscription
+FAM04-order2-P1,Tryport,FAM04-order2,2025-11-01,2026-10-31,12,5880,semiannual,advance,net 45,GBP,no,subscription

@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Otto Zindgro",
+    "billing_email": "ap@maemcraft.example",
+    "company_number": "CN-70858",
+    "name": "Maemcraft",
+    "phone": "555-0142",
+    "po_number": "PO-2641",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-478745"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+      "quantity": "43",
+      "sku": "STL-ANTEN-SERVI"
+    }
+  ],
+  "name": "Order form: Maemcraft",
+  "signatories": [
+    {
+      "email": "otto.zindgro@maemcraft.example",
+      "name": "Otto Zindgro",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ines.baziath@satellune.example",
+      "name": "Ines Baziath",
+      "role": "provider",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Maemcraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SATE-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Satellune Ltd",
+    "seller_name": "Satellune",
+    "use_case": "Compliance for Maemcraft"
+  }
+}

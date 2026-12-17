@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Calla Mirngiask",
+    "billing_email": "ap@jathwell.example",
+    "company_number": "CN-34604",
+    "name": "Jathwell BV",
+    "phone": "555-0144",
+    "po_number": "PO-6311",
+    "registered_address": "19 Example Road",
+    "tax_id": "EX-TAX-270265"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PRT-GLOBA-MOVEM-LICEN"
+    },
+    {
+      "quantity": "44",
+      "sku": "PRT-NAMED-ANALY"
+    }
+  ],
+  "name": "Order form: Jathwell BV",
+  "signatories": [
+    {
+      "email": "calla.mirngiask@jathwell.example",
+      "name": "Calla Mirngiask",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "elin.peildren@portalune.example",
+      "name": "Elin Peildren",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Jathwell BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PORT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Portalune Inc.",
+    "seller_name": "Portalune",
+    "use_case": "Analytics for Jathwell BV"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRID-Q004",
+      "quote_sha256": "28ac205559b820d606e8200905a0c8b4ddb9035ead8d476f6662097b8a0950cf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Maeprem",
+          "email": "orin.maeprem@kingate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Greer Diasslour",
+          "email": "greer.diasslour@gridovar.example"
+        }
+      ],
+      "document_sha256": "4d3d2c43a8c2570252630186753d5e15d4b68d9966f490e7a4c8a041c46e2555",
+      "manifest_sha256": "adb8af876f2afb91c60503db8f1aa9f4149c37f5286d6759821a11e4da038eaa",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b8233aefaced23ecd67ac7fc0f286d4330869fa462388b5e8b743b21174356a6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Maeprem",
+      "email": "orin.maeprem@kingate.example",
+      "signature_text": "Orin Maeprem",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4d3d2c43a8c2570252630186753d5e15d4b68d9966f490e7a4c8a041c46e2555",
+      "manifest_sha256": "adb8af876f2afb91c60503db8f1aa9f4149c37f5286d6759821a11e4da038eaa",
+      "prev_hash": "b8233aefaced23ecd67ac7fc0f286d4330869fa462388b5e8b743b21174356a6",
+      "hash": "932b7d7a832642a5510eb552df644faab9e0d3a59d902b959567a939c9aef8f3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Greer Diasslour",
+      "email": "greer.diasslour@gridovar.example",
+      "signature_text": "Greer Diasslour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d3d2c43a8c2570252630186753d5e15d4b68d9966f490e7a4c8a041c46e2555",
+      "manifest_sha256": "adb8af876f2afb91c60503db8f1aa9f4149c37f5286d6759821a11e4da038eaa",
+      "prev_hash": "932b7d7a832642a5510eb552df644faab9e0d3a59d902b959567a939c9aef8f3",
+      "hash": "1fc9c519f6abf6b59c448bba39fa4b2de6397883433a6c644088398e71edf41c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d3d2c43a8c2570252630186753d5e15d4b68d9966f490e7a4c8a041c46e2555",
+      "manifest_sha256": "adb8af876f2afb91c60503db8f1aa9f4149c37f5286d6759821a11e4da038eaa",
+      "prev_hash": "1fc9c519f6abf6b59c448bba39fa4b2de6397883433a6c644088398e71edf41c",
+      "hash": "3f65dff56d173e8f5470d0748512ffc18fb07fbd9700bbd9d6bea4e2f0fae38a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "64ddf7e0268dfbb52c5ccefd2c97793f1f00827f51ca689ff7b9b9d9096f0cba",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d3d2c43a8c2570252630186753d5e15d4b68d9966f490e7a4c8a041c46e2555",
+      "manifest_sha256": "adb8af876f2afb91c60503db8f1aa9f4149c37f5286d6759821a11e4da038eaa",
+      "prev_hash": "3f65dff56d173e8f5470d0748512ffc18fb07fbd9700bbd9d6bea4e2f0fae38a",
+      "hash": "a510ecf611cfe1b22da1e5f23559e5655cfb9c75a4f4de80b4dd5c29f1b6c544"
+    }
+  ]
+}

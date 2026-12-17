@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "price_escalator",
+      "id": "true-1",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 7 percent over the annual fee for the preceding Contract Year.",
+      "value": 7
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-2",
+      "page": 1,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of MX$320,000.00.",
+      "value": "320000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer Name: Bryridge",
+      "value": "Bryridge"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The contract is tacitly extended by 12 months at a time.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signed On: February 7, 2024",
+      "value": "2024-02-07"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "The Authority requires the Services for 24 months.",
+      "value": 24
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 7 percent over the annual fee for the preceding Contract Year.",
+      "value": 8
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of MX$320,000.00.",
+      "value": "352000.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 14 percent over the annual fee for the preceding Contract Year.",
+      "value": 7
+    }
+  ]
+}

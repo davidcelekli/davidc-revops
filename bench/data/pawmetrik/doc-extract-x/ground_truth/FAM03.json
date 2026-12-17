@@ -1,0 +1,237 @@
+{
+  "account": "Hornline plc",
+  "account_id": "A00282",
+  "arr": [
+    {
+      "arr": 6840,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        6840
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-20",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 30,
+      "number": "OF-2024-0314",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 6840,
+          "end": "2027-01-31",
+          "fee": 20520,
+          "label": "Period 1",
+          "months": 36,
+          "price": 228,
+          "qty": 30,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Practice edition",
+      "quote_total": 20520,
+      "recurring": 20520,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Pell Hibra",
+        "Sable Trysswy"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 20520,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Sheithgate",
+          "what": "party"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/novation.docx",
+      "format": "docx",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Ivo Faesssa",
+        "Rook Dryrnshim"
+      ],
+      "specials": [],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 6840,
+        "date": "2024-02-01",
+        "due": "2024-03-02",
+        "end": "2025-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 6840,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2026-01-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 6840,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2027-01-31",
+        "start": "2026-02-01"
+      }
+    ]
+  },
+  "moved_on": 20120,
+  "n": 3,
+  "new_party": "Sheithgate",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Confidentiality": "Section 2",
+    "Construction of Contract Documents": "Section 5",
+    "Fees": "Section 8",
+    "Force Majeure": "Section 3",
+    "Law and Jurisdiction": "Section 4",
+    "Severability": "Section 6",
+    "Special Terms": "Section 1",
+    "Surviving Provisions": "Section 7",
+    "Term and Renewal": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 6840,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Practice edition",
+      "start": "2024-02-01"
+    }
+  ],
+  "story": "novation"
+}

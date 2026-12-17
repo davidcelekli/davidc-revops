@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Bryn Gornthy",
+    "billing_email": "ap@vostath.example",
+    "company_number": "CN-69883",
+    "name": "Vostath",
+    "phone": "555-0173",
+    "po_number": "PO-9580",
+    "registered_address": "10 Example Road",
+    "tax_id": "EX-TAX-681866"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Vostath",
+  "signatories": [
+    {
+      "email": "bryn.gornthy@vostath.example",
+      "name": "Bryn Gornthy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.towiask@spotvelde.example",
+      "name": "Xan Towiask",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Vostath only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Analytics for Vostath"
+  }
+}

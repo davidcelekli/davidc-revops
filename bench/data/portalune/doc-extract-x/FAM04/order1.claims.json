@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Signature Date: 15 May 2025",
+      "value": "2025-05-15"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The balance at year end does not go back to nil, except for the part of it that is larger than 25% of the annual allotment.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Quirkbia Pty Ltd",
+      "value": "Quirkbia Pty Ltd"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-6",
+      "page": 1,
+      "quote": "If Customer's usage exceeds the volume included in the subscription, Customer shall pay S$1.40 for each additional thousand events.",
+      "value": "1.40"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service Start Date: 1 June 2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Contract Term: 24 months",
+      "value": 36
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Service Start Date: 8 June 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

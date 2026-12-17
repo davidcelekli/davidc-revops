@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "62 Example Road",
+    "billing_contact": "Kaia Pethgaer",
+    "billing_email": "ap@fyxmark.example",
+    "company_number": "CN-80854",
+    "name": "Fyxmark",
+    "phone": "555-0128",
+    "po_number": "PO-9445",
+    "registered_address": "77 Example Road",
+    "tax_id": "EX-TAX-547419"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "35",
+      "sku": "RBS-SUITE-USER"
+    }
+  ],
+  "name": "Order form: Fyxmark",
+  "signatories": [
+    {
+      "email": "kaia.pethgaer@fyxmark.example",
+      "name": "Kaia Pethgaer",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.lawei@orbisuite.example",
+      "name": "Dov Lawei",
+      "role": "provider",
+      "title": "Group CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Fyxmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Automation for Fyxmark"
+  }
+}

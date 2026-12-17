@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Haerkfield Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Kyrkthou",
+      "email": "ada.kyrkthou@haerkfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Una Kismex",
+      "email": "una.kismex@orbisuite.example",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0753c19a2a86c4a94c39ae619a9fc79df9d24b73fc9f3ecbe84e1786fb18b0ad",
+    "document.html": "fcbf7ef73a94bbf5dad44be28d38ea26e2f321c1346239bfa567bfc97d057f58",
+    "document.pdf": "705532bced6ceb5465e4aafc3069999e1d14bff3a6bd2c0b24b1b09df1a1003b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6ecd846230a8996c1518fd553388ce96d63f4b489e5fc60b2ba465cd0334f936",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

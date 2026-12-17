@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MOPS-Q003",
+      "quote_sha256": "5d06124dec1e4fa4a467e751d01fe52da86662fbe98abc566bc29877834c2ee0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Praesvou",
+          "email": "hale.praesvou@gavmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zuri Merkgourk",
+          "email": "zuri.merkgourk@mopsworth.example"
+        }
+      ],
+      "document_sha256": "ac736a5bf10136f7b47101da79a06d6dd115945bcf55d7eb459af69a1be3070e",
+      "manifest_sha256": "51a95a8bd0a25e928395c90cd5f927557986a64f0643c34a80c3af7170395ae1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6a14674f2b7fdb5a98314d923b216a80a077bada59549938a417209376ab46dd"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Praesvou",
+      "email": "hale.praesvou@gavmere.example",
+      "signature_text": "Hale Praesvou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ac736a5bf10136f7b47101da79a06d6dd115945bcf55d7eb459af69a1be3070e",
+      "manifest_sha256": "51a95a8bd0a25e928395c90cd5f927557986a64f0643c34a80c3af7170395ae1",
+      "prev_hash": "6a14674f2b7fdb5a98314d923b216a80a077bada59549938a417209376ab46dd",
+      "hash": "4ba07214ec0e1bfd200067310f6cb3c046a35875d2fd69d9bbc5e2ee45fd2aa3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zuri Merkgourk",
+      "email": "zuri.merkgourk@mopsworth.example",
+      "signature_text": "Zuri Merkgourk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ac736a5bf10136f7b47101da79a06d6dd115945bcf55d7eb459af69a1be3070e",
+      "manifest_sha256": "51a95a8bd0a25e928395c90cd5f927557986a64f0643c34a80c3af7170395ae1",
+      "prev_hash": "4ba07214ec0e1bfd200067310f6cb3c046a35875d2fd69d9bbc5e2ee45fd2aa3",
+      "hash": "eed600db2b55a5829d345b0c3c5e530805f6745e541ff6491c9c0904ffedb137"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ac736a5bf10136f7b47101da79a06d6dd115945bcf55d7eb459af69a1be3070e",
+      "manifest_sha256": "51a95a8bd0a25e928395c90cd5f927557986a64f0643c34a80c3af7170395ae1",
+      "prev_hash": "eed600db2b55a5829d345b0c3c5e530805f6745e541ff6491c9c0904ffedb137",
+      "hash": "c48b60f495dc9786c54c19ef8a86fb875edfeb126f942131a3adeda1bd1eaf78"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c33d4ff3ab33e08855e03847404830115471ce8505b3d086a6731df3d1d80716",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ac736a5bf10136f7b47101da79a06d6dd115945bcf55d7eb459af69a1be3070e",
+      "manifest_sha256": "51a95a8bd0a25e928395c90cd5f927557986a64f0643c34a80c3af7170395ae1",
+      "prev_hash": "c48b60f495dc9786c54c19ef8a86fb875edfeb126f942131a3adeda1bd1eaf78",
+      "hash": "62b700dfbeb4ba394fadfedc33eb5222bab1b15846dcf6b67b312b42d451343a"
+    }
+  ]
+}

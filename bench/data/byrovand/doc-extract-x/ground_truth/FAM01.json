@@ -1,0 +1,540 @@
+{
+  "account": "Vianerk",
+  "account_id": "A00031",
+  "arr": [
+    {
+      "arr": 2160000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 3456000,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 4104000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 6048000,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-01-01"
+    }
+  ],
+  "country": "SE",
+  "currency": "SEK",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2023-11-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-015",
+      "pages": 17,
+      "relation": null,
+      "signers": [
+        "Gil Rultnund",
+        "Ines Salcolt"
+      ],
+      "specials": [
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2023-11-29"
+    },
+    {
+      "annuals": [
+        2160000,
+        3456000,
+        5400000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-26",
+      "discount": 10,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 48000,
+      "net_days": 30,
+      "number": "OF-2024-0125",
+      "one_time": 216000,
+      "one_time_name": "Implementation Fee",
+      "pages": 4,
+      "periods": [
+        {
+          "annual": 2160000,
+          "end": "2024-12-31",
+          "fee": 2160000,
+          "label": "Year 1",
+          "months": 12,
+          "price": 43200,
+          "qty": 50,
+          "start": "2024-01-01"
+        },
+        {
+          "annual": 3456000,
+          "end": "2025-12-31",
+          "fee": 3456000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 43200,
+          "qty": 80,
+          "start": "2025-01-01"
+        },
+        {
+          "annual": 5400000,
+          "end": "2026-12-31",
+          "fee": 5400000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 43200,
+          "qty": 125,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Framework retainer",
+      "quote_total": 11232000,
+      "recurring": 11016000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Sian Theidith",
+        "Hollis Miatri"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 108050,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 11232000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 6,
+          "what": "cap"
+        },
+        {
+          "value": {
+            "end": "2027-12-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-07-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Odo Riagelt",
+        "Fenn Shiasaend"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        }
+      ],
+      "start": "2024-08-01"
+    },
+    {
+      "add": {
+        "annual": 648000,
+        "end": "2026-12-31",
+        "fee": 1242000,
+        "months": 23,
+        "price": 43200,
+        "qty": 15,
+        "start": "2025-02-01"
+      },
+      "changes": [
+        {
+          "value": 7,
+          "what": "cap"
+        },
+        {
+          "value": 648000,
+          "what": "add"
+        }
+      ],
+      "date": "2025-01-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.txt",
+      "format": "txt",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Moss Bolaend",
+        "Sable Mygriarn"
+      ],
+      "specials": [],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2027-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-11-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 540000,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 540000,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 540000,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 540000,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 864000,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 864000,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 864000,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 864000,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-06-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-09-30",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 162000,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 1350000,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-12-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2027-11-01",
+        "due": "2027-12-01",
+        "end": "2027-12-31",
+        "start": "2027-11-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Dostack AG",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 10",
+    "Export Control": "Section 2",
+    "Fees": "Section 8",
+    "Indemnification": "Section 3",
+    "Insurance": "Section 4",
+    "Liability": "Section 5",
+    "Service of Notices": "Section 6",
+    "Special Terms": "Section 1",
+    "Survival": "Section 7",
+    "Term and Renewal": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 2160000,
+      "doc": "order",
+      "end": "2024-12-31",
+      "line": "Framework retainer",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 3456000,
+      "doc": "order",
+      "end": "2025-12-31",
+      "line": "Framework retainer",
+      "start": "2025-01-01"
+    },
+    {
+      "annual": 5400000,
+      "doc": "order",
+      "end": "2027-12-31",
+      "line": "Framework retainer",
+      "start": "2026-01-01"
+    },
+    {
+      "annual": 648000,
+      "doc": "amd2",
+      "end": "2027-12-31",
+      "line": "added",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "amend"
+}

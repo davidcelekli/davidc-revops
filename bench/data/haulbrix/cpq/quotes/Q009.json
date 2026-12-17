@@ -1,0 +1,59 @@
+{
+  "currency": "MXN",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Yuki Nadyth",
+    "billing_email": "ap@gymere.example",
+    "company_number": "CN-79389",
+    "name": "Gymere Inc",
+    "phone": "555-0128",
+    "po_number": "PO-5205",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-500348"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+      "quantity": "33",
+      "sku": "HLB-PALLE-SLOT"
+    }
+  ],
+  "name": "Order form: Gymere Inc",
+  "signatories": [
+    {
+      "email": "yuki.nadyth@gymere.example",
+      "name": "Yuki Nadyth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.drernfylt@haulbrix.example",
+      "name": "Sian Drernfylt",
+      "role": "provider",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "MX",
+    "entities_covered": "Gymere Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HAUL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, MX",
+    "seller_legal_name": "Haulbrix Inc.",
+    "seller_name": "Haulbrix",
+    "use_case": "Automation for Gymere Inc"
+  }
+}

@@ -1,0 +1,14 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Jawell BV,FAM01-order,2025-01-01,2026-12-31,24,10200,monthly,arrears,net 30,GBP,no,subscription
+FAM01-order-P2,Jawell BV,FAM01-order,2025-08-01,2026-12-31,17,3060,monthly,arrears,net 30,GBP,no,subscription
+FAM02-order1-P1,Juline,FAM02-order1,2022-09-01,2023-08-31,12,6120,quarterly,advance,net 90,GBP,no,subscription
+FAM02-order1-P2,Juline,FAM02-order1,2023-09-01,2024-02-29,6,10200,quarterly,advance,net 90,GBP,no,subscription
+FAM02-order2-P1,Juline,FAM02-order2,2024-03-01,2025-02-28,12,7200,annual,advance,net 30,GBP,no,subscription
+FAM02-order2-P2,Juline,FAM02-order2,2025-03-01,2026-02-28,12,10800,annual,advance,net 30,GBP,no,subscription
+FAM02-order2-P3,Juline,FAM02-order2,2026-03-01,2027-02-28,12,18000,annual,advance,net 30,GBP,no,subscription
+FAM03-order-P1,Muvy,FAM03-order,2024-06-01,2025-05-31,12,27000,semiannual,advance,net 60,GBP,no,subscription
+FAM03-order-P2,Muvy,FAM03-order,2025-06-01,2027-05-31,24,31860,semiannual,advance,net 60,GBP,no,subscription
+FAM04-order1-P1,Thaemhub,FAM04-order1,2025-05-01,2025-10-31,6,3600,semiannual,advance,net 60,GBP,no,subscription
+FAM04-order1-P2,Thaemhub,FAM04-order1,2025-05-01,2028-04-30,36,7200,semiannual,advance,net 60,GBP,no,subscription
+FAM04-order2-P1,Thaemhub,FAM04-order2,2025-11-01,2026-10-31,12,6120,upfront,advance,net 30,GBP,no,subscription
+FAM04-order2-P2,Thaemhub,FAM04-order2,2026-11-01,2027-10-31,12,8160,upfront,advance,net 30,GBP,no,subscription

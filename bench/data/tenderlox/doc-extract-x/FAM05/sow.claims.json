@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Fees: $542,000.00",
+      "value": "542000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Seloft",
+      "value": "Seloft"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Order Date: April 21, 2025",
+      "value": "2025-04-21"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "End Date: January 31, 2026",
+      "value": "2026-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "All invoices are due and payable within 45 days of the invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Total Fees: $542,000.00",
+      "value": "596200.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Client: Seloft",
+      "value": "Seloft Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "All invoices are due and payable within 45 days of the invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Fees: $549,000.00",
+      "value": "542000.00"
+    }
+  ]
+}

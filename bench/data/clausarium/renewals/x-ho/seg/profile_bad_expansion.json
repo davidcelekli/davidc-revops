@@ -1,0 +1,61 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "signals": {
+    "support": {
+     "weight": 14
+    }
+   },
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "weights": "recommended"
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  },
+  "Small business": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "expansion_owner": "CSM",
+   "labels": [
+    "SMB",
+    "Starter accounts"
+   ],
+   "segment": "smb",
+   "signals": {
+    "clauses_saved": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  }
+ },
+ "signals": {
+  "clauses_saved": {
+   "direction": "higher",
+   "label": "clauses saved",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 120"
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Initial Term: 12 months",
+      "value": 12
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 3,
+      "quote": "The notice by which a party declines to renew is measured in working days and not in calendar days: 45 of them must lie between receipt of the notice and the end of the running term, or the notice does not prevent the renewal.",
+      "value": "45 business days"
+    },
+    {
+      "field": "usage_commitment",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Credit pool $4,800.00, usable across all products; consumption reduces the pool.",
+      "value": "4800.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Dourkteiv",
+      "value": "Dourkteiv"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: 07/20/2026",
+      "value": "2026-07-20"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Payment Terms: Net 120",
+      "value": "Net 75"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Initial Term: 12 months",
+      "value": 24
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Payment Terms: Net 127",
+      "value": "Net 120"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+ "name": "Order form: Stoulridge GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Stoulridge GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40617",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-89121",
+  "phone": "555-0121",
+  "billing_contact": "Una Vethli",
+  "billing_email": "ap@stoulridge.example",
+  "po_number": "PO-7311"
+ },
+ "values": {
+  "seller_name": "Solanque",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SOLA-012",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Stoulridge GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Solanque",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Una Vethli",
+   "email": "una.vethli@stoulridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Odo Biàxstir",
+   "email": "odo.biaxstir@solanque.example",
+   "title": "Installer Channel Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "SLN-ROOFT-LEASE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "SLN-OUTPU-GUARA"
+  }
+ ],
+ "opportunity_id": "OPP-91649"
+}

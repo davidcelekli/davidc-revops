@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELQ-Q001",
+      "quote_sha256": "915e0849eaa76c0bcda3c63bfc7132b4c0a6d09839e524dc013872375b355509",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Starcoult",
+          "email": "alder.starcoult@tripoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Maelgraern",
+          "email": "vale.maelgraern@telquora.example"
+        }
+      ],
+      "document_sha256": "42d7924ee2c38be30243c64e947b63f4e4c0c83b0f0406ec65b16759c6d49486",
+      "manifest_sha256": "bf972c915fa127bee69a0b9b295903af43d9a97d01126d05e9e6e273e7040b77",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f2a530dc49b10b49e0ed0a4acce3bf5db4609ff5d34a46218e59afea91f85409"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Starcoult",
+      "email": "alder.starcoult@tripoint.example",
+      "signature_text": "Alder Starcoult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "42d7924ee2c38be30243c64e947b63f4e4c0c83b0f0406ec65b16759c6d49486",
+      "manifest_sha256": "bf972c915fa127bee69a0b9b295903af43d9a97d01126d05e9e6e273e7040b77",
+      "prev_hash": "f2a530dc49b10b49e0ed0a4acce3bf5db4609ff5d34a46218e59afea91f85409",
+      "hash": "1122717bf8ee13d160c7be8241f047d162ecac73c7f1f241b80f02608ad180f0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Maelgraern",
+      "email": "vale.maelgraern@telquora.example",
+      "signature_text": "Vale Maelgraern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "42d7924ee2c38be30243c64e947b63f4e4c0c83b0f0406ec65b16759c6d49486",
+      "manifest_sha256": "bf972c915fa127bee69a0b9b295903af43d9a97d01126d05e9e6e273e7040b77",
+      "prev_hash": "1122717bf8ee13d160c7be8241f047d162ecac73c7f1f241b80f02608ad180f0",
+      "hash": "75402916418e48b21c28d1d48f69eb8b7d9d069ec59e860104cb77197664cbe9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "42d7924ee2c38be30243c64e947b63f4e4c0c83b0f0406ec65b16759c6d49486",
+      "manifest_sha256": "bf972c915fa127bee69a0b9b295903af43d9a97d01126d05e9e6e273e7040b77",
+      "prev_hash": "75402916418e48b21c28d1d48f69eb8b7d9d069ec59e860104cb77197664cbe9",
+      "hash": "271a9c7a656a4cc5f2e1c369e1bef2a9f47d54ed0322c43980575bee1b44c02f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "351d175fb67c8ce6f3fca5dfb2717f98b63e4772b38329ac0a680161517d2e21",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "42d7924ee2c38be30243c64e947b63f4e4c0c83b0f0406ec65b16759c6d49486",
+      "manifest_sha256": "bf972c915fa127bee69a0b9b295903af43d9a97d01126d05e9e6e273e7040b77",
+      "prev_hash": "271a9c7a656a4cc5f2e1c369e1bef2a9f47d54ed0322c43980575bee1b44c02f",
+      "hash": "3877b9105f7f0395345ca07b0257db954e9570caa565f6cbd681573c0d8d0007"
+    }
+  ]
+}

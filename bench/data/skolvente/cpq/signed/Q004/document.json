@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Caewell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Daetraer",
+      "email": "odo.daetraer@caewell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yara Joujark",
+      "email": "yara.joujark@skolvente.example",
+      "title": "School Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "55ade970c20cc540131e56ee5577c28640ed92a2c28c9d487c27d6532dcfe74b",
+    "document.html": "0e640623f664990c547f3aecca334798b30dad2b441c575ac5022ae7bd28a4a3",
+    "document.pdf": "17995ee2d7203644e78660f0098b4cc3336ed33a8a097ad9f456a68e71ef0f0e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6ce6509e93765d8c5fc640ad0fbea9974753c6a7b4893fce8654e4dd16c72f2e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

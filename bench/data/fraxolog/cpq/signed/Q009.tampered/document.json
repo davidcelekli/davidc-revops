@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Neirbor",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Moulia",
+      "email": "dov.moulia@neirbor.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Noor Jyndgaess",
+      "email": "noor.jyndgaess@fraxolog.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ace17e19d27476c9ddd8c3ba346d6f361eeec5eb3c9a752810f60159eebc2299",
+    "document.html": "e32dea188561dd0740c194d5d1e515ae87b0063a8a7b5f155c7d7e1d09ac7ef7",
+    "document.pdf": "685c235a01ae0292824a6445cc1ce2d4d90c79f2482bb647ea63911ae3c6e4d8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "251988f68e8b354e6593639772870037140cb3bfa1d98f89c8ecffb401896cc7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

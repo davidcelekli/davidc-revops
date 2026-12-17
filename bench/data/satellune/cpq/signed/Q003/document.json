@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tithtouss",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Elin Jexsax",
+      "email": "elin.jexsax@tithtouss.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Losslork",
+      "email": "vero.losslork@satellune.example",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "09647be482708c039bb5b146fff7ce4e2566a23fe709671e3b8e625932d017cb",
+    "document.html": "ee8414244e5f32135ce2cee8d9dec41dcabbcdaf0513b32326cb1f1851c0ce81",
+    "document.pdf": "acf60b2e4ea998462ad3a4376af92104f2c8edfc64fbd40a878aca294e2bff6e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e486914115e414eae5a00f4d955fea19a694464b72dd3ce1322b26721bb93f3a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

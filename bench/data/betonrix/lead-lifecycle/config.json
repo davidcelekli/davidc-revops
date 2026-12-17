@@ -1,0 +1,63 @@
+{
+ "balance_skip_teams": [
+  "Field sales",
+  "Customer success"
+ ],
+ "business_hours": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "end": "17:30",
+  "start": "08:30"
+ },
+ "columns": {
+  "Asked For Contact": "hand_raise",
+  "Came Back On": "requalified_at",
+  "Come Back On": "return_date",
+  "Contact Method": "first_touch_type",
+  "Enquiry No": "lead_id",
+  "Firm": "company",
+  "First Contact": "first_touch_at",
+  "Handed Over": "assigned_at",
+  "Handled By": "owner",
+  "Logged": "created_at",
+  "Mail": "email",
+  "Origin": "source",
+  "Phase": "stage",
+  "Qualified On": "sql_at",
+  "Ready For Sales": "routable_at",
+  "Result": "disposition",
+  "Result Date": "disposition_at",
+  "Result Reason": "disposition_reason",
+  "Rule Applied": "routing_rule",
+  "Sent Back": "rejected_at",
+  "Sent Back Because": "reject_reason",
+  "Taken On": "accepted_at",
+  "Web Domain": "domain",
+  "Working State": "status"
+ },
+ "holidays": [
+  "2025-11-27",
+  "2025-12-25",
+  "2026-01-01",
+  "2026-05-25",
+  "2026-07-03",
+  "2026-09-07",
+  "2026-11-26"
+ ],
+ "sla": {
+  "hand_raiser": {
+   "assign_minutes": 15,
+   "touch_business_minutes": 120
+  },
+  "mql": {
+   "assign_minutes": null,
+   "touch_business_minutes": 240
+  }
+ },
+ "timezone": "America/New_York"
+}

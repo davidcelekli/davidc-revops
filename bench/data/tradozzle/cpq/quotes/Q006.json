@@ -1,0 +1,62 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Edda Savshex",
+    "billing_email": "ap@sheistack.example",
+    "company_number": "CN-26010",
+    "name": "Sheistack",
+    "phone": "555-0125",
+    "po_number": "PO-7725",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-108908"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "58",
+      "sku": "TRD-LISTE-MACHI"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Sheistack",
+  "signatories": [
+    {
+      "email": "edda.savshex@sheistack.example",
+      "name": "Edda Savshex",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gale.gouxbound@tradozzle.example",
+      "name": "Gale Gouxbound",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Sheistack only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Compliance for Sheistack"
+  }
+}

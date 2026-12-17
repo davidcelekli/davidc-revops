@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Sethgate BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Rushoult",
+      "email": "yara.rushoult@sethgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Giaskdoss",
+      "email": "fia.giaskdoss@tutoriqa.example",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "files": {
+    "document.md": "91544454541c93876b89ca73e4ac4031117634f023df6a44de5c36fb09ecc5b8",
+    "document.html": "d7374938d1ecd89c910afc1e9b578ee173cab633a68c3f5a61a6502c3cf4f771",
+    "document.pdf": "f51c7ecf2b95f91ede588e913b193eb2e59761ad4949fb4a12f7ee749b1b147e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "96b14313d413a8eb62cd7043b4477e466c745c8c81639de79089cb0c65db8cc4",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signature Date: 12/20/2025",
+      "value": "2025-12-20"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The annual fee shall be invoiced in two equal installments, the first at the start of each Contract Year and the second at the midpoint of that Contract Year.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: $13,320.00",
+      "value": "13320.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Rormark",
+      "value": "Rormark"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 90 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 75"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signature Date: 12/20/2025",
+      "value": "2026-01-20"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "End Date: 12/31/2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Payment Terms: Net 67",
+      "value": "Net 60"
+    }
+  ]
+}

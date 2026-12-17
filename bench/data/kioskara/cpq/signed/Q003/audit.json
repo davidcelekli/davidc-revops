@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KIOS-Q003",
+      "quote_sha256": "b0527ea6751296e22f65c275cc51ed0c30ce8af1812e47d3db16d00204f6d409",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rafe Quandque",
+          "email": "rafe.quandque@raefield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Karnpirk",
+          "email": "dov.karnpirk@kioskara.example"
+        }
+      ],
+      "document_sha256": "083d7c87771e98e3c0a798217070b62f5fd9bdf7540504614ef891f0ea98b4b1",
+      "manifest_sha256": "c442984352151f83bb983d0848f0e20602a87e089085e053fd63df566fc7408b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "71801a2aa5ac97387ec91d92f9add089b8fbd59555c7d11c1d9871aa8ea3e7aa"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rafe Quandque",
+      "email": "rafe.quandque@raefield.example",
+      "signature_text": "Rafe Quandque",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "083d7c87771e98e3c0a798217070b62f5fd9bdf7540504614ef891f0ea98b4b1",
+      "manifest_sha256": "c442984352151f83bb983d0848f0e20602a87e089085e053fd63df566fc7408b",
+      "prev_hash": "71801a2aa5ac97387ec91d92f9add089b8fbd59555c7d11c1d9871aa8ea3e7aa",
+      "hash": "5235407979557bb0634b3380e1581e8fd2c83aaeb990e0ea180f4bfcae70a15b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Karnpirk",
+      "email": "dov.karnpirk@kioskara.example",
+      "signature_text": "Dov Karnpirk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "083d7c87771e98e3c0a798217070b62f5fd9bdf7540504614ef891f0ea98b4b1",
+      "manifest_sha256": "c442984352151f83bb983d0848f0e20602a87e089085e053fd63df566fc7408b",
+      "prev_hash": "5235407979557bb0634b3380e1581e8fd2c83aaeb990e0ea180f4bfcae70a15b",
+      "hash": "31d20f3b1116474e23ba45b0d2a9f660276cd59fb6a40b684193066d1a01b624"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "083d7c87771e98e3c0a798217070b62f5fd9bdf7540504614ef891f0ea98b4b1",
+      "manifest_sha256": "c442984352151f83bb983d0848f0e20602a87e089085e053fd63df566fc7408b",
+      "prev_hash": "31d20f3b1116474e23ba45b0d2a9f660276cd59fb6a40b684193066d1a01b624",
+      "hash": "312f6e536eac75d85ee4af1822cb15dd99f9849f702248d5d3328cf1537d1561"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5a346b34cdd2da475152214399567af653388cd0f858c6f76309ccb14b43bc80",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "083d7c87771e98e3c0a798217070b62f5fd9bdf7540504614ef891f0ea98b4b1",
+      "manifest_sha256": "c442984352151f83bb983d0848f0e20602a87e089085e053fd63df566fc7408b",
+      "prev_hash": "312f6e536eac75d85ee4af1822cb15dd99f9849f702248d5d3328cf1537d1561",
+      "hash": "46057b4245746c9faaf6f4f176d8812fd889e26eb467754547e4409daa6f5a5c"
+    }
+  ]
+}

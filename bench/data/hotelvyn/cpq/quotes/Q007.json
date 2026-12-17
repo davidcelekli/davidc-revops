@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "24 Example Road",
+    "billing_contact": "Ulla Pomtheiv",
+    "billing_email": "ap@neixstack.example",
+    "company_number": "CN-48365",
+    "name": "Neixstack",
+    "phone": "555-0109",
+    "po_number": "PO-6646",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-180483"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "HTL-HOUSE-EDITI"
+    },
+    {
+      "quantity": "53",
+      "sku": "HTL-ROOM-LICEN"
+    }
+  ],
+  "name": "Order form: Neixstack",
+  "signatories": [
+    {
+      "email": "ulla.pomtheiv@neixstack.example",
+      "name": "Ulla Pomtheiv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.sheissgou@hotelvyn.example",
+      "name": "Rafe Sheissgou",
+      "role": "provider",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Neixstack only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HOTE-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Hotelvyn Ltd",
+    "seller_name": "Hotelvyn",
+    "use_case": "Automation for Neixstack"
+  }
+}

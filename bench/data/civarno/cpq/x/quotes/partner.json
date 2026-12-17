@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Kiford Inc",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Kiford Inc",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40765",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89485",
+  "phone": "555-0125",
+  "billing_contact": "Wyn Gakaelt",
+  "billing_email": "ap@kiford.example",
+  "po_number": "PO-7315"
+ },
+ "values": {
+  "seller_name": "Civarno",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-CIVA-016",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Kiford Inc only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Civarno",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wyn Gakaelt",
+   "email": "wyn.gakaelt@kiford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ilse Quourngrénd",
+   "email": "ilse.quourngrend@civarno.example",
+   "title": "Public Sector Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "CVR-TOWN-EDITI"
+  },
+  {
+   "quantity": "15",
+   "sku": "CVR-INSPE-LICEN"
+  }
+ ]
+}

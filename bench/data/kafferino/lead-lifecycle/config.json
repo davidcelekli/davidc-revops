@@ -1,0 +1,61 @@
+{
+ "balance_skip_teams": [
+  "Field sales",
+  "Customer success"
+ ],
+ "business_hours": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "end": "18:00",
+  "start": "09:00"
+ },
+ "columns": {
+  "Became a Marketing Qualified Lead Date": "routable_at",
+  "Became a Sales Qualified Lead Date": "sql_at",
+  "Company Domain Name": "domain",
+  "Company Name": "company",
+  "Contact Email": "email",
+  "Contact Owner": "owner",
+  "Create Date": "created_at",
+  "First Contact Date": "first_touch_at",
+  "First Contact Type": "first_touch_type",
+  "Lead Status": "status",
+  "Lifecycle Stage": "stage",
+  "Original Source": "source",
+  "Outcome": "disposition",
+  "Outcome Date": "disposition_at",
+  "Outcome Reason": "disposition_reason",
+  "Owner Assigned Date": "assigned_at",
+  "Re-engage On": "return_date",
+  "Re-qualified On": "requalified_at",
+  "Reason Rejected": "reject_reason",
+  "Record ID": "lead_id",
+  "Sales Accepted Date": "accepted_at",
+  "Sales Rejected Date": "rejected_at"
+ },
+ "holidays": [
+  "2025-11-27",
+  "2025-12-25",
+  "2026-01-01",
+  "2026-05-25",
+  "2026-07-03",
+  "2026-09-07",
+  "2026-11-26"
+ ],
+ "sla": {
+  "hand_raiser": {
+   "assign_minutes": 5,
+   "touch_business_minutes": 60
+  },
+  "mql": {
+   "assign_minutes": null,
+   "touch_business_minutes": 120
+  }
+ },
+ "timezone": "America/New_York"
+}

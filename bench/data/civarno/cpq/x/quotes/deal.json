@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Sybrae AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Sybrae AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40506",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Zara Praerkge",
+  "billing_email": "ap@sybrae.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Civarno",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-CIVA-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Sybrae AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Civarno",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Zara Praerkge",
+   "email": "zara.praerkge@sybrae.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ilse Quourngrénd",
+   "email": "ilse.quourngrend@civarno.example",
+   "title": "Public Sector Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "CVR-TOWN-EDITI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "CVR-COUNC-NIGHT-SUPPO"
+  },
+  {
+   "quantity": "60",
+   "sku": "CVR-INSPE-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "CVR-DATA-MIGRA"
+  }
+ ]
+}

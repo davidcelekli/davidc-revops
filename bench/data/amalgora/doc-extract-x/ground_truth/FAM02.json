@@ -1,0 +1,483 @@
+{
+  "account": "Foxworks",
+  "account_id": "A00114",
+  "arr": [
+    {
+      "arr": 6840,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 20700,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        6840,
+        11400,
+        18240
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2024-10-15",
+      "discount": 5,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2024-0213",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 6840,
+          "end": "2025-10-31",
+          "fee": 6840,
+          "label": "Year 1",
+          "months": 12,
+          "price": 456,
+          "qty": 15,
+          "start": "2024-11-01"
+        },
+        {
+          "annual": 11400,
+          "end": "2026-10-31",
+          "fee": 11400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 456,
+          "qty": 25,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 18240,
+          "end": "2027-10-31",
+          "fee": 18240,
+          "label": "Year 3",
+          "months": 12,
+          "price": 456,
+          "qty": 40,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Ledger suite plan",
+      "quote_total": 35020,
+      "recurring": 36480,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Dorin Pelsu",
+        "Rook Goubrirk"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 36480,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        20700
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-26",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 60,
+      "number": "OF-2025-0223",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 20700,
+          "end": "2027-07-31",
+          "fee": 41400,
+          "label": "Period 1",
+          "months": 24,
+          "price": 180,
+          "qty": 115,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Ledger suite plan",
+      "quote_total": 41400,
+      "recurring": 41400,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Tove Neissdind",
+        "Hale Praeshia"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1050,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Canada"
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "USD"
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 41400,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": "2025-08-01",
+      "start": "2024-11-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 570,
+        "date": "2024-12-01",
+        "due": "2024-12-31",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 570,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 5175,
+        "date": "2025-08-01",
+        "due": "2025-09-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2026-02-01",
+        "due": "2026-04-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2026-05-01",
+        "due": "2026-06-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2026-08-01",
+        "due": "2026-09-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2026-11-01",
+        "due": "2026-12-31",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2027-02-01",
+        "due": "2027-04-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 5175,
+        "date": "2027-05-01",
+        "due": "2027-06-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Pomline Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 11",
+    "Countries and people we cannot serve": "Section 9",
+    "Declarations and Contact Persons": "Section 13",
+    "Disruption of Deliveries": "Section 4",
+    "Earlier Agreements": "Section 12",
+    "Fees": "Section 9",
+    "Freedom of Information and Announcements": "Section 5",
+    "If someone sues you because of us": "Section 11",
+    "If we cannot agree": "Section 10",
+    "Other Provisions": "Section 8",
+    "Passing this on to somebody else": "Section 3",
+    "Personal data": "Section 8",
+    "Responsible Use of Models": "Section 6",
+    "Rights in Work Results": "Section 12",
+    "Signing": "Section 7",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 10",
+    "Terms Used on the Marketplace": "Section 1",
+    "What you can expect from us": "Section 7",
+    "When you need help": "Section 6",
+    "Which page to follow": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 6840,
+      "doc": "order1",
+      "end": "2025-07-31",
+      "line": "Ledger suite plan",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 20700,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "Ledger suite plan",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "replace"
+}

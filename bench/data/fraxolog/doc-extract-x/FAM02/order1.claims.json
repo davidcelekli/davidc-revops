@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Jolstack plc",
+      "value": "Jolstack plc"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 45.400,00",
+      "value": "45400.00"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-3",
+      "page": 3,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of EUR 1.200,00.",
+      "value": "1200.00"
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 3,
+      "quote": "The term of the licence granted hereunder shall commence on 1 February 2025 and shall, unless sooner determined pursuant to the provisions hereof, subsist for 36 months so as to expire on 31 January 2028.",
+      "value": 36
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Payment terms: net 30 days from invoice date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: 26 January 2025",
+      "value": "2025-01-26"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Jolstack plc",
+      "value": "Jolstack plc Holdings"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 45.400,00",
+      "value": "49940.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Total Contract Value: EUR 52.400,00",
+      "value": "45400.00"
+    }
+  ]
+}

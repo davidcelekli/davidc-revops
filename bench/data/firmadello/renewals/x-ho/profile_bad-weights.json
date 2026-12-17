@@ -1,0 +1,25 @@
+{
+ "key_integrations": [
+  "crm_sync",
+  "risk_engine"
+ ],
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "data",
+ "signals": {
+  "records_matched": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 25
+  },
+  "seat_utilisation": {
+   "weight": 12
+  },
+  "stale_record_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "best"
+}

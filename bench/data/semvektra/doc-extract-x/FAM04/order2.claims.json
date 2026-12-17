@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 2,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Giahub Ltd",
+      "value": "Giahub Ltd"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: $44,940.00",
+      "value": "44940.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Service Start Date: September 1, 2025",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Date Signed: August 20, 2025",
+      "value": "2025-08-20"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Client: Giahub Ltd",
+      "value": "Giahub Ltd Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Total Contract Value: $51,940.00",
+      "value": "44940.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

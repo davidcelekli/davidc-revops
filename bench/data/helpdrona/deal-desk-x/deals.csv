@@ -1,0 +1,8 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Misstack GmbH,Wilf Tratil,Enterprise,won,2025-10-15,Agent platform fee FAM01r,80,960,720,25.00%,24,net 30,2025-11-01,2025-11-01,free_months:2;side_letter;source_escrow,VP Sales,competitive,2025-10-13,GBP
+FAM02-order1,Braemav,Kit Shibys,Enterprise,won,2023-07-15,Agent platform fee FAM021,370,480,480,0.00%,36,net 90,2023-08-01,2023-08-01,exclusivity;ramp,Manager,,2023-07-13,USD
+FAM02-order2,Braemav,Juno Kigy,Enterprise,won,2025-01-15,Agent platform fee FAM022,30,24000,16800,30.00%,24,net 60,2025-02-01,2025-02-01,,,competitive,,USD
+FAM03-order,Praestack SA,Keld Jypia,Enterprise,won,2024-03-26,Agent platform fee FAM03r,80,960,672,30.00%,36,net 30,2024-04-01,2024-04-01,liquidated_damages;opt_out;reduction_right,CFO,competitive,2024-03-24,USD
+FAM04-order1,Vaethou Inc,Zev Trikisk,Enterprise,won,2025-07-09,Agent platform fee FAM041,75,960,816,15.00%,24,net 45,2025-08-01,2025-08-01,ramp;source_escrow,,competitive,,GBP
+FAM04-order2,Vaethou Inc,Dace Wiskstia,Enterprise,won,2025-12-20,Retired macro pack FAM042,25,1440,1368,5.00%,12,net 60,2026-01-01,2026-01-01,free_months:3;liquidated_damages;reduction_right;roadmap;source_escrow,VP Sales,competitive,2025-12-18,GBP
+CONTROL-1,Control account,Wilf Tratil,Enterprise,won,2026-06-26,Agent platform fee FAM01r,80,960,960,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,GBP

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: £820,800.00",
+      "value": "820800.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Nothing is payable per thousand events as long as consumption stays within the bundle.",
+      "value": "2.60"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual fee escalator: 6%, applied on each anniversary of the Start Date.",
+      "value": 6
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "End Date: 30 April 2028",
+      "value": "2028-04-30"
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Start Date: 1 May 2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signature Date: 14 April 2026",
+      "value": "2026-04-14"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: £820,800.00",
+      "value": "902880.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Nothing is payable per thousand events as long as consumption stays within the bundle.",
+      "value": "3.60"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: £827,800.00",
+      "value": "820800.00"
+    }
+  ]
+}

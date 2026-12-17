@@ -1,0 +1,62 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "49 Example Road",
+    "billing_contact": "Quin Graewiar",
+    "billing_email": "ap@derklir.example",
+    "company_number": "CN-84076",
+    "name": "Derklir GmbH",
+    "phone": "555-0189",
+    "po_number": "PO-2488",
+    "registered_address": "40 Example Road",
+    "tax_id": "EX-TAX-155691"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "51",
+      "sku": "FRX-DISPA-SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Derklir GmbH",
+  "signatories": [
+    {
+      "email": "quin.graewiar@derklir.example",
+      "name": "Quin Graewiar",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.wexshund@fraxolog.example",
+      "name": "Cass Wexshund",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Derklir GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Automation for Derklir GmbH"
+  }
+}

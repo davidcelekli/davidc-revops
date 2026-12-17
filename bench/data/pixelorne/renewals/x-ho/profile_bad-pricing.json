@@ -1,0 +1,23 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "shop_connector"
+ ],
+ "motion": "plg",
+ "pricing": "per head",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "edits_undone": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  },
+  "photos_published": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 15
+  }
+ },
+ "weights": "start"
+}

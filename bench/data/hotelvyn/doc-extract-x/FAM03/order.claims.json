@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 January 2024 and are used up on 31 December 2026.",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 January 2024 and are used up on 31 December 2026.",
+      "value": 36
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Fees shall be invoiced in equal quarterly installments, each invoice being issued at the beginning of the quarter to which it relates.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "arr",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Annual Fee: EUR 28,800.00",
+      "value": "28800.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Non-renewal must be notified in writing 45 business days or more ahead of term end (working days only; weekends and bank holidays are not counted).",
+      "value": "45 business days"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on 1 January 2024 and are used up on 31 December 2026.",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signature Date: 26 December 2023",
+      "value": "2023-12-26"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 43 months begin on 1 January 2024 and are used up on 31 December 2026.",
+      "value": "2026-12-31"
+    }
+  ]
+}

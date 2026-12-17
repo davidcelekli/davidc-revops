@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "1510",
+    "billing": "recurring",
+    "currency": "EUR"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "SLN-LEASE-PANEL",
+   "currency": "EUR",
+   "set": {
+    "list_price": "434"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price EUR",
+   "set": {
+    "config": {
+     "currency": "EUR",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "434"
+      },
+      {
+       "from": "20",
+       "unit_price": "390.6"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

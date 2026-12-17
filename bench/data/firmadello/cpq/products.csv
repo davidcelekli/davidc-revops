@@ -1,0 +1,14 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+FRM-COMPA-RECOR-LICEN,Company records licence,platform,"Company records licence (platform, per year)",10500,year,recurring,true,USD
+FRM-DIREC-DATAS,Director dataset,datasets,"Director dataset (datasets, per year)",3200,year,recurring,true,USD
+FRM-FIELD-MAPPI-SESSI,Field mapping session,services,"Field mapping session (services, per day)",1000,day,one_time,true,USD
+FRM-FIRST-ENRIC-RUN,First enrichment run,services,"First enrichment run (services, per project)",2600,project,one_time,true,USD
+FRM-GLOBA-RECOR-LICEN,Global records licence,platform,"Global records licence (platform, per year)",25000,year,recurring,true,USD
+FRM-MATCH-REVIE,Match review,support,"Match review (support, per year)",3700,year,recurring,true,USD
+FRM-NAMED-USER,Named user,seats,"Named user (seats, per user)",120,user,recurring,true,USD
+FRM-RECOR-OVER-BUNDL,Record over bundle (thousand),usage,"Record over bundle (thousand) (usage, per record)",2,record,usage,true,USD
+FRM-RETIR-PHONE-APPEN,Retired phone append,addons,"Retired phone append (addons, per year)",1300,year,recurring,false,USD
+FRM-RISK-FLAGS-DATAS,Risk flags dataset,datasets,"Risk flags dataset (datasets, per year)",3700,year,recurring,true,USD
+FRM-START-RECOR-LICEN,Starter records licence,platform,"Starter records licence (platform, per year)",4200,year,recurring,true,USD
+TEAM-BUNDLE,Team Bundle,platform,"Team Bundle (platform, per year)",10500,year,recurring,true,USD

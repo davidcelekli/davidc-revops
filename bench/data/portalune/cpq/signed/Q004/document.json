@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zovridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ines Poumstyth",
+      "email": "ines.poumstyth@zovridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pell Fydia",
+      "email": "pell.fydia@portalune.example",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "c7968abca4ff09d32d5d670a1e6ac086efbcc948f251572438f0966b282f7452",
+    "document.html": "0765e85f933fe2be9eb388b8c48bc00441f066e1a2935ce351a1d8be996a626e",
+    "document.pdf": "21c40cbdae7a105a91298559da45927e2b9e67cd98d6cd4d0d66ee78580b320a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ee715054cb9b5fedcdd45bff252e14fad70b827d63e4a415fac0d0ba5b062ebd",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

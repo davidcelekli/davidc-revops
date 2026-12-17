@@ -1,0 +1,552 @@
+{
+  "account": "Zygate BV",
+  "account_id": "A00022",
+  "arr": [
+    {
+      "arr": 18000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 24000,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 14400,
+      "date": "2027-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        18000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-01-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2028-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 14400,
+          "name": "Company records licence",
+          "price": 720,
+          "qty": 20
+        },
+        {
+          "annual": 3600,
+          "name": "Starter records licence",
+          "price": 720,
+          "qty": 5
+        }
+      ],
+      "list_price": 720,
+      "net_days": 90,
+      "number": "OF-2025-0412",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 18000,
+          "end": "2028-01-31",
+          "fee": 54000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 720,
+          "qty": 25,
+          "start": "2025-02-01"
+        }
+      ],
+      "product": "Company records licence",
+      "quote_total": 48060,
+      "recurring": 54000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Ivo Steibael",
+        "Calla Naepult"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 10850
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "termination_convenience",
+          "vals": {
+            "days": 75
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-10-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1450,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 250
+          }
+        }
+      ],
+      "start": "2025-02-01",
+      "start_event": null,
+      "tcv": 54000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 18000,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": 0
+      }
+    },
+    {
+      "annuals": [
+        9600
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-26",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM04/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 90,
+      "number": "OF-2025-0422",
+      "one_time": 1400,
+      "one_time_name": "Implementation Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 9600,
+          "end": "2027-07-31",
+          "fee": 19200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 192,
+          "qty": 50,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Starter records licence",
+      "quote_total": 19776,
+      "recurring": 19200,
+      "relation": {
+        "items": "Starter records licence",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Tamsin Kougi",
+        "Mael Kixdrin"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 4850
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-06-15",
+            "feature": "the offline mode"
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 19250
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": "completion of data migration",
+      "tcv": 20600,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 9600,
+        "kind": "commitment",
+        "overage": 2.1,
+        "rollover": 0
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2028-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-02-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-07-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 4500,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 4500,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2027-08-01",
+        "due": "2027-10-30",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2027-11-01",
+        "due": "2028-01-30",
+        "end": "2028-01-31",
+        "start": "2027-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 2400,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2025-10-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2025-11-01",
+        "due": "2026-01-30",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2026-02-01",
+        "due": "2026-05-02",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2026-05-01",
+        "due": "2026-07-30",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2026-11-01",
+        "due": "2027-01-30",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2027-02-01",
+        "due": "2027-05-02",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2027-05-01",
+        "due": "2027-07-30",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Pathgate",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Anti-Corruption": "Section 8",
+    "Audit Rights": "Section 10",
+    "Billing and Payment": "Section 11",
+    "Confidentiality": "Section 3",
+    "Definitions": "Section 1",
+    "Earlier Agreements": "Section 13",
+    "Execution in Counterparts": "Section 4",
+    "Fees": "Section 9",
+    "Law and Jurisdiction": "Section 11",
+    "Maintenance of Insurance": "Section 12",
+    "Notices": "Section 13",
+    "Other Provisions": "Section 8",
+    "Processing of Personal Data": "Section 5",
+    "Publicity": "Section 14",
+    "Severability": "Section 6",
+    "Special Terms": "Section 1",
+    "Subcontractors": "Section 7",
+    "Surviving Provisions": "Section 17",
+    "Term and Renewal": "Section 10",
+    "Transfer of Rights": "Section 9",
+    "Usage": "Section 12"
+  },
+  "segments": [
+    {
+      "annual": 14400,
+      "doc": "order1",
+      "end": "2028-01-31",
+      "line": "Company records licence",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 3600,
+      "doc": "order1",
+      "end": "2025-07-31",
+      "line": "Starter records licence",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 9600,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "Starter records licence",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "partial"
+}

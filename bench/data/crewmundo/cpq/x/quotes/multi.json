@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Zeirngate Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 24,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Zeirngate Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40210",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Pia Balse",
+  "billing_email": "ap@zeirngate.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Crewmundo",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-CREW-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zeirngate Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Crewmundo",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Pia Balse",
+   "email": "pia.balse@zeirngate.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Faro Nathvo",
+   "email": "faro.nathvo@crewmundo.example",
+   "title": "Staffing Consultant"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "CRW-MANAG-CREW-AGREE"
+    },
+    {
+     "quantity": "86",
+     "sku": "CRW-PICKE-SHIFT"
+    },
+    {
+     "quantity": "1",
+     "sku": "CRW-OUT-HOURS-DESK"
+    },
+    {
+     "quantity": "1",
+     "sku": "CRW-SITE-INDUC"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "CRW-MANAG-CREW-AGREE"
+    },
+    {
+     "quantity": "86",
+     "sku": "CRW-PICKE-SHIFT"
+    },
+    {
+     "quantity": "1",
+     "sku": "CRW-OUT-HOURS-DESK"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

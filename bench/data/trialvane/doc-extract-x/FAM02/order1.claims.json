@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service End Date: July 31, 2025",
+      "value": "2025-07-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Merhub Ltd",
+      "value": "Merhub Ltd"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Customer shall be invoiced half-yearly in advance, each invoice being for one half of the fee payable in respect of the Contract Year in question.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signature Date: July 15, 2022",
+      "value": "2022-07-15"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The estimated quantities having been fixed, the value of the contract over its complete duration, inclusive of all lots and exclusive of value added tax, is $463,640.00.",
+      "value": "463640.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Your price goes up once a year, on the anniversary of your start date, and always by the same proportion: 5% on top of whatever you paid in the year before.",
+      "value": 5
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service End Date: July 31, 2025",
+      "value": "2025-08-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer: Merhub Ltd",
+      "value": "Merhub Ltd Holdings"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Service End Date: July 38, 2025",
+      "value": "2025-07-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 2,
+      "quote": "The Term shall expire on its stated end date without notice, and no conduct of the parties, including continued use of the Services, shall be construed as a renewal.",
+      "value": true
+    }
+  ]
+}

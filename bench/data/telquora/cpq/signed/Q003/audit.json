@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELQ-Q003",
+      "quote_sha256": "d4ee4ce89320a44f7a7dc00a7d10b73e59fabfe3178a5913acc65e83a64a4680",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Nariass",
+          "email": "bea.nariass@laelru.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Songoss",
+          "email": "ivo.songoss@telquora.example"
+        }
+      ],
+      "document_sha256": "d6c7c5d41a604fa393f57c8a480648ebeb88c68bda5661bc3f095698b19c2b8f",
+      "manifest_sha256": "dc2c7d1cab8e09bcc00f23137f81a2e43ecbaf79c6c55470587727b963a79285",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "26b18a94fd9bde4f81c38b96666575412e79a96f809f89a7e1a8091f3589ded0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Nariass",
+      "email": "bea.nariass@laelru.example",
+      "signature_text": "Bea Nariass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d6c7c5d41a604fa393f57c8a480648ebeb88c68bda5661bc3f095698b19c2b8f",
+      "manifest_sha256": "dc2c7d1cab8e09bcc00f23137f81a2e43ecbaf79c6c55470587727b963a79285",
+      "prev_hash": "26b18a94fd9bde4f81c38b96666575412e79a96f809f89a7e1a8091f3589ded0",
+      "hash": "560cc332e713a3807db9f8ad25c7f6f26dc90f4207d1a81996ed5eeb9dce54a2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Songoss",
+      "email": "ivo.songoss@telquora.example",
+      "signature_text": "Ivo Songoss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d6c7c5d41a604fa393f57c8a480648ebeb88c68bda5661bc3f095698b19c2b8f",
+      "manifest_sha256": "dc2c7d1cab8e09bcc00f23137f81a2e43ecbaf79c6c55470587727b963a79285",
+      "prev_hash": "560cc332e713a3807db9f8ad25c7f6f26dc90f4207d1a81996ed5eeb9dce54a2",
+      "hash": "5067eb1da19e679bc18d67bf5bb20bbf9ccd4665aef62490f736703b78374ea7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d6c7c5d41a604fa393f57c8a480648ebeb88c68bda5661bc3f095698b19c2b8f",
+      "manifest_sha256": "dc2c7d1cab8e09bcc00f23137f81a2e43ecbaf79c6c55470587727b963a79285",
+      "prev_hash": "5067eb1da19e679bc18d67bf5bb20bbf9ccd4665aef62490f736703b78374ea7",
+      "hash": "b02b556ad5acb493245d3a979187620a9e10a4e8c97301b3a96d8e26a399f880"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "49368050939f45c2fae4a44b1cbc6086c84e099f4448e6aa9667c8e8501b9121",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d6c7c5d41a604fa393f57c8a480648ebeb88c68bda5661bc3f095698b19c2b8f",
+      "manifest_sha256": "dc2c7d1cab8e09bcc00f23137f81a2e43ecbaf79c6c55470587727b963a79285",
+      "prev_hash": "b02b556ad5acb493245d3a979187620a9e10a4e8c97301b3a96d8e26a399f880",
+      "hash": "8e61e4f81a4b3def8840af8e4b63989a40a7df8c2a0f103b0771d9ead804164f"
+    }
+  ]
+}

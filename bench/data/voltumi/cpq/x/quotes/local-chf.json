@@ -1,0 +1,73 @@
+{
+ "name": "Order form: Stanbraes AG",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Stanbraes AG",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40395",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88575",
+  "phone": "555-0115",
+  "billing_contact": "Cora Thyrthound",
+  "billing_email": "ap@stanbraes.example",
+  "po_number": "PO-7305"
+ },
+ "values": {
+  "seller_name": "Voltumi",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-VOLT-006",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Stanbraes AG only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voltumi",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Cora Thyrthound",
+   "email": "cora.thyrthound@stanbraes.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Amos Damjoum",
+   "email": "amos.damjoum@voltumi.example",
+   "title": "Energy Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "7.5",
+     "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+     "quantity": "108",
+     "discount_percent": "3.35",
+     "sku": "VLT-CONNE-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ENGIN-ON-CALL"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

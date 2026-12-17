@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "signals": {
+  "devices_returned": {
+   "direction": "lower",
+   "label": "devices returned",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

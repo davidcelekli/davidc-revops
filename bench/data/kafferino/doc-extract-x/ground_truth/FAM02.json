@@ -1,0 +1,358 @@
+{
+  "account": "Gaskkiath plc",
+  "account_id": "A00045",
+  "arr": [
+    {
+      "arr": 67200,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 112320,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "BR",
+  "currency": "BRL",
+  "docs": [
+    {
+      "annuals": [
+        67200
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-23",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 90,
+      "number": "OF-2024-0216",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 67200,
+          "end": "2027-10-31",
+          "fee": 201600,
+          "label": "Period 1",
+          "months": 36,
+          "price": 3360,
+          "qty": 20,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Yearly brand licence",
+      "quote_total": 201600,
+      "recurring": 201600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Yuki Quarshyss",
+        "Esme Sultdorn"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 134450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2750
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 201600,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        112320
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-15",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.md",
+      "format": "md",
+      "free_months": 3,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 45,
+      "number": "OF-2025-0226",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 112320,
+          "end": "2027-07-31",
+          "fee": 224640,
+          "label": "Period 1",
+          "months": 24,
+          "price": 864,
+          "qty": 130,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Yearly brand licence",
+      "quote_total": 202456,
+      "recurring": 196560,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Yuki Quarshyss",
+        "Elin Wernlolt"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 168550
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2026-06-15"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 196560,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2025-08-01",
+      "start": "2024-11-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-05-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 16800,
+        "date": "2024-11-01",
+        "due": "2025-01-30",
+        "end": "2025-01-31",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 16800,
+        "date": "2025-02-01",
+        "due": "2025-05-02",
+        "end": "2025-04-30",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 16800,
+        "date": "2025-05-01",
+        "due": "2025-07-30",
+        "end": "2025-07-31",
+        "start": "2025-05-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 196560,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2027-07-31",
+        "start": "2025-08-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Stetraern Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 2",
+    "Anti-Corruption": "Section 3",
+    "Billing and Payment": "Section 13",
+    "Construction of Contract Documents": "Section 10",
+    "Earlier Agreements": "Section 14",
+    "Execution in Counterparts": "Section 4",
+    "Fees": "Section 11",
+    "Force Majeure": "Section 8",
+    "Intellectual Property": "Section 9",
+    "Law and Jurisdiction": "Section 6",
+    "Maintenance and Support Services": "Section 12",
+    "Maintenance of Insurance": "Section 8",
+    "Notices": "Section 9",
+    "Processing of Personal Data": "Section 5",
+    "Severability": "Section 11",
+    "Special Terms": "Section 1",
+    "Subcontractors": "Section 10",
+    "Surviving Provisions": "Section 13",
+    "Term and Renewal": "Section 12",
+    "Third-Party Claims": "Section 7",
+    "Transfer of Rights": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 67200,
+      "doc": "order1",
+      "end": "2025-07-31",
+      "line": "Yearly brand licence",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 112320,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "Yearly brand licence",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "replace"
+}

@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+HAND-TILL,Hand Till,platform,"Hand Till (platform, per year)",2700,year,recurring,true,USD
+TVL-CARD-PAYME-COMMI,Card payment commission (per 100 sold),commission,"Card payment commission (per 100 sold) (commission, per sale)",2,sale,usage,true,USD
+TVL-GIFT-CARD-MODUL,Gift card module,modules,"Gift card module (modules, per year)",400,year,recurring,true,USD
+TVL-LEASE-TILL,Leased till,seats,"Leased till (seats, per till)",30,till,recurring,true,USD
+TVL-MENU-SET-UP,Menu set-up,services,"Menu set-up (services, per project)",680,project,one_time,true,USD
+TVL-ONLIN-ORDER-COMMI,Online order commission (per 100 sold),commission,"Online order commission (per 100 sold) (commission, per sale)",0.5,sale,usage,true,USD
+TVL-RETIR-RECEI-PRINT,Retired receipt printer,addons,"Retired receipt printer (addons, per year)",320,year,recurring,false,USD
+TVL-STAFF-TRAIN,Staff training,services,"Staff training (services, per day)",270,day,one_time,true,USD
+TVL-TILL-PLAN,Till plan,platform,"Till plan (platform, per year)",2700,year,recurring,true,USD
+TVL-WEEKE-SUPPO,Weekend support,support,"Weekend support (support, per year)",940,year,recurring,true,USD

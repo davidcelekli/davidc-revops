@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "33 Example Road",
+    "billing_contact": "Ulla Braezy",
+    "billing_email": "ap@rouline.example",
+    "company_number": "CN-91977",
+    "name": "Rouline",
+    "phone": "555-0180",
+    "po_number": "PO-9256",
+    "registered_address": "4 Example Road",
+    "tax_id": "EX-TAX-417587"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "46",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Rouline",
+  "signatories": [
+    {
+      "email": "ulla.braezy@rouline.example",
+      "name": "Ulla Braezy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "moss.jeindpes@tokenwharf.example",
+      "name": "Moss Jeindpes",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Rouline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Reporting for Rouline"
+  }
+}

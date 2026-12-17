@@ -1,0 +1,371 @@
+{
+  "account": "Trutheim",
+  "account_id": "A00027",
+  "arr": [
+    {
+      "arr": 9600,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 14400,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 24000,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        9600,
+        14400,
+        24000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 6,
+      "date": "2024-02-21",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2024-0413",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 9600,
+          "end": "2025-02-28",
+          "fee": 9600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 20,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 14400,
+          "end": "2026-02-28",
+          "fee": 14400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 480,
+          "qty": 30,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 24000,
+          "end": "2027-02-28",
+          "fee": 24000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 480,
+          "qty": 50,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Ledger suite plan",
+      "quote_total": 51840,
+      "recurring": 48000,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Faro Hixtri",
+        "Wren Bibou"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 450
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "USD"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 48000,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": "Praessveix SA",
+          "what": "party"
+        }
+      ],
+      "date": "2026-02-21",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/novation.docx",
+      "format": "docx",
+      "key": "novation",
+      "kind": "amendment",
+      "number": "Novation Agreement",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "assignment_novation"
+      },
+      "signers": [
+        "Vale Kialtra",
+        "Bram Stouvkyl"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        }
+      ],
+      "start": "2026-03-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 2400,
+        "date": "2024-03-01",
+        "due": "2024-04-15",
+        "end": "2024-05-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2024-09-01",
+        "due": "2024-10-16",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 2400,
+        "date": "2024-12-01",
+        "due": "2025-01-15",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-03-01",
+        "due": "2025-04-15",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 6000,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 6000,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 6000,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 6000,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "moved_on": 20513,
+  "n": 4,
+  "new_party": "Praessveix SA",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 12",
+    "Billing and Payment": "Section 4",
+    "Fees": "Section 2",
+    "Integrity Clause": "Section 6",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 11",
+    "Rights of the Court of Auditors": "Section 8",
+    "Safeguarding Clause": "Section 13",
+    "Secrecy": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 14",
+    "What carries on afterwards": "Section 16",
+    "When the worst happens": "Section 9",
+    "When you need help": "Section 15"
+  },
+  "segments": [
+    {
+      "annual": 9600,
+      "doc": "order",
+      "end": "2025-02-28",
+      "line": "Ledger suite plan",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 14400,
+      "doc": "order",
+      "end": "2026-02-28",
+      "line": "Ledger suite plan",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 24000,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "Ledger suite plan",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "novation"
+}

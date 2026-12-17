@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briagrove",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Wousu",
+      "email": "dace.wousu@briagrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nell Zostass",
+      "email": "nell.zostass@clausarium.example",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "466637970b276bae5e34991751333f5832cb3096eed5208f7a7fc1c698db2cfa",
+    "document.html": "9c066b00671c9c6f1a43edfcce6e6b318ad4b66fbd842183c15bd97e9b17c7a7",
+    "document.pdf": "ca6b0b0ad6b81e15e4c880beaf34bbadb9b6a73627619e807d2f008278b29e5e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "fef93cba7cd6108aafad5bb0fdf9f37d63014022ee8315a9c2798e357e86c6f5",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

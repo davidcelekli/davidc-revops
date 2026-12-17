@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LEXU-Q009",
+      "quote_sha256": "9c83f2e9b3d8a5d92488d63992d119f0c2e122e4145f760fc382020213cae183",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Amos Prondmu",
+          "email": "amos.prondmu@jiavford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Quimquyn",
+          "email": "ulla.quimquyn@lexumbra.example"
+        }
+      ],
+      "document_sha256": "01fd3237042669dc19be1e2d3aeb1ef6d1f5a1cbe0fc92c56d3a4b99823ac5fb",
+      "manifest_sha256": "35cad3e7f778fed75131af4e0dd1a050c7db9f1223ba421437f27a2f989036ea",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fe7aac1f3f2e36fa1e95c2e2735ece8fc3b99403509ebf64e66ae5142298f418"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Amos Prondmu",
+      "email": "amos.prondmu@jiavford.example",
+      "signature_text": "Amos Prondmu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "01fd3237042669dc19be1e2d3aeb1ef6d1f5a1cbe0fc92c56d3a4b99823ac5fb",
+      "manifest_sha256": "35cad3e7f778fed75131af4e0dd1a050c7db9f1223ba421437f27a2f989036ea",
+      "prev_hash": "fe7aac1f3f2e36fa1e95c2e2735ece8fc3b99403509ebf64e66ae5142298f418",
+      "hash": "39898263b4d6393f6aac9d6a84204a30cd24130f570f19bfae985e281e1d0767"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Quimquyn",
+      "email": "ulla.quimquyn@lexumbra.example",
+      "signature_text": "Ulla Quimquyn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "01fd3237042669dc19be1e2d3aeb1ef6d1f5a1cbe0fc92c56d3a4b99823ac5fb",
+      "manifest_sha256": "35cad3e7f778fed75131af4e0dd1a050c7db9f1223ba421437f27a2f989036ea",
+      "prev_hash": "39898263b4d6393f6aac9d6a84204a30cd24130f570f19bfae985e281e1d0767",
+      "hash": "ba46346822ae03b0f473b95d9814644cd20ce6355539b5ddbc8484e844f736cb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "01fd3237042669dc19be1e2d3aeb1ef6d1f5a1cbe0fc92c56d3a4b99823ac5fb",
+      "manifest_sha256": "35cad3e7f778fed75131af4e0dd1a050c7db9f1223ba421437f27a2f989036ea",
+      "prev_hash": "ba46346822ae03b0f473b95d9814644cd20ce6355539b5ddbc8484e844f736cb",
+      "hash": "5c9a3fcac4a35876a3d9d9f9678d4c55b17d7772026cd19520c4b3037432094b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "12cb5c04bee35b555f72eca30533ca2a0bb4909ef49a66a83aab420c27bcf85d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "01fd3237042669dc19be1e2d3aeb1ef6d1f5a1cbe0fc92c56d3a4b99823ac5fb",
+      "manifest_sha256": "35cad3e7f778fed75131af4e0dd1a050c7db9f1223ba421437f27a2f989036ea",
+      "prev_hash": "5c9a3fcac4a35876a3d9d9f9678d4c55b17d7772026cd19520c4b3037432094b",
+      "hash": "f250ce898d5ba204552cfe53dd750fdfc1ef0fe08b413e493b7d98521cf1d743"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Brivfield",
+      "value": "Brivfield"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Total Contract Value: €44,000.00",
+      "value": "44000.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 1,
+      "quote": "If Customer's usage exceeds the volume included in the subscription, Customer shall pay EUR 1.40 for each additional seat.",
+      "value": "1.40"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "A decision of that kind counts only if it is put in writing and sent at least 60 days before the period expires.",
+      "value": "60 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signed On: 20 March 2024",
+      "value": "2024-03-20"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Brivfield",
+      "value": "Brivfield Holdings"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Total Contract Value: €44,000.00",
+      "value": "48400.00"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: €51,000.00",
+      "value": "44000.00"
+    }
+  ]
+}

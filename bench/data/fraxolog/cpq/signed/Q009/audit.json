@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FRAX-Q009",
+      "quote_sha256": "2daecc2cccaa3371f404d593a79a8ea1e35c7a9c2c4d94358a2732f61279b697",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Moulia",
+          "email": "dov.moulia@neirbor.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Noor Jyndgaess",
+          "email": "noor.jyndgaess@fraxolog.example"
+        }
+      ],
+      "document_sha256": "685c235a01ae0292824a6445cc1ce2d4d90c79f2482bb647ea63911ae3c6e4d8",
+      "manifest_sha256": "ea959ebc4c8aa061a7252aba7e52270fa6d34f69a63a44d2a11ce3c94c462b1c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c901bcdaf6206a99228b1c3a64f949cdbd05a43802ff46857133c3adf0f15a7e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Moulia",
+      "email": "dov.moulia@neirbor.example",
+      "signature_text": "Dov Moulia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "685c235a01ae0292824a6445cc1ce2d4d90c79f2482bb647ea63911ae3c6e4d8",
+      "manifest_sha256": "ea959ebc4c8aa061a7252aba7e52270fa6d34f69a63a44d2a11ce3c94c462b1c",
+      "prev_hash": "c901bcdaf6206a99228b1c3a64f949cdbd05a43802ff46857133c3adf0f15a7e",
+      "hash": "b4da9ba218345d10d18f3f7efcdcd029e2c77cb2d7e51c06b25c65a01a439a54"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Noor Jyndgaess",
+      "email": "noor.jyndgaess@fraxolog.example",
+      "signature_text": "Noor Jyndgaess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "685c235a01ae0292824a6445cc1ce2d4d90c79f2482bb647ea63911ae3c6e4d8",
+      "manifest_sha256": "ea959ebc4c8aa061a7252aba7e52270fa6d34f69a63a44d2a11ce3c94c462b1c",
+      "prev_hash": "b4da9ba218345d10d18f3f7efcdcd029e2c77cb2d7e51c06b25c65a01a439a54",
+      "hash": "eb38a4b2fd9a84eab2a1cf214c7fa85448cca1f3e75bf6ef7fac807e09e1ccfd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "685c235a01ae0292824a6445cc1ce2d4d90c79f2482bb647ea63911ae3c6e4d8",
+      "manifest_sha256": "ea959ebc4c8aa061a7252aba7e52270fa6d34f69a63a44d2a11ce3c94c462b1c",
+      "prev_hash": "eb38a4b2fd9a84eab2a1cf214c7fa85448cca1f3e75bf6ef7fac807e09e1ccfd",
+      "hash": "647ad38548717daa79b9880d59edc026fc4ad2939570d3341c9abafb282059c0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7430787ab51258c2e9da48c289b3df4fee9f116b0c67aa887765ff5a1945f8ca",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "685c235a01ae0292824a6445cc1ce2d4d90c79f2482bb647ea63911ae3c6e4d8",
+      "manifest_sha256": "ea959ebc4c8aa061a7252aba7e52270fa6d34f69a63a44d2a11ce3c94c462b1c",
+      "prev_hash": "647ad38548717daa79b9880d59edc026fc4ad2939570d3341c9abafb282059c0",
+      "hash": "cdf7731e04660c36f28ce28ead08598ea47685b398580018b3185a5de2b932af"
+    }
+  ]
+}

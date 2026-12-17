@@ -1,0 +1,55 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Noor Lojo",
+    "billing_email": "ap@kevale.example",
+    "company_number": "CN-61050",
+    "name": "Kevale BV",
+    "phone": "555-0199",
+    "po_number": "PO-1665",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-470530"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "13",
+      "sku": "QLL-CALIB-INSTR-YEAR"
+    }
+  ],
+  "name": "Order form: Kevale BV",
+  "signatories": [
+    {
+      "email": "noor.lojo@kevale.example",
+      "name": "Noor Lojo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "joss.tandstaen@quillfen.example",
+      "name": "Joss Tandstaén",
+      "role": "provider",
+      "title": "Sales and Service Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Kevale BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUIL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Quillfen Ltd",
+    "seller_name": "Quillfen",
+    "use_case": "Automation for Kevale BV"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Roline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vida Stovjaend",
+      "email": "vida.stovjaend@roline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Peixjy",
+      "email": "nyla.peixjy@pixelorne.example",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "files": {
+    "document.md": "82f6209e1a9a0190fbeb0c6af7e9e0b688b750581e14dd4a2ef60e0e8c80f1d2",
+    "document.html": "7adfbc68a47fd5fb873efa1d5b0daa0e1f0f6d7c50603c0f72bc566e43c502b3",
+    "document.pdf": "b6f14d2301beb4b5bd277ebef3c9c88fd3d7bbcd36ba54e8651ce52e9a766cf6"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c713edd668d61e08c3d5f3013ff096ed111ce1aa215abbf327fdb4a6fe595500",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Soren Cutur",
+    "billing_email": "ap@kouhub.example",
+    "company_number": "CN-79181",
+    "name": "Kouhub",
+    "phone": "555-0199",
+    "po_number": "PO-2440",
+    "registered_address": "64 Example Road",
+    "tax_id": "EX-TAX-793321"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "NBV-REGIO-FOREC-LICEN"
+    },
+    {
+      "quantity": "58",
+      "sku": "NBV-SOIL-PROBE-FEED"
+    }
+  ],
+  "name": "Order form: Kouhub",
+  "signatories": [
+    {
+      "email": "soren.cutur@kouhub.example",
+      "name": "Soren Cutur",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.gourkcou@nebuvia.example",
+      "name": "Rafe Gourkcou",
+      "role": "provider",
+      "title": "Data Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Kouhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NEBU-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Nebuvia Ltd",
+    "seller_name": "Nebuvia",
+    "use_case": "Analytics for Kouhub"
+  }
+}

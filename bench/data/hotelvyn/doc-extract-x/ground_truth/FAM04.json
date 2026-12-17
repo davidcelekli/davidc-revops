@@ -1,0 +1,318 @@
+{
+  "account": "Genkim",
+  "account_id": "A00272",
+  "arr": [
+    {
+      "arr": 68880,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 54120,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        68880
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-13",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0415",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 68880,
+          "end": "2027-02-28",
+          "fee": 206640,
+          "label": "Period 1",
+          "months": 36,
+          "price": 168,
+          "qty": 410,
+          "start": "2024-03-01"
+        }
+      ],
+      "product": "House edition",
+      "quote_total": 198374,
+      "recurring": 206640,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Liv Gothshox",
+        "Nell Lerdei"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 206640,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 54120,
+            "price": 132,
+            "qty": 410
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-02-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM04/reprice.pdf",
+      "format": "pdf",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0415-P1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Tove Droucern",
+        "Edda Quarkbaer"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        }
+      ],
+      "start": "2025-03-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2026-12-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order": [
+      {
+        "amount": 17220,
+        "date": "2024-03-01",
+        "due": "2024-04-15",
+        "end": "2024-05-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 17220,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 17220,
+        "date": "2024-09-01",
+        "due": "2024-10-16",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 17220,
+        "date": "2024-12-01",
+        "due": "2025-01-15",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2025-03-01",
+        "due": "2025-04-15",
+        "end": "2025-05-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2025-09-01",
+        "due": "2025-10-16",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2026-03-01",
+        "due": "2026-04-15",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2026-09-01",
+        "due": "2026-10-16",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 13530,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Hevpoint",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 7",
+    "Billing and Payment": "Section 16",
+    "Extent of Liability": "Section 8",
+    "Fees": "Section 14",
+    "Freedom of Information and Announcements": "Section 9",
+    "If someone sues you because of us": "Section 6",
+    "Integrity Clause": "Section 3",
+    "Passing this on to somebody else": "Section 4",
+    "Rights of the Court of Auditors": "Section 5",
+    "Safeguarding Clause": "Section 10",
+    "Special Terms": "Section 2",
+    "Term and Renewal": "Section 15",
+    "Terms Used on the Marketplace": "Section 1",
+    "What carries on afterwards": "Section 12",
+    "What you can expect from us": "Section 13",
+    "When you need help": "Section 11"
+  },
+  "segments": [
+    {
+      "annual": 68880,
+      "doc": "order",
+      "end": "2025-02-28",
+      "line": "House edition",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 54120,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "House edition",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "reprice"
+}

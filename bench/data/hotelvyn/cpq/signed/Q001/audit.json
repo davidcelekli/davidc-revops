@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HOTE-Q001",
+      "quote_sha256": "e99154b727bb0eba88834663ab68d0ed1edb9f933a8580d72dc730ce3f458bff",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vero Marshiark",
+          "email": "vero.marshiark@praemere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Droucern",
+          "email": "tove.droucern@hotelvyn.example"
+        }
+      ],
+      "document_sha256": "5f6b018e4661d51b63378b6d55154bbe4ad2767a1d83ea2aee909a059f2f3c46",
+      "manifest_sha256": "9b317f0af92d200be3e7cc0fb61fa15e298af24e3e7548a59ad9ae9f13e7b036",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "95029692934b06b9f215df847da4d5e6e8a21e1aadca70b637114a01269e8be4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vero Marshiark",
+      "email": "vero.marshiark@praemere.example",
+      "signature_text": "Vero Marshiark",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5f6b018e4661d51b63378b6d55154bbe4ad2767a1d83ea2aee909a059f2f3c46",
+      "manifest_sha256": "9b317f0af92d200be3e7cc0fb61fa15e298af24e3e7548a59ad9ae9f13e7b036",
+      "prev_hash": "95029692934b06b9f215df847da4d5e6e8a21e1aadca70b637114a01269e8be4",
+      "hash": "5a04912c5aed15869ee7f76a4bbdfff96ca17cb8e35e9a43c8d9f8384a68bc23"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Droucern",
+      "email": "tove.droucern@hotelvyn.example",
+      "signature_text": "Tove Droucern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f6b018e4661d51b63378b6d55154bbe4ad2767a1d83ea2aee909a059f2f3c46",
+      "manifest_sha256": "9b317f0af92d200be3e7cc0fb61fa15e298af24e3e7548a59ad9ae9f13e7b036",
+      "prev_hash": "5a04912c5aed15869ee7f76a4bbdfff96ca17cb8e35e9a43c8d9f8384a68bc23",
+      "hash": "0336818b91adeb809e7c209928248ec0cacb330ee9af24c77e3cc9e76ee711f7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f6b018e4661d51b63378b6d55154bbe4ad2767a1d83ea2aee909a059f2f3c46",
+      "manifest_sha256": "9b317f0af92d200be3e7cc0fb61fa15e298af24e3e7548a59ad9ae9f13e7b036",
+      "prev_hash": "0336818b91adeb809e7c209928248ec0cacb330ee9af24c77e3cc9e76ee711f7",
+      "hash": "66040b8c4a2e5c15d71cfa7f8307c2b4616505cb402bea700b253146f578ac64"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9731bea4196f3ed8b1f483bcd12002c9fc9776063a2ed72aba8d8ce6ad7d3a48",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f6b018e4661d51b63378b6d55154bbe4ad2767a1d83ea2aee909a059f2f3c46",
+      "manifest_sha256": "9b317f0af92d200be3e7cc0fb61fa15e298af24e3e7548a59ad9ae9f13e7b036",
+      "prev_hash": "66040b8c4a2e5c15d71cfa7f8307c2b4616505cb402bea700b253146f578ac64",
+      "hash": "ad9b7c44b67b53c69b80d70cf5e921554b78a18be6af9998e195d17a8c93cd29"
+    }
+  ]
+}

@@ -1,5 +1,112 @@
 # Test, eval and benchmark results
 
+## Round 3 (17 December 2026): 100 companies, all 19 skills
+
+Fifty more simulated companies joined the benchmark, and every skill is now tested on company data. The new companies cover 50 industries outside the first two rounds, from a 12-person firm to a group of 21,000, with 18 org shapes, 11 kinds of price list and 5 levels of RevOps maturity. All 100 companies together use 17 currencies.
+
+| Measure | Round 2 | Round 3 |
+|---|---|---|
+| Simulated companies | 50 | 100 |
+| Skills tested on them | 12 | 19 |
+| Gated checks | 14,228 | 199,758 |
+| Passed | 14,228 | 199,755 |
+| Checks on the original 50 companies | 14,228 / 14,228 | 14,228 / 14,228 |
+| Skill tests | 2,173 | 4,787 |
+| Wiki metric pages tested from data | not counted | 80 of 80 |
+| Wiki failure-mode pages tested from data | not counted | 61 of 66 |
+
+The run covered commit `6975d6cc` (17,304 jobs, no crashes). Gradia's comparison with the earlier frozen baseline found **0 of 14,228 paired checks worse**, and none of the 41,191 look-alikes was wrongly flagged. The gate refused that comparison as a formal pass, as it is built to, because the data and keys have changed since; a new baseline of all 100 companies is frozen from this run as `nogit-0fcf36849b05`, the hash of the skills folder the run used. Scores: [scorecard.json](results/round3/scorecard.json).
+
+### First look, blind score and final score
+
+A benchmark that is fixed until it passes proves little by itself, so three scores are kept apart:
+
+- **First look:** the skills as they were, on companies they had never seen.
+- **Blind:** after fixes made from 25 of the new companies (the development half), on the 25 kept aside. Nobody looked at the kept-aside results before this run.
+- **Final:** after fixing what the blind run found. The companies are no longer unseen, so read this as a regression score, not as proof of how the skills do on new data.
+
+| On the 25 companies kept aside | First look | Blind | Final |
+|---|---|---|---|
+| Contracts | 94.23% | 98.62% (12,549 / 12,724) | 99.99% (12,723 / 12,724) |
+| CPQ | not run | 98.27% (7,915 / 8,054) | 100% (8,054 / 8,054) |
+| The other 17 skills | 99.06% | 99.62% (71,655 / 71,930) | 100% (71,930 / 71,930) |
+
+Of the 139 CPQ misses, about 20 came from one signing bug in the skill: an agreement whose template has no price table could not be signed. The others were errors in the answer keys (see [Key changes](README.md#key-changes)).
+
+### Misses that stay
+
+| Company | Check | Why it stays |
+|---|---|---|
+| lexumbra | a special term in a statement of work (`FAM05-sow-T01`) | The order of the two payments is turned around ("60 per cent is invoiced on 1 November 2025; the preceding 40 per cent is invoiced on signature"). The skill neither reads it nor lists it for a person |
+| tavolzi | how much a drop in gift cards sold raises churn risk | The skill gives 2.36 and the key 2.57. Tied accounts sit on the edge of the lowest third; the skill counts them in part, so that the order of the rows can't change the result |
+| gridovar | a warning that a peer group is too small to compare | The group's CEO owns accounts with a blank segment. The skill counts them "to confirm", the key does not |
+
+### Hard contract wording, reported but not gated
+
+3,151 further checks use contract wording chosen to be unusual. 2,015 pass. They are reported and never gated, because the honest answer to some of them is "a person should read this".
+
+A separate test used 100 new tricky sentences, run once:
+
+| Method | Right | Wrong | Listed for a person | Silent |
+|---|---|---|---|---|
+| The skill's scripts on the original | 51 | 17 | 22 | 10 |
+| The scripts on a plain-English rewrite | 62 | 18 | 13 | 7 |
+| An AI model reading the original | 97 | 0 | 3 | 0 |
+
+Rewriting first did not make wrong answers rarer, so the skill tells the agent to read the original sentence behind every value and to show both readings where they differ. One model and one set of 100 sentences: treat 97 as encouraging, not as a rate to rely on.
+
+### LLM-as-judge review of the reports
+
+| | Pass 1 | Pass 2 | Pass 3 |
+|---|---|---|---|
+| Reports | 72 (18 skills, 4 companies) | 95 (19 skills, 5 companies) | 46 (complete audits of 10 companies, the other 18 skills at 2) |
+| Criteria passed | 328 of 400 | 405 of 525 | 268 of 298 |
+| Main figures match the data | 72 / 72 | 95 / 95 | 46 / 46 |
+
+Pass 2 ran after the fixes from pass 1, with judges told to recompute figures and read each report as its reader would. Pass 3 used fresh judges with the same brief, after the fixes from pass 2. The fair comparison is the complete audit on the same five companies: 30 of 55 criteria passed in pass 2 and 43 of 55 in pass 3. On five companies no judge had seen, 45 of 55 passed. The other 18 skills passed 180 of 188 at two unseen companies.
+
+The 30 failures of pass 3 are **open**: the skills were not changed after this run. The main ones:
+
+- **Complete audit, proof of a fix (7 of 10 reports).** Some fixes are proved by a metric that has no agreed definition yet, so the first and the last figure can't be compared.
+- **Complete audit, contradictions (6 of 10).** A maturity level sometimes clashes with a finding in the same area, and the "Levels to check" section misses it.
+- **Complete audit, fit to the business (3).** Firms selling services or physical goods still get some advice meant for data and API products.
+- **Data audit (both companies).** One fix retires the nearly empty next-step field while another tells reps to fill it in. Until this is fixed, read the field list before retiring anything.
+- **ICP scoring (1).** "Backtest: passed" is printed although one of its tests had too little data.
+- **Dashboards, quota, renewals and win-loss (5 in all).** Two sentences in one report that don't agree, or a percentage whose base isn't stated.
+
+The judges are AI agents, not practitioners. Verdicts and quotes are in [results/round3/judge](results/round3/judge).
+
+### What the round changed in the skills
+
+New abilities:
+
+- **Renewals:** a customer health matrix fitted to the user's own churn history, one per customer segment where the history is long enough; product adoption depth; accounts contacted only at renewal.
+- **CPQ:** any change to the legal wording, and any free text that promises something, waits for Legal. Approvals are tied to the exact wording. The note about example terms now goes to the seller and never to the customer.
+- **Contracts:** tells replacing, amending, part-replacing and running side by side apart, and says which sentence shows it. A whole section swapped for new wording amends the order, unless that section lists what was sold or its prices.
+- **Billing:** remaining performance obligations (RPO, cRPO) and price changes. **Marketing:** gross margin, lifetime value, LTV:CAC and the magic number. **Lead lifecycle:** conversion by stage. **Win-loss:** use of enablement content. **Dashboards:** a renewals view.
+
+Corrections that change numbers:
+
+- **Engaged contacts** means a contact who met or replied. The old count stays as `contacts_touched`.
+- **Required pipeline coverage** uses only pipeline that was open at the start of the quarter and due in it.
+- **Sales cycle** runs from the stage where sales accepted the deal, when the history shows it.
+- **Dates** such as 03/04/2026 are read by one shared rule, and the report says when the order is a guess.
+- **Fiscal quarters** carry the FY label of the year they end in.
+- **Money** shows a currency only where the data or the settings state one.
+
+Corrections to advice:
+
+- **Complete audit:** starts with sizing each finding, names one role to answer for each fix, the group its metric is measured on and a check date, and shows where a high maturity level clashes with a high finding.
+- **Territories:** a need for more than 1.5 times today's team is shown as a gap to check, not as a hiring plan.
+- **Renewals:** when the back-test says the health score does not separate churners, the score alone no longer puts an account on the action list.
+
+### Limits
+
+- Every company is simulated, and the people who wrote the skills also wrote the generator. Real exports will be messier.
+- The quota files hold next year's plan and the territory files this year's quotas, so the two skills show different targets for the same company.
+- CPQ errs towards asking Legal. On four blind sets of 40 ordinary order forms each, it held 13, 6, 3 and 5 that a person would have let through; nothing was tuned after the last set. Of the 40 smuggled terms in each set, at least 39 waited for Legal and the other was listed for the seller.
+- Gradia is used under permission as the grading harness. It did not review these results.
+
 ## 11 December 2026 regrade
 
 The 50-company candidate passed **14,228 of 14,228** checks across the twelve original skills, with no job crashes or false positives on 2,309 decoys, in 44 minutes. The recorded candidate was `1ea583fe08033c89897982a1e1c23fb211cdb033+dirty-1b7d99541657`. The subsequent billing, marketing and lead lifecycle fixes apply to skills outside this cohort.

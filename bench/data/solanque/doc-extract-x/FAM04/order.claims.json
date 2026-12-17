@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 6,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 90 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 6,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 6,
+      "quote": "Annual Subscription Fee: EUR 168,000.00",
+      "value": "168000.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Start Date: 01/02/2024",
+      "value": "2024-02-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 6,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 90 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "90 days"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 6,
+      "quote": "Invoicing: Semi-annually in advance",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 90 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 6,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer Name: Jeicraft Inc",
+      "value": "Jeicraft Inc"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 6,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 97 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    }
+  ]
+}

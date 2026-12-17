@@ -1,0 +1,48 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "segments": {
+  "Enterprise": {
+   "labels": [
+    "Key accounts"
+   ],
+   "segment": "enterprise",
+   "weights": "recommended"
+  },
+  "Mid-market": {
+   "bands": {
+    "green": 70,
+    "red": 50
+   },
+   "expansion_owner": "CSM",
+   "labels": [
+    "Growth accounts"
+   ],
+   "segment": "mid-market",
+   "signals": {
+    "empty_mile_alerts_ignored": {
+     "weight": 30
+    },
+    "nps": {
+     "weight": 5
+    }
+   }
+  },
+  "Public bodies": {
+   "labels": [
+    "Municipal"
+   ],
+   "segment": "enterprise"
+  }
+ },
+ "signals": {
+  "empty_mile_alerts_ignored": {
+   "direction": "lower",
+   "label": "empty mile alerts ignored",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

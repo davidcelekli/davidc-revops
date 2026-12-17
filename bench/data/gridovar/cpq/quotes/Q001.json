@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "15 Example Road",
+    "billing_contact": "Rook Triaxtou",
+    "billing_email": "ap@gexmere.example",
+    "company_number": "CN-98375",
+    "name": "Gexmere",
+    "phone": "555-0144",
+    "po_number": "PO-4206",
+    "registered_address": "80 Example Road",
+    "tax_id": "EX-TAX-842806"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "36",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+  ],
+  "name": "Order form: Gexmere",
+  "signatories": [
+    {
+      "email": "rook.triaxtou@gexmere.example",
+      "name": "Rook Triaxtou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.rivou@gridovar.example",
+      "name": "Juno Rivou",
+      "role": "provider",
+      "title": "Group CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Gexmere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Analytics for Gexmere"
+  }
+}

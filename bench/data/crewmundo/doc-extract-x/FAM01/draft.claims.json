@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 September 2025",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Raemark Oy",
+      "value": "Raemark Oy"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "From the date printed on an invoice the Client has 75 days in which to pay it.",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 September 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Raemark Oy",
+      "value": "Raemark Oy Holdings"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "From the date printed on an invoice the Client has 75 days in which to pay it.",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 8 September 2025",
+      "value": "2025-09-01"
+    }
+  ]
+}

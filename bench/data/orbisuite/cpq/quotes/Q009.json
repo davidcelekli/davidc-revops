@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Yara Rultthaelt",
+    "billing_email": "ap@drarnfield.example",
+    "company_number": "CN-41815",
+    "name": "Drarnfield LLC",
+    "phone": "555-0103",
+    "po_number": "PO-1261",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-692155"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "38",
+      "sku": "RBS-SUITE-USER"
+    }
+  ],
+  "name": "Order form: Drarnfield LLC",
+  "signatories": [
+    {
+      "email": "yara.rultthaelt@drarnfield.example",
+      "name": "Yara Rultthaelt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.lawei@orbisuite.example",
+      "name": "Dov Lawei",
+      "role": "provider",
+      "title": "Group CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Drarnfield LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Automation for Drarnfield LLC"
+  }
+}

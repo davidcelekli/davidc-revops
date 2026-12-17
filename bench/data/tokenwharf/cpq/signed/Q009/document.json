@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Citark GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Inès Theitix",
+      "email": "ines.theitix@citark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tove Grounass",
+      "email": "tove.grounass@tokenwharf.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0223b3d0e61f10b5c56afe98be8a339d2cfa0c2151fb051b31f12d7a67c1e6d5",
+    "document.html": "acccf42feeb774e66ebbb1516b59a893e80c81fe1623fe527a4b9edee38a01a5",
+    "document.pdf": "36d7016048cd4f08d0d4fc2a3efce68de04d3a111f3be2b93b39cf3a69cb5f2b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f1876f83c29a612290505b618a27ca4f7f9c2a88692fd2ab735d8dee529133b6",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

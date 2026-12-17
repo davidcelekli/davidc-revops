@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Thythvale Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Thythvale Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40432",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88666",
+  "phone": "555-0116",
+  "billing_contact": "Xan Firstav",
+  "billing_email": "ap@thythvale.example",
+  "po_number": "PO-7306"
+ },
+ "values": {
+  "seller_name": "Crewmundo",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-CREW-007",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thythvale Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Crewmundo",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Xan Firstav",
+   "email": "xan.firstav@thythvale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Faro Nathvo",
+   "email": "faro.nathvo@crewmundo.example",
+   "title": "Staffing Consultant"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "CRW-MANAG-CREW-AGREE"
+  },
+  {
+   "quantity": "25",
+   "sku": "CRW-PICKE-SHIFT"
+  }
+ ]
+}

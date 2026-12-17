@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Thuvbase AG",
+      "value": "Thuvbase AG"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: June 1, 2025",
+      "value": "2025-06-01"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 90 days before the current term ends.",
+      "value": "90 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-4",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Thuvbase AG",
+      "value": "Thuvbase AG Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Amendment Effective Date: June 1, 2025",
+      "value": "2025-07-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Amendment Effective Date: June 8, 2025",
+      "value": "2025-06-01"
+    }
+  ]
+}

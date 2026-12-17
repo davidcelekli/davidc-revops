@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Prouloft Inc",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 36,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Prouloft Inc",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40654",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Esme Rorgeim",
+  "billing_email": "ap@prouloft.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Prouloft Inc only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Esme Rorgeim",
+   "email": "esme.rorgeim@prouloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "package": "Starter pack",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "1",
+   "sku": "SYN-SCHEM-SUPPO"
+  },
+  {
+   "quantity": "240",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "monthly_fee",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Each month that the service is on costs you NOK 7.650,00, before tax.",
+      "value": "7650.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Start Date: 1 April 2026",
+      "value": "2026-04-01"
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "End Date: 31 March 2028",
+      "value": "2028-03-31"
+    },
+    {
+      "field": "discount",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Discount: 15%",
+      "value": 15
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": "60 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 2,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Each month that the service is on costs you NOK 7.650,00, before tax.",
+      "value": "8415.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Start Date: 1 April 2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 3,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Each month that the service is on costs you NOK 14.650,00, before tax.",
+      "value": "7650.00"
+    }
+  ]
+}

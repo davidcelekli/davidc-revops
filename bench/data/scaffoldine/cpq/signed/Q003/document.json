@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Prismere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Soren Dryskrern",
+      "email": "soren.dryskrern@prismere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cora Qüismuth",
+      "email": "cora.quismuth@scaffoldine.example",
+      "title": "Partner Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "fadf575ca0ab23357bea86c41cc23e140d993c163329b65bd69ea012b9960528",
+    "document.html": "f6ba55aa2a96b5a4745807e732a79316c22b5dafaa7e3caa73d545439bdc8293",
+    "document.pdf": "2819284259bb565555b0ef3542395166e4c3745fb384fd47a04457fb5a61e2a4"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d93696147a89c634f658f27b9c55e297686221b10296df2a68a47593ff7083e4",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

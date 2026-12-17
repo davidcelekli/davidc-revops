@@ -1,0 +1,261 @@
+{
+  "account": "Haendke",
+  "account_id": "A00028",
+  "arr": [
+    {
+      "arr": 6720,
+      "date": "2024-11-01"
+    },
+    {
+      "arr": 6000,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "SG",
+  "currency": "SGD",
+  "docs": [
+    {
+      "annuals": [
+        6720
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-10-26",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 120,
+      "number": "OF-2024-0318",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 6720,
+          "end": "2027-10-31",
+          "fee": 20160,
+          "label": "Period 1",
+          "months": 36,
+          "price": 336,
+          "qty": 20,
+          "start": "2024-11-01"
+        }
+      ],
+      "product": "Gateway platform fee",
+      "quote_total": 20160,
+      "recurring": 20160,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Orin Thoukir",
+        "Zara Geirgrerk"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 350
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 350,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 10150
+          }
+        }
+      ],
+      "start": "2024-11-01",
+      "start_event": null,
+      "tcv": 20160,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 6000,
+            "price": 300,
+            "qty": 20
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-10-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.txt",
+      "format": "txt",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0318-P1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Noor Rovtha",
+        "Perrin Tiawen"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2450
+          }
+        }
+      ],
+      "start": "2025-11-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-11-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 3360,
+        "date": "2024-11-01",
+        "due": "2025-03-01",
+        "end": "2025-04-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2025-05-01",
+        "due": "2025-08-29",
+        "end": "2025-10-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-04-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-10-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-04-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 3000,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-10-31",
+        "start": "2027-05-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Shovgraem Pty Ltd",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 3",
+    "Billing and Payment": "Section 10",
+    "Definitions": "Section 1",
+    "Fees": "Section 8",
+    "Publicity": "Section 5",
+    "Severability": "Section 6",
+    "Special Terms": "Section 2",
+    "Subcontractors": "Section 7",
+    "Term and Renewal": "Section 9",
+    "Third-Party Claims": "Section 4"
+  },
+  "segments": [
+    {
+      "annual": 6720,
+      "doc": "order",
+      "end": "2025-10-31",
+      "line": "Gateway platform fee",
+      "start": "2024-11-01"
+    },
+    {
+      "annual": 6000,
+      "doc": "order",
+      "end": "2027-10-31",
+      "line": "Gateway platform fee",
+      "start": "2025-11-01"
+    }
+  ],
+  "story": "reprice"
+}

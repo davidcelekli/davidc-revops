@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Bryn Gimnaes",
+    "billing_email": "ap@dryrkfield.example",
+    "company_number": "CN-76783",
+    "name": "Dryrkfield Inc",
+    "phone": "555-0141",
+    "po_number": "PO-8262",
+    "registered_address": "65 Example Road",
+    "tax_id": "EX-TAX-252903"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TVL-TILL-PLAN"
+    },
+    {
+      "quantity": "46",
+      "sku": "TVL-LEASE-TILL"
+    }
+  ],
+  "name": "Order form: Dryrkfield Inc",
+  "signatories": [
+    {
+      "email": "bryn.gimnaes@dryrkfield.example",
+      "name": "Bryn Gimnaes",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.deisgriv@tavolzi.example",
+      "name": "Bram Deisgriv",
+      "role": "provider",
+      "title": "Restaurant Sales Specialist"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Dryrkfield Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVO-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavolzi Inc.",
+    "seller_name": "Tavolzi",
+    "use_case": "Automation for Dryrkfield Inc"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wiasmark BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ugo Cimia",
+      "email": "ugo.cimia@wiasmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lark Stystol",
+      "email": "lark.stystol@scaffoldine.example",
+      "title": "Partner Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "a5fe087f91480510a35532cea13565474e174f782e7f23039fe8d2ba543bcba0",
+    "document.html": "c9f9732eb7e4aea40a1c3b19a35c64a8340d0efd9a15e25d64ca0e01ca4c7eb1",
+    "document.pdf": "8dfb50130c68fcdf6aae1c67ebed621fc6645c7b0e1bfd1b195b57127cf6626a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0d228ab706cf7f1c25b3dd2b8413ea169f5c1b306103dac239e5cdad94e7de06",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

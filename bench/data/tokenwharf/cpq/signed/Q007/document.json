@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Rouline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Braezy",
+      "email": "ulla.braezy@rouline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Moss Jeindpes",
+      "email": "moss.jeindpes@tokenwharf.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7d37290a8c61e24ae7840aa8f86794060f329143dee875a65ba5111af78197df",
+    "document.html": "a167319dc222613390b76529233576ba8d9dc62130275fb15a8840b0562f1601",
+    "document.pdf": "6f51310136ac865a821be38eaf7d477668d82b7dd60f55e444ea5061fbadf985"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "967e9ea4bc55d578a4fcac7ee786f7209b3dd783056bb07282c723d2bc5cbad5",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

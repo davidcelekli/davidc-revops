@@ -1,0 +1,477 @@
+{
+  "account": "Prithmere Pty Ltd",
+  "account_id": "A00149",
+  "arr": [
+    {
+      "arr": 224400,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 267120,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 374640,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 534240,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        224400
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-26",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM02/order1.docx",
+      "format": "docx",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 30,
+      "number": "OF-2024-0212",
+      "one_time": 33700,
+      "one_time_name": "Onboarding Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 224400,
+          "end": "2027-07-31",
+          "fee": 673200,
+          "label": "Period 1",
+          "months": 36,
+          "price": 4080,
+          "qty": 55,
+          "start": "2024-08-01"
+        }
+      ],
+      "product": "Pump fleet service contract",
+      "quote_total": 650800,
+      "recurring": 617100,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Wren Paegol",
+        "Perrin Huxwy"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 2250
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-04-15"
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 9050
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-04-15",
+            "feature": "the supplier portal"
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 650800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        267120,
+        374640,
+        534240
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2025-10-15",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 120,
+      "number": "OF-2025-0222",
+      "one_time": 26700,
+      "one_time_name": "Installation Fee",
+      "pages": 9,
+      "periods": [
+        {
+          "annual": 267120,
+          "end": "2026-04-30",
+          "fee": 133560,
+          "label": "Period 1",
+          "months": 6,
+          "price": 336,
+          "qty": 795,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 374640,
+          "end": "2026-10-31",
+          "fee": 187320,
+          "label": "Period 2",
+          "months": 6,
+          "price": 336,
+          "qty": 1115,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 534240,
+          "end": "2027-10-31",
+          "fee": 534240,
+          "label": "Period 3",
+          "months": 12,
+          "price": 336,
+          "qty": 1590,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Pump fleet service contract",
+      "quote_total": 784819,
+      "recurring": 855120,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Odo Thessjeirn",
+        "Wilf Vialae"
+      ],
+      "specials": [
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 1350
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 881820,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": "2025-11-01",
+      "start": "2024-08-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 18700,
+        "date": "2024-12-01",
+        "due": "2024-12-31",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 18700,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 320880,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-10-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 534240,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-10-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Brosswell Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "After-Effects of the Contract": "Section 21",
+    "Applicable Law and Place of Jurisdiction": "Section 14",
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 9",
+    "Earlier Agreements": "Section 5",
+    "Fault Clearance on Equipment": "Section 20",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 13",
+    "Form of Conclusion": "Section 11",
+    "Getting in touch": "Section 17",
+    "House rules": "Section 7",
+    "If part of this does not hold up": "Section 18",
+    "If something goes wrong": "Section 16",
+    "Keeping things private": "Section 10",
+    "No favours": "Section 8",
+    "People who help us": "Section 19",
+    "Ranking of the Tender Documents": "Section 9",
+    "Security of Supply": "Section 7",
+    "Special Terms": "Section 6",
+    "Term and Renewal": "Section 3",
+    "Training Data and Privacy": "Section 12",
+    "Transport and Liability Cover": "Section 15",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 224400,
+      "doc": "order1",
+      "end": "2025-10-31",
+      "line": "Pump fleet service contract",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 267120,
+      "doc": "order2",
+      "end": "2026-04-30",
+      "line": "Pump fleet service contract",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 374640,
+      "doc": "order2",
+      "end": "2026-10-31",
+      "line": "Pump fleet service contract",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 534240,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Pump fleet service contract",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "replace"
+}

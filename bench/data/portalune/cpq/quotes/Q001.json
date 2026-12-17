@@ -1,0 +1,59 @@
+{
+  "currency": "SGD",
+  "customer": {
+    "billing_address": "35 Example Road",
+    "billing_contact": "Ilse Waeheilt",
+    "billing_email": "ap@tegrourn.example",
+    "company_number": "CN-64406",
+    "name": "Tegrourn SA",
+    "phone": "555-0154",
+    "po_number": "PO-5221",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-506930"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PRT-GLOBA-MOVEM-LICEN"
+    },
+    {
+      "quantity": "19",
+      "sku": "PRT-NAMED-ANALY"
+    }
+  ],
+  "name": "Order form: Tegrourn SA",
+  "signatories": [
+    {
+      "email": "ilse.waeheilt@tegrourn.example",
+      "name": "Ilse Waeheilt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "alder.tyzorn@portalune.example",
+      "name": "Alder Tyzorn",
+      "role": "provider",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Tegrourn SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PORT-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, SG",
+    "seller_legal_name": "Portalune Inc.",
+    "seller_name": "Portalune",
+    "use_case": "Reporting for Tegrourn SA"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "NOK",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Keld Draeniv",
+    "billing_email": "ap@hossfa.example",
+    "company_number": "CN-36940",
+    "name": "Hossfa",
+    "phone": "555-0176",
+    "po_number": "PO-3355",
+    "registered_address": "43 Example Road",
+    "tax_id": "EX-TAX-488764"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SKL-SCHOO-EDITI"
+    },
+    {
+      "quantity": "40",
+      "sku": "SKL-PUPIL-LICEN"
+    }
+  ],
+  "name": "Order form: Hossfa",
+  "signatories": [
+    {
+      "email": "keld.draeniv@hossfa.example",
+      "name": "Keld Draeniv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.quaevgrae@skolvente.example",
+      "name": "Pia Quaevgrae",
+      "role": "provider",
+      "title": "School Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NO",
+    "entities_covered": "Hossfa only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SKOL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NO",
+    "seller_legal_name": "Skolvente Inc.",
+    "seller_name": "Skolvente",
+    "use_case": "Operations for Hossfa"
+  }
+}

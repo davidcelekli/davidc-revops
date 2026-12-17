@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fylcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Tesszu",
+      "email": "orin.tesszu@fylcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Trourkesk",
+      "email": "vero.trourkesk@semvektra.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "cb504228b8f866c23619f773ba8efc5951a08c5b278255722b34e6054fb4544f",
+    "document.html": "17c06d3a96d04592cee735f36799cb8fb5f80a067dcae47839c9e757e46cf3ac",
+    "document.pdf": "b677419e71cbd5599572f5967ba8ebaa7187452ccf8c4ae0664042b0c44036d1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9340c2ce760b15dbf2ed985a879fe157300ff19e4d5fce0e6ef1c090ee024abb",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

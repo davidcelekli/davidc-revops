@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Otto Mivky",
+    "billing_email": "ap@geivale.example",
+    "company_number": "CN-45952",
+    "name": "Geivale",
+    "phone": "555-0190",
+    "po_number": "PO-9010",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-812243"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "STL-STATI-OPERA-AGREE"
+    },
+    {
+      "quantity": "14",
+      "sku": "STL-ANTEN-SERVI"
+    }
+  ],
+  "name": "Order form: Geivale",
+  "signatories": [
+    {
+      "email": "otto.mivky@geivale.example",
+      "name": "Otto Mivky",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.hygraes@satellune.example",
+      "name": "Ivo Hygraes",
+      "role": "provider",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Geivale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SATE-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Satellune Ltd",
+    "seller_name": "Satellune",
+    "use_case": "Compliance for Geivale"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bruvale plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hale Zultvux",
+      "email": "hale.zultvux@bruvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vero Cyltnurn",
+      "email": "vero.cyltnurn@trialvane.example",
+      "title": "Account Director"
+    }
+  ],
+  "files": {
+    "document.md": "907023d5fe7e0dae2f1b5d58376c269eefc4960bd3b9e2d9654dbba10840c8dc",
+    "document.html": "e0461e3c18070c1c0f1de36b5d055e170d810c3ad160f225105477cac44130e1",
+    "document.pdf": "da358eee7fa87673a715fa3fd07f8f2aada825825e455f0afcd92e1f98360b32"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "dd8fb40f25ad67b22f3ecead7ec330a7b76cd4a0b4c5b885c80c8c3a12c6bca9",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

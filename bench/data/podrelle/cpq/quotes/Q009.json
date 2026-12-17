@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Ivo Ceme",
+    "billing_email": "ap@fiastoul.example",
+    "company_number": "CN-18007",
+    "name": "Fiastoul plc",
+    "phone": "555-0130",
+    "po_number": "PO-6360",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-197700"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PDR-PLANN-SUBSC"
+    },
+    {
+      "quantity": "60",
+      "sku": "PDR-MANAG-SHOW"
+    }
+  ],
+  "name": "Order form: Fiastoul plc",
+  "signatories": [
+    {
+      "email": "ivo.ceme@fiastoul.example",
+      "name": "Ivo Ceme",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sable.niavjuss@podrelle.example",
+      "name": "Sable Niavjuss",
+      "role": "provider",
+      "title": "Studio Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Fiastoul plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PODR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Podrelle Inc.",
+    "seller_name": "Podrelle",
+    "use_case": "Compliance for Fiastoul plc"
+  }
+}

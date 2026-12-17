@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tegrourn SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ilse Waeheilt",
+      "email": "ilse.waeheilt@tegrourn.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Alder Tyzorn",
+      "email": "alder.tyzorn@portalune.example",
+      "title": "Data Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "930fccde33cb4173b5cbd5cd40d27337c5e2ad73cd405e16735a190a9d2b6c1a",
+    "document.html": "a630ecf83bc02cbd1e2107e03652e0ca9cfde6d8b7ca658db4d02faa8f9f5755",
+    "document.pdf": "7c1b24f3536b1a95809456ca6e81f8fd352e4c5c734212105020895e0ce906d7"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1807a11b18406431b83c9430b5a0f44bade6eac5cfc09d5836f52f72cb173f77",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

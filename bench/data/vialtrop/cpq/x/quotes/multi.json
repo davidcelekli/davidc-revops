@@ -1,0 +1,130 @@
+{
+ "name": "Order form: Vianstack AG",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 48,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Vianstack AG",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40210",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Vero Rivras",
+  "billing_email": "ap@vianstack.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Vialtrop",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-VIAL-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Vianstack AG only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Vialtrop",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vero Rivras",
+   "email": "vero.rivras@vianstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hana Niajeiss",
+   "email": "hana.niajeiss@vialtrop.example",
+   "title": "Cold-chain Account Manager"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "97",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ROUTE-EMERG-LINE"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ROUTE-VALID"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "97",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ROUTE-EMERG-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "97",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ROUTE-EMERG-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+     "quantity": "97",
+     "sku": "VLT-INSUL-BOX-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "VLT-ROUTE-EMERG-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

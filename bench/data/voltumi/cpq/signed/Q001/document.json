@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zonmorn",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Golpraess",
+      "email": "liv.golpraess@zonmorn.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Druquiass",
+      "email": "lene.druquiass@voltumi.example",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ec9b8299b6732f324890903261a956aa7cbfec487260a9c16a75ce82cdfb7b02",
+    "document.html": "bee773436dcc3fc78a7560166984c700cb0effb51619121f3522375fdfb64dce",
+    "document.pdf": "d15b136a54fae338b5e6983d9e0a14f9c787d0b8a2cabc6e861b576f3150ea15"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9614861a9da986ce049404815df4af3d52780b5eafa543230da0f38f69062515",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

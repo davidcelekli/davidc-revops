@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "data",
+ "signals": {
+  "stale_feed_share": {
+   "direction": "lower",
+   "label": "stale feed share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

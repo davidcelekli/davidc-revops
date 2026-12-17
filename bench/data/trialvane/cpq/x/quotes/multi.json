@@ -1,0 +1,130 @@
+{
+ "name": "Order form: Zuskgeisk Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 48,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Zuskgeisk Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Yves Treiwix",
+  "billing_email": "ap@zuskgeisk.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Trialvane",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TRIA-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zuskgeisk Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Trialvane",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yves Treiwix",
+   "email": "yves.treiwix@zuskgeisk.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Pell Drianstyss",
+   "email": "pell.drianstyss@trialvane.example",
+   "title": "Account Director"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+     "quantity": "50",
+     "sku": "TRL-NURSE-VISIT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRL-WEEKE-VISIT-COVER"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRL-STUDY-START-UP"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+     "quantity": "50",
+     "sku": "TRL-NURSE-VISIT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRL-WEEKE-VISIT-COVER"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+     "quantity": "50",
+     "sku": "TRL-NURSE-VISIT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRL-WEEKE-VISIT-COVER"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TRL-STUDY-MANAG-RETAI"
+    },
+    {
+     "quantity": "50",
+     "sku": "TRL-NURSE-VISIT"
+    },
+    {
+     "quantity": "1",
+     "sku": "TRL-WEEKE-VISIT-COVER"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

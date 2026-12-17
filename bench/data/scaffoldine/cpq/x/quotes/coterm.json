@@ -1,0 +1,93 @@
+{
+ "name": "Order form: Gurnford Pty Ltd",
+ "template": "order_form",
+ "currency": "AUD",
+ "term_months": 18,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Gurnford Pty Ltd",
+  "billing_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "company_number": "REG-40247",
+  "registered_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "tax_id": "EX-TAX-88211",
+  "phone": "555-0111",
+  "billing_contact": "Una Keivnia",
+  "billing_email": "ap@gurnford.example",
+  "po_number": "PO-7301"
+ },
+ "values": {
+  "seller_name": "Scaffoldine",
+  "seller_address": "Level 6, 88 Example St, Brisbane QLD 4000",
+  "order_number": "X-SCAF-002",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Gurnford Pty Ltd only",
+  "data_region": "AU",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Scaffoldine",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Una Keivnia",
+   "email": "una.keivnia@gurnford.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cora Qüismuth",
+   "email": "cora.quismuth@scaffoldine.example",
+   "title": "Partner Account Manager"
+  }
+ ],
+ "proration": "monthly",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "arrears",
+  "net_days": 45
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "SCF-PROJE-PLAN"
+    },
+    {
+     "quantity": "41",
+     "sku": "SCF-SITE-USER"
+    },
+    {
+     "quantity": "21",
+     "starts_on": "2028-02-29",
+     "sku": "SCF-SITE-USER"
+    },
+    {
+     "quantity": "2",
+     "sku": "SCF-FOREM-TRAIN"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "discount_percent": "20",
+     "sku": "SCF-PROJE-PLAN"
+    },
+    {
+     "quantity": "62",
+     "sku": "SCF-SITE-USER"
+    }
+   ]
+  }
+ ]
+}

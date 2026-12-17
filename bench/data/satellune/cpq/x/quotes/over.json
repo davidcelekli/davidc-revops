@@ -1,0 +1,80 @@
+{
+ "name": "Order form: Leincraft GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Leincraft GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40321",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88393",
+  "phone": "555-0113",
+  "billing_contact": "Soren Pryssdren",
+  "billing_email": "ap@leincraft.example",
+  "po_number": "PO-7303"
+ },
+ "values": {
+  "seller_name": "Satellune",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-SATE-004",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Leincraft GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Satellune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Soren Pryssdren",
+   "email": "soren.pryssdren@leincraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Esme Loskdrov",
+   "email": "esme.loskdrov@satellune.example",
+   "title": "Programme Sales Director"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "25",
+   "sku": "STL-STATI-OPERA-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "25.01",
+   "sku": "STL-PASS-CRITI-SUPPO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.01",
+   "sku": "SSO-AUDIT"
+  },
+  {
+   "quantity": "40",
+   "unit_price": "60770",
+   "sku": "STL-ANTEN-SERVI"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "STL-SITE-LICEN-STUDY"
+  },
+  {
+   "quantity": "2",
+   "discount_percent": "20.5",
+   "sku": "STL-OPERA-CERTI"
+  }
+ ]
+}

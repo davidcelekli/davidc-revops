@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HELP-Q003",
+      "quote_sha256": "2cbd000ab27dbf0bff83971ecd71294d7b6b69cf11c005c7da11b34db9dc2a7b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Moss Peirkrusk",
+          "email": "moss.peirkrusk@zeimere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Jypia",
+          "email": "keld.jypia@helpdrona.example"
+        }
+      ],
+      "document_sha256": "7c3e2970a3cd3af58c10ae8801e6563c51cbfaf335f4d25e03a980affa5bc2e8",
+      "manifest_sha256": "90537146a286202f9524542096556c37e95a763ccacedb13aa5c1d42d9d9d3f7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "720ae94184cd3cf1015e41a292b3e31a6bdece4b4ddc343606b386669c453593"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Moss Peirkrusk",
+      "email": "moss.peirkrusk@zeimere.example",
+      "signature_text": "Moss Peirkrusk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7c3e2970a3cd3af58c10ae8801e6563c51cbfaf335f4d25e03a980affa5bc2e8",
+      "manifest_sha256": "90537146a286202f9524542096556c37e95a763ccacedb13aa5c1d42d9d9d3f7",
+      "prev_hash": "720ae94184cd3cf1015e41a292b3e31a6bdece4b4ddc343606b386669c453593",
+      "hash": "2c99f8c95d3ff3422d08022f276135d47deb390ff55d8abc8abc9707d162c0f3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Jypia",
+      "email": "keld.jypia@helpdrona.example",
+      "signature_text": "Keld Jypia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c3e2970a3cd3af58c10ae8801e6563c51cbfaf335f4d25e03a980affa5bc2e8",
+      "manifest_sha256": "90537146a286202f9524542096556c37e95a763ccacedb13aa5c1d42d9d9d3f7",
+      "prev_hash": "2c99f8c95d3ff3422d08022f276135d47deb390ff55d8abc8abc9707d162c0f3",
+      "hash": "3bc7dc37966b495a7c8eebe7e90996246d94b8dfc1376da58163e79ad4975597"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c3e2970a3cd3af58c10ae8801e6563c51cbfaf335f4d25e03a980affa5bc2e8",
+      "manifest_sha256": "90537146a286202f9524542096556c37e95a763ccacedb13aa5c1d42d9d9d3f7",
+      "prev_hash": "3bc7dc37966b495a7c8eebe7e90996246d94b8dfc1376da58163e79ad4975597",
+      "hash": "3d085edb7bc98cdae181c1700ccd212c2014e7492859a7011e1bb813d352c4b2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8802a1f0c3582d7666ad3b314b439f6d88928f97b981843aa18c7c3af36fec59",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7c3e2970a3cd3af58c10ae8801e6563c51cbfaf335f4d25e03a980affa5bc2e8",
+      "manifest_sha256": "90537146a286202f9524542096556c37e95a763ccacedb13aa5c1d42d9d9d3f7",
+      "prev_hash": "3d085edb7bc98cdae181c1700ccd212c2014e7492859a7011e1bb813d352c4b2",
+      "hash": "1c0488ec7101087f355092d5811d631816a73e6b3f3a98b8c0a8453eb9050f15"
+    }
+  ]
+}

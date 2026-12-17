@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PODR-Q004",
+      "quote_sha256": "fa25c4619e5d87b9173ea19330bb1e17be61806884baf0f2a14acd83f94c4bac",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Prenkol",
+          "email": "mael.prenkol@foupoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Quoskdaern",
+          "email": "faro.quoskdaern@podrelle.example"
+        }
+      ],
+      "document_sha256": "ee551d60d3ff403ab758e69b09e0f8ce58404d384c7459c9627cb9f644eb44ba",
+      "manifest_sha256": "742f596ece2e36e0aa6f0704c2562a3344ecf74c7c8e80af1ce6bef3664898fb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4e27ac407da1a8ad4c76d18ffc369db55b423fe7405e0cf912bc1ba7c6a2b851"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Prenkol",
+      "email": "mael.prenkol@foupoint.example",
+      "signature_text": "Mael Prenkol",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ee551d60d3ff403ab758e69b09e0f8ce58404d384c7459c9627cb9f644eb44ba",
+      "manifest_sha256": "742f596ece2e36e0aa6f0704c2562a3344ecf74c7c8e80af1ce6bef3664898fb",
+      "prev_hash": "4e27ac407da1a8ad4c76d18ffc369db55b423fe7405e0cf912bc1ba7c6a2b851",
+      "hash": "14c56fdbc89b92131cc48bf75d077b10bce0b9ded2293618fc2ffa03f16f5e62"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Quoskdaern",
+      "email": "faro.quoskdaern@podrelle.example",
+      "signature_text": "Faro Quoskdaern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ee551d60d3ff403ab758e69b09e0f8ce58404d384c7459c9627cb9f644eb44ba",
+      "manifest_sha256": "742f596ece2e36e0aa6f0704c2562a3344ecf74c7c8e80af1ce6bef3664898fb",
+      "prev_hash": "14c56fdbc89b92131cc48bf75d077b10bce0b9ded2293618fc2ffa03f16f5e62",
+      "hash": "c8f565a9a8d34743ee337ab4aca686301a02c339eec59e0b2d597203ed4c7e66"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ee551d60d3ff403ab758e69b09e0f8ce58404d384c7459c9627cb9f644eb44ba",
+      "manifest_sha256": "742f596ece2e36e0aa6f0704c2562a3344ecf74c7c8e80af1ce6bef3664898fb",
+      "prev_hash": "c8f565a9a8d34743ee337ab4aca686301a02c339eec59e0b2d597203ed4c7e66",
+      "hash": "3cbf0e2649df85b0f68323065794af953332ac43b51c4550371f538117d5da2b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "77b6c0256b260ebdcd8e2faf425f6a4e6469beedac454cbaf5f3c6daffe101e5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ee551d60d3ff403ab758e69b09e0f8ce58404d384c7459c9627cb9f644eb44ba",
+      "manifest_sha256": "742f596ece2e36e0aa6f0704c2562a3344ecf74c7c8e80af1ce6bef3664898fb",
+      "prev_hash": "3cbf0e2649df85b0f68323065794af953332ac43b51c4550371f538117d5da2b",
+      "hash": "9d056d61c53a175f9414c33448059186adf25b282d4464c4e9c7a73b2cb794bf"
+    }
+  ]
+}

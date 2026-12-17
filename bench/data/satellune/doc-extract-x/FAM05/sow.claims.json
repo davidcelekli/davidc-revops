@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Fees: JPY 300,000,000",
+      "value": "300000000"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Peloft BV",
+      "value": "Peloft BV"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "The period of credit ordinarily allowed by Vendor is, for the purposes of this Agreement only, extended so that payment of each invoice shall fall due 90 days from the date thereof.",
+      "value": "Net 90"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "End Date: 28/02/2026",
+      "value": "2026-02-28"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Order Date: 22/05/2025",
+      "value": "2025-05-22"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Total Fees: JPY 300,000,000",
+      "value": "330000000"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Client: Peloft BV",
+      "value": "Peloft BV Holdings"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "Order Date: 22/05/2025",
+      "value": "2025-05-22"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Fees: JPY 307,000,000",
+      "value": "300000000"
+    }
+  ]
+}

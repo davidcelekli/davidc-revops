@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Troufield",
+      "value": "Troufield"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 September 2025",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Due date: invoice date plus 75 days.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer Name: Troufield",
+      "value": "Troufield Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Amendment Effective Date: 1 September 2025",
+      "value": "2025-10-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Due date: invoice date plus 75 days.",
+      "value": "Net 75"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Amendment Effective Date: 8 September 2025",
+      "value": "2025-09-01"
+    }
+  ]
+}

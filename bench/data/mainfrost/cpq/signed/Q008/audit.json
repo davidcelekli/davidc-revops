@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MAIN-Q008",
+      "quote_sha256": "0945316566ec5e234f99e9a0611384847e93f9d57683f086df42606907f99229",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Amos Burquia",
+          "email": "amos.burquia@cuwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Valtru",
+          "email": "vale.valtru@mainfrost.example"
+        }
+      ],
+      "document_sha256": "3885349185de05eef0109b9c4aa27646d863fd6ce4717951c0487ee8c6d8c03d",
+      "manifest_sha256": "f694e9d6d4c7e51cf1787cdf847b7c53b9aa41ec6caa6c419501618033e6be97",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a8a998a8cdc39ebcd8c1936345da7da65cb44e2cffdbed9ae083f11e88bab10d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Amos Burquia",
+      "email": "amos.burquia@cuwell.example",
+      "signature_text": "Amos Burquia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3885349185de05eef0109b9c4aa27646d863fd6ce4717951c0487ee8c6d8c03d",
+      "manifest_sha256": "f694e9d6d4c7e51cf1787cdf847b7c53b9aa41ec6caa6c419501618033e6be97",
+      "prev_hash": "a8a998a8cdc39ebcd8c1936345da7da65cb44e2cffdbed9ae083f11e88bab10d",
+      "hash": "6f20351af29d38f15361eb8af5a4154fa152bd794b7094c69ec05d125a0cad30"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Valtru",
+      "email": "vale.valtru@mainfrost.example",
+      "signature_text": "Vale Valtru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3885349185de05eef0109b9c4aa27646d863fd6ce4717951c0487ee8c6d8c03d",
+      "manifest_sha256": "f694e9d6d4c7e51cf1787cdf847b7c53b9aa41ec6caa6c419501618033e6be97",
+      "prev_hash": "6f20351af29d38f15361eb8af5a4154fa152bd794b7094c69ec05d125a0cad30",
+      "hash": "3d335cf2d458b590dd6f87aa47c99949c38087ec41a483965a7c4cf0bfaf6c1c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3885349185de05eef0109b9c4aa27646d863fd6ce4717951c0487ee8c6d8c03d",
+      "manifest_sha256": "f694e9d6d4c7e51cf1787cdf847b7c53b9aa41ec6caa6c419501618033e6be97",
+      "prev_hash": "3d335cf2d458b590dd6f87aa47c99949c38087ec41a483965a7c4cf0bfaf6c1c",
+      "hash": "0453003d33d48cfd8ec4644cf6ddfc4cbe69c5a695e8088b0902f874dc8491e2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "970a802247ad6def9fba9b774735f21817797067cf750e525239f35205fb0b09",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3885349185de05eef0109b9c4aa27646d863fd6ce4717951c0487ee8c6d8c03d",
+      "manifest_sha256": "f694e9d6d4c7e51cf1787cdf847b7c53b9aa41ec6caa6c419501618033e6be97",
+      "prev_hash": "0453003d33d48cfd8ec4644cf6ddfc4cbe69c5a695e8088b0902f874dc8491e2",
+      "hash": "1bd3d6f7a4fe7b11d652bdf158d6180025ef65e0454b8e30f8176cdb0b2f5799"
+    }
+  ]
+}

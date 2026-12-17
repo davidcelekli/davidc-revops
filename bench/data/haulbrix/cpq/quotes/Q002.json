@@ -1,0 +1,59 @@
+{
+  "currency": "MXN",
+  "customer": {
+    "billing_address": "73 Example Road",
+    "billing_contact": "Calla Tevshoum",
+    "billing_email": "ap@zestack.example",
+    "company_number": "CN-27449",
+    "name": "Zestack plc",
+    "phone": "555-0103",
+    "po_number": "PO-4115",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-137942"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+      "quantity": "30",
+      "sku": "HLB-PALLE-SLOT"
+    }
+  ],
+  "name": "Order form: Zestack plc",
+  "signatories": [
+    {
+      "email": "calla.tevshoum@zestack.example",
+      "name": "Calla Tevshoum",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zev.wuvra@haulbrix.example",
+      "name": "Zev Wuvra",
+      "role": "provider",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "MX",
+    "entities_covered": "Zestack plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HAUL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, MX",
+    "seller_legal_name": "Haulbrix Inc.",
+    "seller_name": "Haulbrix",
+    "use_case": "Automation for Zestack plc"
+  }
+}

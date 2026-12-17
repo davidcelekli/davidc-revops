@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vucraft Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Kouthma",
+      "email": "noor.kouthma@vucraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Peiheirk",
+      "email": "juno.peiheirk@nebuvia.example",
+      "title": "Data Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "020cd89439186dbb984a21abc6802c3149c3255bf9e69467d749ca24cd22f311",
+    "document.html": "edc77e72c610f3b189552f43f1bc9d367a21eb3887fb3d4d11e9d447137b0dcb",
+    "document.pdf": "97b5b951c743197eb8fd6d515d25f58f6fb0e50eca852c287deca1d5346404e9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3b896f95ec86c6791a911a22fbd02a7bb84bc95dcf3fbe3beb17cc5a80054888",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

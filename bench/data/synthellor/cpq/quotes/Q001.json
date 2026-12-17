@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Odo Goussmyv",
+    "billing_email": "ap@tryrworks.example",
+    "company_number": "CN-46786",
+    "name": "Tryrworks plc",
+    "phone": "555-0114",
+    "po_number": "PO-7336",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-274866"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "SYN-STAND-DATAS-LICEN"
+    },
+    {
+      "quantity": "56",
+      "sku": "SYN-NAMED-DATA-SCIEN"
+    }
+  ],
+  "name": "Order form: Tryrworks plc",
+  "signatories": [
+    {
+      "email": "odo.goussmyv@tryrworks.example",
+      "name": "Odo Goussmyv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.drezal@synthellor.example",
+      "name": "Xan Drezal",
+      "role": "provider",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Tryrworks plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SYNT-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Synthellor Ltd",
+    "seller_name": "Synthellor",
+    "use_case": "Reporting for Tryrworks plc"
+  }
+}

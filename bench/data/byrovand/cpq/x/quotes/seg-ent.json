@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Gouridge Inc",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Gouridge Inc",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40543",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Orin Sybrult",
+  "billing_email": "ap@gouridge.example",
+  "po_number": "PO-7309",
+  "segment": "Enterprise"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Gouridge Inc only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Orin Sybrult",
+   "email": "orin.sybrult@gouridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "12",
+   "sku": "BYR-FRAME-RETAI"
+  },
+  {
+   "quantity": "25",
+   "sku": "BYR-ARCHI-DAY"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

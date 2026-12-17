@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRAD-Q007",
+      "quote_sha256": "787abf010e8f2aa784148ee9952b991aacf27a1f3dcfa8ffee3427ca2006ed16",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Quahux",
+          "email": "fenn.quahux@boxfe.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Moss Zovshae",
+          "email": "moss.zovshae@tradozzle.example"
+        }
+      ],
+      "document_sha256": "c65f3e75cce1d258d0c23c5131e6780583b36472b80d28d7f2b4acdf86c8fb05",
+      "manifest_sha256": "a96a30df1103c12e5ac7d7a3b9b1dc3e32f20739b057f85cb7f0f14609a3f4de",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "55e0cbe7103726e95f75ce53c96147bfaad36690a0e507e7e746801ec24330b3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Quahux",
+      "email": "fenn.quahux@boxfe.example",
+      "signature_text": "Fenn Quahux",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c65f3e75cce1d258d0c23c5131e6780583b36472b80d28d7f2b4acdf86c8fb05",
+      "manifest_sha256": "a96a30df1103c12e5ac7d7a3b9b1dc3e32f20739b057f85cb7f0f14609a3f4de",
+      "prev_hash": "55e0cbe7103726e95f75ce53c96147bfaad36690a0e507e7e746801ec24330b3",
+      "hash": "e0fd0d00944aecfd45bbde3eab290e9c64b04753ffcbe4d57e92b24c22868642"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Moss Zovshae",
+      "email": "moss.zovshae@tradozzle.example",
+      "signature_text": "Moss Zovshae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c65f3e75cce1d258d0c23c5131e6780583b36472b80d28d7f2b4acdf86c8fb05",
+      "manifest_sha256": "a96a30df1103c12e5ac7d7a3b9b1dc3e32f20739b057f85cb7f0f14609a3f4de",
+      "prev_hash": "e0fd0d00944aecfd45bbde3eab290e9c64b04753ffcbe4d57e92b24c22868642",
+      "hash": "ab9fde1c0716a0153a42e16a9bbd0d85c511e6b4a0eff2d12ab008a5f5a904e4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c65f3e75cce1d258d0c23c5131e6780583b36472b80d28d7f2b4acdf86c8fb05",
+      "manifest_sha256": "a96a30df1103c12e5ac7d7a3b9b1dc3e32f20739b057f85cb7f0f14609a3f4de",
+      "prev_hash": "ab9fde1c0716a0153a42e16a9bbd0d85c511e6b4a0eff2d12ab008a5f5a904e4",
+      "hash": "cba14b91280fc4dc56137625df49b74808f5a94648b8bf995601bc592d0cd4a0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0f35ae071c58286485b3e5bb0d3f5d02dac7efd2b89527bf1c196eb942f20999",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c65f3e75cce1d258d0c23c5131e6780583b36472b80d28d7f2b4acdf86c8fb05",
+      "manifest_sha256": "a96a30df1103c12e5ac7d7a3b9b1dc3e32f20739b057f85cb7f0f14609a3f4de",
+      "prev_hash": "cba14b91280fc4dc56137625df49b74808f5a94648b8bf995601bc592d0cd4a0",
+      "hash": "774d0c80a81a7bb13119d9d73021ea730a173f87824047f64c7f82eacdc9ceb5"
+    }
+  ]
+}

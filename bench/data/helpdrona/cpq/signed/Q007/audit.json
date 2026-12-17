@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HELP-Q007",
+      "quote_sha256": "2c326ea38022a2e8a973357bb384f44f7537c4ace4c3b25dcf98cdb867638e2a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Geththou",
+          "email": "yara.geththou@fuxstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Stiashi",
+          "email": "amos.stiashi@helpdrona.example"
+        }
+      ],
+      "document_sha256": "f5290972c5cc2499446d1d4ab5c2e9dddf888324a714eb4943f74e86a78e4f17",
+      "manifest_sha256": "80cd4cbd042bb64aae63db1500daa9f5c0ffe3289b24692e086aa90cd5523353",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "553b59519fea32c5e6f1fa0d68cdb8a03085bffc9f1bfbdd40b94868140113b5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Geththou",
+      "email": "yara.geththou@fuxstack.example",
+      "signature_text": "Yara Geththou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f5290972c5cc2499446d1d4ab5c2e9dddf888324a714eb4943f74e86a78e4f17",
+      "manifest_sha256": "80cd4cbd042bb64aae63db1500daa9f5c0ffe3289b24692e086aa90cd5523353",
+      "prev_hash": "553b59519fea32c5e6f1fa0d68cdb8a03085bffc9f1bfbdd40b94868140113b5",
+      "hash": "0a3a3905b34e12e602967450d757f8853eeef4e33ebe1e3133ede906ecef57ed"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Stiashi",
+      "email": "amos.stiashi@helpdrona.example",
+      "signature_text": "Amos Stiashi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f5290972c5cc2499446d1d4ab5c2e9dddf888324a714eb4943f74e86a78e4f17",
+      "manifest_sha256": "80cd4cbd042bb64aae63db1500daa9f5c0ffe3289b24692e086aa90cd5523353",
+      "prev_hash": "0a3a3905b34e12e602967450d757f8853eeef4e33ebe1e3133ede906ecef57ed",
+      "hash": "69edcc6d0aaedaa456531c52dc95355b1a17f43d8a47e4b35bc3cf6d1a987988"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f5290972c5cc2499446d1d4ab5c2e9dddf888324a714eb4943f74e86a78e4f17",
+      "manifest_sha256": "80cd4cbd042bb64aae63db1500daa9f5c0ffe3289b24692e086aa90cd5523353",
+      "prev_hash": "69edcc6d0aaedaa456531c52dc95355b1a17f43d8a47e4b35bc3cf6d1a987988",
+      "hash": "f008f5d4efb9e3258db636e9a54119e50dc7b4922b2e4ee52110ad480cbab285"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "16618c28c78697e3241c37bf195b18b5e7cc04c8c8aa715d02f35bedbfdc2c36",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f5290972c5cc2499446d1d4ab5c2e9dddf888324a714eb4943f74e86a78e4f17",
+      "manifest_sha256": "80cd4cbd042bb64aae63db1500daa9f5c0ffe3289b24692e086aa90cd5523353",
+      "prev_hash": "f008f5d4efb9e3258db636e9a54119e50dc7b4922b2e4ee52110ad480cbab285",
+      "hash": "af6f0a7e4f82731c9595ec22203543daa10caac32345a4ca5794f90a071124f1"
+    }
+  ]
+}

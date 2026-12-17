@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Billing Frequency: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Total Contract Value: GBP 60,100.00",
+      "value": "60100.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Renewal uplift not to exceed 5%.",
+      "value": 5
+    },
+    {
+      "field": "start_date",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": "2024-01-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Please make sure that we have your money within 30 days of that date.",
+      "value": "Net 30"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Billing Frequency: Annually in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Service period 1 January 2024 through 31 December 2026 (36 months).",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Service period 8 January 2024 through 31 December 2026 (36 months).",
+      "value": "2026-12-31"
+    }
+  ]
+}

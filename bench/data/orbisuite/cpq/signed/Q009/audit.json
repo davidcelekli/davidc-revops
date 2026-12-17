@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORBI-Q009",
+      "quote_sha256": "e6eeb617859c48a85cb784b96143ec690e1fb94db12496ad662b8f7b8ec119fd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Rultthaelt",
+          "email": "yara.rultthaelt@drarnfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Lawei",
+          "email": "dov.lawei@orbisuite.example"
+        }
+      ],
+      "document_sha256": "db24a08bf41bf68ebeb85017edb1a6d135dd4bda2d5df7ed508bfe2fbb831c57",
+      "manifest_sha256": "5360751f150d66e2809436865394941ebfbad58b13b3661d2c15f88f9a2628b5",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7a945103adf8ca4de234778f875f204420ce62855ee164149ce7ffd62664abfa"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Rultthaelt",
+      "email": "yara.rultthaelt@drarnfield.example",
+      "signature_text": "Yara Rultthaelt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "db24a08bf41bf68ebeb85017edb1a6d135dd4bda2d5df7ed508bfe2fbb831c57",
+      "manifest_sha256": "5360751f150d66e2809436865394941ebfbad58b13b3661d2c15f88f9a2628b5",
+      "prev_hash": "7a945103adf8ca4de234778f875f204420ce62855ee164149ce7ffd62664abfa",
+      "hash": "516668dc7a6bde8b708ade185ba8d41c6f6d3a00ab1c0f7767f6cb747aaafd14"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Lawei",
+      "email": "dov.lawei@orbisuite.example",
+      "signature_text": "Dov Lawei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "db24a08bf41bf68ebeb85017edb1a6d135dd4bda2d5df7ed508bfe2fbb831c57",
+      "manifest_sha256": "5360751f150d66e2809436865394941ebfbad58b13b3661d2c15f88f9a2628b5",
+      "prev_hash": "516668dc7a6bde8b708ade185ba8d41c6f6d3a00ab1c0f7767f6cb747aaafd14",
+      "hash": "1a5c01ec8feda14b6e905b8f55f6e4041fefbe85b59cfe2f10d82e33e75c2bde"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "db24a08bf41bf68ebeb85017edb1a6d135dd4bda2d5df7ed508bfe2fbb831c57",
+      "manifest_sha256": "5360751f150d66e2809436865394941ebfbad58b13b3661d2c15f88f9a2628b5",
+      "prev_hash": "1a5c01ec8feda14b6e905b8f55f6e4041fefbe85b59cfe2f10d82e33e75c2bde",
+      "hash": "f12648dda6e5db49e2277833d8e6b87ea6a0ccdc2898ba7ea1e4d04234ed9e0e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "eb843ab9edb9290ef381b07656e155c8b887cf173a3c621cb27c9bc8a6b23d2c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "db24a08bf41bf68ebeb85017edb1a6d135dd4bda2d5df7ed508bfe2fbb831c57",
+      "manifest_sha256": "5360751f150d66e2809436865394941ebfbad58b13b3661d2c15f88f9a2628b5",
+      "prev_hash": "f12648dda6e5db49e2277833d8e6b87ea6a0ccdc2898ba7ea1e4d04234ed9e0e",
+      "hash": "968dcbba857fb853185e835d78c1ef70077e9f1162bd13981e3983cdf6acdb49"
+    }
+  ]
+}

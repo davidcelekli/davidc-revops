@@ -1,0 +1,71 @@
+{
+  "account_id": "A00201",
+  "contract_id": "K000167",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 227571.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Teirnmere SA"
+    },
+    "discount": {
+      "page": 1,
+      "value": 7.0
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 244700.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 227571.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-07-19"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 227571.0
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Teirnmere SA"
+}

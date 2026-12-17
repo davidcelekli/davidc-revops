@@ -1,0 +1,59 @@
+{
+ "name": "Order form: Pomline Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Pomline Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40580",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Vale Dirshourk",
+  "billing_email": "ap@pomline.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Amalgora",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-AMAL-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pomline Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Amalgora",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vale Dirshourk",
+   "email": "vale.dirshourk@pomline.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Cass Grasspiarn",
+   "email": "cass.grasspiarn@amalgora.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "MLG-LEDGE-SUITE-PLAN"
+  },
+  {
+   "quantity": "105",
+   "sku": "MLG-OFFIC-USER"
+  }
+ ]
+}

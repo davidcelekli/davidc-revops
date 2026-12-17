@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "69 Example Road",
+    "billing_contact": "Ada Bryltmou",
+    "billing_email": "ap@diamza.example",
+    "company_number": "CN-82330",
+    "name": "Diamza AG",
+    "phone": "555-0109",
+    "po_number": "PO-6682",
+    "registered_address": "80 Example Road",
+    "tax_id": "EX-TAX-810678"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "51",
+      "sku": "TKN-DEVEL-SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Diamza AG",
+  "signatories": [
+    {
+      "email": "ada.bryltmou@diamza.example",
+      "name": "Ada Bryltmou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hale.doulttria@tokenwharf.example",
+      "name": "Hale Doulttria",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Diamza AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Operations for Diamza AG"
+  }
+}

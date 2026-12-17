@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service period 1 March 2024 through 29 February 2028 (48 months).",
+      "value": "2028-02-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Jythport LLC",
+      "value": "Jythport LLC"
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service period 1 March 2024 through 29 February 2028 (48 months).",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Service period 1 March 2024 through 29 February 2028 (48 months).",
+      "value": "2028-03-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer: Jythport LLC",
+      "value": "Jythport LLC Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Service period 1 March 2024 through 29 February 2028 (48 months).",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Service period 8 March 2024 through 29 February 2028 (48 months).",
+      "value": "2028-02-29"
+    }
+  ]
+}

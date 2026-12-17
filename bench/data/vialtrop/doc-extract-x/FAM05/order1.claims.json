@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Queiltsuss",
+      "value": "Queiltsuss"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "arr",
+      "id": "true-4",
+      "page": 1,
+      "quote": "EUR 247.680,00 is the charge.",
+      "value": "247680.00"
+    },
+    {
+      "field": "discount",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Discount: 20%",
+      "value": 20
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Service End Date: 31/01/2027",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 90",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer Name: Queiltsuss",
+      "value": "Queiltsuss Holdings"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signature Date: 23/01/2025",
+      "value": "2025-01-23"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Payment Terms: Net 97",
+      "value": "Net 90"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 1,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

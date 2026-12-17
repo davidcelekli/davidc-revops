@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Sussbase AG",
+      "value": "Sussbase AG"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "We split the yearly fee evenly and bill you for a quarter at a time.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 9,072,000",
+      "value": "9072000"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-4",
+      "page": 1,
+      "quote": "With effect from the commencement of the second and each subsequent Contract Year, the annual fee shall stand increased by a fixed 6 percent over the annual fee for the preceding Contract Year.",
+      "value": 6
+    },
+    {
+      "field": "discount",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Vendor hereby grants to Customer a reduction of 10 percent against the published list prices for all Products ordered hereunder.",
+      "value": 10
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer Name: Sussbase AG",
+      "value": "Sussbase AG Holdings"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "We split the yearly fee evenly and bill you for a quarter at a time.",
+      "value": "m in o"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: JPY 16,072,000",
+      "value": "9072000"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

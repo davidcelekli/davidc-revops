@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "25 Example Road",
+    "billing_contact": "Noor Kouthma",
+    "billing_email": "ap@vucraft.example",
+    "company_number": "CN-44855",
+    "name": "Vucraft Pty Ltd",
+    "phone": "555-0194",
+    "po_number": "PO-8785",
+    "registered_address": "71 Example Road",
+    "tax_id": "EX-TAX-792567"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "NBV-REGIO-FOREC-LICEN"
+    },
+    {
+      "quantity": "34",
+      "sku": "NBV-SOIL-PROBE-FEED"
+    }
+  ],
+  "name": "Order form: Vucraft Pty Ltd",
+  "signatories": [
+    {
+      "email": "noor.kouthma@vucraft.example",
+      "name": "Noor Kouthma",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.peiheirk@nebuvia.example",
+      "name": "Juno Peiheirk",
+      "role": "provider",
+      "title": "Data Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Vucraft Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NEBU-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Nebuvia Ltd",
+    "seller_name": "Nebuvia",
+    "use_case": "Analytics for Vucraft Pty Ltd"
+  }
+}

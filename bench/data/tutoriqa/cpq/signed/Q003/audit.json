@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TUTO-Q003",
+      "quote_sha256": "35eee8d479b8265afdf09d1921c0dbf23ede4a96b850f45e7e22e146008a826e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Calla Gysstiark",
+          "email": "calla.gysstiark@queilzask.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rook Theiskju",
+          "email": "rook.theiskju@tutoriqa.example"
+        }
+      ],
+      "document_sha256": "f41afb3b0645ef94ee0a67778897877f12c94dcd6d05df906faffd5ae73e6016",
+      "manifest_sha256": "502a14f3e1075e8b0fcb63969465e40aa6dbbf2cacecfad25321149f692d2672",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9e1ff303926e21443c8aa8fa66ae935acd875080291bccf640cc248b08f25089"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Calla Gysstiark",
+      "email": "calla.gysstiark@queilzask.example",
+      "signature_text": "Calla Gysstiark",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f41afb3b0645ef94ee0a67778897877f12c94dcd6d05df906faffd5ae73e6016",
+      "manifest_sha256": "502a14f3e1075e8b0fcb63969465e40aa6dbbf2cacecfad25321149f692d2672",
+      "prev_hash": "9e1ff303926e21443c8aa8fa66ae935acd875080291bccf640cc248b08f25089",
+      "hash": "bec654e5b6a867fb3d7a98a93a39cc4323a15fbdcbd40ad4bf8c2bd205140571"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rook Theiskju",
+      "email": "rook.theiskju@tutoriqa.example",
+      "signature_text": "Rook Theiskju",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f41afb3b0645ef94ee0a67778897877f12c94dcd6d05df906faffd5ae73e6016",
+      "manifest_sha256": "502a14f3e1075e8b0fcb63969465e40aa6dbbf2cacecfad25321149f692d2672",
+      "prev_hash": "bec654e5b6a867fb3d7a98a93a39cc4323a15fbdcbd40ad4bf8c2bd205140571",
+      "hash": "c4acb62a66260f0fb055f94eb0aa6aabf8f7c527d2f69b123d87e654c32aafca"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f41afb3b0645ef94ee0a67778897877f12c94dcd6d05df906faffd5ae73e6016",
+      "manifest_sha256": "502a14f3e1075e8b0fcb63969465e40aa6dbbf2cacecfad25321149f692d2672",
+      "prev_hash": "c4acb62a66260f0fb055f94eb0aa6aabf8f7c527d2f69b123d87e654c32aafca",
+      "hash": "8c0fe74fea40493c9fbda9d650ba600090f3ef11c413fe9fe88ed0c2c8b5fc96"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "46497a3e52bf8d00f633c38d8687890ded117f30eccb11859921e539ea567d02",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f41afb3b0645ef94ee0a67778897877f12c94dcd6d05df906faffd5ae73e6016",
+      "manifest_sha256": "502a14f3e1075e8b0fcb63969465e40aa6dbbf2cacecfad25321149f692d2672",
+      "prev_hash": "8c0fe74fea40493c9fbda9d650ba600090f3ef11c413fe9fe88ed0c2c8b5fc96",
+      "hash": "e02660496bc5d64276da170e81fab5af474a226b3f5f038915fe695896fbd692"
+    }
+  ]
+}

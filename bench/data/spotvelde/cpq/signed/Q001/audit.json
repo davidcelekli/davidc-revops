@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SPOT-Q001",
+      "quote_sha256": "a4f0a19db1c407cf1ff9f86cc30cff4f64ff1b404637eb709863118b850bcaac",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Stolour",
+          "email": "ulla.stolour@cournpath.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Custund",
+          "email": "amos.custund@spotvelde.example"
+        }
+      ],
+      "document_sha256": "78120676e2e6df1eaae7b8ba262a291ca47cdeddcae8fa6208ec8de169b4d0b9",
+      "manifest_sha256": "602b934410676801d9b705bfa2210749029763b8a9e7fb65d16c03b1cdc99cc3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dcad036b1eebaea662e59b4b3dd82032cac5c67cb33f0592524ad9ce8b27ebcb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Stolour",
+      "email": "ulla.stolour@cournpath.example",
+      "signature_text": "Ulla Stolour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "78120676e2e6df1eaae7b8ba262a291ca47cdeddcae8fa6208ec8de169b4d0b9",
+      "manifest_sha256": "602b934410676801d9b705bfa2210749029763b8a9e7fb65d16c03b1cdc99cc3",
+      "prev_hash": "dcad036b1eebaea662e59b4b3dd82032cac5c67cb33f0592524ad9ce8b27ebcb",
+      "hash": "d149917d6c433bb7d80950a13268e8825f385a6c96abb2139b1a3eedeb169c69"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Custund",
+      "email": "amos.custund@spotvelde.example",
+      "signature_text": "Amos Custund",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "78120676e2e6df1eaae7b8ba262a291ca47cdeddcae8fa6208ec8de169b4d0b9",
+      "manifest_sha256": "602b934410676801d9b705bfa2210749029763b8a9e7fb65d16c03b1cdc99cc3",
+      "prev_hash": "d149917d6c433bb7d80950a13268e8825f385a6c96abb2139b1a3eedeb169c69",
+      "hash": "62cfce991c5a7c18dd006fdb6967d69a90791dc052b750b872404454315b78a2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "78120676e2e6df1eaae7b8ba262a291ca47cdeddcae8fa6208ec8de169b4d0b9",
+      "manifest_sha256": "602b934410676801d9b705bfa2210749029763b8a9e7fb65d16c03b1cdc99cc3",
+      "prev_hash": "62cfce991c5a7c18dd006fdb6967d69a90791dc052b750b872404454315b78a2",
+      "hash": "2c352edf167d5b5ba04de571d5c800c1f44508a10192ddb07782654e9e3b26c4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ece790ab6c57f2f3c284d4c34128b02274880f5fab7d7d1b8ed324f1ac8ca80c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "78120676e2e6df1eaae7b8ba262a291ca47cdeddcae8fa6208ec8de169b4d0b9",
+      "manifest_sha256": "602b934410676801d9b705bfa2210749029763b8a9e7fb65d16c03b1cdc99cc3",
+      "prev_hash": "2c352edf167d5b5ba04de571d5c800c1f44508a10192ddb07782654e9e3b26c4",
+      "hash": "58350f36c980a8d4097dc37ef456cddd14ebe923f71c09622c2e733a699f79d6"
+    }
+  ]
+}

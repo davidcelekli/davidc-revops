@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORBI-Q003",
+      "quote_sha256": "f5ceb424d1df4ddb50cdc27cfd9796cf718e0bbee87f27c1c4be2fd813018e7e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ugo Larkleis",
+          "email": "ugo.larkleis@gryford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Juno Dungroum",
+          "email": "juno.dungroum@orbisuite.example"
+        }
+      ],
+      "document_sha256": "fb328fc674d9424d64c0a268d6faa5258d30c80e4dac861d0793c4e5b97d0cf1",
+      "manifest_sha256": "1ef949bc3f1398ccc481c81d0475c8e7d28ce17bb17b83400a6214e3d424a2e4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9b8979868f0daca29df10dfc136a642f3c2750a90b5d1b00081ef7d2eebeaa0e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ugo Larkleis",
+      "email": "ugo.larkleis@gryford.example",
+      "signature_text": "Ugo Larkleis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fb328fc674d9424d64c0a268d6faa5258d30c80e4dac861d0793c4e5b97d0cf1",
+      "manifest_sha256": "1ef949bc3f1398ccc481c81d0475c8e7d28ce17bb17b83400a6214e3d424a2e4",
+      "prev_hash": "9b8979868f0daca29df10dfc136a642f3c2750a90b5d1b00081ef7d2eebeaa0e",
+      "hash": "62aba051337bb9b35f9e3426ed6debaa608f7844c867f484072a563a118f0ec0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Juno Dungroum",
+      "email": "juno.dungroum@orbisuite.example",
+      "signature_text": "Juno Dungroum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fb328fc674d9424d64c0a268d6faa5258d30c80e4dac861d0793c4e5b97d0cf1",
+      "manifest_sha256": "1ef949bc3f1398ccc481c81d0475c8e7d28ce17bb17b83400a6214e3d424a2e4",
+      "prev_hash": "62aba051337bb9b35f9e3426ed6debaa608f7844c867f484072a563a118f0ec0",
+      "hash": "897b38dc4fd8d006828e56373900dc9c2388ac03eb5cc4fac51d2430f1bf38e5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fb328fc674d9424d64c0a268d6faa5258d30c80e4dac861d0793c4e5b97d0cf1",
+      "manifest_sha256": "1ef949bc3f1398ccc481c81d0475c8e7d28ce17bb17b83400a6214e3d424a2e4",
+      "prev_hash": "897b38dc4fd8d006828e56373900dc9c2388ac03eb5cc4fac51d2430f1bf38e5",
+      "hash": "38101f3d5b7cbf30987a95e02f79ef9252f5bdf14ab77cb08b1b19ff88110208"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e7ebd203b3ec824f2f58f862d2113f48058b82a89871983988a5f6a6d82e400e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fb328fc674d9424d64c0a268d6faa5258d30c80e4dac861d0793c4e5b97d0cf1",
+      "manifest_sha256": "1ef949bc3f1398ccc481c81d0475c8e7d28ce17bb17b83400a6214e3d424a2e4",
+      "prev_hash": "38101f3d5b7cbf30987a95e02f79ef9252f5bdf14ab77cb08b1b19ff88110208",
+      "hash": "954187dc6f9e0078d60f1f302d9fe4f2ccb0d0033bbad19ed465ce449d4206e0"
+    }
+  ]
+}

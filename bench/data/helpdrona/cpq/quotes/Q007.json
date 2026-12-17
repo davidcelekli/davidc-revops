@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Yara Geththou",
+    "billing_email": "ap@fuxstack.example",
+    "company_number": "CN-99698",
+    "name": "Fuxstack Ltd",
+    "phone": "555-0150",
+    "po_number": "PO-9479",
+    "registered_address": "82 Example Road",
+    "tax_id": "EX-TAX-321521"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "HLP-AGENT-PLATF-FEE"
+    },
+    {
+      "quantity": "41",
+      "sku": "HLP-CONNE-INBOX"
+    }
+  ],
+  "name": "Order form: Fuxstack Ltd",
+  "signatories": [
+    {
+      "email": "yara.geththou@fuxstack.example",
+      "name": "Yara Geththou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.stiashi@helpdrona.example",
+      "name": "Amos Stiashi",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Fuxstack Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HELP-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Helpdrona Inc.",
+    "seller_name": "Helpdrona",
+    "use_case": "Analytics for Fuxstack Ltd"
+  }
+}

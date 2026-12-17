@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Tier counts 16+27+48+1 = 92 and the top prospects match scored_prospects.csv.",
+   "quote": "P00015,Shirford,shirford.example,99.2,Tier 1,1.0"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All deal sizes are in AUD.",
+   "quote": "- Median won deal size by tier: Tier 1 AUD 229,638, Tier 2 AUD 120,348, Tier 3 AUD 99,871."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match contents, e.g. prospects by tier and intervals by tier.",
+   "quote": "| Tier | Win rate | Retention | Lost or churned as not a fit |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent notes or placeholder text.",
+   "quote": "## Enrichment plan"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report says fit failures 'must fall by at least 5 points' for the test, then reports -0 points and 'not enough data' on that line (0% in both tiers, n=62 and n=193, over its own 20-record minimum), yet concludes 'Backtest: passed.'",
+   "quote": "- Fit failures fall from Tier 3 to Tier 1 by the margin: not enough data (-0 points)."
+  }
+ ]
+}

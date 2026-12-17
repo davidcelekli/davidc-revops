@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 25% of the credits that came with the year just finished.",
+      "value": true
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Overage rate: EUR 3,20 per seat above the included volume.",
+      "value": "3.20"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Rowell",
+      "value": "Rowell"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Tacit extension does not take place where one of the parties has given notice of termination in text form with effect from the end of the running period, observing a notice period of 90 days.",
+      "value": "90 days"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signature Date: 23/02/2025",
+      "value": "2025-02-23"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Expiry Date: 28/02/2027",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 25% of the credits that came with the year just finished.",
+      "value": false
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Overage rate: EUR 3,20 per seat above the included volume.",
+      "value": "4.20"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "You can take them with you into the next year, as long as what you take is not more than 32% of the credits that came with the year just finished.",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KORV-Q004",
+      "quote_sha256": "80d95fd98997e2035346f2b70e33204082017e6b2395b6e761828e3ae113c2c0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Soren Noceiss",
+          "email": "soren.noceiss@naecyr.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Befu",
+          "email": "ulla.befu@korvanta.example"
+        }
+      ],
+      "document_sha256": "7e0d2bfaaccf554bf69bbb7b2a92af7ca05ea1c594d0f633c62ce05324356ad8",
+      "manifest_sha256": "c897460c52d0b865e25be91d52ef04f983aa8f639934368356080d43186bcdc9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "87a7080d14263686b58c80b79fc648fbd1ab06a0ec9d96737bfccb51a383d90f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Soren Noceiss",
+      "email": "soren.noceiss@naecyr.example",
+      "signature_text": "Soren Noceiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7e0d2bfaaccf554bf69bbb7b2a92af7ca05ea1c594d0f633c62ce05324356ad8",
+      "manifest_sha256": "c897460c52d0b865e25be91d52ef04f983aa8f639934368356080d43186bcdc9",
+      "prev_hash": "87a7080d14263686b58c80b79fc648fbd1ab06a0ec9d96737bfccb51a383d90f",
+      "hash": "1fba0aa0c83caf73299dd8fcdee5ea1b6d1c81179e6b092bec3b8c495462f439"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Befu",
+      "email": "ulla.befu@korvanta.example",
+      "signature_text": "Ulla Befu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7e0d2bfaaccf554bf69bbb7b2a92af7ca05ea1c594d0f633c62ce05324356ad8",
+      "manifest_sha256": "c897460c52d0b865e25be91d52ef04f983aa8f639934368356080d43186bcdc9",
+      "prev_hash": "1fba0aa0c83caf73299dd8fcdee5ea1b6d1c81179e6b092bec3b8c495462f439",
+      "hash": "3ee934b4310c22b8a1d967ceb0fb61828dfacac43602218f2e0d1b2870143311"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7e0d2bfaaccf554bf69bbb7b2a92af7ca05ea1c594d0f633c62ce05324356ad8",
+      "manifest_sha256": "c897460c52d0b865e25be91d52ef04f983aa8f639934368356080d43186bcdc9",
+      "prev_hash": "3ee934b4310c22b8a1d967ceb0fb61828dfacac43602218f2e0d1b2870143311",
+      "hash": "336427cb7e711fde002545aa6bd0ea4374adcba618b255bdd723a2d5c3ca5bff"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f5116910fd9c993d620eecca56f77373aa58d34358a7e82afd5afed604546a17",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7e0d2bfaaccf554bf69bbb7b2a92af7ca05ea1c594d0f633c62ce05324356ad8",
+      "manifest_sha256": "c897460c52d0b865e25be91d52ef04f983aa8f639934368356080d43186bcdc9",
+      "prev_hash": "336427cb7e711fde002545aa6bd0ea4374adcba618b255bdd723a2d5c3ca5bff",
+      "hash": "707bba9a0e3bddbd00d98f38b91738321c128f580a340a6ef1663ce2c30381a7"
+    }
+  ]
+}

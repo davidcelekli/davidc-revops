@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quaeridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cass Dreskwae",
+      "email": "cass.dreskwae@quaeridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nell Grouzy",
+      "email": "nell.grouzy@voltumi.example",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "369b9bfc319b0f25a38edfb7126f98c5f3366e7561446b60f7b34842ecd27a2d",
+    "document.html": "2efa562147fdb278ffc5ebb5a7931f9cc429ace7cd6a7fa398821f9c7e817f6e",
+    "document.pdf": "f6fad4108c1d6563b571e13bad76d79dd31340f6bc6f80f69310745b4eb28304"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "1a906ee3759ffc7f3bcfdc442cd26e538ea0612bd508a5df1c452e8796a96521",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

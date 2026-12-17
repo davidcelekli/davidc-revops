@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Trugate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Hunce",
+      "email": "ulla.hunce@trugate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ilse Dreigryrn",
+      "email": "ilse.dreigryrn@fraxolog.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ccdc6a2289edaef93a3b77d9272ed1c3753457d711b5c6a10d518a7c459b76c6",
+    "document.html": "6f2b98fbb69698024957896e001dc9a9395f31925e5fe9e77e3aea519eb84e3b",
+    "document.pdf": "859ef0dc67da225b856e5657aa8f33bacabc3a48e32f564425c0a14969be485a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "0c200160f8c2878248c752b1da20a6debc1279e1ce8745d5517d02f87fd0aee3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

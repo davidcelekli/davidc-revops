@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Berkbase AG",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Berkbase AG",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40284",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Pia Kiakes",
+  "billing_email": "ap@berkbase.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Underwrixa",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-UNDE-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Berkbase AG only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Underwrixa",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Pia Kiakes",
+   "email": "pia.kiakes@berkbase.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Teo Trixstath",
+   "email": "teo.trixstath@underwrixa.example",
+   "title": "Enterprise Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "NDR-UNDER-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "NDR-MODEL-ASSUR-SUPPO"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "1200",
+   "sku": "NDR-UNDER-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "NDR-BOOK-BACK-TEST"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "NDR-UNDER-TRAIN"
+  }
+ ]
+}

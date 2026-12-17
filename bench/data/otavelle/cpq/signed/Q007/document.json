@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shaelbase Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Faro Breisbyrn",
+      "email": "faro.breisbyrn@shaelbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Fossta",
+      "email": "cass.fossta@otavelle.example",
+      "title": "Clinic Acquisition Manager"
+    }
+  ],
+  "files": {
+    "document.md": "8bbf0f4b255317aedd98879ffd69dc386256855660f473b4c821a2674728f608",
+    "document.html": "f673343e692620ebdf59c2621746c4761687bce92187f65b21e15af0096b7eec",
+    "document.pdf": "de9c9af1dac180630c901faeb559b1ddfaefe951aa52dd0e15003cb5ddde8cd1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3ebddf836277855f85f02fd7270833a1841deff427ee65d352cc633da543bf7a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

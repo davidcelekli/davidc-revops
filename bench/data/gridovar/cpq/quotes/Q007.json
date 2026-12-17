@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Ulla Grumpri",
+    "billing_email": "ap@rethwell.example",
+    "company_number": "CN-82841",
+    "name": "Rethwell",
+    "phone": "555-0130",
+    "po_number": "PO-7291",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-449012"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "GRD-PLANT-SERVI-AGREE"
+    },
+    {
+      "quantity": "17",
+      "sku": "GRD-BATTE-CONTA-SERVI"
+    }
+  ],
+  "name": "Order form: Rethwell",
+  "signatories": [
+    {
+      "email": "ulla.grumpri@rethwell.example",
+      "name": "Ulla Grumpri",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.rivou@gridovar.example",
+      "name": "Juno Rivou",
+      "role": "provider",
+      "title": "Group CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Rethwell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRID-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Gridovar Inc.",
+    "seller_name": "Gridovar",
+    "use_case": "Analytics for Rethwell"
+  }
+}

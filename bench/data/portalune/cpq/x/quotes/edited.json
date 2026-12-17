@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Faeskcraft Pte. Ltd.",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Faeskcraft Pte. Ltd.",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40728",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-89394",
+  "phone": "555-0124",
+  "billing_contact": "Hale Drextel",
+  "billing_email": "ap@faeskcraft.example",
+  "po_number": "PO-7314"
+ },
+ "values": {
+  "seller_name": "Portalune",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-PORT-015",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Faeskcraft Pte. Ltd. only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Portalune",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Drextel",
+   "email": "hale.drextel@faeskcraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Soju",
+   "email": "yara.soju@portalune.example",
+   "title": "Data Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "AUDIT-TRAIL",
+   "quantity": "1",
+   "discount_percent": "5"
+  },
+  {
+   "quantity": "20",
+   "sku": "PRT-NAMED-ANALY"
+  },
+  {
+   "quantity": "1",
+   "sku": "PRT-SINGL-PORT-LICEN"
+  }
+ ]
+}

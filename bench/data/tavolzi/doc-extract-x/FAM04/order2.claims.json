@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 7,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": true
+    },
+    {
+      "field": "discount",
+      "id": "true-2",
+      "page": 7,
+      "quote": "The fees set out in this Order Form reflect a discount of 15% from Vendor's then-current list prices.",
+      "value": 15
+    },
+    {
+      "field": "end_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "End Date: March 31, 2027",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Start Date: April 1, 2025",
+      "value": "2025-04-01"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 7,
+      "quote": "Whatever is used on top of that is metered and charged separately, every further seat costing $1.40.",
+      "value": "1.40"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 7,
+      "quote": "All invoices are due and payable within 45 days of the invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 7,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 12 months are added to it, and to every later period on the same footing.",
+      "value": false
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-8",
+      "page": 7,
+      "quote": "The fees set out in this Order Form reflect a discount of 15% from Vendor's then-current list prices.",
+      "value": 16
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Date Signed: March 26, 2025",
+      "value": "2025-03-26"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 7,
+      "quote": "Where no such decision has been sent in time, the period is not the last one: 19 months are added to it, and to every later period on the same footing.",
+      "value": true
+    }
+  ]
+}

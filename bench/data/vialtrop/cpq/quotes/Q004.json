@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "72 Example Road",
+    "billing_contact": "Ulla Hisgro",
+    "billing_email": "ap@shouthridge.example",
+    "company_number": "CN-75612",
+    "name": "Shouthridge GmbH",
+    "phone": "555-0153",
+    "po_number": "PO-6004",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-294706"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "VLT-COLD-CHAIN-SERVI"
+    },
+    {
+      "quantity": "50",
+      "sku": "VLT-INSUL-BOX-CONTR"
+    }
+  ],
+  "name": "Order form: Shouthridge GmbH",
+  "signatories": [
+    {
+      "email": "ulla.hisgro@shouthridge.example",
+      "name": "Ulla Hisgro",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.priasstiv@vialtrop.example",
+      "name": "Liv Priasstiv",
+      "role": "provider",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Shouthridge GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VIAL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Vialtrop Ltd",
+    "seller_name": "Vialtrop",
+    "use_case": "Reporting for Shouthridge GmbH"
+  }
+}

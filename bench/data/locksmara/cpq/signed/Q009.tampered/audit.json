@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LOCK-Q009",
+      "quote_sha256": "99ae247c56aaa326dfd77f53839df416fc1d864fd1c503c0cb311bb58f0c8713",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Greta",
+          "email": "faro.greta@shyrngate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gale Wopria",
+          "email": "gale.wopria@locksmara.example"
+        }
+      ],
+      "document_sha256": "f3b9c5ef9ff503e69b90b91e9af8c78d96cea2286787ae955c789ab9cf0efaa8",
+      "manifest_sha256": "37238e532434b7b93616987fc83658fefd991f56a0d7c57f2cd6c23b5064537f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9aef6d35a4d8bc0fa86cc153fc7023e84825551e05cf88fee9ba90525392293a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Greta",
+      "email": "faro.greta@shyrngate.example",
+      "signature_text": "Faro Greta",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f3b9c5ef9ff503e69b90b91e9af8c78d96cea2286787ae955c789ab9cf0efaa8",
+      "manifest_sha256": "37238e532434b7b93616987fc83658fefd991f56a0d7c57f2cd6c23b5064537f",
+      "prev_hash": "9aef6d35a4d8bc0fa86cc153fc7023e84825551e05cf88fee9ba90525392293a",
+      "hash": "6eb762cb62557328e6275d0ac6bc35937c603de6164586879adf77a11bbf6073"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gale Wopria",
+      "email": "gale.wopria@locksmara.example",
+      "signature_text": "Gale Wopria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f3b9c5ef9ff503e69b90b91e9af8c78d96cea2286787ae955c789ab9cf0efaa8",
+      "manifest_sha256": "37238e532434b7b93616987fc83658fefd991f56a0d7c57f2cd6c23b5064537f",
+      "prev_hash": "6eb762cb62557328e6275d0ac6bc35937c603de6164586879adf77a11bbf6073",
+      "hash": "da9ffc4e4e729f1c9612481b4e959b019754ef9ac11ea448df1afc563bf5fe1b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f3b9c5ef9ff503e69b90b91e9af8c78d96cea2286787ae955c789ab9cf0efaa8",
+      "manifest_sha256": "37238e532434b7b93616987fc83658fefd991f56a0d7c57f2cd6c23b5064537f",
+      "prev_hash": "da9ffc4e4e729f1c9612481b4e959b019754ef9ac11ea448df1afc563bf5fe1b",
+      "hash": "357e26cf1e3d8e6d87720490dc86672aabe895b3fd35250a7f95a2f7192bd7b8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d800dd8f234d705321d9b7dc8c50c06d8994ff3db8527b25f7a8bdc6092279b5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f3b9c5ef9ff503e69b90b91e9af8c78d96cea2286787ae955c789ab9cf0efaa8",
+      "manifest_sha256": "37238e532434b7b93616987fc83658fefd991f56a0d7c57f2cd6c23b5064537f",
+      "prev_hash": "357e26cf1e3d8e6d87720490dc86672aabe895b3fd35250a7f95a2f7192bd7b8",
+      "hash": "161d40539d24fbb0721526ceac1c19124aa34efea8411df2bf89e4f464362f5b"
+    }
+  ]
+}

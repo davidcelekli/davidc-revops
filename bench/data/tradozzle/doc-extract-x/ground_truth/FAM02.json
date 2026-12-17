@@ -1,0 +1,413 @@
+{
+  "account": "Vexmere LLC",
+  "account_id": "A00290",
+  "arr": [
+    {
+      "arr": 1710000,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 2400000,
+      "date": "2025-04-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-04-01"
+    }
+  ],
+  "country": "JP",
+  "currency": "JPY",
+  "docs": [
+    {
+      "annuals": [
+        1710000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-09",
+      "discount": 5,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 120000,
+      "net_days": 30,
+      "number": "OF-2024-0217",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 1710000,
+          "end": "2026-12-31",
+          "fee": 5130000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 114000,
+          "qty": 15,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Dealer membership",
+      "quote_total": 5540400,
+      "recurring": 5130000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Ulla Hogir",
+        "Zara Wurnjae"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 12,
+            "threshold": 3425000
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 5130000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        2400000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-03-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-03-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 96000,
+      "net_days": 30,
+      "number": "OF-2025-0227",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 2400000,
+          "end": "2027-03-31",
+          "fee": 4800000,
+          "label": "Period 1",
+          "months": 24,
+          "price": 96000,
+          "qty": 25,
+          "start": "2025-04-01"
+        }
+      ],
+      "product": "Dealer membership",
+      "quote_total": 4272000,
+      "recurring": 4800000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Mael Nuboun",
+        "Tove Tryshyth"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 3605000
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2025-04-01",
+      "start_event": null,
+      "tcv": 4800000,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": "2025-04-01",
+      "start": "2024-01-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-03-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-03-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-04-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 427500,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 427500,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 427500,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 427500,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 427500,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2025-03-31",
+        "start": "2025-01-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 600000,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-06-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-09-30",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-12-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2026-03-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-06-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-09-30",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-12-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 600000,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2027-03-31",
+        "start": "2027-01-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Hugate",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 13",
+    "Billing and Payment": "Section 3",
+    "Countries and people we cannot serve": "Section 9",
+    "Declarations and Contact Persons": "Section 16",
+    "Earlier Agreements": "Section 4",
+    "Extent of Liability": "Section 15",
+    "Fees": "Section 1",
+    "If someone sues you because of us": "Section 12",
+    "If we cannot agree": "Section 10",
+    "Integrity Clause": "Section 6",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 8",
+    "Responsible Use of Models": "Section 6",
+    "Rights in Work Results": "Section 14",
+    "Rights of the Court of Auditors": "Section 8",
+    "Safeguarding Clause": "Section 11",
+    "Secrecy": "Section 7",
+    "Signing": "Section 10",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 18",
+    "What carries on afterwards": "Section 19",
+    "What you can expect from us": "Section 20",
+    "When the worst happens": "Section 9",
+    "Which page to follow": "Section 17"
+  },
+  "segments": [
+    {
+      "annual": 1710000,
+      "doc": "order1",
+      "end": "2025-03-31",
+      "line": "Dealer membership",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 2400000,
+      "doc": "order2",
+      "end": "2027-03-31",
+      "line": "Dealer membership",
+      "start": "2025-04-01"
+    }
+  ],
+  "story": "replace"
+}

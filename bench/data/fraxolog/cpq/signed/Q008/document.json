@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wecraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Stuxque",
+      "email": "joss.stuxque@wecraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Povgro",
+      "email": "lene.povgro@fraxolog.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1e3be5ada39c0897fbd9d4657d73cd1a3c464621f89a33a94dd6f1852612c3ea",
+    "document.html": "dba236dc984206eac7dad93a83c208c265c83dd2070b389c0389311457c8e629",
+    "document.pdf": "a88d43361499af499bd7bb7b4a700dfaf3ef11077a7fb54fb9fbc611723ebd51"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d91be7a8c35eac6e2325c5fe4c1dd5791f7e8dc6d1188de9778852d207d3f9b0",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

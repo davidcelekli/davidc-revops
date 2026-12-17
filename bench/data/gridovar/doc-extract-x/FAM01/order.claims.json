@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "discount",
+      "id": "true-1",
+      "page": 6,
+      "quote": "Discount: 20%",
+      "value": 20
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 6,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 6,
+      "quote": "Total Contract Value: $12,499,200.00",
+      "value": "12499200.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: 15 December 2023",
+      "value": "2023-12-15"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 6,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 60 days before the current term ends.",
+      "value": "60 days"
+    },
+    {
+      "field": "term_length",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-7",
+      "page": 6,
+      "quote": "Discount: 20%",
+      "value": 21
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 6,
+      "quote": "Due date: invoice date plus 30 days.",
+      "value": "Net 75"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-9",
+      "page": 7,
+      "quote": "Platform subscription, price per year: $4,032,000.00.",
+      "value": "4032000.00"
+    },
+    {
+      "field": "discount",
+      "id": "alteredquote-10",
+      "page": 6,
+      "quote": "Discount: 27%",
+      "value": 20
+    }
+  ]
+}

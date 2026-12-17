@@ -1,0 +1,57 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "32 Example Road",
+    "billing_contact": "Yuki Heltshaern",
+    "billing_email": "ap@stimfield.example",
+    "company_number": "CN-35127",
+    "name": "Stimfield GmbH",
+    "phone": "555-0168",
+    "po_number": "PO-9948",
+    "registered_address": "47 Example Road",
+    "tax_id": "EX-TAX-527285"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+      "quantity": "47",
+      "sku": "KSK-LEASE-FREEZ"
+    }
+  ],
+  "name": "Order form: Stimfield GmbH",
+  "signatories": [
+    {
+      "email": "yuki.heltshaern@stimfield.example",
+      "name": "Yuki Heltshaern",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.karnpirk@kioskara.example",
+      "name": "Dov Karnpirk",
+      "role": "provider",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Stimfield GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KIOS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Kioskara Inc.",
+    "seller_name": "Kioskara",
+    "use_case": "Compliance for Stimfield GmbH"
+  }
+}

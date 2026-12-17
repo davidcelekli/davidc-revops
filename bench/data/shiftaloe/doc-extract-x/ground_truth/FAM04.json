@@ -1,0 +1,331 @@
+{
+  "account": "Rormark",
+  "account_id": "A00168",
+  "arr": [
+    {
+      "arr": 12960,
+      "date": "2024-01-01"
+    },
+    {
+      "arr": 13320,
+      "date": "2026-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        12960
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-12-15",
+      "discount": 10,
+      "distractors": [],
+      "end": "2025-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 120,
+      "number": "OF-2024-0410",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 12960,
+          "end": "2025-12-31",
+          "fee": 25920,
+          "label": "Period 1",
+          "months": 24,
+          "price": 864,
+          "qty": 15,
+          "start": "2024-01-01"
+        }
+      ],
+      "product": "Facility membership",
+      "quote_total": 25920,
+      "recurring": 25920,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Hollis Prenyth",
+        "Keld Trerdoult"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 19450
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-06-15"
+          }
+        }
+      ],
+      "start": "2024-01-01",
+      "start_event": null,
+      "tcv": 25920,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        13320
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-12-20",
+      "discount": 0,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": 6,
+      "file": "doc-extract-x/FAM04/renewal.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "renewal",
+      "kind": "renewal",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 60,
+      "number": "OF-2026-0420",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 13320,
+          "end": "2026-12-31",
+          "fee": 13320,
+          "label": "Year 1",
+          "months": 12,
+          "price": 888,
+          "qty": 15,
+          "start": "2026-01-01"
+        }
+      ],
+      "product": "Facility membership",
+      "quote_total": 13320,
+      "recurring": 13320,
+      "relation": {
+        "prev": "order1",
+        "slot": "renews_prior"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Hollis Prenyth",
+        "Fenn Piarnbe"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 20,
+            "threshold": 20050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2026-01-01",
+      "start_event": null,
+      "tcv": 13320,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 7,
+      "end": "2025-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2024-01-01",
+      "term": 24
+    },
+    "renewal": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": 6,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2026-10-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-01-01",
+      "term": 12
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 12960,
+        "date": "2024-01-01",
+        "due": "2024-04-30",
+        "end": "2024-12-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 12960,
+        "date": "2025-01-01",
+        "due": "2025-05-01",
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      }
+    ],
+    "renewal": [
+      {
+        "amount": 6660,
+        "date": "2026-01-01",
+        "due": "2026-03-02",
+        "end": "2026-06-30",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 6660,
+        "date": "2026-07-01",
+        "due": "2026-08-30",
+        "end": "2026-12-31",
+        "start": "2026-07-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Grondprurk LLC",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Acceptable Use": "Section 6",
+    "Anti-Corruption": "Section 6",
+    "Billing and Payment": "Section 3",
+    "Confidentiality": "Section 8",
+    "Earlier Agreements": "Section 4",
+    "Fees": "Section 1",
+    "Force Majeure": "Section 9",
+    "Maintenance and Support Services": "Section 10",
+    "Publicity": "Section 8",
+    "Special Terms": "Section 5",
+    "Subcontractors": "Section 11",
+    "Term and Renewal": "Section 2",
+    "Third-Party Claims": "Section 10",
+    "Transfer of Rights": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 12960,
+      "doc": "order1",
+      "end": "2025-12-31",
+      "line": "Facility membership",
+      "start": "2024-01-01"
+    },
+    {
+      "annual": 13320,
+      "doc": "renewal",
+      "end": "2026-12-31",
+      "line": "Facility membership",
+      "start": "2026-01-01"
+    }
+  ],
+  "story": "renew"
+}

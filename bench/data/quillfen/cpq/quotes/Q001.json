@@ -1,0 +1,55 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Kit Jathteis",
+    "billing_email": "ap@daenjyth.example",
+    "company_number": "CN-48754",
+    "name": "Daenjyth",
+    "phone": "555-0177",
+    "po_number": "PO-3430",
+    "registered_address": "43 Example Road",
+    "tax_id": "EX-TAX-794348"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "41",
+      "sku": "QLL-CALIB-INSTR-YEAR"
+    }
+  ],
+  "name": "Order form: Daenjyth",
+  "signatories": [
+    {
+      "email": "kit.jathteis@daenjyth.example",
+      "name": "Kit Jathteis",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wilf.giaxjo@quillfen.example",
+      "name": "Wilf Giaxjo",
+      "role": "provider",
+      "title": "Sales and Service Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Daenjyth only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUIL-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Quillfen Ltd",
+    "seller_name": "Quillfen",
+    "use_case": "Automation for Daenjyth"
+  }
+}

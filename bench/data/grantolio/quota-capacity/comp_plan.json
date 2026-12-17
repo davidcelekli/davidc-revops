@@ -1,0 +1,61 @@
+{
+ "commission_budget": 8600.0,
+ "currency": "USD",
+ "double_credit_pct": 18,
+ "effective_date": "2026-12-01",
+ "plan_name": "2026 sales plan",
+ "roles": {
+  "AE": {
+   "accelerators": [
+    {
+     "above_pct": 100,
+     "multiplier": 1.5
+    },
+    {
+     "above_pct": 140,
+     "multiplier": 3
+    }
+   ],
+   "base_rate_pct": 10,
+   "clawback_days": null,
+   "credit": {
+    "auto_renewal": 0,
+    "expansion": 0,
+    "new": 1,
+    "renewal": 0,
+    "self_serve": 0.5,
+    "step_up": 1
+   },
+   "pay_mix": [
+    50,
+    50
+   ],
+   "quota_measure": "committed annual value",
+   "ramp_relief": "",
+   "renewal_basis": "increase",
+   "self_serve_rule": "Seller meeting held within 60 days before purchase, sampled monthly",
+   "single_deal_cap": 4300.0,
+   "when_earned": "at signature"
+  }
+ },
+ "spiffs": [
+  {
+   "cost": 258.0,
+   "end": "2026-12-31",
+   "name": "Launch sprint",
+   "start": "2026-12-11"
+  },
+  {
+   "cost": 172.0,
+   "end": "2027-04-16",
+   "name": "Multi-year push",
+   "start": "2027-01-30"
+  },
+  {
+   "cost": 1200.0,
+   "end": "2027-05-20",
+   "name": "Big logo bonus",
+   "start": "2027-04-30"
+  }
+ ]
+}

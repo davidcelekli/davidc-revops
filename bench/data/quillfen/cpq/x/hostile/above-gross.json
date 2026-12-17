@@ -1,0 +1,55 @@
+{
+ "name": "Order form: Brybo Pty Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Brybo Pty Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40802",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Ugo Viaze",
+  "billing_email": "ap@brybo.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Quillfen",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-QUIL-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Brybo Pty Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Quillfen",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ugo Viaze",
+   "email": "ugo.viaze@brybo.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wilf Giaxjo",
+   "email": "wilf.giaxjo@quillfen.example",
+   "title": "Sales and Service Representative"
+  }
+ ],
+ "lines": [
+  {
+   "sku": "SEAT",
+   "quantity": "20",
+   "total": "999999999"
+  }
+ ]
+}

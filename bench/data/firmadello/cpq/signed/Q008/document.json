@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jaevale",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hana Joumstei",
+      "email": "hana.joumstei@jaevale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Lothqui",
+      "email": "sable.lothqui@firmadello.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "89b3dd5d55e45ad36a65b10a5f5cfd2e60cd30c62df56a9692916969adf7b2ba",
+    "document.html": "1d4cbd9feb0c42f6ce9eaff43130d8a7cf196aac1a24ea7ff9588d38c65ed085",
+    "document.pdf": "049076fa7ffbe832d1cee18dc8c09f053173d3756e2b0681de7f7cc17012b13e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "ca8c7a89829723dfa7e1415c95ebb919b36c010cc9ab9d3fceb450ac21cdebc9",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "KRW",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Nell Gysspren",
+    "billing_email": "ap@birkford.example",
+    "company_number": "CN-11096",
+    "name": "Birkford Inc",
+    "phone": "555-0179",
+    "po_number": "PO-5030",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-320962"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "VXM-SPEEC-PLATF-FEE"
+    },
+    {
+      "quantity": "14",
+      "sku": "VXM-CONCU-STREA"
+    }
+  ],
+  "name": "Order form: Birkford Inc",
+  "signatories": [
+    {
+      "email": "nell.gysspren@birkford.example",
+      "name": "Nell Gysspren",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.stilei@voxumi.example",
+      "name": "Odo Stilei",
+      "role": "provider",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Birkford Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOXU-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, KR",
+    "seller_legal_name": "Voxumi Inc.",
+    "seller_name": "Voxumi",
+    "use_case": "Reporting for Birkford Inc"
+  }
+}

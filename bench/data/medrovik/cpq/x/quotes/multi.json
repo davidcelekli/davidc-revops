@@ -1,0 +1,112 @@
+{
+ "name": "Order form: Shuvfield Oy",
+ "template": "order_form",
+ "currency": "CHF",
+ "term_months": 36,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Shuvfield Oy",
+  "billing_address": "Beispielstrasse 21, 8001 Zürich",
+  "company_number": "REG-40210",
+  "registered_address": "Beispielstrasse 21, 8001 Zürich",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Hale Thoundzern",
+  "billing_email": "ap@shuvfield.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Medrovik Medical",
+  "seller_address": "Beispielstrasse 21, 8001 Zürich",
+  "order_number": "X-MEDR-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shuvfield Oy only",
+  "data_region": "CH",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Medrovik Medical",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hale Thoundzern",
+   "email": "hale.thoundzern@shuvfield.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bryn Seirmol",
+   "email": "bryn.seirmol@medrovik.example",
+   "title": "Medical Sales Representative"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "48",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "MDR-24-HOUR-CLINI"
+    },
+    {
+     "quantity": "1",
+     "sku": "MDR-INSTA-ACCEP-TEST"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "48",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "MDR-24-HOUR-CLINI"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+     "quantity": "48",
+     "sku": "MDR-INFUS-PUMP-CONTR"
+    },
+    {
+     "quantity": "1",
+     "sku": "MDR-24-HOUR-CLINI"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

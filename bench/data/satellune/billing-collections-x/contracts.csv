@@ -1,0 +1,12 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Bistack BV,FAM01-order,2024-03-01,2024-08-31,6,408000000,upfront,advance,net 45,KRW,no,subscription
+FAM01-order-P2,Bistack BV,FAM01-order,2024-09-01,2025-08-31,12,612000000,upfront,advance,net 45,KRW,no,subscription
+FAM01-order-P3,Bistack BV,FAM01-order,2025-09-01,2026-08-31,12,816000000,upfront,advance,net 45,KRW,no,subscription
+FAM01-order-P4,Bistack BV,FAM01-order,2026-09-01,2027-02-28,6,979200000,upfront,advance,net 45,KRW,no,subscription
+FAM02-order1-P1,Faemridge,FAM02-order1,2024-06-01,2025-05-31,12,3998400,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order2-P1,Faemridge,FAM02-order2,2025-06-01,2026-05-31,12,4080000,semiannual,advance,net 30,EUR,no,subscription
+FAM02-order2-P2,Faemridge,FAM02-order2,2026-06-01,2027-05-31,12,6240000,semiannual,advance,net 30,EUR,no,subscription
+FAM03-order1-P1,Jirline,FAM03-order1,2026-05-01,,,3840000,monthly,arrears,net 90,USD,yes,subscription
+FAM04-order-P1,Neimbaev,FAM04-order,2024-02-01,2025-01-31,12,3960000,annual,advance,net 30,EUR,no,subscription
+FAM04-order-P2,Neimbaev,FAM04-order,2025-02-01,2026-01-31,12,6360000,annual,advance,net 30,EUR,no,subscription
+FAM04-order-P3,Neimbaev,FAM04-order,2026-02-01,2027-01-31,12,9840000,annual,advance,net 30,EUR,no,subscription

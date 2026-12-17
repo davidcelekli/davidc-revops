@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "14 Example Road",
+    "billing_contact": "Amos Ponjeim",
+    "billing_email": "ap@zirngate.example",
+    "company_number": "CN-91471",
+    "name": "Zirngate",
+    "phone": "555-0163",
+    "po_number": "PO-7645",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-107496"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "40",
+      "sku": "TLQ-ACTIV-DEVIC"
+    }
+  ],
+  "name": "Order form: Zirngate",
+  "signatories": [
+    {
+      "email": "amos.ponjeim@zirngate.example",
+      "name": "Amos Ponjeim",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.kournzo@telquora.example",
+      "name": "Cora Kournzo",
+      "role": "provider",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Zirngate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Compliance for Zirngate"
+  }
+}

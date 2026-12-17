@@ -1,0 +1,812 @@
+RECORD ID, Associated Company ID ,Deal_Type,Segment:,DEAL OWNER, Amount ,Create_Date,Close Date:,DEAL STAGE, Deal Status 
+O000001,A00001,Renewal,Mid-market,Zuri Rouriark,13872.38,2022-01-01,2022-02-05,Closed Lost,lost
+O000002,A00003,Renewal,Mid-market,Zuri Rouriark,26150,2022-01-01,2022-02-06,Closed Lost,lost
+O000003,A00005,Renewal,Enterprise,Zuri Rouriark,68852.4,2022-01-01,2022-02-19,Closed Lost,lost
+O000004,A00006,Renewal,Enterprise,Zuri Rouriark,34034.33,2022-01-01,2022-02-25,Closed Won,won
+O000005,A00010,Renewal,SMB,Dorin Sàpar,6744.5,2022-01-01,2022-03-04,Closed Won,won
+O000006,A00023,Renewal,Enterprise,Zuri Rouriark,53441.86,2022-01-01,2022-03-18,Closed Won,won
+O000007,A00030,Renewal,Mid-market,Zuri Rouriark,13175,2022-01-01,2022-04-06,Closed Won,won
+O000008,A00035,Renewal,SMB,Zuri Rouriark,7625,2022-01-01,2022-03-24,Closed Won,won
+O000009,A00044,Renewal,Enterprise,Zuri Rouriark,65310.79,2022-01-01,2022-03-20,Closed Won,won
+O000010,A00047,Renewal,SMB,Zuri Rouriark,10286,2022-01-01,2022-02-28,Closed Won,won
+O000011,A00048,Renewal,SMB,Zuri Rouriark,6895.2,2022-01-01,2022-03-07,Closed Won,won
+O000012,A00052,Renewal,Enterprise,Rhea Gissprialt,63932.5,2022-01-01,2022-02-28,Closed Won,won
+O000013,A00054,Renewal,Mid-market,Zuri Rouriark,15613.6,2022-01-01,2022-03-16,Closed Won,won
+O000014,A00058,New business,Mid-market,Keld Myrnnaex,17725,2022-01-07,2022-02-01,Closed Won,won
+O000015,A00059,New business,Mid-market,Sian Draquou,11525,2022-01-30,2022-02-26,Closed Won,won
+O000016,A00011,Renewal,Mid-market,Zuri Rouriark,32645.8,2022-01-30,2022-03-01,Closed Lost,lost
+O000017,A00012,Renewal,Mid-market,Keld Myrnnaex,15100,2022-01-30,2022-04-05,Closed Won,won
+O000018,A00019,Renewal,Mid-market,Zuri Rouriark,27725,2022-01-30,2022-05-14,Closed Won,won
+O000019,A00020,Renewal,SMB,Dorin Sàpar,6873.65,2022-01-30,2022-03-14,Closed Won,won
+O000020,A00022,Renewal,SMB,Zuri Rouriark,7175,2022-01-30,2022-03-24,Closed Won,won
+O000021,A00053,Renewal,Mid-market,Zuri Rouriark,17225.5,2022-01-30,2022-05-22,Closed Won,won
+O000022,A00013,Expansion,SMB,Zuri Rouriark,2250,2022-01-31,2022-02-12,Closed Won,won
+O000023,A00060,New business,Mid-market,Sian Draquou,24950,2022-02-18,2022-03-14,Closed Won,won
+O000024,A00061,New business,Enterprise,Xan Triavcaem,74937.45,2022-02-22,2022-03-19,Closed Lost,lost
+O000025,A00062,New business,Mid-market,Ivo Nyrkpaer,18900.7,2022-02-24,2022-03-11,Closed Lost,lost
+O000026,A00063,New business,SMB,Odo Trothiarn,6737.35,2022-02-25,2022-03-08,Closed Lost,lost
+O000027,A00009,Renewal,SMB,Zuri Rouriark,12125,2022-03-02,2022-03-31,Closed Lost,lost
+O000028,A00034,Renewal,Mid-market,Zuri Rouriark,31197.42,2022-03-02,2022-05-01,Closed Lost,lost
+O000029,A00038,Renewal,Enterprise,Rhea Gissprialt,80229.4,2022-03-02,2022-05-29,Closed Won,won
+O000030,A00042,Renewal,Mid-market,Zuri Rouriark,27389.6,2022-03-02,2022-05-16,Closed Won,won
+O000031,A00064,New business,Enterprise,Rhea Gissprialt,43211.28,2022-03-06,2022-04-18,Closed Lost,lost
+O000032,A00065,New business,SMB,Dorin Sàpar,9505.8,2022-03-12,2022-04-19,Closed Won,won
+O000033,A00015,Expansion,SMB,Zuri Rouriark,3825,2022-03-17,2022-03-25,Closed Lost,lost
+O000034,A00004,Renewal,Mid-market,Zuri Rouriark,11752.65,2022-04-01,2022-05-15,Closed Lost,lost
+O000035,A00007,Renewal,Enterprise,Zuri Rouriark,57192,2022-04-01,2022-05-18,Closed Won,won
+O000036,A00017,Renewal,Mid-market,Zuri Rouriark,12050,2022-04-01,2022-05-07,Closed Lost,lost
+O000037,A00018,Renewal,Enterprise,Xan Triavcaem,47589,2022-04-01,2022-05-15,Closed Won,won
+O000038,A00029,Renewal,Enterprise,Rhea Gissprialt,82713,2022-04-01,2022-07-03,Closed Won,won
+O000039,A00037,Renewal,Mid-market,Zuri Rouriark,31484,2022-04-01,2022-06-05,Closed Won,won
+O000040,A00066,New business,Mid-market,Keld Myrnnaex,25450,2022-04-02,2022-04-13,Closed Lost,lost
+O000041,A00067,New business,Mid-market,Keld Myrnnaex,24233.92,2022-04-12,2022-05-20,Closed Won,won
+O000042,A00068,New business,Mid-market,Keld Myrnnaex,19000,2022-04-13,2022-05-28,Closed Lost,lost
+O000043,A00006,Expansion,Enterprise,Zuri Rouriark,52415.1,2022-04-18,2022-05-11,Closed Lost,lost
+O000044,A00069,New business,SMB,Dorin Sàpar,14708.92,2022-04-23,2022-04-29,Closed Lost,lost
+O000045,A00070,New business,SMB,Dorin Sàpar,5955.25,2022-04-27,2022-05-08,Closed Lost,lost
+O000046,A00002,Renewal,SMB,Zuri Rouriark,6922.16,2022-05-02,2022-07-25,Closed Lost,lost
+O000047,A00014,Renewal,Mid-market,Zuri Rouriark,26029.46,2022-05-02,2022-05-19,Closed Lost,lost
+O000048,A00016,Renewal,Mid-market,Zuri Rouriark,23303.35,2022-05-02,2022-06-07,Closed Won,won
+O000049,A00021,Renewal,SMB,Tove Taenyr,7175,2022-05-02,2022-07-17,Closed Won,won
+O000050,A00027,Renewal,Mid-market,Zuri Rouriark,26150,2022-05-02,2022-07-09,Closed Won,won
+O000051,A00028,Renewal,SMB,Zuri Rouriark,7175,2022-05-02,2022-07-08,Closed Won,won
+O000052,A00050,Renewal,Enterprise,Rhea Gissprialt,95236.91,2022-05-02,2022-06-06,Closed Won,won
+O000053,A00071,New business,Mid-market,Hollis Griako,12764.1,2022-05-11,2022-06-03,Closed Lost,lost
+O000054,A00072,New business,SMB,Odo Trothiarn,6888,2022-05-12,2022-05-20,Closed Lost,lost
+O000055,A00051,Expansion,SMB,Zuri Rouriark,2162.25,2022-05-13,2022-05-21,Closed Lost,lost
+O000056,A00073,New business,Enterprise,Xan Triavcaem,97055.16,2022-05-18,2022-07-19,Closed Lost,lost
+O000057,A00044,Expansion,Enterprise,Zuri Rouriark,40400,2022-05-27,2022-06-16,Closed Lost,lost
+O000058,A00074,New business,SMB,Dov Qualpound,7175,2022-06-02,2022-06-17,Closed Won,won
+O000059,A00057,Renewal,SMB,Tove Taenyr,6816.25,2022-06-02,2022-07-14,Closed Lost,lost
+O000060,A00075,New business,SMB,Odo Trothiarn,6636.9,2022-06-06,2022-06-29,Closed Lost,lost
+O000061,A00076,New business,SMB,Dov Qualpound,6923.9,2022-06-24,2022-07-18,Closed Won,won
+O000062,A00055,Renewal,SMB,Tove Taenyr,6888,2022-07-02,2022-08-17,Closed Lost,lost
+O000063,A00077,New business,SMB,Rhea Pouxliass,6830.6,2022-07-08,2022-07-20,Closed Won,won
+O000064,A00078,New business,Mid-market,Keld Myrnnaex,13230.7,2022-07-13,2022-07-31,Closed Lost,lost
+O000065,A00079,New business,SMB,Dov Qualpound,13870.95,2022-07-14,2022-07-31,Closed Lost,lost
+O000066,A00080,New business,SMB,Odo Trothiarn,9676.65,2022-07-20,2022-08-12,Closed Won,won
+O000067,A00081,New business,Mid-market,Ivo Nyrkpaer,16157.05,2022-07-21,2022-08-03,Closed Lost,lost
+O000068,A00065,Expansion,SMB,Dorin Sàpar,1650,2022-07-22,2022-07-26,Closed Lost,lost
+O000069,A00035,Expansion,SMB,Zuri Rouriark,2496.55,2022-07-26,2022-08-06,Closed Lost,lost
+O000070,A00008,Renewal,SMB,Zuri Rouriark,7790.9,2022-08-02,2022-08-27,Closed Lost,lost
+O000071,A00013,Renewal,SMB,Zuri Rouriark,7175,2022-08-02,2022-09-20,Closed Lost,lost
+O000072,A00024,Renewal,SMB,Zuri Rouriark,7191.94,2022-08-02,2022-09-04,Closed Lost,lost
+O000073,A00049,Renewal,SMB,Zuri Rouriark,7175,2022-08-02,2022-09-01,Closed Lost,lost
+O000074,A00051,Renewal,SMB,Zuri Rouriark,6837.75,2022-08-02,2022-10-04,Closed Lost,lost
+O000075,A00082,New business,SMB,Rhea Pouxliass,7175,2022-08-10,2022-08-24,Closed Lost,lost
+O000076,A00083,New business,Mid-market,Sian Draquou,19600,2022-08-14,2022-10-03,Closed Won,won
+O000077,A00084,New business,Mid-market,Sian Draquou,20437,2022-08-20,2022-10-26,Closed Won,won
+O000078,A00085,New business,SMB,Dorin Sàpar,6923.9,2022-08-21,2022-10-21,Closed Won,won
+O000079,A00086,New business,Enterprise,Xan Triavcaem,56650,2022-08-30,2022-10-23,Closed Lost,lost
+O000080,A00036,Expansion,Mid-market,Zuri Rouriark,10649.1,2022-08-30,2022-10-20,Closed Won,won
+O000081,A00031,Renewal,Mid-market,Zuri Rouriark,10997.25,2022-09-01,2022-10-22,Closed Lost,lost
+O000082,A00032,Renewal,Enterprise,Zuri Rouriark,91075,2022-09-01,2022-09-24,Closed Lost,lost
+O000083,A00033,Renewal,Mid-market,Rhea Gissprialt,29763.5,2022-09-01,2022-10-16,Closed Won,won
+O000084,A00045,Renewal,Enterprise,Zuri Rouriark,80495.35,2022-09-01,2022-11-22,Closed Won,won
+O000085,A00056,Renewal,Enterprise,Rhea Gissprialt,95525,2022-09-01,2022-11-03,Closed Won,won
+O000086,A00074,Expansion,SMB,Dov Qualpound,3092.56,2022-09-15,2022-09-28,Closed Lost,lost
+O000087,A00087,New business,Enterprise,Xan Triavcaem,74800,2022-09-21,2022-11-27,Closed Lost,lost
+O000088,A00088,New business,Enterprise,Xan Triavcaem,26951.2,2022-09-24,2022-11-25,Closed Won,won
+O000089,A00020,Expansion,SMB,Dorin Sàpar,2647.35,2022-09-24,2022-10-02,Closed Won,won
+O000090,A00019,Expansion,Mid-market,Zuri Rouriark,6750,2022-09-27,2022-10-15,Closed Lost,lost
+O000091,A00089,New business,Mid-market,Sian Draquou,15965.05,2022-09-28,2022-11-23,Closed Won,won
+O000092,A00040,Expansion,Mid-market,Zuri Rouriark,4563.9,2022-09-30,2022-10-17,Closed Lost,lost
+O000093,A00090,New business,SMB,Rhea Pouxliass,6371.4,2022-10-02,2022-10-16,Closed Lost,lost
+O000094,A00018,Expansion,Enterprise,Xan Triavcaem,26121.44,2022-10-02,2022-10-31,Closed Lost,lost
+O000095,A00015,Renewal,SMB,Zuri Rouriark,7083.57,2022-10-02,2022-11-20,Closed Lost,lost
+O000096,A00036,Renewal,Mid-market,Zuri Rouriark,11430.29,2022-10-02,2022-11-23,Closed Won,won
+O000097,A00041,Renewal,Enterprise,Zuri Rouriark,20692.41,2022-10-02,2022-11-12,Closed Won,won
+O000098,A00091,New business,SMB,Dov Qualpound,6773.2,2022-10-10,2022-11-06,Closed Won,won
+O000099,A00092,New business,Mid-market,Keld Myrnnaex,22941.2,2022-10-10,2022-10-28,Closed Won,won
+O000100,A00093,New business,SMB,Dov Qualpound,8286.12,2022-10-11,2022-10-20,Closed Lost,lost
+O000101,A00094,New business,Mid-market,Keld Myrnnaex,20417.05,2022-10-17,2022-10-28,Closed Lost,lost
+O000102,A00076,Expansion,SMB,Dov Qualpound,3298.2,2022-10-18,2022-10-22,Closed Lost,lost
+O000103,A00016,Expansion,Mid-market,Zuri Rouriark,8468.46,2022-10-20,2022-11-11,Closed Won,won
+O000104,A00095,New business,SMB,Dov Qualpound,8203.22,2022-10-28,2022-11-20,Closed Lost,lost
+O000105,A00096,New business,SMB,Tove Taenyr,9909.25,2022-11-01,2022-11-20,Closed Won,won
+O000106,A00047,Renewal,SMB,Zuri Rouriark,10833.5,2022-11-02,2022-12-15,Closed Lost,lost
+O000107,A00048,Renewal,SMB,Zuri Rouriark,6914.8,2022-11-02,2023-01-09,Closed Lost,lost
+O000108,A00097,New business,Enterprise,Xan Triavcaem,81940,2022-11-04,2022-12-17,Closed Won,won
+O000109,A00098,New business,SMB,Odo Trothiarn,6988.45,2022-11-04,2022-11-12,Closed Lost,lost
+O000110,A00099,New business,SMB,Dov Qualpound,7989.28,2022-11-14,2022-11-30,Closed Lost,lost
+O000111,A00100,New business,SMB,Rhea Pouxliass,6952.55,2022-11-21,2022-12-17,Closed Lost,lost
+O000112,A00101,New business,SMB,Dorin Sàpar,8197.36,2022-11-22,2022-12-01,Closed Lost,lost
+O000113,A00023,Expansion,Enterprise,Zuri Rouriark,21115.9,2022-11-29,2023-01-09,Closed Won,won
+O000114,A00058,Renewal,Mid-market,Keld Myrnnaex,18576.75,2022-11-30,2023-01-28,Closed Lost,lost
+O000115,A00013,Renewal,SMB,Zuri Rouriark,6794.7,2022-11-30,2023-02-07,Closed Lost,lost
+O000116,A00059,Renewal,Mid-market,Sian Draquou,11840.65,2022-11-30,2023-01-06,Closed Lost,lost
+O000117,A00052,Renewal,Enterprise,Rhea Gissprialt,65849.28,2022-11-30,2023-03-23,Closed Won,won
+O000118,A00054,Renewal,Mid-market,Zuri Rouriark,16368.35,2022-11-30,2022-12-26,Closed Lost,lost
+O000119,A00023,Renewal,Enterprise,Zuri Rouriark,56096.22,2022-11-30,2023-02-23,Closed Won,won
+O000120,A00044,Renewal,Enterprise,Zuri Rouriark,65300,2022-11-30,2023-01-12,Closed Won,won
+O000121,A00035,Renewal,SMB,Zuri Rouriark,8031.52,2022-11-30,2023-01-20,Closed Won,won
+O000122,A00102,New business,SMB,Tove Taenyr,6757,2022-12-09,2022-12-14,Closed Lost,lost
+O000123,A00103,New business,SMB,Tove Taenyr,6931.05,2022-12-15,2022-12-25,Closed Lost,lost
+O000124,A00104,New business,SMB,Tove Taenyr,6701.45,2022-12-19,2023-01-06,Closed Won,won
+O000125,A00105,New business,SMB,Rhea Pouxliass,6349.9,2022-12-22,2023-01-10,Closed Lost,lost
+O000126,A00006,Renewal,Enterprise,Zuri Rouriark,35725,2022-12-31,2023-02-02,Closed Lost,lost
+O000127,A00010,Renewal,SMB,Dorin Sàpar,7068.66,2022-12-31,2023-02-14,Closed Won,won
+O000128,A00060,Renewal,Mid-market,Sian Draquou,25673.35,2022-12-31,2023-04-21,Closed Won,won
+O000129,A00030,Renewal,Mid-market,Zuri Rouriark,13171.82,2022-12-31,2023-03-20,Closed Won,won
+O000130,A00106,New business,SMB,Rhea Pouxliass,10400,2023-01-05,2023-02-05,Closed Lost,lost
+O000131,A00107,New business,Enterprise,Xan Triavcaem,75200,2023-01-07,2023-02-24,Closed Lost,lost
+O000132,A00108,New business,Enterprise,Xan Triavcaem,51238.17,2023-01-08,2023-02-14,Closed Won,won
+O000133,A00109,New business,SMB,Odo Trothiarn,6852.1,2023-01-15,2023-01-26,Closed Won,won
+O000134,A00110,New business,SMB,Dorin Sàpar,6328.35,2023-01-18,2023-02-22,Closed Won,won
+O000135,A00109,Expansion,SMB,Odo Trothiarn,2323.3,2023-01-30,2023-02-17,Closed Won,won
+O000136,A00020,Expansion,SMB,Dorin Sàpar,2813.42,2023-01-30,2023-02-04,Closed Lost,lost
+O000137,A00040,Renewal,Mid-market,Zuri Rouriark,13175,2023-01-30,2023-03-10,Closed Lost,lost
+O000138,A00043,Renewal,SMB,Zuri Rouriark,7338.55,2023-01-30,2023-02-28,Closed Lost,lost
+O000139,A00020,Renewal,SMB,Dorin Sàpar,9494,2023-01-30,2023-03-10,Closed Lost,lost
+O000140,A00022,Renewal,SMB,Zuri Rouriark,7358.18,2023-01-30,2023-03-24,Closed Won,won
+O000141,A00065,Renewal,SMB,Dorin Sàpar,9950,2023-01-30,2023-03-10,Closed Won,won
+O000142,A00019,Renewal,Mid-market,Zuri Rouriark,29115.6,2023-01-30,2023-03-08,Closed Won,won
+O000143,A00111,New business,Mid-market,Keld Myrnnaex,16890.3,2023-01-31,2023-02-18,Closed Lost,lost
+O000144,A00112,New business,SMB,Rhea Pouxliass,7334.6,2023-02-01,2023-02-23,Closed Won,won
+O000145,A00113,New business,Mid-market,Sian Draquou,32140.84,2023-02-12,2023-03-29,Closed Won,won
+O000146,A00007,Expansion,Enterprise,Zuri Rouriark,24003.8,2023-02-19,2023-04-03,Closed Won,won
+O000147,A00114,New business,SMB,Odo Trothiarn,6859.3,2023-02-20,2023-03-02,Closed Lost,lost
+O000148,A00016,Expansion,Mid-market,Zuri Rouriark,5688.9,2023-02-26,2023-03-12,Closed Won,won
+O000149,A00115,New business,SMB,Rhea Pouxliass,7250,2023-03-01,2023-03-30,Closed Won,won
+O000150,A00116,New business,Mid-market,Sian Draquou,17228.82,2023-03-02,2023-03-27,Closed Lost,lost
+O000151,A00046,Renewal,SMB,Dorin Sàpar,8269.25,2023-03-02,2023-04-14,Closed Lost,lost
+O000152,A00042,Renewal,Mid-market,Zuri Rouriark,28743.2,2023-03-02,2023-03-16,Closed Lost,lost
+O000153,A00067,Renewal,Mid-market,Keld Myrnnaex,25467.04,2023-03-02,2023-05-17,Closed Won,won
+O000154,A00038,Renewal,Enterprise,Rhea Gissprialt,80225,2023-03-02,2023-05-11,Closed Won,won
+O000155,A00117,New business,Mid-market,Sian Draquou,15080.14,2023-03-10,2023-04-10,Closed Won,won
+O000156,A00118,New business,Mid-market,Ivo Nyrkpaer,14093.6,2023-03-12,2023-05-08,Closed Lost,lost
+O000157,A00119,New business,SMB,Rhea Pouxliass,7176.4,2023-03-25,2023-04-11,Closed Won,won
+O000158,A00026,Renewal,SMB,Tove Taenyr,7175,2023-04-01,2023-04-25,Closed Lost,lost
+O000159,A00018,Renewal,Enterprise,Xan Triavcaem,50000,2023-04-01,2023-06-08,Closed Won,won
+O000160,A00007,Renewal,Enterprise,Zuri Rouriark,60032.1,2023-04-01,2023-06-03,Closed Won,won
+O000161,A00074,Renewal,SMB,Dov Qualpound,7550,2023-04-01,2023-04-30,Closed Lost,lost
+O000162,A00029,Renewal,Enterprise,Rhea Gissprialt,86875,2023-04-01,2023-05-17,Closed Won,won
+O000163,A00120,New business,Enterprise,Rhea Gissprialt,53275,2023-04-09,2023-05-30,Closed Lost,lost
+O000164,A00091,Expansion,SMB,Dov Qualpound,2696.1,2023-04-11,2023-05-12,Closed Won,won
+O000165,A00121,New business,SMB,Rhea Pouxliass,6873.65,2023-04-18,2023-04-29,Closed Lost,lost
+O000166,A00039,Renewal,Mid-market,Zuri Rouriark,14531.51,2023-05-02,2023-06-24,Closed Lost,lost
+O000167,A00028,Renewal,SMB,Zuri Rouriark,7399,2023-05-02,2023-05-21,Closed Lost,lost
+O000168,A00027,Renewal,Mid-market,Zuri Rouriark,26900.3,2023-05-02,2023-06-28,Closed Lost,lost
+O000169,A00021,Renewal,SMB,Tove Taenyr,7506.24,2023-05-02,2023-07-21,Closed Won,won
+O000170,A00076,Renewal,SMB,Dov Qualpound,7243.36,2023-05-02,2023-07-10,Closed Won,won
+O000171,A00077,Renewal,SMB,Rhea Pouxliass,6822.28,2023-05-02,2023-07-01,Closed Won,won
+O000172,A00122,New business,Mid-market,Hollis Griako,17939.76,2023-05-05,2023-05-24,Closed Lost,lost
+O000173,A00123,New business,Mid-market,Ivo Nyrkpaer,17684.3,2023-05-10,2023-05-18,Closed Lost,lost
+O000174,A00124,New business,Enterprise,Rhea Gissprialt,56834.55,2023-05-11,2023-06-10,Closed Won,won
+O000175,A00125,New business,Mid-market,Keld Myrnnaex,27325,2023-05-27,2023-07-08,Closed Lost,lost
+O000176,A00126,New business,SMB,Tove Taenyr,10400,2023-05-31,2023-06-18,Closed Won,won
+O000177,A00080,Renewal,SMB,Odo Trothiarn,9967.14,2023-06-02,2023-08-31,Closed Lost,lost
+O000178,A00104,Expansion,SMB,Tove Taenyr,4095.45,2023-06-03,2023-06-27,Closed Lost,lost
+O000179,A00127,New business,SMB,Dorin Sàpar,6471.85,2023-06-05,2023-06-11,Closed Lost,lost
+O000180,A00128,New business,Mid-market,Ivo Nyrkpaer,15919.8,2023-06-13,2023-08-09,Closed Won,won
+O000181,A00129,New business,SMB,Dorin Sàpar,6888,2023-06-14,2023-07-04,Closed Won,won
+O000182,A00130,New business,Enterprise,Rhea Gissprialt,92225,2023-06-20,2023-07-05,Closed Lost,lost
+O000183,A00131,New business,Mid-market,Hollis Griako,16557.67,2023-06-20,2023-06-29,Closed Lost,lost
+O000184,A00132,New business,Enterprise,Xan Triavcaem,38909.2,2023-06-20,2023-08-23,Closed Won,won
+O000185,A00133,New business,Mid-market,Hollis Griako,22116.45,2023-06-25,2023-07-30,Closed Lost,lost
+O000186,A00025,Renewal,Enterprise,Zuri Rouriark,44975,2023-07-02,2023-08-14,Closed Lost,lost
+O000187,A00033,Expansion,Mid-market,Rhea Gissprialt,6779.16,2023-07-05,2023-07-20,Closed Won,won
+O000188,A00134,New business,SMB,Tove Taenyr,8417.5,2023-07-08,2023-08-09,Closed Won,won
+O000189,A00135,New business,Mid-market,Hollis Griako,18940.8,2023-07-17,2023-08-23,Closed Won,won
+O000190,A00136,New business,SMB,Dov Qualpound,6959.75,2023-07-22,2023-07-28,Closed Lost,lost
+O000191,A00137,New business,SMB,Dorin Sàpar,8090.11,2023-07-25,2023-08-01,Closed Lost,lost
+O000192,A00138,New business,Mid-market,Keld Myrnnaex,13503.76,2023-08-01,2023-10-03,Closed Won,won
+O000193,A00083,Renewal,Mid-market,Sian Draquou,20200,2023-08-02,2023-09-15,Closed Lost,lost
+O000194,A00036,Renewal,Mid-market,Zuri Rouriark,10953.82,2023-08-02,2023-08-23,Closed Lost,lost
+O000195,A00084,Renewal,Mid-market,Sian Draquou,21064.04,2023-08-02,2023-10-09,Closed Won,won
+O000196,A00092,Renewal,Mid-market,Keld Myrnnaex,22919.88,2023-08-02,2023-10-11,Closed Won,won
+O000197,A00139,New business,Mid-market,Ivo Nyrkpaer,18474.75,2023-08-03,2023-10-11,Closed Won,won
+O000198,A00140,New business,Enterprise,Xan Triavcaem,51858.25,2023-08-05,2023-10-01,Closed Won,won
+O000199,A00010,Expansion,SMB,Dorin Sàpar,1875.15,2023-08-05,2023-08-22,Closed Won,won
+O000200,A00141,New business,SMB,Tove Taenyr,6895.2,2023-08-18,2023-08-26,Closed Lost,lost
+O000201,A00033,Renewal,Mid-market,Rhea Gissprialt,38380,2023-09-01,2023-11-29,Closed Lost,lost
+O000202,A00091,Renewal,SMB,Dov Qualpound,9493.46,2023-09-01,2023-10-27,Closed Won,won
+O000203,A00096,Renewal,SMB,Tove Taenyr,10222.7,2023-09-01,2023-10-23,Closed Won,won
+O000204,A00045,Renewal,Enterprise,Zuri Rouriark,82900,2023-09-01,2023-11-13,Closed Won,won
+O000205,A00089,Renewal,Mid-market,Sian Draquou,16750,2023-09-01,2023-10-20,Closed Won,won
+O000206,A00088,Renewal,Enterprise,Xan Triavcaem,27748.8,2023-09-01,2023-10-27,Closed Won,won
+O000207,A00142,New business,SMB,Tove Taenyr,10387,2023-09-03,2023-09-14,Closed Lost,lost
+O000208,A00077,Expansion,SMB,Rhea Pouxliass,3766.5,2023-09-09,2023-10-21,Closed Won,won
+O000209,A00143,New business,SMB,Dov Qualpound,7175,2023-09-14,2023-10-03,Closed Won,won
+O000210,A00144,New business,SMB,Tove Taenyr,7663.09,2023-09-14,2023-09-26,Closed Lost,lost
+O000211,A00145,New business,SMB,Odo Trothiarn,6974.1,2023-09-22,2023-10-04,Closed Won,won
+O000212,A00044,Expansion,Enterprise,Zuri Rouriark,28131.9,2023-09-22,2023-11-01,Closed Lost,lost
+O000213,A00041,Renewal,Enterprise,Zuri Rouriark,21714.6,2023-10-02,2023-11-21,Closed Lost,lost
+O000214,A00036,Renewal,Mid-market,Zuri Rouriark,11971.4,2023-10-02,2023-12-31,Closed Won,won
+O000215,A00097,Renewal,Enterprise,Xan Triavcaem,84400,2023-10-02,2023-12-11,Closed Won,won
+O000216,A00146,New business,SMB,Rhea Pouxliass,6888,2023-10-03,2023-10-13,Closed Lost,lost
+O000217,A00052,Expansion,Enterprise,Rhea Gissprialt,18068.6,2023-10-03,2023-10-29,Closed Won,won
+O000218,A00147,New business,Mid-market,Hollis Griako,25403.5,2023-10-09,2023-11-14,Closed Won,won
+O000219,A00148,New business,SMB,Odo Trothiarn,9746.72,2023-10-16,2023-11-01,Closed Lost,lost
+O000220,A00149,New business,Enterprise,Xan Triavcaem,38099.03,2023-10-20,2023-11-22,Closed Lost,lost
+O000221,A00150,New business,SMB,Dov Qualpound,6701.45,2023-10-23,2023-11-06,Closed Lost,lost
+O000222,A00151,New business,Mid-market,Hollis Griako,12398.22,2023-10-27,2024-01-20,Closed Won,won
+O000223,A00152,New business,Enterprise,Xan Triavcaem,66081.3,2023-10-30,2023-11-16,Closed Lost,lost
+O000224,A00104,Renewal,SMB,Tove Taenyr,7041.45,2023-11-02,2024-01-12,Closed Lost,lost
+O000225,A00109,Renewal,SMB,Odo Trothiarn,9200,2023-11-02,2023-12-17,Closed Lost,lost
+O000226,A00153,New business,Mid-market,Hollis Griako,35659.6,2023-11-04,2024-01-03,Closed Won,won
+O000227,A00010,Expansion,SMB,Dorin Sàpar,2376.6,2023-11-10,2024-01-19,Closed Won,won
+O000228,A00154,New business,Enterprise,Rhea Gissprialt,56618.94,2023-11-14,2024-01-01,Closed Won,won
+O000229,A00097,Expansion,Enterprise,Xan Triavcaem,12725,2023-11-14,2023-12-06,Closed Lost,lost
+O000230,A00155,New business,Enterprise,Xan Triavcaem,27999.4,2023-11-15,2023-12-13,Closed Lost,lost
+O000231,A00156,New business,SMB,Rhea Pouxliass,7495.26,2023-11-18,2023-12-06,Closed Lost,lost
+O000232,A00157,New business,SMB,Odo Trothiarn,6608.2,2023-11-22,2024-01-06,Closed Won,won
+O000233,A00033,Expansion,Mid-market,Rhea Gissprialt,7500,2023-11-28,2024-01-06,Closed Won,won
+O000234,A00158,New business,SMB,Dorin Sàpar,6357.05,2023-11-30,2023-12-08,Closed Lost,lost
+O000235,A00129,Expansion,SMB,Dorin Sàpar,2204.1,2023-11-30,2024-01-21,Closed Won,won
+O000236,A00159,New business,SMB,Dov Qualpound,6873.65,2023-12-01,2024-01-07,Closed Lost,lost
+O000237,A00044,Renewal,Enterprise,Zuri Rouriark,65290.18,2023-12-01,2024-01-05,Closed Lost,lost
+O000238,A00035,Renewal,SMB,Zuri Rouriark,8065.02,2023-12-01,2024-01-02,Closed Won,won
+O000239,A00108,Renewal,Enterprise,Xan Triavcaem,53780.2,2023-12-01,2024-01-14,Closed Won,won
+O000240,A00110,Renewal,SMB,Dorin Sàpar,6665.75,2023-12-01,2024-02-20,Closed Won,won
+O000241,A00023,Renewal,Enterprise,Zuri Rouriark,56067.34,2023-12-01,2024-04-06,Closed Won,won
+O000242,A00112,Renewal,SMB,Rhea Pouxliass,7582.8,2023-12-01,2024-01-10,Closed Won,won
+O000243,A00052,Renewal,Enterprise,Rhea Gissprialt,88140.3,2023-12-01,2024-01-15,Closed Won,won
+O000244,A00088,Expansion,Enterprise,Xan Triavcaem,21553.96,2023-12-30,2024-02-02,Closed Won,won
+O000245,A00030,Renewal,Mid-market,Zuri Rouriark,13553.74,2024-01-01,2024-02-04,Closed Lost,lost
+O000246,A00113,Renewal,Mid-market,Sian Draquou,33100,2024-01-01,2024-03-14,Closed Won,won
+O000247,A00115,Renewal,SMB,Rhea Pouxliass,7604.3,2024-01-01,2024-02-04,Closed Lost,lost
+O000248,A00060,Renewal,Mid-market,Sian Draquou,26975,2024-01-01,2024-03-22,Closed Won,won
+O000249,A00160,New business,SMB,Dorin Sàpar,9650,2024-01-05,2024-01-15,Closed Lost,lost
+O000250,A00030,Expansion,Mid-market,Zuri Rouriark,7950,2024-01-24,2024-02-22,Closed Won,won
+O000251,A00161,New business,SMB,Dov Qualpound,6378.55,2024-01-25,2024-02-11,Closed Won,won
+O000252,A00162,New business,Mid-market,Ivo Nyrkpaer,25884.85,2024-01-31,2024-04-13,Closed Won,won
+O000253,A00012,Renewal,Mid-market,Keld Myrnnaex,15084.1,2024-01-31,2024-02-26,Closed Lost,lost
+O000254,A00053,Renewal,Mid-market,Zuri Rouriark,17756.7,2024-01-31,2024-02-27,Closed Lost,lost
+O000255,A00019,Renewal,Mid-market,Zuri Rouriark,29148.35,2024-01-31,2024-03-19,Closed Won,won
+O000256,A00065,Renewal,SMB,Dorin Sàpar,10475,2024-01-31,2024-04-04,Closed Won,won
+O000257,A00022,Renewal,SMB,Zuri Rouriark,7543.92,2024-01-31,2024-04-07,Closed Won,won
+O000258,A00117,Renewal,Mid-market,Sian Draquou,15100,2024-01-31,2024-03-31,Closed Won,won
+O000259,A00119,Renewal,SMB,Rhea Pouxliass,7536.75,2024-01-31,2024-04-24,Closed Won,won
+O000260,A00163,New business,Mid-market,Hollis Griako,8276.53,2024-02-06,2024-03-03,Closed Won,won
+O000261,A00164,New business,SMB,Odo Trothiarn,8300,2024-02-22,2024-03-06,Closed Won,won
+O000262,A00165,New business,SMB,Dorin Sàpar,7175,2024-02-22,2024-03-13,Closed Won,won
+O000263,A00166,New business,Mid-market,Sian Draquou,26736,2024-02-23,2024-03-09,Closed Lost,lost
+O000264,A00110,Expansion,SMB,Dorin Sàpar,2501.45,2024-02-26,2024-03-08,Closed Lost,lost
+O000265,A00038,Renewal,Enterprise,Rhea Gissprialt,84240.2,2024-03-02,2024-05-28,Closed Won,won
+O000266,A00067,Renewal,Mid-market,Keld Myrnnaex,26225.65,2024-03-02,2024-04-09,Closed Lost,lost
+O000267,A00167,New business,SMB,Dorin Sàpar,10657.52,2024-03-23,2024-04-06,Closed Lost,lost
+O000268,A00168,New business,Mid-market,Ivo Nyrkpaer,12698.48,2024-03-23,2024-04-16,Closed Won,won
+O000269,A00113,Expansion,Mid-market,Sian Draquou,4961.96,2024-03-26,2024-04-21,Closed Won,won
+O000270,A00037,Renewal,Mid-market,Zuri Rouriark,31501.66,2024-04-01,2024-05-02,Closed Lost,lost
+O000271,A00029,Renewal,Enterprise,Rhea Gissprialt,86868.28,2024-04-01,2024-05-26,Closed Won,won
+O000272,A00007,Renewal,Enterprise,Zuri Rouriark,60036.12,2024-04-01,2024-06-30,Closed Won,won
+O000273,A00018,Renewal,Enterprise,Xan Triavcaem,50015.9,2024-04-01,2024-05-31,Closed Won,won
+O000274,A00126,Renewal,SMB,Tove Taenyr,10694.3,2024-04-01,2024-06-12,Closed Lost,lost
+O000275,A00169,New business,SMB,Dov Qualpound,7550,2024-04-06,2024-04-17,Closed Lost,lost
+O000276,A00170,New business,SMB,Tove Taenyr,6916.7,2024-04-12,2024-04-16,Closed Lost,lost
+O000277,A00171,New business,SMB,Dov Qualpound,7060.2,2024-04-16,2024-05-27,Closed Won,won
+O000278,A00050,Renewal,Enterprise,Rhea Gissprialt,95227.5,2024-05-02,2024-06-10,Closed Won,won
+O000279,A00016,Renewal,Mid-market,Zuri Rouriark,39325,2024-05-02,2024-06-13,Closed Lost,lost
+O000280,A00077,Renewal,SMB,Rhea Pouxliass,11126.16,2024-05-02,2024-06-10,Closed Won,won
+O000281,A00129,Renewal,SMB,Dorin Sàpar,9573.66,2024-05-02,2024-06-11,Closed Won,won
+O000282,A00076,Renewal,SMB,Dov Qualpound,7232.9,2024-05-02,2024-06-13,Closed Won,won
+O000283,A00021,Renewal,SMB,Tove Taenyr,7882.48,2024-05-02,2024-06-17,Closed Won,won
+O000284,A00172,New business,SMB,Dov Qualpound,6809.05,2024-05-03,2024-05-11,Closed Lost,lost
+O000285,A00173,New business,Enterprise,Rhea Gissprialt,68525,2024-05-03,2024-05-25,Closed Lost,lost
+O000286,A00174,New business,Mid-market,Sian Draquou,10096.48,2024-05-05,2024-05-21,Closed Lost,lost
+O000287,A00175,New business,Enterprise,Xan Triavcaem,45023.15,2024-05-15,2024-06-19,Closed Won,won
+O000288,A00151,Expansion,Mid-market,Hollis Griako,8160.92,2024-05-15,2024-06-09,Closed Won,won
+O000289,A00176,New business,Enterprise,Xan Triavcaem,62892.7,2024-05-16,2024-06-05,Closed Lost,lost
+O000290,A00139,Expansion,Mid-market,Ivo Nyrkpaer,8525,2024-05-17,2024-06-08,Closed Lost,lost
+O000291,A00177,New business,Enterprise,Xan Triavcaem,48350,2024-05-18,2024-05-30,Closed Lost,lost
+O000292,A00119,Expansion,SMB,Rhea Pouxliass,2025,2024-05-23,2024-05-30,Closed Won,won
+O000293,A00092,Expansion,Mid-market,Keld Myrnnaex,7200,2024-05-23,2024-07-02,Closed Won,won
+O000294,A00178,New business,SMB,Dorin Sàpar,7772.8,2024-05-30,2024-06-19,Closed Lost,lost
+O000295,A00134,Renewal,SMB,Tove Taenyr,8706.1,2024-06-02,2024-07-05,Closed Lost,lost
+O000296,A00010,Renewal,SMB,Dorin Sàpar,6888,2024-06-02,2024-08-06,Closed Lost,lost
+O000297,A00132,Renewal,Enterprise,Xan Triavcaem,40075,2024-06-02,2024-06-26,Closed Lost,lost
+O000298,A00135,Renewal,Mid-market,Hollis Griako,19503.04,2024-06-02,2024-07-17,Closed Won,won
+O000299,A00179,New business,SMB,Rhea Pouxliass,6931.05,2024-06-03,2024-06-21,Closed Won,won
+O000300,A00180,New business,Mid-market,Keld Myrnnaex,13639.58,2024-06-03,2024-07-26,Closed Won,won
+O000301,A00181,New business,Enterprise,Rhea Gissprialt,53568.6,2024-06-15,2024-08-19,Closed Lost,lost
+O000302,A00182,New business,Mid-market,Ivo Nyrkpaer,11328.8,2024-06-16,2024-07-08,Closed Won,won
+O000303,A00183,New business,SMB,Rhea Pouxliass,6952.55,2024-06-19,2024-07-06,Closed Lost,lost
+O000304,A00139,Expansion,Mid-market,Ivo Nyrkpaer,6273,2024-06-29,2024-07-09,Closed Lost,lost
+O000305,A00184,New business,Mid-market,Keld Myrnnaex,17829.6,2024-06-30,2024-07-19,Closed Won,won
+O000306,A00185,New business,Mid-market,Ivo Nyrkpaer,12780.25,2024-07-05,2024-07-27,Closed Won,won
+O000307,A00186,New business,Mid-market,Sian Draquou,16294.85,2024-07-20,2024-08-15,Closed Lost,lost
+O000308,A00187,New business,Enterprise,Rhea Gissprialt,56470.52,2024-07-23,2024-09-27,Closed Lost,lost
+O000309,A00188,New business,Mid-market,Hollis Griako,26072.49,2024-07-25,2024-10-09,Closed Won,won
+O000310,A00189,New business,Mid-market,Hollis Griako,32456.2,2024-08-01,2024-08-21,Closed Lost,lost
+O000311,A00085,Renewal,SMB,Dorin Sàpar,7146.46,2024-08-02,2024-09-29,Closed Lost,lost
+O000312,A00140,Renewal,Enterprise,Xan Triavcaem,53388.92,2024-08-02,2024-09-01,Closed Lost,lost
+O000313,A00138,Renewal,Mid-market,Keld Myrnnaex,14150,2024-08-02,2024-10-07,Closed Won,won
+O000314,A00143,Renewal,SMB,Dov Qualpound,7394.09,2024-08-02,2024-10-05,Closed Won,won
+O000315,A00145,Renewal,SMB,Odo Trothiarn,7325,2024-08-02,2024-10-19,Closed Won,won
+O000316,A00084,Renewal,Mid-market,Sian Draquou,21044.72,2024-08-02,2024-10-05,Closed Won,won
+O000317,A00139,Renewal,Mid-market,Ivo Nyrkpaer,19000,2024-08-02,2024-10-05,Closed Won,won
+O000318,A00190,New business,Mid-market,Sian Draquou,14896,2024-08-04,2024-09-01,Closed Lost,lost
+O000319,A00191,New business,Mid-market,Hollis Griako,16552.6,2024-08-04,2024-10-14,Closed Won,won
+O000320,A00153,Expansion,Mid-market,Hollis Griako,8025,2024-08-14,2024-08-28,Closed Lost,lost
+O000321,A00192,New business,SMB,Dorin Sàpar,15612.8,2024-08-20,2024-10-04,Closed Won,won
+O000322,A00193,New business,Enterprise,Xan Triavcaem,59705.72,2024-08-22,2024-11-18,Closed Won,won
+O000323,A00194,New business,Mid-market,Hollis Griako,26515.4,2024-08-23,2024-09-14,Closed Lost,lost
+O000324,A00056,Renewal,Enterprise,Rhea Gissprialt,98423.5,2024-09-01,2024-11-15,Closed Won,won
+O000325,A00089,Renewal,Mid-market,Sian Draquou,17265,2024-09-01,2024-10-10,Closed Lost,lost
+O000326,A00096,Renewal,SMB,Tove Taenyr,10760.04,2024-09-01,2024-10-13,Closed Lost,lost
+O000327,A00091,Renewal,SMB,Dov Qualpound,9800,2024-09-01,2024-10-23,Closed Won,won
+O000328,A00088,Renewal,Enterprise,Xan Triavcaem,49315.45,2024-09-01,2024-11-01,Closed Won,won
+O000329,A00045,Renewal,Enterprise,Zuri Rouriark,87045.83,2024-09-01,2024-10-21,Closed Won,won
+O000330,A00147,Renewal,Mid-market,Hollis Griako,26179,2024-09-01,2024-10-08,Closed Won,won
+O000331,A00195,New business,SMB,Rhea Pouxliass,8925.3,2024-09-07,2024-09-16,Closed Lost,lost
+O000332,A00196,New business,Enterprise,Rhea Gissprialt,47496,2024-09-09,2024-10-03,Closed Lost,lost
+O000333,A00197,New business,Mid-market,Ivo Nyrkpaer,13475,2024-09-10,2024-10-10,Closed Won,won
+O000334,A00198,New business,SMB,Dov Qualpound,6385.75,2024-09-20,2024-10-18,Closed Lost,lost
+O000335,A00157,Expansion,SMB,Odo Trothiarn,6711.75,2024-09-22,2024-10-10,Closed Won,won
+O000336,A00097,Renewal,Enterprise,Xan Triavcaem,88612.48,2024-10-02,2024-11-30,Closed Won,won
+O000337,A00036,Renewal,Mid-market,Zuri Rouriark,11975,2024-10-02,2024-12-15,Closed Lost,lost
+O000338,A00171,Expansion,SMB,Dov Qualpound,3795.12,2024-10-08,2024-10-14,Closed Won,won
+O000339,A00010,Expansion,SMB,Dorin Sàpar,2325,2024-10-10,2024-10-25,Closed Won,won
+O000340,A00157,Expansion,SMB,Odo Trothiarn,3694.95,2024-10-13,2024-10-20,Closed Lost,lost
+O000341,A00199,New business,SMB,Dorin Sàpar,7630.96,2024-10-16,2024-10-21,Closed Lost,lost
+O000342,A00200,New business,Mid-market,Sian Draquou,17690.8,2024-10-19,2025-01-20,Closed Won,won
+O000343,A00201,New business,SMB,Dorin Sàpar,7175,2024-10-31,2024-11-11,Closed Lost,lost
+O000344,A00154,Renewal,Enterprise,Rhea Gissprialt,59443.91,2024-11-02,2024-12-24,Closed Lost,lost
+O000345,A00153,Renewal,Mid-market,Hollis Griako,37450,2024-11-02,2025-01-09,Closed Won,won
+O000346,A00157,Renewal,SMB,Odo Trothiarn,13718.68,2024-11-02,2025-01-08,Closed Won,won
+O000347,A00151,Renewal,Mid-market,Hollis Griako,21208.24,2024-11-02,2025-01-02,Closed Won,won
+O000348,A00185,Expansion,Mid-market,Ivo Nyrkpaer,9050,2024-11-06,2025-01-12,Closed Won,won
+O000349,A00202,New business,SMB,Dov Qualpound,6852.1,2024-11-12,2024-12-02,Closed Lost,lost
+O000350,A00165,Expansion,SMB,Dorin Sàpar,4377.75,2024-11-20,2024-11-28,Closed Lost,lost
+O000351,A00091,Expansion,SMB,Dov Qualpound,2901.22,2024-11-28,2024-12-11,Closed Lost,lost
+O000352,A00203,New business,Mid-market,Keld Myrnnaex,19809.48,2024-11-30,2025-01-20,Closed Won,won
+O000353,A00035,Renewal,SMB,Zuri Rouriark,8300,2024-11-30,2024-12-22,Closed Lost,lost
+O000354,A00112,Renewal,SMB,Rhea Pouxliass,7590.88,2024-11-30,2025-02-24,Closed Lost,lost
+O000355,A00052,Renewal,Enterprise,Rhea Gissprialt,90790.2,2024-11-30,2025-01-10,Closed Won,won
+O000356,A00110,Renewal,SMB,Dorin Sàpar,6974.1,2024-11-30,2025-01-29,Closed Lost,lost
+O000357,A00023,Renewal,Enterprise,Zuri Rouriark,57775,2024-11-30,2025-01-05,Closed Won,won
+O000358,A00204,New business,Mid-market,Keld Myrnnaex,13384,2024-12-10,2024-12-23,Closed Lost,lost
+O000359,A00205,New business,SMB,Tove Taenyr,7727.69,2024-12-12,2024-12-25,Closed Lost,lost
+O000360,A00139,Expansion,Mid-market,Ivo Nyrkpaer,5017.5,2024-12-12,2024-12-28,Closed Lost,lost
+O000361,A00206,New business,Enterprise,Xan Triavcaem,65595.1,2024-12-13,2024-12-30,Closed Lost,lost
+O000362,A00207,New business,Enterprise,Xan Triavcaem,41485.4,2024-12-15,2025-01-10,Closed Lost,lost
+O000363,A00208,New business,Mid-market,Ivo Nyrkpaer,10100,2024-12-15,2025-01-08,Closed Lost,lost
+O000364,A00209,New business,Enterprise,Xan Triavcaem,24382.8,2024-12-28,2025-01-31,Closed Won,won
+O000365,A00210,New business,SMB,Tove Taenyr,7175,2024-12-30,2025-01-16,Closed Lost,lost
+O000366,A00010,Renewal,SMB,Dorin Sàpar,7261.85,2024-12-31,2025-02-17,Closed Lost,lost
+O000367,A00163,Renewal,Mid-market,Hollis Griako,8513.62,2024-12-31,2025-03-03,Closed Lost,lost
+O000368,A00164,Renewal,SMB,Odo Trothiarn,8542.08,2024-12-31,2025-03-17,Closed Lost,lost
+O000369,A00165,Renewal,SMB,Dorin Sàpar,7545.98,2024-12-31,2025-02-19,Closed Lost,lost
+O000370,A00113,Renewal,Mid-market,Sian Draquou,38052.68,2024-12-31,2025-03-14,Closed Won,won
+O000371,A00060,Renewal,Mid-market,Sian Draquou,28317.8,2024-12-31,2025-03-06,Closed Won,won
+O000372,A00211,New business,SMB,Tove Taenyr,8750,2025-01-01,2025-01-15,Closed Lost,lost
+O000373,A00175,Expansion,Enterprise,Xan Triavcaem,16264.16,2025-01-08,2025-02-22,Closed Won,won
+O000374,A00212,New business,SMB,Dov Qualpound,6844.95,2025-01-17,2025-01-28,Closed Lost,lost
+O000375,A00213,New business,Mid-market,Keld Myrnnaex,23118.36,2025-01-18,2025-01-30,Closed Won,won
+O000376,A00214,New business,SMB,Rhea Pouxliass,6873.65,2025-01-21,2025-01-26,Closed Lost,lost
+O000377,A00029,Expansion,Enterprise,Rhea Gissprialt,18283.5,2025-01-22,2025-02-07,Closed Won,won
+O000378,A00215,New business,Enterprise,Rhea Gissprialt,40452.85,2025-01-25,2025-03-02,Closed Won,won
+O000379,A00019,Renewal,Mid-market,Zuri Rouriark,29127.65,2025-01-30,2025-03-22,Closed Lost,lost
+O000380,A00117,Renewal,Mid-market,Sian Draquou,15113,2025-01-30,2025-03-01,Closed Lost,lost
+O000381,A00065,Renewal,SMB,Dorin Sàpar,10753.55,2025-01-30,2025-03-14,Closed Won,won
+O000382,A00022,Renewal,SMB,Zuri Rouriark,7925,2025-01-30,2025-05-02,Closed Won,won
+O000383,A00168,Renewal,Mid-market,Ivo Nyrkpaer,13073.3,2025-01-30,2025-03-13,Closed Won,won
+O000384,A00119,Renewal,SMB,Rhea Pouxliass,9592.15,2025-01-30,2025-03-22,Closed Won,won
+O000385,A00216,New business,SMB,Odo Trothiarn,6787.55,2025-02-06,2025-02-14,Closed Won,won
+O000386,A00217,New business,SMB,Odo Trothiarn,6773.2,2025-02-08,2025-02-14,Closed Lost,lost
+O000387,A00218,New business,SMB,Tove Taenyr,7361.2,2025-02-18,2025-03-08,Closed Won,won
+O000388,A00112,Expansion,SMB,Rhea Pouxliass,1808.19,2025-02-21,2025-02-28,Closed Lost,lost
+O000389,A00151,Expansion,Mid-market,Hollis Griako,7744.66,2025-03-01,2025-03-12,Closed Lost,lost
+O000390,A00171,Renewal,SMB,Dov Qualpound,10861.67,2025-03-02,2025-04-17,Closed Lost,lost
+O000391,A00038,Renewal,Enterprise,Rhea Gissprialt,86750,2025-03-02,2025-05-07,Closed Won,won
+O000392,A00219,New business,Enterprise,Rhea Gissprialt,57061.7,2025-03-04,2025-03-22,Closed Lost,lost
+O000393,A00220,New business,Mid-market,Hollis Griako,13997.22,2025-03-06,2025-03-22,Closed Won,won
+O000394,A00221,New business,SMB,Dorin Sàpar,11186.45,2025-03-13,2025-03-25,Closed Won,won
+O000395,A00222,New business,SMB,Tove Taenyr,9491.16,2025-03-20,2025-04-06,Closed Lost,lost
+O000396,A00223,New business,Mid-market,Hollis Griako,22750,2025-03-30,2025-04-14,Closed Won,won
+O000397,A00224,New business,Enterprise,Xan Triavcaem,42775,2025-04-01,2025-06-01,Closed Lost,lost
+O000398,A00124,Renewal,Enterprise,Rhea Gissprialt,56817.93,2025-04-01,2025-04-25,Closed Lost,lost
+O000399,A00029,Renewal,Enterprise,Rhea Gissprialt,110383.24,2025-04-01,2025-05-25,Closed Won,won
+O000400,A00018,Renewal,Enterprise,Xan Triavcaem,51550,2025-04-01,2025-07-23,Closed Won,won
+O000401,A00175,Renewal,Enterprise,Xan Triavcaem,63128.14,2025-04-01,2025-05-21,Closed Won,won
+O000402,A00179,Renewal,SMB,Rhea Pouxliass,6963.44,2025-04-01,2025-04-27,Closed Lost,lost
+O000403,A00007,Renewal,Enterprise,Zuri Rouriark,63017.15,2025-04-01,2025-05-16,Closed Won,won
+O000404,A00225,New business,Mid-market,Keld Myrnnaex,12207.64,2025-04-05,2025-04-17,Closed Lost,lost
+O000405,A00191,Expansion,Mid-market,Hollis Griako,7592.15,2025-04-18,2025-05-21,Closed Won,won
+O000406,A00226,New business,SMB,Odo Trothiarn,6880.8,2025-04-19,2025-05-13,Closed Won,won
+O000407,A00227,New business,Enterprise,Xan Triavcaem,107783.45,2025-04-26,2025-06-08,Closed Won,won
+O000408,A00228,New business,Mid-market,Keld Myrnnaex,21700,2025-04-26,2025-05-11,Closed Lost,lost
+O000409,A00229,New business,SMB,Dorin Sàpar,7175,2025-04-27,2025-05-06,Closed Lost,lost
+O000410,A00230,New business,Mid-market,Hollis Griako,21462.2,2025-04-28,2025-05-22,Closed Won,won
+O000411,A00231,New business,Mid-market,Keld Myrnnaex,20111.7,2025-04-29,2025-05-28,Closed Won,won
+O000412,A00050,Renewal,Enterprise,Rhea Gissprialt,100000.5,2025-05-02,2025-06-13,Closed Won,won
+O000413,A00077,Renewal,SMB,Rhea Pouxliass,11154,2025-05-02,2025-06-20,Closed Lost,lost
+O000414,A00129,Renewal,SMB,Dorin Sàpar,9600.79,2025-05-02,2025-06-22,Closed Lost,lost
+O000415,A00076,Renewal,SMB,Dov Qualpound,7421.69,2025-05-02,2025-06-28,Closed Lost,lost
+O000416,A00021,Renewal,SMB,Tove Taenyr,7880.59,2025-05-02,2025-06-12,Closed Lost,lost
+O000417,A00092,Renewal,Mid-market,Keld Myrnnaex,7400,2025-05-02,2025-07-01,Closed Won,won
+O000418,A00182,Renewal,Mid-market,Ivo Nyrkpaer,11651.04,2025-05-02,2025-07-14,Closed Won,won
+O000419,A00180,Renewal,Mid-market,Keld Myrnnaex,14288,2025-05-02,2025-06-27,Closed Won,won
+O000420,A00185,Renewal,Mid-market,Ivo Nyrkpaer,22940.5,2025-05-02,2025-06-27,Closed Won,won
+O000421,A00232,New business,Enterprise,Xan Triavcaem,46625,2025-05-06,2025-06-09,Closed Lost,lost
+O000422,A00233,New business,SMB,Tove Taenyr,6758.85,2025-05-07,2025-05-23,Closed Won,won
+O000423,A00203,Expansion,Mid-market,Keld Myrnnaex,8108.4,2025-05-12,2025-05-31,Closed Won,won
+O000424,A00234,New business,Enterprise,Xan Triavcaem,70825,2025-05-13,2025-06-26,Closed Lost,lost
+O000425,A00235,New business,Mid-market,Keld Myrnnaex,33775,2025-05-13,2025-06-09,Closed Won,won
+O000426,A00236,New business,Mid-market,Keld Myrnnaex,23526.12,2025-05-14,2025-08-04,Closed Won,won
+O000427,A00218,Expansion,SMB,Tove Taenyr,1745.55,2025-05-17,2025-06-01,Closed Won,won
+O000428,A00237,New business,SMB,Tove Taenyr,7024.3,2025-05-21,2025-06-13,Closed Won,won
+O000429,A00238,New business,SMB,Dov Qualpound,6701.45,2025-05-24,2025-06-04,Closed Lost,lost
+O000430,A00129,Expansion,SMB,Dorin Sàpar,4477.61,2025-05-25,2025-06-10,Closed Won,won
+O000431,A00239,New business,Mid-market,Keld Myrnnaex,17194.8,2025-05-26,2025-06-13,Closed Lost,lost
+O000432,A00240,New business,SMB,Dov Qualpound,9471.28,2025-05-26,2025-06-05,Closed Won,won
+O000433,A00088,Expansion,Enterprise,Xan Triavcaem,30524.4,2025-05-29,2025-06-27,Closed Won,won
+O000434,A00209,Expansion,Enterprise,Xan Triavcaem,46162.95,2025-05-29,2025-06-11,Closed Lost,lost
+O000435,A00241,New business,Mid-market,Keld Myrnnaex,11373.25,2025-05-30,2025-06-05,Closed Lost,lost
+O000436,A00242,New business,SMB,Tove Taenyr,6629.7,2025-06-02,2025-06-16,Closed Lost,lost
+O000437,A00128,Renewal,Mid-market,Ivo Nyrkpaer,15934,2025-06-02,2025-07-08,Closed Lost,lost
+O000438,A00135,Renewal,Mid-market,Hollis Griako,20068.75,2025-06-02,2025-08-02,Closed Lost,lost
+O000439,A00243,New business,SMB,Tove Taenyr,6931.05,2025-06-04,2025-06-23,Closed Won,won
+O000440,A00244,New business,SMB,Rhea Pouxliass,6500.55,2025-06-04,2025-06-25,Closed Lost,lost
+O000441,A00240,Expansion,SMB,Dov Qualpound,2676.34,2025-06-06,2025-06-16,Closed Won,won
+O000442,A00245,New business,Mid-market,Hollis Griako,14528,2025-06-08,2025-07-01,Closed Won,won
+O000443,A00246,New business,SMB,Rhea Pouxliass,10250,2025-06-09,2025-06-24,Closed Lost,lost
+O000444,A00247,New business,Mid-market,Hollis Griako,17460.18,2025-06-11,2025-07-18,Closed Won,won
+O000445,A00248,New business,SMB,Tove Taenyr,7180.24,2025-06-14,2025-06-23,Closed Lost,lost
+O000446,A00161,Expansion,SMB,Dov Qualpound,1657.5,2025-06-18,2025-07-12,Closed Lost,lost
+O000447,A00249,New business,SMB,Tove Taenyr,7175,2025-06-19,2025-06-30,Closed Won,won
+O000448,A00250,New business,SMB,Tove Taenyr,6715.8,2025-06-19,2025-06-27,Closed Lost,lost
+O000449,A00251,New business,SMB,Dov Qualpound,6952.55,2025-06-20,2025-07-17,Closed Won,won
+O000450,A00060,Expansion,Mid-market,Sian Draquou,9600,2025-06-20,2025-07-03,Closed Won,won
+O000451,A00230,Expansion,Mid-market,Hollis Griako,6090.9,2025-06-21,2025-07-08,Closed Lost,lost
+O000452,A00252,New business,SMB,Dov Qualpound,7175,2025-06-23,2025-07-02,Closed Lost,lost
+O000453,A00253,New business,Enterprise,Rhea Gissprialt,55025,2025-06-23,2025-08-22,Closed Lost,lost
+O000454,A00254,New business,SMB,Tove Taenyr,6270.95,2025-06-28,2025-07-05,Closed Lost,lost
+O000455,A00255,New business,SMB,Dorin Sàpar,6385.75,2025-06-28,2025-07-04,Closed Lost,lost
+O000456,A00256,New business,Enterprise,Rhea Gissprialt,91000,2025-06-29,2025-08-01,Closed Won,won
+O000457,A00257,New business,Mid-market,Ivo Nyrkpaer,22704,2025-06-30,2025-07-19,Closed Lost,lost
+O000458,A00258,New business,Enterprise,Rhea Gissprialt,71186.5,2025-07-01,2025-08-17,Closed Won,won
+O000459,A00259,New business,Mid-market,Keld Myrnnaex,10332.96,2025-07-02,2025-08-16,Closed Lost,lost
+O000460,A00260,New business,SMB,Odo Trothiarn,9029.15,2025-07-07,2025-07-24,Closed Lost,lost
+O000461,A00029,Expansion,Enterprise,Rhea Gissprialt,27058.62,2025-07-07,2025-07-31,Closed Won,won
+O000462,A00261,New business,SMB,Tove Taenyr,8281,2025-07-09,2025-07-20,Closed Lost,lost
+O000463,A00262,New business,Mid-market,Sian Draquou,10864,2025-07-11,2025-08-21,Closed Won,won
+O000464,A00263,New business,Mid-market,Ivo Nyrkpaer,21926.52,2025-07-11,2025-10-11,Closed Won,won
+O000465,A00264,New business,SMB,Dov Qualpound,9403.32,2025-07-15,2025-07-30,Closed Lost,lost
+O000466,A00162,Expansion,Mid-market,Ivo Nyrkpaer,9050,2025-07-19,2025-08-04,Closed Won,won
+O000467,A00237,Expansion,SMB,Tove Taenyr,3956.4,2025-07-21,2025-07-27,Closed Lost,lost
+O000468,A00240,Expansion,SMB,Dov Qualpound,3000,2025-07-23,2025-08-06,Closed Won,won
+O000469,A00265,New business,Mid-market,Hollis Griako,12445,2025-07-24,2025-08-14,Closed Lost,lost
+O000470,A00108,Expansion,Enterprise,Xan Triavcaem,23063.64,2025-07-30,2025-08-23,Closed Lost,lost
+O000471,A00266,New business,SMB,Dov Qualpound,7175,2025-08-01,2025-08-20,Closed Lost,lost
+O000472,A00092,Renewal,Mid-market,Keld Myrnnaex,24037,2025-08-02,2025-09-28,Closed Lost,lost
+O000473,A00192,Renewal,SMB,Dorin Sàpar,16393,2025-08-02,2025-10-02,Closed Lost,lost
+O000474,A00143,Renewal,SMB,Dov Qualpound,7768.8,2025-08-02,2025-09-03,Closed Lost,lost
+O000475,A00139,Renewal,Mid-market,Ivo Nyrkpaer,19976,2025-08-02,2025-09-02,Closed Lost,lost
+O000476,A00138,Renewal,Mid-market,Keld Myrnnaex,14117.68,2025-08-02,2025-09-09,Closed Lost,lost
+O000477,A00188,Renewal,Mid-market,Hollis Griako,26854.8,2025-08-02,2025-10-11,Closed Won,won
+O000478,A00197,Renewal,Mid-market,Ivo Nyrkpaer,13865,2025-08-02,2025-10-16,Closed Won,won
+O000479,A00010,Renewal,SMB,Dorin Sàpar,6737.35,2025-08-02,2025-10-30,Closed Won,won
+O000480,A00267,New business,SMB,Rhea Pouxliass,11461.16,2025-08-03,2025-08-16,Closed Lost,lost
+O000481,A00268,New business,Enterprise,Rhea Gissprialt,54298.4,2025-08-03,2025-08-26,Closed Lost,lost
+O000482,A00269,New business,Enterprise,Rhea Gissprialt,67138.12,2025-08-04,2025-10-08,Closed Won,won
+O000483,A00270,New business,Enterprise,Xan Triavcaem,60700,2025-08-07,2025-10-15,Closed Lost,lost
+O000484,A00271,New business,SMB,Dorin Sàpar,6916.7,2025-08-07,2025-08-23,Closed Lost,lost
+O000485,A00272,New business,Enterprise,Rhea Gissprialt,42072,2025-08-08,2025-10-22,Closed Won,won
+O000486,A00273,New business,Enterprise,Xan Triavcaem,31325,2025-08-08,2025-10-10,Closed Won,won
+O000487,A00249,Expansion,SMB,Tove Taenyr,3186.24,2025-08-09,2025-08-13,Closed Lost,lost
+O000488,A00274,New business,SMB,Tove Taenyr,7250,2025-08-13,2025-08-22,Closed Lost,lost
+O000489,A00275,New business,Mid-market,Hollis Griako,33995.97,2025-08-14,2025-09-01,Closed Lost,lost
+O000490,A00276,New business,Enterprise,Xan Triavcaem,39728.85,2025-08-15,2025-09-01,Closed Lost,lost
+O000491,A00277,New business,SMB,Rhea Pouxliass,12342.4,2025-08-18,2025-08-25,Closed Lost,lost
+O000492,A00278,New business,SMB,Dov Qualpound,7024.3,2025-08-24,2025-08-30,Closed Lost,lost
+O000493,A00279,New business,Mid-market,Sian Draquou,33733.24,2025-08-26,2025-10-02,Closed Lost,lost
+O000494,A00280,New business,Enterprise,Rhea Gissprialt,75776.8,2025-08-26,2025-10-23,Closed Won,won
+O000495,A00281,New business,Mid-market,Keld Myrnnaex,31034,2025-08-26,2025-10-02,Closed Lost,lost
+O000496,A00282,New business,SMB,Rhea Pouxliass,7175,2025-08-31,2025-10-15,Closed Won,won
+O000497,A00147,Renewal,Mid-market,Hollis Griako,26950,2025-09-01,2025-09-29,Closed Lost,lost
+O000498,A00045,Renewal,Enterprise,Zuri Rouriark,91392,2025-09-01,2025-12-09,Closed Won,won
+O000499,A00091,Renewal,SMB,Dov Qualpound,9801.28,2025-09-01,2025-11-12,Closed Lost,lost
+O000500,A00088,Renewal,Enterprise,Xan Triavcaem,83803.2,2025-09-01,2025-11-11,Closed Won,won
+O000501,A00056,Renewal,Enterprise,Rhea Gissprialt,103375,2025-09-01,2025-10-26,Closed Won,won
+O000502,A00193,Renewal,Enterprise,Xan Triavcaem,62656.2,2025-09-01,2025-11-08,Closed Won,won
+O000503,A00283,New business,SMB,Dorin Sàpar,9138.36,2025-09-03,2025-09-19,Closed Lost,lost
+O000504,A00284,New business,Mid-market,Keld Myrnnaex,23140,2025-09-04,2025-10-22,Closed Won,won
+O000505,A00285,New business,Enterprise,Rhea Gissprialt,42453,2025-09-08,2025-11-11,Closed Won,won
+O000506,A00286,New business,Mid-market,Ivo Nyrkpaer,26797.48,2025-09-09,2025-10-09,Closed Won,won
+O000507,A00022,Expansion,SMB,Zuri Rouriark,2625,2025-09-09,2025-10-17,Closed Won,won
+O000508,A00287,New business,SMB,Tove Taenyr,10171.45,2025-09-16,2025-10-14,Closed Won,won
+O000509,A00288,New business,Mid-market,Sian Draquou,22444.88,2025-09-16,2025-10-20,Closed Won,won
+O000510,A00289,New business,Mid-market,Sian Draquou,26418.47,2025-09-17,2025-09-25,Closed Lost,lost
+O000511,A00290,New business,Mid-market,Hollis Griako,14974.16,2025-09-22,2025-10-09,Closed Won,won
+O000512,A00050,Expansion,Enterprise,Rhea Gissprialt,23359.19,2025-09-22,2025-10-04,Closed Lost,lost
+O000513,A00291,New business,SMB,Dov Qualpound,6751.7,2025-09-24,2025-10-08,Closed Won,won
+O000514,A00226,Expansion,SMB,Odo Trothiarn,2264.4,2025-09-24,2025-09-29,Closed Lost,lost
+O000515,A00292,New business,SMB,Rhea Pouxliass,5474.55,2025-09-25,2025-10-08,Closed Lost,lost
+O000516,A00293,New business,Enterprise,Rhea Gissprialt,62613.04,2025-09-25,2025-10-26,Closed Lost,lost
+O000517,A00294,New business,Enterprise,Xan Triavcaem,58894.5,2025-09-30,2025-10-22,Closed Won,won
+O000518,A00097,Renewal,Enterprise,Xan Triavcaem,93059.66,2025-10-02,2026-01-15,Closed Won,won
+O000519,A00295,New business,Mid-market,Sian Draquou,19075,2025-10-21,2025-11-09,Closed Lost,lost
+O000520,A00296,New business,SMB,Rhea Pouxliass,6873,2025-10-21,2026-01-07,Closed Won,won
+O000521,A00297,New business,SMB,Rhea Pouxliass,6794.7,2025-10-22,2026-01-01,Closed Won,won
+O000522,A00298,New business,Mid-market,Sian Draquou,18402.32,2025-10-23,2025-11-21,Closed Lost,lost
+O000523,A00153,Expansion,Mid-market,Hollis Griako,9594.44,2025-10-23,2026-01-16,Closed Won,won
+O000524,A00299,New business,Mid-market,Ivo Nyrkpaer,24175,2025-10-25,2026-01-17,Closed Won,won
+O000525,A00300,New business,Mid-market,Ivo Nyrkpaer,11989.25,2025-10-25,2026-01-14,Closed Won,won
+O000526,A00235,Expansion,Mid-market,Keld Myrnnaex,5794.2,2025-10-31,2026-01-12,Closed Won,won
+O000527,A00151,Renewal,Mid-market,Hollis Griako,22284.68,2025-11-02,2025-12-05,Closed Lost,lost
+O000528,A00157,Renewal,SMB,Odo Trothiarn,13726.16,2025-11-02,2025-12-03,Closed Lost,lost
+O000529,A00153,Renewal,Mid-market,Hollis Griako,38557.65,2025-11-02,2025-12-15,Closed Lost,lost
+O000530,A00200,Renewal,Mid-market,Sian Draquou,18437.71,2025-11-02,2026-01-07,Closed Won,won
+O000531,A00203,Renewal,Mid-market,Keld Myrnnaex,27899.41,2025-11-02,2026-01-01,Closed Won,won
+O000532,A00213,Renewal,Mid-market,Keld Myrnnaex,23804.8,2025-11-02,2026-01-22,Closed Won,won
+O000533,A00209,Renewal,Enterprise,Xan Triavcaem,21654.4,2025-11-02,2026-01-10,Closed Won,won
+O000534,A00301,New business,SMB,Odo Trothiarn,8678.03,2025-11-04,2026-01-05,Closed Won,won
+O000535,A00302,New business,SMB,Odo Trothiarn,6916.7,2025-11-05,2026-01-06,Closed Won,won
+O000536,A00303,New business,SMB,Tove Taenyr,6723,2025-11-05,2026-01-09,Closed Won,won
+O000537,A00247,Expansion,Mid-market,Hollis Griako,4350,2025-11-07,2026-01-03,Closed Won,won
+O000538,A00304,New business,SMB,Odo Trothiarn,6830.6,2025-11-08,2026-01-03,Closed Won,won
+O000539,A00305,New business,Mid-market,Ivo Nyrkpaer,26988.5,2025-11-10,2025-12-07,Closed Lost,lost
+O000540,A00306,New business,Mid-market,Keld Myrnnaex,21678.44,2025-11-11,2025-12-08,Closed Lost,lost
+O000541,A00307,New business,Mid-market,Hollis Griako,18500,2025-11-13,2025-12-04,Closed Lost,lost
+O000542,A00308,New business,Mid-market,Sian Draquou,10475,2025-11-15,2025-11-23,Closed Lost,lost
+O000543,A00180,Expansion,Mid-market,Keld Myrnnaex,7432.72,2025-11-16,2025-11-26,Closed Lost,lost
+O000544,A00309,New business,SMB,Rhea Pouxliass,9800,2025-11-17,2026-01-07,Closed Won,won
+O000545,A00310,New business,SMB,Rhea Pouxliass,9110.32,2025-11-18,2025-11-28,Closed Lost,lost
+O000546,A00311,New business,Mid-market,Keld Myrnnaex,14950,2025-11-18,2026-01-12,Closed Won,won
+O000547,A00312,New business,SMB,Odo Trothiarn,9808.75,2025-11-22,2026-01-15,Closed Won,won
+O000548,A00313,New business,Enterprise,Rhea Gissprialt,89331.24,2025-11-22,2025-12-23,Closed Lost,lost
+O000549,A00226,Expansion,SMB,Odo Trothiarn,3536,2025-11-25,2025-12-05,Closed Lost,lost
+O000550,A00314,New business,SMB,Rhea Pouxliass,8199.3,2025-11-26,2025-11-30,Closed Lost,lost
+O000551,A00315,New business,SMB,Tove Taenyr,8172.3,2025-11-29,2026-01-08,Closed Won,won
+O000552,A00316,New business,Mid-market,Ivo Nyrkpaer,20044.75,2025-11-30,2026-01-25,Closed Lost,lost
+O000553,A00108,Renewal,Enterprise,Xan Triavcaem,55413.62,2025-11-30,2026-02-04,Closed Lost,lost
+O000554,A00161,Renewal,SMB,Dov Qualpound,6398.64,2025-11-30,2025-12-23,Closed Lost,lost
+O000555,A00023,Renewal,Enterprise,Zuri Rouriark,57744.14,2025-11-30,2026-02-16,Closed Won,won
+O000556,A00052,Renewal,Enterprise,Rhea Gissprialt,78800.37,2025-11-30,2026-01-11,Closed Won,won
+O000557,A00216,Renewal,SMB,Odo Trothiarn,6902.35,2025-11-30,2026-01-11,Closed Won,won
+O000558,A00317,New business,SMB,Tove Taenyr,7188.05,2025-12-01,2025-12-12,Closed Lost,lost
+O000559,A00318,New business,SMB,Dov Qualpound,6837.75,2025-12-01,2025-12-13,Closed Lost,lost
+O000560,A00319,New business,Mid-market,Keld Myrnnaex,13525,2025-12-02,2025-12-22,Closed Lost,lost
+O000561,A00227,Expansion,Enterprise,Xan Triavcaem,19866,2025-12-10,2026-02-18,Closed Won,won
+O000562,A00209,Expansion,Enterprise,Xan Triavcaem,24143.4,2025-12-11,2025-12-25,Closed Lost,lost
+O000563,A00320,New business,SMB,Rhea Pouxliass,6902.35,2025-12-13,2025-12-19,Closed Lost,lost
+O000564,A00321,New business,SMB,Tove Taenyr,7175,2025-12-13,2025-12-24,Closed Lost,lost
+O000565,A00322,New business,Mid-market,Hollis Griako,19950.3,2025-12-14,2026-01-03,Closed Lost,lost
+O000566,A00323,New business,Mid-market,Hollis Griako,17959.11,2025-12-14,2026-01-19,Closed Won,won
+O000567,A00324,New business,SMB,Dorin Sàpar,5811.75,2025-12-15,2026-01-13,Closed Won,won
+O000568,A00237,Expansion,SMB,Tove Taenyr,2236.52,2025-12-17,2025-12-23,Closed Lost,lost
+O000569,A00218,Expansion,SMB,Tove Taenyr,2265.6,2025-12-25,2026-01-07,Closed Lost,lost
+O000570,A00325,New business,SMB,Odo Trothiarn,5381.25,2025-12-26,2026-01-21,Closed Won,won
+O000571,A00326,New business,Enterprise,Rhea Gissprialt,65199.55,2025-12-28,2026-01-12,Closed Lost,lost
+O000572,A00247,Expansion,Mid-market,Hollis Griako,3000,2025-12-29,2026-01-11,Closed Lost,lost
+O000573,A00215,Renewal,Enterprise,Rhea Gissprialt,41650,2025-12-31,2026-04-09,Closed Lost,lost
+O000574,A00060,Renewal,Mid-market,Sian Draquou,39780.75,2025-12-31,2026-03-07,Closed Lost,lost
+O000575,A00218,Renewal,SMB,Tove Taenyr,9407.22,2025-12-31,2026-02-25,Closed Won,won
+O000576,A00113,Renewal,Mid-market,Sian Draquou,39986.2,2025-12-31,2026-02-21,Closed Won,won
+O000577,A00221,Renewal,SMB,Dorin Sàpar,11525,2025-12-31,2026-02-11,Closed Won,won
+O000578,A00327,New business,SMB,Tove Taenyr,13842.62,2026-01-04,2026-01-15,Closed Won,won
+O000579,A00328,New business,SMB,Odo Trothiarn,7271.92,2026-01-05,2026-01-17,Closed Lost,lost
+O000580,A00329,New business,SMB,Rhea Pouxliass,21984,2026-01-05,2026-01-14,Closed Lost,lost
+O000581,A00330,New business,SMB,Odo Trothiarn,8583.76,2026-01-12,2026-01-27,Closed Lost,lost
+O000582,A00331,New business,Mid-market,Hollis Griako,22225,2026-01-13,2026-01-20,Closed Lost,lost
+O000583,A00332,New business,Mid-market,Ivo Nyrkpaer,28193,2026-01-14,2026-03-05,Closed Lost,lost
+O000584,A00333,New business,SMB,Dov Qualpound,6844.95,2026-01-15,2026-01-23,Closed Lost,lost
+O000585,A00334,New business,SMB,Odo Trothiarn,7175,2026-01-22,2026-01-29,Closed Lost,lost
+O000586,A00335,New business,Mid-market,Sian Draquou,34521.5,2026-01-22,2026-02-10,Closed Lost,lost
+O000587,A00336,New business,Mid-market,Keld Myrnnaex,31487.3,2026-01-24,2026-03-03,Closed Lost,lost
+O000588,A00162,Renewal,Mid-market,Ivo Nyrkpaer,35966,2026-01-30,2026-03-25,Closed Lost,lost
+O000589,A00168,Renewal,Mid-market,Ivo Nyrkpaer,13475,2026-01-30,2026-03-07,Closed Won,won
+O000590,A00065,Renewal,SMB,Dorin Sàpar,11289.4,2026-01-30,2026-03-27,Closed Won,won
+O000591,A00119,Renewal,SMB,Rhea Pouxliass,8853.6,2026-01-30,2026-03-05,Closed Won,won
+O000592,A00223,Renewal,Mid-market,Hollis Griako,22750.62,2026-01-30,2026-04-28,Closed Won,won
+O000593,A00022,Renewal,SMB,Zuri Rouriark,10850,2026-01-30,2026-04-01,Closed Won,won
+O000594,A00230,Expansion,Mid-market,Hollis Griako,7170.2,2026-02-04,2026-02-12,Closed Lost,lost
+O000595,A00337,New business,Mid-market,Sian Draquou,21700,2026-02-11,2026-03-10,Closed Won,won
+O000596,A00050,Expansion,Enterprise,Rhea Gissprialt,21125,2026-02-13,2026-02-24,Closed Lost,lost
+O000597,A00023,Expansion,Enterprise,Zuri Rouriark,22475,2026-02-23,2026-03-22,Closed Lost,lost
+O000598,A00338,New business,Mid-market,Sian Draquou,32852.3,2026-02-26,2026-03-12,Closed Lost,lost
+O000599,A00339,New business,Mid-market,Keld Myrnnaex,18775,2026-03-02,2026-03-11,Closed Lost,lost
+O000600,A00340,New business,Enterprise,Xan Triavcaem,34719,2026-03-02,2026-03-29,Closed Won,won
+O000601,A00038,Renewal,Enterprise,Rhea Gissprialt,91100,2026-03-02,2026-03-31,Closed Lost,lost
+O000602,A00226,Renewal,SMB,Odo Trothiarn,6862.9,2026-03-02,2026-04-29,Closed Won,won
+O000603,A00191,Renewal,Mid-market,Hollis Griako,7850,2026-03-02,2026-05-30,Closed Won,won
+O000604,A00233,Renewal,SMB,Tove Taenyr,5979.2,2026-03-02,2026-04-02,Closed Won,won
+O000605,A00231,Renewal,Mid-market,Keld Myrnnaex,20139.5,2026-03-02,2026-04-26,Closed Won,won
+O000606,A00341,New business,Enterprise,Rhea Gissprialt,67150,2026-03-04,2026-03-24,Closed Lost,lost
+O000607,A00342,New business,SMB,Odo Trothiarn,8675,2026-03-06,2026-03-24,Closed Lost,lost
+O000608,A00343,New business,Mid-market,Keld Myrnnaex,12793.35,2026-03-07,2026-03-31,Closed Won,won
+O000609,A00235,Expansion,Mid-market,Keld Myrnnaex,7892.5,2026-03-07,2026-03-24,Closed Won,won
+O000610,A00344,New business,SMB,Rhea Pouxliass,6866.45,2026-03-09,2026-03-18,Closed Lost,lost
+O000611,A00223,Expansion,Mid-market,Hollis Griako,11675,2026-03-10,2026-03-28,Closed Won,won
+O000612,A00345,New business,Mid-market,Ivo Nyrkpaer,18029.4,2026-03-11,2026-03-28,Closed Lost,lost
+O000613,A00346,New business,SMB,Tove Taenyr,6672.75,2026-03-14,2026-03-30,Closed Won,won
+O000614,A00347,New business,Mid-market,Hollis Griako,12716.16,2026-03-14,2026-04-14,Closed Won,won
+O000615,A00348,New business,Enterprise,Xan Triavcaem,45443.52,2026-03-16,2026-04-08,Closed Lost,lost
+O000616,A00349,New business,SMB,Dov Qualpound,6959.75,2026-03-17,2026-03-28,Closed Lost,lost
+O000617,A00350,New business,Enterprise,Rhea Gissprialt,48646.76,2026-03-19,2026-05-27,Closed Won,won
+O000618,A00351,New business,SMB,Dorin Sàpar,6694.3,2026-03-23,2026-04-15,Closed Lost,lost
+O000619,A00352,New business,Mid-market,Sian Draquou,26359.75,2026-03-24,2026-06-02,Closed Won,won
+O000620,A00353,New business,SMB,Dov Qualpound,6844.95,2026-03-27,2026-04-07,Closed Lost,lost
+O000621,A00354,New business,Enterprise,Xan Triavcaem,105266.15,2026-03-27,2026-06-15,Closed Lost,lost
+O000622,A00355,New business,SMB,Odo Trothiarn,11372.9,2026-03-29,2026-04-11,Closed Lost,lost
+O000623,A00356,New business,Mid-market,Keld Myrnnaex,7089.2,2026-03-30,2026-04-28,Closed Won,won
+O000624,A00357,New business,SMB,Dov Qualpound,7135.58,2026-03-31,2026-04-12,Closed Lost,lost
+O000625,A00358,New business,SMB,Dorin Sàpar,12216,2026-04-01,2026-04-29,Closed Won,won
+O000626,A00007,Renewal,Enterprise,Zuri Rouriark,63025,2026-04-01,2026-05-29,Closed Won,won
+O000627,A00175,Renewal,Enterprise,Xan Triavcaem,64992,2026-04-01,2026-05-31,Closed Won,won
+O000628,A00029,Renewal,Enterprise,Rhea Gissprialt,141547.7,2026-04-01,2026-05-14,Closed Won,won
+O000629,A00240,Renewal,SMB,Dov Qualpound,12850,2026-04-01,2026-05-03,Closed Lost,lost
+O000630,A00235,Renewal,Mid-market,Keld Myrnnaex,48875.6,2026-04-01,2026-06-15,Closed Won,won
+O000631,A00237,Renewal,SMB,Dorin Sàpar,7175,2026-04-01,2026-05-24,Closed Lost,lost
+O000632,A00243,Renewal,SMB,Dov Qualpound,6953.6,2026-04-01,2026-05-09,Closed Lost,lost
+O000633,A00249,Renewal,SMB,Odo Trothiarn,7560.45,2026-04-01,2026-08-01,Closed Won,won
+O000634,A00018,Renewal,Enterprise,Xan Triavcaem,53094.25,2026-04-01,2026-07-08,Closed Won,won
+O000635,A00359,New business,SMB,Tove Taenyr,6644.05,2026-04-02,2026-04-22,Closed Lost,lost
+O000636,A00233,Expansion,SMB,Tove Taenyr,846,2026-04-06,2026-04-14,Closed Lost,lost
+O000637,A00209,Expansion,Enterprise,Xan Triavcaem,20248.65,2026-04-06,2026-06-08,Closed Won,won
+O000638,A00360,New business,Mid-market,Keld Myrnnaex,20962,2026-04-07,2026-05-18,Closed Won,won
+O000639,A00221,Expansion,SMB,Dorin Sàpar,3150,2026-04-07,2026-04-16,Closed Won,won
+O000640,A00361,New business,SMB,Dov Qualpound,8304.46,2026-04-11,2026-04-18,Closed Lost,lost
+O000641,A00362,New business,SMB,Rhea Pouxliass,8675,2026-04-15,2026-04-28,Closed Won,won
+O000642,A00340,Expansion,Enterprise,Xan Triavcaem,32098.43,2026-04-21,2026-05-01,Closed Lost,lost
+O000643,A00363,New business,SMB,Rhea Pouxliass,10274.12,2026-04-22,2026-05-09,Closed Won,won
+O000644,A00364,New business,SMB,Odo Trothiarn,6500.55,2026-04-24,2026-05-02,Closed Lost,lost
+O000645,A00365,New business,Enterprise,Xan Triavcaem,64761.01,2026-04-25,2026-05-17,Closed Lost,lost
+O000646,A00366,New business,Enterprise,Xan Triavcaem,63369.55,2026-04-25,2026-06-28,Closed Lost,lost
+O000647,A00367,New business,SMB,Rhea Pouxliass,7002.8,2026-04-26,2026-05-08,Closed Lost,lost
+O000648,A00184,Renewal,Mid-market,Keld Myrnnaex,18709.02,2026-05-02,2026-06-05,Closed Lost,lost
+O000649,A00050,Renewal,Enterprise,Rhea Gissprialt,103007.85,2026-05-02,2026-06-27,Closed Won,won
+O000650,A00180,Renewal,Mid-market,Keld Myrnnaex,15030.46,2026-05-02,2026-06-19,Closed Lost,lost
+O000651,A00185,Renewal,Mid-market,Ivo Nyrkpaer,22965.18,2026-05-02,2026-06-21,Closed Lost,lost
+O000652,A00245,Renewal,Mid-market,Hollis Griako,14525,2026-05-02,2026-07-04,Closed Won,won
+O000653,A00251,Renewal,SMB,Dov Qualpound,7295.67,2026-05-02,2026-06-12,Closed Lost,lost
+O000654,A00247,Renewal,Mid-market,Hollis Griako,22919.88,2026-05-02,2026-07-26,Closed Won,won
+O000655,A00368,New business,SMB,Dov Qualpound,7396.25,2026-05-05,2026-06-13,Closed Won,won
+O000656,A00301,Expansion,SMB,Odo Trothiarn,2744.36,2026-05-06,2026-05-21,Closed Won,won
+O000657,A00369,New business,SMB,Dorin Sàpar,9026,2026-05-07,2026-05-21,Closed Lost,lost
+O000658,A00370,New business,SMB,Dov Qualpound,6852.1,2026-05-08,2026-05-18,Closed Lost,lost
+O000659,A00371,New business,SMB,Rhea Pouxliass,6665.55,2026-05-13,2026-05-26,Closed Lost,lost
+O000660,A00372,New business,Mid-market,Keld Myrnnaex,11075,2026-05-14,2026-06-21,Closed Won,won
+O000661,A00373,New business,SMB,Rhea Pouxliass,6467,2026-05-15,2026-05-27,Closed Lost,lost
+O000662,A00374,New business,SMB,Rhea Pouxliass,7074.55,2026-05-16,2026-06-01,Closed Lost,lost
+O000663,A00375,New business,Mid-market,Sian Draquou,27843.2,2026-05-16,2026-06-01,Closed Lost,lost
+O000664,A00376,New business,Mid-market,Keld Myrnnaex,14479.38,2026-05-17,2026-06-13,Closed Lost,lost
+O000665,A00185,Expansion,Mid-market,Ivo Nyrkpaer,9350,2026-05-17,2026-06-15,Closed Won,won
+O000666,A00010,Expansion,SMB,Dorin Sàpar,4561.9,2026-05-18,2026-06-01,Closed Won,won
+O000667,A00258,Expansion,Enterprise,Rhea Gissprialt,28172,2026-05-18,2026-06-19,Closed Won,won
+O000668,A00377,New business,Mid-market,Hollis Griako,19602.92,2026-05-19,2026-06-11,Closed Lost,lost
+O000669,A00378,New business,Mid-market,Keld Myrnnaex,20381.2,2026-05-23,2026-07-14,Closed Won,won
+O000670,A00018,Expansion,Enterprise,Xan Triavcaem,22950,2026-05-27,2026-06-29,Closed Lost,lost
+O000671,A00379,New business,SMB,Odo Trothiarn,6493.4,2026-05-28,2026-06-08,Closed Lost,lost
+O000672,A00380,New business,SMB,Rhea Pouxliass,6780.4,2026-05-28,2026-07-08,Closed Won,won
+O000673,A00247,Expansion,Mid-market,Hollis Griako,8382.65,2026-05-28,2026-07-12,Closed Won,won
+O000674,A00381,New business,SMB,Odo Trothiarn,8150,2026-05-29,2026-06-27,Closed Lost,lost
+O000675,A00382,New business,SMB,Rhea Pouxliass,7017.15,2026-05-31,2026-06-07,Closed Lost,lost
+O000676,A00383,New business,SMB,Odo Trothiarn,8739.8,2026-06-01,2026-06-23,Closed Won,won
+O000677,A00384,New business,SMB,Faro Goskshirn,6163.3,2026-06-02,2026-06-12,Closed Lost,lost
+O000678,A00256,Renewal,Enterprise,Rhea Gissprialt,134425,2026-06-02,2026-08-05,Closed Won,won
+O000679,A00236,Renewal,Mid-market,Keld Myrnnaex,24204.96,2026-06-02,2026-07-25,Closed Lost,lost
+O000680,A00258,Renewal,Enterprise,Rhea Gissprialt,74750,2026-06-02,2026-07-21,Closed Won,won
+O000681,A00385,New business,Mid-market,Sian Draquou,18659.2,2026-06-04,2026-07-01,Closed Won,won
+O000682,A00386,New business,SMB,Odo Trothiarn,6837.75,2026-06-07,2026-06-30,Closed Won,won
+O000683,A00325,Expansion,SMB,Odo Trothiarn,2273.25,2026-06-08,2026-06-23,Closed Lost,lost
+O000684,A00387,New business,SMB,Faro Goskshirn,7325,2026-06-11,2026-06-22,Closed Lost,lost
+O000685,A00388,New business,SMB,Rhea Pouxliass,7074.4,2026-06-14,2026-06-25,Closed Lost,lost
+O000686,A00216,Expansion,SMB,Odo Trothiarn,2087.85,2026-06-16,2026-06-26,Closed Won,won
+O000687,A00389,New business,Mid-market,Ivo Nyrkpaer,26096.04,2026-06-18,2026-07-15,Closed Lost,lost
+O000688,A00390,New business,SMB,Dov Qualpound,10550,2026-06-19,2026-07-10,Closed Won,won
+O000689,A00391,New business,Mid-market,Keld Myrnnaex,17525,2026-06-23,2026-07-07,Closed Lost,lost
+O000690,A00392,New business,Mid-market,Hollis Griako,21257.3,2026-06-24,2026-08-20,Closed Won,won
+O000691,A00363,Expansion,SMB,Rhea Pouxliass,1271.1,2026-06-28,2026-07-10,Closed Won,won
+O000692,A00393,New business,SMB,Dov Qualpound,6938.2,2026-07-05,2026-07-23,Closed Won,won
+O000693,A00007,Expansion,Enterprise,Zuri Rouriark,14770.56,2026-07-10,2026-08-24,Closed Lost,lost
+O000694,A00394,New business,SMB,Faro Goskshirn,7866.12,2026-07-12,2026-07-21,Closed Won,won
+O000695,A00395,New business,Mid-market,Sian Draquou,13174.55,2026-07-20,2026-08-19,Closed Lost,lost
+O000696,A00396,New business,Mid-market,Sian Draquou,22840.53,2026-07-27,2026-08-24,Closed Won,won
+O000697,A00397,New business,Mid-market,Hollis Griako,12441.6,2026-07-31,2026-08-30,Closed Won,won
+O000698,A00398,New business,SMB,Dov Qualpound,9548.92,2026-08-02,2026-08-28,Closed Lost,lost
+O000699,A00399,New business,Enterprise,Rhea Gissprialt,48163.5,2026-08-02,2026-09-13,Closed Lost,lost
+O000700,A00084,Renewal,Mid-market,Sian Draquou,21657.84,2026-08-02,2026-09-05,Closed Lost,lost
+O000701,A00191,Renewal,Mid-market,Hollis Griako,16550,2026-08-02,2026-08-23,Closed Lost,lost
+O000702,A00145,Renewal,SMB,Odo Trothiarn,7325,2026-08-02,2026-09-26,Closed Lost,lost
+O000703,A00269,Renewal,Enterprise,Rhea Gissprialt,69153,2026-08-02,2026-10-07,Closed Lost,lost
+O000704,A00286,Renewal,Mid-market,Ivo Nyrkpaer,27600,2026-08-02,2026-08-30,Closed Lost,lost
+O000705,A00290,Renewal,Mid-market,Hollis Griako,15754.08,2026-08-02,2026-10-12,Closed Won,won
+O000706,A00273,Renewal,Enterprise,Xan Triavcaem,31291.2,2026-08-02,2026-10-17,Closed Won,won
+O000707,A00263,Renewal,Mid-market,Ivo Nyrkpaer,22557.26,2026-08-02,2026-10-14,Closed Won,won
+O000708,A00188,Renewal,Mid-market,Hollis Griako,28214.55,2026-08-02,2026-10-31,Closed Won,won
+O000709,A00282,Renewal,SMB,Rhea Pouxliass,7425.06,2026-08-02,2026-09-29,Closed Lost,lost
+O000710,A00288,Renewal,Mid-market,Sian Draquou,23134.5,2026-08-02,2026-11-04,Closed Won,won
+O000711,A00272,Renewal,Enterprise,Rhea Gissprialt,42050,2026-08-02,2026-10-23,Closed Won,won
+O000712,A00284,Renewal,Mid-market,Keld Myrnnaex,24269.48,2026-08-02,2026-10-02,Closed Won,won
+O000713,A00294,Renewal,Enterprise,Xan Triavcaem,60625,2026-08-02,2026-10-21,Closed Won,won
+O000714,A00280,Renewal,Enterprise,Rhea Gissprialt,75759.89,2026-08-02,2026-10-03,Closed Won,won
+O000715,A00010,Renewal,SMB,Dorin Sàpar,11626.24,2026-08-02,2026-10-11,Closed Won,won
+O000716,A00400,New business,Mid-market,Keld Myrnnaex,13560,2026-08-10,2026-10-10,Closed Won,won
+O000717,A00309,Expansion,SMB,Rhea Pouxliass,1200,2026-08-10,2026-10-10,Closed Won,won
+O000718,A00401,New business,Mid-market,Sian Draquou,28158.31,2026-08-11,2026-10-06,Closed Won,won
+O000719,A00402,New business,SMB,Faro Goskshirn,6658.4,2026-08-14,2026-08-24,Closed Lost,lost
+O000720,A00403,New business,SMB,Rhea Pouxliass,7928.95,2026-08-20,2026-08-27,Closed Lost,lost
+O000721,A00258,Expansion,Enterprise,Rhea Gissprialt,22684.26,2026-08-26,2026-09-30,Closed Lost,lost
+O000722,A00404,New business,SMB,Pell Quusern,8072.44,2026-08-27,2026-09-07,Closed Lost,lost
+O000723,A00405,New business,Mid-market,Hollis Griako,30450.56,2026-08-28,2026-10-11,Closed Won,won
+O000724,A00280,Expansion,Enterprise,Rhea Gissprialt,19109.53,2026-08-28,2026-10-01,Closed Lost,lost
+O000725,A00406,New business,SMB,Dorin Sàpar,6780.4,2026-09-01,2026-09-30,Closed Lost,lost
+O000726,A00056,Renewal,Enterprise,Rhea Gissprialt,106455.8,2026-09-01,2026-10-25,Closed Lost,lost
+O000727,A00193,Renewal,Enterprise,Xan Triavcaem,65800,2026-09-01,2026-11-10,Closed Won,won
+O000728,A00088,Renewal,Enterprise,Xan Triavcaem,83828.3,2026-09-01,2026-11-03,Closed Won,won
+O000729,A00285,Renewal,Enterprise,Rhea Gissprialt,43746.95,2026-09-01,2026-11-15,Contract Sent,open
+O000730,A00045,Renewal,Enterprise,Zuri Rouriark,95968.68,2026-09-01,2026-10-21,Closed Won,won
+O000731,A00273,Expansion,Enterprise,Xan Triavcaem,55719.3,2026-09-04,2026-11-02,Closed Won,won
+O000732,A00397,Expansion,Mid-market,Hollis Griako,13747,2026-09-05,2026-10-10,Closed Won,won
+O000733,A00407,New business,SMB,Pell Quusern,5804.55,2026-09-06,2026-10-17,Closed Won,won
+O000734,A00358,Expansion,SMB,Dorin Sàpar,3017.7,2026-09-06,2026-09-18,Closed Lost,lost
+O000735,A00408,New business,SMB,Faro Goskshirn,6357.05,2026-09-09,2026-09-13,Closed Lost,lost
+O000736,A00409,New business,SMB,Dorin Sàpar,7175,2026-09-11,2026-09-29,Closed Lost,lost
+O000737,A00410,New business,Mid-market,Hollis Griako,16207.44,2026-09-13,2026-09-21,Closed Lost,lost
+O000738,A00411,New business,Mid-market,Sian Draquou,16123.8,2026-09-14,2026-09-29,Closed Lost,lost
+O000739,A00412,New business,Mid-market,Sian Draquou,27822.2,2026-09-14,2026-10-06,Closed Won,won
+O000740,A00052,Expansion,Enterprise,Rhea Gissprialt,23186.1,2026-09-14,2026-11-23,Closed Lost,lost
+O000741,A00413,New business,Mid-market,Keld Myrnnaex,19934.2,2026-09-15,2026-09-29,Closed Lost,lost
+O000742,A00414,New business,SMB,Dov Qualpound,6902.35,2026-09-15,2026-10-28,Closed Won,won
+O000743,A00415,New business,SMB,Faro Goskshirn,6694.3,2026-09-25,2026-10-02,Closed Lost,lost
+O000744,A00256,Expansion,Enterprise,Rhea Gissprialt,17236.92,2026-09-26,2026-10-10,Closed Lost,lost
+O000745,A00416,New business,Mid-market,Ivo Nyrkpaer,20372,2026-09-28,2026-11-15,Closed Lost,lost
+O000746,A00417,New business,SMB,Dorin Sàpar,6737.35,2026-09-29,2026-10-14,Closed Lost,lost
+O000747,A00418,New business,Mid-market,Keld Myrnnaex,18283.71,2026-09-30,2026-11-07,Closed Won,won
+O000748,A00419,New business,Mid-market,Ivo Nyrkpaer,13775,2026-10-02,2026-10-19,Closed Lost,lost
+O000749,A00097,Renewal,Enterprise,Xan Triavcaem,95856.2,2026-10-02,2026-12-17,Contract Sent,open
+O000750,A00420,New business,Enterprise,Rhea Gissprialt,33040.8,2026-10-03,2027-01-18,Contract Sent,open
+O000751,A00368,Expansion,SMB,Dov Qualpound,2400,2026-10-03,2026-10-14,Closed Won,won
+O000752,A00421,New business,SMB,Dorin Sàpar,6873.65,2026-10-05,2026-10-15,Closed Lost,lost
+O000753,A00422,New business,Enterprise,Rhea Gissprialt,43284.9,2026-10-06,2026-11-12,Closed Lost,lost
+O000754,A00347,Expansion,Mid-market,Hollis Griako,8027.6,2026-10-09,2026-10-17,Closed Lost,lost
+O000755,A00309,Expansion,SMB,Rhea Pouxliass,1141.28,2026-10-09,2026-10-22,Closed Won,won
+O000756,A00423,New business,SMB,Rhea Pouxliass,8300,2026-10-10,2026-10-30,Closed Won,won
+O000757,A00424,New business,Mid-market,Ivo Nyrkpaer,11327.3,2026-10-10,2026-11-10,Closed Lost,lost
+O000758,A00425,New business,SMB,Pell Quusern,9125,2026-10-12,2026-10-19,Closed Lost,lost
+O000759,A00426,New business,Mid-market,Sian Draquou,21175,2026-08-29,2027-01-09,Contract Sent,open
+O000760,A00427,New business,Mid-market,Keld Myrnnaex,24434.98,2026-10-13,2027-01-13,Qualified To Buy,open
+O000761,A00272,Expansion,Enterprise,Rhea Gissprialt,16253.92,2026-10-13,2026-11-01,Closed Lost,lost
+O000762,A00400,Expansion,Mid-market,Keld Myrnnaex,10178.38,2026-10-14,2026-11-14,Closed Lost,lost
+O000763,A00428,New business,SMB,Dov Qualpound,14808.22,2026-10-16,2026-10-27,Closed Lost,lost
+O000764,A00429,New business,Mid-market,Hollis Griako,17863.65,2026-10-16,2026-10-26,Closed Lost,lost
+O000765,A00430,New business,Mid-market,Keld Myrnnaex,16100,2026-10-17,2026-11-06,Closed Lost,lost
+O000766,A00431,New business,Mid-market,Hollis Griako,31775,2026-10-17,2026-10-26,Closed Lost,lost
+O000767,A00432,New business,Enterprise,Rhea Gissprialt,45928.3,2026-10-20,2027-02-03,Contract Sent,open
+O000768,A00433,New business,SMB,Faro Goskshirn,7175,2026-09-19,2027-02-09,Contract Sent,open
+O000769,A00434,New business,Mid-market,Keld Myrnnaex,18175,2026-10-22,2027-01-29,Contract Sent,open
+O000770,A00435,New business,Enterprise,Xan Triavcaem,66183.65,2026-10-27,2027-01-15,Contract Sent,open
+O000771,A00436,New business,Enterprise,Xan Triavcaem,56659.1,2026-06-30,2026-12-16,Qualified To Buy,open
+O000772,A00437,New business,SMB,Odo Trothiarn,7175,2026-10-28,2026-11-01,Closed Lost,lost
+O000773,A00397,Expansion,Mid-market,Hollis Griako,6150,2026-10-31,2027-01-05,Contract Sent,open
+O000774,A00052,Expansion,Enterprise,Tove Taenyr,33461.55,2026-11-01,2027-01-24,Qualified To Buy,open
+O000775,A00297,Renewal,SMB,Rhea Pouxliass,7002.7,2026-11-02,2027-02-06,Trial Started,open
+O000776,A00203,Renewal,Mid-market,Keld Myrnnaex,28727.81,2026-05-11,2027-01-17,Trial Started,open
+O000777,A00304,Renewal,SMB,Odo Trothiarn,6859.84,2026-11-02,2027-01-04,Trial Started,open
+O000778,A00301,Renewal,SMB,Odo Trothiarn,11400,2026-10-27,2027-02-05,Qualified To Buy,open
+O000779,A00302,Renewal,SMB,Odo Trothiarn,7175,2026-11-02,2026-12-08,Qualified To Buy,open
+O000780,A00296,Renewal,SMB,Rhea Pouxliass,7048.08,2026-11-02,2026-11-23,Closed Lost,lost
+O000781,A00200,Renewal,Mid-market,Sian Draquou,19364.88,2026-11-02,2026-11-16,Closed Lost,lost
+O000782,A00309,Renewal,SMB,Rhea Pouxliass,12714.3,2026-11-02,2027-01-13,Decision Maker Bought-In,open
+O000783,A00315,Renewal,SMB,Tove Taenyr,8600,2026-11-02,2027-01-30,Qualified To Buy,open
+O000784,A00303,Renewal,SMB,Tove Taenyr,7061.3,2026-11-02,2026-12-31,Contract Sent,open
+O000785,A00209,Renewal,Enterprise,Xan Triavcaem,47200,2026-11-02,2027-02-13,Qualified To Buy,open
+O000786,A00311,Renewal,Mid-market,Keld Myrnnaex,15720.25,2026-11-02,2027-01-08,Qualified To Buy,open
+O000787,A00324,Renewal,SMB,Dorin Sàpar,7161.05,2026-11-02,2027-01-09,Decision Maker Bought-In,open
+O000788,A00300,Renewal,Mid-market,Ivo Nyrkpaer,12565.4,2026-11-02,2027-01-20,Qualified To Buy,open
+O000789,A00312,Renewal,SMB,Odo Trothiarn,10325,2026-11-02,2027-02-16,Decision Maker Bought-In,open
+O000790,A00327,Renewal,SMB,Tove Taenyr,14225,2026-11-02,2027-01-11,Qualified To Buy,open
+O000791,A00325,Renewal,SMB,Odo Trothiarn,7175,2026-11-02,2027-01-06,Qualified To Buy,open
+O000792,A00213,Renewal,Mid-market,Keld Myrnnaex,23774.88,2026-11-02,2027-01-27,Decision Maker Bought-In,open
+O000793,A00438,New business,Enterprise,Xan Triavcaem,50710,2026-11-05,2026-11-29,Closed Lost,lost
+O000794,A00439,New business,SMB,Dorin Sàpar,7354.4,2026-11-05,2026-11-27,Closed Lost,lost
+O000795,A00440,New business,SMB,Dov Qualpound,6859.3,2026-11-05,2027-02-08,Contract Sent,open
+O000796,A00441,New business,Mid-market,Hollis Griako,20258.7,2026-09-03,2027-01-21,Decision Maker Bought-In,open
+O000797,A00442,New business,SMB,Odo Trothiarn,10488,2026-11-13,2027-01-22,Decision Maker Bought-In,open
+O000798,A00443,New business,SMB,Odo Trothiarn,7175,2026-11-13,2026-11-21,Closed Lost,lost
+O000799,A00444,New business,Enterprise,Rhea Gissprialt,74121.72,2026-11-14,2027-02-06,Qualified To Buy,open
+O000800,A00401,Expansion,Mid-market,Sian Draquou,9838.2,2026-11-14,2027-01-03,Contract Sent,open
+O000801,A00445,New business,Enterprise,Rhea Gissprialt,46375,2026-11-19,2027-01-16,Trial Started,open
+O000802,A00446,New business,Enterprise,Xan Triavcaem,71550.12,2026-11-22,2026-12-26,Trial Started,open
+O000803,A00447,New business,SMB,Dov Qualpound,8348.45,2026-11-23,2027-02-02,Trial Started,open
+O000804,A00448,New business,SMB,Faro Goskshirn,11778.16,2026-11-24,2026-12-08,Decision Maker Bought-In,open
+O000805,A00414,Expansion,SMB,Dov Qualpound,2755.35,2026-11-25,2027-01-20,Qualified To Buy,open
+O000806,A00449,New business,Enterprise,Xan Triavcaem,107158.05,2026-07-30,2026-12-27,Trial Started,open
+O000807,A00221,Expansion,SMB,Dorin Sàpar,3174.6,2026-11-30,2027-01-07,Trial Started,open
+O000808,A00301,Expansion,SMB,Odo Trothiarn,3380.24,2026-11-30,2027-01-11,Trial Started,open
+O000809,A00052,Renewal,Enterprise,Rhea Gissprialt,96318.19,2026-11-30,2026-12-15,Trial Started,open
+O000810,A00216,Renewal,SMB,Odo Trothiarn,9275,2026-11-30,2027-01-24,Trial Started,open
+O000811,A00023,Renewal,Enterprise,Zuri Rouriark,59500,2026-09-28,2027-01-22,Trial Started,open

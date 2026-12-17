@@ -1,0 +1,13 @@
+{
+ "contraction_share": 0.3,
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "signals": {
+  "rework_share": {
+   "direction": "lower",
+   "label": "rework share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

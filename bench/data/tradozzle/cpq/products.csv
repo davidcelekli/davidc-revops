@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DEALER-PLAN,Dealer Plan,platform,"Dealer Plan (platform, per year)",840000,year,recurring,true,JPY
+TRD-DEALE-MEMBE,Dealer membership,platform,"Dealer membership (platform, per year)",840000,year,recurring,true,JPY
+TRD-EXPOR-PAPER-SESSI,Export paperwork session,services,"Export paperwork session (services, per day)",84000,day,one_time,true,JPY
+TRD-FEATU-SHELF,Featured shelf,promotion,"Featured shelf (promotion, per year)",210000,year,recurring,true,JPY
+TRD-INSPE-LINE,Inspection line,support,"Inspection line (support, per year)",290000,year,recurring,true,JPY
+TRD-LISTE-MACHI,Listed machine,seats,"Listed machine (seats, per listing)",9600,listing,recurring,true,JPY
+TRD-LISTI-PHOTO,Listing photography,services,"Listing photography (services, per project)",210000,project,one_time,true,JPY
+TRD-RETIR-PRINT-CATAL,Retired print catalogue,addons,"Retired print catalogue (addons, per year)",100000,year,recurring,false,JPY
+TRD-SALE-COMMI-100,Sale commission (per 100 sold),commission,"Sale commission (per 100 sold) (commission, per sale)",300,sale,usage,true,JPY
+TRD-SHIPP-COMMI-100,Shipping commission (per 100 sold),commission,"Shipping commission (per 100 sold) (commission, per sale)",75,sale,usage,true,JPY

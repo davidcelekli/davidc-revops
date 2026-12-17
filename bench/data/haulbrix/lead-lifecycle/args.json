@@ -1,0 +1,12 @@
+{
+ "extra_args": [
+  "--accounts",
+  "./accounts.csv",
+  "--meetings",
+  "./meetings.csv",
+  "--owner-history",
+  "./owner_history.csv",
+  "--routing-rules",
+  "./routing_rules.json"
+ ]
+}

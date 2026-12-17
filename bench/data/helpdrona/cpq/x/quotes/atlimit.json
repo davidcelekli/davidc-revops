@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Dyridge Ltd",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Dyridge Ltd",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40284",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Soren Brajia",
+  "billing_email": "ap@dyridge.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Helpdrona",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-HELP-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Dyridge Ltd only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Helpdrona",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Soren Brajia",
+   "email": "soren.brajia@dyridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Keld Jypia",
+   "email": "keld.jypia@helpdrona.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "HLP-AGENT-PLATF-FEE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "HLP-ESCAL-DESK"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "308",
+   "sku": "HLP-CONNE-INBOX"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "HLP-KNOWL-IMPOR"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "HLP-TONE-WORKS"
+  }
+ ]
+}

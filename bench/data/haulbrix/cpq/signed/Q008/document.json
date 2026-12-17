@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Toultgrun BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Vaepriand",
+      "email": "rhea.vaepriand@toultgrun.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Hejouv",
+      "email": "edda.hejouv@haulbrix.example",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1d2c04aed3b0205d401f0df78e5b26b7c64227d57079bd9719a4c1b0b615dc69",
+    "document.html": "7e5123bab778d92f62003deba8abcfc4c0ffa896d78eeb52e9d571f10d8cda03",
+    "document.pdf": "e06302b6b777fa062dabcdb3551a54432ef8b2428adf426aec6d84c5c911bc2c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "32934b15b72d578457385acc075b414ba3294c7ffbff1ffe1af84b8606bd57ee",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

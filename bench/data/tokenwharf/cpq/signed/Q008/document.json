@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gruvka AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Myrkru",
+      "email": "dov.myrkru@gruvka.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Thoukir",
+      "email": "orin.thoukir@tokenwharf.example",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3029c72bbacb8a1b72e56d3709d3fe46817fb07a64b423242ba49fa5a095f44b",
+    "document.html": "b60b34c298ccec6c36848e4a6a348b7276e05573d032f0358ea94a80bcb7305f",
+    "document.pdf": "df5e3a133bc2c55870a8f00f394156cabaeff917e186122f66e9936320d495a9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "18ba1ae8e5a17f9d69ef4a0ee96c4ffedae770f5f36d40778124f1cbd37ed8da",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

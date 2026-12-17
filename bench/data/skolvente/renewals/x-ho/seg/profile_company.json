@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "signals": {
+  "timetable_errors": {
+   "direction": "lower",
+   "label": "timetable errors",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

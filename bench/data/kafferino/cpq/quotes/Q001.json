@@ -1,0 +1,59 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Alder Hympru",
+    "billing_email": "ap@raltmere.example",
+    "company_number": "CN-25936",
+    "name": "Raltmere",
+    "phone": "555-0128",
+    "po_number": "PO-9713",
+    "registered_address": "44 Example Road",
+    "tax_id": "EX-TAX-771562"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "KFF-YEARL-BRAND-LICEN"
+    },
+    {
+      "quantity": "46",
+      "sku": "KFF-OUTLE-EQUIP-LEASE"
+    }
+  ],
+  "name": "Order form: Raltmere",
+  "signatories": [
+    {
+      "email": "alder.hympru@raltmere.example",
+      "name": "Alder Hympru",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dace.zeilmia@kafferino.example",
+      "name": "Dace Zéilmia",
+      "role": "provider",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Raltmere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KAFF-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Kafferino Inc.",
+    "seller_name": "Kafferino",
+    "use_case": "Compliance for Raltmere"
+  }
+}

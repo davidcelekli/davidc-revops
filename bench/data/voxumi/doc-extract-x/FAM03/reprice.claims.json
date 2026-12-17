@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer Name: Tithford LLC",
+      "value": "Tithford LLC"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Effective Date: 1 January 2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual Subscription Fee: KRW 19,200,000",
+      "value": "19200000"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Customer Name: Tithford LLC",
+      "value": "Tithford LLC Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Effective Date: 1 January 2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "arr",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Annual Subscription Fee: KRW 19,200,000",
+      "value": "19200000"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Effective Date: 8 January 2025",
+      "value": "2025-01-01"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "account": "Ramou GmbH",
+  "account_id": "A00097",
+  "arr": [
+    {
+      "arr": 64800,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 81000,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 97200,
+      "date": "2026-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-010",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Dov Qualpound",
+        "Dace Stiavbrou"
+      ],
+      "specials": [
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        }
+      ],
+      "start": "2024-01-12"
+    },
+    {
+      "annuals": [
+        64800,
+        81000,
+        97200
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 30,
+      "number": "OF-2024-0120",
+      "one_time": 6500,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 64800,
+          "end": "2025-01-31",
+          "fee": 64800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1440,
+          "qty": 45,
+          "start": "2024-02-01"
+        },
+        {
+          "annual": 81000,
+          "end": "2026-01-31",
+          "fee": 81000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 1800,
+          "qty": 45,
+          "start": "2025-02-01"
+        },
+        {
+          "annual": 97200,
+          "end": "2027-01-31",
+          "fee": 97200,
+          "label": "Year 3",
+          "months": 12,
+          "price": 2160,
+          "qty": 45,
+          "start": "2026-02-01"
+        }
+      ],
+      "product": "Facility membership",
+      "quote_total": 256985,
+      "recurring": 243000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "price3",
+      "signers": [
+        "Dov Qualpound",
+        "Quin Drosquam"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 129650
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1350
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 249500,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 9,
+          "what": "cap"
+        },
+        {
+          "value": {
+            "end": "2028-01-31",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2024-08-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.pdf",
+      "format": "pdf",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 3,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Sable Quetelt",
+        "Juno Quypryth"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 8,
+            "threshold": 90050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Australia"
+          }
+        }
+      ],
+      "start": "2024-09-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 120,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-02-24",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.md",
+      "format": "md",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Dov Qualpound",
+        "Elin Zeisjav"
+      ],
+      "specials": [
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 120050
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        }
+      ],
+      "start": "2025-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            120,
+            "days"
+          ],
+          "what": "notice"
+        }
+      ],
+      "customer": "Grentrork Inc",
+      "date": "2025-09-22",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.docx",
+      "format": "docx",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "prev_number": "OF-2024-9010",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Tamsin Wurkcelt",
+        "Ada Dutriarn"
+      ],
+      "specials": [],
+      "start": "2025-10-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 9,
+      "end": "2028-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2027-12-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 243000,
+        "date": "2024-02-01",
+        "due": "2024-05-31",
+        "end": "2027-01-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 97200,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2028-01-31",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Grentrork Inc",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 2",
+    "Billing and Payment": "Section 16",
+    "Compliance with Export Laws": "Section 6",
+    "Confidentiality": "Section 3",
+    "Execution in Counterparts": "Section 4",
+    "Fees": "Section 14",
+    "Intellectual Property": "Section 8",
+    "Law and Jurisdiction": "Section 7",
+    "Limitation of Liability": "Section 9",
+    "Maintenance and Support Services": "Section 12",
+    "Notices": "Section 10",
+    "Processing of Personal Data": "Section 5",
+    "Publicity": "Section 11",
+    "Special Terms": "Section 1",
+    "Surviving Provisions": "Section 13",
+    "Term and Renewal": "Section 15"
+  },
+  "segments": [
+    {
+      "annual": 64800,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Facility membership",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 81000,
+      "doc": "order",
+      "end": "2026-01-31",
+      "line": "Facility membership",
+      "start": "2025-02-01"
+    },
+    {
+      "annual": 97200,
+      "doc": "order",
+      "end": "2028-01-31",
+      "line": "Facility membership",
+      "start": "2026-02-01"
+    }
+  ],
+  "story": "amend"
+}

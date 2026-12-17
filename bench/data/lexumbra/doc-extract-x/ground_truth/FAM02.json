@@ -1,0 +1,421 @@
+{
+  "account": "Fiajys",
+  "account_id": "A00059",
+  "arr": [
+    {
+      "arr": 14400,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 33600,
+      "date": "2025-06-01"
+    },
+    {
+      "arr": 50400,
+      "date": "2026-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        14400,
+        22800,
+        36000
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-05-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.txt",
+      "format": "txt",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 240,
+      "net_days": 45,
+      "number": "OF-2024-0211",
+      "one_time": 3600,
+      "one_time_name": "Onboarding Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 14400,
+          "end": "2025-05-31",
+          "fee": 14400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 240,
+          "qty": 60,
+          "start": "2024-06-01"
+        },
+        {
+          "annual": 22800,
+          "end": "2026-05-31",
+          "fee": 22800,
+          "label": "Year 2",
+          "months": 12,
+          "price": 240,
+          "qty": 95,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 36000,
+          "end": "2027-05-31",
+          "fee": 36000,
+          "label": "Year 3",
+          "months": 12,
+          "price": 240,
+          "qty": 150,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 82944,
+      "recurring": 73200,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Zev Raethpeilt",
+        "Sable Fosboux"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1250,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 76800,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        33600,
+        50400
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-05-26",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 60,
+      "number": "OF-2025-0221",
+      "one_time": 8400,
+      "one_time_name": "Implementation Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 33600,
+          "end": "2026-05-31",
+          "fee": 33600,
+          "label": "Year 1",
+          "months": 12,
+          "price": 480,
+          "qty": 70,
+          "start": "2025-06-01"
+        },
+        {
+          "annual": 50400,
+          "end": "2027-05-31",
+          "fee": 50400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 480,
+          "qty": 105,
+          "start": "2026-06-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 92400,
+      "recurring": 84000,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Vida Fuxfaelt",
+        "Wilf Quurnpre"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1750,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 10
+          }
+        }
+      ],
+      "start": "2025-06-01",
+      "start_event": null,
+      "tcv": 92400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": "2025-06-01",
+      "start": "2024-06-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": 5,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2027-03-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": null,
+      "start": "2025-06-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 14400,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2025-05-31",
+        "start": "2024-06-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 8400,
+        "date": "2025-06-01",
+        "due": "2025-07-31",
+        "end": "2025-08-31",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 8400,
+        "date": "2025-09-01",
+        "due": "2025-10-31",
+        "end": "2025-11-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 8400,
+        "date": "2025-12-01",
+        "due": "2026-01-30",
+        "end": "2026-02-28",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 8400,
+        "date": "2026-03-01",
+        "due": "2026-04-30",
+        "end": "2026-05-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 12600,
+        "date": "2026-06-01",
+        "due": "2026-07-31",
+        "end": "2026-08-31",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 12600,
+        "date": "2026-09-01",
+        "due": "2026-10-31",
+        "end": "2026-11-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 12600,
+        "date": "2026-12-01",
+        "due": "2027-01-30",
+        "end": "2027-02-28",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 12600,
+        "date": "2027-03-01",
+        "due": "2027-04-30",
+        "end": "2027-05-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Maxcraft",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Assignment": "Section 5",
+    "Billing and Payment": "Section 10",
+    "Business Continuity": "Section 2",
+    "Counterparts": "Section 8",
+    "Data Protection": "Section 3",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 11",
+    "Events Beyond Control": "Section 5",
+    "Export Control": "Section 4",
+    "Fees": "Section 8",
+    "Governing Law": "Section 11",
+    "Invalidity of Provisions": "Section 14",
+    "Non-Disclosure": "Section 7",
+    "Prevention of Bribery": "Section 4",
+    "Proprietary Rights": "Section 12",
+    "Records and Inspection": "Section 6",
+    "Restrictions on Use": "Section 3",
+    "Service of Notices": "Section 6",
+    "Special Terms": "Section 1",
+    "Sub-Contracting": "Section 15",
+    "Support": "Section 16",
+    "Term and Renewal": "Section 9",
+    "Warranties": "Section 7"
+  },
+  "segments": [
+    {
+      "annual": 14400,
+      "doc": "order1",
+      "end": "2025-05-31",
+      "line": "Review retainer",
+      "start": "2024-06-01"
+    },
+    {
+      "annual": 33600,
+      "doc": "order2",
+      "end": "2026-05-31",
+      "line": "Review retainer",
+      "start": "2025-06-01"
+    },
+    {
+      "annual": 50400,
+      "doc": "order2",
+      "end": "2027-05-31",
+      "line": "Review retainer",
+      "start": "2026-06-01"
+    }
+  ],
+  "story": "replace"
+}

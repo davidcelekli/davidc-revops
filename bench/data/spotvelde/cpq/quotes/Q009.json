@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Xan Diaskgu",
+    "billing_email": "ap@fiabase.example",
+    "company_number": "CN-16962",
+    "name": "Fiabase Inc",
+    "phone": "555-0153",
+    "po_number": "PO-5704",
+    "registered_address": "80 Example Road",
+    "tax_id": "EX-TAX-863959"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SPT-YEARL-AIRTI-AGREE"
+    },
+    {
+      "quantity": "31",
+      "sku": "SPT-STAND-SPOT"
+    }
+  ],
+  "name": "Order form: Fiabase Inc",
+  "signatories": [
+    {
+      "email": "xan.diaskgu@fiabase.example",
+      "name": "Xan Diaskgu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.haexweix@spotvelde.example",
+      "name": "Ulla Haexweix",
+      "role": "provider",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Fiabase Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SPOT-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Spotvelde Media Inc.",
+    "seller_name": "Spotvelde Media",
+    "use_case": "Automation for Fiabase Inc"
+  }
+}

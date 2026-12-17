@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Start Date: 05/01/2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-2",
+      "page": 4,
+      "quote": "Customer shall pay a recurring fee of $11,400.00 per month for the Services throughout the Term.",
+      "value": "11400.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Reiloft Oy",
+      "value": "Reiloft Oy"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signed On: 04/22/2026",
+      "value": "2026-04-22"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 4,
+      "quote": "The Authority makes no payment ahead of performance.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 4,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 45 days after the date thereof.",
+      "value": "Net 45"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Start Date: 05/01/2026",
+      "value": "2026-06-01"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "Customer shall pay a recurring fee of $11,400.00 per month for the Services throughout the Term.",
+      "value": "12540.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 45 days after the date thereof.",
+      "value": "Net 45"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Start Date: 12/01/2026",
+      "value": "2026-05-01"
+    }
+  ]
+}

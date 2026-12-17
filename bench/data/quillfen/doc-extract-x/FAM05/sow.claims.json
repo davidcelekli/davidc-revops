@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "order_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Date Signed: 22 March 2025",
+      "value": "2025-03-22"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 31 December 2025",
+      "value": "2025-12-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Fees: £43,000.00",
+      "value": "43000.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Client: Trouxpoint",
+      "value": "Trouxpoint"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Date Signed: 22 March 2025",
+      "value": "2025-04-22"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "End Date: 31 December 2025",
+      "value": "2026-01-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Client: Trouxpoint",
+      "value": "Trouxpoint"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Date Signed: 29 March 2025",
+      "value": "2025-03-22"
+    }
+  ]
+}

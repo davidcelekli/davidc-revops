@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Ugo Larkleis",
+    "billing_email": "ap@gryford.example",
+    "company_number": "CN-48610",
+    "name": "Gryford",
+    "phone": "555-0169",
+    "po_number": "PO-1270",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-990107"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "46",
+      "sku": "RBS-SUITE-USER"
+    }
+  ],
+  "name": "Order form: Gryford",
+  "signatories": [
+    {
+      "email": "ugo.larkleis@gryford.example",
+      "name": "Ugo Larkleis",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.dungroum@orbisuite.example",
+      "name": "Juno Dungroum",
+      "role": "provider",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gryford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Analytics for Gryford"
+  }
+}

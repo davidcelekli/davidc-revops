@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Rysvou",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Faro Quousknask",
+      "email": "faro.quousknask@rysvou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Joss Donuth",
+      "email": "joss.donuth@trialvane.example",
+      "title": "Account Director"
+    }
+  ],
+  "files": {
+    "document.md": "f31cd0112fd3401618649eea247277710d0e822d1aa3e1b4e8804a76f251c6f4",
+    "document.html": "0cd6db2af131f56f050213d158c38097527f7b7bb8997e80cc6ac0b627c2ea32",
+    "document.pdf": "a0117ddd29ec8a44c746b774841789912b62912698f73d099c3f4eaa82e77441"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "89ab67e0851ffdc029af0fae929118da5460d2b67d53c1cc2112c0161e49f5ee",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

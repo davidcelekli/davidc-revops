@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Dov Myrkru",
+    "billing_email": "ap@gruvka.example",
+    "company_number": "CN-90864",
+    "name": "Gruvka AG",
+    "phone": "555-0136",
+    "po_number": "PO-9984",
+    "registered_address": "77 Example Road",
+    "tax_id": "EX-TAX-425166"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "5",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Gruvka AG",
+  "signatories": [
+    {
+      "email": "dov.myrkru@gruvka.example",
+      "name": "Dov Myrkru",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.thoukir@tokenwharf.example",
+      "name": "Orin Thoukir",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Gruvka AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Analytics for Gruvka AG"
+  }
+}

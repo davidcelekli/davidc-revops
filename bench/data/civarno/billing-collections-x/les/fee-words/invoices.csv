@@ -1,0 +1,6 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status
+LI000,Gromark Pty Ltd,LC00,2026-05-01,2026-05-31,2026-05-01,2027-04-30,8424540.00,USD,invoice,Platform fee,paid
+LI010,Stemere AG,LC01,2026-07-01,2026-07-31,2026-07-01,2027-06-30,7299900.00,USD,invoice,Subscription,paid
+LI020,Gruthwell Pty Ltd,LC02,2026-02-01,2026-03-03,2026-02-01,2027-01-31,3988956.00,USD,invoice,Annual subscription,paid
+LI030,Grultwael,LC03,2026-07-01,2026-07-31,2026-07-01,2027-06-30,2592072.00,USD,invoice,recurring,paid
+LI031,Grultwael,LC03,2026-07-21,2026-08-20,,,777621.60,USD,invoice,Professional services,paid

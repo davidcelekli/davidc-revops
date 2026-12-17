@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BYRO-Q007",
+      "quote_sha256": "70dc70d78d6d4dafca4488c5591ebb0d5fa9fe0e4580f88eb36024cf7d4ee3c6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Celtbri",
+          "email": "sian.celtbri@lessworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tamsin Jeques",
+          "email": "tamsin.jeques@byrovand.example"
+        }
+      ],
+      "document_sha256": "c7e8316a7fe7a3def674cd2575fab3f30821025479195b2d08852bcab9c6a064",
+      "manifest_sha256": "f4c34166c6b0ce2d0caaec54ee588da137fe73ffdef897286aff3d3d5a5f5a0f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6d59f379611c27a414a0e3f57b3edab03eb1e4c424b0e7ab84870589c5fe1382"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Celtbri",
+      "email": "sian.celtbri@lessworks.example",
+      "signature_text": "Sian Celtbri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c7e8316a7fe7a3def674cd2575fab3f30821025479195b2d08852bcab9c6a064",
+      "manifest_sha256": "f4c34166c6b0ce2d0caaec54ee588da137fe73ffdef897286aff3d3d5a5f5a0f",
+      "prev_hash": "6d59f379611c27a414a0e3f57b3edab03eb1e4c424b0e7ab84870589c5fe1382",
+      "hash": "e7a0f82c665a3e569b61574e7f8d6f8e23769812f72d976846762342569caa2c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tamsin Jeques",
+      "email": "tamsin.jeques@byrovand.example",
+      "signature_text": "Tamsin Jeques",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7e8316a7fe7a3def674cd2575fab3f30821025479195b2d08852bcab9c6a064",
+      "manifest_sha256": "f4c34166c6b0ce2d0caaec54ee588da137fe73ffdef897286aff3d3d5a5f5a0f",
+      "prev_hash": "e7a0f82c665a3e569b61574e7f8d6f8e23769812f72d976846762342569caa2c",
+      "hash": "a38f062cd3a810132ef595cab25f4e70a742d15fc179458149bbee5b2c766817"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7e8316a7fe7a3def674cd2575fab3f30821025479195b2d08852bcab9c6a064",
+      "manifest_sha256": "f4c34166c6b0ce2d0caaec54ee588da137fe73ffdef897286aff3d3d5a5f5a0f",
+      "prev_hash": "a38f062cd3a810132ef595cab25f4e70a742d15fc179458149bbee5b2c766817",
+      "hash": "873fc4534728fd9d4180db5f1c9acdb710ba5ae16e6954f93e14062a79793b4c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "24e90cdd9e0bc35877311d98902258c4449607d29a61034ae3aef58eeac2b121",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7e8316a7fe7a3def674cd2575fab3f30821025479195b2d08852bcab9c6a064",
+      "manifest_sha256": "f4c34166c6b0ce2d0caaec54ee588da137fe73ffdef897286aff3d3d5a5f5a0f",
+      "prev_hash": "873fc4534728fd9d4180db5f1c9acdb710ba5ae16e6954f93e14062a79793b4c",
+      "hash": "a626d88f155beda7a7a926486484b2b2f16c6fc17574acb33baccdc290069282"
+    }
+  ]
+}

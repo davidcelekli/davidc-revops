@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "price_escalator",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Fees rise automatically by 6% per Contract Year, compounding.",
+      "value": 6
+    },
+    {
+      "field": "discount",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Discount: 25% off list price.",
+      "value": 25
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 90 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": "90 days"
+    },
+    {
+      "field": "arr",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Annual Subscription Fee: SEK 1.260.000,00",
+      "value": "1260000.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Service End Date: 31/12/2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: SEK 3.780.000,00",
+      "value": "3780000.00"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Fees rise automatically by 6% per Contract Year, compounding.",
+      "value": 7
+    },
+    {
+      "field": "discount",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Discount: 25% off list price.",
+      "value": 26
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Fees rise automatically by 13% per Contract Year, compounding.",
+      "value": 6
+    }
+  ]
+}

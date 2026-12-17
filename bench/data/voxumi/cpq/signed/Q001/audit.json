@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VOXU-Q001",
+      "quote_sha256": "ddd3a15c840645f0f97c9a22e37acc05abee41ac8bcaa18ae013addbf889e2ce",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Dirthyrn",
+          "email": "fia.dirthyrn@findbrark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Proskvind",
+          "email": "kit.proskvind@voxumi.example"
+        }
+      ],
+      "document_sha256": "389560073043928b7047da73ddde3d0a9564fbe4fad2dbf703931be26c645721",
+      "manifest_sha256": "f968a0f5bdc6c607113809fb7d7b745b4a54d740ac3a8e2d4c1cec22b6d99579",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8623cc051c7b089f3ab5bd9bfe034dc1eaa70a10b8181b88a35d5041c03c4cc8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Dirthyrn",
+      "email": "fia.dirthyrn@findbrark.example",
+      "signature_text": "Fia Dirthyrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "389560073043928b7047da73ddde3d0a9564fbe4fad2dbf703931be26c645721",
+      "manifest_sha256": "f968a0f5bdc6c607113809fb7d7b745b4a54d740ac3a8e2d4c1cec22b6d99579",
+      "prev_hash": "8623cc051c7b089f3ab5bd9bfe034dc1eaa70a10b8181b88a35d5041c03c4cc8",
+      "hash": "3f4c91538ff8f4fe36828d6ed2a03c0b053acfb20c03a2590770a02674097c5b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Proskvind",
+      "email": "kit.proskvind@voxumi.example",
+      "signature_text": "Kit Proskvind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "389560073043928b7047da73ddde3d0a9564fbe4fad2dbf703931be26c645721",
+      "manifest_sha256": "f968a0f5bdc6c607113809fb7d7b745b4a54d740ac3a8e2d4c1cec22b6d99579",
+      "prev_hash": "3f4c91538ff8f4fe36828d6ed2a03c0b053acfb20c03a2590770a02674097c5b",
+      "hash": "30e99cd6313a2f4963d4edebf5d1b8014b107c87e3f89314504966e1000d8a0c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "389560073043928b7047da73ddde3d0a9564fbe4fad2dbf703931be26c645721",
+      "manifest_sha256": "f968a0f5bdc6c607113809fb7d7b745b4a54d740ac3a8e2d4c1cec22b6d99579",
+      "prev_hash": "30e99cd6313a2f4963d4edebf5d1b8014b107c87e3f89314504966e1000d8a0c",
+      "hash": "487015594a7fef2a799a9883b6ca6167cd1efbca7d41048c7da17df59dad3f95"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "329176c7b34bb4f23d3ee578cee63ef13658b507a836b9b42ad2f9c31e540b73",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "389560073043928b7047da73ddde3d0a9564fbe4fad2dbf703931be26c645721",
+      "manifest_sha256": "f968a0f5bdc6c607113809fb7d7b745b4a54d740ac3a8e2d4c1cec22b6d99579",
+      "prev_hash": "487015594a7fef2a799a9883b6ca6167cd1efbca7d41048c7da17df59dad3f95",
+      "hash": "4718b14e21ea68525dd4274cc43aca398f7137e87c19ef5b5315f28d3315caac"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "62 Example Road",
+    "billing_contact": "Fia Stokou",
+    "billing_email": "ap@kaelmere.example",
+    "company_number": "CN-15600",
+    "name": "Kaelmere Ltd",
+    "phone": "555-0196",
+    "po_number": "PO-4436",
+    "registered_address": "12 Example Road",
+    "tax_id": "EX-TAX-525868"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+      "quantity": "32",
+      "sku": "TTR-STUDE-SEAT"
+    }
+  ],
+  "name": "Order form: Kaelmere Ltd",
+  "signatories": [
+    {
+      "email": "fia.stokou@kaelmere.example",
+      "name": "Fia Stokou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "alder.dujia@tutoriqa.example",
+      "name": "Alder Dujia",
+      "role": "provider",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Kaelmere Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TUTO-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Tutoriqa Inc.",
+    "seller_name": "Tutoriqa",
+    "use_case": "Operations for Kaelmere Ltd"
+  }
+}

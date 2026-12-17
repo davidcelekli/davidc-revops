@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 2,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": false
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 3% of the fees in effect during the immediately preceding term.",
+      "value": 3
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 60 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": true
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Usage above plan is billed at $2.10 / thousand events.",
+      "value": "2.10"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Total Contract Value: $103,680.00",
+      "value": "103680.00"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "It ends on May 31, 2027 without any declaration being necessary, the 36-month period having been calculated from June 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 2,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": true
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 3% of the fees in effect during the immediately preceding term.",
+      "value": 4
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Client: Neby",
+      "value": "Neby"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Vendor may increase the fees for any Renewal Term, provided that no such increase shall exceed 10% of the fees in effect during the immediately preceding term.",
+      "value": 3
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+stage,order,probability,is_closed,is_won
+Discovery,1,10,false,false
+Qualified,2,20,false,false
+Solution,3,30,false,false
+Proposal,4,40,false,false
+Negotiation,5,50,false,false
+Closed Won,20,100,true,true
+Closed Lost,21,0,true,false

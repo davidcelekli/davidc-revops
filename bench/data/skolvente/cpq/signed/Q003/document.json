@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thoridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Jouhia",
+      "email": "dov.jouhia@thoridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Breimtun",
+      "email": "jory.breimtun@skolvente.example",
+      "title": "School Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "199354288845c826569fdd288138c0f805c12955eff4496bee2024b1dc43c6d1",
+    "document.html": "37dd3b9600c200681cbd7f49bc36cb68ace13ae2bab724ef5be7cbf34c940b73",
+    "document.pdf": "323cd86a2a44b7ec9abe04f7e0a31db456989d18c4e62a82e7ddc7d2c7f80549"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "f407d5f603a7fbb550da641f9e61353386c9772a42212145c5fd8314c50e7cca",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

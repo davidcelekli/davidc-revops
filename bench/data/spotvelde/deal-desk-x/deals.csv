@@ -1,0 +1,10 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Truxbri,Fia Shialtouss,Enterprise,won,2025-07-15,Yearly airtime agreement FAM01r,25,1200,840,30.00%,24,net 30,2025-08-01,2025-08-01,exclusivity;free_months:3,CFO,competitive,2025-07-13,CAD
+FAM02-order1,Kuline Ltd,Wren Voltwisk,Enterprise,won,2024-03-23,Yearly airtime agreement FAM021,25,720,612,15.00%,36,net 30,2024-04-01,2024-04-01,benchmarking;exclusivity;free_months:3;liquidated_damages;opt_out;reduction_right;side_letter,,competitive,,CAD
+FAM02-order2,Kuline Ltd,Wren Pruvur,Enterprise,won,2024-12-23,Yearly airtime agreement FAM022,55,480,432,10.00%,24,net 45,2025-01-01,2025-01-01,benchmarking;exclusivity;ramp;reduction_right;roadmap;side_letter;termination_for_convenience,Manager,competitive,2024-12-21,CAD
+FAM03-order,Bruvess AG,Xan Towiask,Enterprise,won,2024-02-18,Yearly airtime agreement FAM03r,35,4800,4800,0.00%,36,net 30,2024-03-01,2024-03-01,benchmarking;exclusivity;roadmap,,,,CAD
+FAM04-order1,Maworks,Bram Piasshas,Enterprise,won,2024-11-19,Yearly airtime agreement FAM041,210,1200,1200,0.00%,36,net 90,2024-12-01,2024-12-01,benchmarking;exclusivity;termination_for_convenience,,,,CAD
+FAM04-order2,Maworks,Bram Mustaer,Enterprise,won,2025-05-23,Campaign reporting FAM042,555,240,180,25.00%,24,net 30,2025-06-01,2025-06-01,benchmarking;exclusivity;ramp,CFO,competitive,2025-05-21,CAD
+FAM05-order1,Thiastack Oy,Wilf Korov,Enterprise,won,2025-10-20,Yearly airtime agreement FAM051,55,960,672,30.00%,24,net 30,2025-11-01,2025-11-01,benchmarking;exclusivity;opt_out;ramp;side_letter,,competitive,,CAD
+FAM05-order2,Thiastack Oy,Sian Nuhask,Enterprise,won,2026-04-14,Retired teletext page FAM052,25,720,648,10.00%,24,net 45,2026-05-01,2026-05-01,benchmarking;exclusivity;ramp,Manager,competitive,2026-04-12,CAD
+CONTROL-1,Control account,Fia Shialtouss,Enterprise,won,2026-06-26,Yearly airtime agreement FAM01r,25,1200,1200,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,CAD

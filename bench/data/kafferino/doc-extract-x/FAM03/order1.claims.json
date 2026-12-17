@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "monthly_fee",
+      "id": "true-1",
+      "page": 4,
+      "quote": "The Agency keeps a team available for the Client and is paid for doing so whether or not the Client calls on it: $1,080.00 for every month of the engagement.",
+      "value": "1080.00"
+    },
+    {
+      "field": "start_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Start Date: 1 May 2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 4,
+      "quote": "Charges shall accrue from day to day and shall be invoiced monthly in arrear, each invoice relating to the calendar month last ended.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signature Date: 14 April 2026",
+      "value": "2026-04-14"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer: Wiagrove Ltd",
+      "value": "Wiagrove Ltd"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "The Agency keeps a team available for the Client and is paid for doing so whether or not the Client calls on it: $1,080.00 for every month of the engagement.",
+      "value": "1188.00"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Start Date: 1 May 2026",
+      "value": "2026-06-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Wiagrove Ltd",
+      "value": "Wiagrove Ltd"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "The Agency keeps a team available for the Client and is paid for doing so whether or not the Client calls on it: $8,080.00 for every month of the engagement.",
+      "value": "1080.00"
+    }
+  ]
+}

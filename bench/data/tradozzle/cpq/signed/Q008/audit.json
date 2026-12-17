@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRAD-Q008",
+      "quote_sha256": "ab0ac094d5c5b92755d6db21fca10c715c2b74b8f138e76355d1d658128dd7bb",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Farntrae",
+          "email": "bea.farntrae@shothhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gale Gouxbound",
+          "email": "gale.gouxbound@tradozzle.example"
+        }
+      ],
+      "document_sha256": "fe3f7b50cde8e3456b1cd92c374c484b30b5b74e9dc130ab8dbc08687571059c",
+      "manifest_sha256": "b8b05a5d89993c9dfe4ca521fe1fcc4a5e8f36582cd82c6ebaf086e398fc9f95",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "459df9336a272d9e8045aeadc126e55014299178c103f82b22e77ba3ff82971e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Farntrae",
+      "email": "bea.farntrae@shothhub.example",
+      "signature_text": "Bea Farntrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fe3f7b50cde8e3456b1cd92c374c484b30b5b74e9dc130ab8dbc08687571059c",
+      "manifest_sha256": "b8b05a5d89993c9dfe4ca521fe1fcc4a5e8f36582cd82c6ebaf086e398fc9f95",
+      "prev_hash": "459df9336a272d9e8045aeadc126e55014299178c103f82b22e77ba3ff82971e",
+      "hash": "d98c6df48a98b72ea98a490e2e36dcdd8cee1cb54b20342fe7151e762f52a7fb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gale Gouxbound",
+      "email": "gale.gouxbound@tradozzle.example",
+      "signature_text": "Gale Gouxbound",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fe3f7b50cde8e3456b1cd92c374c484b30b5b74e9dc130ab8dbc08687571059c",
+      "manifest_sha256": "b8b05a5d89993c9dfe4ca521fe1fcc4a5e8f36582cd82c6ebaf086e398fc9f95",
+      "prev_hash": "d98c6df48a98b72ea98a490e2e36dcdd8cee1cb54b20342fe7151e762f52a7fb",
+      "hash": "56821338b09e0023ad58294047de952fd9592c81e130fc7e109dcb719f40c10f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fe3f7b50cde8e3456b1cd92c374c484b30b5b74e9dc130ab8dbc08687571059c",
+      "manifest_sha256": "b8b05a5d89993c9dfe4ca521fe1fcc4a5e8f36582cd82c6ebaf086e398fc9f95",
+      "prev_hash": "56821338b09e0023ad58294047de952fd9592c81e130fc7e109dcb719f40c10f",
+      "hash": "475e4e35997b0205698ecbbdbfd20291345136fdc67b7cb18140894ece3ba4f0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c9e02f03bbc56bfda30d89b5a52b928ab8398480d51e13f3fa29010be473718b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fe3f7b50cde8e3456b1cd92c374c484b30b5b74e9dc130ab8dbc08687571059c",
+      "manifest_sha256": "b8b05a5d89993c9dfe4ca521fe1fcc4a5e8f36582cd82c6ebaf086e398fc9f95",
+      "prev_hash": "475e4e35997b0205698ecbbdbfd20291345136fdc67b7cb18140894ece3ba4f0",
+      "hash": "2ed6719740aa0617b666cb87b717597428a3fc347a5849c82bbd52a5cb6f5272"
+    }
+  ]
+}

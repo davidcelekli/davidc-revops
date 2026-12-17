@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,EUR
+ROUTE-LOG,Route Log,platform,"Route Log (platform, per year)",68100,year,recurring,true,EUR
+VLT-COLD-CHAIN-SERVI,Cold-chain service agreement,platform,"Cold-chain service agreement (platform, per year)",68100,year,recurring,true,EUR
+VLT-COOLA-PLATE-SET,Coolant plate set,consumables,"Coolant plate set (consumables, per set)",813,set,recurring,true,EUR
+VLT-INSUL-BOX-CONTR,Insulated box under contract,seats,"Insulated box under contract (seats, per box)",3900,box,recurring,true,EUR
+VLT-PACKI-COURS,Packing course,services,"Packing course (services, per day)",6400,day,one_time,true,EUR
+VLT-RETIR-FOAM-SHIPP,Retired foam shipper,addons,"Retired foam shipper (addons, per year)",7600,year,recurring,false,EUR
+VLT-ROUTE-EMERG-LINE,Route emergency line,support,"Route emergency line (support, per year)",23500,year,recurring,true,EUR
+VLT-ROUTE-VALID,Route validation,services,"Route validation (services, per project)",16000,project,one_time,true,EUR
+VLT-SEAL-PACK,Seal pack,consumables,"Seal pack (consumables, per pack)",268,pack,recurring,true,EUR
+VLT-YEARL-BOX-REQUA,Yearly box requalification,service,"Yearly box requalification (service, per box)",1400,box,recurring,true,EUR

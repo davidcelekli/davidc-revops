@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Signed On: 8 September 2025",
+      "value": "2025-09-08"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 2,
+      "quote": "Due date: invoice date plus 45 days.",
+      "value": "Net 45"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 2,
+      "quote": "Billing Frequency: Semi-annually in advance",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 1,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 90 days before the current term ends.",
+      "value": "90 days"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: R$109,400.00",
+      "value": "109400.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": false
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Signed On: 8 September 2025",
+      "value": "2025-10-08"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Thotia SA",
+      "value": "Thotia SA"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "This subscription renews by itself for additional 19-month terms.",
+      "value": true
+    }
+  ]
+}

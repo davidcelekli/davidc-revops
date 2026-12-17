@@ -1,0 +1,275 @@
+{
+  "account": "Biardri LLC",
+  "account_id": "A00034",
+  "arr": [
+    {
+      "arr": 6720,
+      "date": "2024-02-01"
+    },
+    {
+      "arr": 7440,
+      "date": "2025-02-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-02-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "annuals": [
+        6720
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 8,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-01-23",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-01-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM03/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 120,
+      "number": "OF-2024-0316",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 6720,
+          "end": "2027-01-31",
+          "fee": 20160,
+          "label": "Period 1",
+          "months": 36,
+          "price": 336,
+          "qty": 20,
+          "start": "2024-02-01"
+        }
+      ],
+      "product": "Till plan",
+      "quote_total": 17942,
+      "recurring": 20160,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Nyla Driany",
+        "Wren Teithcol"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2024-10-15"
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 15,
+            "threshold": 13450
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 125
+          }
+        }
+      ],
+      "start": "2024-02-01",
+      "start_event": null,
+      "tcv": 20160,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "annual": 7440,
+            "price": 372,
+            "qty": 20
+          },
+          "what": "price"
+        }
+      ],
+      "date": "2025-01-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM03/reprice.md",
+      "format": "md",
+      "key": "reprice",
+      "kind": "amendment",
+      "number": "OF-2024-0316-P1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "partial_supersede_pricing_only"
+      },
+      "signers": [
+        "Lark Wamgraer",
+        "Perrin Thintend"
+      ],
+      "specials": [
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-02-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 8,
+      "end": "2027-01-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2027-01-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-02-01",
+      "term": 36
+    }
+  },
+  "id": "FAM03",
+  "invoices": {
+    "order": [
+      {
+        "amount": 3360,
+        "date": "2024-02-01",
+        "due": "2024-05-31",
+        "end": "2024-07-31",
+        "start": "2024-02-01"
+      },
+      {
+        "amount": 3360,
+        "date": "2024-08-01",
+        "due": "2024-11-29",
+        "end": "2025-01-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 3720,
+        "date": "2025-02-01",
+        "due": "2025-06-01",
+        "end": "2025-07-31",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 3720,
+        "date": "2025-08-01",
+        "due": "2025-11-29",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 3720,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 3720,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 3,
+  "other": "Giasscraft",
+  "plain": [
+    "arr"
+  ],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 3",
+    "Billing and Payment": "Section 10",
+    "Compliance with Export Laws": "Section 5",
+    "Fees": "Section 8",
+    "Force Majeure": "Section 6",
+    "Limited Warranty": "Section 7",
+    "Processing of Personal Data": "Section 4",
+    "Special Terms": "Section 1",
+    "Term and Renewal": "Section 9",
+    "Transfer of Rights": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 6720,
+      "doc": "order",
+      "end": "2025-01-31",
+      "line": "Till plan",
+      "start": "2024-02-01"
+    },
+    {
+      "annual": 7440,
+      "doc": "order",
+      "end": "2027-01-31",
+      "line": "Till plan",
+      "start": "2025-02-01"
+    }
+  ],
+  "story": "reprice"
+}

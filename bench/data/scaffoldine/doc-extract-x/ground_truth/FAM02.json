@@ -1,0 +1,427 @@
+{
+  "account": "Raessford SA",
+  "account_id": "A00040",
+  "arr": [
+    {
+      "arr": 55080,
+      "date": "2023-07-01"
+    },
+    {
+      "arr": 88740,
+      "date": "2024-07-01"
+    },
+    {
+      "arr": 159360,
+      "date": "2025-01-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-01-01"
+    }
+  ],
+  "country": "NZ",
+  "currency": "NZD",
+  "docs": [
+    {
+      "annuals": [
+        55080,
+        88740,
+        137700
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-06-08",
+      "discount": 15,
+      "distractors": [],
+      "end": "2026-06-30",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 30,
+      "number": "OF-2023-0214",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 55080,
+          "end": "2024-06-30",
+          "fee": 55080,
+          "label": "Year 1",
+          "months": 12,
+          "price": 612,
+          "qty": 90,
+          "start": "2023-07-01"
+        },
+        {
+          "annual": 88740,
+          "end": "2025-06-30",
+          "fee": 88740,
+          "label": "Year 2",
+          "months": 12,
+          "price": 612,
+          "qty": 145,
+          "start": "2024-07-01"
+        },
+        {
+          "annual": 137700,
+          "end": "2026-06-30",
+          "fee": 137700,
+          "label": "Year 3",
+          "months": 12,
+          "price": 612,
+          "qty": 225,
+          "start": "2025-07-01"
+        }
+      ],
+      "product": "Project plan",
+      "quote_total": 304041,
+      "recurring": 281520,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Tove Jiata",
+        "Ivo Gygo"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 30
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "ramp_waiver",
+          "vals": {
+            "condition": "the customer closes more than a quarter of its sites"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 110250
+          }
+        }
+      ],
+      "start": "2023-07-01",
+      "start_event": null,
+      "tcv": 281520,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        159360
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-12-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2026-12-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2025-0224",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 159360,
+          "end": "2026-12-31",
+          "fee": 318720,
+          "label": "Period 1",
+          "months": 24,
+          "price": 384,
+          "qty": 415,
+          "start": "2025-01-01"
+        }
+      ],
+      "product": "Project plan",
+      "quote_total": 283660,
+      "recurring": 318720,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Rhea Lixkias",
+        "Milo Touthgrelt"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        }
+      ],
+      "start": "2025-01-01",
+      "start_event": null,
+      "tcv": 318720,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-06-30",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": "2025-01-01",
+      "start": "2023-07-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-12-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-01-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 13770,
+        "date": "2023-07-01",
+        "due": "2023-07-31",
+        "end": "2023-09-30",
+        "start": "2023-07-01"
+      },
+      {
+        "amount": 13770,
+        "date": "2023-10-01",
+        "due": "2023-10-31",
+        "end": "2023-12-31",
+        "start": "2023-10-01"
+      },
+      {
+        "amount": 13770,
+        "date": "2024-01-01",
+        "due": "2024-01-31",
+        "end": "2024-03-31",
+        "start": "2024-01-01"
+      },
+      {
+        "amount": 13770,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-06-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 22185,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-09-30",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 22185,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-12-31",
+        "start": "2024-10-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 318720,
+        "date": "2025-01-01",
+        "due": "2025-02-15",
+        "end": "2026-12-31",
+        "start": "2025-01-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Jivhub Ltd",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Audit Rights": "Section 4",
+    "Billing and Payment": "Section 16",
+    "Compliance with Export Laws": "Section 8",
+    "Confidentiality": "Section 6",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 5",
+    "Earlier Agreements": "Section 17",
+    "Execution in Counterparts": "Section 7",
+    "Fees": "Section 14",
+    "Force Majeure": "Section 9",
+    "Intellectual Property": "Section 10",
+    "Limitation of Liability": "Section 11",
+    "Maintenance of Insurance": "Section 11",
+    "Notices": "Section 13",
+    "Processing of Personal Data": "Section 8",
+    "Publicity": "Section 14",
+    "Severability": "Section 12",
+    "Special Terms": "Section 2",
+    "Subcontractors": "Section 13",
+    "Surviving Provisions": "Section 16",
+    "Term and Renewal": "Section 15",
+    "Third-Party Claims": "Section 9",
+    "Transfer of Rights": "Section 3"
+  },
+  "segments": [
+    {
+      "annual": 55080,
+      "doc": "order1",
+      "end": "2024-06-30",
+      "line": "Project plan",
+      "start": "2023-07-01"
+    },
+    {
+      "annual": 88740,
+      "doc": "order1",
+      "end": "2024-12-31",
+      "line": "Project plan",
+      "start": "2024-07-01"
+    },
+    {
+      "annual": 159360,
+      "doc": "order2",
+      "end": "2026-12-31",
+      "line": "Project plan",
+      "start": "2025-01-01"
+    }
+  ],
+  "story": "replace"
+}

@@ -1,0 +1,31 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM01-order-P1-001,Troxdan SA,FAM01-order-P1,2025-11-01,2026-03-01,2025-11-01,2026-01-31,45900,USD,invoice,recurring,paid,2026-03-01,Perrin Trossjound
+B-FAM01-order-P1-002,Troxdan SA,FAM01-order-P1,2026-02-01,2026-06-01,2026-02-01,2026-04-30,45900,USD,invoice,recurring,paid,2026-06-01,Perrin Trossjound
+B-FAM01-order-P1-003,Troxdan SA,FAM01-order-P1,2026-05-01,2026-08-29,2026-05-01,2026-07-31,45900,USD,invoice,recurring,paid,2026-08-29,Perrin Trossjound
+B-FAM01-order-P1-004,Troxdan SA,FAM01-order-P1,2026-08-01,2026-11-29,2026-08-01,2026-10-31,45900,USD,invoice,recurring,paid,2026-11-29,Perrin Trossjound
+B-FAM01-order-P1-005,Troxdan SA,FAM01-order-P1,2026-11-01,2027-03-01,2026-11-01,2027-01-31,45900,USD,invoice,recurring,open,,Perrin Trossjound
+B-FAM02-order2-P1-001,Merhub Ltd,FAM02-order2-P1,2024-02-01,2024-03-17,2024-02-01,2024-07-31,72000,USD,invoice,recurring,paid,2024-03-17,Perrin Trossjound
+B-FAM02-order2-P1-002,Merhub Ltd,FAM02-order2-P1,2024-08-01,2024-09-15,2024-08-01,2025-01-31,72000,USD,invoice,recurring,paid,2024-09-15,Perrin Trossjound
+B-FAM02-order2-P2-001,Merhub Ltd,FAM02-order2-P2,2025-02-01,2025-03-18,2025-02-01,2025-07-31,72000,USD,invoice,recurring,paid,2025-03-18,Perrin Trossjound
+B-FAM02-order2-P2-002,Merhub Ltd,FAM02-order2-P2,2025-08-01,2025-09-15,2025-08-01,2026-01-31,72000,USD,invoice,recurring,paid,2025-09-15,Perrin Trossjound
+B-FAM02-order2-P3-001,Merhub Ltd,FAM02-order2-P3,2026-02-01,2026-03-18,2026-02-01,2026-07-31,108000,USD,invoice,recurring,paid,2026-03-18,Perrin Trossjound
+B-FAM02-order2-P3-002,Merhub Ltd,FAM02-order2-P3,2026-08-01,2026-09-15,2026-08-01,2027-01-31,108000,USD,invoice,recurring,paid,2026-09-15,Perrin Trossjound
+B-FAM03-order1-P1-001,Reiloft Oy,FAM03-order1-P1,2026-06-01,2026-07-16,2026-05-01,2026-05-31,11400,USD,invoice,recurring,paid,2026-07-16,Perrin Trossjound
+B-FAM03-order1-P1-002,Reiloft Oy,FAM03-order1-P1,2026-07-01,2026-08-15,2026-06-01,2026-06-30,11400,USD,invoice,recurring,paid,2026-08-15,Perrin Trossjound
+B-FAM03-order1-P1-003,Reiloft Oy,FAM03-order1-P1,2026-08-01,2026-09-15,2026-07-01,2026-07-31,11400,USD,invoice,recurring,paid,2026-09-15,Perrin Trossjound
+B-FAM03-order1-P1-004,Reiloft Oy,FAM03-order1-P1,2026-09-01,2026-10-16,2026-08-01,2026-08-31,11400,USD,invoice,recurring,paid,2026-10-16,Perrin Trossjound
+B-FAM03-order1-P1-005,Reiloft Oy,FAM03-order1-P1,2026-10-01,2026-11-15,2026-09-01,2026-09-30,11400,USD,invoice,recurring,paid,2026-11-15,Perrin Trossjound
+B-FAM03-order1-P1-006,Reiloft Oy,FAM03-order1-P1,2026-11-01,2026-12-16,2026-10-01,2026-10-31,11400,USD,invoice,recurring,open,,Perrin Trossjound
+B-FAM04-order1-P1-001,Beworks,FAM04-order1-P1,2025-02-01,2025-03-03,2025-02-01,2025-04-30,132000,USD,invoice,recurring,paid,2025-03-03,Perrin Trossjound
+B-FAM04-order1-P1-002,Beworks,FAM04-order1-P1,2025-05-01,2025-05-31,2025-05-01,2025-07-31,132000,USD,invoice,recurring,paid,2025-05-31,Perrin Trossjound
+B-FAM04-order1-P1-003,Beworks,FAM04-order1-P1,2025-08-01,2025-08-31,2025-08-01,2025-10-31,132000,USD,invoice,recurring,paid,2025-08-31,Perrin Trossjound
+B-FAM04-order1-P1-004,Beworks,FAM04-order1-P1,2025-11-01,2025-12-01,2025-11-01,2026-01-31,132000,USD,invoice,recurring,paid,2025-12-01,Perrin Trossjound
+B-FAM04-order1-P1-005,Beworks,FAM04-order1-P1,2026-02-01,2026-03-03,2026-02-01,2026-04-30,132000,USD,invoice,recurring,paid,2026-03-03,Perrin Trossjound
+B-FAM04-order1-P1-006,Beworks,FAM04-order1-P1,2026-05-01,2026-05-31,2026-05-01,2026-07-31,132000,USD,invoice,recurring,paid,2026-05-31,Perrin Trossjound
+B-FAM04-order1-P1-007,Beworks,FAM04-order1-P1,2026-08-01,2026-08-31,2026-08-01,2026-10-31,132000,USD,invoice,recurring,paid,2026-08-31,Perrin Trossjound
+B-FAM04-order1-P1-008,Beworks,FAM04-order1-P1,2026-11-01,2026-12-01,2026-11-01,2027-01-31,132000,USD,invoice,recurring,open,,Perrin Trossjound
+B-FAM04-order1-P2-001,Beworks,FAM04-order1-P2,2025-02-01,2025-03-03,2025-02-01,2025-04-30,84000,USD,invoice,recurring,paid,2025-03-03,Perrin Trossjound
+B-FAM04-order1-P2-002,Beworks,FAM04-order1-P2,2025-05-01,2025-05-31,2025-05-01,2025-07-31,84000,USD,invoice,recurring,paid,2025-05-31,Perrin Trossjound
+B-FAM04-order2-P1-001,Beworks,FAM04-order2-P1,2025-08-01,2025-09-15,2025-08-01,2026-07-31,349920,USD,invoice,recurring,paid,2025-09-15,Perrin Trossjound
+B-FAM04-order2-P2-001,Beworks,FAM04-order2-P2,2026-08-01,2026-09-15,2026-08-01,2027-07-31,349920,USD,invoice,recurring,paid,2026-09-15,Perrin Trossjound
+B-FAM05-order1-P1-001,Kovwell BV,FAM05-order1-P1,2025-01-01,2025-05-01,2025-01-01,2026-12-31,564480,USD,invoice,recurring,paid,2025-05-01,Perrin Trossjound

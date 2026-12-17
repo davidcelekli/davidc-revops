@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVO-Q001",
+      "quote_sha256": "b5aae737a6df34814f9f686a63bdb859baa8a6fe35b2b4d05307bb96fd8b8287",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Storncou",
+          "email": "xan.storncou@wuspoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Kaskhy",
+          "email": "fia.kaskhy@tavolzi.example"
+        }
+      ],
+      "document_sha256": "525a70c6dc50b87136efcae7bd91955d3288a5d9575b661649e8b924c61b479b",
+      "manifest_sha256": "3b66f9929c540b3552370442e4673fee4d23adfb3113b150da9389acc8b3a4ab",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dc991a3691bbbc357851bf386138f8effb3ed9bc6da46915467582fc7553f763"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Storncou",
+      "email": "xan.storncou@wuspoint.example",
+      "signature_text": "Xan Storncou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "525a70c6dc50b87136efcae7bd91955d3288a5d9575b661649e8b924c61b479b",
+      "manifest_sha256": "3b66f9929c540b3552370442e4673fee4d23adfb3113b150da9389acc8b3a4ab",
+      "prev_hash": "dc991a3691bbbc357851bf386138f8effb3ed9bc6da46915467582fc7553f763",
+      "hash": "b083631187ff70c9c7d3834b9314e736bc0629b8af0539d6fb65955debcfa08e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Kaskhy",
+      "email": "fia.kaskhy@tavolzi.example",
+      "signature_text": "Fia Kaskhy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "525a70c6dc50b87136efcae7bd91955d3288a5d9575b661649e8b924c61b479b",
+      "manifest_sha256": "3b66f9929c540b3552370442e4673fee4d23adfb3113b150da9389acc8b3a4ab",
+      "prev_hash": "b083631187ff70c9c7d3834b9314e736bc0629b8af0539d6fb65955debcfa08e",
+      "hash": "76831fa6ba075ff38777fd47c045d0411ff85ebff4236717e4a3b055d417949b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "525a70c6dc50b87136efcae7bd91955d3288a5d9575b661649e8b924c61b479b",
+      "manifest_sha256": "3b66f9929c540b3552370442e4673fee4d23adfb3113b150da9389acc8b3a4ab",
+      "prev_hash": "76831fa6ba075ff38777fd47c045d0411ff85ebff4236717e4a3b055d417949b",
+      "hash": "120214ad5e82d1c7f7db1d27f3c06fe62d67948b54599aa69f33c45f14c9c1ee"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6d214a94a430d07f27edf412fbfa9b1bf980392287f626b17706915f4e747a03",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "525a70c6dc50b87136efcae7bd91955d3288a5d9575b661649e8b924c61b479b",
+      "manifest_sha256": "3b66f9929c540b3552370442e4673fee4d23adfb3113b150da9389acc8b3a4ab",
+      "prev_hash": "120214ad5e82d1c7f7db1d27f3c06fe62d67948b54599aa69f33c45f14c9c1ee",
+      "hash": "1d1da65840eb3633b17a71bc760742930ad7e5a448a268be4f23a029d3ba07d7"
+    }
+  ]
+}

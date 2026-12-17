@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Hollis Mengru",
+    "billing_email": "ap@deindridge.example",
+    "company_number": "CN-43226",
+    "name": "Deindridge Ltd",
+    "phone": "555-0158",
+    "po_number": "PO-4349",
+    "registered_address": "53 Example Road",
+    "tax_id": "EX-TAX-748582"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "11",
+      "sku": "BTN-STAND-SLAB"
+    }
+  ],
+  "name": "Order form: Deindridge Ltd",
+  "signatories": [
+    {
+      "email": "hollis.mengru@deindridge.example",
+      "name": "Hollis Mengru",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "milo.prythgei@betonrix.example",
+      "name": "Milo Prythgei",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Deindridge Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Analytics for Deindridge Ltd"
+  }
+}

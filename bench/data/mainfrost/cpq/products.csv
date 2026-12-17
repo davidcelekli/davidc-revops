@@ -1,0 +1,10 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+MNF-AGENT-INSTA,Agent installation,services,"Agent installation (services, per project)",34000,project,one_time,true,USD
+MNF-ALERT-CALL-OUT,Alert call-out,usage,"Alert call-out (usage, per call)",5,call,usage,true,USD
+MNF-ARCHI-LOG-GIGAB,Archived log gigabyte,usage,"Archived log gigabyte (usage, per gigabyte)",0.5,gigabyte,usage,true,USD
+MNF-MONIT-BASE-LICEN,Monitoring base licence,platform,"Monitoring base licence (platform, per year)",146000,year,recurring,true,USD
+MNF-MONIT-PARTI,Monitored partition,seats,"Monitored partition (seats, per partition)",1700,partition,recurring,true,USD
+MNF-PROCE-CAPAC-MSU,Processor capacity (MSU),usage,"Processor capacity (MSU) (usage, per MSU)",2,MSU,usage,true,USD
+MNF-RETIR-TAPE-MONIT,Retired tape monitor,addons,"Retired tape monitor (addons, per year)",17000,year,recurring,false,USD
+MNF-ROUND-CLOCK-SUPPO,Round-the-clock support,support,"Round-the-clock support (support, per year)",50900,year,recurring,true,USD
+MNF-SYSTE-PROGR-COURS,Systems programmer course,services,"Systems programmer course (services, per day)",14000,day,one_time,true,USD

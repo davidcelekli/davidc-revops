@@ -1,0 +1,52 @@
+{
+ "changes": [
+  {
+   "action": "add_product",
+   "product": {
+    "sku": "AUDIT-TRAIL",
+    "name": "Audit trail",
+    "family": "addons",
+    "unit": "year",
+    "list_price": "2430",
+    "billing": "recurring",
+    "currency": "AUD"
+   }
+  },
+  {
+   "action": "update_product",
+   "sku": "SCF-SITE-USER",
+   "currency": "AUD",
+   "set": {
+    "list_price": "690"
+   }
+  },
+  {
+   "action": "update_rule",
+   "name": "Volume price AUD",
+   "set": {
+    "config": {
+     "currency": "AUD",
+     "mode": "volume",
+     "tiers": [
+      {
+       "from": "1",
+       "unit_price": "690"
+      },
+      {
+       "from": "20",
+       "unit_price": "621"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "action": "set_discount_limit",
+   "name": "Add-on limit",
+   "max_percent": "5",
+   "families": [
+    "addons"
+   ]
+  }
+ ]
+}

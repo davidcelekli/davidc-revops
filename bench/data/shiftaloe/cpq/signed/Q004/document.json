@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Samark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Poussgeirk",
+      "email": "ada.poussgeirk@samark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rhea Pouxliass",
+      "email": "rhea.pouxliass@shiftaloe.example",
+      "title": "Facility Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "49d1befce79155e2a98583f9c214ea26b973cd3b80c0232245893825138950b2",
+    "document.html": "f4c7d2c5003532534496b98f9509954a5c070da027f5478fbd27ba3c2283f891",
+    "document.pdf": "eba088da94965d50f646eb0e0bbdcc178c7d1a5cdd84646d02150f8bbaa63246"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "4d44ee44c5315f433ead49abec588ca67a29a1e9a9af00805273f9d252a6c2f0",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

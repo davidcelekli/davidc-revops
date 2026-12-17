@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VIAL-Q007",
+      "quote_sha256": "ea3f85ec9e2d74706f4fb028136292a544e5eb4265e21447de900dd7cb39f8fd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Loltquei",
+          "email": "dov.loltquei@pialgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Cypraeth",
+          "email": "zev.cypraeth@vialtrop.example"
+        }
+      ],
+      "document_sha256": "8909b52827509c279e4383bf384a303cdef4fdfb7e4470b30e896852dfab38f4",
+      "manifest_sha256": "8eb885e35d7267260fb27337a2676680c0eb340ccd52f608d76ce2b3f704c72a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "454c4d4f6796d32a6d885bfa1d6ab79289edc06c1d79986ff74c9f751f47eb3c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Loltquei",
+      "email": "dov.loltquei@pialgrove.example",
+      "signature_text": "Dov Loltquei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8909b52827509c279e4383bf384a303cdef4fdfb7e4470b30e896852dfab38f4",
+      "manifest_sha256": "8eb885e35d7267260fb27337a2676680c0eb340ccd52f608d76ce2b3f704c72a",
+      "prev_hash": "454c4d4f6796d32a6d885bfa1d6ab79289edc06c1d79986ff74c9f751f47eb3c",
+      "hash": "2757fde6a19f897ade71724d86c90691477dc38f5b9bed879f5c2b0f5a6f7b3a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Cypraeth",
+      "email": "zev.cypraeth@vialtrop.example",
+      "signature_text": "Zev Cypraeth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8909b52827509c279e4383bf384a303cdef4fdfb7e4470b30e896852dfab38f4",
+      "manifest_sha256": "8eb885e35d7267260fb27337a2676680c0eb340ccd52f608d76ce2b3f704c72a",
+      "prev_hash": "2757fde6a19f897ade71724d86c90691477dc38f5b9bed879f5c2b0f5a6f7b3a",
+      "hash": "3a276a9699433c65166dbbc092ac6181d23dc9b8edc42e26c3ea6effe7fcef2b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8909b52827509c279e4383bf384a303cdef4fdfb7e4470b30e896852dfab38f4",
+      "manifest_sha256": "8eb885e35d7267260fb27337a2676680c0eb340ccd52f608d76ce2b3f704c72a",
+      "prev_hash": "3a276a9699433c65166dbbc092ac6181d23dc9b8edc42e26c3ea6effe7fcef2b",
+      "hash": "990c3b00f8c5bce62e5daaed97fee17b3aeb9abcbbfb6946ad937d83c71891ea"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "65177be61d8a3e4307d7bc0c9a621b23ae1df660a6dc1418d41970fe1f8c31b7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8909b52827509c279e4383bf384a303cdef4fdfb7e4470b30e896852dfab38f4",
+      "manifest_sha256": "8eb885e35d7267260fb27337a2676680c0eb340ccd52f608d76ce2b3f704c72a",
+      "prev_hash": "990c3b00f8c5bce62e5daaed97fee17b3aeb9abcbbfb6946ad937d83c71891ea",
+      "hash": "612d2b15194ce0f11901699eb37d8c02a555d0a16ded99ee66fe26c08ccf378d"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Theigate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Elin Nibrynd",
+      "email": "elin.nibrynd@theigate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Thetrei",
+      "email": "nyla.thetrei@civarno.example",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "39817ecc1904aae9762f717d06a63740b2b260e2db4f92e7b220e8234754e58c",
+    "document.html": "e1b08fd2a3d48ff3f605fc5dd144b4eb208f17b0cb13f701a4f71e569a1faf95",
+    "document.pdf": "78b07269c44cafa1ce8d976c7096e09f094a514ad86977a6f3f933e24ba2544c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c2ce61eefd51a13af967807da986d108cd9d71246be74a241d7cb50826c1906f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

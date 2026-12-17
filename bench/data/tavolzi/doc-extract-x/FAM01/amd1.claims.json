@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/01/2025",
+      "value": "2025-01-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Client: Miajun",
+      "value": "Miajun"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Exception to standard terms: invoices are due 90 days after invoice date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Renewal price increase cap: 6% over the fees for the preceding term.",
+      "value": 6
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/01/2025",
+      "value": "2025-02-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Client: Miajun",
+      "value": "Miajun Holdings"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "Renewal price increase cap: 6% over the fees for the preceding term.",
+      "value": 6
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "Amendment Effective Date: 08/01/2025",
+      "value": "2025-01-01"
+    }
+  ]
+}

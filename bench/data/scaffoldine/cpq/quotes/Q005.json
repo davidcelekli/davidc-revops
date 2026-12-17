@@ -1,0 +1,57 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Soren Rouprerk",
+    "billing_email": "ap@kengreind.example",
+    "company_number": "CN-76737",
+    "name": "Kengreind",
+    "phone": "555-0189",
+    "po_number": "PO-3759",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-505767"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SCF-PROJE-PLAN"
+    },
+    {
+      "quantity": "55",
+      "sku": "SCF-SITE-USER"
+    }
+  ],
+  "name": "Order form: Kengreind",
+  "signatories": [
+    {
+      "email": "soren.rouprerk@kengreind.example",
+      "name": "Soren Rouprerk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.melhym@scaffoldine.example",
+      "name": "Faro Melhym",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Kengreind only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SCAF-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Scaffoldine Inc.",
+    "seller_name": "Scaffoldine",
+    "use_case": "Operations for Kengreind"
+  }
+}

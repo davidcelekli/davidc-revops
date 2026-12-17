@@ -1,0 +1,26 @@
+{
+ "motion": "inbound",
+ "pricing": "services-heavy",
+ "product": "infrastructure",
+ "signals": {
+  "downlink_errors": {
+   "direction": "lower",
+   "scale": "score",
+   "weight": 8
+  },
+  "passes_completed": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 20
+  },
+  "seat_utilisation": {
+   "weight": 12
+  }
+ },
+ "success_milestones": [
+  "licence_granted",
+  "antenna_aligned",
+  "first_pass_tracked"
+ ],
+ "weights": "start"
+}

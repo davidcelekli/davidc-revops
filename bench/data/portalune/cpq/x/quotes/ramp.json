@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Bastack Pte. Ltd.",
+ "template": "order_form",
+ "currency": "SGD",
+ "term_months": 36,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Bastack Pte. Ltd.",
+  "billing_address": "71 Example Quay, #08-02, Singapore 018982",
+  "company_number": "REG-40654",
+  "registered_address": "71 Example Quay, #08-02, Singapore 018982",
+  "tax_id": "EX-TAX-89212",
+  "phone": "555-0122",
+  "billing_contact": "Wren Treiskge",
+  "billing_email": "ap@bastack.example",
+  "po_number": "PO-7312"
+ },
+ "values": {
+  "seller_name": "Portalune",
+  "seller_address": "71 Example Quay, #08-02, Singapore 018982",
+  "order_number": "X-PORT-013",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Bastack Pte. Ltd. only",
+  "data_region": "SG",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Portalune",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wren Treiskge",
+   "email": "wren.treiskge@bastack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Soju",
+   "email": "yara.soju@portalune.example",
+   "title": "Data Sales Manager"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "5355",
+     "sku": "PRT-SINGL-PORT-LICEN"
+    },
+    {
+     "quantity": "42",
+     "sku": "PRT-NAMED-ANALY"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "PRT-DATA-DESK-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "5355",
+     "sku": "PRT-SINGL-PORT-LICEN"
+    },
+    {
+     "quantity": "84",
+     "sku": "PRT-NAMED-ANALY"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "PRT-DATA-DESK-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "5355",
+     "sku": "PRT-SINGL-PORT-LICEN"
+    },
+    {
+     "quantity": "126",
+     "sku": "PRT-NAMED-ANALY"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "PRT-DATA-DESK-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

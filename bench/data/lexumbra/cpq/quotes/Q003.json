@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Tamsin Weltques",
+    "billing_email": "ap@staeworks.example",
+    "company_number": "CN-76258",
+    "name": "Staeworks",
+    "phone": "555-0199",
+    "po_number": "PO-1511",
+    "registered_address": "4 Example Road",
+    "tax_id": "EX-TAX-615817"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "LXM-REVIE-RETAI"
+    },
+    {
+      "quantity": "43",
+      "sku": "LXM-REVIE-DAY"
+    }
+  ],
+  "name": "Order form: Staeworks",
+  "signatories": [
+    {
+      "email": "tamsin.weltques@staeworks.example",
+      "name": "Tamsin Weltques",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.peltvouth@lexumbra.example",
+      "name": "Wyn Peltvouth",
+      "role": "provider",
+      "title": "Client Partner"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Staeworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LEXU-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Lexumbra Inc.",
+    "seller_name": "Lexumbra",
+    "use_case": "Operations for Staeworks"
+  }
+}

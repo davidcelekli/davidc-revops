@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Thiarncraft AG",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 36,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Thiarncraft AG",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40691",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Joss Broumtheix",
+  "billing_email": "ap@thiarncraft.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Agrisolvy",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-AGRI-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thiarncraft AG only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Agrisolvy",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Joss Broumtheix",
+   "email": "joss.broumtheix@thiarncraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Gil Courpuv",
+   "email": "gil.courpuv@agrisolvy.example",
+   "title": "Grower Account Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "52785",
+     "sku": "GRS-SCOUT-PLAN"
+    },
+    {
+     "quantity": "15",
+     "sku": "GRS-DRONE-LEASE"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "GRS-FLIGH-COVER"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "52785",
+     "sku": "GRS-SCOUT-PLAN"
+    },
+    {
+     "quantity": "30",
+     "sku": "GRS-DRONE-LEASE"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "GRS-FLIGH-COVER"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "52785",
+     "sku": "GRS-SCOUT-PLAN"
+    },
+    {
+     "quantity": "45",
+     "sku": "GRS-DRONE-LEASE"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "GRS-FLIGH-COVER"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vostath",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bryn Gornthy",
+      "email": "bryn.gornthy@vostath.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Xan Towiask",
+      "email": "xan.towiask@spotvelde.example",
+      "title": "Media Sales Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "9b290be5ef1c22b38e4480e860e7f7128894e4112792842234f530bd3128d113",
+    "document.html": "30a880614f8b8fd90e81dc8ec7d671a851bd34ce6c3d808191c3fafab0d38c26",
+    "document.pdf": "cee34660fc29319c18f54d642ed407d00ef9fc1aa968e58a69a444913ad30d99"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6adce692bd40abfa038c0463fbdbe25ca491d37b7c5e70f6642eef1300e7882f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

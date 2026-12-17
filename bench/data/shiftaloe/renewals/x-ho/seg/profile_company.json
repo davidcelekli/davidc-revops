@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "marketplace",
+ "product": "application",
+ "signals": {
+  "late_cancellations": {
+   "direction": "lower",
+   "label": "late cancellations",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

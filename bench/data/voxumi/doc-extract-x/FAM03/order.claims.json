@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": false
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Annual fee escalator: 7%, applied on each anniversary of the Start Date.",
+      "value": 7
+    },
+    {
+      "field": "arr",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Annual Subscription Fee: KRW 24,000,000",
+      "value": "24000000"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: 20 December 2023",
+      "value": "2023-12-20"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Payment terms: net 45 days from invoice date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Expiry Date: 31 December 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Annual fee escalator: 7%, applied on each anniversary of the Start Date.",
+      "value": 8
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Annual fee escalator: 14%, applied on each anniversary of the Start Date.",
+      "value": 7
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "The Authority has no power to enter into contracts that prolong themselves.",
+      "value": true
+    }
+  ]
+}

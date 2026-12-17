@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hossfa",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Draeniv",
+      "email": "keld.draeniv@hossfa.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Quaevgrae",
+      "email": "pia.quaevgrae@skolvente.example",
+      "title": "School Advisor"
+    }
+  ],
+  "files": {
+    "document.md": "fad7deb065d7c7d51384016542af96e94b4684081e881e11ff3f600d3ff264d2",
+    "document.html": "0319e7d5ef04e25371df9ca594900b84b00ceb6ce52bc882d94b25e423c392d6",
+    "document.pdf": "b02279845d06a98cb094e7de04aca94bbda018423ef0b03de1ef8aca0c46844f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "3cef5003bb66c32cf258e3d3301a01a49f5759edb4c69cab580155333172ad73",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

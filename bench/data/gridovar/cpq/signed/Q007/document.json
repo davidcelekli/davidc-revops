@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Rethwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Grumpri",
+      "email": "ulla.grumpri@rethwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Rivou",
+      "email": "juno.rivou@gridovar.example",
+      "title": "Group CEO"
+    }
+  ],
+  "files": {
+    "document.md": "5457d840908313b7bc4dc448e7b02900d92431ec54211220d69d26262318ab16",
+    "document.html": "a95dcb7f680d1b9f1fcb00de419e8c751557d9501faac3530189c0d2bd01a456",
+    "document.pdf": "bd5dc5b864afd196c79f78c11cb2e179d59af0b610deea9b554f185940502fe1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c5579caa3a37e0aa4f69bed182ee342633e30363ad57f2296e8a59979cc857be",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

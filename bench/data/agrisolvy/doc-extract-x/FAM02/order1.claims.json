@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": "60 days"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Total Contract Value: NZ$1,088,600.00",
+      "value": "1088600.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Nothing is payable per seat as long as consumption stays within the bundle.",
+      "value": "1.40"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-6",
+      "page": 1,
+      "quote": "If Customer does not use its full annual commitment, Customer may carry forward the unused portion, up to 10% of the annual commitment, for use in the following Contract Year.",
+      "value": true
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": "75 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Payment Terms: Net 52",
+      "value": "Net 45"
+    }
+  ]
+}

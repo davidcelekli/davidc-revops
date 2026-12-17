@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "application",
+ "signals": {
+  "refund_share": {
+   "direction": "lower",
+   "label": "refund share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

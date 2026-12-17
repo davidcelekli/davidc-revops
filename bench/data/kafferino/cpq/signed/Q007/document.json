@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Virnroum",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Neltrei",
+      "email": "xan.neltrei@virnroum.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Thandkus",
+      "email": "wyn.thandkus@kafferino.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "a2b562bff045d84abaf7186a2f557c7a3861112550731593b19dca290bd82b71",
+    "document.html": "50b424fb53a8f30b6fc1784a44cdc39144a27d665552abedf6266c81eb0b2a01",
+    "document.pdf": "4d699940cf03933f46604f4f9b5c69e3a7a57887c229297a908604c43079a74c"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "c60056c527055d30b2c2e5b3cf000b6d2c266353a5f4b33b53406a9d501d39bf",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

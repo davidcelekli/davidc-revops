@@ -1,0 +1,87 @@
+{
+ "name": "Order form: Pummere Sp. z o.o.",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 18,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Pummere Sp. z o.o.",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40691",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Odo Souvho",
+  "billing_email": "ap@pummere.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Fraxolog",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-FRAX-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Pummere Sp. z o.o. only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Fraxolog",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Odo Souvho",
+   "email": "odo.souvho@pummere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Noor Jyndgaess",
+   "email": "noor.jyndgaess@fraxolog.example",
+   "title": "Account Executive"
+  }
+ ],
+ "proration": "daily",
+ "billing": {
+  "frequency": "quarterly",
+  "timing": "advance",
+  "net_days": 30
+ },
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "FRX-START-EDITI"
+    },
+    {
+     "quantity": "20",
+     "sku": "FRX-DISPA-SEAT"
+    },
+    {
+     "quantity": "25",
+     "starts_on": "2027-09-05",
+     "sku": "FRX-DISPA-SEAT"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "FRX-START-EDITI"
+    },
+    {
+     "quantity": "45",
+     "sku": "FRX-DISPA-SEAT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "key_integrations": [
+  "booking_engine",
+  "door_locks",
+  "accounting_export"
+ ],
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "smb",
+ "signals": {
+  "site_visits": {
+   "direction": "sideways"
+  }
+ },
+ "weights": "start"
+}

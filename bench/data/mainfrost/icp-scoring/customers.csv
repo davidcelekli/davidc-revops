@@ -1,0 +1,143 @@
+CUST NO, Fld Company ,Fld_Domain,Fld Industry:,FLD SUB INDUSTRY, Fld NAICS ,Fld_Employees,Fld Country:,FLD STATE, Fld Funding Stage ,Fld_Company_Type,Fld Use Case:,FLD TECH STACK, Fld GTM Share % ,Result_Flag,Fld Churn Reason:,FLD ARR, Fld Lifetime Revenue ,start_date,Fld Sales Cycle Days:
+A00001,Vowell Ltd,vowell.example,Airlines,,,2985,US,,Seed,private,automation,erp-z;hris-h;ticketing-t,15.14,churned,Timing,150206.4,438204.4,2021-12-01,86
+A00002,Cirngrove LLC,cirngrove.example,Insurers,,,5946,DE,,Public,private,compliance,hris-h,25.86,churned,Timing,190381.75,190381.75,2021-04-01,143
+A00003,Lanfield,lanfield.example,Insurers,,,2658,DE,,Series A,private,operations,ticketing-t,5.74,churned,Missing feature,291000,,2021-09-01,
+A00004,Gebrym,gebrym.example,Banks,,,29597,US,,Series B,private,analytics,bi-k;warehouse-x,26.46,active,,1365375,3185168.6,2021-09-01,51
+A00005,Grorbase,grorbase.example,Tax authorities,,,100335,US,,Series A,public,compliance,bi-k;hris-h,28.75,active,,1884297.6,3768124.8,2021-01-01,82
+A00006,Lornpoint Oy,lornpoint.example,Insurers,,,1638,US,,Series C,private,reporting,bi-k;crm-y;ticketing-t,4.83,churned,No budget,294000,,2021-06-01,
+A00007,Kinwou AG,kinwou.example,Tax authorities,,,9308,US,,Private,public,analytics,billing-q;crm-y;ticketing-t,13.57,churned,No budget,367000,,2021-06-01,
+A00008,Gucraft,gucraft.example,Tax authorities,,,9090,US,,Private,private,analytics,bi-k;billing-q;hris-h,28.65,active,,499689.7,1427293.2,2021-01-01,122
+A00009,Shiprux plc,shiprux.example,Airlines,,,4445,JP,,Series B,private,compliance,ticketing-t,9.91,active,,677207.33,1354323.26,2021-12-01,75
+A00010,Stathmark Ltd,stathmark.example,Airlines,,,115490,US,,Seed,private,analytics,erp-z,6.52,churned,No budget,780914.4,1561974.4,2021-09-01,51
+A00011,Watruss,watruss.example,Tax authorities,,,1693,DE,,Private,private,automation,billing-q;erp-z;warehouse-x,1.33,active,,169799.94,676167.01,2021-06-01,63
+A00012,Hiarnbase Pty Ltd,hiarnbase.example,Airlines,,,8796,US,,Series C,private,compliance,billing-q;warehouse-x,15.91,churned,Competitor,335000,,2021-07-01,
+A00013,Tiasport,tiasport.example,Airlines,,,30962,JP,,Private,private,analytics,hris-h;payments-p;warehouse-x,28.66,active,,1050902.82,3042986.43,2021-05-01,59
+A00014,Kaestack,kaestack.example,Insurers,,,2606,US,,Private,private,automation,payments-p,3.39,churned,Missing feature,190200,939574.96,2021-10-01,93
+A00015,Dryloft Ltd,dryloft.example,Insurers,,,21375,US,,Series B,private,compliance,bi-k;crm-y;hris-h,16.79,churned,Timing,1079000,,2021-03-01,
+A00016,Zaskgate,zaskgate.example,Insurers,,,57469,US,,Series A,public,analytics,erp-z;payments-p,12.36,active,,1323083.8,4447069.7,2021-07-01,46
+A00017,Braebiss,braebiss.example,Banks,,,13352,US,,Series A,public,automation,warehouse-x,13.38,active,,378000.4,1501059.08,2022-01-01,59
+A00018,Traeskmere,traeskmere.example,Banks,,,11186,US,,Private,public,compliance,bi-k;erp-z;ticketing-t,21.84,churned,Timing,288000,,2021-01-01,
+A00019,Surkhub,surkhub.example,Airlines,,,11869,US,,Series C,public,automation,billing-q;crm-y,28.22,churned,Price,386000,,2021-03-01,
+A00020,Mismere BV,mismere.example,Airlines,,,47126,US,,Public,private,analytics,bi-k;warehouse-x,19.45,active,,1576692,4534941.18,2021-10-01,68
+A00021,Wanvale,wanvale.example,Airlines,,,17600,US,,Seed,public,operations,billing-q,26.44,active,,1450100.8,2062968.8,2021-01-01,49
+A00022,Brissline,brissline.example,Banks,,,32409,DE,,Series B,public,analytics,crm-y,27.49,active,,1624113.81,4679059.29,2021-03-01,55
+A00023,Groundfaes,groundfaes.example,Banks,,,3983,US,,Series B,private,automation,billing-q;crm-y;ticketing-t,18.99,churned,No decision,134300,134300,2021-05-01,76
+A00024,Stouxmark,stouxmark.example,Airlines,,,13106,US,,Series C,private,compliance,erp-z,22.96,active,,438096.7,438096.7,2021-05-01,42
+A00025,Ziaford Ltd,ziaford.example,Airlines,,,2010,DE,,Seed,private,analytics,bi-k;billing-q;hris-h,15.12,churned,Missing feature,220000,,2021-09-01,
+A00026,Liporn,liporn.example,Tax authorities,,,8765,DE,,Series A,private,compliance,warehouse-x,9.39,churned,Price,353799.98,353799.98,2021-10-01,72
+A00027,Prustack,prustack.example,Airlines,,,24724,US,,Public,private,analytics,crm-y;ticketing-t,6.07,active,,1512821.4,5791741.4,2021-03-01,91
+A00028,Beiscraft AG,beiscraft.example,Banks,,,5756,US,,Series C,private,compliance,crm-y,7.18,active,,154500,379634.4,2021-09-01,121
+A00029,Seigrove,seigrove.example,Banks,,,4597,US,,Public,private,analytics,payments-p;warehouse-x,18.72,churned,No decision,96380,96380,2021-12-01,102
+A00030,Cowe Ltd,cowe.example,Airlines,,,45449,US,,Seed,public,reporting,crm-y;hris-h,23.26,active,,1006699.2,4616911.48,2021-08-01,50
+A00031,Fyskgate Ltd,fyskgate.example,Banks,,,2589,US,,Seed,private,reporting,ticketing-t;warehouse-x,12.48,churned,Missing feature,493000,,2021-06-01,
+A00032,Leisscraft Inc,leisscraft.example,Airlines,,,6120,US,,Series A,public,compliance,payments-p,19.4,active,,490911.8,490911.8,2021-03-01,75
+A00033,Heingate LLC,heingate.example,Insurers,,,1672,JP,,Public,private,automation,payments-p,3.53,churned,No decision,100612.88,100612.88,2021-11-01,69
+A00034,Niavtra BV,niavtra.example,Tax authorities,,,14610,JP,,Series A,public,automation,billing-q;hris-h,25.97,churned,No budget,405000,,2021-09-01,
+A00035,Zabase BV,zabase.example,Insurers,,,1819,JP,,Series A,private,reporting,ticketing-t;warehouse-x,6.89,churned,No decision,334714.96,334714.96,2021-09-01,38
+A00036,Naskstack,naskstack.example,Insurers,,,1507,US,,Seed,private,automation,erp-z,2.08,churned,Missing feature,273000,,2021-03-01,
+A00037,Kaembase,kaembase.example,Banks,,,3726,US,,Series A,private,reporting,warehouse-x,9.95,active,,506400,1012643.84,2021-04-01,46
+A00038,Fethva SA,fethva.example,Tax authorities,,,27102,JP,,Series A,public,operations,bi-k;erp-z;ticketing-t,21.21,active,,1615458.03,4404807.42,2022-01-01,42
+A00039,Theipia,theipia.example,Banks,,,2898,US,,Series A,private,automation,ticketing-t;warehouse-x,21,churned,Missing feature,301196.28,593402.08,2021-09-01,94
+A00040,Troufield SA,troufield.example,Banks,,,2098,DE,,Series B,private,operations,billing-q;erp-z,7.53,active,,498411.45,1907795.41,2021-07-01,85
+A00041,Caevale Oy,caevale.example,Banks,,,10417,US,,Seed,public,operations,hris-h,20.61,churned,No decision,606573,606573,2021-09-01,80
+A00042,Shoumere plc,shoumere.example,Airlines,,,46577,DE,,Series B,public,reporting,crm-y,20.09,active,,1171097.35,2342194.7,2021-07-01,73
+A00043,Tulcraft Oy,tulcraft.example,Insurers,,,10335,US,,Seed,public,automation,erp-z;payments-p;warehouse-x,6.08,active,,386579.7,1565242.4,2021-07-01,55
+A00044,Thernpoint AG,thernpoint.example,Banks,,,3348,JP,,Series C,private,analytics,payments-p;warehouse-x,7.42,churned,No decision,698626.96,1249891.51,2021-12-01,45
+A00045,Poudo SA,poudo.example,Airlines,,,23815,US,,Public,private,operations,warehouse-x,4.59,active,,1943219.2,7317791,2021-01-01,122
+A00046,Primere,primere.example,Banks,,,3202,US,,Series B,private,compliance,bi-k;billing-q,27.89,active,,385383.6,1203610.96,2021-11-01,103
+A00047,Jugrove AG,jugrove.example,Insurers,,,14749,JP,,Series B,public,operations,crm-y,29.81,active,,746099.19,2630038.83,2021-10-01,77
+A00048,Lerthourk,lerthourk.example,Airlines,,,2148,US,,Series A,private,compliance,bi-k;erp-z;ticketing-t,9.54,churned,Price,338000,,2021-07-01,
+A00049,Veiskgate,veiskgate.example,Airlines,,,2169,US,,Public,private,compliance,billing-q;ticketing-t,8.92,churned,Competitor,706579.2,2045244.74,2021-10-01,79
+A00050,Steisworks plc,steisworks.example,Tax authorities,,,3396,US,,Series B,private,automation,bi-k,5.33,active,,483547.2,1824300.8,2021-12-01,56
+A00051,Greitrourn Oy,greitrourn.example,Airlines,,,13441,JP,,Private,private,compliance,crm-y,16.03,churned,Champion left,368000,,2021-11-01,
+A00052,Bytriath,bytriath.example,Banks,,,60520,JP,,Private,private,automation,hris-h,22.76,active,,1342927.54,3706434.54,2021-02-01,99
+A00053,Kiabri,kiabri.example,Insurers,,,37629,DE,,Seed,private,automation,crm-y,24.08,active,,1318996.97,2637254.58,2021-04-01,109
+A00054,Distack,distack.example,Tax authorities,,,2660,US,,Seed,private,reporting,bi-k;erp-z;payments-p,5.04,churned,Timing,523560.96,523560.96,2021-03-01,73
+A00055,Drexmark,drexmark.example,Banks,,,6795,US,,Series B,public,compliance,payments-p;warehouse-x,10.82,active,,473826,1394594.66,2021-06-01,67
+A00056,Priaford LLC,priaford.example,Tax authorities,,,1947,US,,Series A,private,automation,crm-y;ticketing-t,5.65,active,,398720.4,1945351.8,2022-01-01,127
+A00057,Heinbreim,heinbreim.example,Tax authorities,,,40039,JP,,Series B,private,automation,bi-k;ticketing-t,6.64,active,,804860.67,804860.67,2021-12-01,69
+A00058,Joumark AG,joumark.example,Airlines,,,53498,US,,Series A,private,analytics,billing-q;hris-h,13.69,active,,1657629.6,4703948.24,2021-09-01,56
+A00059,Dousloft,dousloft.example,Insurers,,,2192,US,,Public,private,analytics,erp-z,6.12,churned,Competitor,317102.4,317102.4,2021-11-01,107
+A00060,Beiskdre Oy,beiskdre.example,Insurers,,,8844,US,,Public,public,analytics,bi-k;billing-q;ticketing-t,17.23,churned,Missing feature,390664.08,390664.08,2021-09-01,50
+A00061,Brumark Pty Ltd,brumark.example,Airlines,,,80339,US,,Series B,private,automation,ticketing-t,14.17,active,,1692772,3886991.3,2021-05-01,65
+A00062,Sovloft,sovloft.example,Banks,,,20420,DE,,Series B,public,reporting,payments-p,13.11,active,,1505996.49,7139316.96,2022-01-01,126
+A00063,Gaevale,gaevale.example,Insurers,,,7053,US,,Public,private,analytics,payments-p;ticketing-t,11.14,churned,Champion left,367100,367100,2022-07-15,187
+A00064,Traloft,traloft.example,Insurers,,,70422,DE,,Private,private,reporting,erp-z,6.39,churned,Champion left,978997.85,1957280.05,2023-06-15,511
+A00074,Vihis Oy,vihis.example,Banks,,,38766,US,,Series B,public,compliance,ticketing-t,9.96,churned,Price,752620,752620,2023-05-08,413
+A00077,Praethu,praethu.example,Banks,,,37441,US,,Series A,private,operations,crm-y;payments-p,29.72,active,,1958559.6,3550748.4,2022-12-01,231
+A00087,Beijand,beijand.example,Insurers,,,11821,US,,Series C,private,automation,ticketing-t;warehouse-x,17.7,active,,426732,833332,2022-12-01,179
+A00092,Lasbase,lasbase.example,Banks,,,5684,US,,Private,private,operations,bi-k,4.35,active,,214614.9,867231.26,2022-11-04,134
+A00093,Sacraft,sacraft.example,Airlines,,,108533,US,,Seed,public,reporting,crm-y,18.15,active,,1949700,5849514.02,2023-01-29,213
+A00095,Javprae LLC,javprae.example,Tax authorities,,,43215,US,,Series A,private,analytics,bi-k;crm-y;warehouse-x,12.8,active,,896025,2114745,2023-03-24,254
+A00096,Driwell Inc,driwell.example,Banks,,,146651,US,,Series B,public,operations,billing-q,18.91,active,,2008491.3,5982273.7,2022-11-08,108
+A00101,Zilgrove,zilgrove.example,Airlines,,,18587,DE,,Public,private,reporting,hris-h,25.75,active,,1245016.29,3560204.01,2023-03-15,207
+A00105,Sharvale,sharvale.example,Banks,,,12992,US,,Series A,public,automation,crm-y,20.61,active,,317730,927621.6,2023-06-21,286
+A00107,Kodryn plc,kodryn.example,Banks,,,36481,JP,,Public,private,operations,bi-k;payments-p;warehouse-x,21.9,churned,Price,1579477.52,3084178.13,2023-03-30,177
+A00108,Thoford,thoford.example,Banks,,,9023,DE,,Series C,public,analytics,billing-q,25.62,churned,No budget,323743.35,323743.35,2023-04-28,197
+A00109,Niandmark AG,niandmark.example,Insurers,,,136318,DE,,Series B,public,automation,billing-q;ticketing-t,2.46,active,,944433,1843861.42,2023-11-11,389
+A00113,Hyrmark Inc,hyrmark.example,Insurers,,,10615,US,,Series A,public,automation,bi-k,4.74,active,,311957.9,892671.96,2023-03-08,134
+A00114,Tirmark,tirmark.example,Insurers,,,78684,DE,,Public,private,operations,ticketing-t;warehouse-x,7.19,active,,1505042.78,2939006.27,2023-09-14,316
+A00116,Bitria,bitria.example,Airlines,,,5855,DE,,Series C,private,reporting,warehouse-x,8.56,active,,550824.06,1575141.54,2023-03-19,126
+A00117,Gouwaex Inc,gouwaex.example,Insurers,,,4660,US,,Seed,private,operations,crm-y;hris-h,11.19,churned,Missing feature,289887.5,579567.5,2023-06-21,219
+A00118,Groumere,groumere.example,Banks,,,117253,US,,Private,private,compliance,payments-p,22.55,active,,1381900,6928077.1,2023-09-29,310
+A00119,Meistack,meistack.example,Banks,,,10152,US,,Public,private,operations,warehouse-x,26.65,active,,568870.5,1110663.1,2023-06-05,192
+A00124,Cilvale,cilvale.example,Banks,,,9767,US,,Series B,public,automation,billing-q;warehouse-x,20.03,active,,980700,2840991.7,2023-05-06,140
+A00125,Zimere SA,zimere.example,Banks,,,3712,US,,Seed,private,automation,billing-q;payments-p,11.78,churned,Timing,513617.6,513617.6,2023-04-19,122
+A00135,Hiaworks,hiaworks.example,Airlines,,,6351,DE,,Series A,private,operations,bi-k;ticketing-t,23.62,active,,520979.4,1027118.66,2023-12-25,320
+A00142,Fassaelt AG,fassaelt.example,Insurers,,,7225,JP,,Series C,public,compliance,bi-k,4.51,churned,Price,338660.09,338660.09,2023-07-07,108
+A00148,Weixstox AG,weixstox.example,Tax authorities,,,2170,US,,Seed,private,analytics,bi-k;hris-h;warehouse-x,29.82,active,,537530.8,1683277.88,2023-08-04,116
+A00152,Traskmark,traskmark.example,Banks,,,55935,DE,,Seed,public,automation,billing-q;crm-y,22.08,active,,1315760.4,1315760.4,2024-07-11,423
+A00153,Cepoint LLC,cepoint.example,Airlines,,,10388,US,,Series C,public,automation,erp-z;ticketing-t,3.6,active,,530563.8,1860484.1,2023-11-01,166
+A00154,Bohub,bohub.example,Banks,,,138084,US,,Series A,private,automation,billing-q;crm-y;hris-h,11.91,active,,1236517.5,2473041.96,2024-01-20,242
+A00155,Shaesline,shaesline.example,Banks,,,22258,DE,,Series A,public,reporting,erp-z;payments-p,16.03,active,,876858.29,2904551.93,2024-01-22,240
+A00159,Gysscraft,gysscraft.example,Airlines,,,35157,US,,Series C,private,automation,hris-h,23.67,active,,1984039.2,3909767.52,2023-12-23,187
+A00161,Soustil,soustil.example,Airlines,,,14930,US,,Seed,private,operations,erp-z,26.48,active,,490063.7,965182.1,2023-11-08,140
+A00165,Vodirk,vodirk.example,Banks,,,2803,US,,Series A,private,operations,erp-z,9.92,active,,739624,1478697.5,2024-01-01,175
+A00173,Driridge,driridge.example,Banks,,,15981,US,,Series B,public,compliance,billing-q;warehouse-x,5.5,active,,1722865.5,3446185.02,2024-01-29,164
+A00174,Wipoint,wipoint.example,Airlines,,,3204,US,,Series B,private,compliance,bi-k,4.7,churned,Champion left,415309.6,415309.6,2023-11-15,78
+A00176,Dernfe plc,dernfe.example,Banks,,,26135,JP,,Private,private,operations,bi-k;erp-z,18.83,active,,1528497.1,1483238.71,2024-03-17,194
+A00184,Meltlon GmbH,meltlon.example,Tax authorities,,,25051,US,,Private,private,automation,hris-h;warehouse-x,7.03,active,,1029987.2,2010687.2,2024-06-03,234
+A00187,Groloft Ltd,groloft.example,Airlines,,,1659,JP,,Series B,private,automation,bi-k;erp-z,29.66,active,,339749.43,669422.05,2024-08-27,295
+A00190,Timfield,timfield.example,Banks,,,7805,US,,Seed,private,reporting,billing-q;erp-z,23.37,active,,232700,453932,2024-06-27,207
+A00191,Dimzyth plc,dimzyth.example,Banks,,,1702,DE,,Public,private,compliance,crm-y;erp-z;ticketing-t,29.31,churned,Price,290499.63,580983.45,2024-03-09,85
+A00192,Quaendtrern plc,quaendtrern.example,Insurers,,,28646,DE,,Series A,public,reporting,bi-k;billing-q;hris-h,26.06,active,,1281769.24,2502166.46,2024-08-13,229
+A00196,Miltfield Oy,miltfield.example,Banks,,,36236,US,,Seed,public,automation,hris-h,24.1,active,,1420092.3,1420092.3,2024-07-14,171
+A00199,Niarnvei,niarnvei.example,Airlines,,,2919,DE,,Seed,private,analytics,erp-z;hris-h,10.79,active,,500507.36,1476237.19,2024-06-16,133
+A00208,Soucraft,soucraft.example,Tax authorities,,,7055,DE,,Series A,public,reporting,erp-z,19.42,active,,227837.57,227837.57,2024-08-01,121
+A00213,Drouthgate,drouthgate.example,Banks,,,15121,DE,,Private,public,reporting,hris-h,4.07,active,,2527693.84,2527693.84,2025-01-13,225
+A00215,Bruzam,bruzam.example,Banks,,,12974,US,,Series C,private,operations,erp-z;warehouse-x,28.73,churned,Missing feature,301672.8,301672.8,2024-12-10,163
+A00218,Boskline,boskline.example,Airlines,,,3466,US,,Seed,private,compliance,billing-q;warehouse-x,27.42,active,,304550.4,908699.8,2024-11-21,125
+A00219,Hugesk,hugesk.example,Tax authorities,,,44663,DE,,Seed,private,reporting,warehouse-x,25.2,active,,2020438.43,2020438.43,2025-08-22,398
+A00221,Jaeridge plc,jaeridge.example,Airlines,,,2648,US,,Series B,private,reporting,ticketing-t,5.52,active,,704530,1409639.6,2024-11-09,97
+A00223,Gimport Ltd,gimport.example,Airlines,,,3330,JP,,Series C,private,operations,crm-y;hris-h,7.51,active,,646904.6,646904.6,2025-03-07,202
+A00224,Briavfield GmbH,briavfield.example,Banks,,,18312,US,,Series B,private,operations,billing-q,7.33,active,,939900,939900,2025-05-04,258
+A00228,Stemere,stemere.example,Banks,,,7292,US,,Private,private,compliance,bi-k,5.11,churned,Price,392661.6,392661.6,2025-04-26,228
+A00229,Zoukei SA,zoukei.example,Tax authorities,,,2291,DE,,Series A,private,operations,crm-y,1.22,active,,407799.33,407799.33,2025-01-16,124
+A00230,Buqueilt,buqueilt.example,Airlines,,,2530,US,,Public,private,analytics,billing-q;ticketing-t,17.71,churned,Competitor,236100,236100,2025-01-23,129
+A00236,Tyrline AG,tyrline.example,Insurers,,,11910,DE,,Series A,public,automation,crm-y;hris-h,21.74,active,,655957.87,655957.87,2025-02-06,119
+A00238,Binmi LLC,binmi.example,Insurers,,,65666,US,,Public,public,analytics,ticketing-t,6.81,churned,Price,907665.9,907665.9,2025-02-19,130
+A00240,Merport,merport.example,Airlines,,,10644,US,,Series A,public,analytics,billing-q;erp-z,27.93,active,,288696.3,576795.1,2025-07-14,236
+A00242,Brousloft AG,brousloft.example,Banks,,,23430,US,,Public,public,operations,hris-h;payments-p,28.79,active,,1259396,2459065.8,2025-05-09,168
+A00244,Biangrove AG,biangrove.example,Banks,,,7368,DE,,Series C,private,compliance,billing-q;erp-z;payments-p,12.48,active,,621495.22,1087853.24,2025-03-05,96
+A00249,Thuskfield,thuskfield.example,Airlines,,,34455,US,,Public,private,analytics,warehouse-x,6.32,active,,1646164.8,3243964.8,2025-05-09,138
+A00253,Souskworks BV,souskworks.example,Insurers,,,2323,US,,Series B,private,operations,billing-q;erp-z;warehouse-x,5.47,active,,343641.2,343641.2,2025-07-04,179
+A00256,Zivwell,zivwell.example,Banks,,,41000,US,,Series C,public,operations,crm-y,15.06,active,,1135988.4,2239317.4,2025-08-13,208
+A00265,Shiaderk Inc,shiaderk.example,Banks,,,19060,US,,Seed,private,analytics,payments-p;ticketing-t,6.29,active,,1188759,1188759,2026-08-12,491
+A00270,Brurngate SA,brurngate.example,Tax authorities,,,36261,JP,,Series C,private,compliance,billing-q;erp-z,25.16,active,,1317402.69,1317402.69,2026-05-13,354
+A00273,Fessfield,fessfield.example,Banks,,,7015,US,,Series A,private,analytics,crm-y;hris-h,26.97,active,,365019.8,365019.8,2025-11-08,129
+A00280,Quimark,quimark.example,Tax authorities,,,36475,JP,,Series B,private,operations,payments-p;ticketing-t;warehouse-x,7.42,active,,963597.12,963597.12,2025-12-31,129
+A00281,Steiline BV,steiline.example,Airlines,,,9221,DE,,Series A,public,compliance,crm-y;erp-z;hris-h,8.64,active,,232638.16,232638.16,2025-12-13,110
+A00296,Seiloft,seiloft.example,Banks,,,72803,DE,,Series B,public,reporting,billing-q;crm-y;ticketing-t,7.92,active,,2595976.37,2595976.36,2026-04-16,138
+A00297,Reindwell GmbH,reindwell.example,Banks,,,114467,US,,Series A,private,automation,billing-q,15.27,active,,1408711.5,1408711.5,2026-04-12,123
+A00299,Preilprolt,preilprolt.example,Tax authorities,,,14800,JP,,Series B,private,operations,ticketing-t,13.54,active,,471564.97,471564.97,2026-08-21,247
+A00302,Thuleim Inc,thuleim.example,Airlines,,,10163,US,,Series B,private,automation,crm-y;warehouse-x,14.8,active,,512596.5,512596.5,2026-05-23,148
+A00311,Tarndria Inc,tarndria.example,Banks,,,7101,US,,Seed,public,automation,billing-q;payments-p;ticketing-t,25.92,active,,331508,331508,2026-05-10,96
+A00313,Seissjynd Pty Ltd,seissjynd.example,Banks,,,7369,DE,,Public,private,reporting,bi-k;ticketing-t,6.85,active,,479407.74,479407.74,2026-06-09,117
+A00315,Thoultline,thoultline.example,Banks,,,4718,DE,,Series C,private,automation,bi-k;billing-q;hris-h,8.4,active,,343283.24,343283.24,2026-08-06,172
+A00321,Hindpra,hindpra.example,Tax authorities,,,32022,US,,Public,public,automation,warehouse-x,3.53,active,,1169001.2,1169001.2,2026-06-19,91
+A00323,Laeskcraft,laeskcraft.example,Banks,,,14629,US,,Series B,public,compliance,hris-h,22.9,active,,345639.6,345639.6,2026-07-04,102
+A00327,Limstack,limstack.example,Banks,,,20435,JP,,Seed,public,reporting,bi-k,14.79,active,,1026685.95,1026685.95,2026-07-10,89
+A00329,Weiworks AG,weiworks.example,Banks,,,3395,US,,Seed,private,automation,billing-q;erp-z,20.75,active,,,515755,2026-11-15,208
+A00336,Pycraft,pycraft.example,Banks,,,1502,DE,,Series B,private,compliance,billing-q;hris-h,28.75,active,,456196.6,456196.6,2026-09-30,92
+A00469,LASBASE,lasbase.example,Banks,,,5684,US,,Private,private,operations,bi-k,4.35,active,,,,2022-11-04,
+A00471,Grorbase Europe,grorbase-europe.example,Tax authorities,,,100335,DE,,Series A,public,compliance,bi-k;hris-h,28.75,active,,,,2021-01-01,

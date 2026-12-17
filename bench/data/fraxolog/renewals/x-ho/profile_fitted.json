@@ -1,0 +1,24 @@
+{
+ "key_integrations": [
+  "load_board",
+  "carrier_portal",
+  "accounting_export"
+ ],
+ "motion": "sales-led",
+ "pricing": "seat",
+ "product": "application",
+ "segment": "mid-market",
+ "signals": {
+  "empty_mile_alerts_ignored": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 20
+  },
+  "loads_booked_in_app": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "start"
+}

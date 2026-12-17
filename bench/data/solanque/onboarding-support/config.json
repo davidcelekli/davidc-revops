@@ -1,0 +1,39 @@
+{
+ "timezone": "Europe/Berlin",
+ "holidays": [
+  "2026-11-11"
+ ],
+ "business_hours": [
+  "09:00",
+  "17:00"
+ ],
+ "provision_sla_business_days": {
+  "standard": 0,
+  "custom": 10
+ },
+ "first_value_target_days": {
+  "default": 30,
+  "api": 60
+ },
+ "onboarding_target_days": {
+  "default": 45,
+  "api": 90
+ },
+ "support_targets": {
+  "Priority": {
+   "hours": 4,
+   "clock": "calendar"
+  },
+  "Plus": {
+   "hours": 8,
+   "clock": "business"
+  },
+  "Core": {
+   "hours": 24,
+   "clock": "weekdays"
+  }
+ },
+ "csm_before_close_tiers": [
+  "Priority"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Sharncraft GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Sharncraft GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40284",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Sable Myssu",
+  "billing_email": "ap@sharncraft.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Nebuvia",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-NEBU-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Sharncraft GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Nebuvia",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Sable Myssu",
+   "email": "sable.myssu@sharncraft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Wren Syltfiss",
+   "email": "wren.syltfiss@nebuvia.example",
+   "title": "Data Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "NBV-SINGL-STATI-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "NBV-STORM-DESK"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "124",
+   "sku": "NBV-SOIL-PROBE-FEED"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "NBV-STATI-PLACE"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "NBV-AGRON-BRIEF"
+  }
+ ]
+}

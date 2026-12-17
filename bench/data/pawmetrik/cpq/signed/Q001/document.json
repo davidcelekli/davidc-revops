@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stundshy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Kousquoul",
+      "email": "otto.kousquoul@stundshy.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Wagei",
+      "email": "zev.wagei@pawmetrik.example",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2d8ee30d33f7e6af3fa1e1198ef71f36f4d41e0ef4386fd3e5870afc3988d6bc",
+    "document.html": "57dfcf1d99c220f9bd6a1800e0e19f5fe724e5991fa557cbab1d0ba8566af5f0",
+    "document.pdf": "d248db2c5615b8637b2d6988a472b8fd989189e44cc0fc1ef815cd0d2fec9a2d"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "db39b1e9b00f4e0ae6de326b198c5315ba3db35002cf9bc54c6994fdf4d87041",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "motion": "hybrid",
+ "segment": "smb",
+ "signals": {
+  "complaint_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 25
+  },
+  "jobs_booked_centrally": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "recommended"
+}

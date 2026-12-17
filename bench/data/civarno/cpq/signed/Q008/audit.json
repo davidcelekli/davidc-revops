@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIVA-Q008",
+      "quote_sha256": "8dba0a429c307dbf11b6ebd79bf16f8f6b607a63794183509a37ccfac172cccc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Jialei",
+          "email": "kit.jialei@dyssgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Daervei",
+          "email": "kit.daervei@civarno.example"
+        }
+      ],
+      "document_sha256": "663fadf44a450cd36c8d3aa620da138975c3f90ddf07416821c98d7847411aca",
+      "manifest_sha256": "4f7290d226fdf1621435222610d5c24f480960d6f76f23a09f4288a66a7e1821",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6a0bbd6d0d2d43e6f13ac42a34e1b6910e488897514d36a1caa9b6bc64cf70a1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Jialei",
+      "email": "kit.jialei@dyssgrove.example",
+      "signature_text": "Kit Jialei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "663fadf44a450cd36c8d3aa620da138975c3f90ddf07416821c98d7847411aca",
+      "manifest_sha256": "4f7290d226fdf1621435222610d5c24f480960d6f76f23a09f4288a66a7e1821",
+      "prev_hash": "6a0bbd6d0d2d43e6f13ac42a34e1b6910e488897514d36a1caa9b6bc64cf70a1",
+      "hash": "a21c1ce158242f2426caab0620568deb535768ce32fd4ab913681a0eb5b4c7f0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Daervei",
+      "email": "kit.daervei@civarno.example",
+      "signature_text": "Kit Daervei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "663fadf44a450cd36c8d3aa620da138975c3f90ddf07416821c98d7847411aca",
+      "manifest_sha256": "4f7290d226fdf1621435222610d5c24f480960d6f76f23a09f4288a66a7e1821",
+      "prev_hash": "a21c1ce158242f2426caab0620568deb535768ce32fd4ab913681a0eb5b4c7f0",
+      "hash": "ddb04acccefb030cf70d2dd6b2b8f039e7c2c44d03a13a1b6e0864bd13c20431"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "663fadf44a450cd36c8d3aa620da138975c3f90ddf07416821c98d7847411aca",
+      "manifest_sha256": "4f7290d226fdf1621435222610d5c24f480960d6f76f23a09f4288a66a7e1821",
+      "prev_hash": "ddb04acccefb030cf70d2dd6b2b8f039e7c2c44d03a13a1b6e0864bd13c20431",
+      "hash": "16583e349bb6a2913e89faddc5ece71efb7fa7f67ddb991b9c18bca7d258653a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0e9902f750414a58bbb51e5518656866a074b95f098a3fc6ff794c294950f560",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "663fadf44a450cd36c8d3aa620da138975c3f90ddf07416821c98d7847411aca",
+      "manifest_sha256": "4f7290d226fdf1621435222610d5c24f480960d6f76f23a09f4288a66a7e1821",
+      "prev_hash": "16583e349bb6a2913e89faddc5ece71efb7fa7f67ddb991b9c18bca7d258653a",
+      "hash": "c1fbfe7c0f00adce2085932ffe8c83094bbbf6aed3555aed4cb3bcac2a488760"
+    }
+  ]
+}

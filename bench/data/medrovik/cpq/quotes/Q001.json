@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Kaia Braeferk",
+    "billing_email": "ap@taeskvaess.example",
+    "company_number": "CN-23344",
+    "name": "Taeskvaess SA",
+    "phone": "555-0144",
+    "po_number": "PO-7051",
+    "registered_address": "14 Example Road",
+    "tax_id": "EX-TAX-362883"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "MDR-PUMP-FLEET-SERVI"
+    },
+    {
+      "quantity": "19",
+      "sku": "MDR-INFUS-PUMP-CONTR"
+    }
+  ],
+  "name": "Order form: Taeskvaess SA",
+  "signatories": [
+    {
+      "email": "kaia.braeferk@taeskvaess.example",
+      "name": "Kaia Braeferk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "alder.cuquei@medrovik.example",
+      "name": "Alder Cuquei",
+      "role": "provider",
+      "title": "Medical Sales Representative"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AT",
+    "entities_covered": "Taeskvaess SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MEDR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Medrovik Medical Inc.",
+    "seller_name": "Medrovik Medical",
+    "use_case": "Analytics for Taeskvaess SA"
+  }
+}

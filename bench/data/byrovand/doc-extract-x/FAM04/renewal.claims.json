@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "billing_frequency",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Billing: Annually in advance",
+      "value": "annually in advance"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: 23 October 2026",
+      "value": "2026-10-23"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "No renewal takes place where one party has informed the other in writing that it does not want one, except that such information is disregarded if fewer than 45 business days of the current term remained when it was received.",
+      "value": "45 business days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer Name: Guthbrae",
+      "value": "Guthbrae"
+    },
+    {
+      "field": "end_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Service End Date: 31 October 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Billing: Annually in advance",
+      "value": "m in o"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: 23 October 2026",
+      "value": "2026-11-23"
+    },
+    {
+      "field": "order_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Date Signed: 30 October 2026",
+      "value": "2026-10-23"
+    }
+  ]
+}

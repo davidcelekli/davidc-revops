@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TOKE-Q004",
+      "quote_sha256": "e2ebd61d7fafec17c1012a7b9a9c5a2e22373486cb6b5d01b0626efc58109b24",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Soren Wouny",
+          "email": "soren.wouny@tysdi.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Rynpu",
+          "email": "zev.rynpu@tokenwharf.example"
+        }
+      ],
+      "document_sha256": "950c96187e40fef02a19e5267509e17d83384d49f46fb8cbb8a097393987c6bb",
+      "manifest_sha256": "fdf3e969ab5f45991107fe5f5aff8a17d0d89b96400eacca352fcc1a00d502e1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1f1faf238bbafd390f8a9d7dc13a9cc33654beb5a88d74aba6f13039dffb0ddf"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Soren Wouny",
+      "email": "soren.wouny@tysdi.example",
+      "signature_text": "Soren Wouny",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "950c96187e40fef02a19e5267509e17d83384d49f46fb8cbb8a097393987c6bb",
+      "manifest_sha256": "fdf3e969ab5f45991107fe5f5aff8a17d0d89b96400eacca352fcc1a00d502e1",
+      "prev_hash": "1f1faf238bbafd390f8a9d7dc13a9cc33654beb5a88d74aba6f13039dffb0ddf",
+      "hash": "d9fa93e4a5abf1eb6bbbb02652a6ac36e816c1152e97fb33c335bc47e15c42a9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Rynpu",
+      "email": "zev.rynpu@tokenwharf.example",
+      "signature_text": "Zev Rynpu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "950c96187e40fef02a19e5267509e17d83384d49f46fb8cbb8a097393987c6bb",
+      "manifest_sha256": "fdf3e969ab5f45991107fe5f5aff8a17d0d89b96400eacca352fcc1a00d502e1",
+      "prev_hash": "d9fa93e4a5abf1eb6bbbb02652a6ac36e816c1152e97fb33c335bc47e15c42a9",
+      "hash": "92bf612f470c844a8771836f827e02146f87bb2486b4aaeab346b8390a364aa9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "950c96187e40fef02a19e5267509e17d83384d49f46fb8cbb8a097393987c6bb",
+      "manifest_sha256": "fdf3e969ab5f45991107fe5f5aff8a17d0d89b96400eacca352fcc1a00d502e1",
+      "prev_hash": "92bf612f470c844a8771836f827e02146f87bb2486b4aaeab346b8390a364aa9",
+      "hash": "0eaa7f1ac277693ca52624f907a5af1a7fa3a4e91294ca9ea1be72fb5e3c85e2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "338a4c92304bf5500b643b05c102ff99f389d5d49bec7a1f2eefd5b252e8e086",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "950c96187e40fef02a19e5267509e17d83384d49f46fb8cbb8a097393987c6bb",
+      "manifest_sha256": "fdf3e969ab5f45991107fe5f5aff8a17d0d89b96400eacca352fcc1a00d502e1",
+      "prev_hash": "0eaa7f1ac277693ca52624f907a5af1a7fa3a4e91294ca9ea1be72fb5e3c85e2",
+      "hash": "76c3a21e3b55fb2c6aecdf0309252248e97a5c33ecda444102acd734e95fb144"
+    }
+  ]
+}

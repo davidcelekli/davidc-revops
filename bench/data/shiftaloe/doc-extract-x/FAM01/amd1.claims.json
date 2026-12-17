@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "It ends on January 31, 2028 without any declaration being necessary, the 48-month period having been calculated from February 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2028-01-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer: Ramou GmbH",
+      "value": "Ramou GmbH"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Renewal price increase cap: 9% over the fees for the preceding term.",
+      "value": 9
+    },
+    {
+      "field": "term_length",
+      "id": "true-4",
+      "page": 1,
+      "quote": "It ends on January 31, 2028 without any declaration being necessary, the 48-month period having been calculated from February 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "It ends on January 31, 2028 without any declaration being necessary, the 48-month period having been calculated from February 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2028-02-29"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Customer: Ramou GmbH",
+      "value": "Ramou GmbH Holdings"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-7",
+      "page": 2,
+      "quote": "It ends on January 31, 2028 without any declaration being necessary, the 48-month period having been calculated from February 1, 2024 irrespective of the date on which the last party signs.",
+      "value": 48
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-8",
+      "page": 1,
+      "quote": "It ends on January 38, 2028 without any declaration being necessary, the 48-month period having been calculated from February 1, 2024 irrespective of the date on which the last party signs.",
+      "value": "2028-01-31"
+    }
+  ]
+}

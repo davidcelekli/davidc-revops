@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMAL-Q008",
+      "quote_sha256": "cd4081b543f8ad4d2847f07f7598048ca40edbb96773b867fa73cab1230ce9ab",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nell Runry",
+          "email": "nell.runry@pourwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Lerprei",
+          "email": "sian.lerprei@amalgora.example"
+        }
+      ],
+      "document_sha256": "8a561ad2901f68224741ede5b455292613019f67e2207e136c7dda604d5e9db4",
+      "manifest_sha256": "9188cfea7af55c7eefffcc6fc793c4de82a627559515eb7e3a2b970dfb1bdfbc",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6f4a2572872b1b9c639fe61d85e4a30eef18ca30de97012e8620222c9d4d7894"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nell Runry",
+      "email": "nell.runry@pourwell.example",
+      "signature_text": "Nell Runry",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8a561ad2901f68224741ede5b455292613019f67e2207e136c7dda604d5e9db4",
+      "manifest_sha256": "9188cfea7af55c7eefffcc6fc793c4de82a627559515eb7e3a2b970dfb1bdfbc",
+      "prev_hash": "6f4a2572872b1b9c639fe61d85e4a30eef18ca30de97012e8620222c9d4d7894",
+      "hash": "2fee8371d45f0e2da4669001dc7fe51483f1a7f0fe9fc8554a98f69fc2cc12c2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Lerprei",
+      "email": "sian.lerprei@amalgora.example",
+      "signature_text": "Sian Lerprei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8a561ad2901f68224741ede5b455292613019f67e2207e136c7dda604d5e9db4",
+      "manifest_sha256": "9188cfea7af55c7eefffcc6fc793c4de82a627559515eb7e3a2b970dfb1bdfbc",
+      "prev_hash": "2fee8371d45f0e2da4669001dc7fe51483f1a7f0fe9fc8554a98f69fc2cc12c2",
+      "hash": "a2c73a00179f818e74f01cf0c503361deb51e654db1c5acb676aef58992967c2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8a561ad2901f68224741ede5b455292613019f67e2207e136c7dda604d5e9db4",
+      "manifest_sha256": "9188cfea7af55c7eefffcc6fc793c4de82a627559515eb7e3a2b970dfb1bdfbc",
+      "prev_hash": "a2c73a00179f818e74f01cf0c503361deb51e654db1c5acb676aef58992967c2",
+      "hash": "e964f52a52afe6cb662a2bd21f24e4868e0605b97370e1f4a22c371ac5151468"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "91577d44e5feeb7929aa886b1c13dcf96ea69b36f0b38e97d8ce49b78b466f3e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8a561ad2901f68224741ede5b455292613019f67e2207e136c7dda604d5e9db4",
+      "manifest_sha256": "9188cfea7af55c7eefffcc6fc793c4de82a627559515eb7e3a2b970dfb1bdfbc",
+      "prev_hash": "e964f52a52afe6cb662a2bd21f24e4868e0605b97370e1f4a22c371ac5151468",
+      "hash": "e41020a0f249a7c148755bc98d4b7c7aaf72b02750f12ba96aaf18eb5602620f"
+    }
+  ]
+}

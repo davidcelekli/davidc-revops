@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "customer_name",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Customer: Quirkbia Pty Ltd",
+      "value": "Quirkbia Pty Ltd"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Total Contract Value: S$17,100.00",
+      "value": "17100.00"
+    },
+    {
+      "field": "overage_rate",
+      "id": "true-3",
+      "page": 3,
+      "quote": "Usage above plan is billed at S$2.10 / thousand events.",
+      "value": "2.10"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Either party may prevent renewal by giving the other written notice at least 45 Business Days prior to the last day of the then-current term.",
+      "value": "45 business days"
+    },
+    {
+      "field": "discount",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Discount: 5%",
+      "value": 5
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signature Date: 22 November 2025",
+      "value": "2025-11-22"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Customer: Quirkbia Pty Ltd",
+      "value": "Quirkbia Pty Ltd Holdings"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Total Contract Value: S$17,100.00",
+      "value": "18810.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Total Contract Value: S$24,100.00",
+      "value": "17100.00"
+    }
+  ]
+}

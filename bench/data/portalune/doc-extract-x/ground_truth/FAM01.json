@@ -1,0 +1,403 @@
+{
+  "account": "Gaestack",
+  "account_id": "A00125",
+  "arr": [
+    {
+      "arr": 14400,
+      "date": "2024-08-01"
+    },
+    {
+      "arr": 19200,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 28800,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 43200,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "SG",
+  "currency": "SGD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-06-29",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-010",
+      "pages": 18,
+      "relation": null,
+      "signers": [
+        "Alder Tyzorn",
+        "Sable Jotev"
+      ],
+      "specials": [
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2024-06-29"
+    },
+    {
+      "annuals": [
+        14400,
+        24000,
+        38400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-07-23",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2024-0120",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 14400,
+          "end": "2025-07-31",
+          "fee": 14400,
+          "label": "Year 1",
+          "months": 12,
+          "price": 960,
+          "qty": 15,
+          "start": "2024-08-01"
+        },
+        {
+          "annual": 24000,
+          "end": "2026-07-31",
+          "fee": 24000,
+          "label": "Year 2",
+          "months": 12,
+          "price": 960,
+          "qty": 25,
+          "start": "2025-08-01"
+        },
+        {
+          "annual": 38400,
+          "end": "2027-07-31",
+          "fee": 38400,
+          "label": "Year 3",
+          "months": 12,
+          "price": 960,
+          "qty": 40,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Global movements licence",
+      "quote_total": 76800,
+      "recurring": 76800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Calla Dryltmy",
+        "Hollis Quirhei"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 8650
+          }
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Australia"
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2025-03-15",
+            "feature": "the audit log export"
+          }
+        }
+      ],
+      "start": "2024-08-01",
+      "start_event": null,
+      "tcv": 76800,
+      "tcv_stated": "unusual",
+      "term": 36,
+      "usage": {
+        "commitment": 14400,
+        "kind": "commitment",
+        "overage": 2.6,
+        "rollover": 25
+      }
+    },
+    {
+      "add": {
+        "annual": 4800,
+        "end": "2027-07-31",
+        "fee": 11600,
+        "months": 29,
+        "price": 960,
+        "qty": 5,
+        "start": "2025-03-01"
+      },
+      "changes": [
+        {
+          "value": 2,
+          "what": "cap"
+        },
+        {
+          "value": 4800,
+          "what": "add"
+        }
+      ],
+      "date": "2025-02-21",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.html",
+      "format": "html",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Pell Fydia",
+        "Ines Piskcae"
+      ],
+      "specials": [],
+      "start": "2025-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 3,
+          "what": "cap"
+        },
+        {
+          "value": 90,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-08-18",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.pdf",
+      "format": "pdf",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 3,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Yara Soju",
+        "Rook Keltzaesk"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-09-01"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 90,
+      "notice_deadline": "2027-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 14400,
+        "date": "2024-08-01",
+        "due": "2024-10-30",
+        "end": "2025-07-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 4800,
+        "date": "2025-03-01",
+        "due": "2025-05-30",
+        "end": "2026-02-28",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 24000,
+        "date": "2025-08-01",
+        "due": "2025-10-30",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 4800,
+        "date": "2026-03-01",
+        "due": "2026-05-30",
+        "end": "2027-02-28",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 38400,
+        "date": "2026-08-01",
+        "due": "2026-10-30",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 2000,
+        "date": "2027-03-01",
+        "due": "2027-05-30",
+        "end": "2027-07-31",
+        "start": "2027-03-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Gronbase SA",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Checking up on us": "Section 8",
+    "Fault Clearance on Equipment": "Section 16",
+    "Fees": "Section 2",
+    "Foreign Trade Reservation": "Section 11",
+    "Keeping things private": "Section 10",
+    "Nature of Generated Output": "Section 17",
+    "No favours": "Section 7",
+    "People who help us": "Section 15",
+    "Ranking of the Tender Documents": "Section 13",
+    "Security of Supply": "Section 9",
+    "Special Terms": "Section 6",
+    "Talking about each other in public": "Section 14",
+    "Term and Renewal": "Section 3",
+    "Things nobody can control": "Section 12",
+    "Usage": "Section 5",
+    "Words we use": "Section 1"
+  },
+  "segments": [
+    {
+      "annual": 14400,
+      "doc": "order",
+      "end": "2025-07-31",
+      "line": "Global movements licence",
+      "start": "2024-08-01"
+    },
+    {
+      "annual": 24000,
+      "doc": "order",
+      "end": "2026-07-31",
+      "line": "Global movements licence",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 38400,
+      "doc": "order",
+      "end": "2027-07-31",
+      "line": "Global movements licence",
+      "start": "2026-08-01"
+    },
+    {
+      "annual": 4800,
+      "doc": "amd1",
+      "end": "2027-07-31",
+      "line": "added",
+      "start": "2025-03-01"
+    }
+  ],
+  "story": "amend"
+}

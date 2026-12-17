@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "data",
+ "signals": {
+  "probe_outage_share": {
+   "direction": "lower",
+   "label": "probe outage share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

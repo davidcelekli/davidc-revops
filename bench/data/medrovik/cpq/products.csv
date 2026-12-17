@@ -1,0 +1,13 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,CHF
+MDR-24-HOUR-CLINI,24-hour clinical line,support,"24-hour clinical line (support, per year)",25000,year,recurring,true,CHF
+MDR-BATTE-PACK,Battery pack,consumables,"Battery pack (consumables, per pack)",1100,pack,recurring,true,CHF
+MDR-INFUS-PUMP-CONTR,Infusion pump under contract,seats,"Infusion pump under contract (seats, per pump)",4100,pump,recurring,true,CHF
+MDR-INFUS-SET-CARTO,Infusion set carton,consumables,"Infusion set carton (consumables, per carton)",1400,carton,recurring,true,CHF
+MDR-INSTA-ACCEP-TEST,Installation and acceptance test,services,"Installation and acceptance test (services, per project)",18000,project,one_time,true,CHF
+MDR-LOAN-PUMP-POOL,Loan pump pool,service,"Loan pump pool (service, per pump)",3600,pump,recurring,true,CHF
+MDR-NURSE-TRAIN,Nurse training,services,"Nurse training (services, per day)",7200,day,one_time,true,CHF
+MDR-PUMP-FLEET-SERVI,Pump fleet service contract,platform,"Pump fleet service contract (platform, per year)",71700,year,recurring,true,CHF
+MDR-RETIR-POLE-CLAMP,Retired pole clamp,addons,"Retired pole clamp (addons, per year)",8600,year,recurring,false,CHF
+MDR-YEARL-SAFET-CERTI,Yearly safety certification,service,"Yearly safety certification (service, per pump)",2200,pump,recurring,true,CHF
+PUMP-GATE,Pump Gate,platform,"Pump Gate (platform, per year)",71700,year,recurring,true,CHF

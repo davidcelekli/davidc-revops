@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Stelworks SA",
+ "template": "order_form",
+ "currency": "PLN",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Stelworks SA",
+  "billing_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "company_number": "REG-40506",
+  "registered_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "tax_id": "EX-TAX-88848",
+  "phone": "555-0118",
+  "billing_contact": "Vida Brivou",
+  "billing_email": "ap@stelworks.example",
+  "po_number": "PO-7308"
+ },
+ "values": {
+  "seller_name": "Betonrix",
+  "seller_address": "ul. Przykladowa 7, 00-001 Warszawa",
+  "order_number": "X-BETO-009",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Stelworks SA only",
+  "data_region": "PL",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Betonrix",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Vida Brivou",
+   "email": "vida.brivou@stelworks.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Elin Ciamjeilt",
+   "email": "elin.ciamjeilt@betonrix.example",
+   "title": "Estimating Engineer"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "BTN-YEARL-CASTI-AGREE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "BTN-SITE-CRANE-COVER"
+  },
+  {
+   "quantity": "60",
+   "sku": "BTN-STAND-SLAB"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "BTN-SHOP-DRAWI"
+  }
+ ]
+}

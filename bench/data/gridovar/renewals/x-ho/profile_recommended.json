@@ -1,0 +1,23 @@
+{
+ "motion": "sales-led",
+ "pricing": "services-heavy",
+ "segment": "enterprise",
+ "signals": {
+  "alarm_response_score": {
+   "direction": "higher",
+   "scale": "score",
+   "weight": 8
+  },
+  "battery_availability": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 10
+  }
+ },
+ "success_milestones": [
+  "site_accepted",
+  "operators_trained",
+  "first_capacity_test"
+ ],
+ "weights": "recommended"
+}

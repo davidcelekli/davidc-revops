@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bouvark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Thomeil",
+      "email": "jory.thomeil@bouvark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Rethdria",
+      "email": "bram.rethdria@crewmundo.example",
+      "title": "Staffing Consultant"
+    }
+  ],
+  "files": {
+    "document.md": "463fe3b2df3f44349ebad571c8cad84bcde26fa9a97f1c2103b8a69bce3280a1",
+    "document.html": "9b158d94c80bf28a64e98a1c3d74456c582305ae621b7c8c4806daa754c9b98a",
+    "document.pdf": "646e435acac269d1aafd4d1097859ec5159b2df9871dfdef7eab7260fb4b31ab"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "67b393e32771420e54ad0f9b5d58f5eed25da54d5b244c23b2126e89b021987d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

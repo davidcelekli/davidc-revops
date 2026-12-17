@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Dorin Rixgoux",
+    "billing_email": "ap@tandcraft.example",
+    "company_number": "CN-80090",
+    "name": "Tandcraft BV",
+    "phone": "555-0158",
+    "po_number": "PO-3610",
+    "registered_address": "60 Example Road",
+    "tax_id": "EX-TAX-177184"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "BTN-YEARL-CASTI-AGREE"
+    },
+    {
+      "quantity": "21",
+      "sku": "BTN-STAND-SLAB"
+    }
+  ],
+  "name": "Order form: Tandcraft BV",
+  "signatories": [
+    {
+      "email": "dorin.rixgoux@tandcraft.example",
+      "name": "Dorin Rixgoux",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bryn.gromly@betonrix.example",
+      "name": "Bryn Gromly",
+      "role": "provider",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Tandcraft BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BETO-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Betonrix Inc.",
+    "seller_name": "Betonrix",
+    "use_case": "Operations for Tandcraft BV"
+  }
+}

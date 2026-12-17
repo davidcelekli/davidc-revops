@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Saepoint Ltd",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 24,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Saepoint Ltd",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40580",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Pell Trurnthy",
+  "billing_email": "ap@saepoint.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Locksmara",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-LOCK-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Saepoint Ltd only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Locksmara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Pell Trurnthy",
+   "email": "pell.trurnthy@saepoint.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Tamsin Drissym",
+   "email": "tamsin.drissym@locksmara.example",
+   "title": "Property Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "LCK-BUILD-ACCES-PLAN"
+  },
+  {
+   "quantity": "250000",
+   "overage_unit_price": "2.4",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "API-CALLS"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

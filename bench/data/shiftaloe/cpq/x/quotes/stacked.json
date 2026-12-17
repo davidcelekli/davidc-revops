@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Cussmark GmbH",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 36,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Cussmark GmbH",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40691",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Dace Mialtrour",
+  "billing_email": "ap@cussmark.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Cussmark GmbH only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Dace Mialtrour",
+   "email": "dace.mialtrour@cussmark.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "package": "Starter pack",
+   "sku": "SHF-FACIL-MEMBE"
+  },
+  {
+   "quantity": "1",
+   "sku": "SHF-SAME-DAY-COVER"
+  },
+  {
+   "quantity": "140",
+   "sku": "SHF-POSTE-BED-UNIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "69 Example Road",
+    "billing_contact": "Quin Shathsti",
+    "billing_email": "ap@graewell.example",
+    "company_number": "CN-70123",
+    "name": "Graewell Pty Ltd",
+    "phone": "555-0137",
+    "po_number": "PO-7864",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-899389"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+      "quantity": "41",
+      "sku": "RBS-SUITE-USER"
+    }
+  ],
+  "name": "Order form: Graewell Pty Ltd",
+  "signatories": [
+    {
+      "email": "quin.shathsti@graewell.example",
+      "name": "Quin Shathsti",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.kismex@orbisuite.example",
+      "name": "Una Kismex",
+      "role": "provider",
+      "title": "Industry Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Graewell Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORBI-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orbisuite Inc.",
+    "seller_name": "Orbisuite",
+    "use_case": "Operations for Graewell Pty Ltd"
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "account": "Wialthiv",
+  "account_id": "A00007",
+  "arr": [
+    {
+      "arr": 84000,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "DE",
+  "currency": "EUR",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-28",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-019",
+      "pages": 15,
+      "relation": null,
+      "signers": [
+        "Nell Jouthmiav",
+        "Perrin Haegin"
+      ],
+      "specials": [
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        }
+      ],
+      "start": "2024-01-28"
+    },
+    {
+      "annuals": [
+        84000
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2024-02-21",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.md",
+      "format": "md",
+      "free_months": 2,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2024-0129",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 84000,
+          "end": "2027-02-28",
+          "fee": 252000,
+          "label": "Period 1",
+          "months": 36,
+          "price": 672,
+          "qty": 125,
+          "start": "2024-03-01"
+        }
+      ],
+      "product": "Network access plan",
+      "quote_total": 228480,
+      "recurring": 238000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Lene Rulttel",
+        "Kaia Shouwou"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 42050
+          }
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 238000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": {
+        "commitment": 84000,
+        "kind": "drawdown",
+        "overage": 2.1,
+        "rollover": 25
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": 6,
+          "what": "cap"
+        }
+      ],
+      "date": "2024-09-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lene Haerthei",
+        "Mael Pivyn"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        }
+      ],
+      "start": "2024-10-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2025-10-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Gil Styriv",
+        "Tamsin Babiark"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2450
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 6,
+      "end": "2027-02-28",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 28000,
+        "date": "2024-03-01",
+        "due": "2024-03-31",
+        "end": "2024-08-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 42000,
+        "date": "2024-09-01",
+        "due": "2024-10-01",
+        "end": "2025-02-28",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 42000,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-08-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 42000,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2026-02-28",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 42000,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-08-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 42000,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2027-02-28",
+        "start": "2026-09-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Pysha SA",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Assignment": "Section 9",
+    "Billing and Payment": "Section 4",
+    "Business Continuity": "Section 11",
+    "Counterparts": "Section 13",
+    "Data Protection": "Section 14",
+    "Definitions and Interpretation": "Section 1",
+    "Fees": "Section 2",
+    "Indemnification": "Section 15",
+    "Insurance": "Section 16",
+    "Invalidity of Provisions": "Section 19",
+    "Liability": "Section 17",
+    "Non-Disclosure": "Section 12",
+    "Prevention of Bribery": "Section 8",
+    "Records and Inspection": "Section 10",
+    "Restrictions on Use": "Section 7",
+    "Service of Notices": "Section 18",
+    "Special Terms": "Section 6",
+    "Sub-Contracting": "Section 20",
+    "Survival": "Section 21",
+    "Term and Renewal": "Section 3",
+    "Usage": "Section 5"
+  },
+  "segments": [
+    {
+      "annual": 84000,
+      "doc": "order",
+      "end": "2027-02-28",
+      "line": "Network access plan",
+      "start": "2024-03-01"
+    }
+  ],
+  "story": "amend"
+}

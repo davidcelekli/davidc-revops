@@ -1,0 +1,31 @@
+{
+ "columns": {
+  "Ccy": "currency",
+  "Client": "account",
+  "Closed On": "close_date",
+  "Comment On Loss": "loss_detail",
+  "Deal Kind": "type",
+  "Deal No": "id",
+  "Deal Value": "amount",
+  "Opened": "created",
+  "Outcome": "status",
+  "Seller": "owner",
+  "Step": "stage",
+  "Step When Lost": "stage_at_loss",
+  "Tier": "segment",
+  "Up Against": "competitor",
+  "Why Lost": "loss_reason",
+  "Why Won": "win_reason"
+ },
+ "detail_required_above": 25000,
+ "fiscal_year_start_month": 1,
+ "history_quarters": 4,
+ "stage_order": [
+  "Discovery",
+  "Qualified",
+  "Solution",
+  "Proposal",
+  "Negotiation"
+ ],
+ "win_rate_basis": "narrow"
+}

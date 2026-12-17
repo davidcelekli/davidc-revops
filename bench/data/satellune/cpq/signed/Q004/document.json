@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Geivale",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Mivky",
+      "email": "otto.mivky@geivale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Hygraes",
+      "email": "ivo.hygraes@satellune.example",
+      "title": "Programme Sales Director"
+    }
+  ],
+  "files": {
+    "document.md": "a559199b926e658099d25e0a8bf45d78c325de2e672be8d05264d65232f411fa",
+    "document.html": "f786e4b23363ac31ad1534188f135b673bf5970a8c0879b1b938448d0dfc7581",
+    "document.pdf": "9d7cdb25ee17561c746463f76de6d687f13c8b5b6ee1ca2828039bd01dda44a1"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "32c5035e988a9982ec7005bc099cb04ca605586da51b8afe87531600a93d3405",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,727 @@
+{
+  "account": "Jythport LLC",
+  "account_id": "A00183",
+  "arr": [
+    {
+      "arr": 12960,
+      "date": "2024-03-01"
+    },
+    {
+      "arr": 17280,
+      "date": "2024-09-01"
+    },
+    {
+      "arr": 25920,
+      "date": "2025-09-01"
+    },
+    {
+      "arr": 30240,
+      "date": "2026-09-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-03-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-01-28",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-011",
+      "pages": 19,
+      "relation": null,
+      "signers": [
+        "Vida Moge",
+        "Yves Louhei"
+      ],
+      "specials": [
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 20
+          }
+        }
+      ],
+      "start": "2024-01-28"
+    },
+    {
+      "annuals": [
+        12960,
+        17280,
+        25920,
+        30240
+      ],
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2024-02-18",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 960,
+      "net_days": 30,
+      "number": "OF-2024-0121",
+      "one_time": 3200,
+      "one_time_name": "Onboarding Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 12960,
+          "end": "2024-08-31",
+          "fee": 6480,
+          "label": "Period 1",
+          "months": 6,
+          "price": 864,
+          "qty": 15,
+          "start": "2024-03-01"
+        },
+        {
+          "annual": 17280,
+          "end": "2025-08-31",
+          "fee": 17280,
+          "label": "Period 2",
+          "months": 12,
+          "price": 864,
+          "qty": 20,
+          "start": "2024-09-01"
+        },
+        {
+          "annual": 25920,
+          "end": "2026-08-31",
+          "fee": 25920,
+          "label": "Period 3",
+          "months": 12,
+          "price": 864,
+          "qty": 30,
+          "start": "2025-09-01"
+        },
+        {
+          "annual": 30240,
+          "end": "2027-02-28",
+          "fee": 15120,
+          "label": "Period 4",
+          "months": 6,
+          "price": 864,
+          "qty": 35,
+          "start": "2026-09-01"
+        }
+      ],
+      "product": "Review retainer",
+      "quote_total": 68000,
+      "recurring": 64800,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "odd",
+      "signers": [
+        "Greer Kyna",
+        "Bryn Reimki"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 650,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 19450
+          }
+        }
+      ],
+      "start": "2024-03-01",
+      "start_event": null,
+      "tcv": 68000,
+      "tcv_stated": "no",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": [
+            30,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": 9,
+          "what": "cap"
+        }
+      ],
+      "date": "2024-09-17",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.md",
+      "format": "md",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Greer Kyna",
+        "Sian Diabrou"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        }
+      ],
+      "start": "2024-10-01"
+    },
+    {
+      "changes": [
+        {
+          "value": {
+            "end": "2028-02-29",
+            "months": 48
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2025-03-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd2.docx",
+      "format": "docx",
+      "key": "amd2",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Fia Tipiss",
+        "Hollis Siadryx"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 15
+          }
+        }
+      ],
+      "start": "2025-04-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "customer": "Lybryr BV",
+      "date": "2025-10-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/other.pdf",
+      "format": "pdf",
+      "key": "other",
+      "kind": "amendment",
+      "number": "Amendment No. 3",
+      "pages": 2,
+      "prev_number": "OF-2024-9011",
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Mael Jitrov",
+        "Ulla Grasshae"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "an average handling time below six minutes"
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "void": "other customer"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "monthly",
+        "arrears"
+      ],
+      "cap": 9,
+      "end": "2028-02-29",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2028-01-31",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-03-01",
+      "term": 48
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 1080,
+        "date": "2024-04-01",
+        "due": "2024-05-01",
+        "end": "2024-03-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2024-05-01",
+        "due": "2024-05-31",
+        "end": "2024-04-30",
+        "start": "2024-04-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2024-06-01",
+        "due": "2024-07-01",
+        "end": "2024-05-31",
+        "start": "2024-05-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2024-07-01",
+        "due": "2024-07-31",
+        "end": "2024-06-30",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2024-08-01",
+        "due": "2024-08-31",
+        "end": "2024-07-31",
+        "start": "2024-07-01"
+      },
+      {
+        "amount": 1080,
+        "date": "2024-09-01",
+        "due": "2024-10-01",
+        "end": "2024-08-31",
+        "start": "2024-08-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-10-01",
+        "due": "2024-10-31",
+        "end": "2024-09-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-11-01",
+        "due": "2024-12-01",
+        "end": "2024-10-31",
+        "start": "2024-10-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2024-12-01",
+        "due": "2024-12-31",
+        "end": "2024-11-30",
+        "start": "2024-11-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-01-01",
+        "due": "2025-01-31",
+        "end": "2024-12-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-02-01",
+        "due": "2025-03-03",
+        "end": "2025-01-31",
+        "start": "2025-01-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-03-01",
+        "due": "2025-03-31",
+        "end": "2025-02-28",
+        "start": "2025-02-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-04-01",
+        "due": "2025-05-01",
+        "end": "2025-03-31",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-05-01",
+        "due": "2025-05-31",
+        "end": "2025-04-30",
+        "start": "2025-04-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-06-01",
+        "due": "2025-07-01",
+        "end": "2025-05-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-07-01",
+        "due": "2025-07-31",
+        "end": "2025-06-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-08-01",
+        "due": "2025-08-31",
+        "end": "2025-07-31",
+        "start": "2025-07-01"
+      },
+      {
+        "amount": 1440,
+        "date": "2025-09-01",
+        "due": "2025-10-01",
+        "end": "2025-08-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-10-01",
+        "due": "2025-10-31",
+        "end": "2025-09-30",
+        "start": "2025-09-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2025-10-31",
+        "start": "2025-10-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2025-12-01",
+        "due": "2025-12-31",
+        "end": "2025-11-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-01-01",
+        "due": "2026-01-31",
+        "end": "2025-12-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-02-01",
+        "due": "2026-03-03",
+        "end": "2026-01-31",
+        "start": "2026-01-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-03-01",
+        "due": "2026-03-31",
+        "end": "2026-02-28",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-04-01",
+        "due": "2026-05-01",
+        "end": "2026-03-31",
+        "start": "2026-03-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-05-01",
+        "due": "2026-05-31",
+        "end": "2026-04-30",
+        "start": "2026-04-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-06-01",
+        "due": "2026-07-01",
+        "end": "2026-05-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-07-01",
+        "due": "2026-07-31",
+        "end": "2026-06-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2026-07-31",
+        "start": "2026-07-01"
+      },
+      {
+        "amount": 2160,
+        "date": "2026-09-01",
+        "due": "2026-10-01",
+        "end": "2026-08-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2026-10-01",
+        "due": "2026-10-31",
+        "end": "2026-09-30",
+        "start": "2026-09-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2026-10-31",
+        "start": "2026-10-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2026-12-01",
+        "due": "2026-12-31",
+        "end": "2026-11-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-01-01",
+        "due": "2027-01-31",
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-01-31",
+        "start": "2027-01-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-03-01",
+        "due": "2027-03-31",
+        "end": "2027-02-28",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-04-01",
+        "due": "2027-05-01",
+        "end": "2027-03-31",
+        "start": "2027-03-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-05-01",
+        "due": "2027-05-31",
+        "end": "2027-04-30",
+        "start": "2027-04-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-06-01",
+        "due": "2027-07-01",
+        "end": "2027-05-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-07-01",
+        "due": "2027-07-31",
+        "end": "2027-06-30",
+        "start": "2027-06-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-08-01",
+        "due": "2027-08-31",
+        "end": "2027-07-31",
+        "start": "2027-07-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-09-01",
+        "due": "2027-10-01",
+        "end": "2027-08-31",
+        "start": "2027-08-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-10-01",
+        "due": "2027-10-31",
+        "end": "2027-09-30",
+        "start": "2027-09-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-11-01",
+        "due": "2027-12-01",
+        "end": "2027-10-31",
+        "start": "2027-10-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2027-12-01",
+        "due": "2027-12-31",
+        "end": "2027-11-30",
+        "start": "2027-11-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2028-01-01",
+        "due": "2028-01-31",
+        "end": "2027-12-31",
+        "start": "2027-12-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2028-02-01",
+        "due": "2028-03-02",
+        "end": "2028-01-31",
+        "start": "2028-01-01"
+      },
+      {
+        "amount": 2520,
+        "date": "2028-03-01",
+        "due": "2028-03-31",
+        "end": "2028-02-29",
+        "start": "2028-02-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Lybryr BV",
+  "plain": [
+    "notice_period"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Events Beyond Control": "Section 7",
+    "Fees": "Section 1",
+    "Indemnification": "Section 8",
+    "Non-Disclosure": "Section 6",
+    "Prevention of Bribery": "Section 5",
+    "Special Terms": "Section 4",
+    "Sub-Contracting": "Section 9",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 10"
+  },
+  "segments": [
+    {
+      "annual": 12960,
+      "doc": "order",
+      "end": "2024-08-31",
+      "line": "Review retainer",
+      "start": "2024-03-01"
+    },
+    {
+      "annual": 17280,
+      "doc": "order",
+      "end": "2025-08-31",
+      "line": "Review retainer",
+      "start": "2024-09-01"
+    },
+    {
+      "annual": 25920,
+      "doc": "order",
+      "end": "2026-08-31",
+      "line": "Review retainer",
+      "start": "2025-09-01"
+    },
+    {
+      "annual": 30240,
+      "doc": "order",
+      "end": "2028-02-29",
+      "line": "Review retainer",
+      "start": "2026-09-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gexmere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rook Triaxtou",
+      "email": "rook.triaxtou@gexmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Rivou",
+      "email": "juno.rivou@gridovar.example",
+      "title": "Group CEO"
+    }
+  ],
+  "files": {
+    "document.md": "98749a1da35fc2a4477db666a8f8038b3c73445bfb1f07e8f605ccf28e9ca06a",
+    "document.html": "6fed9c9f9c5674ab906159384ae65d3e99a60abbfeccb9bc8051842cc52bdac0",
+    "document.pdf": "9da17f482b8c134925191bcd1f79fb11d1c62bf869fa27333388a5dcc1b0d093"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "7397525bf21cbbc873bd070d97c958dbe30fad14a0e219c75aaab2588b337978",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

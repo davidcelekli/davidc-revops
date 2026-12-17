@@ -2,5 +2,7 @@
  "revops-contract-extract/scripts/make_examples.ts": "developer tool that rewrites the pack's own examples; the skill's tests compare its output",
  "revops-cpq/scripts/make_examples.ts": "developer tool that rewrites the pack's own examples; the skill's tests compare its output",
  "revops-contract-extract/scripts/parse.ts --page-timeout-ms": "wall-clock limit: whether a page passes it depends on how busy the machine is, so no key can be right",
- "revops-complete-audit/scripts/run_audit.py --registry": "internal override for the skill's own tests; no page a user reads describes it"
+ "revops-complete-audit/scripts/run_audit.py --registry": "internal override for the skill's own tests; no page a user reads describes it",
+ "revops-cpq/scripts/sign.ts --rules": "only for a document made before wording approval existed; the bench makes its documents with the current version, and the skill's older_documents tests cover it",
+ "revops-cpq/scripts/sign.ts --template": "only for a document made before wording approval existed; the bench makes its documents with the current version, and the skill's older_documents tests cover it"
 }

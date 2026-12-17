@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, question id, quoted answer and proof metric of findings 1-5 all match report.json; 280 planned, 19 answered, 261 unanswered and 6 high / 4 medium recount correctly.",
+   "quote": "280 questions planned for this profile, 19 answered, 261 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount or currency sign appears anywhere; the report says no answer gave a money figure.",
+   "quote": "no answer so far gives the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Finding counts and stage means recompute from the area table (levels 0, 0, 0 and 1 average 0.25, shown as 0.2); 9 proof metrics count correctly.",
+   "quote": "| 2. Sales and deal execution | 4 | 0.2 | 0 | 4 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Finding #9 prints an internal fallback note about a source file where the owner should be: 'not stated on the failure-mode page'. Its third fix likewise says 'this page's recommendation', meaning the wiki file and not this report.",
+   "quote": "- Owner: not stated on the failure-mode page"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The proof note for #5 says to agree how the win rate is counted first (#7), but the table and plan put #7 after it: #5 starts in days 1-30, #7 in days 31-60 and is due 2027-01-28, the very day #5 is checked. Following the plan breaks the note.",
+   "quote": "| 7 | Win rate without a definition | Days 31-60 | RevOps leader | Opportunity win rate | 1 answer |"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 each state a mechanism and cite question id and answer: handoff by email (CWH-Q10), renewal by hand (REN-Q05), ICP not held in any field (ICP-Q01). No conflict between these answers and the scored levels was found.",
+   "quote": "We know them when we see them; none of it is a field."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown and said to be; step one sizes every finding by value, customers and next deadline by day 7 and re-orders. Why medium #5 goes before four high ones is explained, and #6 waits for #1.",
+   "quote": "Then move up any finding whose deadline comes before its place in this plan."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing and baseline: RevOps leader, day 7. #1 head of customer success, #2 RevOps leader, #5 head of sales, each with a concrete deliverable due day 30; RevOps is named to set the field rules.",
+   "quote": "Answers for it: the head of sales (the wiki's split: sales leadership with the Deal desk; RevOps sets the field rules). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase action #5 is proved by win rate against a day-7 baseline and says to agree how it is counted first (#7), but #7 is planned for days 31-60 and due 2027-01-28, the same day as the check. The baseline would use a number the report says each dashboard calculates its own way. Action #1 has a similar gap: time to value with no first-value milestone (#6).",
+   "quote": "Agree how the win rate is counted first (#7)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 280 answered, says all 10 findings rest on one answer, asks for a second source before spending, tells the reader to confirm #4 applies, and says unassessed areas are not healthy.",
+   "quote": "The wiki describes #4 for another kind of company. Confirm the fix fits this one."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Says the fiscal year and revenue unit are unknown, plans in days, offers usage revenue as a unit and flags the finding written for larger, complex deals. Outside examples are attributed. Product-led signup gets no finding, but those questions are listed as unanswered.",
+   "quote": "the first step has to settle which unit the figures use (for example ARR, contract value or usage revenue)"
+  }
+ ]
+}

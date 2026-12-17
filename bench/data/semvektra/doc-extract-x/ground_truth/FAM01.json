@@ -1,0 +1,365 @@
+{
+  "account": "Kiaford",
+  "account_id": "A00166",
+  "arr": [
+    {
+      "arr": 73920,
+      "date": "2024-06-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-06-01"
+    }
+  ],
+  "country": "US",
+  "currency": "USD",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2024-05-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.pdf",
+      "format": "pdf",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2024-010",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Joss Gylttry",
+        "Cass Trernfolt"
+      ],
+      "specials": [
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "Japan"
+          }
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2024-05-12"
+    },
+    {
+      "annuals": [
+        73920
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2024-05-15",
+      "discount": 30,
+      "distractors": [],
+      "end": "2027-05-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 45,
+      "number": "OF-2024-0120",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 73920,
+          "end": "2027-05-31",
+          "fee": 221760,
+          "label": "Period 1",
+          "months": 36,
+          "price": 336,
+          "qty": 220,
+          "start": "2024-06-01"
+        }
+      ],
+      "product": "Committed platform plan",
+      "quote_total": 212889,
+      "recurring": 221760,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Ugo Famwuss",
+        "Teo Queinia"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "thousand events"
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 37050
+          }
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2024-10-15",
+            "feature": "the carbon report"
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 750
+          }
+        }
+      ],
+      "start": "2024-06-01",
+      "start_event": null,
+      "tcv": 221760,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 73920,
+        "kind": "commitment",
+        "overage": 1.4,
+        "rollover": 10
+      }
+    },
+    {
+      "changes": [
+        {
+          "value": false,
+          "what": "auto"
+        },
+        {
+          "value": 9,
+          "what": "cap"
+        }
+      ],
+      "date": "2024-12-27",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.md",
+      "format": "md",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 1,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Ines Dimshurk",
+        "Ivo Ciprend"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 350
+          }
+        }
+      ],
+      "start": "2025-01-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2026-01-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.docx",
+      "format": "docx",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Sian Pirkgrund",
+        "Elin Norkcu"
+      ],
+      "specials": [
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 1250
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Japan"
+          }
+        }
+      ],
+      "start": "2026-02-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 9,
+      "end": "2027-05-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2024-06-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 36960,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2024-11-30",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 36960,
+        "date": "2024-12-01",
+        "due": "2025-01-15",
+        "end": "2025-05-31",
+        "start": "2024-12-01"
+      },
+      {
+        "amount": 36960,
+        "date": "2025-06-01",
+        "due": "2025-07-16",
+        "end": "2025-11-30",
+        "start": "2025-06-01"
+      },
+      {
+        "amount": 36960,
+        "date": "2025-12-01",
+        "due": "2026-01-15",
+        "end": "2026-05-31",
+        "start": "2025-12-01"
+      },
+      {
+        "amount": 36960,
+        "date": "2026-06-01",
+        "due": "2026-07-16",
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      {
+        "amount": 36960,
+        "date": "2026-12-01",
+        "due": "2027-01-15",
+        "end": "2027-05-31",
+        "start": "2026-12-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Lugate AG",
+  "plain": [
+    "auto_renewal"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 3",
+    "Fees": "Section 1",
+    "Foreign Trade Reservation": "Section 8",
+    "Form of Conclusion": "Section 7",
+    "Getting in touch": "Section 11",
+    "If something goes wrong": "Section 10",
+    "Keeping things private": "Section 6",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 2",
+    "Usage": "Section 4",
+    "Who owns what": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 73920,
+      "doc": "order",
+      "end": "2027-05-31",
+      "line": "Committed platform plan",
+      "start": "2024-06-01"
+    }
+  ],
+  "story": "amend"
+}

@@ -1,0 +1,69 @@
+{
+ "name": "Order form: Shouwell Pty Ltd",
+ "template": "order_form",
+ "currency": "BRL",
+ "term_months": 12,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Shouwell Pty Ltd",
+  "billing_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "company_number": "REG-40543",
+  "registered_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Wyn Wesssho",
+  "billing_email": "ap@shouwell.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Kafferino",
+  "seller_address": "Rua do Exemplo, 455, 3º andar, São Paulo - SP, 01310-000",
+  "order_number": "X-KAFF-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Quality checks on the packing lines",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Shouwell Pty Ltd only",
+  "data_region": "BR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kafferino",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wyn Wesssho",
+   "email": "wyn.wesssho@shouwell.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dace Zéilmia",
+   "email": "dace.zeilmia@kafferino.example",
+   "title": "Franchise Development Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "45",
+   "sku": "KFF-YEARL-BRAND-LICEN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "22",
+   "sku": "KFF-AREA-COACH-VISIT"
+  },
+  {
+   "quantity": "60",
+   "sku": "KFF-OUTLE-EQUIP-LEASE"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "KFF-FRANC-ENTRY-FEE"
+  }
+ ]
+}

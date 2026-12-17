@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "customer": {
+    "billing_address": "81 Example Road",
+    "billing_contact": "Yara Rushoult",
+    "billing_email": "ap@sethgate.example",
+    "company_number": "CN-32093",
+    "name": "Sethgate BV",
+    "phone": "555-0157",
+    "po_number": "PO-7977",
+    "registered_address": "84 Example Road",
+    "tax_id": "EX-TAX-410636"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TTR-CAMPU-PLAN"
+    },
+    {
+      "quantity": "59",
+      "sku": "TTR-STUDE-SEAT"
+    }
+  ],
+  "name": "Order form: Sethgate BV",
+  "signatories": [
+    {
+      "email": "yara.rushoult@sethgate.example",
+      "name": "Yara Rushoult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.giaskdoss@tutoriqa.example",
+      "name": "Fia Giaskdoss",
+      "role": "provider",
+      "title": "Campus Partnerships Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SG",
+    "entities_covered": "Sethgate BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TUTO-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, IN",
+    "seller_legal_name": "Tutoriqa Inc.",
+    "seller_name": "Tutoriqa",
+    "use_case": "Automation for Sethgate BV"
+  }
+}

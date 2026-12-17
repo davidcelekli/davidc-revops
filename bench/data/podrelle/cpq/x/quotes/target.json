@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Drarnridge AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Drarnridge AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40358",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Yuki Thalpourn",
+  "billing_email": "ap@drarnridge.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Podrelle",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-PODR-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Drarnridge AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Podrelle",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Thalpourn",
+   "email": "yuki.thalpourn@drarnridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zev Sibréx",
+   "email": "zev.sibrex@podrelle.example",
+   "title": "Brand Partnerships Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PDR-PLANN-SUBSC"
+  },
+  {
+   "quantity": "240",
+   "total": "12900",
+   "sku": "PDR-MANAG-SHOW"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

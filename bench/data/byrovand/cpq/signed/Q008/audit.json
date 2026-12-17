@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BYRO-Q008",
+      "quote_sha256": "895f29ac4335a5a1eaf6dffad7718fac83871865c8b34e6682f9ec93ecf78131",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Hatre",
+          "email": "xan.hatre@griford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Juno Quussstal",
+          "email": "juno.quussstal@byrovand.example"
+        }
+      ],
+      "document_sha256": "84682ececf608e78a145ffaf73c93e8c1621f4ed1c147dcc0d40fe8656740125",
+      "manifest_sha256": "3c2d1fa7740351e3aee6bf16667e87fcef2a16b4587e4831776fd49b11dbf1de",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e20ccf9d4d7e730e977a2e5f29f74ba47d8de6efe12b4d8b0742ddaed39be8c7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Hatre",
+      "email": "xan.hatre@griford.example",
+      "signature_text": "Xan Hatre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "84682ececf608e78a145ffaf73c93e8c1621f4ed1c147dcc0d40fe8656740125",
+      "manifest_sha256": "3c2d1fa7740351e3aee6bf16667e87fcef2a16b4587e4831776fd49b11dbf1de",
+      "prev_hash": "e20ccf9d4d7e730e977a2e5f29f74ba47d8de6efe12b4d8b0742ddaed39be8c7",
+      "hash": "e6d3473d9755a41c0a55e8929327c96a8ab08ba18768135142c8e85b52687bdc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Juno Quussstal",
+      "email": "juno.quussstal@byrovand.example",
+      "signature_text": "Juno Quussstal",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "84682ececf608e78a145ffaf73c93e8c1621f4ed1c147dcc0d40fe8656740125",
+      "manifest_sha256": "3c2d1fa7740351e3aee6bf16667e87fcef2a16b4587e4831776fd49b11dbf1de",
+      "prev_hash": "e6d3473d9755a41c0a55e8929327c96a8ab08ba18768135142c8e85b52687bdc",
+      "hash": "e3af28333c6f3e1c67d32725ab58fe4ee4f9c98dfc73f709ad7aea28b052c6bd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "84682ececf608e78a145ffaf73c93e8c1621f4ed1c147dcc0d40fe8656740125",
+      "manifest_sha256": "3c2d1fa7740351e3aee6bf16667e87fcef2a16b4587e4831776fd49b11dbf1de",
+      "prev_hash": "e3af28333c6f3e1c67d32725ab58fe4ee4f9c98dfc73f709ad7aea28b052c6bd",
+      "hash": "ee96a4a97b958c047a0d14f96ac5ea5812fc77f0c36a56ad0094427ec47315de"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0d3a738437a5286a8adfcff1948a3810c6b088cc4222c1609c1c6aec63f8975f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "84682ececf608e78a145ffaf73c93e8c1621f4ed1c147dcc0d40fe8656740125",
+      "manifest_sha256": "3c2d1fa7740351e3aee6bf16667e87fcef2a16b4587e4831776fd49b11dbf1de",
+      "prev_hash": "ee96a4a97b958c047a0d14f96ac5ea5812fc77f0c36a56ad0094427ec47315de",
+      "hash": "9089d78e1b6de0f238ec573a2bc80ddf9d7652377ed069c8e22745c0bd7516b0"
+    }
+  ]
+}

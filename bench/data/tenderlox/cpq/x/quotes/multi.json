@@ -1,0 +1,148 @@
+{
+ "name": "Order form: Mulei Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 60,
+ "start_on": "2027-01-31",
+ "customer": {
+  "name": "Mulei Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Odo Denri",
+  "billing_email": "ap@mulei.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Tenderlox",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TEND-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Mulei Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tenderlox",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Odo Denri",
+   "email": "odo.denri@mulei.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zuri Triavcém",
+   "email": "zuri.triavcem@tenderlox.example",
+   "title": "Defence Sales Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "54",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    },
+    {
+     "quantity": "1",
+     "sku": "TND-RANGE-ACCEP-TEST"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "54",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "54",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "54",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  },
+  {
+   "key": "year_5",
+   "label": "Year 5",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "54",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "upfront",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Speed-to-lead counts, the five breaches and 230/308 acceptance match lead_timing.csv and the summary JSON.",
+   "quote": "Acceptance: 75% (230/308) against a target of 70% or more"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Rep balances list BRL, INR and USD separately with ISO codes.",
+   "quote": "| Sable Shiabelt | no | 49 | 43 | 1 | 4 | 1 | 88% (43/49) | 1.0 | BRL 13,601; INR 428,550; USD 14,968 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "SLA rates carry their own numerator and denominator, and business time is defined.",
+   "quote": "A business day below is 9 hours."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Rules, results and evidence rows only.",
+   "quote": "Read-only: no record was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "79/81 and 227/230 equal the sums of their source rows, and the five misses equal the breach list.",
+   "quote": "within 30 business minutes: 98% (79/81)."
+  }
+ ]
+}

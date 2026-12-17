@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CLAU-Q008",
+      "quote_sha256": "0349f29c43e90c4dd6d282de52decd648629d010ffcf42f56e9137344090e99e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gil Kathou",
+          "email": "gil.kathou@miloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Fibryrn",
+          "email": "calla.fibryrn@clausarium.example"
+        }
+      ],
+      "document_sha256": "703820346892ce274c1aad7ce0ce285c75a4098e4ece4e374c6958f98fcec5ef",
+      "manifest_sha256": "74113ba44f55d2afe46eb5be6d6450d1cc18aeceb48a6f1835cca6a2bf97c18e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6b51aabf62584ee91ef99c9d1a24096d8425b002b496a1915f5da2b4b0a9a27e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gil Kathou",
+      "email": "gil.kathou@miloft.example",
+      "signature_text": "Gil Kathou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "703820346892ce274c1aad7ce0ce285c75a4098e4ece4e374c6958f98fcec5ef",
+      "manifest_sha256": "74113ba44f55d2afe46eb5be6d6450d1cc18aeceb48a6f1835cca6a2bf97c18e",
+      "prev_hash": "6b51aabf62584ee91ef99c9d1a24096d8425b002b496a1915f5da2b4b0a9a27e",
+      "hash": "c15c4385cc9295dfe17c99d6ad5f623c2321cb4cd98638d803859add71d2e1d5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Fibryrn",
+      "email": "calla.fibryrn@clausarium.example",
+      "signature_text": "Calla Fibryrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "703820346892ce274c1aad7ce0ce285c75a4098e4ece4e374c6958f98fcec5ef",
+      "manifest_sha256": "74113ba44f55d2afe46eb5be6d6450d1cc18aeceb48a6f1835cca6a2bf97c18e",
+      "prev_hash": "c15c4385cc9295dfe17c99d6ad5f623c2321cb4cd98638d803859add71d2e1d5",
+      "hash": "ad48b37de8d529d52800f67b49a506d8997a9788a12d5c7ceb533eda4febedfb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "703820346892ce274c1aad7ce0ce285c75a4098e4ece4e374c6958f98fcec5ef",
+      "manifest_sha256": "74113ba44f55d2afe46eb5be6d6450d1cc18aeceb48a6f1835cca6a2bf97c18e",
+      "prev_hash": "ad48b37de8d529d52800f67b49a506d8997a9788a12d5c7ceb533eda4febedfb",
+      "hash": "dda9211c909b96a591d74a3983ed6a57b2291be15556f9cc5d0620c73e84ba0b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f9d2379b430db9a47d8f604340d18a3f43aea76829808db22054ea3e9cce8509",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "703820346892ce274c1aad7ce0ce285c75a4098e4ece4e374c6958f98fcec5ef",
+      "manifest_sha256": "74113ba44f55d2afe46eb5be6d6450d1cc18aeceb48a6f1835cca6a2bf97c18e",
+      "prev_hash": "dda9211c909b96a591d74a3983ed6a57b2291be15556f9cc5d0620c73e84ba0b",
+      "hash": "e47e56ceb31e0244071b389cef2570bbc1e79e7e6db1d110019df2d8b9e03959"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "35 Example Road",
+    "billing_contact": "Xan Graferk",
+    "billing_email": "ap@founmark.example",
+    "company_number": "CN-38746",
+    "name": "Founmark",
+    "phone": "555-0153",
+    "po_number": "PO-5142",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-626120"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "NBV-REGIO-FOREC-LICEN"
+    },
+    {
+      "quantity": "29",
+      "sku": "NBV-SOIL-PROBE-FEED"
+    }
+  ],
+  "name": "Order form: Founmark",
+  "signatories": [
+    {
+      "email": "xan.graferk@founmark.example",
+      "name": "Xan Graferk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hale.coufou@nebuvia.example",
+      "name": "Hale Coufou",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Founmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NEBU-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, FR",
+    "seller_legal_name": "Nebuvia Ltd",
+    "seller_name": "Nebuvia",
+    "use_case": "Operations for Founmark"
+  }
+}

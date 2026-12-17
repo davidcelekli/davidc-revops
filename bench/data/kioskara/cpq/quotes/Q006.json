@@ -1,0 +1,62 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Pell Peiskleiv",
+    "billing_email": "ap@gralmere.example",
+    "company_number": "CN-39144",
+    "name": "Gralmere Pty Ltd",
+    "phone": "555-0113",
+    "po_number": "PO-4460",
+    "registered_address": "13 Example Road",
+    "tax_id": "EX-TAX-570061"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "KSK-FREEZ-FLEET-PLAN"
+    },
+    {
+      "quantity": "44",
+      "sku": "KSK-LEASE-FREEZ"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Gralmere Pty Ltd",
+  "signatories": [
+    {
+      "email": "pell.peiskleiv@gralmere.example",
+      "name": "Pell Peiskleiv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.pinnaex@kioskara.example",
+      "name": "Faro Pinnaex",
+      "role": "provider",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Gralmere Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KIOS-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Kioskara Inc.",
+    "seller_name": "Kioskara",
+    "use_case": "Analytics for Gralmere Pty Ltd"
+  }
+}

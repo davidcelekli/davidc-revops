@@ -1,0 +1,25 @@
+{
+ "columns": {
+  "Annual Contract Value": "amount",
+  "Close Date": "close_date",
+  "Company ID": "account",
+  "Company Segment": "segment",
+  "Create Date": "created_date",
+  "Deal Stage": "status",
+  "Deal Type": "type",
+  "Latest Channel": "channel",
+  "Record ID": "opportunity_id",
+  "Sourced By Team": "sourced_by"
+ },
+ "currency": "BRL",
+ "fiscal_year_start_month": 1,
+ "fx": {
+  "USD": 5.55556
+ },
+ "gross_margins": 0.8,
+ "sourced_by_map": {
+  "Inbound": "marketing",
+  "Outbound SDR": "sdr",
+  "Self-sourced": "ae"
+ }
+}

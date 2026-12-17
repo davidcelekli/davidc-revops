@@ -1,25 +1,25 @@
 # Wiki correctness evals: results
 
-Run 2026-12-11 against `revops-skills-wikifix` at commit `fd6da84`.
+Run 2026-12-17 against `revops-skills` at commit `6975d6cc`.
 
 | Skill | Cases | Pass | Pass rate | Clean controls passed | Never-flag baseline | Always-flag baseline |
 |---|---|---|---|---|---|---|
 | revops-billing-collections | 5 | 5 | 100% | 1/1 | 2/5 | 2/5 |
-| revops-call-notes | 6 | 6 | 100% | 1/1 | 3/6 | 3/6 |
-| revops-claim-check | 5 | 5 | 100% | 1/1 | 2/5 | 3/5 |
+| revops-board-deck-check | 5 | 5 | 100% | 1/1 | 2/5 | 3/5 |
+| revops-call-notes-to-crm | 6 | 6 | 100% | 1/1 | 3/6 | 3/6 |
+| revops-contract-extract | 5 | 5 | 100% | 1/1 | 1/5 | 2/5 |
 | revops-cpq | 5 | 5 | 100% | 1/1 | 1/5 | 4/5 |
+| revops-crm-data-audit | 5 | 4 | 80% | 1/1 | 3/5 | 2/5 |
 | revops-dashboards | 4 | 4 | 100% | 1/1 | 1/4 | 1/4 |
-| revops-data-audit | 5 | 4 | 80% | 1/1 | 3/5 | 2/5 |
 | revops-deal-desk | 5 | 5 | 100% | 1/1 | 3/5 | 2/5 |
-| revops-deal-journeys | 5 | 5 | 100% | 1/1 | 2/5 | 2/5 |
-| revops-doc-extract | 5 | 5 | 100% | 1/1 | 1/5 | 2/5 |
 | revops-icp-scoring | 6 | 6 | 100% | 1/1 | 2/6 | 2/6 |
 | revops-lead-lifecycle | 6 | 6 | 100% | 1/1 | 1/6 | 4/6 |
 | revops-marketing-performance | 5 | 5 | 100% | 1/1 | 1/5 | 2/5 |
 | revops-onboarding-support | 6 | 6 | 100% | 1/1 | 2/6 | 3/6 |
-| revops-pipeline-forecast | 6 | 6 | 100% | 1/1 | 1/6 | 0/6 |
+| revops-pipeline-health-forecast | 6 | 6 | 100% | 1/1 | 1/6 | 0/6 |
 | revops-quota-capacity | 5 | 5 | 100% | 1/1 | 1/5 | 3/5 |
 | revops-renewals | 6 | 6 | 100% | 1/1 | 1/6 | 3/6 |
+| revops-stage-conversion | 5 | 5 | 100% | 1/1 | 2/5 | 2/5 |
 | revops-territories | 6 | 6 | 100% | 1/1 | 2/6 | 2/6 |
 | **all** | 91 | 90 | 99% | | 29/91 | 40/91 |
 
@@ -32,27 +32,27 @@ Run 2026-12-11 against `revops-skills-wikifix` at commit `fd6da84`.
 | BC-03-lens-hybrid-arrears-overage | billing-collections | lens |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*C-200)(?=[^\n]*(unbilled/underbill/overbill))[^\n]*$/ no match / ok /(?m)^(?=[^\n]*overbill)[^\n]*$/ no match |
 | BC-04-lens-seat-missing-quarter | billing-collections | lens |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*C-400)(?=[^\n]*(schedule/underbill/missing))[^\n]*$/ matched 1x / ok 0 matching rows in findings.csv |
 | BC-05-clean-control | billing-collections | control |  | PASS | ok exit 0 / ok 0 matching rows in findings.csv |
-| CC-01-nrr-quarterly-vs-annual-target | claim-check | target | yes | PASS | ok exit 0 / ok verdict = PARTIAL |
-| CC-02-nrr-matching-windows | claim-check | lens |  | PASS | ok verdict = TRUE / ok verdict = TRUE |
-| CC-03-clean-true-claim | claim-check | control |  | PASS | ok exit 0 / ok verdict = TRUE / ok counts.FALSE = 0 |
-| CC-04-wrong-grr | claim-check | target |  | PASS | ok verdict = FALSE |
-| CC-05-arr-two-definitions | claim-check | target |  | PASS | ok /ARR[^\n]{0,160}1\.26M[^\n]{0,160}1\.2M\b/ARR[^\n]{0,160}1\.2M\b[^\n]{0,160}1\.26M/ matched 1x |
-| CN-01-monthly-amount-not-yearly | call-notes | target | yes | PASS | ok exit 0 / ok 0 matching rows in recommendations.csv |
-| CN-02-one-time-fee-not-amount | call-notes | target | yes | PASS | ok exit 0 / ok 0 matching rows in recommendations.csv |
-| CN-03-stage-skip-needs-check | call-notes | target | yes | PASS | ok 0 matching rows in recommendations.csv / ok 1 matching rows in recommendations.csv: {'call': '03-quarrystone', 'record_id': 'OPP-2003', 'account': 'Quarrystone Foods', 'field': 'stage', 'crm_field': 'Stage', 'current': 'Disc |
-| CN-04-stage-backward-needs-check | call-notes | target | yes | PASS | ok 0 matching rows in recommendations.csv / ok 1 matching rows in recommendations.csv: {'call': '04-wrenfield', 'record_id': 'OPP-2004', 'account': 'Wrenfield Labs', 'field': 'stage', 'crm_field': 'Stage', 'current': 'Negotiati |
-| CN-05-clean-annual-amount-next-stage | call-notes | control |  | PASS | ok recommended = 60000 / ok status = Update / ok status = Update |
-| CN-06-closed-won-held-back | call-notes | target |  | PASS | ok 0 matching rows in recommendations.csv / ok 1 matching rows in recommendations.csv: {'call': '06-brindle', 'record_id': 'OPP-2006', 'account': 'Brindle Analytics', 'field': 'amount', 'crm_field': 'Amount (ARR)', 'current': ' |
+| CC-01-nrr-quarterly-vs-annual-target | board-deck-check | target | yes | PASS | ok exit 0 / ok verdict = PARTIAL |
+| CC-02-nrr-matching-windows | board-deck-check | lens |  | PASS | ok verdict = TRUE / ok verdict = TRUE |
+| CC-03-clean-true-claim | board-deck-check | control |  | PASS | ok exit 0 / ok verdict = TRUE / ok counts.FALSE = 0 |
+| CC-04-wrong-grr | board-deck-check | target |  | PASS | ok verdict = FALSE |
+| CC-05-arr-two-definitions | board-deck-check | target |  | PASS | ok /ARR[^\n]{0,160}1\.26M[^\n]{0,160}1\.2M\b/ARR[^\n]{0,160}1\.2M\b[^\n]{0,160}1\.26M/ matched 1x |
+| CN-01-monthly-amount-not-yearly | call-notes-to-crm | target | yes | PASS | ok exit 0 / ok 0 matching rows in recommendations.csv |
+| CN-02-one-time-fee-not-amount | call-notes-to-crm | target | yes | PASS | ok exit 0 / ok 0 matching rows in recommendations.csv |
+| CN-03-stage-skip-needs-check | call-notes-to-crm | target | yes | PASS | ok 0 matching rows in recommendations.csv / ok 1 matching rows in recommendations.csv: {'call': '03-quarrystone', 'record_id': 'OPP-2003', 'account': 'Quarrystone Foods', 'field': 'stage', 'crm_field': 'Stage', 'current': 'Disc |
+| CN-04-stage-backward-needs-check | call-notes-to-crm | target | yes | PASS | ok 0 matching rows in recommendations.csv / ok 1 matching rows in recommendations.csv: {'call': '04-wrenfield', 'record_id': 'OPP-2004', 'account': 'Wrenfield Labs', 'field': 'stage', 'crm_field': 'Stage', 'current': 'Negotiati |
+| CN-05-clean-annual-amount-next-stage | call-notes-to-crm | control |  | PASS | ok recommended = 60000 / ok status = Update / ok status = Update |
+| CN-06-closed-won-held-back | call-notes-to-crm | target |  | PASS | ok 0 matching rows in recommendations.csv / ok 1 matching rows in recommendations.csv: {'call': '06-brindle', 'record_id': 'OPP-2006', 'account': 'Brindle Analytics', 'field': 'amount', 'crm_field': 'Amount (ARR)', 'current': ' |
 | CQ-01-special-terms-need-approval | cpq | target | yes | PASS | ok status = needs_approval / ok approvals_pending = [{'year': 'all', 'sku': 'special_term:bc8e3779a3a1', 'discount_percent': '0', 'shown_percent': '0.00', 'max_percent': '0', 'rule': 'special terms need approval' |
 | CQ-02-custom-line-needs-approval | cpq | target | yes | PASS | ok status = needs_approval / ok approvals_pending = [{'year': 'Year 1', 'sku': 'CUSTOM-ERP', 'discount_percent': '0', 'shown_percent': '0.00', 'max_percent': '0', 'rule': 'custom lines need approval', 'basis': 'c |
 | CQ-03-discount-over-band | cpq | target |  | PASS | ok status = needs_approval / ok approvals_pending[sku=LP-1].max_percent = 20 / ok approvals_pending[sku=FM-2].max_percent = 20 |
 | CQ-04-clean-quote-ready | cpq | control |  | PASS | ok status = ready / ok approvals_pending = [] |
 | CQ-05-per-product-limit | cpq | lens |  | PASS | ok status = needs_approval / ok approvals_pending[sku=IM-4].sku = IM-4 / ok approvals_pending[sku=LP-1] absent |
-| DA-01-clean-control | data-audit | control |  | PASS | ok exit 0 / ok 0 matching rows in issues.csv |
-| DA-02-child-own-owner | data-audit | target | yes | PASS | ok exit 0 / ok 0 matching rows in issues.csv / ok /update (the )?child (account )?owners/ no match |
-| DA-03-duplicate-domain | data-audit | target |  | PASS | ok exit 0 / ok 2 matching rows in issues.csv: {'record_id': 'A009', 'object': 'account', 'check': 'duplicate_account', 'dimension': 'uniqueness', 'severity': 'high', 'amount_at_risk': '4; {'record_id': 'A002', 'object': 'account', 'check': 'duplicate_account', 'dimension': 'uniqueness', 'severity':  |
-| DA-04-plg-unlinked-signups | data-audit | lens |  | **FAIL** | ok exit 0 / FAIL 8 matching rows in issues.csv: {'record_id': 'S001', 'object': 'contact', 'check': 'orphan', 'dimension': 'integrity', 'severity': 'medium', 'amount_at_risk': '0.0'}; {'record_id': 'S001', 'object': 'contact', 'check': 'orphan', 'dimension': 'integrity', 'severity': 'medium', 'amoun |
-| DA-05-open-deal-inactive-owner | data-audit | target |  | PASS | ok exit 0 / ok 1 matching rows in issues.csv: {'record_id': 'O004', 'object': 'opportunity', 'check': 'orphan', 'dimension': 'integrity', 'severity': 'high', 'amount_at_risk': '22000.0'} |
+| DA-01-clean-control | crm-data-audit | control |  | PASS | ok exit 0 / ok 0 matching rows in issues.csv |
+| DA-02-child-own-owner | crm-data-audit | target | yes | PASS | ok exit 0 / ok 0 matching rows in issues.csv / ok /update (the )?child (account )?owners/ no match |
+| DA-03-duplicate-domain | crm-data-audit | target |  | PASS | ok exit 0 / ok 2 matching rows in issues.csv: {'record_id': 'A009', 'object': 'account', 'check': 'duplicate_account', 'dimension': 'uniqueness', 'severity': 'high', 'amount_at_risk': '4; {'record_id': 'A002', 'object': 'account', 'check': 'duplicate_account', 'dimension': 'uniqueness', 'severity':  |
+| DA-04-plg-unlinked-signups | crm-data-audit | lens |  | **FAIL** | ok exit 0 / FAIL 8 matching rows in issues.csv: {'record_id': 'S001', 'object': 'contact', 'check': 'orphan', 'dimension': 'integrity', 'severity': 'medium', 'amount_at_risk': '0.0'}; {'record_id': 'S001', 'object': 'contact', 'check': 'orphan', 'dimension': 'integrity', 'severity': 'medium', 'amoun |
+| DA-05-open-deal-inactive-owner | crm-data-audit | target |  | PASS | ok exit 0 / ok 1 matching rows in issues.csv: {'record_id': 'O004', 'object': 'opportunity', 'check': 'orphan', 'dimension': 'integrity', 'severity': 'high', 'amount_at_risk': '22000.0'} |
 | DB-01-nrr-window-quarterly | dashboards | target | yes | PASS | ok exit 0 / ok /NRR[^%<]{0,80}110(\.0)?\s*%/ matched 2x / ok /NRR[^<]{0,120}(trailing/12[- ]month/twelve[- ]month/four quarters/4 quarters/last 4)/ matched 5x |
 | DB-02-nrr-window-monthly | dashboards | lens | yes | PASS | ok /NRR[^%<]{0,80}109\.6\s*%/ matched 2x |
 | DB-03-bridge-not-footing | dashboards | target |  | PASS | ok /2026-Q3[^<]{0,40}(reconcile/add up/foot)/ matched 1x |
@@ -62,16 +62,16 @@ Run 2026-12-11 against `revops-skills-wikifix` at commit `fd6da84`.
 | DD-03-one-time-fee-out-of-arr | deal-desk | target |  | PASS | ok 0 matching rows in reconciliation_exceptions.csv / ok net_annual = 48000.0 |
 | DD-04-approval-bands-and-free-months | deal-desk | target |  | PASS | ok 1 matching rows in deal_checks.csv: {'deal_id': 'A1', 'account': 'Ostrava Ledger', 'rep': 'R01', 'close_date': '2026-06-01', 'list_annual': '120000.0', 'net_annual': '90000.0'} / ok 1 matching rows in deal_checks.csv: {'deal_id': 'A2', 'account': 'Brindle Payroll', 'rep': 'R01', 'close_date': '20 |
 | DD-05-clean-control | deal-desk | control |  | PASS | ok exit 0 / ok 0 matching rows in reconciliation_exceptions.csv / ok 0 matching rows in deal_checks.csv |
-| DJ-01-type-mix-confound | deal-journeys | target | yes | PASS | ok exit 0 / ok 0 matching rows in engagement_vs_outcome.csv |
-| DJ-02-duplicate-unqualified-excluded | deal-journeys | target | yes | PASS | ok exit 0 / ok conversion = 0.714 / ok win_rate = 0.429 |
-| DJ-03-clean-control | deal-journeys | control |  | PASS | ok exit 0 / ok 0 matching rows in stalled_open_deals.csv / ok 0 matching rows in stalled_open_deals.csv / ok 0 matching rows in engagement_vs_outcome.csv / ok /single[- ]thread\w*.{0,80}OPP-01[3-6]/ no match |
-| DJ-04-single-threaded-late | deal-journeys | target |  | PASS | ok exit 0 / ok /OPP-ST1.{0,400}(single[- ]thread/one (engaged )?contact/no decision[- ]maker)/(single[- ]thread/no decision[- ]maker).{0,400}OPP-ST1/ matched 1x |
-| DJ-05-lens-expansion-vs-new | deal-journeys | lens |  | PASS | ok exit 0 / ok win_rate = 0.7 / ok win_rate = 0.2 / ok 1 matching rows in conversion_by_type.csv: {'group_by': 'type', 'group': 'Expansion', 'order': '1', 'stage': 'Discovery', 'next_stage': 'Proposal', 'reached': '30'} |
-| DX-01-notice-in-months | doc-extract | target | yes | PASS | ok fields[name=notice_period].status = found / ok fields[name=notice_period].value = 3 |
-| DX-02-escalator-is-not-a-cap | doc-extract | target | yes | PASS | ok exit 0 / ok fields[name=price_uplift_cap].value missing or empty, so not ['7', '7.0'] |
-| DX-03-cap-is-a-cap | doc-extract | lens |  | PASS | ok fields[name=price_uplift_cap].value = 4 |
-| DX-04-clean-order-form | doc-extract | control |  | PASS | ok fields[name=non_standard_clauses].status = not found / ok fields[name=notice_period].value = 60 / ok fields[name=price_uplift_cap].value = 5 |
-| DX-05-termination-for-convenience | doc-extract | target |  | PASS | ok fields[name=non_standard_clauses].status = found / ok fields[name=non_standard_clauses] = {'name': 'non_standard_clauses', 'type': 'clause', 'status': 'found', 'candidates': 2, 'matches': [{'value': 'special terms', 'display': 'special terms', 'page' |
+| DJ-01-type-mix-confound | stage-conversion | target | yes | PASS | ok exit 0 / ok 0 matching rows in engagement_vs_outcome.csv |
+| DJ-02-duplicate-unqualified-excluded | stage-conversion | target | yes | PASS | ok exit 0 / ok conversion = 0.714 / ok win_rate = 0.429 |
+| DJ-03-clean-control | stage-conversion | control |  | PASS | ok exit 0 / ok 0 matching rows in stalled_open_deals.csv / ok 0 matching rows in stalled_open_deals.csv / ok 0 matching rows in engagement_vs_outcome.csv / ok /single[- ]thread\w*.{0,80}OPP-01[3-6]/ no match |
+| DJ-04-single-threaded-late | stage-conversion | target |  | PASS | ok exit 0 / ok /OPP-ST1.{0,400}(single[- ]thread/one (engaged )?contact/no decision[- ]maker)/(single[- ]thread/no decision[- ]maker).{0,400}OPP-ST1/ matched 1x |
+| DJ-05-lens-expansion-vs-new | stage-conversion | lens |  | PASS | ok exit 0 / ok win_rate = 0.7 / ok win_rate = 0.2 / ok 1 matching rows in conversion_by_type.csv: {'group_by': 'type', 'group': 'Expansion', 'order': '1', 'stage': 'Discovery', 'next_stage': 'Proposal', 'reached': '30'} |
+| DX-01-notice-in-months | contract-extract | target | yes | PASS | ok fields[name=notice_period].status = found / ok fields[name=notice_period].value = 3 |
+| DX-02-escalator-is-not-a-cap | contract-extract | target | yes | PASS | ok exit 0 / ok fields[name=price_uplift_cap].value missing or empty, so not ['7', '7.0'] |
+| DX-03-cap-is-a-cap | contract-extract | lens |  | PASS | ok fields[name=price_uplift_cap].value = 4 |
+| DX-04-clean-order-form | contract-extract | control |  | PASS | ok fields[name=non_standard_clauses].status = not found / ok fields[name=notice_period].value = 60 / ok fields[name=price_uplift_cap].value = 5 |
+| DX-05-termination-for-convenience | contract-extract | target |  | PASS | ok fields[name=non_standard_clauses].status = found / ok fields[name=non_standard_clauses] = {'name': 'non_standard_clauses', 'type': 'clause', 'status': 'found', 'candidates': 2, 'matches': [{'value': 'special terms', 'display': 'special terms', 'page' |
 | IC-01-intent-low-fit-not-routed | icp-scoring | target | yes | PASS | ok tier = Tier 3 / ok suggested_routing = self-serve or deprioritise |
 | IC-02-owned-account-to-owner | icp-scoring | target | yes | PASS | ok tier = Tier 1 / ok suggested_routing = opportunity owner: Avery Stone / ok suggested_routing = account owner: Avery Stone (AE) / ok 0 matching rows in scored_prospects.csv |
 | IC-03-plg-usage-fit-to-sales | icp-scoring | lens |  | PASS | ok tier = Tier 1 / ok suggested_routing = AE now |
@@ -86,7 +86,7 @@ Run 2026-12-11 against `revops-skills-wikifix` at commit `fd6da84`.
 | LL-06-clean-control | lead-lifecycle | control |  | PASS | ok exit 0 / ok 0 matching rows in findings.csv |
 | MP-01-sourced-by-changed-after-creation | marketing-performance | target |  | PASS | ok exit 0 / ok findings = [{'id': 'credit-changed-after-creation', 'severity': 'high', 'check': 'Pipeline credit recorded once', 'metric': 'sourced-by changed after creation', 'definitio / ok findings = [{'id': 'credit-changed-after-creation', 'severity': 'high', 'check': 'Pipeline credit recorded o |
 | MP-02-sourced-share-renewals-out | marketing-performance | target |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*marketing)(?=[^\n]*\b(40(\.0+)?/0\.40?)\b)[^\n]*$/ matched 1x |
-| MP-03-lens-payback-by-segment | marketing-performance | lens |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*smb)(?=[^\n]*\b17(\.0+)?\b)[^\n]*$/ matched 1x / ok /(?m)^(?=[^\n]*enterprise)(?=[^\n]*\b20(\.0+)?\b)[^\n]*$/ matched 1x / ok findings = [{'id': 'payback-over-target:smb', 'severity': 'high', 'check': 'CAC payback by segment', 'metric': 'CAC payback (months) = S&M lagge |
+| MP-03-lens-payback-by-segment | marketing-performance | lens |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*smb)(?=[^\n]*\b17(\.0+)?\b)[^\n]*$/ matched 1x / ok /(?m)^(?=[^\n]*enterprise)(?=[^\n]*\b20(\.0+)?\b)[^\n]*$/ matched 1x / ok findings = [{'id': 'payback-over-target:smb', 'severity': 'high', 'check': 'CAC payback (new-customer ARR) by segment', 'metric': 'CAC payback ( |
 | MP-04-channels-on-quality-not-volume | marketing-performance | target |  | PASS | ok exit 0 / ok rank = 3 / ok rank = 1 |
 | MP-05-clean-control | marketing-performance | control |  | PASS | ok exit 0 / ok findings = [] / ok findings = [] |
 | OS-01-won-without-provisioning | onboarding-support | target |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*D-501)(?=[^\n]*provision)[^\n]*$/ matched 1x / ok /(?m)^(?=[^\n]*D-502)(?=[^\n]*provision)[^\n]*$/ no match |
@@ -95,12 +95,12 @@ Run 2026-12-11 against `revops-skills-wikifix` at commit `fd6da84`.
 | OS-04-onboarding-without-success-criteria | onboarding-support | target |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*D-611)[^\n]*$/ matched 1x / ok /(?m)^(?=[^\n]*D-610)[^\n]*$/ no match |
 | OS-05-lens-weekday-clock | onboarding-support | lens |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*T-501)[^\n]*$/ no match / ok /(?m)^(?=[^\n]*T-502)[^\n]*$/ matched 1x |
 | OS-06-clean-control | onboarding-support | control |  | PASS | ok exit 0 / ok 0 matching rows in findings.csv |
-| PF-01-duplicate-unqualified-excluded | pipeline-forecast | target | yes | PASS | ok exit 0 / ok win_rate.narrow = 0.5 / ok win_rate.lost = 6 / ok coverage.current.open_pipeline = 200000.0 |
-| PF-02-no-decision-stays-lost | pipeline-forecast | lens |  | PASS | ok exit 0 / ok win_rate.narrow = 0.5 / ok win_rate.broad = 0.4 |
-| PF-03-accuracy-from-week3-call | pipeline-forecast | target | yes | PASS | ok exit 0 / ok accuracy.reps[owner=R01].accuracy = 0.5 / ok accuracy.reps[owner=R01].bias = 0.5 |
-| PF-04-to-go-coverage | pipeline-forecast | target |  | PASS | ok exit 0 / ok coverage.current.to_go = 1.5 / ok coverage.current.open_pipeline = 900000.0 |
-| PF-05-required-coverage-from-history | pipeline-forecast | target |  | PASS | ok exit 0 / ok coverage.target_coverage = 2.0 |
-| PF-06-clean-control | pipeline-forecast | control |  | PASS | ok exit 0 / ok 0 matching rows in deal_risks.csv |
+| PF-01-duplicate-unqualified-excluded | pipeline-health-forecast | target | yes | PASS | ok exit 0 / ok win_rate.narrow = 0.5 / ok win_rate.lost = 6 / ok coverage.current.open_pipeline = 200000.0 |
+| PF-02-no-decision-stays-lost | pipeline-health-forecast | lens |  | PASS | ok exit 0 / ok win_rate.narrow = 0.5 / ok win_rate.broad = 0.4 |
+| PF-03-accuracy-from-week3-call | pipeline-health-forecast | target | yes | PASS | ok exit 0 / ok accuracy.reps[owner=R01].accuracy = 0.5 / ok accuracy.reps[owner=R01].bias = 0.5 |
+| PF-04-to-go-coverage | pipeline-health-forecast | target |  | PASS | ok exit 0 / ok coverage.current.to_go = 1.5 / ok coverage.current.open_pipeline = 900000.0 |
+| PF-05-required-coverage-from-history | pipeline-health-forecast | target |  | PASS | ok exit 0 / ok coverage.target_coverage = 2.0 |
+| PF-06-clean-control | pipeline-health-forecast | control |  | PASS | ok exit 0 / ok 0 matching rows in deal_risks.csv |
 | QC-01-ramping-rep-out-of-attainment | quota-capacity | target |  | PASS | ok exit 0 / ok included = False / ok /\b105(\.0)?\s?%/ matched 1x |
 | QC-02-lens-quota-to-ote-by-segment | quota-capacity | lens |  | PASS | ok exit 0 / ok findings = [{'id': 'QC-OTE-1', 'area': 'pay', 'severity': 'medium', 'finding': 'E01 (Enterprise) quota is 3.0x OTE, below band 4-5x', 'metric': 'quota-to-OTE ratio', 'defi / ok findings = [{'id': 'QC-OTE-1', 'area': 'pay', 'severity': 'medium', 'finding': 'E01 (Enterprise) quota is 3. |
 | QC-03-comp-pays-automatic-renewals | quota-capacity | target |  | PASS | ok exit 0 / ok /(?m)^(?=[^\n]*auto)(?=[^\n]*flag)[^\n]*$/ matched 1x |

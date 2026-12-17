@@ -1,0 +1,59 @@
+{
+  "currency": "PLN",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Rook Pianweth",
+    "billing_email": "ap@nyford.example",
+    "company_number": "CN-87620",
+    "name": "Nyford Ltd",
+    "phone": "555-0139",
+    "po_number": "PO-5611",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-717452"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "FRX-GROWT-EDITI"
+    },
+    {
+      "quantity": "46",
+      "sku": "FRX-DISPA-SEAT"
+    }
+  ],
+  "name": "Order form: Nyford Ltd",
+  "signatories": [
+    {
+      "email": "rook.pianweth@nyford.example",
+      "name": "Rook Pianweth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.povgro@fraxolog.example",
+      "name": "Lene Povgro",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Nyford Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FRAX-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Fraxolog Inc.",
+    "seller_name": "Fraxolog",
+    "use_case": "Reporting for Nyford Ltd"
+  }
+}

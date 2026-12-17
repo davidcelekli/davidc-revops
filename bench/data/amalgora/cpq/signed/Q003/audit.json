@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMAL-Q003",
+      "quote_sha256": "003d051bab7571be926df2b33bdb4bd2fdde7f01e06bff025e96a70e2769ba45",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Broltal",
+          "email": "fia.broltal@zeisswell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Stirksturk",
+          "email": "cass.stirksturk@amalgora.example"
+        }
+      ],
+      "document_sha256": "9e810e1ad13905cb8f7c5e2b49fb2323f0920cc3bb2945e433d2f7906fc56983",
+      "manifest_sha256": "e645fb2987b95af3a821410d03f2a0bbe7cfc781e85131e4e395ee56b0daf74e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6322b1bd216884762022cecdb8e81931b64a6139ab77d8ed83527c6c069a1063"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Broltal",
+      "email": "fia.broltal@zeisswell.example",
+      "signature_text": "Fia Broltal",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9e810e1ad13905cb8f7c5e2b49fb2323f0920cc3bb2945e433d2f7906fc56983",
+      "manifest_sha256": "e645fb2987b95af3a821410d03f2a0bbe7cfc781e85131e4e395ee56b0daf74e",
+      "prev_hash": "6322b1bd216884762022cecdb8e81931b64a6139ab77d8ed83527c6c069a1063",
+      "hash": "f4aca4b9cc844b8cd70151a3fb180efb1708e7cfbf600b495d0edfb6192441de"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Stirksturk",
+      "email": "cass.stirksturk@amalgora.example",
+      "signature_text": "Cass Stirksturk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9e810e1ad13905cb8f7c5e2b49fb2323f0920cc3bb2945e433d2f7906fc56983",
+      "manifest_sha256": "e645fb2987b95af3a821410d03f2a0bbe7cfc781e85131e4e395ee56b0daf74e",
+      "prev_hash": "f4aca4b9cc844b8cd70151a3fb180efb1708e7cfbf600b495d0edfb6192441de",
+      "hash": "73ed171a855b632f60dfb2d1b6890514ef0290410c81fc0c948ba55d104f4d7b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9e810e1ad13905cb8f7c5e2b49fb2323f0920cc3bb2945e433d2f7906fc56983",
+      "manifest_sha256": "e645fb2987b95af3a821410d03f2a0bbe7cfc781e85131e4e395ee56b0daf74e",
+      "prev_hash": "73ed171a855b632f60dfb2d1b6890514ef0290410c81fc0c948ba55d104f4d7b",
+      "hash": "4683897170a0044e0781c4e65cbd2bf1120dfe4b3e85ccd95496e2b923802f9c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "39473c4f5a2ec252340366e97ef7bdd1c87af5fcd915d8653fade60683db716f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9e810e1ad13905cb8f7c5e2b49fb2323f0920cc3bb2945e433d2f7906fc56983",
+      "manifest_sha256": "e645fb2987b95af3a821410d03f2a0bbe7cfc781e85131e4e395ee56b0daf74e",
+      "prev_hash": "4683897170a0044e0781c4e65cbd2bf1120dfe4b3e85ccd95496e2b923802f9c",
+      "hash": "011f815c22367a9720056ec7bb98558d7fba2cb121d0eba925095e646339468a"
+    }
+  ]
+}

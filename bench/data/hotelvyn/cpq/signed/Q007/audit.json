@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HOTE-Q007",
+      "quote_sha256": "1e1f287698367b883850ad72b93a635379e5bb903acb91e23d84bceb84358388",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Pomtheiv",
+          "email": "ulla.pomtheiv@neixstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Sheissgou",
+          "email": "rafe.sheissgou@hotelvyn.example"
+        }
+      ],
+      "document_sha256": "6bee3e35a89f12d1d8f5becf4ad87449f409acb8f26a16939d7f6384d9115c3d",
+      "manifest_sha256": "90621af9c0303ca3e642d166a91fadb5431f4f58f48a7dabf5abf26fdcebd0c9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b4c891aa4275022cfaa95eb6abdb985b62d0e5f33e541b4873375f0143c005e2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Pomtheiv",
+      "email": "ulla.pomtheiv@neixstack.example",
+      "signature_text": "Ulla Pomtheiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6bee3e35a89f12d1d8f5becf4ad87449f409acb8f26a16939d7f6384d9115c3d",
+      "manifest_sha256": "90621af9c0303ca3e642d166a91fadb5431f4f58f48a7dabf5abf26fdcebd0c9",
+      "prev_hash": "b4c891aa4275022cfaa95eb6abdb985b62d0e5f33e541b4873375f0143c005e2",
+      "hash": "7a52cc5412745a521fe3eff547f91ac319b9d4441585a52b9696e6fe0c91f772"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Sheissgou",
+      "email": "rafe.sheissgou@hotelvyn.example",
+      "signature_text": "Rafe Sheissgou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6bee3e35a89f12d1d8f5becf4ad87449f409acb8f26a16939d7f6384d9115c3d",
+      "manifest_sha256": "90621af9c0303ca3e642d166a91fadb5431f4f58f48a7dabf5abf26fdcebd0c9",
+      "prev_hash": "7a52cc5412745a521fe3eff547f91ac319b9d4441585a52b9696e6fe0c91f772",
+      "hash": "cd45db506e15bbe7c7f3a96c2a2a70aa00d163498fa2b2387a359f6df5406534"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6bee3e35a89f12d1d8f5becf4ad87449f409acb8f26a16939d7f6384d9115c3d",
+      "manifest_sha256": "90621af9c0303ca3e642d166a91fadb5431f4f58f48a7dabf5abf26fdcebd0c9",
+      "prev_hash": "cd45db506e15bbe7c7f3a96c2a2a70aa00d163498fa2b2387a359f6df5406534",
+      "hash": "5df7ea3e840caccd10f5508a2eace3cd8c0ddbc2903fdea75ca1d60dcffc8bcd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "59aa354a7021363268d2628f93bc18f8c0aa0047a1503bd5e2597ece1e65e911",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6bee3e35a89f12d1d8f5becf4ad87449f409acb8f26a16939d7f6384d9115c3d",
+      "manifest_sha256": "90621af9c0303ca3e642d166a91fadb5431f4f58f48a7dabf5abf26fdcebd0c9",
+      "prev_hash": "5df7ea3e840caccd10f5508a2eace3cd8c0ddbc2903fdea75ca1d60dcffc8bcd",
+      "hash": "6799c07349d8ecb5210972af907cdee0c2c62022746a4893a3869605ae8e12ba"
+    }
+  ]
+}

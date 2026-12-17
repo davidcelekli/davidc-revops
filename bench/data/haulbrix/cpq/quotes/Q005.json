@@ -1,0 +1,57 @@
+{
+  "currency": "MXN",
+  "customer": {
+    "billing_address": "8 Example Road",
+    "billing_contact": "Ivo Gaethmou",
+    "billing_email": "ap@shyko.example",
+    "company_number": "CN-50823",
+    "name": "Shyko",
+    "phone": "555-0143",
+    "po_number": "PO-1580",
+    "registered_address": "7 Example Road",
+    "tax_id": "EX-TAX-144475"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "HLB-POOL-SUPPL-AGREE"
+    },
+    {
+      "quantity": "42",
+      "sku": "HLB-PALLE-SLOT"
+    }
+  ],
+  "name": "Order form: Shyko",
+  "signatories": [
+    {
+      "email": "ivo.gaethmou@shyko.example",
+      "name": "Ivo Gaethmou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "edda.hejouv@haulbrix.example",
+      "name": "Edda Hejouv",
+      "role": "provider",
+      "title": "Route Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "MX",
+    "entities_covered": "Shyko only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HAUL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, MX",
+    "seller_legal_name": "Haulbrix Inc.",
+    "seller_name": "Haulbrix",
+    "use_case": "Compliance for Shyko"
+  }
+}

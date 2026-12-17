@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Laport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Bitu",
+      "email": "dace.bitu@laport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Lidrum",
+      "email": "pia.lidrum@firmadello.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "7b1a943ed7a0c80e0497c79989ffc184a43af8fde6bbea6e580894ca4de662de",
+    "document.html": "697a2a339ff92c358b8ad7046f8baf784edbb02a5b72d62744265389852680c9",
+    "document.pdf": "cad018364d9125de65d87f098ff940c34019ac9adbec830e7ee60d5678c53802"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "65ed333f2581278f5df5642cfb679873473979eefa9fe3c1639bf16148de5ced",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

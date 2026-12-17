@@ -1,0 +1,15 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM02-order1-P1,Miaport Pty Ltd,FAM02-order1,2023-06-01,2024-05-31,12,70200,annual,advance,net 45,EUR,no,subscription
+FAM02-order2-P1,Miaport Pty Ltd,FAM02-order2,2024-06-01,2025-05-31,12,70200,quarterly,advance,net 45,EUR,no,subscription
+FAM02-order2-P2,Miaport Pty Ltd,FAM02-order2,2025-06-01,2026-05-31,12,113400,quarterly,advance,net 45,EUR,no,subscription
+FAM02-order2-P3,Miaport Pty Ltd,FAM02-order2,2026-06-01,2027-05-31,12,175500,quarterly,advance,net 45,EUR,no,subscription
+FAM03-order1-P1,Steiltridge Oy,FAM03-order1,2026-01-01,,,43200,monthly,arrears,net 30,EUR,yes,subscription
+FAM04-order-P1,Quiarkline BV,FAM04-order,2024-02-01,2027-01-31,36,441600,annual,advance,net 120,PLN,no,subscription
+FAM05-order1-P1,Brysy,FAM05-order1,2024-10-01,2027-09-30,36,52800,semiannual,advance,net 45,EUR,no,subscription
+FAM05-order1-P2,Brysy,FAM05-order1,2024-10-01,2025-03-31,6,28800,semiannual,advance,net 45,EUR,no,subscription
+FAM05-order2-P1,Brysy,FAM05-order2,2025-04-01,2026-03-31,12,32400,annual,advance,net 120,EUR,no,subscription
+FAM05-order2-P2,Brysy,FAM05-order2,2026-04-01,2027-03-31,12,50400,annual,advance,net 120,EUR,no,subscription
+FAM06-order1-P1,Thaetu,FAM06-order1,2025-08-01,2026-01-31,6,734400,upfront,advance,net 45,GBP,no,subscription
+FAM06-order1-P2,Thaetu,FAM06-order1,2026-02-01,2026-07-31,6,1029600,upfront,advance,net 45,GBP,no,subscription
+FAM06-order1-P3,Thaetu,FAM06-order1,2026-08-01,2027-07-31,12,1468800,upfront,advance,net 45,GBP,no,subscription
+FAM06-order2-P1,Thaetu,FAM06-order2,2026-05-01,2028-04-30,24,410400,annual,advance,net 90,GBP,no,subscription

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELQ-Q008",
+      "quote_sha256": "8527ebdd860cb697eaa95e2e883f02919ba8263357b7294b94504b0551a4af62",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ugo Thoultgral",
+          "email": "ugo.thoultgral@mumhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Mandbrae",
+          "email": "tove.mandbrae@telquora.example"
+        }
+      ],
+      "document_sha256": "e73928111e7e941872a78a9128cafd0f9030c1443ac81ca9dcabae0cb3ce8815",
+      "manifest_sha256": "d311acfad09e5898b9c3dd69b480ed5d583891e8d14a2654ae785e4c9a2262a3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4e11ae611129cf3ca24740decb4a4f39d8e8314a4e0b9416856bee2f87d9f2b5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ugo Thoultgral",
+      "email": "ugo.thoultgral@mumhub.example",
+      "signature_text": "Ugo Thoultgral",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e73928111e7e941872a78a9128cafd0f9030c1443ac81ca9dcabae0cb3ce8815",
+      "manifest_sha256": "d311acfad09e5898b9c3dd69b480ed5d583891e8d14a2654ae785e4c9a2262a3",
+      "prev_hash": "4e11ae611129cf3ca24740decb4a4f39d8e8314a4e0b9416856bee2f87d9f2b5",
+      "hash": "da8afa6c2eb46603db9f20d922f9e4aac7d4ee5f050d4d5689335362683d70f1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Mandbrae",
+      "email": "tove.mandbrae@telquora.example",
+      "signature_text": "Tove Mandbrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e73928111e7e941872a78a9128cafd0f9030c1443ac81ca9dcabae0cb3ce8815",
+      "manifest_sha256": "d311acfad09e5898b9c3dd69b480ed5d583891e8d14a2654ae785e4c9a2262a3",
+      "prev_hash": "da8afa6c2eb46603db9f20d922f9e4aac7d4ee5f050d4d5689335362683d70f1",
+      "hash": "ef264af3db130cf237efefdf2125dab025bd824864e827e8625fe63135bfde83"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e73928111e7e941872a78a9128cafd0f9030c1443ac81ca9dcabae0cb3ce8815",
+      "manifest_sha256": "d311acfad09e5898b9c3dd69b480ed5d583891e8d14a2654ae785e4c9a2262a3",
+      "prev_hash": "ef264af3db130cf237efefdf2125dab025bd824864e827e8625fe63135bfde83",
+      "hash": "0149d6d2979bfea9cab89da99311711a76a012a1d1c8ef90a314a88b25cf8dcb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a895c2d1adf2dbf9206a5d423f3d083ff2521082e13a76108948ebd5a2a65858",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e73928111e7e941872a78a9128cafd0f9030c1443ac81ca9dcabae0cb3ce8815",
+      "manifest_sha256": "d311acfad09e5898b9c3dd69b480ed5d583891e8d14a2654ae785e4c9a2262a3",
+      "prev_hash": "0149d6d2979bfea9cab89da99311711a76a012a1d1c8ef90a314a88b25cf8dcb",
+      "hash": "10e6355d5ff22499142b676d26d14d93ea78a5ef9807c6a0c897e86ea66440ac"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jiltjourk",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Una Gralquiar",
+      "email": "una.gralquiar@jiltjourk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Trandja",
+      "email": "zev.trandja@kioskara.example",
+      "title": "Site Sales Manager"
+    }
+  ],
+  "files": {
+    "document.md": "408e02fff12ad1a32ae5f93ba4bd3dca37b25728fd550072b8155e6310551b46",
+    "document.html": "6061070e58d7cba4506418b204266cc90de05e89c8d97d677562c138eef63bfc",
+    "document.pdf": "ca98c0de2763134e4e47e3c2ce84faa7b9255990b9b90cb62c1a1d282dacb2c9"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "dd5c8b45b8a3cdad1ec0ef36cbffeac02bb0c04854519155fcf6f766079ee37d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

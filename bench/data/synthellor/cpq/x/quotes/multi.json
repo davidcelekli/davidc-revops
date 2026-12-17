@@ -1,0 +1,148 @@
+{
+ "name": "Order form: Douport Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 60,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Douport Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40210",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Yuki Starnpre",
+  "billing_email": "ap@douport.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Douport Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yuki Starnpre",
+   "email": "yuki.starnpre@douport.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SYN-SAMPL-DATAS-LICEN"
+    },
+    {
+     "quantity": "129",
+     "sku": "SYN-NAMED-DATA-SCIEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-SCHEM-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-CUSTO-SCHEM-BUILD"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SYN-SAMPL-DATAS-LICEN"
+    },
+    {
+     "quantity": "129",
+     "sku": "SYN-NAMED-DATA-SCIEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-SCHEM-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SYN-SAMPL-DATAS-LICEN"
+    },
+    {
+     "quantity": "129",
+     "sku": "SYN-NAMED-DATA-SCIEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-SCHEM-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SYN-SAMPL-DATAS-LICEN"
+    },
+    {
+     "quantity": "129",
+     "sku": "SYN-NAMED-DATA-SCIEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-SCHEM-SUPPO"
+    }
+   ]
+  },
+  {
+   "key": "year_5",
+   "label": "Year 5",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "SYN-SAMPL-DATAS-LICEN"
+    },
+    {
+     "quantity": "129",
+     "sku": "SYN-NAMED-DATA-SCIEN"
+    },
+    {
+     "quantity": "1",
+     "sku": "SYN-SCHEM-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "upfront",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

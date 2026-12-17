@@ -1,0 +1,66 @@
+{
+ "name": "Order form: Rumere AG",
+ "template": "order_form",
+ "currency": "NZD",
+ "term_months": 12,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Rumere AG",
+  "billing_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "company_number": "REG-40358",
+  "registered_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "tax_id": "EX-TAX-88484",
+  "phone": "555-0114",
+  "billing_contact": "Yves Torkprou",
+  "billing_email": "ap@rumere.example",
+  "po_number": "PO-7304"
+ },
+ "values": {
+  "seller_name": "Pawmetrik",
+  "seller_address": "Level 2, 14 Example Quay, Wellington 6011",
+  "order_number": "X-PAWM-005",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Customer cancellation and churn dashboards",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Rumere AG only",
+  "data_region": "NZ",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Pawmetrik",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yves Torkprou",
+   "email": "yves.torkprou@rumere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Hollis Quossshess",
+   "email": "hollis.quossshess@pawmetrik.example",
+   "title": "Clinic Sales Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "PWM-SOLO-EDITI"
+  },
+  {
+   "quantity": "163",
+   "total": "6750",
+   "sku": "PWM-VET-LICEN"
+  },
+  {
+   "quantity": "1",
+   "sku": "SSO-AUDIT"
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

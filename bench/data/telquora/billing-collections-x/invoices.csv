@@ -1,0 +1,39 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,paid_date,owner
+B-FAM02-order1-P1-001,Miaport Pty Ltd,FAM02-order1-P1,2023-06-01,2023-07-16,2023-06-01,2024-05-31,70200,EUR,invoice,recurring,paid,2023-07-16,Rafe Tapre
+B-FAM02-order1-P1-002,Miaport Pty Ltd,FAM02-order1-P1,2024-06-01,2024-07-16,2024-06-01,2025-05-31,70200,EUR,invoice,recurring,paid,2024-07-16,Rafe Tapre
+B-FAM02-order1-P1-003,Miaport Pty Ltd,FAM02-order1-P1,2025-06-01,2025-07-16,2025-06-01,2026-05-31,70200,EUR,invoice,recurring,paid,2025-07-16,Rafe Tapre
+B-FAM02-order2-P1-001,Miaport Pty Ltd,FAM02-order2-P1,2024-06-01,2024-07-16,2024-06-01,2024-08-31,17550,EUR,invoice,recurring,paid,2024-07-16,Rafe Tapre
+B-FAM02-order2-P1-002,Miaport Pty Ltd,FAM02-order2-P1,2024-09-01,2024-10-16,2024-09-01,2024-11-30,17550,EUR,invoice,recurring,paid,2024-10-16,Rafe Tapre
+B-FAM02-order2-P1-003,Miaport Pty Ltd,FAM02-order2-P1,2024-12-01,2025-01-15,2024-12-01,2025-02-28,17550,EUR,invoice,recurring,paid,2025-01-15,Rafe Tapre
+B-FAM02-order2-P1-004,Miaport Pty Ltd,FAM02-order2-P1,2025-03-01,2025-04-15,2025-03-01,2025-05-31,17550,EUR,invoice,recurring,paid,2025-04-15,Rafe Tapre
+B-FAM02-order2-P2-001,Miaport Pty Ltd,FAM02-order2-P2,2025-06-01,2025-07-16,2025-06-01,2025-08-31,17550,EUR,invoice,recurring,paid,2025-07-16,Rafe Tapre
+B-FAM02-order2-P2-002,Miaport Pty Ltd,FAM02-order2-P2,2025-09-01,2025-10-16,2025-09-01,2025-11-30,17550,EUR,invoice,recurring,paid,2025-10-16,Rafe Tapre
+B-FAM02-order2-P2-003,Miaport Pty Ltd,FAM02-order2-P2,2025-12-01,2026-01-15,2025-12-01,2026-02-28,17550,EUR,invoice,recurring,paid,2026-01-15,Rafe Tapre
+B-FAM02-order2-P2-004,Miaport Pty Ltd,FAM02-order2-P2,2026-03-01,2026-04-15,2026-03-01,2026-05-31,17550,EUR,invoice,recurring,paid,2026-04-15,Rafe Tapre
+B-FAM02-order2-P3-001,Miaport Pty Ltd,FAM02-order2-P3,2026-06-01,2026-07-16,2026-06-01,2026-08-31,28350,EUR,invoice,recurring,paid,2026-07-16,Rafe Tapre
+B-FAM02-order2-P3-002,Miaport Pty Ltd,FAM02-order2-P3,2026-09-01,2026-10-16,2026-09-01,2026-11-30,28350,EUR,invoice,recurring,paid,2026-10-16,Rafe Tapre
+B-FAM03-order1-P1-001,Steiltridge Oy,FAM03-order1-P1,2026-02-01,2026-03-03,2026-01-01,2026-01-31,3600,EUR,invoice,recurring,paid,2026-03-03,Rafe Tapre
+B-FAM03-order1-P1-002,Steiltridge Oy,FAM03-order1-P1,2026-03-01,2026-03-31,2026-02-01,2026-02-28,3600,EUR,invoice,recurring,paid,2026-03-31,Rafe Tapre
+B-FAM03-order1-P1-003,Steiltridge Oy,FAM03-order1-P1,2026-04-01,2026-05-01,2026-03-01,2026-03-31,3600,EUR,invoice,recurring,paid,2026-05-01,Rafe Tapre
+B-FAM03-order1-P1-004,Steiltridge Oy,FAM03-order1-P1,2026-05-01,2026-05-31,2026-04-01,2026-04-30,3600,EUR,invoice,recurring,paid,2026-05-31,Rafe Tapre
+B-FAM03-order1-P1-005,Steiltridge Oy,FAM03-order1-P1,2026-06-01,2026-07-01,2026-05-01,2026-05-31,3600,EUR,invoice,recurring,paid,2026-07-01,Rafe Tapre
+B-FAM03-order1-P1-006,Steiltridge Oy,FAM03-order1-P1,2026-07-01,2026-07-31,2026-06-01,2026-06-30,3600,EUR,invoice,recurring,paid,2026-07-31,Rafe Tapre
+B-FAM03-order1-P1-007,Steiltridge Oy,FAM03-order1-P1,2026-08-01,2026-08-31,2026-07-01,2026-07-31,3600,EUR,invoice,recurring,paid,2026-08-31,Rafe Tapre
+B-FAM03-order1-P1-008,Steiltridge Oy,FAM03-order1-P1,2026-09-01,2026-10-01,2026-08-01,2026-08-31,3600,EUR,invoice,recurring,paid,2026-10-01,Rafe Tapre
+B-FAM03-order1-P1-009,Steiltridge Oy,FAM03-order1-P1,2026-10-01,2026-10-31,2026-09-01,2026-09-30,3600,EUR,invoice,recurring,paid,2026-10-31,Rafe Tapre
+B-FAM03-order1-P1-010,Steiltridge Oy,FAM03-order1-P1,2026-11-01,2026-12-01,2026-10-01,2026-10-31,3600,EUR,invoice,recurring,open,,Rafe Tapre
+B-FAM04-order-P1-001,Kaegrove,FAM04-order-P1,2024-02-01,2024-05-31,2024-02-01,2025-01-31,441600,PLN,invoice,recurring,paid,2024-05-31,Rafe Tapre
+B-FAM04-order-P1-002,Quiarkline BV,FAM04-order-P1,2025-02-01,2025-06-01,2025-02-01,2026-01-31,441600,PLN,invoice,recurring,paid,2025-06-01,Rafe Tapre
+B-FAM04-order-P1-003,Quiarkline BV,FAM04-order-P1,2026-02-01,2026-06-01,2026-02-01,2027-01-31,441600,PLN,invoice,recurring,paid,2026-06-01,Rafe Tapre
+B-FAM05-order1-P1-001,Brysy,FAM05-order1-P1,2024-10-01,2024-11-15,2024-10-01,2025-03-31,26400,EUR,invoice,recurring,paid,2024-11-15,Rafe Tapre
+B-FAM05-order1-P1-002,Brysy,FAM05-order1-P1,2025-04-01,2025-05-16,2025-04-01,2025-09-30,26400,EUR,invoice,recurring,paid,2025-05-16,Rafe Tapre
+B-FAM05-order1-P1-003,Brysy,FAM05-order1-P1,2025-10-01,2025-11-15,2025-10-01,2026-03-31,26400,EUR,invoice,recurring,paid,2025-11-15,Rafe Tapre
+B-FAM05-order1-P1-004,Brysy,FAM05-order1-P1,2026-04-01,2026-05-16,2026-04-01,2026-09-30,26400,EUR,invoice,recurring,paid,2026-05-16,Rafe Tapre
+B-FAM05-order1-P1-005,Brysy,FAM05-order1-P1,2026-10-01,2026-11-15,2026-10-01,2027-03-31,26400,EUR,invoice,recurring,paid,2026-11-15,Rafe Tapre
+B-FAM05-order1-P2-001,Brysy,FAM05-order1-P2,2024-10-01,2024-11-15,2024-10-01,2025-03-31,14400,EUR,invoice,recurring,paid,2024-11-15,Rafe Tapre
+B-FAM05-order2-P1-001,Brysy,FAM05-order2-P1,2025-04-01,2025-07-30,2025-04-01,2026-03-31,32400,EUR,invoice,recurring,paid,2025-07-30,Rafe Tapre
+B-FAM05-order2-P2-001,Brysy,FAM05-order2-P2,2026-04-01,2026-07-30,2026-04-01,2027-03-31,32400,EUR,invoice,recurring,paid,2026-07-30,Rafe Tapre
+B-FAM06-order1-P1-001,Thaetu,FAM06-order1-P1,2025-08-01,2025-09-15,2025-08-01,2026-01-31,367200,GBP,invoice,recurring,paid,2025-09-15,Rafe Tapre
+B-FAM06-order1-P2-001,Thaetu,FAM06-order1-P2,2026-02-01,2026-03-18,2026-02-01,2026-07-31,367200,GBP,invoice,recurring,paid,2026-03-18,Rafe Tapre
+B-FAM06-order1-P3-001,Thaetu,FAM06-order1-P3,2026-08-01,2026-09-15,2026-08-01,2027-07-31,1029600,GBP,invoice,recurring,paid,2026-09-15,Rafe Tapre
+B-FAM06-order2-P1-001,Thaetu,FAM06-order2-P1,2026-05-01,2026-07-30,2026-05-01,2027-04-30,410400,GBP,invoice,recurring,paid,2026-07-30,Rafe Tapre

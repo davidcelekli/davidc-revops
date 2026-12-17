@@ -1,0 +1,67 @@
+{
+ "name": "Order form: Jilstack LLC",
+ "template": "amendment",
+ "currency": "USD",
+ "term_months": 9,
+ "start_on": "2026-12-15",
+ "customer": {
+  "name": "Jilstack LLC",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40580",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89030",
+  "phone": "555-0120",
+  "billing_contact": "Yara Porkva",
+  "billing_email": "ap@jilstack.example",
+  "po_number": "PO-7310"
+ },
+ "values": {
+  "seller_name": "Shiftaloe",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SHIF-011",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Service desk for internal requests",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Jilstack LLC only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Shiftaloe",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Yara Porkva",
+   "email": "yara.porkva@jilstack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Sàpar",
+   "email": "dorin.sapar@shiftaloe.example",
+   "title": "Facility Sales Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Rest of term",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "10200",
+     "description": "Upgrade, rest of term",
+     "upgrade_from": {
+      "sku": "SHF-FACIL-MEMBE",
+      "quantity": "1",
+      "remaining_months": 9
+     },
+     "sku": "PLAT-PLUS"
+    }
+   ]
+  }
+ ]
+}

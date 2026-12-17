@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Raltmere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Hympru",
+      "email": "alder.hympru@raltmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dace Zéilmia",
+      "email": "dace.zeilmia@kafferino.example",
+      "title": "Franchise Development Manager"
+    }
+  ],
+  "files": {
+    "document.md": "96c927f3ce876348411e122f2cffd849a1d1e8fb040dffc2e3aabd28a4707227",
+    "document.html": "61308782fbc38da26c57d6b7142115d167ab6d4b03dafbcdbe576da95d2c627f",
+    "document.pdf": "3c3d4504f1259d1a24a0f815622e85a40923b1111686bd7ae35361b634b82746"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "515829b8e0e8b38dcb1aa8736228a8e304ad40674c97184ac9c4a8b2d9c39162",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

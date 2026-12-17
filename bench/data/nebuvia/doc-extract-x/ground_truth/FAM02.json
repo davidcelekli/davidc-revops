@@ -1,0 +1,498 @@
+{
+  "account": "Rowell",
+  "account_id": "A00205",
+  "arr": [
+    {
+      "arr": 9720,
+      "date": "2023-12-01"
+    },
+    {
+      "arr": 16200,
+      "date": "2024-12-01"
+    },
+    {
+      "arr": 25920,
+      "date": "2025-03-01"
+    },
+    {
+      "arr": 32400,
+      "date": "2026-03-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-03-01"
+    }
+  ],
+  "country": "FR",
+  "currency": "EUR",
+  "docs": [
+    {
+      "annuals": [
+        9720,
+        16200,
+        25920
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2023-11-22",
+      "discount": 10,
+      "distractors": [],
+      "end": "2026-11-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM02/order1.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 45,
+      "number": "OF-2023-0213",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 8,
+      "periods": [
+        {
+          "annual": 9720,
+          "end": "2024-11-30",
+          "fee": 9720,
+          "label": "Year 1",
+          "months": 12,
+          "price": 648,
+          "qty": 15,
+          "start": "2023-12-01"
+        },
+        {
+          "annual": 16200,
+          "end": "2025-11-30",
+          "fee": 16200,
+          "label": "Year 2",
+          "months": 12,
+          "price": 648,
+          "qty": 25,
+          "start": "2024-12-01"
+        },
+        {
+          "annual": 25920,
+          "end": "2026-11-30",
+          "fee": 25920,
+          "label": "Year 3",
+          "months": 12,
+          "price": 648,
+          "qty": 40,
+          "start": "2025-12-01"
+        }
+      ],
+      "product": "Regional forecast licence",
+      "quote_total": 46137,
+      "recurring": 51840,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "shape": "ramp3",
+      "signers": [
+        "Hale Coufou",
+        "Rook Praejosk"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "foreign_currency_fx",
+          "vals": {
+            "ccy": "GBP"
+          }
+        },
+        {
+          "slot": "minimum_shortfall",
+          "vals": {
+            "amount": 4950
+          }
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "divestiture_transition",
+          "vals": {
+            "months": 9
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 10
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        }
+      ],
+      "start": "2023-12-01",
+      "start_event": null,
+      "tcv": 51840,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": {
+        "commitment": 9720,
+        "kind": "drawdown",
+        "overage": 3.2,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        25920,
+        32400
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-02-23",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-02-28",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM02/order2.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 720,
+      "net_days": 60,
+      "number": "OF-2025-0223",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 25920,
+          "end": "2026-02-28",
+          "fee": 25920,
+          "label": "Year 1",
+          "months": 12,
+          "price": 576,
+          "qty": 45,
+          "start": "2025-03-01"
+        },
+        {
+          "annual": 32400,
+          "end": "2027-02-28",
+          "fee": 32400,
+          "label": "Year 2",
+          "months": 12,
+          "price": 720,
+          "qty": 45,
+          "start": "2026-03-01"
+        }
+      ],
+      "product": "Regional forecast licence",
+      "quote_total": 60069,
+      "recurring": 58320,
+      "relation": {
+        "prev": "order1",
+        "slot": "replaces_whole"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "first2",
+      "signers": [
+        "Yara Ryvjound",
+        "Perrin Bashesk"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 150
+          }
+        },
+        {
+          "slot": "opt_out_window",
+          "vals": {
+            "date": "2025-07-15"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 8
+          }
+        }
+      ],
+      "start": "2025-03-01",
+      "start_event": null,
+      "tcv": 58320,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": {
+        "commitment": 25920,
+        "kind": "commitment",
+        "overage": 3.2,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2026-11-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 3,
+        "unit": "months"
+      },
+      "replaced_on": "2025-03-01",
+      "start": "2023-12-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-02-28",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": "2026-12-01",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-03-01",
+      "term": 24
+    }
+  },
+  "id": "FAM02",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 2430,
+        "date": "2023-12-01",
+        "due": "2024-01-15",
+        "end": "2024-02-29",
+        "start": "2023-12-01"
+      },
+      {
+        "amount": 2430,
+        "date": "2024-03-01",
+        "due": "2024-04-15",
+        "end": "2024-05-31",
+        "start": "2024-03-01"
+      },
+      {
+        "amount": 2430,
+        "date": "2024-06-01",
+        "due": "2024-07-16",
+        "end": "2024-08-31",
+        "start": "2024-06-01"
+      },
+      {
+        "amount": 2430,
+        "date": "2024-09-01",
+        "due": "2024-10-16",
+        "end": "2024-11-30",
+        "start": "2024-09-01"
+      },
+      {
+        "amount": 4050,
+        "date": "2024-12-01",
+        "due": "2025-01-15",
+        "end": "2025-02-28",
+        "start": "2024-12-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 25920,
+        "date": "2025-03-01",
+        "due": "2025-04-30",
+        "end": "2026-02-28",
+        "start": "2025-03-01"
+      },
+      {
+        "amount": 32400,
+        "date": "2026-03-01",
+        "due": "2026-04-30",
+        "end": "2027-02-28",
+        "start": "2026-03-01"
+      }
+    ]
+  },
+  "n": 2,
+  "other": "Shunpry",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 18",
+    "Billing and Payment": "Section 4",
+    "Counterparts": "Section 11",
+    "Definitions and Interpretation": "Section 1",
+    "Earlier Agreements": "Section 6",
+    "Export Control": "Section 12",
+    "Fees": "Section 2",
+    "Governing Law": "Section 4",
+    "Insurance": "Section 13",
+    "Invalidity of Provisions": "Section 10",
+    "Liability": "Section 15",
+    "Order of Precedence": "Section 17",
+    "Prevention of Bribery": "Section 9",
+    "Proprietary Rights": "Section 14",
+    "Records and Inspection": "Section 10",
+    "Restrictions on Use": "Section 8",
+    "Service of Notices": "Section 16",
+    "Special Terms": "Section 7",
+    "Sub-Contracting": "Section 19",
+    "Support": "Section 20",
+    "Survival": "Section 21",
+    "Term and Renewal": "Section 3",
+    "Usage": "Section 5",
+    "Warranties": "Section 22"
+  },
+  "segments": [
+    {
+      "annual": 9720,
+      "doc": "order1",
+      "end": "2024-11-30",
+      "line": "Regional forecast licence",
+      "start": "2023-12-01"
+    },
+    {
+      "annual": 16200,
+      "doc": "order1",
+      "end": "2025-02-28",
+      "line": "Regional forecast licence",
+      "start": "2024-12-01"
+    },
+    {
+      "annual": 25920,
+      "doc": "order2",
+      "end": "2026-02-28",
+      "line": "Regional forecast licence",
+      "start": "2025-03-01"
+    },
+    {
+      "annual": 32400,
+      "doc": "order2",
+      "end": "2027-02-28",
+      "line": "Regional forecast licence",
+      "start": "2026-03-01"
+    }
+  ],
+  "story": "replace"
+}

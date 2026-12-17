@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "End Date: October 31, 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Total Contract Value: S$20,160.00",
+      "value": "20160.00"
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-3",
+      "page": 3,
+      "quote": "An adjustment by more than 5 per cent compared with the prices of the expiring period is not permitted.",
+      "value": 5
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: October 26, 2024",
+      "value": "2024-10-26"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": false
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Annual Subscription Fee: S$6,720.00",
+      "value": "6720.00"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "End Date: October 31, 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Total Contract Value: S$20,160.00",
+      "value": "22176.00"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongpage-9",
+      "page": 4,
+      "quote": "Billing frequency: semi-annual, in advance.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "End Date: October 38, 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 3,
+      "quote": "Auto-renew: No. Renewal only by mutual written agreement before expiry.",
+      "value": true
+    }
+  ]
+}

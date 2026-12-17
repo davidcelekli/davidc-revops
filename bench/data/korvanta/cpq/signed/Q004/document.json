@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Naecyr",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Soren Noceiss",
+      "email": "soren.noceiss@naecyr.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Befu",
+      "email": "ulla.befu@korvanta.example",
+      "title": "Field Agronomist"
+    }
+  ],
+  "files": {
+    "document.md": "22b22012f2283bcc7c68f6b0e878f7404e789aab9280dbec62fa14de954027ed",
+    "document.html": "34a133364ef60c949baa7206cc398fc62e2a8f0c66b42a1b29503e43c7339d1e",
+    "document.pdf": "7e0d2bfaaccf554bf69bbb7b2a92af7ca05ea1c594d0f633c62ce05324356ad8"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "9210622fdef2594cbdddabdd61b14c287387223435ca2b3764976d75addf4439",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

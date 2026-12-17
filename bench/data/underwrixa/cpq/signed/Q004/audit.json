@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-UNDE-Q004",
+      "quote_sha256": "3f77354b34192330845de2645000acd701913652d726171f68286565b7e9e739",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Juno Dynshylt",
+          "email": "juno.dynshylt@biline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ugo Qualshend",
+          "email": "ugo.qualshend@underwrixa.example"
+        }
+      ],
+      "document_sha256": "5c3514609ae1f7510e9a4241f051b9717ec2bd317d232e0e41ef8d40ac6b1884",
+      "manifest_sha256": "c667cf58533db2cbf5a78b7af3a08b39b474713d7497069c288f979c43c7f7b5",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9a3f13f9e9d910f0e585bf87ae8dff6723110f75b8fd955daaaaf1368b56f052"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Juno Dynshylt",
+      "email": "juno.dynshylt@biline.example",
+      "signature_text": "Juno Dynshylt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5c3514609ae1f7510e9a4241f051b9717ec2bd317d232e0e41ef8d40ac6b1884",
+      "manifest_sha256": "c667cf58533db2cbf5a78b7af3a08b39b474713d7497069c288f979c43c7f7b5",
+      "prev_hash": "9a3f13f9e9d910f0e585bf87ae8dff6723110f75b8fd955daaaaf1368b56f052",
+      "hash": "1495495303dd677def7d51b9e8b42dd4a1c00b2bea2fa8a2566e2478a6b3593e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ugo Qualshend",
+      "email": "ugo.qualshend@underwrixa.example",
+      "signature_text": "Ugo Qualshend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5c3514609ae1f7510e9a4241f051b9717ec2bd317d232e0e41ef8d40ac6b1884",
+      "manifest_sha256": "c667cf58533db2cbf5a78b7af3a08b39b474713d7497069c288f979c43c7f7b5",
+      "prev_hash": "1495495303dd677def7d51b9e8b42dd4a1c00b2bea2fa8a2566e2478a6b3593e",
+      "hash": "83859b7d940eb2f1c91b0064048b7e2296c5142715293ca863759335844be5e7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5c3514609ae1f7510e9a4241f051b9717ec2bd317d232e0e41ef8d40ac6b1884",
+      "manifest_sha256": "c667cf58533db2cbf5a78b7af3a08b39b474713d7497069c288f979c43c7f7b5",
+      "prev_hash": "83859b7d940eb2f1c91b0064048b7e2296c5142715293ca863759335844be5e7",
+      "hash": "d603a496f8356a73d80288760b705a065b66135d360cab52f9f638a2155c6da9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9c6060cb034630ded88cfa4551aa1b9aa1053ec705c41332a66202a9417cb521",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5c3514609ae1f7510e9a4241f051b9717ec2bd317d232e0e41ef8d40ac6b1884",
+      "manifest_sha256": "c667cf58533db2cbf5a78b7af3a08b39b474713d7497069c288f979c43c7f7b5",
+      "prev_hash": "d603a496f8356a73d80288760b705a065b66135d360cab52f9f638a2155c6da9",
+      "hash": "437fffd21c38483d898522943f750280e000e68a5b59c800236479c420d40abe"
+    }
+  ]
+}

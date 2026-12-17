@@ -1,0 +1,46 @@
+{
+ "fallback": "queue:Inbound review queue",
+ "rules": [
+  {
+   "assign": "opportunity_owner",
+   "id": "R01",
+   "if": {
+    "open_opportunity": true
+   }
+  },
+  {
+   "assign": "csm",
+   "id": "R02",
+   "if": {
+    "customer": true,
+    "intent": "Expansion"
+   }
+  },
+  {
+   "assign": "account_owner",
+   "id": "R03",
+   "if": {
+    "owned_account": true
+   }
+  },
+  {
+   "assign": "team:SDR",
+   "id": "R04",
+   "if": {
+    "region": [
+     "Americas",
+     "APAC",
+     "EMEA"
+    ]
+   }
+  },
+  {
+   "assign": "owner:Bram Forcaem",
+   "id": "R05",
+   "if": {
+    "hand_raiser": true,
+    "region": "Americas"
+   }
+  }
+ ]
+}

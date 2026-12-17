@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cultgrove SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Stirnquourn",
+      "email": "rhea.stirnquourn@cultgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Wagei",
+      "email": "zev.wagei@pawmetrik.example",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8b492c7e0b0b39489afd162832410d91eb43643c14d269e5bc53112d4c04a029",
+    "document.html": "eaad05705bbbafc8e12caceddc931b9f994fa0200eb4632d1765a2be4346f2cb",
+    "document.pdf": "4e8b24fecd2e3d3ff062382f9a886c16a2224ce9fb14e515ed7769b5143a67c5"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "75440497679565e84c25954c843ba8a17ea09b7bbcdcb35879c22cc53f6c1135",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

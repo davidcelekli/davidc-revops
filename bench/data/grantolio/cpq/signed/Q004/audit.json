@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRAN-Q004",
+      "quote_sha256": "6946f6da4c76cd79e411ad4117d62b23cbba5c10506e6a96a1b5d33d61d460be",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Keld Dydrend",
+          "email": "keld.dydrend@dreirkbork.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Geizo",
+          "email": "dorin.geizo@grantolio.example"
+        }
+      ],
+      "document_sha256": "88e47032b9f59a1683b9fe0a220c6a84c465c29a4a5b6cd0b1dc5e3cb474fcae",
+      "manifest_sha256": "e4b789e2ee9e4de408379acddee2cd8958323c7058e8967d13306b3e39acdece",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e627277360f4f009249c409f6216660ae81cf530329e6c5adf76c83f6104e3ae"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Keld Dydrend",
+      "email": "keld.dydrend@dreirkbork.example",
+      "signature_text": "Keld Dydrend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "88e47032b9f59a1683b9fe0a220c6a84c465c29a4a5b6cd0b1dc5e3cb474fcae",
+      "manifest_sha256": "e4b789e2ee9e4de408379acddee2cd8958323c7058e8967d13306b3e39acdece",
+      "prev_hash": "e627277360f4f009249c409f6216660ae81cf530329e6c5adf76c83f6104e3ae",
+      "hash": "30b6d8df1846270a0022c907af4ad13613103aae53074c3cf85da10d660c1d0a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Geizo",
+      "email": "dorin.geizo@grantolio.example",
+      "signature_text": "Dorin Geizo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "88e47032b9f59a1683b9fe0a220c6a84c465c29a4a5b6cd0b1dc5e3cb474fcae",
+      "manifest_sha256": "e4b789e2ee9e4de408379acddee2cd8958323c7058e8967d13306b3e39acdece",
+      "prev_hash": "30b6d8df1846270a0022c907af4ad13613103aae53074c3cf85da10d660c1d0a",
+      "hash": "2ebe587911eb5fe5e6e0de13b8a13a321033afe6f7214395fc928a4aca424237"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "88e47032b9f59a1683b9fe0a220c6a84c465c29a4a5b6cd0b1dc5e3cb474fcae",
+      "manifest_sha256": "e4b789e2ee9e4de408379acddee2cd8958323c7058e8967d13306b3e39acdece",
+      "prev_hash": "2ebe587911eb5fe5e6e0de13b8a13a321033afe6f7214395fc928a4aca424237",
+      "hash": "91faaf9a5feaa3054245484754d6909388b3c2b2ed107e816c85351197277ddf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d99f73ef4d63d327ebe03c702d3d5d711d0c56fead1193cdec328be0b2af0b59",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "88e47032b9f59a1683b9fe0a220c6a84c465c29a4a5b6cd0b1dc5e3cb474fcae",
+      "manifest_sha256": "e4b789e2ee9e4de408379acddee2cd8958323c7058e8967d13306b3e39acdece",
+      "prev_hash": "91faaf9a5feaa3054245484754d6909388b3c2b2ed107e816c85351197277ddf",
+      "hash": "8826ecaba699cdd407800912a8525ebb3c692eff21b0f5a12dcc3017b3dc205a"
+    }
+  ]
+}

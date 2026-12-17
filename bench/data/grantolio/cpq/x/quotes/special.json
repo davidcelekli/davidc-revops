@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Diridge Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Diridge Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40469",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Hana Tradriss",
+  "billing_email": "ap@diridge.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Grantolio",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-GRAN-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Month-end close for the finance team",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Diridge Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Grantolio",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Hana Tradriss",
+   "email": "hana.tradriss@diridge.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Dorin Geizo",
+   "email": "dorin.geizo@grantolio.example",
+   "title": "First Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "GRN-GRANT-WRITE-SEAT"
+  },
+  {
+   "quantity": "35",
+   "sku": "SEAT"
+  },
+  {
+   "sku": "CUSTOM-FEED",
+   "quantity": "1",
+   "description": "Custom data feed, nightly, agreed schema",
+   "unit_price": "48"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Price hold for added seats",
+   "text": "Seats added during the term are priced at the seat price on this order."
+  }
+ ]
+}

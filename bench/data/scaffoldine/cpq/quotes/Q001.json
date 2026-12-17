@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Tamsin Sialwu",
+    "billing_email": "ap@coxgei.example",
+    "company_number": "CN-99873",
+    "name": "Coxgei SA",
+    "phone": "555-0192",
+    "po_number": "PO-8201",
+    "registered_address": "43 Example Road",
+    "tax_id": "EX-TAX-493704"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SCF-PROJE-PLAN"
+    },
+    {
+      "quantity": "30",
+      "sku": "SCF-SITE-USER"
+    }
+  ],
+  "name": "Order form: Coxgei SA",
+  "signatories": [
+    {
+      "email": "tamsin.sialwu@coxgei.example",
+      "name": "Tamsin Sialwu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pell.quiraem@scaffoldine.example",
+      "name": "Pell Quiraem",
+      "role": "provider",
+      "title": "Partner Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Coxgei SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SCAF-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Scaffoldine Inc.",
+    "seller_name": "Scaffoldine",
+    "use_case": "Analytics for Coxgei SA"
+  }
+}

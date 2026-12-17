@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fuskhub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gil Korov",
+      "email": "gil.korov@fuskhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pell Roskei",
+      "email": "pell.roskei@vialtrop.example",
+      "title": "Cold-chain Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "38f424bbed24de6ae27ac61f04afcdb4e12e341da3bdbc8ab4a1472ab74ff26d",
+    "document.html": "d0956bd1a86956795424ae3567c8851a6ca37ebc106cfc16c3f43097155db3ca",
+    "document.pdf": "0c2d8d5d0685f1a9fcf698fff9c462b0a1beed98689453d14eaf18e351dae75b"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "050b419d942e2159c3469c7f28b3d18c0b691f1156cd7b5a4e75af5c5bfe8010",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

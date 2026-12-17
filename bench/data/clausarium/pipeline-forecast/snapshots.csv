@@ -1,0 +1,763 @@
+SNAPSHOT DATE, Record ID ,Amount,Deal Stage:,DEAL STATUS, Forecast category ,Close_Date
+2023-02-01,O000003,"88,390.66",Appointment Scheduled,open,Pipeline,2023-03-25
+2023-02-01,O000004,"35,348.56",Qualified To Buy,open,Pipeline,2023-02-16
+2023-03-01,O000003,"88,390.66",Decision Maker Bought-In,open,Best Case,2023-03-25
+2023-03-01,O000005,"28,795.61",Appointment Scheduled,open,Pipeline,2023-03-27
+2023-03-01,O000006,"110,500",Appointment Scheduled,open,Pipeline,2023-07-26
+2023-03-01,O000007,"27,599.44",Qualified To Buy,open,Pipeline,2023-03-27
+2023-03-01,O000008,"95,938.64",Appointment Scheduled,open,Pipeline,2023-05-08
+2023-04-01,O000005,"28,795.61",Qualified To Buy,open,Pipeline,2023-03-27
+2023-04-01,O000006,"110,500",Appointment Scheduled,open,Pipeline,2023-07-26
+2023-04-01,O000008,"95,938.64",Qualified To Buy,open,Pipeline,2023-05-08
+2023-04-01,O000009,"44,981.44",Qualified To Buy,open,Pipeline,2023-05-02
+2023-04-01,O000010,"21,509.13",Decision Maker Bought-In,open,Best Case,2023-04-24
+2023-04-01,O000011,"129,164.98",Appointment Scheduled,open,Pipeline,2023-07-03
+2023-04-01,O000012,"40,267.50",Appointment Scheduled,open,Pipeline,2023-04-06
+2023-05-01,O000006,"110,500",Qualified To Buy,open,Pipeline,2023-07-26
+2023-05-01,O000008,"95,938.64",Contract Sent,open,Commit,2023-05-08
+2023-05-01,O000009,"44,981.44",Contract Sent,open,Commit,2023-05-02
+2023-05-01,O000011,"129,164.98",Qualified To Buy,open,Pipeline,2023-07-03
+2023-05-01,O000013,"87,310.03",Appointment Scheduled,open,Pipeline,2023-06-07
+2023-05-01,O000014,"35,582.10",Appointment Scheduled,open,Pipeline,2023-07-06
+2023-06-01,O000006,"110,500",Qualified To Buy,open,Pipeline,2023-07-26
+2023-06-01,O000011,"129,164.98",Decision Maker Bought-In,open,Best Case,2023-07-03
+2023-06-01,O000013,"87,310.03",Contract Sent,open,Commit,2023-06-07
+2023-06-01,O000014,"35,582.10",Decision Maker Bought-In,open,Best Case,2023-07-06
+2023-06-01,O000015,"181,474.93",Appointment Scheduled,open,Pipeline,2023-11-15
+2023-06-01,O000016,"24,047.34",Qualified To Buy,open,Pipeline,2023-05-28
+2023-06-01,O000017,"159,950",Appointment Scheduled,open,Pipeline,2023-07-21
+2023-06-01,O000018,"19,146.25",Qualified To Buy,open,Pipeline,2023-06-23
+2023-06-01,O000019,"27,123.20",Appointment Scheduled,open,Pipeline,2023-07-18
+2023-06-01,O000020,"70,387.84",Appointment Scheduled,open,Pipeline,2023-08-01
+2023-06-01,O000021,"47,830",Appointment Scheduled,open,Pipeline,2024-01-13
+2023-07-01,O000006,"110,500",Decision Maker Bought-In,open,Best Case,2023-07-26
+2023-07-01,O000014,"35,582.10",Decision Maker Bought-In,open,Commit,2023-07-06
+2023-07-01,O000015,"181,474.93",Appointment Scheduled,open,Pipeline,2023-11-15
+2023-07-01,O000017,"159,950",Appointment Scheduled,open,Pipeline,2023-07-21
+2023-07-01,O000019,"27,123.20",Decision Maker Bought-In,open,Best Case,2023-07-18
+2023-07-01,O000020,"70,387.84",Decision Maker Bought-In,open,Best Case,2023-08-01
+2023-07-01,O000021,"47,830",Appointment Scheduled,open,Pipeline,2024-01-13
+2023-07-01,O000022,"41,422.32",Appointment Scheduled,open,Pipeline,2023-08-13
+2023-08-01,O000015,"181,474.93",Qualified To Buy,open,Pipeline,2023-11-15
+2023-08-01,O000017,"159,950",Appointment Scheduled,open,Pipeline,2023-08-22
+2023-08-01,O000021,"47,830",Qualified To Buy,open,Pipeline,2024-01-13
+2023-08-01,O000022,"41,422.32",Qualified To Buy,open,Pipeline,2023-08-13
+2023-08-01,O000023,"22,776.56",Decision Maker Bought-In,open,Best Case,2023-08-09
+2023-08-01,O000025,"89,318.96",Appointment Scheduled,open,Pipeline,2023-08-31
+2023-08-01,O000026,"42,550",Qualified To Buy,open,Pipeline,2023-09-07
+2023-08-01,O000027,"25,148.19",Appointment Scheduled,open,Pipeline,2023-09-11
+2023-09-01,O000015,"181,474.93",Decision Maker Bought-In,open,Best Case,2023-11-15
+2023-09-01,O000021,"47,830",Decision Maker Bought-In,open,Best Case,2024-01-13
+2023-09-01,O000026,"42,550",Contract Sent,open,Commit,2023-09-07
+2023-09-01,O000027,"25,148.19",Qualified To Buy,open,Pipeline,2023-09-11
+2023-09-01,O000028,"242,220",Qualified To Buy,open,Pipeline,2023-10-24
+2023-09-01,O000029,"24,906.44",Appointment Scheduled,open,Pipeline,2023-09-16
+2023-10-01,O000015,"181,474.93",Contract Sent,open,Commit,2023-11-15
+2023-10-01,O000021,"47,830",Contract Sent,open,Commit,2024-01-13
+2023-10-01,O000028,"242,220",Contract Sent,open,Commit,2023-10-24
+2023-10-01,O000030,"21,250",Qualified To Buy,open,Pipeline,2023-10-29
+2023-10-01,O000031,"31,140",Appointment Scheduled,open,Pipeline,2023-10-10
+2023-10-01,O000032,"49,976.50",Appointment Scheduled,open,Pipeline,2024-05-08
+2023-10-01,O000033,"42,505.32",Appointment Scheduled,open,Pipeline,2024-01-26
+2023-10-01,O000034,"38,397.84",Qualified To Buy,open,Pipeline,2023-10-21
+2023-10-01,O000035,"15,028.96",Decision Maker Bought-In,open,Best Case,2023-10-13
+2023-10-01,O000036,"26,390",Appointment Scheduled,open,Pipeline,2023-10-20
+2023-10-01,O000037,"55,993.92",Appointment Scheduled,open,Pipeline,2023-12-23
+2023-10-01,O000038,"119,890",Appointment Scheduled,open,Pipeline,2023-12-02
+2023-11-01,O000015,"181,474.93",Contract Sent,open,Commit,2023-11-15
+2023-11-01,O000021,"47,830",Contract Sent,open,Commit,2024-01-13
+2023-11-01,O000032,"49,976.50",Appointment Scheduled,open,Pipeline,2024-05-08
+2023-11-01,O000033,"42,505.32",Appointment Scheduled,open,Pipeline,2024-01-26
+2023-11-01,O000037,"55,993.92",Appointment Scheduled,open,Pipeline,2023-12-23
+2023-11-01,O000038,"119,890",Decision Maker Bought-In,open,Best Case,2023-12-02
+2023-11-01,O000039,"83,523.55",Qualified To Buy,open,Pipeline,2024-01-11
+2023-11-01,O000040,"28,380",Decision Maker Bought-In,open,Best Case,2024-01-14
+2023-11-01,O000041,"42,433.76",Appointment Scheduled,open,Pipeline,2023-11-03
+2023-11-01,O000042,"31,058.45",Decision Maker Bought-In,open,Best Case,2023-11-01
+2023-12-01,O000021,"47,830",Contract Sent,open,Commit,2024-01-13
+2023-12-01,O000032,"49,976.50",Appointment Scheduled,open,Pipeline,2024-05-08
+2023-12-01,O000033,"42,505.32",Appointment Scheduled,open,Pipeline,2024-01-26
+2023-12-01,O000037,"55,993.92",Qualified To Buy,open,Pipeline,2023-12-23
+2023-12-01,O000038,"119,890",Contract Sent,open,Commit,2023-12-02
+2023-12-01,O000039,"83,523.55",Decision Maker Bought-In,open,Best Case,2024-01-11
+2023-12-01,O000040,"28,380",Contract Sent,open,Commit,2024-01-14
+2023-12-01,O000044,"23,619.74",Qualified To Buy,open,Pipeline,2023-12-26
+2023-12-01,O000045,"50,000.01",Appointment Scheduled,open,Pipeline,2023-12-02
+2023-12-01,O000046,"117,340.20",Qualified To Buy,open,Pipeline,2023-12-07
+2023-12-01,O000047,"32,670",Appointment Scheduled,open,Pipeline,2024-02-02
+2023-12-01,O000048,"22,770",Qualified To Buy,open,Pipeline,2023-12-10
+2023-12-01,O000049,"111,216.15",Appointment Scheduled,open,Pipeline,2024-01-26
+2024-01-01,O000021,"47,830",Contract Sent,open,Commit,2024-01-13
+2024-01-01,O000032,"49,976.50",Qualified To Buy,open,Pipeline,2024-05-08
+2024-01-01,O000033,"42,505.32",Appointment Scheduled,open,Pipeline,2024-01-26
+2024-01-01,O000038,"119,890",Contract Sent,open,Commit,2024-01-17
+2024-01-01,O000040,"28,380",Contract Sent,open,Commit,2024-01-14
+2024-01-01,O000044,"23,619.74",Contract Sent,open,Commit,2024-01-09
+2024-01-01,O000047,"32,670",Decision Maker Bought-In,open,Best Case,2024-02-02
+2024-01-01,O000049,"111,216.15",Qualified To Buy,open,Pipeline,2024-01-26
+2024-01-01,O000050,"10,350",Qualified To Buy,open,Pipeline,2024-02-13
+2024-01-01,O000052,"34,585.88",Qualified To Buy,open,Pipeline,2024-04-03
+2024-01-01,O000053,"53,363",Qualified To Buy,open,Pipeline,2024-01-03
+2024-01-01,O000054,"31,329.80",Appointment Scheduled,open,Pipeline,2024-02-19
+2024-01-01,O000055,"19,231.25",Appointment Scheduled,open,Pipeline,2024-02-10
+2024-01-01,O000056,"139,534.90",Appointment Scheduled,open,Pipeline,2024-02-11
+2024-01-01,O000057,"19,507.49",Appointment Scheduled,open,Pipeline,2024-01-26
+2024-02-01,O000032,"49,976.50",Decision Maker Bought-In,open,Best Case,2024-05-08
+2024-02-01,O000049,"111,216.15",Qualified To Buy,open,Best Case,2024-02-13
+2024-02-01,O000050,"10,350",Contract Sent,open,Commit,2024-02-13
+2024-02-01,O000052,"34,585.88",Decision Maker Bought-In,open,Best Case,2024-04-03
+2024-02-01,O000054,"31,329.80",Decision Maker Bought-In,open,Best Case,2024-02-19
+2024-02-01,O000056,"139,534.90",Decision Maker Bought-In,open,Best Case,2024-02-11
+2024-02-01,O000058,"23,316.70",Appointment Scheduled,open,Pipeline,2024-02-09
+2024-02-01,O000059,"29,456.46",Qualified To Buy,open,Pipeline,2024-03-10
+2024-02-01,O000061,"21,646.32",Decision Maker Bought-In,open,Best Case,2024-02-10
+2024-03-01,O000032,"49,976.50",Decision Maker Bought-In,open,Best Case,2024-05-08
+2024-03-01,O000049,"111,216.15",Contract Sent,open,Commit,2024-03-02
+2024-03-01,O000052,"34,585.88",Contract Sent,open,Commit,2024-04-03
+2024-03-01,O000059,"29,456.46",Decision Maker Bought-In,open,Best Case,2024-03-10
+2024-03-01,O000063,"17,680",Appointment Scheduled,open,Pipeline,2024-02-28
+2024-03-01,O000064,"21,612.44",Qualified To Buy,open,Pipeline,2024-03-09
+2024-03-01,O000065,"33,088.79",Appointment Scheduled,open,Pipeline,2024-05-06
+2024-03-01,O000066,"140,120",Appointment Scheduled,open,Pipeline,2024-04-19
+2024-03-01,O000067,"27,084.40",Appointment Scheduled,open,Pipeline,2024-05-30
+2024-04-01,O000032,"49,976.50",Contract Sent,open,Commit,2024-05-08
+2024-04-01,O000065,"33,088.79",Decision Maker Bought-In,open,Best Case,2024-05-06
+2024-04-01,O000066,"140,120",Qualified To Buy,open,Pipeline,2024-04-19
+2024-04-01,O000067,"27,084.40",Qualified To Buy,open,Pipeline,2024-05-30
+2024-04-01,O000068,"25,029.90",Decision Maker Bought-In,open,Best Case,2024-04-04
+2024-04-01,O000069,"22,910.30",Qualified To Buy,open,Pipeline,2024-04-09
+2024-04-01,O000070,"17,845.62",Appointment Scheduled,open,Pipeline,2024-04-22
+2024-04-01,O000071,"40,340.01",Appointment Scheduled,open,Pipeline,2024-06-05
+2024-04-01,O000072,"133,720.07",Appointment Scheduled,open,Pipeline,2024-05-19
+2024-05-01,O000067,"27,084.40",Qualified To Buy,open,Pipeline,2024-05-30
+2024-05-01,O000071,"40,340.01",Qualified To Buy,open,Pipeline,2024-06-05
+2024-05-01,O000072,"133,720.07",Qualified To Buy,open,Pipeline,2024-05-19
+2024-05-01,O000073,"144,075.80",Qualified To Buy,open,Pipeline,2024-05-13
+2024-05-01,O000074,"43,350",Appointment Scheduled,open,Pipeline,2024-05-25
+2024-05-01,O000075,"24,584.93",Appointment Scheduled,open,Pipeline,2024-05-31
+2024-06-01,O000067,"27,084.40",Decision Maker Bought-In,open,Best Case,2024-07-15
+2024-06-01,O000072,"133,720.07",Contract Sent,open,Commit,2024-05-19
+2024-06-01,O000074,"43,350",Contract Sent,open,Commit,2024-05-25
+2024-06-01,O000075,"24,584.93",Decision Maker Bought-In,open,Best Case,2024-06-21
+2024-06-01,O000076,"36,708.10",Qualified To Buy,open,Pipeline,2024-07-25
+2024-06-01,O000077,"16,660",Appointment Scheduled,open,Pipeline,2024-09-20
+2024-06-01,O000078,"24,885.77",Qualified To Buy,open,Pipeline,2024-07-07
+2024-06-01,O000079,"56,698.92",Qualified To Buy,open,Pipeline,2024-08-05
+2024-06-01,O000080,"61,965",Appointment Scheduled,open,Pipeline,2024-07-19
+2024-07-01,O000067,"27,084.40",Contract Sent,open,Commit,2024-07-15
+2024-07-01,O000076,"36,708.10",Decision Maker Bought-In,open,Best Case,2024-07-25
+2024-07-01,O000077,"16,660",Qualified To Buy,open,Pipeline,2024-09-20
+2024-07-01,O000078,"24,885.77",Qualified To Buy,open,Pipeline,2024-07-07
+2024-07-01,O000079,"56,698.92",Qualified To Buy,open,Best Case,2024-08-05
+2024-07-01,O000080,"61,965",Appointment Scheduled,open,Pipeline,2024-07-19
+2024-07-01,O000081,"17,624.28",Appointment Scheduled,open,Pipeline,2024-07-21
+2024-07-01,O000082,"206,096.02",Appointment Scheduled,open,Pipeline,2024-08-13
+2024-08-01,O000077,"16,660",Qualified To Buy,open,Pipeline,2024-09-20
+2024-08-01,O000079,"56,698.92",Contract Sent,open,Commit,2024-08-05
+2024-08-01,O000082,"206,096.02",Qualified To Buy,open,Pipeline,2024-08-13
+2024-08-01,O000083,"22,630",Qualified To Buy,open,Pipeline,2024-08-12
+2024-08-01,O000084,"33,910",Appointment Scheduled,open,Pipeline,2024-09-23
+2024-09-01,O000077,"16,660",Decision Maker Bought-In,open,Best Case,2024-09-20
+2024-09-01,O000082,"206,096.02",Decision Maker Bought-In,open,Best Case,2024-10-04
+2024-09-01,O000084,"33,910",Appointment Scheduled,open,Pipeline,2024-09-23
+2024-09-01,O000085,"60,273.84",Appointment Scheduled,open,Pipeline,2024-12-07
+2024-09-01,O000086,"37,031.52",Contract Sent,open,Commit,2024-09-10
+2024-09-01,O000087,"30,842.60",Appointment Scheduled,open,Pipeline,2024-10-09
+2024-09-01,O000088,"21,250",Appointment Scheduled,open,Pipeline,2024-10-15
+2024-09-01,O000089,"27,885.28",Appointment Scheduled,open,Pipeline,2024-11-13
+2024-10-01,O000082,"206,096.02",Contract Sent,open,Commit,2024-10-04
+2024-10-01,O000085,"60,273.84",Qualified To Buy,open,Pipeline,2024-12-07
+2024-10-01,O000087,"30,842.60",Appointment Scheduled,open,Pipeline,2024-10-09
+2024-10-01,O000088,"21,250",Qualified To Buy,open,Pipeline,2024-10-15
+2024-10-01,O000089,"27,885.28",Qualified To Buy,open,Pipeline,2024-11-13
+2024-10-01,O000092,"159,621.88",Appointment Scheduled,open,Pipeline,2024-11-06
+2024-10-01,O000093,"22,766.80",Decision Maker Bought-In,open,Best Case,2024-10-02
+2024-10-01,O000094,"31,508.12",Appointment Scheduled,open,Pipeline,2024-10-19
+2024-10-01,O000095,"66,068.31",Qualified To Buy,open,Pipeline,2024-11-13
+2024-11-01,O000085,"60,273.84",Decision Maker Bought-In,open,Best Case,2024-12-07
+2024-11-01,O000089,"27,885.28",Contract Sent,open,Commit,2024-11-13
+2024-11-01,O000092,"159,621.88",Decision Maker Bought-In,open,Best Case,2024-11-06
+2024-11-01,O000095,"66,068.31",Contract Sent,open,Commit,2024-11-13
+2024-11-01,O000097,"22,525.51",Appointment Scheduled,open,Pipeline,2024-12-18
+2024-11-01,O000098,"30,885.34",Appointment Scheduled,open,Pipeline,2024-11-27
+2024-11-01,O000099,"44,880",Appointment Scheduled,open,Pipeline,2024-11-21
+2024-12-01,O000085,"60,273.84",Contract Sent,open,Commit,2024-12-07
+2024-12-01,O000092,"159,621.88",Contract Sent,open,Commit,2024-12-13
+2024-12-01,O000097,"22,525.51",Qualified To Buy,open,Pipeline,2024-12-18
+2024-12-01,O000098,"30,885.34",Appointment Scheduled,open,Pipeline,2024-12-25
+2024-12-01,O000099,"44,880",Decision Maker Bought-In,open,Best Case,2024-11-21
+2024-12-01,O000100,"83,543.40",Qualified To Buy,open,Pipeline,2024-12-14
+2024-12-01,O000101,"29,300",Appointment Scheduled,open,Pipeline,2024-12-23
+2024-12-01,O000102,"148,786.02",Contract Sent,open,Commit,2024-12-09
+2024-12-01,O000103,"82,706.08",Qualified To Buy,open,Pipeline,2025-02-06
+2024-12-01,O000104,"45,305",Appointment Scheduled,open,Pipeline,2025-03-11
+2024-12-01,O000105,"74,810.13",Appointment Scheduled,open,Pipeline,2025-02-06
+2024-12-01,O000106,"22,806.95",Appointment Scheduled,open,Pipeline,2025-02-24
+2025-01-01,O000097,"22,525.51",Qualified To Buy,open,Pipeline,2025-01-10
+2025-01-01,O000101,"29,300",Appointment Scheduled,open,Pipeline,2025-01-13
+2025-01-01,O000103,"82,706.08",Decision Maker Bought-In,open,Best Case,2025-02-06
+2025-01-01,O000104,"45,305",Qualified To Buy,open,Pipeline,2025-03-11
+2025-01-01,O000105,"74,810.13",Qualified To Buy,open,Pipeline,2025-02-06
+2025-01-01,O000106,"22,806.95",Qualified To Buy,open,Pipeline,2025-02-24
+2025-01-01,O000107,"111,168.18",Appointment Scheduled,open,Pipeline,2025-04-11
+2025-01-01,O000109,"26,160",Appointment Scheduled,open,Pipeline,2025-01-10
+2025-01-01,O000110,"75,020",Appointment Scheduled,open,Pipeline,2025-02-05
+2025-01-01,O000111,"38,019.60",Appointment Scheduled,open,Pipeline,2025-02-14
+2025-01-01,O000112,"26,901.83",Appointment Scheduled,open,Pipeline,2025-02-15
+2025-01-01,O000113,"35,656.20",Appointment Scheduled,open,Pipeline,2025-02-19
+2025-02-01,O000104,"45,305",Contract Sent,open,Commit,2025-03-11
+2025-02-01,O000105,"74,810.13",Contract Sent,open,Commit,2025-02-06
+2025-02-01,O000106,"22,806.95",Decision Maker Bought-In,open,Best Case,2025-02-24
+2025-02-01,O000107,"111,168.18",Qualified To Buy,open,Pipeline,2025-04-11
+2025-02-01,O000111,"38,019.60",Decision Maker Bought-In,open,Best Case,2025-02-14
+2025-02-01,O000112,"26,901.83",Decision Maker Bought-In,open,Best Case,2025-02-15
+2025-02-01,O000113,"35,656.20",Decision Maker Bought-In,open,Best Case,2025-02-19
+2025-02-01,O000114,"24,111.36",Decision Maker Bought-In,open,Best Case,2025-03-05
+2025-02-01,O000115,"46,339.92",Appointment Scheduled,open,Pipeline,2025-03-14
+2025-02-01,O000116,"24,932.48",Appointment Scheduled,open,Pipeline,2025-02-17
+2025-03-01,O000107,"111,168.18",Decision Maker Bought-In,open,Best Case,2025-04-11
+2025-03-01,O000115,"46,339.92",Decision Maker Bought-In,open,Best Case,2025-03-14
+2025-03-01,O000117,"83,810.04",Qualified To Buy,open,Pipeline,2025-04-07
+2025-04-01,O000107,"111,168.18",Decision Maker Bought-In,open,Best Case,2025-04-11
+2025-04-01,O000117,"83,810.04",Decision Maker Bought-In,open,Best Case,2025-04-07
+2025-04-01,O000119,"100,726.53",Qualified To Buy,open,Pipeline,2025-05-08
+2025-04-01,O000120,"30,937.56",Appointment Scheduled,open,Pipeline,2025-04-27
+2025-04-01,O000121,"42,390.11",Appointment Scheduled,open,Pipeline,2025-05-25
+2025-04-01,O000122,"165,559.93",Appointment Scheduled,open,Pipeline,2025-06-17
+2025-04-01,O000123,"42,904.63",Appointment Scheduled,open,Pipeline,2025-05-11
+2025-05-01,O000107,"111,168.18",Decision Maker Bought-In,open,Best Case,2025-05-07
+2025-05-01,O000117,"83,810.04",Contract Sent,open,Commit,2025-05-17
+2025-05-01,O000119,"100,726.53",Contract Sent,open,Commit,2025-05-08
+2025-05-01,O000121,"42,390.11",Qualified To Buy,open,Pipeline,2025-05-25
+2025-05-01,O000122,"165,559.93",Qualified To Buy,open,Pipeline,2025-06-17
+2025-05-01,O000123,"42,904.63",Qualified To Buy,open,Pipeline,2025-05-11
+2025-05-01,O000124,"29,652.19",Appointment Scheduled,open,Pipeline,2025-05-26
+2025-05-01,O000125,"19,398.75",Appointment Scheduled,open,Pipeline,2025-05-23
+2025-05-01,O000126,"142,840",Appointment Scheduled,open,Pipeline,2025-10-27
+2025-05-01,O000127,"24,701.68",Appointment Scheduled,open,Pipeline,2025-07-08
+2025-06-01,O000122,"165,559.93",Contract Sent,open,Commit,2025-06-17
+2025-06-01,O000123,"42,904.63",Decision Maker Bought-In,open,Best Case,2025-06-18
+2025-06-01,O000125,"19,398.75",Decision Maker Bought-In,open,Best Case,2025-05-23
+2025-06-01,O000126,"142,840",Qualified To Buy,open,Pipeline,2025-10-27
+2025-06-01,O000127,"24,701.68",Qualified To Buy,open,Pipeline,2025-07-08
+2025-06-01,O000129,"70,292.66",Qualified To Buy,open,Pipeline,2025-07-10
+2025-06-01,O000130,"25,858.91",Decision Maker Bought-In,open,Best Case,2025-06-01
+2025-06-01,O000132,"26,399.76",Contract Sent,open,Commit,2025-06-04
+2025-06-01,O000133,"17,913.36",Appointment Scheduled,open,Pipeline,2025-06-12
+2025-06-01,O000134,"171,419.06",Appointment Scheduled,open,Pipeline,2025-07-22
+2025-06-01,O000135,"20,709.95",Appointment Scheduled,open,Pipeline,2025-07-11
+2025-06-01,O000136,"22,212.02",Appointment Scheduled,open,Pipeline,2025-08-02
+2025-07-01,O000126,"142,840",Qualified To Buy,open,Pipeline,2025-10-27
+2025-07-01,O000127,"24,701.68",Contract Sent,open,Commit,2025-07-08
+2025-07-01,O000129,"70,292.66",Contract Sent,open,Commit,2025-07-10
+2025-07-01,O000134,"171,419.06",Qualified To Buy,open,Pipeline,2025-07-22
+2025-07-01,O000135,"20,709.95",Decision Maker Bought-In,open,Best Case,2025-07-11
+2025-07-01,O000136,"22,212.02",Decision Maker Bought-In,open,Best Case,2025-08-02
+2025-07-01,O000137,"56,650.71",Appointment Scheduled,open,Pipeline,2025-08-13
+2025-07-01,O000138,"22,611.46",Qualified To Buy,open,Pipeline,2025-07-10
+2025-08-01,O000126,"142,840",Decision Maker Bought-In,open,Best Case,2025-10-27
+2025-08-01,O000136,"22,212.02",Contract Sent,open,Commit,2025-08-02
+2025-08-01,O000137,"56,650.71",Decision Maker Bought-In,open,Best Case,2025-08-13
+2025-08-01,O000139,"17,318.75",Qualified To Buy,open,Pipeline,2025-08-01
+2025-08-01,O000140,"60,201.96",Qualified To Buy,open,Pipeline,2025-08-28
+2025-08-01,O000141,"41,465.76",Appointment Scheduled,open,Pipeline,2025-11-08
+2025-08-01,O000142,"200,020",Appointment Scheduled,open,Pipeline,2025-10-12
+2025-08-01,O000143,"37,843.85",Appointment Scheduled,open,Pipeline,2025-09-11
+2025-08-01,O000144,"32,988.74",Appointment Scheduled,open,Pipeline,2025-08-27
+2025-08-01,O000145,"24,700",Appointment Scheduled,open,Pipeline,2025-08-15
+2025-09-01,O000126,"142,840",Decision Maker Bought-In,open,Best Case,2025-10-27
+2025-09-01,O000141,"41,465.76",Appointment Scheduled,open,Pipeline,2025-11-08
+2025-09-01,O000142,"200,020",Appointment Scheduled,open,Pipeline,2025-10-12
+2025-09-01,O000143,"37,843.85",Decision Maker Bought-In,open,Best Case,2025-09-11
+2025-09-01,O000146,"21,901.50",Decision Maker Bought-In,open,Best Case,2025-09-18
+2025-09-01,O000147,"9,428.85",Appointment Scheduled,open,Pipeline,2025-09-14
+2025-09-01,O000148,"181,560.10",Appointment Scheduled,open,Pipeline,2025-10-16
+2025-09-01,O000149,"27,920",Appointment Scheduled,open,Pipeline,2025-09-27
+2025-10-01,O000126,"142,840",Contract Sent,open,Commit,2025-10-27
+2025-10-01,O000141,"41,465.76",Appointment Scheduled,open,Pipeline,2025-11-08
+2025-10-01,O000142,"200,020",Qualified To Buy,open,Pipeline,2025-10-12
+2025-10-01,O000143,"37,843.85",Contract Sent,open,Commit,2025-10-15
+2025-10-01,O000146,"21,901.50",Contract Sent,open,Commit,2025-10-11
+2025-10-01,O000148,"181,560.10",Decision Maker Bought-In,open,Best Case,2025-10-16
+2025-10-01,O000149,"27,920",Appointment Scheduled,open,Pipeline,2025-09-27
+2025-10-01,O000151,"18,564.36",Decision Maker Bought-In,open,Best Case,2025-10-04
+2025-10-01,O000152,"56,266.76",Appointment Scheduled,open,Pipeline,2025-10-20
+2025-10-01,O000153,"60,674.67",Appointment Scheduled,open,Pipeline,2025-10-29
+2025-10-01,O000154,"61,250.27",Appointment Scheduled,open,Pipeline,2025-12-14
+2025-11-01,O000141,"41,465.76",Appointment Scheduled,open,Pipeline,2025-11-08
+2025-11-01,O000152,"56,266.76",Qualified To Buy,open,Pipeline,2025-11-21
+2025-11-01,O000154,"61,250.27",Qualified To Buy,open,Pipeline,2025-12-14
+2025-11-01,O000155,"62,071.75",Contract Sent,open,Commit,2025-11-09
+2025-11-01,O000156,"167,495.98",Qualified To Buy,open,Pipeline,2026-01-06
+2025-11-01,O000157,"36,977.92",Decision Maker Bought-In,open,Best Case,2025-11-11
+2025-11-01,O000158,"44,674.32",Appointment Scheduled,open,Pipeline,2025-12-15
+2025-11-01,O000159,"24,700",Qualified To Buy,open,Pipeline,2025-11-07
+2025-12-01,O000154,"61,250.27",Qualified To Buy,open,Pipeline,2025-12-14
+2025-12-01,O000156,"167,495.98",Contract Sent,open,Commit,2026-01-06
+2025-12-01,O000158,"44,674.32",Qualified To Buy,open,Pipeline,2025-12-15
+2025-12-01,O000161,"148,680",Qualified To Buy,open,Pipeline,2026-01-10
+2025-12-01,O000162,"82,626.08",Contract Sent,open,Commit,2025-12-29
+2025-12-01,O000163,"115,214.40",Qualified To Buy,open,Pipeline,2026-01-22
+2025-12-01,O000164,"22,669.16",Qualified To Buy,open,Pipeline,2025-12-27
+2025-12-01,O000165,"28,549.49",Appointment Scheduled,open,Pipeline,2026-01-01
+2025-12-01,O000166,"41,580",Decision Maker Bought-In,open,Best Case,2026-01-22
+2025-12-01,O000168,"17,085",Appointment Scheduled,open,Pipeline,2026-01-31
+2025-12-01,O000169,"33,494.64",Appointment Scheduled,open,Pipeline,2026-01-14
+2025-12-01,O000170,"27,690",Appointment Scheduled,open,Pipeline,2026-01-17
+2025-12-01,O000171,"19,215",Appointment Scheduled,open,Pipeline,2026-01-09
+2026-01-01,O000156,"167,495.98",Contract Sent,open,Commit,2026-01-06
+2026-01-01,O000158,"44,674.32",Decision Maker Bought-In,open,Best Case,2026-02-08
+2026-01-01,O000161,"148,680",Contract Sent,open,Commit,2026-01-10
+2026-01-01,O000162,"82,626.08",Contract Sent,open,Commit,2025-12-29
+2026-01-01,O000163,"115,214.40",Decision Maker Bought-In,open,Best Case,2026-01-22
+2026-01-01,O000165,"28,549.49",Appointment Scheduled,open,Pipeline,2026-01-01
+2026-01-01,O000166,"41,580",Contract Sent,open,Commit,2026-01-22
+2026-01-01,O000168,"17,085",Qualified To Buy,open,Pipeline,2026-01-31
+2026-01-01,O000169,"33,494.64",Decision Maker Bought-In,open,Best Case,2026-01-14
+2026-01-01,O000170,"27,690",Decision Maker Bought-In,open,Best Case,2026-01-17
+2026-01-01,O000171,"19,215",Decision Maker Bought-In,open,Best Case,2026-01-09
+2026-01-01,O000172,"22,559.04",Decision Maker Bought-In,open,Commit,2026-01-04
+2026-01-01,O000173,"49,383.90",Qualified To Buy,open,Pipeline,2026-02-14
+2026-01-01,O000174,"26,279.13",Appointment Scheduled,open,Pipeline,2026-02-15
+2026-01-01,O000175,"19,337.50",Decision Maker Bought-In,open,Best Case,2026-01-21
+2026-01-01,O000176,"18,772.60",Appointment Scheduled,open,Pipeline,2026-02-04
+2026-01-01,O000177,"41,869.67",Appointment Scheduled,open,Pipeline,2026-01-03
+2026-01-01,O000178,"10,740",Appointment Scheduled,open,Pipeline,2026-02-12
+2026-01-01,O000179,"35,663.93",Appointment Scheduled,open,Pipeline,2026-02-14
+2026-02-01,O000158,"44,674.32",Contract Sent,open,Commit,2026-02-08
+2026-02-01,O000168,"17,085",Contract Sent,open,Commit,2026-01-31
+2026-02-01,O000170,"27,690",Decision Maker Bought-In,open,Best Case,2026-02-23
+2026-02-01,O000173,"49,383.90",Decision Maker Bought-In,open,Best Case,2026-02-14
+2026-02-01,O000174,"26,279.13",Qualified To Buy,open,Pipeline,2026-02-15
+2026-02-01,O000178,"10,740",Contract Sent,open,Commit,2026-02-12
+2026-02-01,O000179,"35,663.93",Decision Maker Bought-In,open,Best Case,2026-02-14
+2026-02-01,O000180,"51,517.50",Appointment Scheduled,open,Pipeline,2026-03-07
+2026-02-01,O000181,"35,510",Appointment Scheduled,open,Pipeline,2026-02-09
+2026-02-01,O000182,"31,580.40",Appointment Scheduled,open,Pipeline,2026-02-08
+2026-02-01,O000183,"167,420",Appointment Scheduled,open,Pipeline,2026-04-04
+2026-02-01,O000184,"24,080.88",Appointment Scheduled,open,Pipeline,2026-03-11
+2026-02-01,O000185,"24,411.94",Appointment Scheduled,open,Pipeline,2026-03-05
+2026-03-01,O000180,"51,517.50",Qualified To Buy,open,Pipeline,2026-03-07
+2026-03-01,O000181,"35,510",Appointment Scheduled,open,Pipeline,2026-03-09
+2026-03-01,O000183,"167,420",Appointment Scheduled,open,Pipeline,2026-04-04
+2026-03-01,O000184,"24,080.88",Contract Sent,open,Commit,2026-03-11
+2026-03-01,O000185,"24,411.94",Contract Sent,open,Commit,2026-03-05
+2026-03-01,O000186,"156,856.32",Appointment Scheduled,open,Pipeline,2026-03-07
+2026-03-01,O000187,"18,458.65",Appointment Scheduled,open,Pipeline,2026-04-15
+2026-04-01,O000183,"167,420",Qualified To Buy,open,Pipeline,2026-04-04
+2026-04-01,O000186,"156,856.32",Qualified To Buy,open,Pipeline,2026-04-06
+2026-04-01,O000187,"18,458.65",Qualified To Buy,open,Best Case,2026-04-15
+2026-04-01,O000188,"103,809.54",Decision Maker Bought-In,open,Best Case,2026-04-28
+2026-04-01,O000189,"88,000.02",Qualified To Buy,open,Pipeline,2026-04-29
+2026-04-01,O000190,"31,070",Appointment Scheduled,open,Pipeline,2026-04-16
+2026-04-01,O000192,"107,779.20",Appointment Scheduled,open,Pipeline,2026-05-31
+2026-04-01,O000193,"69,169.43",Appointment Scheduled,open,Pipeline,2026-05-26
+2026-04-01,O000194,"165,500.82",Appointment Scheduled,open,Pipeline,2026-06-14
+2026-04-01,O000195,"26,412.32",Appointment Scheduled,open,Pipeline,2026-05-02
+2026-04-01,O000196,"46,857.56",Appointment Scheduled,open,Pipeline,2026-04-30
+2026-05-01,O000187,"18,458.65",Contract Sent,open,Commit,2026-04-15
+2026-05-01,O000189,"88,000.02",Decision Maker Bought-In,open,Best Case,2026-05-29
+2026-05-01,O000190,"31,070",Appointment Scheduled,open,Pipeline,2026-04-16
+2026-05-01,O000192,"107,779.20",Qualified To Buy,open,Pipeline,2026-05-31
+2026-05-01,O000193,"69,169.43",Appointment Scheduled,open,Pipeline,2026-05-26
+2026-05-01,O000194,"165,500.82",Qualified To Buy,open,Pipeline,2026-06-14
+2026-05-01,O000195,"26,412.32",Appointment Scheduled,open,Pipeline,2026-05-02
+2026-05-01,O000196,"46,857.56",Contract Sent,open,Commit,2026-04-30
+2026-05-01,O000197,"37,422.63",Appointment Scheduled,open,Pipeline,2026-05-24
+2026-05-01,O000198,"72,666.72",Decision Maker Bought-In,open,Best Case,2026-05-23
+2026-05-01,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-05-01,O000200,"22,400",Appointment Scheduled,open,Pipeline,2026-05-09
+2026-05-01,O000201,"17,106.25",Appointment Scheduled,open,Pipeline,2026-06-22
+2026-06-01,O000194,"165,500.82",Contract Sent,open,Commit,2026-06-14
+2026-06-01,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-01,O000201,"17,106.25",Decision Maker Bought-In,open,Best Case,2026-06-22
+2026-06-01,O000202,"24,783.22",Decision Maker Bought-In,open,Best Case,2026-06-15
+2026-06-01,O000203,"70,350.90",Decision Maker Bought-In,open,Best Case,2026-06-30
+2026-06-01,O000204,"47,950",Qualified To Buy,open,Pipeline,2026-08-22
+2026-06-01,O000205,"98,316.11",Appointment Scheduled,open,Pipeline,2026-08-18
+2026-06-01,O000206,"30,680",Appointment Scheduled,open,Pipeline,2026-07-01
+2026-06-01,O000207,"6,412.50",Appointment Scheduled,open,Pipeline,2026-06-25
+2026-06-01,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-07-03
+2026-06-08,O000194,"165,500.82",Contract Sent,open,Commit,2026-06-14
+2026-06-08,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-08,O000201,"17,106.25",Contract Sent,open,Commit,2026-06-22
+2026-06-08,O000202,"24,783.22",Contract Sent,open,Commit,2026-06-15
+2026-06-08,O000203,"70,350.90",Decision Maker Bought-In,open,Best Case,2026-06-30
+2026-06-08,O000204,"47,950",Qualified To Buy,open,Pipeline,2026-08-22
+2026-06-08,O000205,"98,316.11",Appointment Scheduled,open,Pipeline,2026-08-18
+2026-06-08,O000206,"30,680",Appointment Scheduled,open,Pipeline,2026-07-01
+2026-06-08,O000207,"6,412.50",Qualified To Buy,open,Pipeline,2026-06-25
+2026-06-08,O000208,"23,274.05",Appointment Scheduled,open,Pipeline,2026-07-21
+2026-06-08,O000209,"19,488.81",Appointment Scheduled,open,Pipeline,2026-07-30
+2026-06-08,O000210,"45,123.10",Appointment Scheduled,open,Pipeline,2026-07-30
+2026-06-08,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-07-03
+2026-06-15,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-15,O000202,"24,783.22",Contract Sent,open,Commit,2026-06-15
+2026-06-15,O000203,"70,350.90",Decision Maker Bought-In,open,Best Case,2026-06-30
+2026-06-15,O000204,"47,950",Qualified To Buy,open,Pipeline,2026-08-22
+2026-06-15,O000205,"98,316.11",Appointment Scheduled,open,Pipeline,2026-08-18
+2026-06-15,O000206,"30,680",Qualified To Buy,open,Pipeline,2026-07-01
+2026-06-15,O000207,"6,412.50",Decision Maker Bought-In,open,Best Case,2026-06-25
+2026-06-15,O000208,"23,274.05",Appointment Scheduled,open,Pipeline,2026-07-21
+2026-06-15,O000209,"19,488.81",Qualified To Buy,open,Pipeline,2026-07-30
+2026-06-15,O000210,"45,123.10",Appointment Scheduled,open,Pipeline,2026-07-30
+2026-06-15,O000211,"27,230",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-15,O000212,"59,326.50",Appointment Scheduled,open,Pipeline,2026-08-01
+2026-06-15,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-07-03
+2026-06-22,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-22,O000203,"70,350.90",Contract Sent,open,Commit,2026-06-30
+2026-06-22,O000204,"47,950",Qualified To Buy,open,Pipeline,2026-08-22
+2026-06-22,O000205,"98,316.11",Appointment Scheduled,open,Pipeline,2026-08-18
+2026-06-22,O000206,"30,680",Qualified To Buy,open,Pipeline,2026-07-01
+2026-06-22,O000207,"6,412.50",Decision Maker Bought-In,open,Best Case,2026-06-25
+2026-06-22,O000208,"23,274.05",Appointment Scheduled,open,Pipeline,2026-07-21
+2026-06-22,O000209,"19,488.81",Qualified To Buy,open,Pipeline,2026-07-30
+2026-06-22,O000210,"45,123.10",Qualified To Buy,open,Pipeline,2026-07-30
+2026-06-22,O000211,"27,230",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-22,O000212,"59,326.50",Appointment Scheduled,open,Pipeline,2026-08-01
+2026-06-22,O000213,"169,892.10",Appointment Scheduled,open,Pipeline,2026-07-28
+2026-06-22,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-07-03
+2026-06-29,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-29,O000203,"70,350.90",Contract Sent,open,Commit,2026-06-30
+2026-06-29,O000204,"47,950",Qualified To Buy,open,Pipeline,2026-08-22
+2026-06-29,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-06-29,O000207,"6,412.50",Contract Sent,open,Commit,2026-06-25
+2026-06-29,O000208,"23,274.05",Appointment Scheduled,open,Pipeline,2026-07-21
+2026-06-29,O000209,"19,488.81",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-06-29,O000210,"45,123.10",Qualified To Buy,open,Pipeline,2026-07-30
+2026-06-29,O000211,"27,230",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-06-29,O000212,"59,326.50",Qualified To Buy,open,Pipeline,2026-08-01
+2026-06-29,O000213,"169,892.10",Appointment Scheduled,open,Pipeline,2026-07-28
+2026-06-29,O000214,"79,150.56",Appointment Scheduled,open,Pipeline,2026-08-01
+2026-06-29,O000215,"131,885.91",Appointment Scheduled,open,Pipeline,2026-08-10
+2026-06-29,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-07-03
+2026-07-06,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-07-06,O000204,"47,950",Decision Maker Bought-In,open,Best Case,2026-08-22
+2026-07-06,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-07-06,O000208,"23,274.05",Appointment Scheduled,open,Pipeline,2026-07-21
+2026-07-06,O000209,"19,488.81",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-07-06,O000210,"45,123.10",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-07-06,O000211,"27,230",Qualified To Buy,open,Pipeline,2026-08-03
+2026-07-06,O000212,"59,326.50",Qualified To Buy,open,Pipeline,2026-08-01
+2026-07-06,O000213,"169,892.10",Appointment Scheduled,open,Pipeline,2026-07-28
+2026-07-06,O000214,"79,150.56",Qualified To Buy,open,Pipeline,2026-08-01
+2026-07-06,O000215,"131,885.91",Appointment Scheduled,open,Pipeline,2026-08-10
+2026-07-06,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-08-21
+2026-07-06,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-07-13,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-07-13,O000204,"47,950",Decision Maker Bought-In,open,Best Case,2026-08-22
+2026-07-13,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-07-13,O000208,"23,274.05",Appointment Scheduled,open,Pipeline,2026-07-21
+2026-07-13,O000209,"19,488.81",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-07-13,O000210,"45,123.10",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-07-13,O000211,"27,230",Qualified To Buy,open,Pipeline,2026-08-03
+2026-07-13,O000212,"59,326.50",Decision Maker Bought-In,open,Best Case,2026-08-01
+2026-07-13,O000213,"169,892.10",Appointment Scheduled,open,Pipeline,2026-07-28
+2026-07-13,O000214,"79,150.56",Qualified To Buy,open,Pipeline,2026-08-01
+2026-07-13,O000215,"131,885.91",Appointment Scheduled,open,Pipeline,2026-08-10
+2026-07-13,O000216,"40,336.81",Appointment Scheduled,open,Pipeline,2026-09-12
+2026-07-13,O000217,"249,006.12",Appointment Scheduled,open,Pipeline,2026-09-02
+2026-07-13,O000237,"85,636.32",Appointment Scheduled,open,Pipeline,2026-08-21
+2026-07-13,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-07-20,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-07-20,O000204,"47,950",Decision Maker Bought-In,open,Best Case,2026-08-22
+2026-07-20,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-07-20,O000209,"19,488.81",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-07-20,O000210,"45,123.10",Decision Maker Bought-In,open,Best Case,2026-07-30
+2026-07-20,O000211,"27,230",Qualified To Buy,open,Pipeline,2026-08-03
+2026-07-20,O000212,"59,326.50",Decision Maker Bought-In,open,Best Case,2026-08-01
+2026-07-20,O000213,"169,892.10",Appointment Scheduled,open,Pipeline,2026-07-28
+2026-07-20,O000214,"79,150.56",Decision Maker Bought-In,open,Best Case,2026-08-01
+2026-07-20,O000215,"131,885.91",Appointment Scheduled,open,Pipeline,2026-08-10
+2026-07-20,O000216,"40,336.81",Appointment Scheduled,open,Pipeline,2026-09-12
+2026-07-20,O000217,"249,006.12",Appointment Scheduled,open,Pipeline,2026-09-02
+2026-07-20,O000218,"47,454.50",Appointment Scheduled,open,Pipeline,2026-08-14
+2026-07-20,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-08-21
+2026-07-20,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-07-27,O000199,"121,890.06",Appointment Scheduled,open,Pipeline,2026-08-03
+2026-07-27,O000204,"47,950",Contract Sent,open,Commit,2026-08-22
+2026-07-27,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-07-27,O000209,"19,488.81",Contract Sent,open,Commit,2026-07-30
+2026-07-27,O000210,"45,123.10",Contract Sent,open,Commit,2026-07-30
+2026-07-27,O000212,"59,326.50",Contract Sent,open,Commit,2026-08-01
+2026-07-27,O000214,"79,150.56",Contract Sent,open,Commit,2026-08-01
+2026-07-27,O000215,"131,885.91",Appointment Scheduled,open,Pipeline,2026-08-10
+2026-07-27,O000216,"40,336.81",Appointment Scheduled,open,Pipeline,2026-09-12
+2026-07-27,O000217,"249,006.12",Appointment Scheduled,open,Pipeline,2026-09-02
+2026-07-27,O000218,"47,454.50",Appointment Scheduled,open,Pipeline,2026-08-14
+2026-07-27,O000219,"15,307.50",Appointment Scheduled,open,Pipeline,2026-10-23
+2026-07-27,O000220,"20,930.40",Appointment Scheduled,open,Pipeline,2026-08-07
+2026-07-27,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-08-21
+2026-07-27,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-08-03,O000204,"47,950",Contract Sent,open,Commit,2026-08-22
+2026-08-03,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-08-03,O000210,"45,123.10",Contract Sent,open,Commit,2026-07-30
+2026-08-03,O000212,"59,326.50",Contract Sent,open,Commit,2026-08-01
+2026-08-03,O000214,"79,150.56",Contract Sent,open,Commit,2026-08-01
+2026-08-03,O000216,"40,336.81",Qualified To Buy,open,Pipeline,2026-09-12
+2026-08-03,O000217,"249,006.12",Appointment Scheduled,open,Pipeline,2026-09-02
+2026-08-03,O000218,"47,454.50",Appointment Scheduled,open,Pipeline,2026-08-14
+2026-08-03,O000219,"15,307.50",Appointment Scheduled,open,Pipeline,2026-10-23
+2026-08-03,O000220,"20,930.40",Appointment Scheduled,open,Pipeline,2026-08-07
+2026-08-03,O000221,"187,310",Appointment Scheduled,open,Pipeline,2026-08-17
+2026-08-03,O000222,"24,435",Appointment Scheduled,open,Pipeline,2026-09-09
+2026-08-03,O000223,"21,910.53",Appointment Scheduled,open,Pipeline,2026-09-07
+2026-08-03,O000224,"46,492.80",Appointment Scheduled,open,Pipeline,2026-08-17
+2026-08-03,O000225,"147,215.20",Appointment Scheduled,open,Pipeline,2026-10-29
+2026-08-03,O000235,"172,502.72",Appointment Scheduled,open,Pipeline,2026-10-16
+2026-08-03,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-08-21
+2026-08-03,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-08-10,O000204,"47,950",Contract Sent,open,Commit,2026-08-22
+2026-08-10,O000205,"98,316.11",Qualified To Buy,open,Pipeline,2026-08-18
+2026-08-10,O000210,"45,123.10",Contract Sent,open,Commit,2026-07-30
+2026-08-10,O000212,"59,326.50",Contract Sent,open,Commit,2026-08-01
+2026-08-10,O000216,"40,336.81",Qualified To Buy,open,Pipeline,2026-09-12
+2026-08-10,O000217,"249,006.12",Qualified To Buy,open,Pipeline,2026-09-02
+2026-08-10,O000218,"47,454.50",Qualified To Buy,open,Pipeline,2026-08-14
+2026-08-10,O000219,"15,307.50",Appointment Scheduled,open,Pipeline,2026-10-23
+2026-08-10,O000221,"187,310",Qualified To Buy,open,Pipeline,2026-08-17
+2026-08-10,O000222,"24,435",Appointment Scheduled,open,Pipeline,2026-09-09
+2026-08-10,O000223,"21,910.53",Appointment Scheduled,open,Pipeline,2026-09-07
+2026-08-10,O000224,"46,492.80",Appointment Scheduled,open,Pipeline,2026-08-17
+2026-08-10,O000225,"147,215.20",Appointment Scheduled,open,Pipeline,2026-10-29
+2026-08-10,O000235,"172,502.72",Appointment Scheduled,open,Pipeline,2026-10-16
+2026-08-10,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-08-21
+2026-08-10,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-08-17,O000204,"47,950",Contract Sent,open,Commit,2026-08-22
+2026-08-17,O000216,"40,336.81",Decision Maker Bought-In,open,Best Case,2026-09-12
+2026-08-17,O000217,"249,006.12",Qualified To Buy,open,Pipeline,2026-09-02
+2026-08-17,O000218,"47,454.50",Qualified To Buy,open,Pipeline,2026-08-14
+2026-08-17,O000219,"15,307.50",Qualified To Buy,open,Pipeline,2026-10-23
+2026-08-17,O000221,"187,310",Qualified To Buy,open,Best Case,2026-09-07
+2026-08-17,O000222,"24,435",Appointment Scheduled,open,Pipeline,2026-09-09
+2026-08-17,O000223,"21,910.53",Qualified To Buy,open,Pipeline,2026-09-07
+2026-08-17,O000224,"46,492.80",Qualified To Buy,open,Pipeline,2026-08-17
+2026-08-17,O000225,"147,215.20",Appointment Scheduled,open,Pipeline,2026-10-29
+2026-08-17,O000226,"23,309.55",Qualified To Buy,open,Pipeline,2026-09-20
+2026-08-17,O000235,"172,502.72",Appointment Scheduled,open,Pipeline,2026-10-16
+2026-08-17,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-08-21
+2026-08-17,O000246,"18,020",Appointment Scheduled,open,Pipeline,2027-01-10
+2026-08-24,O000204,"47,950",Contract Sent,open,Commit,2026-09-15
+2026-08-24,O000216,"40,336.81",Contract Sent,open,Commit,2026-09-12
+2026-08-24,O000217,"249,006.12",Decision Maker Bought-In,open,Best Case,2026-09-02
+2026-08-24,O000218,"47,454.50",Qualified To Buy,open,Pipeline,2026-08-14
+2026-08-24,O000219,"15,307.50",Qualified To Buy,open,Pipeline,2026-10-23
+2026-08-24,O000221,"187,310",Qualified To Buy,open,Best Case,2026-09-07
+2026-08-24,O000222,"24,435",Appointment Scheduled,open,Pipeline,2026-09-09
+2026-08-24,O000223,"21,910.53",Contract Sent,open,Commit,2026-09-07
+2026-08-24,O000224,"46,492.80",Qualified To Buy,open,Pipeline,2026-08-17
+2026-08-24,O000225,"147,215.20",Appointment Scheduled,open,Pipeline,2026-10-29
+2026-08-24,O000226,"23,309.55",Qualified To Buy,open,Pipeline,2026-09-20
+2026-08-24,O000227,"39,177.90",Appointment Scheduled,open,Pipeline,2026-09-01
+2026-08-24,O000235,"172,502.72",Appointment Scheduled,open,Pipeline,2026-10-16
+2026-08-24,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-10-10
+2026-08-24,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-08-31,O000204,"47,950",Contract Sent,open,Commit,2026-09-15
+2026-08-31,O000216,"40,336.81",Contract Sent,open,Commit,2026-09-12
+2026-08-31,O000217,"249,006.12",Decision Maker Bought-In,open,Best Case,2026-09-02
+2026-08-31,O000218,"47,454.50",Qualified To Buy,open,Pipeline,2026-08-14
+2026-08-31,O000219,"15,307.50",Decision Maker Bought-In,open,Best Case,2026-10-23
+2026-08-31,O000221,"187,310",Contract Sent,open,Commit,2026-09-07
+2026-08-31,O000222,"24,435",Qualified To Buy,open,Pipeline,2026-09-09
+2026-08-31,O000225,"147,215.20",Decision Maker Bought-In,open,Best Case,2026-10-29
+2026-08-31,O000226,"23,309.55",Decision Maker Bought-In,open,Best Case,2026-09-20
+2026-08-31,O000227,"39,177.90",Qualified To Buy,open,Pipeline,2026-09-01
+2026-08-31,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-08-31,O000234,"80,474.25",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-08-31,O000235,"172,502.72",Appointment Scheduled,open,Pipeline,2026-10-16
+2026-08-31,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-10-10
+2026-08-31,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-08-31,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-09-07,O000204,"47,950",Contract Sent,open,Commit,2026-09-15
+2026-09-07,O000217,"249,006.12",Decision Maker Bought-In,open,Best Case,2026-09-02
+2026-09-07,O000219,"15,307.50",Decision Maker Bought-In,open,Best Case,2026-10-23
+2026-09-07,O000222,"24,435",Qualified To Buy,open,Pipeline,2026-09-09
+2026-09-07,O000225,"147,215.20",Decision Maker Bought-In,open,Best Case,2026-10-29
+2026-09-07,O000226,"23,309.55",Contract Sent,open,Commit,2026-09-20
+2026-09-07,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-09-07,O000229,"151,804.20",Appointment Scheduled,open,Pipeline,2026-10-23
+2026-09-07,O000230,"27,967.50",Appointment Scheduled,open,Pipeline,2026-10-10
+2026-09-07,O000234,"80,474.25",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-09-07,O000235,"172,502.72",Appointment Scheduled,open,Pipeline,2026-10-16
+2026-09-07,O000236,"138,097.05",Appointment Scheduled,open,Pipeline,2026-12-13
+2026-09-07,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-10-10
+2026-09-07,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-09-07,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-09-14,O000204,"47,950",Contract Sent,open,Commit,2026-10-09
+2026-09-14,O000217,"249,006.12",Decision Maker Bought-In,open,Best Case,2026-09-02
+2026-09-14,O000219,"15,307.50",Decision Maker Bought-In,open,Best Case,2026-10-23
+2026-09-14,O000225,"147,215.20",Decision Maker Bought-In,open,Best Case,2026-10-29
+2026-09-14,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-09-14,O000229,"151,804.20",Appointment Scheduled,open,Pipeline,2026-10-23
+2026-09-14,O000230,"27,967.50",Appointment Scheduled,open,Pipeline,2026-10-10
+2026-09-14,O000234,"80,474.25",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-09-14,O000235,"172,502.72",Qualified To Buy,open,Pipeline,2026-10-16
+2026-09-14,O000236,"138,097.05",Appointment Scheduled,open,Pipeline,2026-12-13
+2026-09-14,O000237,"85,636.32",Qualified To Buy,open,Pipeline,2026-10-10
+2026-09-14,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-09-14,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-09-21,O000204,"47,950",Contract Sent,open,Commit,2026-10-09
+2026-09-21,O000219,"15,307.50",Decision Maker Bought-In,open,Best Case,2026-10-23
+2026-09-21,O000225,"147,215.20",Contract Sent,open,Commit,2026-10-29
+2026-09-21,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-09-21,O000229,"151,804.20",Appointment Scheduled,open,Pipeline,2026-10-23
+2026-09-21,O000230,"27,967.50",Qualified To Buy,open,Pipeline,2026-10-10
+2026-09-21,O000234,"80,474.25",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-09-21,O000235,"172,502.72",Qualified To Buy,open,Pipeline,2026-10-16
+2026-09-21,O000236,"138,097.05",Appointment Scheduled,open,Pipeline,2026-12-13
+2026-09-21,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-10-10
+2026-09-21,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-09-21,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-09-28,O000204,"47,950",Contract Sent,open,Commit,2026-10-09
+2026-09-28,O000219,"15,307.50",Contract Sent,open,Commit,2026-10-23
+2026-09-28,O000225,"147,215.20",Contract Sent,open,Commit,2026-10-29
+2026-09-28,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-09-28,O000229,"151,804.20",Qualified To Buy,open,Pipeline,2026-10-23
+2026-09-28,O000230,"27,967.50",Decision Maker Bought-In,open,Best Case,2026-10-10
+2026-09-28,O000231,"21,642.45",Appointment Scheduled,open,Pipeline,2026-11-05
+2026-09-28,O000234,"80,474.25",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-09-28,O000235,"172,502.72",Qualified To Buy,open,Pipeline,2026-10-16
+2026-09-28,O000236,"138,097.05",Appointment Scheduled,open,Pipeline,2026-12-13
+2026-09-28,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-10-10
+2026-09-28,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-09-28,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-05,O000204,"47,950",Contract Sent,open,Commit,2026-10-09
+2026-10-05,O000219,"15,307.50",Contract Sent,open,Commit,2026-10-23
+2026-10-05,O000225,"147,215.20",Contract Sent,open,Commit,2026-10-29
+2026-10-05,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-10-05,O000229,"151,804.20",Qualified To Buy,open,Pipeline,2026-10-23
+2026-10-05,O000230,"27,967.50",Decision Maker Bought-In,open,Commit,2026-10-10
+2026-10-05,O000231,"21,642.45",Qualified To Buy,open,Pipeline,2026-11-05
+2026-10-05,O000232,"22,551.01",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-05,O000233,"26,176.70",Qualified To Buy,open,Pipeline,2026-10-14
+2026-10-05,O000234,"80,474.25",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-10-05,O000235,"172,502.72",Qualified To Buy,open,Pipeline,2026-10-16
+2026-10-05,O000236,"138,097.05",Appointment Scheduled,open,Pipeline,2026-12-13
+2026-10-05,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-10-10
+2026-10-05,O000246,"18,020",Qualified To Buy,open,Pipeline,2027-01-10
+2026-10-05,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-12,O000219,"15,307.50",Contract Sent,open,Commit,2026-10-23
+2026-10-12,O000225,"147,215.20",Contract Sent,open,Commit,2026-10-29
+2026-10-12,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-10-12,O000229,"151,804.20",Qualified To Buy,open,Pipeline,2026-10-23
+2026-10-12,O000230,"27,967.50",Decision Maker Bought-In,open,Commit,2026-10-10
+2026-10-12,O000231,"21,642.45",Decision Maker Bought-In,open,Best Case,2026-11-05
+2026-10-12,O000232,"22,551.01",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-12,O000233,"26,176.70",Decision Maker Bought-In,open,Best Case,2026-10-14
+2026-10-12,O000234,"80,474.25",Qualified To Buy,open,Pipeline,2026-11-13
+2026-10-12,O000235,"172,502.72",Qualified To Buy,open,Pipeline,2026-10-16
+2026-10-12,O000236,"138,097.05",Appointment Scheduled,open,Pipeline,2026-12-13
+2026-10-12,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-11-28
+2026-10-12,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-10-12,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-12,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-10-19,O000225,"147,215.20",Contract Sent,open,Commit,2026-10-29
+2026-10-19,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-10-19,O000229,"151,804.20",Decision Maker Bought-In,open,Best Case,2026-10-23
+2026-10-19,O000231,"21,642.45",Decision Maker Bought-In,open,Best Case,2026-11-05
+2026-10-19,O000232,"22,551.01",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-19,O000234,"80,474.25",Qualified To Buy,open,Pipeline,2026-11-13
+2026-10-19,O000235,"172,502.72",Decision Maker Bought-In,open,Best Case,2026-12-27
+2026-10-19,O000236,"138,097.05",Qualified To Buy,open,Pipeline,2026-12-13
+2026-10-19,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-11-28
+2026-10-19,O000238,"25,253.28",Appointment Scheduled,open,Pipeline,2026-10-28
+2026-10-19,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-10-19,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-19,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-10-26,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-10-26,O000229,"151,804.20",Decision Maker Bought-In,open,Best Case,2026-11-22
+2026-10-26,O000231,"21,642.45",Contract Sent,open,Commit,2026-11-05
+2026-10-26,O000232,"22,551.01",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-26,O000234,"80,474.25",Qualified To Buy,open,Pipeline,2026-11-13
+2026-10-26,O000235,"172,502.72",Decision Maker Bought-In,open,Best Case,2026-12-27
+2026-10-26,O000236,"138,097.05",Qualified To Buy,open,Pipeline,2026-12-13
+2026-10-26,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-11-28
+2026-10-26,O000238,"25,253.28",Decision Maker Bought-In,open,Best Case,2026-10-28
+2026-10-26,O000239,"48,528.97",Appointment Scheduled,open,Pipeline,2027-01-22
+2026-10-26,O000240,"74,750.01",Appointment Scheduled,open,Pipeline,2027-01-08
+2026-10-26,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-10-26,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-10-26,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-11-02,O000228,"19,903.60",Appointment Scheduled,open,Pipeline,2026-11-11
+2026-11-02,O000229,"151,804.20",Decision Maker Bought-In,open,Best Case,2026-11-22
+2026-11-02,O000234,"80,474.25",Qualified To Buy,open,Pipeline,2026-11-13
+2026-11-02,O000235,"172,502.72",Decision Maker Bought-In,open,Best Case,2026-12-27
+2026-11-02,O000236,"138,097.05",Qualified To Buy,open,Pipeline,2026-12-13
+2026-11-02,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-11-28
+2026-11-02,O000239,"48,528.97",Appointment Scheduled,open,Pipeline,2027-01-22
+2026-11-02,O000240,"74,750.01",Appointment Scheduled,open,Pipeline,2027-01-08
+2026-11-02,O000241,"7,403.70",Appointment Scheduled,open,Pipeline,2026-11-13
+2026-11-02,O000242,"86,834.16",Appointment Scheduled,open,Pipeline,2026-12-11
+2026-11-02,O000243,"148,780.26",Appointment Scheduled,open,Pipeline,2027-01-18
+2026-11-02,O000244,"22,630",Appointment Scheduled,open,Pipeline,2026-12-01
+2026-11-02,O000245,"21,250",Appointment Scheduled,open,Pipeline,2026-12-07
+2026-11-02,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-11-02,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-11-02,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-11-09,O000229,"151,804.20",Contract Sent,open,Commit,2026-11-22
+2026-11-09,O000234,"80,474.25",Qualified To Buy,open,Pipeline,2026-11-13
+2026-11-09,O000235,"172,502.72",Decision Maker Bought-In,open,Best Case,2026-12-27
+2026-11-09,O000236,"138,097.05",Qualified To Buy,open,Pipeline,2026-12-13
+2026-11-09,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-11-28
+2026-11-09,O000239,"48,528.97",Appointment Scheduled,open,Pipeline,2027-01-22
+2026-11-09,O000240,"74,750.01",Qualified To Buy,open,Pipeline,2027-01-08
+2026-11-09,O000241,"7,403.70",Qualified To Buy,open,Pipeline,2026-11-13
+2026-11-09,O000242,"86,834.16",Appointment Scheduled,open,Pipeline,2026-12-11
+2026-11-09,O000243,"148,780.26",Appointment Scheduled,open,Pipeline,2027-01-18
+2026-11-09,O000244,"22,630",Appointment Scheduled,open,Pipeline,2026-12-01
+2026-11-09,O000245,"21,250",Appointment Scheduled,open,Pipeline,2026-12-07
+2026-11-09,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-11-09,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-11-09,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-11-16,O000229,"151,804.20",Contract Sent,open,Commit,2026-11-22
+2026-11-16,O000234,"80,474.25",Decision Maker Bought-In,open,Best Case,2026-12-28
+2026-11-16,O000235,"172,502.72",Decision Maker Bought-In,open,Best Case,2026-12-27
+2026-11-16,O000236,"138,097.05",Qualified To Buy,open,Pipeline,2026-12-13
+2026-11-16,O000237,"85,636.32",Decision Maker Bought-In,open,Best Case,2026-11-28
+2026-11-16,O000239,"48,528.97",Appointment Scheduled,open,Pipeline,2027-01-22
+2026-11-16,O000240,"74,750.01",Qualified To Buy,open,Pipeline,2027-01-08
+2026-11-16,O000242,"86,834.16",Qualified To Buy,open,Pipeline,2026-12-11
+2026-11-16,O000243,"148,780.26",Appointment Scheduled,open,Pipeline,2027-01-18
+2026-11-16,O000244,"22,630",Qualified To Buy,open,Pipeline,2026-12-01
+2026-11-16,O000245,"21,250",Appointment Scheduled,open,Pipeline,2026-12-07
+2026-11-16,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-11-16,O000248,"14,030",Appointment Scheduled,open,Pipeline,2026-10-30
+2026-11-16,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-11-16,O000257,"41,400",Appointment Scheduled,open,Pipeline,2027-01-29
+2026-11-23,O000234,"80,474.25",Decision Maker Bought-In,open,Best Case,2026-12-28
+2026-11-23,O000235,"172,502.72",Decision Maker Bought-In,open,Best Case,2026-12-27
+2026-11-23,O000236,"138,097.05",Qualified To Buy,open,Pipeline,2026-12-13
+2026-11-23,O000237,"85,636.32",Contract Sent,open,Commit,2026-11-28
+2026-11-23,O000239,"48,528.97",Appointment Scheduled,open,Pipeline,2027-01-22
+2026-11-23,O000240,"74,750.01",Qualified To Buy,open,Pipeline,2027-01-08
+2026-11-23,O000242,"86,834.16",Qualified To Buy,open,Pipeline,2026-12-11
+2026-11-23,O000243,"148,780.26",Qualified To Buy,open,Pipeline,2027-01-18
+2026-11-23,O000244,"22,630",Decision Maker Bought-In,open,Best Case,2026-12-01
+2026-11-23,O000245,"21,250",Appointment Scheduled,open,Pipeline,2026-12-07
+2026-11-23,O000246,"18,020",Decision Maker Bought-In,open,Best Case,2027-01-10
+2026-11-23,O000247,"168,525.06",Appointment Scheduled,open,Pipeline,2027-01-05
+2026-11-23,O000248,"14,030",Qualified To Buy,open,Pipeline,2026-10-30
+2026-11-23,O000249,"32,586.57",Appointment Scheduled,open,Pipeline,2027-05-01
+2026-11-23,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-11-23,O000257,"41,400",Appointment Scheduled,open,Pipeline,2027-01-29
+2026-11-30,O000234,"80,474.25",Decision Maker Bought-In,open,Best Case,2027-02-12
+2026-11-30,O000235,"172,502.72",Contract Sent,open,Commit,2026-12-27
+2026-11-30,O000236,"138,097.05",Decision Maker Bought-In,open,Best Case,2027-02-02
+2026-11-30,O000237,"85,636.32",Contract Sent,open,Commit,2027-01-17
+2026-11-30,O000239,"48,528.97",Appointment Scheduled,open,Pipeline,2027-04-24
+2026-11-30,O000240,"74,750.01",Qualified To Buy,open,Pipeline,2027-02-07
+2026-11-30,O000242,"86,834.16",Qualified To Buy,open,Pipeline,2027-01-11
+2026-11-30,O000243,"148,780.26",Qualified To Buy,open,Pipeline,2027-01-18
+2026-11-30,O000245,"21,250",Qualified To Buy,open,Pipeline,2027-01-09
+2026-11-30,O000246,"18,020",Contract Sent,open,Commit,2027-01-10
+2026-11-30,O000247,"168,525.06",Appointment Scheduled,open,Pipeline,2027-02-07
+2026-11-30,O000248,"14,030",Qualified To Buy,open,Pipeline,2026-10-30
+2026-11-30,O000249,"32,586.57",Appointment Scheduled,open,Pipeline,2027-05-01
+2026-11-30,O000250,"22,237.52",Appointment Scheduled,open,Pipeline,2027-02-07
+2026-11-30,O000251,"74,814",Appointment Scheduled,open,Pipeline,2027-01-30
+2026-11-30,O000252,"39,253.35",Appointment Scheduled,open,Pipeline,2027-01-23
+2026-11-30,O000253,"24,138.03",Appointment Scheduled,open,Pipeline,2027-01-07
+2026-11-30,O000254,"55,223.72",Appointment Scheduled,open,Pipeline,2027-02-12
+2026-11-30,O000255,"19,847.50",Appointment Scheduled,open,Pipeline,2027-01-20
+2026-11-30,O000256,"28,598",Appointment Scheduled,open,Pipeline,2027-01-03
+2026-11-30,O000257,"41,400",Appointment Scheduled,open,Pipeline,2027-01-29

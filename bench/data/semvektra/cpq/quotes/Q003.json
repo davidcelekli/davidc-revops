@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "6 Example Road",
+    "billing_contact": "Alder Daja",
+    "billing_email": "ap@maevport.example",
+    "company_number": "CN-46460",
+    "name": "Maevport LLC",
+    "phone": "555-0135",
+    "po_number": "PO-4392",
+    "registered_address": "81 Example Road",
+    "tax_id": "EX-TAX-424379"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+      "quantity": "34",
+      "sku": "SMV-DEDIC-ENDPO"
+    }
+  ],
+  "name": "Order form: Maevport LLC",
+  "signatories": [
+    {
+      "email": "alder.daja@maevport.example",
+      "name": "Alder Daja",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vero.trourkesk@semvektra.example",
+      "name": "Vero Trourkesk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Maevport LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SEMV-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Semvektra Inc.",
+    "seller_name": "Semvektra",
+    "use_case": "Analytics for Maevport LLC"
+  }
+}

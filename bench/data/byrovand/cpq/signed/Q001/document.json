@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tylwir Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Tarkste",
+      "email": "pell.tarkste@tylwir.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Moss Bolaend",
+      "email": "moss.bolaend@byrovand.example",
+      "title": "Key Account Manager"
+    }
+  ],
+  "files": {
+    "document.md": "19091dc3634b7bc9e73dbe160e6cb911244dc1e096bced19c447d164da918bbc",
+    "document.html": "be04570059b945a7626a966b93c1155740cb9a426d64611fb69e946a040e5e3d",
+    "document.pdf": "7a3f947d9f93111513e2385d5192c97af77a71205df7a5704361aa6cdd8be43f"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "037ba4d38833c8ac4e20a168e64e8fd5dbd3c959b9eddd190696f396c89d1a9d",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

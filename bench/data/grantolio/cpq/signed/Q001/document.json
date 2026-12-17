@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Meirngrae",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yuki Cothhaess",
+      "email": "yuki.cothhaess@meirngrae.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Geizo",
+      "email": "dorin.geizo@grantolio.example",
+      "title": "First Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "cbeb72a71e721de81ecc900f5c5203106dca4043230f980d8efcd4fa58763206",
+    "document.html": "f0ec01ec5276657a540084a919c0a988d458860dec9c75b9c1c923bb1d1d5311",
+    "document.pdf": "4c60b852ec135951bd7741b287fea0e0688f1698cfca57d158d6596a65a72b2e"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "6aa0ab1d0e16f298d49373f59ed4c9116826bdda8f3fca2194cc8183614e6ab7",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

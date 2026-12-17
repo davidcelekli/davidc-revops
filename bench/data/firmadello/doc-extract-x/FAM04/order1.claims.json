@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "auto_renewal",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "true-2",
+      "page": 1,
+      "quote": "What we promise is a ceiling: for the same products and volumes, the new price will never be more than 7% above the old one.",
+      "value": 7
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The inspections included in the annual service plan must be requested during the plan year.",
+      "value": false
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer: Zygate BV",
+      "value": "Zygate BV"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Total Contract Value: $54,000.00",
+      "value": "54000.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "What we promise is a ceiling: for the same products and volumes, the new price will never be more than 7% above the old one.",
+      "value": 8
+    },
+    {
+      "field": "price_uplift_cap",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "What we promise is a ceiling: for the same products and volumes, the new price will never be more than 14% above the old one.",
+      "value": 7
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "claims": [
+    {
+      "field": "unused_commitment_rollover",
+      "id": "true-1",
+      "page": 4,
+      "quote": "Entitlements unconsumed at the close of a Contract Year shall lapse, and Customer shall have no right to apply them in any later period or to claim any repayment in respect thereof.",
+      "value": false
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 4,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": false
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 55,740.00",
+      "value": "55740.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Signature Date: 20 July 2025",
+      "value": "2025-07-20"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Myskrou",
+      "value": "Myskrou"
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 4,
+      "quote": "The last day covered by what you are paying for is 31 July 2027, which makes 24 months in all.",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "unused_commitment_rollover",
+      "id": "wrongvalue-7",
+      "page": 4,
+      "quote": "Entitlements unconsumed at the close of a Contract Year shall lapse, and Customer shall have no right to apply them in any later period or to claim any repayment in respect thereof.",
+      "value": true
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 4,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    },
+    {
+      "field": "overage_rate",
+      "id": "wrongpage-9",
+      "page": 5,
+      "quote": "For each seat consumed beyond the quota the Provider charges EUR 2.60, without any prior order by the Customer being needed.",
+      "value": "2.60"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-10",
+      "page": 4,
+      "quote": "Total Contract Value: EUR 62,740.00",
+      "value": "55740.00"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-11",
+      "page": 4,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

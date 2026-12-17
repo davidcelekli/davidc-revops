@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BETO-Q004",
+      "quote_sha256": "5f0b3ec7760363296fda8063352bba6520244c00b3434aa108b3c19edaf9e2d8",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Laebroth",
+          "email": "quin.laebroth@theirfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bryn Gromly",
+          "email": "bryn.gromly@betonrix.example"
+        }
+      ],
+      "document_sha256": "19d9c17d058c88e20531068a5dd20522903e5ebb42879ade1d4d0bc5790f8adb",
+      "manifest_sha256": "c876c6925607436fd96838432f471bcb52f2178eba273e5d7dd7e7c96c7da3d4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "117cd84104625ac0542c77c9ffa23925ad0f8ac088423ad0a890e2c2b8acaf68"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Laebroth",
+      "email": "quin.laebroth@theirfield.example",
+      "signature_text": "Quin Laebroth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "19d9c17d058c88e20531068a5dd20522903e5ebb42879ade1d4d0bc5790f8adb",
+      "manifest_sha256": "c876c6925607436fd96838432f471bcb52f2178eba273e5d7dd7e7c96c7da3d4",
+      "prev_hash": "117cd84104625ac0542c77c9ffa23925ad0f8ac088423ad0a890e2c2b8acaf68",
+      "hash": "c817b9c36827f165e2edb14e75228417243a37c7c4cbfcb4c638885da54b94b1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bryn Gromly",
+      "email": "bryn.gromly@betonrix.example",
+      "signature_text": "Bryn Gromly",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "19d9c17d058c88e20531068a5dd20522903e5ebb42879ade1d4d0bc5790f8adb",
+      "manifest_sha256": "c876c6925607436fd96838432f471bcb52f2178eba273e5d7dd7e7c96c7da3d4",
+      "prev_hash": "c817b9c36827f165e2edb14e75228417243a37c7c4cbfcb4c638885da54b94b1",
+      "hash": "51e697b46cf3af730ce1a1e66f77e1e871f566566db3376aa9690a3c13336948"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "19d9c17d058c88e20531068a5dd20522903e5ebb42879ade1d4d0bc5790f8adb",
+      "manifest_sha256": "c876c6925607436fd96838432f471bcb52f2178eba273e5d7dd7e7c96c7da3d4",
+      "prev_hash": "51e697b46cf3af730ce1a1e66f77e1e871f566566db3376aa9690a3c13336948",
+      "hash": "1319fc8e0b4ba59e51dbb10439809ba5ed8df4f99148bd88f7fd260d419ab54f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b197fb78f49ffd5c674d11aa6493ca3b6afb7b496e967638506c82ef1055bbb3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "19d9c17d058c88e20531068a5dd20522903e5ebb42879ade1d4d0bc5790f8adb",
+      "manifest_sha256": "c876c6925607436fd96838432f471bcb52f2178eba273e5d7dd7e7c96c7da3d4",
+      "prev_hash": "1319fc8e0b4ba59e51dbb10439809ba5ed8df4f99148bd88f7fd260d419ab54f",
+      "hash": "a5535adf4a29b8fb6dab88b12608d763213e201df509e869d681d9b984cba317"
+    }
+  ]
+}

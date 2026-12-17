@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MOPS-Q009",
+      "quote_sha256": "05bcc418e2c2e2a878f22f218e4ac3ae403bbd8eef8ad9dba1b48e7afb6181d0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Teo Vaerndra",
+          "email": "teo.vaerndra@jibase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Shaerntheiv",
+          "email": "odo.shaerntheiv@mopsworth.example"
+        }
+      ],
+      "document_sha256": "531551ff11c9476adad5283a3869620def6415d01c8509eb4474df2b89a959b5",
+      "manifest_sha256": "2c3acd873225e1adee2f83ab8578ada5b0602e18042aa6667adb0ece174d1562",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "71ef443aa0d421c29422292c321602567cf33057849e02036dd158feb023cafb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Teo Vaerndra",
+      "email": "teo.vaerndra@jibase.example",
+      "signature_text": "Teo Vaerndra",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "531551ff11c9476adad5283a3869620def6415d01c8509eb4474df2b89a959b5",
+      "manifest_sha256": "2c3acd873225e1adee2f83ab8578ada5b0602e18042aa6667adb0ece174d1562",
+      "prev_hash": "71ef443aa0d421c29422292c321602567cf33057849e02036dd158feb023cafb",
+      "hash": "2809ae37a3eeaef720128a75fd1b35ba112af75ea8877e5c42cf7531c45de770"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Shaerntheiv",
+      "email": "odo.shaerntheiv@mopsworth.example",
+      "signature_text": "Odo Shaerntheiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "531551ff11c9476adad5283a3869620def6415d01c8509eb4474df2b89a959b5",
+      "manifest_sha256": "2c3acd873225e1adee2f83ab8578ada5b0602e18042aa6667adb0ece174d1562",
+      "prev_hash": "2809ae37a3eeaef720128a75fd1b35ba112af75ea8877e5c42cf7531c45de770",
+      "hash": "d83fa487500b2035b645b23f248beca732c5af2433ce851555ad344625033bd8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "531551ff11c9476adad5283a3869620def6415d01c8509eb4474df2b89a959b5",
+      "manifest_sha256": "2c3acd873225e1adee2f83ab8578ada5b0602e18042aa6667adb0ece174d1562",
+      "prev_hash": "d83fa487500b2035b645b23f248beca732c5af2433ce851555ad344625033bd8",
+      "hash": "7767463e7f0b64a92c1dd726d2a555b6d4ec8946f2e24319925d4558ba86f89c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "697a917f7fad5c7ee0b1529c8da619f989089bc4c953ad7f5910aa11733ae9a3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "531551ff11c9476adad5283a3869620def6415d01c8509eb4474df2b89a959b5",
+      "manifest_sha256": "2c3acd873225e1adee2f83ab8578ada5b0602e18042aa6667adb0ece174d1562",
+      "prev_hash": "7767463e7f0b64a92c1dd726d2a555b6d4ec8946f2e24319925d4558ba86f89c",
+      "hash": "9ef798ded5d812e96342e96d08eaad7bddf0f8386766c819afd9e277bb92d6fb"
+    }
+  ]
+}

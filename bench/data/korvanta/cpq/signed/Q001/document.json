@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ryrnmurk",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ilse Gourkthaelt",
+      "email": "ilse.gourkthaelt@ryrnmurk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Prisyx",
+      "email": "fia.prisyx@korvanta.example",
+      "title": "Field Agronomist"
+    }
+  ],
+  "files": {
+    "document.md": "1acb7c115684b0dff08bb84b49667f826e02c10c9aa609876f358c536c8c17b4",
+    "document.html": "dbfe7915547628773429f6f85387c77d99823d5c5dfd46ff1af61376794ded29",
+    "document.pdf": "e8baff7ff418cf1844b1bff66afe98c2cc8daa1eeb139a7f4fcc3df463110a76"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "d978f2cc0583d750d0b432b374d239dc8cae48eb3a6aaf1f40ebe8cc3b7b216e",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

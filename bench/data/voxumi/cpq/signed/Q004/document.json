@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Braediax",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wilf Ziartri",
+      "email": "wilf.ziartri@braediax.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Stuvfia",
+      "email": "ada.stuvfia@voxumi.example",
+      "title": "Founding Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "147442a3cbe7f3db236be7e7acb45a5e5e83b8df82e8bf802681b0877a13d9d7",
+    "document.html": "7115663f157409a8bb6d21e41a64caa0174463b269eaf28ba8a12c12149635a9",
+    "document.pdf": "21fe5a29c2bf4e2c742ced2c6f0a2b1bd0b0172f0ef99d9288af19fdda00ecd3"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "aee364e5c16c1936a3bb3fc0ca9b60753242e443d520de2748ee07f6069d7d9a",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

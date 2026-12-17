@@ -1,0 +1,11 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Raemark Oy,FAM01-order,2024-01-01,2024-12-31,12,16800,annual,advance,net 30,GBP,no,subscription
+FAM01-order-P2,Raemark Oy,FAM01-order,2025-01-01,2025-12-31,12,19200,annual,advance,net 30,GBP,no,subscription
+FAM01-order-P3,Raemark Oy,FAM01-order,2026-01-01,2027-12-31,24,21600,annual,advance,net 30,GBP,no,subscription
+FAM02-order1-P1,Dythpoint,FAM02-order1,2022-09-01,2024-02-29,18,10260,quarterly,advance,net 30,GBP,no,subscription
+FAM02-order2-P1,Dythpoint,FAM02-order2,2024-03-01,2025-02-28,12,10800,semiannual,advance,net 30,GBP,no,subscription
+FAM02-order2-P2,Dythpoint,FAM02-order2,2025-03-01,2026-02-28,12,16200,semiannual,advance,net 30,GBP,no,subscription
+FAM02-order2-P3,Dythpoint,FAM02-order2,2026-03-01,2027-02-28,12,27000,semiannual,advance,net 30,GBP,no,subscription
+FAM03-order1-P1,Peilford LLC,FAM03-order1,2025-04-01,,,10560,monthly,arrears,net 30,GBP,yes,subscription
+FAM04-order-P1,Kournline,FAM04-order,2024-11-01,2027-10-31,36,52800,annual,advance,net 45,GBP,no,subscription
+FAM05-order1-P1,Gruxcraft Ltd,FAM05-order1,2025-02-01,2027-01-31,24,13680,semiannual,advance,net 30,GBP,no,subscription

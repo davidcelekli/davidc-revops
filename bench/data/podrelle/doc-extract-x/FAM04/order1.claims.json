@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Commencement Date: 08/01/2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Styskhub GmbH",
+      "value": "Styskhub GmbH"
+    },
+    {
+      "field": "order_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Date Signed: 07/26/2025",
+      "value": "2025-07-26"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 1,
+      "quote": "The contract year is divided into two halves of equal length.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "price_escalator",
+      "id": "true-5",
+      "page": 1,
+      "quote": "The annual fees shall increase by 7% on each anniversary of the Effective Date, calculated on the fees in effect immediately before that anniversary.",
+      "value": 7
+    },
+    {
+      "field": "end_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Expiry Date: 07/31/2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Commencement Date: 08/01/2025",
+      "value": "2025-09-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Customer Name: Styskhub GmbH",
+      "value": "Styskhub GmbH Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Commencement Date: 15/01/2025",
+      "value": "2025-08-01"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "A renewal clause in the Vendor's general terms, should there be one, is not to be applied to this order.",
+      "value": true
+    }
+  ]
+}

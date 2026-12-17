@@ -1,0 +1,118 @@
+{
+ "counts": {
+  "accounts": 128,
+  "activities": 478,
+  "amendments": 13,
+  "approvals": 24,
+  "arr_movements": 221,
+  "calls": 4,
+  "close_date_changes": 118,
+  "contact_roles": 246,
+  "contacts": 357,
+  "contracts": 29,
+  "crm_fields": 12,
+  "departments": 4,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 3,
+  "events": 1,
+  "forecast_calls": 20,
+  "health_signals": 146,
+  "invoices": 127,
+  "opportunities": 124,
+  "opportunity_changes": 258,
+  "plants": 133,
+  "price_changes": 0,
+  "price_rules": 6,
+  "products": 2,
+  "prospects": 42,
+  "quotes": 9,
+  "snapshot_dates": 67,
+  "snapshots": 280,
+  "stage_events": 454,
+  "stages": 6,
+  "targets": 16,
+  "territories": 1,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 24,
+   "finding_type": "uplift_setup",
+   "n": 0,
+   "reason": "no annual multi-year contract older than 14 months",
+   "skill": "deal-desk"
+  },
+  {
+   "entry": 7,
+   "finding_type": "bias_decoy",
+   "n": 0,
+   "reason": "no rep with 3 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 8,
+   "finding_type": "new_rep_small_sample",
+   "n": 0,
+   "reason": "no rep with 1-2 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 12,
+   "finding_type": "orphan",
+   "n": 0,
+   "reason": "no departed rep",
+   "skill": "data-audit"
+  },
+  {
+   "entry": 25,
+   "finding_type": "uplift_not_applied",
+   "n": 0,
+   "reason": "no prepared uplift deal",
+   "skill": "deal-desk"
+  },
+  {
+   "entry": 29,
+   "finding_type": "onetime_fee_decoy",
+   "n": 0,
+   "reason": "the price book has no one-time fee",
+   "skill": "deal-desk"
+  },
+  {
+   "entry": 32,
+   "finding_type": "overloaded_book",
+   "n": 0,
+   "reason": "no peer group with 2 ramped reps",
+   "skill": "territories"
+  },
+  {
+   "entry": 33,
+   "finding_type": "departed_rep_orphans",
+   "n": 0,
+   "reason": "no departed rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 36,
+   "finding_type": "ramping_decoy",
+   "n": 0,
+   "reason": "no ramping rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 38,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 49,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "grantolio"
+}

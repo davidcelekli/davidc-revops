@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Sousskeim Inc.",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Sousskeim Inc.",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40284",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Quin Shouvask",
+  "billing_email": "ap@sousskeim.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Semvektra",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-SEMV-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Sousskeim Inc. only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Semvektra",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Quin Shouvask",
+   "email": "quin.shouvask@sousskeim.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bram Shovcia",
+   "email": "bram.shovcia@semvektra.example",
+   "title": "Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "SMV-COMMI-PLATF-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "SMV-RELEV-SUPPO"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "264",
+   "sku": "SMV-DEDIC-ENDPO"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "SMV-INDEX-MIGRA"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "SMV-EVALU-WORKS"
+  }
+ ]
+}

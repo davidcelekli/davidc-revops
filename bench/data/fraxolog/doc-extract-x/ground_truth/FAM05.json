@@ -1,0 +1,416 @@
+{
+  "account": "Steilstia",
+  "account_id": "A00210",
+  "arr": [
+    {
+      "arr": 168480,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 233280,
+      "date": "2026-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "PL",
+  "currency": "PLN",
+  "docs": [
+    {
+      "annuals": [
+        168480
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 4,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-26",
+      "discount": 10,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 45,
+      "number": "OF-2025-0519",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 168480,
+          "end": "2027-07-31",
+          "fee": 336960,
+          "label": "Period 1",
+          "months": 24,
+          "price": 1296,
+          "qty": 130,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Growth edition",
+      "quote_total": 294840,
+      "recurring": 294840,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Zev Pilgaess",
+        "Wilf Queltpryv"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 42
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 294840,
+      "tcv_stated": "no",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [
+        64800
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2026-07-15",
+      "discount": 0,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 1440,
+      "net_days": 30,
+      "number": "OF-2026-0529",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 64800,
+          "end": "2027-07-31",
+          "fee": 64800,
+          "label": "Year 1",
+          "months": 12,
+          "price": 1440,
+          "qty": 45,
+          "start": "2026-08-01"
+        }
+      ],
+      "product": "Network edition",
+      "quote_total": 66744,
+      "recurring": 64800,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "flat12",
+      "signers": [
+        "Lene Povgro",
+        "Ulla Brengrae"
+      ],
+      "specials": [
+        {
+          "slot": "price_lock",
+          "vals": {
+            "months": 18
+          }
+        },
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 120,
+            "pct": 50
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "credit_concession",
+          "vals": {
+            "amount": 2650
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "Germany"
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "affiliates_use",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 18,
+            "threshold": 129650
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2026-08-01",
+      "start_event": null,
+      "tcv": 64800,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 4,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2027-06-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-08-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 42120,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2026-01-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 84240,
+        "date": "2026-02-01",
+        "due": "2026-03-18",
+        "end": "2026-07-31",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 84240,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 84240,
+        "date": "2027-02-01",
+        "due": "2027-03-18",
+        "end": "2027-07-31",
+        "start": "2027-02-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 32400,
+        "date": "2026-08-01",
+        "due": "2026-08-31",
+        "end": "2027-01-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 32400,
+        "date": "2027-02-01",
+        "due": "2027-03-03",
+        "end": "2027-07-31",
+        "start": "2027-02-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Gaskgate",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 8",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 6",
+    "Data Protection": "Section 8",
+    "Earlier Agreements": "Section 4",
+    "Events Beyond Control": "Section 9",
+    "Fees": "Section 1",
+    "Governing Law": "Section 10",
+    "Indemnification": "Section 11",
+    "Liability": "Section 12",
+    "Proprietary Rights": "Section 7",
+    "Records and Inspection": "Section 7",
+    "Restrictions on Use": "Section 6",
+    "Special Terms": "Section 5",
+    "Support": "Section 13",
+    "Survival": "Section 9",
+    "Term and Renewal": "Section 2",
+    "Warranties": "Section 14"
+  },
+  "segments": [
+    {
+      "annual": 168480,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Growth edition",
+      "start": "2025-08-01"
+    },
+    {
+      "annual": 64800,
+      "doc": "order2",
+      "end": "2027-07-31",
+      "line": "Network edition",
+      "start": "2026-08-01"
+    }
+  ],
+  "story": "concurrent"
+}

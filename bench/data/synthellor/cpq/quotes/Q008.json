@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "78 Example Road",
+    "billing_contact": "Una Ryni",
+    "billing_email": "ap@driarnhub.example",
+    "company_number": "CN-69105",
+    "name": "Driarnhub Pty Ltd",
+    "phone": "555-0190",
+    "po_number": "PO-7726",
+    "registered_address": "40 Example Road",
+    "tax_id": "EX-TAX-756779"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "SYN-STAND-DATAS-LICEN"
+    },
+    {
+      "quantity": "5",
+      "sku": "SYN-NAMED-DATA-SCIEN"
+    }
+  ],
+  "name": "Order form: Driarnhub Pty Ltd",
+  "signatories": [
+    {
+      "email": "una.ryni@driarnhub.example",
+      "name": "Una Ryni",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.preijou@synthellor.example",
+      "name": "Juno Preijou",
+      "role": "provider",
+      "title": "Data Partnerships Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Driarnhub Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SYNT-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Synthellor Ltd",
+    "seller_name": "Synthellor",
+    "use_case": "Automation for Driarnhub Pty Ltd"
+  }
+}

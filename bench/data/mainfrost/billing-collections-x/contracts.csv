@@ -1,0 +1,12 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Tiasport,FAM01-order,2024-01-01,2027-12-31,48,151200000,upfront,advance,net 60,JPY,no,subscription
+FAM02-order1-P1,Cirngrove LLC,FAM02-order1,2022-12-01,2023-11-30,12,163200,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order1-P2,Cirngrove LLC,FAM02-order1,2023-12-01,2024-02-29,3,244800,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order2-P1,Cirngrove LLC,FAM02-order2,2024-03-01,2025-02-28,12,253080,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order2-P2,Cirngrove LLC,FAM02-order2,2025-03-01,2026-02-28,12,403560,quarterly,advance,net 30,EUR,no,subscription
+FAM02-order2-P3,Cirngrove LLC,FAM02-order2,2026-03-01,2027-02-28,12,629280,quarterly,advance,net 30,EUR,no,subscription
+FAM03-order-P1,Zivwell,FAM03-order,2024-06-01,2025-05-31,12,1144800,quarterly,advance,net 45,USD,no,subscription
+FAM03-order-P2,Zivwell,FAM03-order,2025-06-01,2027-05-31,24,1008060,quarterly,advance,net 45,USD,no,subscription
+FAM04-order1-P1,Dryloft Ltd,FAM04-order1,2025-04-01,,,432000,monthly,arrears,net 45,USD,yes,subscription
+FAM05-order1-P1,Binmi LLC,FAM05-order1,2025-02-01,2027-01-31,24,907200,annual,advance,net 90,USD,no,subscription
+FAM05-order2-P1,Binmi LLC,FAM05-order2,2025-10-01,2026-09-30,12,456000,semiannual,advance,net 30,USD,no,subscription

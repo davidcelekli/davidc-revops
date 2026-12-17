@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Perrin Bresfiss",
+    "billing_email": "ap@doltgate.example",
+    "company_number": "CN-17272",
+    "name": "Doltgate BV",
+    "phone": "555-0151",
+    "po_number": "PO-1760",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-950830"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PXL-STUDI-PLAN"
+    },
+    {
+      "quantity": "5",
+      "sku": "PXL-EDITO-SEAT"
+    }
+  ],
+  "name": "Order form: Doltgate BV",
+  "signatories": [
+    {
+      "email": "perrin.bresfiss@doltgate.example",
+      "name": "Perrin Bresfiss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.nehex@pixelorne.example",
+      "name": "Amos Nehex",
+      "role": "provider",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Doltgate BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PIXE-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Pixelorne Inc.",
+    "seller_name": "Pixelorne",
+    "use_case": "Operations for Doltgate BV"
+  }
+}

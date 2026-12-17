@@ -1,0 +1,94 @@
+{
+ "name": "Order form: Zimere AG",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 24,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Zimere AG",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40210",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Quin Waerkrurn",
+  "billing_email": "ap@zimere.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Orbisuite",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-ORBI-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Zimere AG only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Orbisuite",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Quin Waerkrurn",
+   "email": "quin.waerkrurn@zimere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Fia Traemjourn",
+   "email": "fia.traemjourn@orbisuite.example",
+   "title": "Industry Account Executive"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "92",
+     "sku": "RBS-SUITE-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "RBS-MISSI-CRITI-SUPPO"
+    },
+    {
+     "quantity": "1",
+     "sku": "RBS-SUITE-IMPLE"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "RBS-FINAN-SUITE-PLAN"
+    },
+    {
+     "quantity": "92",
+     "sku": "RBS-SUITE-USER"
+    },
+    {
+     "quantity": "1",
+     "sku": "RBS-MISSI-CRITI-SUPPO"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Ugo Tebiass",
+    "billing_email": "ap@thyford.example",
+    "company_number": "CN-25647",
+    "name": "Thyford plc",
+    "phone": "555-0133",
+    "po_number": "PO-6113",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-943571"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "FRM-COMPA-RECOR-LICEN"
+    },
+    {
+      "quantity": "45",
+      "sku": "FRM-NAMED-USER"
+    }
+  ],
+  "name": "Order form: Thyford plc",
+  "signatories": [
+    {
+      "email": "ugo.tebiass@thyford.example",
+      "name": "Ugo Tebiass",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.prygrurk@firmadello.example",
+      "name": "Vale Prygrurk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Thyford plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FIRM-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Firmadello Inc.",
+    "seller_name": "Firmadello",
+    "use_case": "Operations for Thyford plc"
+  }
+}

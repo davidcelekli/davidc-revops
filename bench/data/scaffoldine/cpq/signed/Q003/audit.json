@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SCAF-Q003",
+      "quote_sha256": "ca44802c422d7d116b81ef60c5654d4cf415d856a75e9a77f6f1c786cc54b9e3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Soren Dryskrern",
+          "email": "soren.dryskrern@prismere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cora Qüismuth",
+          "email": "cora.quismuth@scaffoldine.example"
+        }
+      ],
+      "document_sha256": "2819284259bb565555b0ef3542395166e4c3745fb384fd47a04457fb5a61e2a4",
+      "manifest_sha256": "b781a370570cd1470ccb8dee66cb6fd3fb0e42ba8dd88e2be8e72528bee81d7b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "35d80119b16d1a723dc41cc34e88c6b23057f21fabe8e2e8acaaff7718597b63"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Soren Dryskrern",
+      "email": "soren.dryskrern@prismere.example",
+      "signature_text": "Soren Dryskrern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2819284259bb565555b0ef3542395166e4c3745fb384fd47a04457fb5a61e2a4",
+      "manifest_sha256": "b781a370570cd1470ccb8dee66cb6fd3fb0e42ba8dd88e2be8e72528bee81d7b",
+      "prev_hash": "35d80119b16d1a723dc41cc34e88c6b23057f21fabe8e2e8acaaff7718597b63",
+      "hash": "4eb525d411124d1a9342a0199cee851e5ba227e9e4bd5caa72a77314a0b9c431"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cora Qüismuth",
+      "email": "cora.quismuth@scaffoldine.example",
+      "signature_text": "Cora Qüismuth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2819284259bb565555b0ef3542395166e4c3745fb384fd47a04457fb5a61e2a4",
+      "manifest_sha256": "b781a370570cd1470ccb8dee66cb6fd3fb0e42ba8dd88e2be8e72528bee81d7b",
+      "prev_hash": "4eb525d411124d1a9342a0199cee851e5ba227e9e4bd5caa72a77314a0b9c431",
+      "hash": "77288e9f960d130876a6b52347f7e91d5a8999414bc1a8849a94df4ea785307e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2819284259bb565555b0ef3542395166e4c3745fb384fd47a04457fb5a61e2a4",
+      "manifest_sha256": "b781a370570cd1470ccb8dee66cb6fd3fb0e42ba8dd88e2be8e72528bee81d7b",
+      "prev_hash": "77288e9f960d130876a6b52347f7e91d5a8999414bc1a8849a94df4ea785307e",
+      "hash": "7b8fc70488b5a631e69922b4ce2e65b09165ba55020a45a16b5cc77954a9ec0f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "745248312e1e928e7f373f1da32dadc7249947043a9a70ee230efee1f295a182",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2819284259bb565555b0ef3542395166e4c3745fb384fd47a04457fb5a61e2a4",
+      "manifest_sha256": "b781a370570cd1470ccb8dee66cb6fd3fb0e42ba8dd88e2be8e72528bee81d7b",
+      "prev_hash": "7b8fc70488b5a631e69922b4ce2e65b09165ba55020a45a16b5cc77954a9ec0f",
+      "hash": "48de53b0235cffcec6239a0218b396af5c9f8b4cc76ff64d6da761668ece2d9b"
+    }
+  ]
+}

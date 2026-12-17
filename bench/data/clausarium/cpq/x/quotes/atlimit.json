@@ -1,0 +1,75 @@
+{
+ "name": "Order form: Theirkprerk GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 12,
+ "start_on": "2027-06-01",
+ "customer": {
+  "name": "Theirkprerk GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40284",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88302",
+  "phone": "555-0112",
+  "billing_contact": "Nell Siho",
+  "billing_email": "ap@theirkprerk.example",
+  "po_number": "PO-7302"
+ },
+ "values": {
+  "seller_name": "Clausarium",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-CLAU-003",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Maintenance records for field crews",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Theirkprerk GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Clausarium",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Nell Siho",
+   "email": "nell.siho@theirkprerk.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Yara Drupry",
+   "email": "yara.drupry@clausarium.example",
+   "title": "Legal Solutions Advisor"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "discount_percent": "20",
+   "sku": "CLS-LEGAL-TEAM-PLAN"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "20.0",
+   "sku": "CLS-PRIOR-COUNS-DESK"
+  },
+  {
+   "quantity": "30",
+   "unit_price": "184",
+   "sku": "CLS-LAWYE-SEAT"
+  },
+  {
+   "quantity": "1",
+   "discount_percent": "10",
+   "sku": "CLS-PLAYB-SET-UP"
+  },
+  {
+   "quantity": "3",
+   "discount_percent": "10",
+   "sku": "CLS-CLAUS-WORKS"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Service period 1 April 2024 through 31 March 2027 (36 months).",
+      "value": "2027-03-31"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": true
+    },
+    {
+      "field": "term_length",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Service period 1 April 2024 through 31 March 2027 (36 months).",
+      "value": 36
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Order Date: 23/03/2024",
+      "value": "2024-03-23"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Billing Frequency: Semi-annually in advance",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer shall pay each undisputed invoice in full and in cleared funds no later than 30 days after the date thereof.",
+      "value": "Net 30"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Service period 1 April 2024 through 31 March 2027 (36 months).",
+      "value": "2027-04-30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Upon expiration of the Initial Term, this Order Form will automatically renew for successive periods of 12 months each, unless either party gives written notice of non-renewal at least 60 days before the end of the then-current term.",
+      "value": false
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Service period 8 April 2024 through 31 March 2027 (36 months).",
+      "value": "2027-03-31"
+    }
+  ]
+}

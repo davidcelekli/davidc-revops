@@ -1,0 +1,14 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Ramou GmbH,FAM01-order,2024-02-01,2025-01-31,12,64800,upfront,advance,net 120,USD,no,subscription
+FAM01-order-P2,Ramou GmbH,FAM01-order,2025-02-01,2026-01-31,12,81000,upfront,advance,net 120,USD,no,subscription
+FAM01-order-P3,Ramou GmbH,FAM01-order,2026-02-01,2028-01-31,24,97200,upfront,advance,net 120,USD,no,subscription
+FAM02-order1-P1,Meiskhub BV,FAM02-order1,2024-01-01,2024-12-31,12,6720,quarterly,advance,net 45,USD,no,subscription
+FAM02-order1-P2,Meiskhub BV,FAM02-order1,2025-01-01,2025-03-31,3,10080,quarterly,advance,net 45,USD,no,subscription
+FAM02-order2-P1,Meiskhub BV,FAM02-order2,2025-04-01,2026-03-31,12,17280,monthly,arrears,net 90,USD,no,subscription
+FAM02-order2-P2,Meiskhub BV,FAM02-order2,2026-04-01,2027-03-31,12,25920,monthly,arrears,net 90,USD,no,subscription
+FAM03-order1-P1,Zomstack,FAM03-order1,2025-08-01,2027-07-31,24,8640,quarterly,advance,net 120,USD,no,subscription
+FAM04-order1-P1,Rormark,FAM04-order1,2024-01-01,2025-12-31,24,12960,annual,advance,net 120,USD,no,subscription
+FAM04-renewal-P1,Rormark,FAM04-renewal,2026-01-01,2026-12-31,12,13320,semiannual,advance,net 60,USD,no,subscription
+FAM05-order1-P1,Miawell Ltd,FAM05-order1,2025-03-01,2026-02-28,12,57000,quarterly,advance,net 30,USD,no,subscription
+FAM05-order1-P2,Miawell Ltd,FAM05-order1,2026-03-01,2027-02-28,12,91200,quarterly,advance,net 30,USD,no,subscription
+FAM05-order2-P1,Miawell Ltd,FAM05-order2,2025-08-01,2026-07-31,12,32400,quarterly,advance,net 90,USD,no,subscription

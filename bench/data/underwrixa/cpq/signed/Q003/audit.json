@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-UNDE-Q003",
+      "quote_sha256": "e4a449dd6de78313ef9fca61d045c8acbd83f8098499b18149486702c36b007e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yuki Praltniav",
+          "email": "yuki.praltniav@stysfiam.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Una Rydi",
+          "email": "una.rydi@underwrixa.example"
+        }
+      ],
+      "document_sha256": "5851a0fe30eafb02db5d2d4ccf60501e641e6f0fd3414cad9697136041bead0a",
+      "manifest_sha256": "0ea61d8d67c680b7c22cc3fc226ecee38abd09560a10dad66e75ff9fcf6e7a49",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8430cb07d810a44438f524f2731726b8abf6fe340459143988ae18660d17f54e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yuki Praltniav",
+      "email": "yuki.praltniav@stysfiam.example",
+      "signature_text": "Yuki Praltniav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5851a0fe30eafb02db5d2d4ccf60501e641e6f0fd3414cad9697136041bead0a",
+      "manifest_sha256": "0ea61d8d67c680b7c22cc3fc226ecee38abd09560a10dad66e75ff9fcf6e7a49",
+      "prev_hash": "8430cb07d810a44438f524f2731726b8abf6fe340459143988ae18660d17f54e",
+      "hash": "8612e3c01d591d0cd067800ff3556032e50496dd07a055ef3bdc237e7a2d86a2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Una Rydi",
+      "email": "una.rydi@underwrixa.example",
+      "signature_text": "Una Rydi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5851a0fe30eafb02db5d2d4ccf60501e641e6f0fd3414cad9697136041bead0a",
+      "manifest_sha256": "0ea61d8d67c680b7c22cc3fc226ecee38abd09560a10dad66e75ff9fcf6e7a49",
+      "prev_hash": "8612e3c01d591d0cd067800ff3556032e50496dd07a055ef3bdc237e7a2d86a2",
+      "hash": "580dec4d1d384caf749d14610ce6653ecfbbd13823d5291da4b0fcfa6d3c7d98"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5851a0fe30eafb02db5d2d4ccf60501e641e6f0fd3414cad9697136041bead0a",
+      "manifest_sha256": "0ea61d8d67c680b7c22cc3fc226ecee38abd09560a10dad66e75ff9fcf6e7a49",
+      "prev_hash": "580dec4d1d384caf749d14610ce6653ecfbbd13823d5291da4b0fcfa6d3c7d98",
+      "hash": "62c6aa04590ecdae9352d86be1229797b5985a0f50f77e75e82db4207b975679"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2e807bd139d1d9b649fa03c1fc6592d4c162b2702c6ed44f19bd6f2925e3658b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5851a0fe30eafb02db5d2d4ccf60501e641e6f0fd3414cad9697136041bead0a",
+      "manifest_sha256": "0ea61d8d67c680b7c22cc3fc226ecee38abd09560a10dad66e75ff9fcf6e7a49",
+      "prev_hash": "62c6aa04590ecdae9352d86be1229797b5985a0f50f77e75e82db4207b975679",
+      "hash": "484026e80f30b5c502d9349937a5820880fb92d3b2e0a6cce9635187f8bb00a2"
+    }
+  ]
+}

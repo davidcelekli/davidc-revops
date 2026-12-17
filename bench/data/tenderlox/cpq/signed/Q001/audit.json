@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TEND-Q001",
+      "quote_sha256": "89edc0eedc3b87ab4d295e9bfcf524ddabd9baa6f21307afff86eae87299fe3d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Meilpryrk",
+          "email": "yves.meilpryrk@ciasline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Dorgrae",
+          "email": "bram.dorgrae@tenderlox.example"
+        }
+      ],
+      "document_sha256": "a791ecc6e005d91f88f52bdeaa59fc8b554bd7fa79805cdde496250585636292",
+      "manifest_sha256": "ab9807d5cf1c2e34a187b691eabc7d362fbc264a5e2d8af339e9b35869d64b45",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "508a622154394a2888b32536af736ed5f4a2ebc578c5a39de0f7e538b9567b2b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Meilpryrk",
+      "email": "yves.meilpryrk@ciasline.example",
+      "signature_text": "Yves Meilpryrk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a791ecc6e005d91f88f52bdeaa59fc8b554bd7fa79805cdde496250585636292",
+      "manifest_sha256": "ab9807d5cf1c2e34a187b691eabc7d362fbc264a5e2d8af339e9b35869d64b45",
+      "prev_hash": "508a622154394a2888b32536af736ed5f4a2ebc578c5a39de0f7e538b9567b2b",
+      "hash": "34f7b5d5dca5ed09811f6855f48b553c0176097d99408bfeecc8cf2206ec2e48"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Dorgrae",
+      "email": "bram.dorgrae@tenderlox.example",
+      "signature_text": "Bram Dorgrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a791ecc6e005d91f88f52bdeaa59fc8b554bd7fa79805cdde496250585636292",
+      "manifest_sha256": "ab9807d5cf1c2e34a187b691eabc7d362fbc264a5e2d8af339e9b35869d64b45",
+      "prev_hash": "34f7b5d5dca5ed09811f6855f48b553c0176097d99408bfeecc8cf2206ec2e48",
+      "hash": "11cc8084583ad71968e3ef862ccb51b75f51cca9129335f99de6906cb00c78a0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a791ecc6e005d91f88f52bdeaa59fc8b554bd7fa79805cdde496250585636292",
+      "manifest_sha256": "ab9807d5cf1c2e34a187b691eabc7d362fbc264a5e2d8af339e9b35869d64b45",
+      "prev_hash": "11cc8084583ad71968e3ef862ccb51b75f51cca9129335f99de6906cb00c78a0",
+      "hash": "34a6c6f16689d8178064478f28dac101f24f61c7aef5931d642a7d2b2b358578"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "51088484863a622a420c2e97351a0c8458b62cdb983d75c138a9eb9ceacc8136",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a791ecc6e005d91f88f52bdeaa59fc8b554bd7fa79805cdde496250585636292",
+      "manifest_sha256": "ab9807d5cf1c2e34a187b691eabc7d362fbc264a5e2d8af339e9b35869d64b45",
+      "prev_hash": "34a6c6f16689d8178064478f28dac101f24f61c7aef5931d642a7d2b2b358578",
+      "hash": "cdd2e679a54853245b3d08f47d7a87fca5ba6c28b304b930c95b50981f3f9820"
+    }
+  ]
+}

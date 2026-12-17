@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "notice_period",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The contract may be terminated by either party as of the end of the respective contract period, subject to a notice period of 3 months; a notice that is received too late has no effect on the renewal then due.",
+      "value": "3 months"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "End Date: 31 July 2027",
+      "value": "2027-07-31"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Total Contract Value: CHF 336,920.00",
+      "value": "336920.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer Name: Briasport",
+      "value": "Briasport"
+    },
+    {
+      "field": "arr",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer shall pay Vendor a subscription fee of CHF 149,760.00 for each Contract Year of the Term.",
+      "value": "149760.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The contract may be terminated by either party as of the end of the respective contract period, subject to a notice period of 3 months; a notice that is received too late has no effect on the renewal then due.",
+      "value": "18 months"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "End Date: 31 July 2027",
+      "value": "2027-08-31"
+    },
+    {
+      "field": "notice_period",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The contract may be terminated by either party as of the end of the respective contract period, subject to a notice period of 10 months; a notice that is received too late has no effect on the renewal then due.",
+      "value": "3 months"
+    }
+  ]
+}

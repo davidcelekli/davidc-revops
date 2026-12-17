@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "72 Example Road",
+    "billing_contact": "Cass Dreskwae",
+    "billing_email": "ap@quaeridge.example",
+    "company_number": "CN-39687",
+    "name": "Quaeridge",
+    "phone": "555-0103",
+    "po_number": "PO-4799",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-808291"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+      "quantity": "27",
+      "sku": "VLT-CONNE-CONTR"
+    }
+  ],
+  "name": "Order form: Quaeridge",
+  "signatories": [
+    {
+      "email": "cass.dreskwae@quaeridge.example",
+      "name": "Cass Dreskwae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nell.grouzy@voltumi.example",
+      "name": "Nell Grouzy",
+      "role": "provider",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Quaeridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOLT-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Voltumi Inc.",
+    "seller_name": "Voltumi",
+    "use_case": "Analytics for Quaeridge"
+  }
+}

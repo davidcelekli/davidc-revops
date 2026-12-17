@@ -1,0 +1,23 @@
+{
+ "contraction_share": 0.3,
+ "key_integrations": [
+  "call_recorder",
+  "subtitle_editor"
+ ],
+ "motion": "plg",
+ "pricing": "usage",
+ "product": "api",
+ "signals": {
+  "audio_hours": {
+   "direction": "higher",
+   "scale": "trend",
+   "weight": 15
+  },
+  "word_error_share": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 8
+  }
+ },
+ "weights": "recommended"
+}

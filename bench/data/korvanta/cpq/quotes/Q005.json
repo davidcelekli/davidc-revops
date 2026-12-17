@@ -1,0 +1,57 @@
+{
+  "currency": "BRL",
+  "customer": {
+    "billing_address": "89 Example Road",
+    "billing_contact": "Pia Bynse",
+    "billing_email": "ap@cafield.example",
+    "company_number": "CN-63449",
+    "name": "Cafield Inc",
+    "phone": "555-0157",
+    "po_number": "PO-3335",
+    "registered_address": "50 Example Road",
+    "tax_id": "EX-TAX-635668"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "KRV-SEASO-SUPPL-AGREE"
+    },
+    {
+      "quantity": "17",
+      "sku": "KRV-SEED-BAG"
+    }
+  ],
+  "name": "Order form: Cafield Inc",
+  "signatories": [
+    {
+      "email": "pia.bynse@cafield.example",
+      "name": "Pia Bynse",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.queibous@korvanta.example",
+      "name": "Perrin Queibous",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "BR",
+    "entities_covered": "Cafield Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KORV-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, BR",
+    "seller_legal_name": "Korvanta Agro Inc.",
+    "seller_name": "Korvanta Agro",
+    "use_case": "Compliance for Cafield Inc"
+  }
+}

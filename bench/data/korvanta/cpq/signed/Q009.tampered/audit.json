@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KORV-Q009",
+      "quote_sha256": "562764198317df15b6f0d3fe923ff8adf6323905a5ceb8b58bc9e119cdcffdac",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cora Wouzerk",
+          "email": "cora.wouzerk@vaxgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hollis Teivsherk",
+          "email": "hollis.teivsherk@korvanta.example"
+        }
+      ],
+      "document_sha256": "a5d321c7da87126152db87104cb2f0669e4edf42491e66c393a462a2c8e10e8d",
+      "manifest_sha256": "a0488097b5df1e3e6720c45add1d1eb8c3ff3b985c43500aedc0ddc4c03a92c1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "69d996578ef25ac74a2da832f5eaf994e4df526572ae7665ec692fc5e6862019"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cora Wouzerk",
+      "email": "cora.wouzerk@vaxgate.example",
+      "signature_text": "Cora Wouzerk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a5d321c7da87126152db87104cb2f0669e4edf42491e66c393a462a2c8e10e8d",
+      "manifest_sha256": "a0488097b5df1e3e6720c45add1d1eb8c3ff3b985c43500aedc0ddc4c03a92c1",
+      "prev_hash": "69d996578ef25ac74a2da832f5eaf994e4df526572ae7665ec692fc5e6862019",
+      "hash": "229da0d76a9bc22c386ee88ecc433a4181cd782f73a8719426ed4773430a8f34"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hollis Teivsherk",
+      "email": "hollis.teivsherk@korvanta.example",
+      "signature_text": "Hollis Teivsherk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5d321c7da87126152db87104cb2f0669e4edf42491e66c393a462a2c8e10e8d",
+      "manifest_sha256": "a0488097b5df1e3e6720c45add1d1eb8c3ff3b985c43500aedc0ddc4c03a92c1",
+      "prev_hash": "229da0d76a9bc22c386ee88ecc433a4181cd782f73a8719426ed4773430a8f34",
+      "hash": "479ecf62ed923a5e25bbfa640cafa0812a20e793c38eace3443e02d82d618881"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5d321c7da87126152db87104cb2f0669e4edf42491e66c393a462a2c8e10e8d",
+      "manifest_sha256": "a0488097b5df1e3e6720c45add1d1eb8c3ff3b985c43500aedc0ddc4c03a92c1",
+      "prev_hash": "479ecf62ed923a5e25bbfa640cafa0812a20e793c38eace3443e02d82d618881",
+      "hash": "2e8efd535a6bac8991109e36745a3a3d99d16bb07a408e191866a2f3c98dcb15"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5d31b36b1ec9cb43479a2ec5089f188b8175f3989e6780d17399e79589853658",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a5d321c7da87126152db87104cb2f0669e4edf42491e66c393a462a2c8e10e8d",
+      "manifest_sha256": "a0488097b5df1e3e6720c45add1d1eb8c3ff3b985c43500aedc0ddc4c03a92c1",
+      "prev_hash": "2e8efd535a6bac8991109e36745a3a3d99d16bb07a408e191866a2f3c98dcb15",
+      "hash": "41968f3ead2eb8be883347aa1e48f87face227655112921a8dc11223d604cbed"
+    }
+  ]
+}

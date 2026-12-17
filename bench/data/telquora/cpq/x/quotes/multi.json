@@ -1,0 +1,148 @@
+{
+ "name": "Order form: Meimere GmbH",
+ "template": "order_form",
+ "currency": "EUR",
+ "term_months": 60,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Meimere GmbH",
+  "billing_address": "Musterweg 5, 80331 München",
+  "company_number": "REG-40210",
+  "registered_address": "Musterweg 5, 80331 München",
+  "tax_id": "EX-TAX-88120",
+  "phone": "555-0110",
+  "billing_contact": "Teo Praejous",
+  "billing_email": "ap@meimere.example",
+  "po_number": "PO-7300"
+ },
+ "values": {
+  "seller_name": "Telquora",
+  "seller_address": "Musterweg 5, 80331 München",
+  "order_number": "X-TELQ-001",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Meimere GmbH only",
+  "data_region": "DE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Telquora",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Teo Praejous",
+   "email": "teo.praejous@meimere.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Bea Gandrox",
+   "email": "bea.gandrox@telquora.example",
+   "title": "Connectivity Account Manager"
+  }
+ ],
+ "renewal_uplift_percent": "5",
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "149",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    },
+    {
+     "quantity": "1",
+     "sku": "TLQ-DEVIC-CERTI"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "149",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "149",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_4",
+   "label": "Year 4",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "149",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  },
+  {
+   "key": "year_5",
+   "label": "Year 5",
+   "lines": [
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+     "quantity": "149",
+     "sku": "TLQ-ACTIV-DEVIC"
+    },
+    {
+     "quantity": "1",
+     "sku": "TLQ-NETWO-OPERA-LINE"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "semiannual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

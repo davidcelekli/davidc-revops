@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jiavford GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Prondmu",
+      "email": "amos.prondmu@jiavford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Quimquyn",
+      "email": "ulla.quimquyn@lexumbra.example",
+      "title": "Client Partner"
+    }
+  ],
+  "files": {
+    "document.md": "afd1fe12823eddc758b76efd7b62fbef04345b4961bca2283c059121937e0cc0",
+    "document.html": "793976e472ce9b494d2303391c9bafd30e80ca48568f11c18e34e07f6c1ec177",
+    "document.pdf": "01fd3237042669dc19be1e2d3aeb1ef6d1f5a1cbe0fc92c56d3a4b99823ac5fb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e96e18bb91f30decb62e545b6e26ec3e850c67b68f083afb1be724d877ec533c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

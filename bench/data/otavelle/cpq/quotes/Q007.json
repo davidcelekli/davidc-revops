@@ -1,0 +1,59 @@
+{
+  "currency": "DKK",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Faro Breisbyrn",
+    "billing_email": "ap@shaelbase.example",
+    "company_number": "CN-76871",
+    "name": "Shaelbase Ltd",
+    "phone": "555-0140",
+    "po_number": "PO-8794",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-771318"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TVL-CLINI-CARE-PLAN"
+    },
+    {
+      "quantity": "30",
+      "sku": "TVL-FITTE-HEARI-DEVIC"
+    }
+  ],
+  "name": "Order form: Shaelbase Ltd",
+  "signatories": [
+    {
+      "email": "faro.breisbyrn@shaelbase.example",
+      "name": "Faro Breisbyrn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.fossta@otavelle.example",
+      "name": "Cass Fossta",
+      "role": "provider",
+      "title": "Clinic Acquisition Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Shaelbase Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OTAV-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DK",
+    "seller_legal_name": "Otavelle Hearing Inc.",
+    "seller_name": "Otavelle Hearing",
+    "use_case": "Operations for Shaelbase Ltd"
+  }
+}

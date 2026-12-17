@@ -1,0 +1,435 @@
+{
+  "account": "Thaemhub",
+  "account_id": "A00070",
+  "arr": [
+    {
+      "arr": 10800,
+      "date": "2025-05-01"
+    },
+    {
+      "arr": 13320,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 15360,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 7200,
+      "date": "2027-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-05-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "annuals": [
+        10800
+      ],
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-04-22",
+      "discount": 0,
+      "distractors": [],
+      "end": "2028-04-30",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order1.html",
+      "format": "html",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [
+        {
+          "annual": 7200,
+          "name": "Retired postal service",
+          "price": 720,
+          "qty": 10
+        },
+        {
+          "annual": 3600,
+          "name": "Premium support",
+          "price": 720,
+          "qty": 5
+        }
+      ],
+      "list_price": 720,
+      "net_days": 60,
+      "number": "OF-2025-0410",
+      "one_time": 1100,
+      "one_time_name": "Implementation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 10800,
+          "end": "2028-04-30",
+          "fee": 32400,
+          "label": "Period 1",
+          "months": 36,
+          "price": 720,
+          "qty": 15,
+          "start": "2025-05-01"
+        }
+      ],
+      "product": "Retired postal service",
+      "quote_total": 29815,
+      "recurring": 32400,
+      "relation": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat36",
+      "signers": [
+        "Dov Diaxpria",
+        "Zara Pricou"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 20
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 950,
+            "metric": "a fall in invoice disputes by one third"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "consolidated_invoicing",
+          "vals": {}
+        },
+        {
+          "slot": "delivery_promise",
+          "vals": {
+            "date": "2026-01-15",
+            "feature": "the supplier portal"
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "reduction_right",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "go_live_fees",
+          "vals": {}
+        }
+      ],
+      "start": "2025-05-01",
+      "start_event": null,
+      "tcv": 33500,
+      "tcv_stated": "label",
+      "term": 36,
+      "usage": null
+    },
+    {
+      "annuals": [
+        6120,
+        8160
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-23",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM04/order2.pdf",
+      "format": "pdf",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 480,
+      "net_days": 30,
+      "number": "OF-2025-0420",
+      "one_time": 900,
+      "one_time_name": "Installation Fee",
+      "pages": 7,
+      "periods": [
+        {
+          "annual": 6120,
+          "end": "2026-10-31",
+          "fee": 6120,
+          "label": "Year 1",
+          "months": 12,
+          "price": 408,
+          "qty": 15,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 8160,
+          "end": "2027-10-31",
+          "fee": 8160,
+          "label": "Year 2",
+          "months": 12,
+          "price": 408,
+          "qty": 20,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Premium support",
+      "quote_total": 15180,
+      "recurring": 14280,
+      "relation": {
+        "items": "Premium support",
+        "prev": "order1",
+        "slot": "replaces_part"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "shape": "ramp2",
+      "signers": [
+        "Dov Diaxpria",
+        "Wyn Wobruv"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 550,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "escrow",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 15180,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "semiannual",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2028-04-30",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 60,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": false,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-05-01",
+      "term": 36
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": 3,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-08-03",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 90,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    }
+  },
+  "id": "FAM04",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 5400,
+        "date": "2025-05-01",
+        "due": "2025-06-30",
+        "end": "2025-10-31",
+        "start": "2025-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2025-11-01",
+        "due": "2025-12-31",
+        "end": "2026-04-30",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-05-01",
+        "due": "2026-06-30",
+        "end": "2026-10-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2026-11-01",
+        "due": "2026-12-31",
+        "end": "2027-04-30",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2027-05-01",
+        "due": "2027-06-30",
+        "end": "2027-10-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 3600,
+        "date": "2027-11-01",
+        "due": "2027-12-31",
+        "end": "2028-04-30",
+        "start": "2027-11-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 14280,
+        "date": "2025-11-01",
+        "due": "2025-12-01",
+        "end": "2027-10-31",
+        "start": "2025-11-01"
+      }
+    ]
+  },
+  "n": 4,
+  "other": "Veiswell",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Anti-Corruption": "Section 7",
+    "Audit Rights": "Section 3",
+    "Billing and Payment": "Section 4",
+    "Compliance with Export Laws": "Section 11",
+    "Confidentiality": "Section 9",
+    "Construction of Contract Documents": "Section 7",
+    "Definitions": "Section 1",
+    "Disaster Recovery": "Section 8",
+    "Earlier Agreements": "Section 5",
+    "Fees": "Section 2",
+    "Force Majeure": "Section 12",
+    "Intellectual Property": "Section 6",
+    "Law and Jurisdiction": "Section 13",
+    "Limitation of Liability": "Section 16",
+    "Limited Warranty": "Section 21",
+    "Maintenance and Support Services": "Section 20",
+    "Maintenance of Insurance": "Section 15",
+    "Notices": "Section 17",
+    "Processing of Personal Data": "Section 10",
+    "Severability": "Section 18",
+    "Special Terms": "Section 6",
+    "Subcontractors": "Section 19",
+    "Surviving Provisions": "Section 10",
+    "Term and Renewal": "Section 3",
+    "Third-Party Claims": "Section 14",
+    "Transfer of Rights": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 7200,
+      "doc": "order1",
+      "end": "2028-04-30",
+      "line": "Retired postal service",
+      "start": "2025-05-01"
+    },
+    {
+      "annual": 3600,
+      "doc": "order1",
+      "end": "2025-10-31",
+      "line": "Premium support",
+      "start": "2025-05-01"
+    },
+    {
+      "annual": 6120,
+      "doc": "order2",
+      "end": "2026-10-31",
+      "line": "Premium support",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 8160,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Premium support",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "partial"
+}

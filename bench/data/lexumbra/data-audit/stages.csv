@@ -1,0 +1,7 @@
+﻿STAGE, Order ,Probability,Is Closed:,IS WON, Required Fields 
+Discovery,1,10,false,false,
+Qualified,2,33,false,false,
+Proposal,3,57,false,false,amount;close_date
+Negotiation,4,80,false,false,amount;close_date
+Closed Won,5,100,true,true,amount;close_date
+Closed Lost,6,0,true,false,loss_reason

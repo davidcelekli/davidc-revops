@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Diandgate Ltd",
+ "template": "order_form",
+ "currency": "GBP",
+ "term_months": 12,
+ "start_on": "2027-05-01",
+ "customer": {
+  "name": "Diandgate Ltd",
+  "billing_address": "9 Example Wharf, Leeds LS1 4AP",
+  "company_number": "REG-40469",
+  "registered_address": "9 Example Wharf, Leeds LS1 4AP",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Wilf Vunwou",
+  "billing_email": "ap@diandgate.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Synthellor",
+  "seller_address": "9 Example Wharf, Leeds LS1 4AP",
+  "order_number": "X-SYNT-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Shift planning across 14 sites",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Diandgate Ltd only",
+  "data_region": "GB",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Synthellor",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Wilf Vunwou",
+   "email": "wilf.vunwou@diandgate.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Xan Drezal",
+   "email": "xan.drezal@synthellor.example",
+   "title": "Data Partnerships Lead"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "SYN-SAMPL-DATAS-LICEN"
+  },
+  {
+   "quantity": "35",
+   "sku": "SYN-NAMED-DATA-SCIEN"
+  },
+  {
+   "sku": "CUSTOM-CONNECT",
+   "quantity": "1",
+   "description": "Connector to the customer's own order system",
+   "unit_price": "960"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Roadmap commitment",
+   "text": "The provider delivers the regional export module before the end of the second quarter."
+  }
+ ]
+}

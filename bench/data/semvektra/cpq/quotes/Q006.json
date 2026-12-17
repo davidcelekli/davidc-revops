@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "45 Example Road",
+    "billing_contact": "Vida Cyskpun",
+    "billing_email": "ap@gruspoint.example",
+    "company_number": "CN-16393",
+    "name": "Gruspoint Inc",
+    "phone": "555-0111",
+    "po_number": "PO-8107",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-578004"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SMV-COMMI-PLATF-PLAN"
+    },
+    {
+      "quantity": "34",
+      "sku": "SMV-DEDIC-ENDPO"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Gruspoint Inc",
+  "signatories": [
+    {
+      "email": "vida.cyskpun@gruspoint.example",
+      "name": "Vida Cyskpun",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.cethki@semvektra.example",
+      "name": "Amos Cethki",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Gruspoint Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SEMV-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Semvektra Inc.",
+    "seller_name": "Semvektra",
+    "use_case": "Reporting for Gruspoint Inc"
+  }
+}

@@ -1,0 +1,1606 @@
+{
+ "baseline": {
+  "data_fingerprint": "829311d21a03be07974ad216349338171957c9e1e8ab2743cbe5911d2362e331",
+  "expected_mismatch": [],
+  "fingerprints_match": false,
+  "found": true,
+  "keys_fingerprint": "d7a6fb1f9725fbecd393e7a962f9a57ab4adb18d96d5c44cd22febd6c965da95",
+  "sha": "0a5ae306e59702e573c6c620013fa809ec53af87"
+ },
+ "data_fingerprint": "0850d82f4cbb561e67a21511c00f96a968e401a21fa23becfaafe6ca11cebfb6",
+ "decoy_fp": {
+  "baseline": 0.0,
+  "baseline_fp": 0,
+  "candidate": 0.0,
+  "candidate_fp": 0,
+  "paired_decoys": 2309
+ },
+ "dropped_cases": [],
+ "failing_cases": [
+  {
+   "class": "recall",
+   "finding_type": "small_peer_group",
+   "id": "gridovar-TR-small_peer_group-01",
+   "reason": "hit False but expected True",
+   "status": "fail"
+  },
+  {
+   "class": "recall",
+   "finding_type": "x_contract_special_term",
+   "id": "lexumbra-Xcon-FAM05-sow-T01",
+   "reason": "hit False but expected True",
+   "status": "fail"
+  },
+  {
+   "class": "numeric",
+   "finding_type": "hm_signal_lift",
+   "id": "tavolzi-Xhea-renewals-fitted-lift-gift-cards-sold-signal-lift",
+   "reason": "value 2.36 vs expected 2.57 (rel_err 0.081712062257)",
+   "status": "fail"
+  }
+ ],
+ "jobs": {
+  "billing-collections": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 1099,
+   "nonzero_exit": 18,
+   "runtime_max_s": 1.766,
+   "runtime_p50_s": 0.363,
+   "skipped": 0
+  },
+  "call-notes": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 378,
+   "nonzero_exit": 0,
+   "runtime_max_s": 2.765,
+   "runtime_p50_s": 0.6,
+   "skipped": 0
+  },
+  "claim-check": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 554,
+   "nonzero_exit": 68,
+   "runtime_max_s": 1.79,
+   "runtime_p50_s": 0.547,
+   "skipped": 0
+  },
+  "complete-audit": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 415,
+   "nonzero_exit": 24,
+   "runtime_max_s": 2.549,
+   "runtime_p50_s": 0.313,
+   "skipped": 0
+  },
+  "cpq": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 2598,
+   "nonzero_exit": 24,
+   "runtime_max_s": 33.977,
+   "runtime_p50_s": 4.082,
+   "skipped": 0
+  },
+  "dashboards": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 1385,
+   "nonzero_exit": 26,
+   "runtime_max_s": 2.447,
+   "runtime_p50_s": 0.784,
+   "skipped": 0
+  },
+  "data-audit": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 404,
+   "nonzero_exit": 0,
+   "runtime_max_s": 5.294,
+   "runtime_p50_s": 0.599,
+   "skipped": 0
+  },
+  "deal-desk": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 631,
+   "nonzero_exit": 0,
+   "runtime_max_s": 9.202,
+   "runtime_p50_s": 0.518,
+   "skipped": 0
+  },
+  "deal-journeys": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 470,
+   "nonzero_exit": 0,
+   "runtime_max_s": 12.348,
+   "runtime_p50_s": 0.524,
+   "skipped": 0
+  },
+  "doc-extract": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 2490,
+   "nonzero_exit": 144,
+   "runtime_max_s": 15.256,
+   "runtime_p50_s": 3.642,
+   "skipped": 0
+  },
+  "icp-scoring": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 308,
+   "nonzero_exit": 0,
+   "runtime_max_s": 14.962,
+   "runtime_p50_s": 0.506,
+   "skipped": 0
+  },
+  "lead-lifecycle": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 700,
+   "nonzero_exit": 50,
+   "runtime_max_s": 6.139,
+   "runtime_p50_s": 0.372,
+   "skipped": 0
+  },
+  "marketing-performance": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 600,
+   "nonzero_exit": 50,
+   "runtime_max_s": 1.929,
+   "runtime_p50_s": 0.446,
+   "skipped": 0
+  },
+  "onboarding-support": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 468,
+   "nonzero_exit": 0,
+   "runtime_max_s": 0.826,
+   "runtime_p50_s": 0.345,
+   "skipped": 0
+  },
+  "pipeline-forecast": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 880,
+   "nonzero_exit": 0,
+   "runtime_max_s": 30.497,
+   "runtime_p50_s": 0.48,
+   "skipped": 0
+  },
+  "quota-capacity": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 603,
+   "nonzero_exit": 50,
+   "runtime_max_s": 0.597,
+   "runtime_p50_s": 0.309,
+   "skipped": 0
+  },
+  "renewals": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 1792,
+   "nonzero_exit": 300,
+   "runtime_max_s": 23.995,
+   "runtime_p50_s": 0.55,
+   "skipped": 0
+  },
+  "territories": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 658,
+   "nonzero_exit": 36,
+   "runtime_max_s": 33.578,
+   "runtime_p50_s": 0.4,
+   "skipped": 0
+  },
+  "win-loss": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 871,
+   "nonzero_exit": 64,
+   "runtime_max_s": 1.021,
+   "runtime_p50_s": 0.362,
+   "skipped": 0
+  }
+ },
+ "jobs_total": {
+  "crash_rate": 0.0,
+  "crashes": 0,
+  "jobs": 17304,
+  "runtime_max_s": 33.977,
+  "runtime_p50_s": 0.66
+ },
+ "keys_fingerprint": "f416c670ad1e529ab050e6e7a417102c6615b838a53d65dfd99443b1ab40141d",
+ "known_gap": {
+  "cases": 3301,
+  "passed": 2165
+ },
+ "overall": {
+  "cases": 199758,
+  "decoy": {
+   "fp": 0,
+   "fp_rate": 0.0,
+   "n": 41191,
+   "pass": 41191
+  },
+  "messy": {
+   "n": 3229,
+   "pass": 3229,
+   "rate": 1.0
+  },
+  "not_ran": 0,
+  "numeric": {
+   "n": 63517,
+   "pass": 63516,
+   "rate": 1.0
+  },
+  "pass_rate": 1.0,
+  "passed": 199755,
+  "recall": {
+   "n": 74108,
+   "pass": 74106,
+   "rate": 1.0
+  },
+  "robust": {
+   "n": 17713,
+   "pass": 17713,
+   "rate": 1.0
+  }
+ },
+ "pack_sha": "nogit-0fcf36849b05",
+ "per_skill": {
+  "billing-collections": {
+   "cases": 12905,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 4617,
+    "pass": 4617
+   },
+   "messy": {
+    "n": 250,
+    "pass": 250,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 4272,
+    "pass": 4272,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 12905,
+   "recall": {
+    "n": 3498,
+    "pass": 3498,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 268,
+    "pass": 268,
+    "rate": 1.0
+   }
+  },
+  "call-notes": {
+   "cases": 2566,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 814,
+    "pass": 814
+   },
+   "messy": {
+    "n": 484,
+    "pass": 484,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 50,
+    "pass": 50,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 2566,
+   "recall": {
+    "n": 1118,
+    "pass": 1118,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 100,
+    "pass": 100,
+    "rate": 1.0
+   }
+  },
+  "claim-check": {
+   "cases": 5305,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1243,
+    "pass": 1243
+   },
+   "messy": {
+    "n": 53,
+    "pass": 53,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 1517,
+    "pass": 1517,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 5305,
+   "recall": {
+    "n": 2124,
+    "pass": 2124,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 368,
+    "pass": 368,
+    "rate": 1.0
+   }
+  },
+  "complete-audit": {
+   "cases": 9844,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1892,
+    "pass": 1892
+   },
+   "messy": {
+    "n": 50,
+    "pass": 50,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 98,
+    "pass": 98,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 9844,
+   "recall": {
+    "n": 7458,
+    "pass": 7458,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 346,
+    "pass": 346,
+    "rate": 1.0
+   }
+  },
+  "cpq": {
+   "cases": 17036,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 2203,
+    "pass": 2203
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 5584,
+    "pass": 5584,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 17036,
+   "recall": {
+    "n": 6031,
+    "pass": 6031,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 3218,
+    "pass": 3218,
+    "rate": 1.0
+   }
+  },
+  "dashboards": {
+   "cases": 4747,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 877,
+    "pass": 877
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 98,
+    "pass": 98,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 4747,
+   "recall": {
+    "n": 1906,
+    "pass": 1906,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 1866,
+    "pass": 1866,
+    "rate": 1.0
+   }
+  },
+  "data-audit": {
+   "cases": 4169,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1617,
+    "pass": 1617
+   },
+   "messy": {
+    "n": 305,
+    "pass": 305,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 918,
+    "pass": 918,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 4169,
+   "recall": {
+    "n": 1293,
+    "pass": 1293,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 36,
+    "pass": 36,
+    "rate": 1.0
+   }
+  },
+  "deal-desk": {
+   "cases": 16248,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 4226,
+    "pass": 4226
+   },
+   "messy": {
+    "n": 328,
+    "pass": 328,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 6898,
+    "pass": 6898,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 16248,
+   "recall": {
+    "n": 4768,
+    "pass": 4768,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 28,
+    "pass": 28,
+    "rate": 1.0
+   }
+  },
+  "deal-journeys": {
+   "cases": 11626,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1214,
+    "pass": 1214
+   },
+   "messy": {
+    "n": 233,
+    "pass": 233,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 7170,
+    "pass": 7170,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 11626,
+   "recall": {
+    "n": 2873,
+    "pass": 2873,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 136,
+    "pass": 136,
+    "rate": 1.0
+   }
+  },
+  "doc-extract": {
+   "cases": 28127,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 6744,
+    "pass": 6744
+   },
+   "messy": {
+    "n": 495,
+    "pass": 495,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 878,
+    "pass": 878,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 28126,
+   "recall": {
+    "n": 17217,
+    "pass": 17216,
+    "rate": 0.9999
+   },
+   "robust": {
+    "n": 2793,
+    "pass": 2793,
+    "rate": 1.0
+   }
+  },
+  "icp-scoring": {
+   "cases": 3487,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 435,
+    "pass": 435
+   },
+   "messy": {
+    "n": 88,
+    "pass": 88,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 2395,
+    "pass": 2395,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 3487,
+   "recall": {
+    "n": 533,
+    "pass": 533,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 36,
+    "pass": 36,
+    "rate": 1.0
+   }
+  },
+  "lead-lifecycle": {
+   "cases": 10712,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 2134,
+    "pass": 2134
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 4017,
+    "pass": 4017,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 10712,
+   "recall": {
+    "n": 2894,
+    "pass": 2894,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 1667,
+    "pass": 1667,
+    "rate": 1.0
+   }
+  },
+  "marketing-performance": {
+   "cases": 10548,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1353,
+    "pass": 1353
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 5530,
+    "pass": 5530,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 10548,
+   "recall": {
+    "n": 1909,
+    "pass": 1909,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 1756,
+    "pass": 1756,
+    "rate": 1.0
+   }
+  },
+  "onboarding-support": {
+   "cases": 7466,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 2391,
+    "pass": 2391
+   },
+   "messy": {
+    "n": 100,
+    "pass": 100,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 1800,
+    "pass": 1800,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 7466,
+   "recall": {
+    "n": 2925,
+    "pass": 2925,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 250,
+    "pass": 250,
+    "rate": 1.0
+   }
+  },
+  "pipeline-forecast": {
+   "cases": 8216,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1006,
+    "pass": 1006
+   },
+   "messy": {
+    "n": 267,
+    "pass": 267,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 4793,
+    "pass": 4793,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 8216,
+   "recall": {
+    "n": 2014,
+    "pass": 2014,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 136,
+    "pass": 136,
+    "rate": 1.0
+   }
+  },
+  "quota-capacity": {
+   "cases": 5169,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 711,
+    "pass": 711
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 1307,
+    "pass": 1307,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 5169,
+   "recall": {
+    "n": 1302,
+    "pass": 1302,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 1849,
+    "pass": 1849,
+    "rate": 1.0
+   }
+  },
+  "renewals": {
+   "cases": 30180,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 5641,
+    "pass": 5641
+   },
+   "messy": {
+    "n": 300,
+    "pass": 300,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 11960,
+    "pass": 11959,
+    "rate": 0.9999
+   },
+   "pass_rate": 1.0,
+   "passed": 30179,
+   "recall": {
+    "n": 11321,
+    "pass": 11321,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 958,
+    "pass": 958,
+    "rate": 1.0
+   }
+  },
+  "territories": {
+   "cases": 3431,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 1142,
+    "pass": 1142
+   },
+   "messy": {
+    "n": 276,
+    "pass": 276,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 1033,
+    "pass": 1033,
+    "rate": 1.0
+   },
+   "pass_rate": 0.9997,
+   "passed": 3430,
+   "recall": {
+    "n": 908,
+    "pass": 907,
+    "rate": 0.9989
+   },
+   "robust": {
+    "n": 72,
+    "pass": 72,
+    "rate": 1.0
+   }
+  },
+  "win-loss": {
+   "cases": 7976,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 931,
+    "pass": 931
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 3199,
+    "pass": 3199,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 7976,
+   "recall": {
+    "n": 2016,
+    "pass": 2016,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 1830,
+    "pass": 1830,
+    "rate": 1.0
+   }
+  }
+ },
+ "run_dir": "bench/out/f200",
+ "run_id": "f200",
+ "runtime": {
+  "report_wall_s": 9565.253,
+  "run_skills_wall_s": 4216.133,
+  "total_s": 13781.386
+ },
+ "schema": "revops-bench.scorecard.v1",
+ "slices": {
+  "crm_style": {
+   "HS": {
+    "cases": 75640,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 15448,
+     "pass": 15448
+    },
+    "messy": {
+     "n": 1200,
+     "pass": 1200,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 24315,
+     "pass": 24315,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 75640,
+    "recall": {
+     "n": 27960,
+     "pass": 27960,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 6717,
+     "pass": 6717,
+     "rate": 1.0
+    }
+   },
+   "SF": {
+    "cases": 72292,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 15037,
+     "pass": 15037
+    },
+    "messy": {
+     "n": 1131,
+     "pass": 1131,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 22900,
+     "pass": 22899,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 72289,
+    "recall": {
+     "n": 26844,
+     "pass": 26842,
+     "rate": 0.9999
+    },
+    "robust": {
+     "n": 6380,
+     "pass": 6380,
+     "rate": 1.0
+    }
+   },
+   "X": {
+    "cases": 51826,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 10706,
+     "pass": 10706
+    },
+    "messy": {
+     "n": 898,
+     "pass": 898,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 16302,
+     "pass": 16302,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 51826,
+    "recall": {
+     "n": 19304,
+     "pass": 19304,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 4616,
+     "pass": 4616,
+     "rate": 1.0
+    }
+   }
+  },
+  "currency": {
+   "multi": {
+    "cases": 116148,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 24027,
+     "pass": 24027
+    },
+    "messy": {
+     "n": 1841,
+     "pass": 1841,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 37104,
+     "pass": 37103,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 116145,
+    "recall": {
+     "n": 42864,
+     "pass": 42862,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 10312,
+     "pass": 10312,
+     "rate": 1.0
+    }
+   },
+   "single": {
+    "cases": 83610,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 17164,
+     "pass": 17164
+    },
+    "messy": {
+     "n": 1388,
+     "pass": 1388,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 26413,
+     "pass": 26413,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 83610,
+    "recall": {
+     "n": 31244,
+     "pass": 31244,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 7401,
+     "pass": 7401,
+     "rate": 1.0
+    }
+   }
+  },
+  "era": {
+   "ai_native": {
+    "cases": 62482,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 12733,
+     "pass": 12733
+    },
+    "messy": {
+     "n": 971,
+     "pass": 971,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 20139,
+     "pass": 20139,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 62482,
+    "recall": {
+     "n": 23038,
+     "pass": 23038,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 5601,
+     "pass": 5601,
+     "rate": 1.0
+    }
+   },
+   "legacy": {
+    "cases": 78020,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 16236,
+     "pass": 16236
+    },
+    "messy": {
+     "n": 1153,
+     "pass": 1153,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 24666,
+     "pass": 24666,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 78018,
+    "recall": {
+     "n": 28925,
+     "pass": 28923,
+     "rate": 0.9999
+    },
+    "robust": {
+     "n": 7040,
+     "pass": 7040,
+     "rate": 1.0
+    }
+   },
+   "scale_up": {
+    "cases": 59256,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 12222,
+     "pass": 12222
+    },
+    "messy": {
+     "n": 1105,
+     "pass": 1105,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 18712,
+     "pass": 18711,
+     "rate": 0.9999
+    },
+    "pass_rate": 1.0,
+    "passed": 59255,
+    "recall": {
+     "n": 22145,
+     "pass": 22145,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 5072,
+     "pass": 5072,
+     "rate": 1.0
+    }
+   }
+  },
+  "model": {
+   "hardware_service": {
+    "cases": 18902,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 3984,
+     "pass": 3984
+    },
+    "messy": {
+     "n": 241,
+     "pass": 241,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 6077,
+     "pass": 6077,
+     "rate": 1.0
+    },
+    "pass_rate": 0.9999,
+    "passed": 18901,
+    "recall": {
+     "n": 6887,
+     "pass": 6886,
+     "rate": 0.9999
+    },
+    "robust": {
+     "n": 1713,
+     "pass": 1713,
+     "rate": 1.0
+    }
+   },
+   "hybrid": {
+    "cases": 35218,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 7258,
+     "pass": 7258
+    },
+    "messy": {
+     "n": 470,
+     "pass": 470,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 11327,
+     "pass": 11326,
+     "rate": 0.9999
+    },
+    "pass_rate": 1.0,
+    "passed": 35217,
+    "recall": {
+     "n": 12973,
+     "pass": 12973,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 3190,
+     "pass": 3190,
+     "rate": 1.0
+    }
+   },
+   "services": {
+    "cases": 26516,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 5542,
+     "pass": 5542
+    },
+    "messy": {
+     "n": 395,
+     "pass": 395,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 8380,
+     "pass": 8380,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 26515,
+    "recall": {
+     "n": 9768,
+     "pass": 9767,
+     "rate": 0.9999
+    },
+    "robust": {
+     "n": 2431,
+     "pass": 2431,
+     "rate": 1.0
+    }
+   },
+   "subscription": {
+    "cases": 54408,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 11144,
+     "pass": 11144
+    },
+    "messy": {
+     "n": 1035,
+     "pass": 1035,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 17211,
+     "pass": 17211,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 54408,
+    "recall": {
+     "n": 20365,
+     "pass": 20365,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 4653,
+     "pass": 4653,
+     "rate": 1.0
+    }
+   },
+   "transactional": {
+    "cases": 26943,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 5575,
+     "pass": 5575
+    },
+    "messy": {
+     "n": 360,
+     "pass": 360,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 8550,
+     "pass": 8550,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 26943,
+    "recall": {
+     "n": 10008,
+     "pass": 10008,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 2450,
+     "pass": 2450,
+     "rate": 1.0
+    }
+   },
+   "usage": {
+    "cases": 37771,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 7688,
+     "pass": 7688
+    },
+    "messy": {
+     "n": 728,
+     "pass": 728,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 11972,
+     "pass": 11972,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 37771,
+    "recall": {
+     "n": 14107,
+     "pass": 14107,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 3276,
+     "pass": 3276,
+     "rate": 1.0
+    }
+   }
+  },
+  "motion": {
+   "hybrid": {
+    "cases": 60543,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 12487,
+     "pass": 12487
+    },
+    "messy": {
+     "n": 920,
+     "pass": 920,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 19251,
+     "pass": 19250,
+     "rate": 0.9999
+    },
+    "pass_rate": 1.0,
+    "passed": 60542,
+    "recall": {
+     "n": 22501,
+     "pass": 22501,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 5384,
+     "pass": 5384,
+     "rate": 1.0
+    }
+   },
+   "plg": {
+    "cases": 47962,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 9797,
+     "pass": 9797
+    },
+    "messy": {
+     "n": 849,
+     "pass": 849,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 15335,
+     "pass": 15335,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 47962,
+    "recall": {
+     "n": 17756,
+     "pass": 17756,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 4225,
+     "pass": 4225,
+     "rate": 1.0
+    }
+   },
+   "sales_led": {
+    "cases": 91253,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 18907,
+     "pass": 18907
+    },
+    "messy": {
+     "n": 1460,
+     "pass": 1460,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 28931,
+     "pass": 28931,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 91251,
+    "recall": {
+     "n": 33851,
+     "pass": 33849,
+     "rate": 0.9999
+    },
+    "robust": {
+     "n": 8104,
+     "pass": 8104,
+     "rate": 1.0
+    }
+   }
+  },
+  "size_band": {
+   "large": {
+    "cases": 35596,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 7433,
+     "pass": 7433
+    },
+    "messy": {
+     "n": 525,
+     "pass": 525,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 11248,
+     "pass": 11247,
+     "rate": 0.9999
+    },
+    "pass_rate": 0.9999,
+    "passed": 35594,
+    "recall": {
+     "n": 13191,
+     "pass": 13190,
+     "rate": 0.9999
+    },
+    "robust": {
+     "n": 3199,
+     "pass": 3199,
+     "rate": 1.0
+    }
+   },
+   "mega": {
+    "cases": 16725,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 3462,
+     "pass": 3462
+    },
+    "messy": {
+     "n": 299,
+     "pass": 299,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 5191,
+     "pass": 5191,
+     "rate": 1.0
+    },
+    "pass_rate": 0.9999,
+    "passed": 16724,
+    "recall": {
+     "n": 6307,
+     "pass": 6306,
+     "rate": 0.9998
+    },
+    "robust": {
+     "n": 1466,
+     "pass": 1466,
+     "rate": 1.0
+    }
+   },
+   "micro": {
+    "cases": 19602,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 4006,
+     "pass": 4006
+    },
+    "messy": {
+     "n": 329,
+     "pass": 329,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 6276,
+     "pass": 6276,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 19602,
+    "recall": {
+     "n": 7237,
+     "pass": 7237,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 1754,
+     "pass": 1754,
+     "rate": 1.0
+    }
+   },
+   "mid": {
+    "cases": 65297,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 13517,
+     "pass": 13517
+    },
+    "messy": {
+     "n": 1117,
+     "pass": 1117,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 20638,
+     "pass": 20638,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 65297,
+    "recall": {
+     "n": 24296,
+     "pass": 24296,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 5729,
+     "pass": 5729,
+     "rate": 1.0
+    }
+   },
+   "small": {
+    "cases": 62538,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 12773,
+     "pass": 12773
+    },
+    "messy": {
+     "n": 959,
+     "pass": 959,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 20164,
+     "pass": 20164,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 62538,
+    "recall": {
+     "n": 23077,
+     "pass": 23077,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 5565,
+     "pass": 5565,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "totals": {
+  "candidate_error": 0,
+  "candidate_fail": 1139,
+  "candidate_missing": 0,
+  "candidate_unscorable": 0,
+  "improved": 0,
+  "paired": 14228,
+  "regressed": 0,
+  "unpaired": 188831
+ }
+}

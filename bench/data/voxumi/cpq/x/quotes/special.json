@@ -1,0 +1,70 @@
+{
+ "name": "Order form: Boloft Co., Ltd.",
+ "template": "order_form",
+ "currency": "KRW",
+ "term_months": 12,
+ "start_on": "2027-02-01",
+ "customer": {
+  "name": "Boloft Co., Ltd.",
+  "billing_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "company_number": "REG-40469",
+  "registered_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "tax_id": "EX-TAX-88757",
+  "phone": "555-0117",
+  "billing_contact": "Faro Seizy",
+  "billing_email": "ap@boloft.example",
+  "po_number": "PO-7307"
+ },
+ "values": {
+  "seller_name": "Voxumi",
+  "seller_address": "87 Example-daero, Gangnam-gu, Seoul 06164",
+  "order_number": "X-VOXU-008",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Store performance reporting for 250 stores",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Boloft Co., Ltd. only",
+  "data_region": "KR",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Voxumi",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Faro Seizy",
+   "email": "faro.seizy@boloft.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ada Stuvfia",
+   "email": "ada.stuvfia@voxumi.example",
+   "title": "Founding Account Executive"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "VXM-SPEEC-PLATF-FEE"
+  },
+  {
+   "quantity": "35",
+   "sku": "VXM-CONCU-STREA"
+  },
+  {
+   "sku": "CUSTOM-REGION",
+   "quantity": "1",
+   "description": "Dedicated hosting region",
+   "unit_price": "2120000"
+  }
+ ],
+ "special_terms": [
+  {
+   "heading": "Roadmap commitment",
+   "text": "The provider delivers the regional export module before the end of the second quarter."
+  }
+ ]
+}

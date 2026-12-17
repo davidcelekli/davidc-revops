@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PORT-Q008",
+      "quote_sha256": "2e8de5344fff813f7097823a40cd8dc8ce37500be578ddec5321e3c0dd12177e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Griamte",
+          "email": "yara.griamte@shothgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yara Soju",
+          "email": "yara.soju@portalune.example"
+        }
+      ],
+      "document_sha256": "1dad8fc08faf2ad922171b1256964b62addae0508c4264810b1c0f4b5077d30c",
+      "manifest_sha256": "9df93b38f570b8e432170333b13b481b66bfc84d4f51558f9564f73134016309",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c9bc79416e35deec5fa7d9b81b441318287ed61fb5fe136484245c56828f2424"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Griamte",
+      "email": "yara.griamte@shothgate.example",
+      "signature_text": "Yara Griamte",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1dad8fc08faf2ad922171b1256964b62addae0508c4264810b1c0f4b5077d30c",
+      "manifest_sha256": "9df93b38f570b8e432170333b13b481b66bfc84d4f51558f9564f73134016309",
+      "prev_hash": "c9bc79416e35deec5fa7d9b81b441318287ed61fb5fe136484245c56828f2424",
+      "hash": "a8f103b18d4794677537e0a03970356841e94f7639467a223e7247a1e460facc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yara Soju",
+      "email": "yara.soju@portalune.example",
+      "signature_text": "Yara Soju",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1dad8fc08faf2ad922171b1256964b62addae0508c4264810b1c0f4b5077d30c",
+      "manifest_sha256": "9df93b38f570b8e432170333b13b481b66bfc84d4f51558f9564f73134016309",
+      "prev_hash": "a8f103b18d4794677537e0a03970356841e94f7639467a223e7247a1e460facc",
+      "hash": "0e65054614759763e88c7e5b6fbf9e98dd047b04fab84df0b61a085a6e9621ee"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1dad8fc08faf2ad922171b1256964b62addae0508c4264810b1c0f4b5077d30c",
+      "manifest_sha256": "9df93b38f570b8e432170333b13b481b66bfc84d4f51558f9564f73134016309",
+      "prev_hash": "0e65054614759763e88c7e5b6fbf9e98dd047b04fab84df0b61a085a6e9621ee",
+      "hash": "df2d7766482ce9c8723ef132ff8696f4935690a4635687d0f619dc3c0dc674df"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "06da4982a2cb36e265cd5cd23eca5d686feeac8ab27ff3c2cd9c79739bb42f0c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1dad8fc08faf2ad922171b1256964b62addae0508c4264810b1c0f4b5077d30c",
+      "manifest_sha256": "9df93b38f570b8e432170333b13b481b66bfc84d4f51558f9564f73134016309",
+      "prev_hash": "df2d7766482ce9c8723ef132ff8696f4935690a4635687d0f619dc3c0dc674df",
+      "hash": "59d8d4bd8a7e19d86ae89244b6dfdfb530abb679516a31c24371ebaacd6f533a"
+    }
+  ]
+}

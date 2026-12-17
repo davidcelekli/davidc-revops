@@ -1,0 +1,68 @@
+{
+  "account_id": "A00061",
+  "contract_id": "K000064",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 19828.77
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Grurkwa"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2023-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 19828.77
+    },
+    "net_price": {
+      "page": 1,
+      "value": 19828.77
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-07-26"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 19828.77
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Grurkwa"
+}

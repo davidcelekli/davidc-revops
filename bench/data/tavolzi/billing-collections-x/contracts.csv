@@ -1,0 +1,13 @@
+contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,billing_timing,payment_terms,currency,cancellable,pricing_model
+FAM01-order-P1,Miajun,FAM01-order,2024-06-01,2025-05-31,12,3600,quarterly,advance,net 90,USD,no,subscription
+FAM01-order-P2,Miajun,FAM01-order,2025-06-01,2026-05-31,12,4500,quarterly,advance,net 90,USD,no,subscription
+FAM01-order-P3,Miajun,FAM01-order,2026-06-01,2027-05-31,12,5400,quarterly,advance,net 90,USD,no,subscription
+FAM02-order1-P1,Brouvwol,FAM02-order1,2024-11-01,2025-10-31,12,9900,quarterly,advance,net 45,CAD,no,subscription
+FAM02-order2-P1,Brouvwol,FAM02-order2,2025-11-01,2026-04-30,6,11520,upfront,advance,net 90,CAD,no,subscription
+FAM02-order2-P2,Brouvwol,FAM02-order2,2026-05-01,2026-10-31,6,16320,upfront,advance,net 90,CAD,no,subscription
+FAM02-order2-P3,Brouvwol,FAM02-order2,2026-11-01,2027-10-31,12,23040,upfront,advance,net 90,CAD,no,subscription
+FAM03-order-P1,Biardri LLC,FAM03-order,2024-02-01,2025-01-31,12,6720,semiannual,advance,net 120,USD,no,subscription
+FAM03-order-P2,Biardri LLC,FAM03-order,2025-02-01,2027-01-31,24,7440,semiannual,advance,net 120,USD,no,subscription
+FAM04-order1-P1,Koultstack,FAM04-order1,2024-10-01,2027-09-30,36,4200,monthly,arrears,net 90,USD,no,subscription
+FAM04-order1-P2,Koultstack,FAM04-order1,2024-10-01,2025-03-31,6,1680,monthly,arrears,net 90,USD,no,subscription
+FAM05-order2-P1,Dourkteiv,FAM05-order2,2026-08-01,2027-07-31,12,4800,upfront,advance,net 120,USD,no,subscription

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "start_date",
+      "id": "true-1",
+      "page": 3,
+      "quote": "Start date: 1 November 2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 3,
+      "quote": "End date: 31 October 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Thuskmere",
+      "value": "Thuskmere"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "true-4",
+      "page": 3,
+      "quote": "Total Contract Value: NZ$54,400.00",
+      "value": "54400.00"
+    },
+    {
+      "field": "notice_period",
+      "id": "true-5",
+      "page": 3,
+      "quote": "Unless a party delivers written notice of its intention not to renew no fewer than 60 days prior to the expiry of the Initial Term or any Renewal Term, the Agreement shall be extended for a further term of 12 months on each such expiry.",
+      "value": "60 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-6",
+      "page": 3,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongvalue-7",
+      "page": 3,
+      "quote": "Start date: 1 November 2025",
+      "value": "2025-12-01"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "End date: 31 October 2027",
+      "value": "2027-11-30"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Signed On: 20 October 2025",
+      "value": "2025-10-20"
+    },
+    {
+      "field": "start_date",
+      "id": "alteredquote-10",
+      "page": 3,
+      "quote": "Start date: 8 November 2025",
+      "value": "2025-11-01"
+    }
+  ]
+}

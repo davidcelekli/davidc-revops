@@ -1,0 +1,10 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Pypoint Ltd,Bram Zorkthi,Enterprise,won,2024-05-20,Practice edition FAM01r,15,1200,1200,0.00%,36,net 30,2024-06-01,2024-06-01,free_months:2;source_escrow;swap_rights;termination_for_convenience,Manager,,2024-05-18,NZD
+FAM02-order1,Thuskmere,Xan Sutouth,Enterprise,won,2024-10-26,Practice edition FAM021,40,240,204,15.00%,36,net 45,2024-11-01,2024-11-01,ramp;swap_rights;termination_for_convenience,,competitive,,NZD
+FAM02-order2,Thuskmere,Zara Drimtheind,Enterprise,won,2025-10-20,Practice edition FAM022,30,720,684,5.00%,24,net 60,2025-11-01,2025-11-01,ramp;swap_rights;termination_for_convenience,,competitive,,NZD
+FAM03-order,Hornline plc,Hollis Quossshess,Enterprise,won,2024-01-20,Practice edition FAM03r,30,240,228,5.00%,36,net 30,2024-02-01,2024-02-01,benchmarking;liquidated_damages;swap_rights;termination_for_convenience,Manager,competitive,2024-01-18,NZD
+FAM04-order1,Dreindpoint Oy,Fia Caexmix,Enterprise,won,2024-03-15,Practice edition FAM041,25,240,240,0.00%,24,net 120,2024-04-01,2024-04-01,ramp;swap_rights;termination_for_convenience,,,,NZD
+FAM04-renewal,Dreindpoint Oy,Juno Corkleir,Enterprise,won,2026-03-26,Practice edition FAM04l,40,240,252,-5.00%,12,net 45,2026-04-01,2026-04-01,benchmarking;swap_rights;termination_for_convenience,Manager,competitive,2026-03-24,NZD
+FAM05-order1,Woulcraft plc,Ugo Huwis,Enterprise,won,2025-07-26,Practice edition FAM051,25,720,720,0.00%,24,net 60,2025-08-01,2025-08-01,swap_rights;termination_for_convenience,,,,NZD
+FAM05-order2,Woulcraft plc,Hollis Griandrend,Enterprise,won,2026-03-15,Hospital edition FAM052,20,480,408,15.00%,12,net 45,2026-04-01,2026-04-01,exclusivity;swap_rights;termination_for_convenience,Manager,competitive,2026-03-13,NZD
+CONTROL-1,Control account,Bram Zorkthi,Enterprise,won,2026-06-26,Practice edition FAM01r,15,1200,1200,0%,12,net 30,2026-07-01,2026-07-01,,,,,NZD

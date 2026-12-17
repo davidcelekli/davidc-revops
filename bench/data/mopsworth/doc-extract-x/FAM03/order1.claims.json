@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 60"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Billing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Start Date: May 1, 2026",
+      "value": "2026-05-01"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer: Quaerkern",
+      "value": "Quaerkern"
+    },
+    {
+      "field": "order_date",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Signature Date: April 22, 2026",
+      "value": "2026-04-22"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-6",
+      "page": 1,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of $1,425.00.",
+      "value": "1425.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 60",
+      "value": "Net 75"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Billing: Monthly in arrears",
+      "value": "m in o"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of $1,425.00.",
+      "value": "1425.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Payment Terms: Net 67",
+      "value": "Net 60"
+    }
+  ]
+}

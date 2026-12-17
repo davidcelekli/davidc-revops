@@ -1,0 +1,23 @@
+{
+ "key_integrations": [
+  "meter_platform",
+  "billing_feed"
+ ],
+ "motion": "inbound",
+ "pricing": "usage",
+ "product": "infrastructure",
+ "segment": "enterprise",
+ "signals": {
+  "devices_reporting": {
+   "direction": "higher",
+   "scale": "share",
+   "weight": 8
+  },
+  "devices_unreconciled": {
+   "direction": "lower",
+   "scale": "share",
+   "weight": 20
+  }
+ },
+ "weights": "start"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PAWM-Q007",
+      "quote_sha256": "73907a3b9c81c6b98d552151a32b8cfbf8bb9622bb65b0a863b443037e87928f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ada Pousthia",
+          "email": "ada.pousthia@thithgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Zorkthi",
+          "email": "bram.zorkthi@pawmetrik.example"
+        }
+      ],
+      "document_sha256": "1373a3aff44d2c1b54312b57c7883dab18c5493f5b3d5de7de16ff5cb15390aa",
+      "manifest_sha256": "bb22e8ad19c2b4e2c998c20509198e36a84437fe85f924371cc7b510a1b038c0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3193458997a80a0cda44e85740d5115f83f23c8bc5a611a4d4c84cc3c2ae9de1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ada Pousthia",
+      "email": "ada.pousthia@thithgate.example",
+      "signature_text": "Ada Pousthia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1373a3aff44d2c1b54312b57c7883dab18c5493f5b3d5de7de16ff5cb15390aa",
+      "manifest_sha256": "bb22e8ad19c2b4e2c998c20509198e36a84437fe85f924371cc7b510a1b038c0",
+      "prev_hash": "3193458997a80a0cda44e85740d5115f83f23c8bc5a611a4d4c84cc3c2ae9de1",
+      "hash": "38a75857e1339d3000dc345237f5c71afec95d18c45db9ef29868e9a67814618"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Zorkthi",
+      "email": "bram.zorkthi@pawmetrik.example",
+      "signature_text": "Bram Zorkthi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1373a3aff44d2c1b54312b57c7883dab18c5493f5b3d5de7de16ff5cb15390aa",
+      "manifest_sha256": "bb22e8ad19c2b4e2c998c20509198e36a84437fe85f924371cc7b510a1b038c0",
+      "prev_hash": "38a75857e1339d3000dc345237f5c71afec95d18c45db9ef29868e9a67814618",
+      "hash": "300e768cc2b705429f7499e4360384f7629517bd1791f532f1e3c61b3fd02e15"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1373a3aff44d2c1b54312b57c7883dab18c5493f5b3d5de7de16ff5cb15390aa",
+      "manifest_sha256": "bb22e8ad19c2b4e2c998c20509198e36a84437fe85f924371cc7b510a1b038c0",
+      "prev_hash": "300e768cc2b705429f7499e4360384f7629517bd1791f532f1e3c61b3fd02e15",
+      "hash": "03fca481aa79196d2adbeaba0ada831da9ac0bf687790b3277a947645d067c5a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a1158f10c0e08a09478dab15f5ce52b94ca9323f07fd3bd4c78d18dbaff63e72",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1373a3aff44d2c1b54312b57c7883dab18c5493f5b3d5de7de16ff5cb15390aa",
+      "manifest_sha256": "bb22e8ad19c2b4e2c998c20509198e36a84437fe85f924371cc7b510a1b038c0",
+      "prev_hash": "03fca481aa79196d2adbeaba0ada831da9ac0bf687790b3277a947645d067c5a",
+      "hash": "c244c75463bdd30d23b2f2348f10c5522eb0c8fc3592c5fefe66eaa9832fd87b"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Tythwom Inc,Hale Coufou,Enterprise,won,2023-12-15,Regional forecast licence FAM01r,60,1200,1140,5.00%,36,net 30,2024-01-01,2024-01-01,ramp;source_escrow;swap_rights;termination_for_convenience,,competitive,,EUR
+FAM02-order1,Rowell,Sian Veistyrn,Enterprise,won,2023-11-22,Regional forecast licence FAM021,15,720,648,10.00%,36,net 45,2023-12-01,2023-12-01,liquidated_damages;ramp;swap_rights,Manager,competitive,2023-11-20,EUR
+FAM02-order2,Rowell,Pia Vianquor,Enterprise,won,2025-02-23,Regional forecast licence FAM022,45,720,576,20.00%,24,net 60,2025-03-01,2025-03-01,liquidated_damages;opt_out;ramp;source_escrow;swap_rights,,competitive,,EUR
+FAM03-order1,Gaeltworks BV,Wren Syltfiss,Enterprise,won,2025-05-09,Regional forecast licence FAM031,35,480,480,0.00%,24,net 90,2025-06-01,2025-06-01,mfn;source_escrow;swap_rights,,,,EUR
+FAM04-order1,Kialpoint,Sable Dozo,Enterprise,won,2025-04-19,Regional forecast licence FAM041,75,1440,1152,20.00%,36,net 60,2025-05-01,2025-05-01,opt_out;swap_rights,VP Sales,competitive,2025-04-17,EUR
+FAM04-order2,Kialpoint,Lark Drefeirn,Enterprise,won,2025-10-26,Single-station licence FAM042,60,720,720,0.00%,24,net 90,2025-11-01,2025-11-01,swap_rights,,,,EUR
+FAM05-order1,Brissmere GmbH,Vero Mouxthu,Enterprise,won,2025-01-09,Regional forecast licence FAM051,15,720,576,20.00%,24,net 30,2025-02-01,2025-02-01,benchmarking;ramp;swap_rights,VP Sales,competitive,2025-01-07,EUR
+FAM05-order2,Brissmere GmbH,Dov Biskhaex,Enterprise,won,2025-10-26,National forecast licence FAM052,35,240,168,30.00%,24,net 30,2025-11-01,2025-11-01,free_months:3;swap_rights,,competitive,,EUR
+CONTROL-1,Control account,Hale Coufou,Enterprise,won,2026-06-26,Regional forecast licence FAM01r,60,1200,1200,0%,12,net 30,2026-07-01,2026-07-01,,,competitive,,EUR

@@ -1,0 +1,12 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Volume price USD,volume_tier,PDR-MANAG-SHOW,,10,true,,,"{""currency"": ""USD"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""65""}, {""from"": ""100"", ""unit_price"": ""59.8""}, {""from"": ""250"", ""unit_price"": ""48.1""}]}"
+Volume price KRW,volume_tier,PDR-MANAG-SHOW,,10,true,,,"{""currency"": ""KRW"", ""mode"": ""volume"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""87800""}, {""from"": ""100"", ""unit_price"": ""80776""}, {""from"": ""250"", ""unit_price"": ""64972""}]}"
+Two-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""2"", ""min_months"": 24}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""7""}"
+Rep discount limit,discount_limit,,,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""25""}, {""approver"": ""VP Sales"", ""up_to"": ""40""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""approvers"": [{""approver"": ""Sales manager"", ""up_to"": ""20""}, {""approver"": ""CFO"", ""up_to"": ""100""}], ""max_percent"": ""10""}"
+Seat minimum,minimum,PDR-MANAG-SHOW,,0,true,,,"{""min_quantity"": ""5""}"
+Autumn promotion,term_discount,,platform,5,true,2025-09-01,2025-11-30,"{""discount_percent"": ""15"", ""min_months"": 12}"
+Commitment bands USD,volume_tier,PDR-BOOKI-COMMI-100,,10,true,,,"{""currency"": ""USD"", ""mode"": ""graduated"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""2""}, {""from"": ""10001"", ""unit_price"": ""1.8""}, {""from"": ""50001"", ""unit_price"": ""1.64""}]}"
+Commitment bands KRW,volume_tier,PDR-BOOKI-COMMI-100,,10,true,,,"{""currency"": ""KRW"", ""mode"": ""graduated"", ""tiers"": [{""from"": ""1"", ""unit_price"": ""2700""}, {""from"": ""10001"", ""unit_price"": ""2430""}, {""from"": ""50001"", ""unit_price"": ""2214""}]}"

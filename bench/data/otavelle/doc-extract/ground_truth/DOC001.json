@@ -1,0 +1,77 @@
+{
+  "account_id": "A00021",
+  "contract_id": "K000135",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC001",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 926584.6
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Foltford"
+    },
+    "discount": {
+      "page": 1,
+      "value": 7.1
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 997400.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 926584.6
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-04-29"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1853169.2
+    }
+  },
+  "file": "documents/DOC001.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Foltford"
+}

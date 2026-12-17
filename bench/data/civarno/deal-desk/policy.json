@@ -1,0 +1,41 @@
+{
+  "columns": {
+    "Account Name": "account",
+    "Discount %": "discount_pct",
+    "Sales Rep": "rep",
+    "Uplift %": "uplift_pct"
+  },
+  "fiscal_year_start_month": 7,
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Commit": "open",
+    "Design": "open",
+    "Discovery": "open",
+    "Explore": "open",
+    "Negotiation": "open",
+    "Proposal": "open",
+    "Propose": "open",
+    "Qualified": "open",
+    "Solution": "open",
+    "Validate": "open"
+  },
+  "tiers": [
+    {
+      "approver": "none",
+      "max_discount": 10
+    },
+    {
+      "approver": "Manager",
+      "max_discount": 20
+    },
+    {
+      "approver": "VP Sales",
+      "max_discount": 30
+    },
+    {
+      "approver": "CFO",
+      "max_discount": 100
+    }
+  ]
+}

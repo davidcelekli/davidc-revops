@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 45"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-3",
+      "page": 1,
+      "quote": "No renewal takes place where one party has informed the other in writing that it does not want one, except that such information is disregarded if fewer than 45 business days of the current term remained when it was received.",
+      "value": "45 business days"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Fees shall be invoiced in equal quarterly installments, each invoice being issued at the beginning of the quarter to which it relates.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Start Date: 10/01/2026",
+      "value": "2026-10-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Payment Terms: Net 45",
+      "value": "Net 75"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Auto-Renewal: Yes",
+      "value": false
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Payment Terms: Net 52",
+      "value": "Net 45"
+    }
+  ]
+}

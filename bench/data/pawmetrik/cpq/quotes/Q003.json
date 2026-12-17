@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Dorin Couskquae",
+    "billing_email": "ap@naeltpirk.example",
+    "company_number": "CN-41021",
+    "name": "Naeltpirk",
+    "phone": "555-0189",
+    "po_number": "PO-3565",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-848561"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "60",
+      "sku": "PWM-VET-LICEN"
+    }
+  ],
+  "name": "Order form: Naeltpirk",
+  "signatories": [
+    {
+      "email": "dorin.couskquae@naeltpirk.example",
+      "name": "Dorin Couskquae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lark.quetu@pawmetrik.example",
+      "name": "Lark Quetu",
+      "role": "provider",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Naeltpirk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Reporting for Naeltpirk"
+  }
+}

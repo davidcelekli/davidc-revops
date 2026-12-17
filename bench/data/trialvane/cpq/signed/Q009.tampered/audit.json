@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TRIA-Q009",
+      "quote_sha256": "ef26590dcbbd15e26e537c237e0900127b8e94b1798d7a3d9d6b787dc4b335d9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Quousknask",
+          "email": "faro.quousknask@rysvou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Joss Donuth",
+          "email": "joss.donuth@trialvane.example"
+        }
+      ],
+      "document_sha256": "a0117ddd29ec8a44c746b774841789912b62912698f73d099c3f4eaa82e77441",
+      "manifest_sha256": "00a0353c7db79ae9cb6a73e2b0899485089185ea8e34eeb6582fb6d799c68b23",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "027c21be6139a73b96d4011d7538cc97fe83e93c994d185fa016138465a8725d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Quousknask",
+      "email": "faro.quousknask@rysvou.example",
+      "signature_text": "Faro Quousknask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a0117ddd29ec8a44c746b774841789912b62912698f73d099c3f4eaa82e77441",
+      "manifest_sha256": "00a0353c7db79ae9cb6a73e2b0899485089185ea8e34eeb6582fb6d799c68b23",
+      "prev_hash": "027c21be6139a73b96d4011d7538cc97fe83e93c994d185fa016138465a8725d",
+      "hash": "e98a5bd16a4c540f44062fdad8fcffedeef7c91475b2eae30e110c970c950a2a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Joss Donuth",
+      "email": "joss.donuth@trialvane.example",
+      "signature_text": "Joss Donuth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a0117ddd29ec8a44c746b774841789912b62912698f73d099c3f4eaa82e77441",
+      "manifest_sha256": "00a0353c7db79ae9cb6a73e2b0899485089185ea8e34eeb6582fb6d799c68b23",
+      "prev_hash": "e98a5bd16a4c540f44062fdad8fcffedeef7c91475b2eae30e110c970c950a2a",
+      "hash": "b2b8a1f4523b973d7eb93592180d4c4b2cc87bcd58ba6ec2110871bc69a8c00d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a0117ddd29ec8a44c746b774841789912b62912698f73d099c3f4eaa82e77441",
+      "manifest_sha256": "00a0353c7db79ae9cb6a73e2b0899485089185ea8e34eeb6582fb6d799c68b23",
+      "prev_hash": "b2b8a1f4523b973d7eb93592180d4c4b2cc87bcd58ba6ec2110871bc69a8c00d",
+      "hash": "406f1e0e0f6d186b3e0f6f64c43d1553b2cc0e854e8d5fdf3010d0e2f896b576"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d4bec667be8c3dc916c278dbd6ad787445e47d5618c089943af75a8e585f506f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a0117ddd29ec8a44c746b774841789912b62912698f73d099c3f4eaa82e77441",
+      "manifest_sha256": "00a0353c7db79ae9cb6a73e2b0899485089185ea8e34eeb6582fb6d799c68b23",
+      "prev_hash": "406f1e0e0f6d186b3e0f6f64c43d1553b2cc0e854e8d5fdf3010d0e2f896b576",
+      "hash": "15d854e57b7830c3be2ee6de2b279253395af6a6bc0b4d3b914f0be8d65a7760"
+    }
+  ]
+}

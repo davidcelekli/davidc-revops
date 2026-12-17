@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wamark SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Helurk",
+      "email": "ivo.helurk@wamark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gil Courpuv",
+      "email": "gil.courpuv@agrisolvy.example",
+      "title": "Grower Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9aeb7376a4bd77d263284cac2ccfe1e567676c976bbf7fcf63e0c3b134ba2241",
+    "document.html": "768901ee47ae965554c3dcc751e7b12daff7fe9278a7b54938f027ac92bb9529",
+    "document.pdf": "04528670d52f31f777716289a51b532462f2bdbe35bbb986df0d6190e708d82a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "23b0b18ddb285a40bdc62439465f136652e399bf1687d28fddf4a3273b53153f",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

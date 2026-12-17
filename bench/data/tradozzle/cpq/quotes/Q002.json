@@ -1,0 +1,59 @@
+{
+  "currency": "JPY",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Juno Brernshork",
+    "billing_email": "ap@vexmere.example",
+    "company_number": "CN-91392",
+    "name": "Vexmere LLC",
+    "phone": "555-0149",
+    "po_number": "PO-5037",
+    "registered_address": "45 Example Road",
+    "tax_id": "EX-TAX-757981"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "TRD-DEALE-MEMBE"
+    },
+    {
+      "quantity": "40",
+      "sku": "TRD-LISTE-MACHI"
+    }
+  ],
+  "name": "Order form: Vexmere LLC",
+  "signatories": [
+    {
+      "email": "juno.brernshork@vexmere.example",
+      "name": "Juno Brernshork",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fenn.hixtoun@tradozzle.example",
+      "name": "Fenn Hixtoun",
+      "role": "provider",
+      "title": "Machine Broker"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Vexmere LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TRAD-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, JP",
+    "seller_legal_name": "Tradozzle Inc.",
+    "seller_name": "Tradozzle",
+    "use_case": "Reporting for Vexmere LLC"
+  }
+}

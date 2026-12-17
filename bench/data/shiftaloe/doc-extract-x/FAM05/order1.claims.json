@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "total_contract_value",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Total Contract Value: $148,200.00",
+      "value": "148200.00"
+    },
+    {
+      "field": "order_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Date Signed: February 12, 2025",
+      "value": "2025-02-12"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 1,
+      "quote": "A written objection to continuation, whichever side it comes from, has to reach the other side 90 days ahead of the last day of the current period at the latest; failing that, a new period of 12 months follows on directly, and this rule applies afresh to each new period.",
+      "value": true
+    },
+    {
+      "field": "start_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Subscription Start Date: March 1, 2025",
+      "value": "2025-03-01"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Subscription Term: 24 months",
+      "value": 24
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-6",
+      "page": 1,
+      "quote": "The annual fee shall be payable by equal quarterly instalments in advance, the first such instalment being invoiced on the Commencement Date and the remainder at the start of each succeeding quarter.",
+      "value": "quarterly in advance"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Total Contract Value: $148,200.00",
+      "value": "163020.00"
+    },
+    {
+      "field": "order_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Date Signed: February 12, 2025",
+      "value": "2025-03-12"
+    },
+    {
+      "field": "total_contract_value",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Total Contract Value: $155,200.00",
+      "value": "148200.00"
+    }
+  ]
+}

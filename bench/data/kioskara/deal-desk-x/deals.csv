@@ -1,0 +1,8 @@
+deal_id,account,rep,segment,status,close_date,product,quantity,list_price,net_price,discount_pct,term_months,payment_terms,contract_start,billing_start,nonstandard_terms,approver_role,discount_reason,approved_at,currency
+FAM01-order,Thiarkford Oy,Yves Nythshurn,Enterprise,won,2024-02-07,Freezer fleet plan FAM01r,95,720,720,0.00%,36,net 30,2024-03-01,2024-03-01,ramp;swap_rights;termination_for_convenience,,,,USD
+FAM02-order1,Riasgate,Quin Breipia,Enterprise,won,2024-02-24,Freezer fleet plan FAM021,70,48000,38400,20.00%,36,net 90,2024-03-01,2024-03-01,exclusivity;ramp;swap_rights;termination_for_convenience,Manager,competitive,2024-02-22,JPY
+FAM02-order2,Riasgate,Ivo Shendtriand,Enterprise,won,2025-05-23,Freezer fleet plan FAM022,60,120000,90000,25.00%,24,net 30,2025-06-01,2025-06-01,benchmarking;liquidated_damages;ramp;swap_rights,CFO,competitive,2025-05-21,JPY
+FAM03-order1,Sussbase AG,Faro Pinnaex,Enterprise,won,2025-10-23,Freezer fleet plan FAM031,105,48000,43200,10.00%,24,net 45,2025-11-01,2025-11-01,swap_rights,,competitive,,JPY
+FAM04-order1,Briagrove GmbH,Dov Karnpirk,Enterprise,won,2025-01-09,Freezer fleet plan FAM041,100,72000,68400,5.00%,24,net 120,2025-02-01,2025-02-01,opt_out;ramp;source_escrow;swap_rights,Manager,competitive,2025-01-07,JPY
+FAM04-order2,Briagrove GmbH,Faro Guzaelt,Enterprise,won,2025-07-26,Retired coin slot FAM042,50,96000,81600,15.00%,24,net 30,2025-08-01,2025-08-01,liquidated_damages;swap_rights,,competitive,,JPY
+CONTROL-1,Control account,Yves Nythshurn,Enterprise,won,2026-06-26,Freezer fleet plan FAM01r,95,720,720,0%,12,net 30,2026-07-01,2026-07-01,,,,,USD

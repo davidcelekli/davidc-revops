@@ -1,0 +1,14 @@
+{
+ "contraction_share": 0.3,
+ "motion": "hybrid",
+ "pricing": "seat",
+ "product": "data",
+ "signals": {
+  "label_fault_share": {
+   "direction": "lower",
+   "label": "label fault share",
+   "scale": "percentile",
+   "weight": 12
+  }
+ }
+}

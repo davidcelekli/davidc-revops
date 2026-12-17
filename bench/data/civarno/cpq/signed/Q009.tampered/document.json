@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cianport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Tamo",
+      "email": "mael.tamo@cianport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Thetrei",
+      "email": "nyla.thetrei@civarno.example",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2d7a6c3f762c550ba89527d6b43be0ca675277e29fbc58733fde8deed537e6e5",
+    "document.html": "12a4d5dc8a700c2d946cbbe6f5a5e8f6782089b844fdea24bdf7885ba158b6d3",
+    "document.pdf": "1c1a86f90b0e9b0195951b61703dcc48645d3cb3e6259b0021030ef53ee68c7a"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "993ab1d1a77f0eb485f9d3fb0feb2c847780dd773fcde466c9452971e473044c",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

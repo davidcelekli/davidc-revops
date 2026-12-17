@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tehub Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bea Rouki",
+      "email": "bea.rouki@tehub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Tytyx",
+      "email": "soren.tytyx@grantolio.example",
+      "title": "Founder and CEO"
+    }
+  ],
+  "files": {
+    "document.md": "104a5f3a13be77f699f645891525f81a17e6ca16becd8c4e6822db3a6ca93835",
+    "document.html": "c0a6a2fabf7e707b25e93cbca9cd853d6cc4f0e5811af15bf79ca17541a9eee2",
+    "document.pdf": "176e0a41b66ffd4039f002dbeeee81a160d36c6973d1f286eb19d004d4897ea3"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "e2fd9825296814c6c52d9c8ff18b942b19b2afd744b675242de10763cefd7411",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

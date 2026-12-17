@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "free_months",
+      "id": "true-1",
+      "page": 1,
+      "quote": "The obligation to pay is suspended, and not merely postponed, for a total of 3 months.",
+      "value": 3
+    },
+    {
+      "field": "term_length",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 24
+    },
+    {
+      "field": "discount",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Discount: 30%",
+      "value": 30
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Subscription End Date: 31 October 2027",
+      "value": "2027-10-31"
+    },
+    {
+      "field": "usage_commitment",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Customer shall, in respect of each contract year, purchase and pay for Services under this Order Form to an aggregate value of not less than €5,880.00.",
+      "value": "5880.00"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Customer Name: Brissmere GmbH",
+      "value": "Brissmere GmbH"
+    },
+    {
+      "field": "free_months",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "The obligation to pay is suspended, and not merely postponed, for a total of 3 months.",
+      "value": 4
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Runs For: 24 months",
+      "value": 36
+    },
+    {
+      "field": "free_months",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "The obligation to pay is suspended, and not merely postponed, for a total of 10 months.",
+      "value": 3
+    },
+    {
+      "field": "auto_renewal",
+      "id": "negated-10",
+      "page": 1,
+      "quote": "This Agreement shall not renew automatically.",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status
+LI000,Fusford,LC00,2026-08-01,2026-08-31,2026-08-01,2027-07-31,7943064.00,SGD,invoice,Annual subscription,paid
+LI010,Geridge Ltd,LC01,2026-01-01,2026-01-31,2026-01-01,2026-12-31,8279532.00,SGD,invoice,Subscription,paid
+LI020,Cianline,LC02,2026-02-01,2026-03-03,2026-02-01,2027-01-31,5847792.00,SGD,invoice,Seat licences,paid
+LI030,Branline,LC03,2026-05-01,2026-05-31,2026-05-01,2027-04-30,7961292.00,SGD,invoice,recurring,paid
+LI031,Branline,LC03,2026-05-21,2026-06-20,,,2388387.60,SGD,invoice,Professional services,paid

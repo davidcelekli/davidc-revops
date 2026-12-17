@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SKOL-Q004",
+      "quote_sha256": "dbebde7c7f5fca09864d52053ae11ea53bff8cac8dbedea4b60bb40254ef7575",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Odo Daetraer",
+          "email": "odo.daetraer@caewell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yara Joujark",
+          "email": "yara.joujark@skolvente.example"
+        }
+      ],
+      "document_sha256": "17995ee2d7203644e78660f0098b4cc3336ed33a8a097ad9f456a68e71ef0f0e",
+      "manifest_sha256": "293110a04fc88d0bfbd36d85892e670ae7e31eafdf64862586941552db021816",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "721f4d1dc6b7c8f3e07da34642013b877135b0410cc941002800129040560e64"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Odo Daetraer",
+      "email": "odo.daetraer@caewell.example",
+      "signature_text": "Odo Daetraer",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "17995ee2d7203644e78660f0098b4cc3336ed33a8a097ad9f456a68e71ef0f0e",
+      "manifest_sha256": "293110a04fc88d0bfbd36d85892e670ae7e31eafdf64862586941552db021816",
+      "prev_hash": "721f4d1dc6b7c8f3e07da34642013b877135b0410cc941002800129040560e64",
+      "hash": "761327ddbe58155a10338e12b3ebc3308e159a7cea2d97c6bfe3a3dfa98d82c4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yara Joujark",
+      "email": "yara.joujark@skolvente.example",
+      "signature_text": "Yara Joujark",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "17995ee2d7203644e78660f0098b4cc3336ed33a8a097ad9f456a68e71ef0f0e",
+      "manifest_sha256": "293110a04fc88d0bfbd36d85892e670ae7e31eafdf64862586941552db021816",
+      "prev_hash": "761327ddbe58155a10338e12b3ebc3308e159a7cea2d97c6bfe3a3dfa98d82c4",
+      "hash": "d519cfb0dae58051fde952a595cc34a07f5f38154cc4a43e850af2ed2d1aa2c7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "17995ee2d7203644e78660f0098b4cc3336ed33a8a097ad9f456a68e71ef0f0e",
+      "manifest_sha256": "293110a04fc88d0bfbd36d85892e670ae7e31eafdf64862586941552db021816",
+      "prev_hash": "d519cfb0dae58051fde952a595cc34a07f5f38154cc4a43e850af2ed2d1aa2c7",
+      "hash": "d3f3a4ce6bb40429ec78299d3220cfb1d6c7f8101f497f2135a1a1ff3921cf4a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6fa4a49eb30b618929193adaa86c5f1fbe92fdf3b648309d9e16f1d880ee9cab",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "17995ee2d7203644e78660f0098b4cc3336ed33a8a097ad9f456a68e71ef0f0e",
+      "manifest_sha256": "293110a04fc88d0bfbd36d85892e670ae7e31eafdf64862586941552db021816",
+      "prev_hash": "d3f3a4ce6bb40429ec78299d3220cfb1d6c7f8101f497f2135a1a1ff3921cf4a",
+      "hash": "3e7639446bb5697009d0aaea854009e28fd0ebfa709aab1b31205205bfd73d4f"
+    }
+  ]
+}

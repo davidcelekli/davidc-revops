@@ -1,0 +1,59 @@
+{
+  "currency": "NZD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Bryn Prixroum",
+    "billing_email": "ap@brutha.example",
+    "company_number": "CN-61925",
+    "name": "Brutha",
+    "phone": "555-0122",
+    "po_number": "PO-8613",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-503963"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PWM-PRACT-EDITI"
+    },
+    {
+      "quantity": "51",
+      "sku": "PWM-VET-LICEN"
+    }
+  ],
+  "name": "Order form: Brutha",
+  "signatories": [
+    {
+      "email": "bryn.prixroum@brutha.example",
+      "name": "Bryn Prixroum",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ugo.huwis@pawmetrik.example",
+      "name": "Ugo Huwis",
+      "role": "provider",
+      "title": "Clinic Sales Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NZ",
+    "entities_covered": "Brutha only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PAWM-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NZ",
+    "seller_legal_name": "Pawmetrik Inc.",
+    "seller_name": "Pawmetrik",
+    "use_case": "Reporting for Brutha"
+  }
+}

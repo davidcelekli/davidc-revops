@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shiaxstack",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Jialtleir",
+      "email": "edda.jialtleir@shiaxstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Nehex",
+      "email": "amos.nehex@pixelorne.example",
+      "title": "Studio Sales Lead"
+    }
+  ],
+  "files": {
+    "document.md": "28af080781a4803f35e3d147b0e8926b8d2e3abd4205e6d373d99f5241c07096",
+    "document.html": "e4ad0e1911142dff697008e4365c5755cc7fbf9c80362c52f4f50933105fd4bc",
+    "document.pdf": "38960b8ac2c9a1047fe3762abe91483697b699477887032b009e36fcd8b72435"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "716b8c39656aa897074375afb4484a23b9626e12af670c33ffb73f0f93863ab3",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

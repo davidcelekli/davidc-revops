@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "price_escalator",
+      "id": "true-1",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 4% of it.",
+      "value": 4
+    },
+    {
+      "field": "end_date",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on February 1, 2024 and are used up on January 31, 2027.",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Customer: Merhub Ltd",
+      "value": "Merhub Ltd"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Customer shall be invoiced half-yearly in advance, each invoice being for one half of the fee payable in respect of the Contract Year in question.",
+      "value": "semi-annually in advance"
+    },
+    {
+      "field": "term_length",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on February 1, 2024 and are used up on January 31, 2027.",
+      "value": 36
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Date Signed: January 23, 2024",
+      "value": "2024-01-23"
+    },
+    {
+      "field": "price_escalator",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 4% of it.",
+      "value": 5
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-8",
+      "page": 1,
+      "quote": "Nothing in the implementation plan moves the dates of the subscription itself: whatever the pace of the rollout, the 36 months begin on February 1, 2024 and are used up on January 31, 2027.",
+      "value": "2027-02-28"
+    },
+    {
+      "field": "price_escalator",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "To find the fee for any year after the first, take the fee for the previous year and add 11% of it.",
+      "value": 4
+    }
+  ]
+}

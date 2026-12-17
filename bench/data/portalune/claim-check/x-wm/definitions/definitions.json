@@ -1,0 +1,20 @@
+{
+ "definitions": [
+  {
+   "aliases": [],
+   "basis": "CRM export",
+   "formula": "count of the period, test records left out",
+   "name": "bookings",
+   "owner": "RevOps",
+   "window": "fiscal quarter"
+  },
+  {
+   "aliases": [],
+   "basis": "CRM export",
+   "formula": "count of the period, test records left out",
+   "name": "pilot conversion",
+   "owner": "RevOps",
+   "window": "fiscal quarter"
+  }
+ ]
+}

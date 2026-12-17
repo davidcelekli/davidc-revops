@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Tamsin Thethna",
+    "billing_email": "ap@quiavsheis.example",
+    "company_number": "CN-93194",
+    "name": "Quiavsheis LLC",
+    "phone": "555-0123",
+    "po_number": "PO-5363",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-323746"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "VLT-SITE-PLATF-FEE"
+    },
+    {
+      "quantity": "20",
+      "sku": "VLT-CONNE-CONTR"
+    }
+  ],
+  "name": "Order form: Quiavsheis LLC",
+  "signatories": [
+    {
+      "email": "tamsin.thethna@quiavsheis.example",
+      "name": "Tamsin Thethna",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.dony@voltumi.example",
+      "name": "Wyn Dony",
+      "role": "provider",
+      "title": "Energy Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Quiavsheis LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VOLT-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Voltumi Inc.",
+    "seller_name": "Voltumi",
+    "use_case": "Automation for Quiavsheis LLC"
+  }
+}

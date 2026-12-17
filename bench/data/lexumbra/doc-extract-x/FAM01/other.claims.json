@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Please make sure that we have your money within 75 days of that date.",
+      "value": "Net 75"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Customer Name: Lybryr BV",
+      "value": "Lybryr BV"
+    },
+    {
+      "field": "start_date",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Amendment Effective Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-4",
+      "page": 1,
+      "quote": "Please make sure that we have your money within 75 days of that date.",
+      "value": "Net 90"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongvalue-5",
+      "page": 1,
+      "quote": "Customer Name: Lybryr BV",
+      "value": "Lybryr BV Holdings"
+    },
+    {
+      "field": "start_date",
+      "id": "wrongpage-6",
+      "page": 2,
+      "quote": "Amendment Effective Date: 01/11/2025",
+      "value": "2025-11-01"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-7",
+      "page": 1,
+      "quote": "Please make sure that we have your money within 82 days of that date.",
+      "value": "Net 75"
+    }
+  ]
+}

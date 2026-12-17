@@ -1,0 +1,523 @@
+{
+  "account": "Zylia",
+  "account_id": "A00212",
+  "arr": [
+    {
+      "arr": 216000,
+      "date": "2025-11-01"
+    },
+    {
+      "arr": 306000,
+      "date": "2026-05-01"
+    },
+    {
+      "arr": 547200,
+      "date": "2026-11-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-11-01"
+    }
+  ],
+  "country": "DK",
+  "currency": "DKK",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-10-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM05/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-053",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Otto Bukuth",
+        "Xan Puthhith"
+      ],
+      "specials": [
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 2
+          }
+        }
+      ],
+      "start": "2025-10-12"
+    },
+    {
+      "annuals": [
+        216000,
+        306000,
+        432000
+      ],
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-10-26",
+      "discount": 25,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": 5,
+      "file": "doc-extract-x/FAM05/order1.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 4800,
+      "net_days": 120,
+      "number": "OF-2025-0523",
+      "one_time": 32400,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 216000,
+          "end": "2026-04-30",
+          "fee": 108000,
+          "label": "Period 1",
+          "months": 6,
+          "price": 3600,
+          "qty": 60,
+          "start": "2025-11-01"
+        },
+        {
+          "annual": 306000,
+          "end": "2026-10-31",
+          "fee": 153000,
+          "label": "Period 2",
+          "months": 6,
+          "price": 3600,
+          "qty": 85,
+          "start": "2026-05-01"
+        },
+        {
+          "annual": 432000,
+          "end": "2027-10-31",
+          "fee": 432000,
+          "label": "Period 3",
+          "months": 12,
+          "price": 3600,
+          "qty": 120,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Clinic care plan",
+      "quote_total": 747162,
+      "recurring": 693000,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "mid",
+      "signers": [
+        "Ilse Taelsirn",
+        "Moss Wialtgaess"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 15
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "po_required",
+          "vals": {}
+        },
+        {
+          "slot": "data_residency",
+          "vals": {
+            "region": "the United Kingdom"
+          }
+        },
+        {
+          "slot": "early_renewal_option",
+          "vals": {
+            "pct": 10
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        }
+      ],
+      "start": "2025-11-01",
+      "start_event": null,
+      "tcv": 725400,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": {
+        "commitment": 216000,
+        "kind": "drawdown",
+        "overage": 1.75,
+        "rollover": 25
+      }
+    },
+    {
+      "annuals": [
+        115200
+      ],
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": 4,
+      "date": "2026-10-09",
+      "discount": 20,
+      "distractors": [],
+      "end": "2027-10-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM05/order2.docx",
+      "format": "docx",
+      "free_months": 0,
+      "key": "order2",
+      "kind": "order",
+      "lines": [],
+      "list_price": 9600,
+      "net_days": 30,
+      "number": "OF-2026-0533",
+      "one_time": 0,
+      "one_time_name": null,
+      "pages": 6,
+      "periods": [
+        {
+          "annual": 115200,
+          "end": "2027-10-31",
+          "fee": 115200,
+          "label": "Year 1",
+          "months": 12,
+          "price": 7680,
+          "qty": 15,
+          "start": "2026-11-01"
+        }
+      ],
+      "product": "Retired charger",
+      "quote_total": 110592,
+      "recurring": 115200,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "shape": "co12",
+      "signers": [
+        "Rafe Hunpylt",
+        "Hana Seisjias"
+      ],
+      "specials": [
+        {
+          "slot": "true_up_quarterly",
+          "vals": {
+            "unit": "seats"
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 12
+          }
+        },
+        {
+          "slot": "auto_tier_upgrade",
+          "vals": {
+            "next_tier": "Premier",
+            "pct": 120
+          }
+        },
+        {
+          "slot": "liquidated_damages",
+          "vals": {
+            "amount": 650
+          }
+        },
+        {
+          "slot": "withhold_disputed",
+          "vals": {
+            "days": 14
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 25,
+            "threshold": 172850
+          }
+        },
+        {
+          "slot": "holdover",
+          "vals": {
+            "pct": 150
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "refund_prorata",
+          "vals": {}
+        }
+      ],
+      "start": "2026-11-01",
+      "start_event": null,
+      "tcv": 115200,
+      "tcv_stated": "label",
+      "term": 12,
+      "usage": {
+        "commitment": 115200,
+        "kind": "commitment",
+        "overage": 2.6,
+        "rollover": 25
+      }
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "quarterly",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": 5,
+      "evergreen": false,
+      "net_days": 120,
+      "notice_deadline": "2027-10-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-11-01",
+      "term": 24
+    },
+    "order2": {
+      "billing": [
+        "upfront",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-10-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 30,
+      "notice_deadline": "2027-10-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2026-11-01",
+      "term": 12
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 54000,
+        "date": "2025-11-01",
+        "due": "2026-03-01",
+        "end": "2026-01-31",
+        "start": "2025-11-01"
+      },
+      {
+        "amount": 54000,
+        "date": "2026-02-01",
+        "due": "2026-06-01",
+        "end": "2026-04-30",
+        "start": "2026-02-01"
+      },
+      {
+        "amount": 76500,
+        "date": "2026-05-01",
+        "due": "2026-08-29",
+        "end": "2026-07-31",
+        "start": "2026-05-01"
+      },
+      {
+        "amount": 76500,
+        "date": "2026-08-01",
+        "due": "2026-11-29",
+        "end": "2026-10-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2026-11-01",
+        "due": "2027-03-01",
+        "end": "2027-01-31",
+        "start": "2026-11-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2027-02-01",
+        "due": "2027-06-01",
+        "end": "2027-04-30",
+        "start": "2027-02-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2027-05-01",
+        "due": "2027-08-29",
+        "end": "2027-07-31",
+        "start": "2027-05-01"
+      },
+      {
+        "amount": 108000,
+        "date": "2027-08-01",
+        "due": "2027-11-29",
+        "end": "2027-10-31",
+        "start": "2027-08-01"
+      }
+    ],
+    "order2": [
+      {
+        "amount": 115200,
+        "date": "2026-11-01",
+        "due": "2026-12-01",
+        "end": "2027-10-31",
+        "start": "2026-11-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Cirnfield Oy",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Are we insured": "Section 14",
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 12",
+    "Declarations and Contact Persons": "Section 16",
+    "Earlier Agreements": "Section 6",
+    "Extent of Liability": "Section 15",
+    "Fees": "Section 2",
+    "Freedom of Information and Announcements": "Section 10",
+    "If someone sues you because of us": "Section 13",
+    "Integrity Clause": "Section 9",
+    "Passing this on to somebody else": "Section 10",
+    "Responsible Use of Models": "Section 8",
+    "Signing": "Section 11",
+    "Special Terms": "Section 7",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Usage": "Section 5",
+    "Use of Third Parties in Performance": "Section 17",
+    "What carries on afterwards": "Section 12",
+    "What you can expect from us": "Section 18",
+    "When you need help": "Section 11",
+    "Which page to follow": "Section 9"
+  },
+  "segments": [
+    {
+      "annual": 216000,
+      "doc": "order1",
+      "end": "2026-04-30",
+      "line": "Clinic care plan",
+      "start": "2025-11-01"
+    },
+    {
+      "annual": 306000,
+      "doc": "order1",
+      "end": "2026-10-31",
+      "line": "Clinic care plan",
+      "start": "2026-05-01"
+    },
+    {
+      "annual": 432000,
+      "doc": "order1",
+      "end": "2027-10-31",
+      "line": "Clinic care plan",
+      "start": "2026-11-01"
+    },
+    {
+      "annual": 115200,
+      "doc": "order2",
+      "end": "2027-10-31",
+      "line": "Retired charger",
+      "start": "2026-11-01"
+    }
+  ],
+  "story": "concurrent"
+}

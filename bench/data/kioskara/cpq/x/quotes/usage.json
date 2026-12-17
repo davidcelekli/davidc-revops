@@ -1,0 +1,63 @@
+{
+ "name": "Order form: Bavale K.K.",
+ "template": "order_form",
+ "currency": "JPY",
+ "term_months": 24,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Bavale K.K.",
+  "billing_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "company_number": "REG-40543",
+  "registered_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "tax_id": "EX-TAX-88939",
+  "phone": "555-0119",
+  "billing_contact": "Kit Symsusk",
+  "billing_email": "ap@bavale.example",
+  "po_number": "PO-7309"
+ },
+ "values": {
+  "seller_name": "Kioskara",
+  "seller_address": "2-4-1 Example-cho, Minato-ku, Tokyo 105-0001",
+  "order_number": "X-KIOS-010",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Round-the-clock pump monitoring",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Bavale K.K. only",
+  "data_region": "JP",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Kioskara",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Symsusk",
+   "email": "kit.symsusk@bavale.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Ivo Shendtriand",
+   "email": "ivo.shendtriand@kioskara.example",
+   "title": "Site Sales Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "KSK-FREEZ-FLEET-PLAN"
+  },
+  {
+   "quantity": "85000",
+   "overage_unit_price": "300",
+   "unused_commitment": "expires at the end of each contract year",
+   "sku": "KSK-SALE-FEE"
+  }
+ ],
+ "billing": {
+  "frequency": "monthly",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

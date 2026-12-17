@@ -1,0 +1,16 @@
+{
+ "key_integrations": [
+  "crop_planner",
+  "claims_system"
+ ],
+ "motion": "hybrid",
+ "pricing": "hybrid",
+ "product": "data",
+ "segment": "enterprise",
+ "signals": {
+  "site_visits": {
+   "weight": "heavy"
+  }
+ },
+ "weights": "start"
+}

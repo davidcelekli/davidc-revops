@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Zara Sheiquuth",
+    "billing_email": "ap@wegrou.example",
+    "company_number": "CN-29148",
+    "name": "Wegrou GmbH",
+    "phone": "555-0196",
+    "po_number": "PO-2500",
+    "registered_address": "87 Example Road",
+    "tax_id": "EX-TAX-837235"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "CVR-COUNT-EDITI"
+    },
+    {
+      "quantity": "22",
+      "sku": "CVR-INSPE-LICEN"
+    }
+  ],
+  "name": "Order form: Wegrou GmbH",
+  "signatories": [
+    {
+      "email": "zara.sheiquuth@wegrou.example",
+      "name": "Zara Sheiquuth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.thetrei@civarno.example",
+      "name": "Nyla Thetrei",
+      "role": "provider",
+      "title": "Public Sector Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Wegrou GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIVA-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Civarno Inc.",
+    "seller_name": "Civarno",
+    "use_case": "Operations for Wegrou GmbH"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Fia Touzy",
+    "billing_email": "ap@muthbase.example",
+    "company_number": "CN-10560",
+    "name": "Muthbase",
+    "phone": "555-0171",
+    "po_number": "PO-5946",
+    "registered_address": "54 Example Road",
+    "tax_id": "EX-TAX-237870"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "CLS-LEGAL-TEAM-PLAN"
+    },
+    {
+      "quantity": "21",
+      "sku": "CLS-LAWYE-SEAT"
+    }
+  ],
+  "name": "Order form: Muthbase",
+  "signatories": [
+    {
+      "email": "fia.touzy@muthbase.example",
+      "name": "Fia Touzy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cora.preifox@clausarium.example",
+      "name": "Cora Preifox",
+      "role": "provider",
+      "title": "Legal Solutions Advisor"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Muthbase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CLAU-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, NL",
+    "seller_legal_name": "Clausarium Ltd",
+    "seller_name": "Clausarium",
+    "use_case": "Compliance for Muthbase"
+  }
+}

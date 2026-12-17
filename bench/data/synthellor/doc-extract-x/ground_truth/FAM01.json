@@ -1,0 +1,321 @@
+{
+  "account": "Miwell Pty Ltd",
+  "account_id": "A00043",
+  "arr": [
+    {
+      "arr": 40800,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2028-08-01"
+    }
+  ],
+  "country": "GB",
+  "currency": "GBP",
+  "docs": [
+    {
+      "changes": [],
+      "date": "2025-07-12",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/msa.docx",
+      "format": "docx",
+      "key": "msa",
+      "kind": "msa",
+      "net_days": null,
+      "number": "MSA-2025-011",
+      "pages": 16,
+      "relation": null,
+      "signers": [
+        "Zara Traryx",
+        "Dace Dalttro"
+      ],
+      "specials": [
+        {
+          "slot": "e_invoicing_portal",
+          "vals": {}
+        },
+        {
+          "slot": "benchmarking",
+          "vals": {
+            "pct": 8
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        }
+      ],
+      "start": "2025-07-12"
+    },
+    {
+      "annuals": [
+        40800
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 5,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-23",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": null,
+      "file": "doc-extract-x/FAM01/order.md",
+      "format": "md",
+      "free_months": 0,
+      "key": "order",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 45,
+      "number": "OF-2025-0121",
+      "one_time": 4100,
+      "one_time_name": "Installation Fee",
+      "pages": 1,
+      "periods": [
+        {
+          "annual": 40800,
+          "end": "2027-07-31",
+          "fee": 81600,
+          "label": "Period 1",
+          "months": 24,
+          "price": 2040,
+          "qty": 20,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Standard dataset licence",
+      "quote_total": 85700,
+      "recurring": 81600,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 60,
+        "unit": "days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Zara Traryx",
+        "Ugo Stulvo"
+      ],
+      "specials": [
+        {
+          "slot": "termination_convenience_with_fee",
+          "vals": {
+            "days": 75,
+            "pct": 35
+          }
+        },
+        {
+          "slot": "swap_rights",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 13,
+            "uptime": "99.5"
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3350,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        },
+        {
+          "slot": "change_of_control",
+          "vals": {}
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "pilot_then_convert",
+          "vals": {
+            "days": 21
+          }
+        },
+        {
+          "slot": "rebate",
+          "vals": {
+            "pct": 2,
+            "threshold": 81650
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 85700,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "changes": [
+        {
+          "value": 9,
+          "what": "cap"
+        },
+        {
+          "value": [
+            30,
+            "days"
+          ],
+          "what": "notice"
+        },
+        {
+          "value": {
+            "end": "2028-07-31",
+            "months": 36
+          },
+          "what": "extend"
+        }
+      ],
+      "date": "2026-02-15",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/amd1.docx",
+      "format": "docx",
+      "key": "amd1",
+      "kind": "amendment",
+      "number": "Amendment No. 1",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Fia Venmo",
+        "Joss Gouskdrav"
+      ],
+      "specials": [],
+      "start": "2026-03-01"
+    },
+    {
+      "changes": [
+        {
+          "value": 75,
+          "what": "net_days"
+        }
+      ],
+      "date": "2027-03-23",
+      "distractors": [],
+      "file": "doc-extract-x/FAM01/draft.pdf",
+      "format": "pdf",
+      "key": "draft",
+      "kind": "amendment",
+      "number": "Amendment No. 2",
+      "pages": 2,
+      "relation": {
+        "prev": "order",
+        "slot": "amends"
+      },
+      "signers": [
+        "Lene Lora",
+        "Noor Tokeisk"
+      ],
+      "specials": [],
+      "start": "2027-04-01",
+      "void": "unsigned"
+    }
+  ],
+  "effective": {
+    "order": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": 9,
+      "end": "2028-07-31",
+      "escalator": null,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": "2028-07-02",
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 30,
+        "unit": "days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 36
+    }
+  },
+  "id": "FAM01",
+  "invoices": {
+    "order": [
+      {
+        "amount": 40800,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 40800,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      },
+      {
+        "amount": 40800,
+        "date": "2027-08-01",
+        "due": "2027-09-15",
+        "end": "2028-07-31",
+        "start": "2027-08-01"
+      }
+    ]
+  },
+  "n": 1,
+  "other": "Deirnmark BV",
+  "plain": [
+    "price_uplift_cap"
+  ],
+  "public": false,
+  "section_names": {
+    "Billing and Payment": "Section 4",
+    "Countries and people we cannot serve": "Section 9",
+    "Fees": "Section 2",
+    "If we cannot agree": "Section 10",
+    "Passing this on to somebody else": "Section 7",
+    "Personal data": "Section 8",
+    "Responsible Use of Models": "Section 6",
+    "Safeguarding Clause": "Section 11",
+    "Special Terms": "Section 5",
+    "Term and Renewal": "Section 3",
+    "Terms Used on the Marketplace": "Section 1",
+    "Use of Third Parties in Performance": "Section 12",
+    "What carries on afterwards": "Section 13"
+  },
+  "segments": [
+    {
+      "annual": 40800,
+      "doc": "order",
+      "end": "2028-07-31",
+      "line": "Standard dataset licence",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "amend"
+}

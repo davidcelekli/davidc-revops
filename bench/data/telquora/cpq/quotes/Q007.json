@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "24 Example Road",
+    "billing_contact": "Nell Dintha",
+    "billing_email": "ap@propoint.example",
+    "company_number": "CN-77319",
+    "name": "Propoint",
+    "phone": "555-0139",
+    "po_number": "PO-7474",
+    "registered_address": "74 Example Road",
+    "tax_id": "EX-TAX-832513"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "TLQ-NETWO-ACCES-PLAN"
+    },
+    {
+      "quantity": "42",
+      "sku": "TLQ-ACTIV-DEVIC"
+    }
+  ],
+  "name": "Order form: Propoint",
+  "signatories": [
+    {
+      "email": "nell.dintha@propoint.example",
+      "name": "Nell Dintha",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.myproth@telquora.example",
+      "name": "Soren Myproth",
+      "role": "provider",
+      "title": "Connectivity Account Manager"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Propoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELQ-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Telquora Ltd",
+    "seller_name": "Telquora",
+    "use_case": "Reporting for Propoint"
+  }
+}

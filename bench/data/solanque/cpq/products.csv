@@ -1,0 +1,11 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,EUR
+SLN-BATTE-LEASE,Battery lease,equipment,"Battery lease (equipment, per battery)",3800,battery,recurring,true,EUR
+SLN-CAR-CHARG-LEASE,Car charger lease,equipment,"Car charger lease (equipment, per charger)",1300,charger,recurring,true,EUR
+SLN-LEASE-PANEL,Leased panel,seats,"Leased panel (seats, per panel)",217,panel,recurring,true,EUR
+SLN-OUTPU-GUARA,Output guarantee,support,"Output guarantee (support, per year)",6600,year,recurring,true,EUR
+SLN-OWNER-BRIEF,Owner briefing,services,"Owner briefing (services, per day)",1800,day,one_time,true,EUR
+SLN-PANEL-CLEAN,Panel cleaning,service,"Panel cleaning (service, per year)",1200,year,recurring,true,EUR
+SLN-RETIR-STRIN-MONIT,Retired string monitor,addons,"Retired string monitor (addons, per year)",2100,year,recurring,false,EUR
+SLN-ROOF-SURVE,Roof survey,services,"Roof survey (services, per project)",4400,project,one_time,true,EUR
+SLN-ROOFT-LEASE,Rooftop lease,platform,"Rooftop lease (platform, per year)",18900,year,recurring,true,EUR

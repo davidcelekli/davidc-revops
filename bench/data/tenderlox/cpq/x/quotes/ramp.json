@@ -1,0 +1,113 @@
+{
+ "name": "Order form: Thoustack GmbH",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 36,
+ "start_on": "2027-08-31",
+ "customer": {
+  "name": "Thoustack GmbH",
+  "billing_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "company_number": "REG-40691",
+  "registered_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "tax_id": "EX-TAX-89303",
+  "phone": "555-0123",
+  "billing_contact": "Kit Fessstu",
+  "billing_email": "ap@thoustack.example",
+  "po_number": "PO-7313"
+ },
+ "values": {
+  "seller_name": "Tenderlox",
+  "seller_address": "410 Juniper Example Ave, Suite 300, Denver, CO 80202",
+  "order_number": "X-TEND-014",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Demand forecasting for the regional warehouses",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thoustack GmbH only",
+  "data_region": "US",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Tenderlox",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Kit Fessstu",
+   "email": "kit.fessstu@thoustack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Zuri Triavcém",
+   "email": "zuri.triavcem@tenderlox.example",
+   "title": "Defence Sales Executive"
+  }
+ ],
+ "years": [
+  {
+   "key": "year_1",
+   "label": "Year 1",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "178500",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "24",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "15",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  },
+  {
+   "key": "year_2",
+   "label": "Year 2",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "178500",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "48",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "10",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  },
+  {
+   "key": "year_3",
+   "label": "Year 3",
+   "lines": [
+    {
+     "quantity": "1",
+     "unit_price": "178500",
+     "sku": "TND-NETWO-LICEN-SPARE"
+    },
+    {
+     "quantity": "72",
+     "sku": "TND-ENCRY-FIELD-RADIO"
+    },
+    {
+     "quantity": "1",
+     "discount_percent": "5",
+     "sku": "TND-FIELD-SUPPO-CELL"
+    }
+   ]
+  }
+ ],
+ "billing": {
+  "frequency": "annual",
+  "timing": "advance",
+  "net_days": 30
+ }
+}

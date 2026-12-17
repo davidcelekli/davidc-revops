@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Theirfield plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Laebroth",
+      "email": "quin.laebroth@theirfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bryn Gromly",
+      "email": "bryn.gromly@betonrix.example",
+      "title": "Estimating Engineer"
+    }
+  ],
+  "files": {
+    "document.md": "29a664b8932b0fa81866b34253befaf7586a1c4039e3cf3d2e623773c454f1d9",
+    "document.html": "171ffee789191164710e24d4b18abfb4ea2146ff26af82605c38f2bcf4b023a1",
+    "document.pdf": "19d9c17d058c88e20531068a5dd20522903e5ebb42879ade1d4d0bc5790f8adb"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "59fdf40784edcf38c6ea7ada43b34fbab8d33a6728f831c4b83579f6042f03f5",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

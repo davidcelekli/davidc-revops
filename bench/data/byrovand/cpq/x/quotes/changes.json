@@ -1,0 +1,58 @@
+{
+ "name": "Order form: Thistack AB",
+ "template": "order_form",
+ "currency": "SEK",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "customer": {
+  "name": "Thistack AB",
+  "billing_address": "Exempelgatan 12, 411 24 Göteborg",
+  "company_number": "REG-40802",
+  "registered_address": "Exempelgatan 12, 411 24 Göteborg",
+  "tax_id": "EX-TAX-89576",
+  "phone": "555-0126",
+  "billing_contact": "Tove Stalgreth",
+  "billing_email": "ap@thistack.example",
+  "po_number": "PO-7316"
+ },
+ "values": {
+  "seller_name": "Byrovand Arkiv",
+  "seller_address": "Exempelgatan 12, 411 24 Göteborg",
+  "order_number": "X-BYRO-017",
+  "offer_expires": "2027-11-30",
+  "agreement_date": "2026-11-16",
+  "use_case": "Scheduling for 3 clinics",
+  "permitted_users": "Named users on this order",
+  "entities_covered": "Thistack AB only",
+  "data_region": "SE",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Byrovand Arkiv",
+  "remittance_details": "Bank details are printed on each invoice",
+  "payment_terms": "Net 30",
+  "billing_frequency": "Annually in advance"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Tove Stalgreth",
+   "email": "tove.stalgreth@thistack.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Sian Theidith",
+   "email": "sian.theidith@byrovand.example",
+   "title": "Key Account Manager"
+  }
+ ],
+ "lines": [
+  {
+   "quantity": "1",
+   "sku": "BYR-FRAME-RETAI"
+  },
+  {
+   "quantity": "20",
+   "sku": "BYR-ARCHI-DAY"
+  }
+ ]
+}

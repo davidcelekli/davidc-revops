@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "end_date",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2026-12-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-2",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "auto_renewal",
+      "id": "true-3",
+      "page": 2,
+      "quote": "This subscription renews by itself for additional 12-month terms.",
+      "value": true
+    },
+    {
+      "field": "notice_period",
+      "id": "true-4",
+      "page": 2,
+      "quote": "To stop a renewal, either party must notify the other in writing not less than 60 days before the current term ends.",
+      "value": "60 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-5",
+      "page": 1,
+      "quote": "Client: Pruldrol Ltd",
+      "value": "Pruldrol Ltd"
+    },
+    {
+      "field": "order_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Signature Date: 23 December 2023",
+      "value": "2023-12-23"
+    },
+    {
+      "field": "end_date",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Subscription End Date: 31 December 2026",
+      "value": "2027-01-31"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-8",
+      "page": 2,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Contract Term: 36 months",
+      "value": 36
+    },
+    {
+      "field": "end_date",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Subscription End Date: 38 December 2026",
+      "value": "2026-12-31"
+    }
+  ]
+}

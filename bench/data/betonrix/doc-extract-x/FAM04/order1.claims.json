@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "field": "payment_terms",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 30"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-2",
+      "page": 1,
+      "quote": "Vendor shall invoice Customer at the end of each calendar month for Services provided during that month.",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "customer_name",
+      "id": "true-3",
+      "page": 1,
+      "quote": "Client: Domere",
+      "value": "Domere"
+    },
+    {
+      "field": "order_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Date Signed: 23 March 2025",
+      "value": "2025-03-23"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "true-5",
+      "page": 1,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of PLN 18,530.00.",
+      "value": "18530.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "wrongvalue-6",
+      "page": 1,
+      "quote": "Payment Terms: Net 30",
+      "value": "Net 75"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Vendor shall invoice Customer at the end of each calendar month for Services provided during that month.",
+      "value": "m in o"
+    },
+    {
+      "field": "monthly_fee",
+      "id": "wrongpage-8",
+      "page": 2,
+      "quote": "For the machines listed in the schedule the Hirer owes a rent of PLN 18,530.00.",
+      "value": "18530.00"
+    },
+    {
+      "field": "payment_terms",
+      "id": "alteredquote-9",
+      "page": 1,
+      "quote": "Payment Terms: Net 37",
+      "value": "Net 30"
+    }
+  ]
+}

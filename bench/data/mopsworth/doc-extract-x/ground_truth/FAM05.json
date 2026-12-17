@@ -1,0 +1,305 @@
+{
+  "account": "Pashiar",
+  "account_id": "A00030",
+  "arr": [
+    {
+      "arr": 30600,
+      "date": "2025-08-01"
+    },
+    {
+      "arr": 0,
+      "date": "2027-08-01"
+    }
+  ],
+  "country": "CA",
+  "currency": "CAD",
+  "docs": [
+    {
+      "annuals": [
+        30600
+      ],
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "changes": [],
+      "cpi": null,
+      "date": "2025-07-09",
+      "discount": 15,
+      "distractors": [],
+      "end": "2027-07-31",
+      "escalator": 4,
+      "file": "doc-extract-x/FAM05/order1.docx",
+      "format": "docx",
+      "free_months": 3,
+      "key": "order1",
+      "kind": "order",
+      "lines": [],
+      "list_price": 2400,
+      "net_days": 45,
+      "number": "OF-2025-0517",
+      "one_time": 4600,
+      "one_time_name": "Installation Fee",
+      "pages": 5,
+      "periods": [
+        {
+          "annual": 30600,
+          "end": "2027-07-31",
+          "fee": 61200,
+          "label": "Period 1",
+          "months": 24,
+          "price": 2040,
+          "qty": 15,
+          "start": "2025-08-01"
+        }
+      ],
+      "product": "Territory licence",
+      "quote_total": 62802,
+      "recurring": 53550,
+      "relation": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "shape": "flat24",
+      "signers": [
+        "Fenn Praewo",
+        "Fia Kygrelt"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 25
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 1550,
+            "metric": "a net promoter score above 45"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 20
+          }
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "early_payment_discount",
+          "vals": {
+            "days": 10,
+            "pct": 2
+          }
+        },
+        {
+          "slot": "late_fee",
+          "vals": {
+            "pct": "1.5"
+          }
+        }
+      ],
+      "start": "2025-08-01",
+      "start_event": null,
+      "tcv": 58150,
+      "tcv_stated": "label",
+      "term": 24,
+      "usage": null
+    },
+    {
+      "annuals": [],
+      "changes": [],
+      "date": "2025-09-21",
+      "distractors": [],
+      "end": "2026-06-30",
+      "fee": 61000,
+      "file": "doc-extract-x/FAM05/sow.pdf",
+      "format": "pdf",
+      "key": "sow",
+      "kind": "sow",
+      "milestones": [
+        {
+          "amount": 15250,
+          "due": "2025-10-31",
+          "name": "Signature of this order",
+          "pct": 25
+        },
+        {
+          "amount": 30500,
+          "due": "2026-03-31",
+          "name": "Delivery",
+          "pct": 50
+        },
+        {
+          "amount": 15250,
+          "due": "2026-06-30",
+          "name": "Final acceptance",
+          "pct": 25
+        }
+      ],
+      "net_days": 90,
+      "number": "SOW-2025-507",
+      "one_time": 61000,
+      "pages": 4,
+      "periods": [],
+      "product": "Territory licence",
+      "quote_total": 58560,
+      "recurring": 0,
+      "relation": {
+        "prev": "order1",
+        "slot": "concurrent"
+      },
+      "signers": [
+        "Perrin Galshiark",
+        "Orin Cixvaern"
+      ],
+      "specials": [
+        {
+          "slot": "holdback",
+          "vals": {
+            "pct": 18
+          }
+        },
+        {
+          "slot": "success_fee",
+          "vals": {
+            "amount": 3050,
+            "metric": "an average handling time below six minutes"
+          }
+        },
+        {
+          "slot": "acceptance",
+          "vals": {
+            "days": 15
+          }
+        },
+        {
+          "slot": "exclusivity",
+          "vals": {
+            "region": "the European Union"
+          }
+        },
+        {
+          "slot": "reference_customer_discount",
+          "vals": {
+            "pct": 2
+          }
+        },
+        {
+          "slot": "customer_paper_precedence",
+          "vals": {}
+        },
+        {
+          "slot": "most_favoured_customer",
+          "vals": {}
+        },
+        {
+          "slot": "future_functionality",
+          "vals": {}
+        },
+        {
+          "slot": "side_letter_reference",
+          "vals": {}
+        },
+        {
+          "slot": "non_appropriation",
+          "vals": {}
+        },
+        {
+          "slot": "service_credits",
+          "vals": {
+            "pct": 11,
+            "uptime": "99.95"
+          }
+        }
+      ],
+      "split": [
+        40,
+        60
+      ],
+      "start": "2025-10-01",
+      "tcv": 61000,
+      "tcv_stated": "label",
+      "term": null
+    }
+  ],
+  "effective": {
+    "order1": {
+      "billing": [
+        "annual",
+        "advance"
+      ],
+      "cap": null,
+      "end": "2027-07-31",
+      "escalator": 4,
+      "evergreen": false,
+      "net_days": 45,
+      "notice_deadline": null,
+      "renewal": {
+        "auto": true,
+        "months": 12,
+        "notice": 45,
+        "unit": "business_days"
+      },
+      "replaced_on": null,
+      "start": "2025-08-01",
+      "term": 24
+    }
+  },
+  "id": "FAM05",
+  "invoices": {
+    "order1": [
+      {
+        "amount": 22950,
+        "date": "2025-08-01",
+        "due": "2025-09-15",
+        "end": "2026-07-31",
+        "start": "2025-08-01"
+      },
+      {
+        "amount": 30600,
+        "date": "2026-08-01",
+        "due": "2026-09-15",
+        "end": "2027-07-31",
+        "start": "2026-08-01"
+      }
+    ]
+  },
+  "n": 5,
+  "other": "Trysloft Inc",
+  "plain": [],
+  "public": false,
+  "section_names": {
+    "Announcements": "Section 12",
+    "Billing and Payment": "Section 3",
+    "Business Continuity": "Section 6",
+    "Counterparts": "Section 7",
+    "Export Control": "Section 8",
+    "Fees": "Section 1",
+    "Indemnification": "Section 9",
+    "Insurance": "Section 10",
+    "Liability": "Section 11",
+    "Prevention of Bribery": "Section 5",
+    "Special Terms": "Section 4",
+    "Sub-Contracting": "Section 13",
+    "Term and Renewal": "Section 2"
+  },
+  "segments": [
+    {
+      "annual": 30600,
+      "doc": "order1",
+      "end": "2027-07-31",
+      "line": "Territory licence",
+      "start": "2025-08-01"
+    }
+  ],
+  "story": "sow"
+}

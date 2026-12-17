@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "84 Example Road",
+    "billing_contact": "Téo Southdrass",
+    "billing_email": "ap@weivmere.example",
+    "company_number": "CN-10246",
+    "name": "Weivmere SA",
+    "phone": "555-0179",
+    "po_number": "PO-7369",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-235197"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "TKN-GATEW-PLATF-FEE"
+    },
+    {
+      "quantity": "41",
+      "sku": "TKN-DEVEL-SEAT"
+    }
+  ],
+  "name": "Order form: Weivmere SA",
+  "signatories": [
+    {
+      "email": "teo.southdrass@weivmere.example",
+      "name": "Téo Southdrass",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hale.doulttria@tokenwharf.example",
+      "name": "Hale Doulttria",
+      "role": "provider",
+      "title": "Enterprise Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Weivmere SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TOKE-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tokenwharf Inc.",
+    "seller_name": "Tokenwharf",
+    "use_case": "Automation for Weivmere SA"
+  }
+}

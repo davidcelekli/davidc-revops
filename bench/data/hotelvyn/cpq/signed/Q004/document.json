@@ -1,0 +1,49 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cessvaess",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Guxlys",
+      "email": "mael.guxlys@cessvaess.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dace Shyrktrou",
+      "email": "dace.shyrktrou@hotelvyn.example",
+      "title": "Hotel Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ee5f9866477a05ba40d4f56884010a3140f81c376f1989579d9e726c210ca7c2",
+    "document.html": "49f6525a5951b133c9f6fef91f54679c15485bc435545a1509aa4764cc2ba899",
+    "document.pdf": "01ec57cde76842d5d71925ee22396ff1d0c6a902bf793e2815aade44b2fe9133"
+  },
+  "replaced_characters": [],
+  "wording": {
+    "hash": "737a9e6874527172b054e8f8c56f8ee4e8d59048074f2e30ea7ef30942fcbf80",
+    "template_approved": true,
+    "approval": "not_needed",
+    "approver": [
+      "Legal"
+    ],
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "field": "term_length",
+      "id": "true-1",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 36
+    },
+    {
+      "field": "notice_period",
+      "id": "true-2",
+      "page": 3,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "60 days"
+    },
+    {
+      "field": "payment_terms",
+      "id": "true-3",
+      "page": 4,
+      "quote": "Please make sure that we have your money within 45 days of that date.",
+      "value": "Net 45"
+    },
+    {
+      "field": "end_date",
+      "id": "true-4",
+      "page": 1,
+      "quote": "Expiry Date: 31/05/2027",
+      "value": "2027-05-31"
+    },
+    {
+      "field": "billing_frequency",
+      "id": "true-5",
+      "page": 4,
+      "quote": "Billing: Monthly in arrears",
+      "value": "monthly in arrears"
+    },
+    {
+      "field": "start_date",
+      "id": "true-6",
+      "page": 1,
+      "quote": "Commencement Date: 01/06/2024",
+      "value": "2024-06-01"
+    },
+    {
+      "field": "term_length",
+      "id": "wrongvalue-7",
+      "page": 1,
+      "quote": "Runs For: 36 months",
+      "value": 48
+    },
+    {
+      "field": "notice_period",
+      "id": "wrongvalue-8",
+      "page": 3,
+      "quote": "Non-renewal notice: 60 days prior to expiry, in writing, by either party",
+      "value": "75 days"
+    },
+    {
+      "field": "customer_name",
+      "id": "wrongpage-9",
+      "page": 2,
+      "quote": "Customer: Trusia",
+      "value": "Trusia"
+    },
+    {
+      "field": "term_length",
+      "id": "alteredquote-10",
+      "page": 1,
+      "quote": "Runs For: 43 months",
+      "value": 36
+    }
+  ]
+}
