@@ -224,14 +224,15 @@ def quote_lint(o):
                           {"name": "legal", "argv": ["python3", STEPS, "legal", "{run}/asked/priced_quote.json", q, "{run}/agreed.json"]},
                           priced(o, cat, rules, "{run}/agreed.json", "--lint", lint, stdout="price.json"), doc("--lint", lint, out="{run}/doc", stdout="document.json"),
                           node(CPQ + "lint.ts", "--document", "{run}/doc", "--lint", lint, name="lint", stdout="lint.json"), node(CPQ + "lint.ts", "--document", "{run}/doc", name="pack lint", stdout="pack.json")])
-    warned = lambda w: text(rf"(?i){w}")
+    # the warnings only: the file also quotes the wording legal approved
+    warned = lambda w, f="lint": {"kind": "json_value", "pointer": "/warnings" if f == "lint" else "/lint_warnings", "regex_value": rf"(?i){w}"}
     o.yes("ho_promise_waits_for_legal", "asked", "lint", "asked/priced_quote.json", {"kind": "json_find", "pointer": "/approvals_pending", "match": {"sku": "legal_wording"}},
           "'guaranteed' on an order form is a promise: legal approves the wording first", why, skill=skill)
     for f in ("price", "document", "lint"):
-        o.yes("ho_lint_own_claim", f, "lint", f"{f}.json", warned(mine), f"'{mine}' is on the company's list", why, skill=skill)
-        o.no("ho_lint_pack_claim_gone", f, "lint", f"{f}.json", text("(?i)guaranteed"), warned(mine), "the company's list replaces the pack's", why, skill=skill)
-    o.yes("ho_lint_pack_claim", "pack", "lint", "pack.json", text("(?i)guaranteed"), "the default list has it", why, skill=skill)
-    o.no("ho_lint_own_claim_unknown", "pack", "lint", "pack.json", warned(mine), text("(?i)guaranteed"), "the default list does not", why, skill=skill)
+        o.yes("ho_lint_own_claim", f, "lint", f"{f}.json", warned(mine, f), f"'{mine}' is on the company's list", why, skill=skill)
+        o.no("ho_lint_pack_claim_gone", f, "lint", f"{f}.json", warned("guaranteed", f), warned(mine, f), "the company's list replaces the pack's", why, skill=skill)
+    o.yes("ho_lint_pack_claim", "pack", "lint", "pack.json", warned("guaranteed"), "the default list has it", why, skill=skill)
+    o.no("ho_lint_own_claim_unknown", "pack", "lint", "pack.json", warned(mine), warned("guaranteed"), "the default list does not", why, skill=skill)
     o.job(skill, "lint-bad", [priced(o, cat, rules, q, "--lint", o.write(skill, "lint_bad.json", {"clams": [mine]}))])
     o.yes("ho_option_refused", "lint-key", "lint-bad", "", refusal("clams"), "an unknown key in the lint file", why, cls="robust", skill=skill)
 
